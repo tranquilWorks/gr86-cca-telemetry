@@ -30,7 +30,7 @@ def write_sheet(board_file, out):
     loop = outline.COutline(0)
     stream.append('0 G 0.7 w')
     path([tuple(v/1e6 for v in loop.CPoint(i)) for i in range(loop.PointCount())], True)
-    text(60, 738, 'GR86 Rev2 ASC-R2  /  Enclosure fit', 19)
+    text(60, 738, 'GR86 Rev2 ASC-R2B  /  Enclosure fit', 19)
     text(60, 715, 'Top view. Print on US Letter at 100% or Actual Size. Measure the scale bar first.')
     text(60, 700, 'Solid line is Edge.Cuts. Dashed boxes are projected component courtyards.')
     text(60, 685, 'Assembled plugs, cable exits, component height and mounting hardware need a physical fit check.')

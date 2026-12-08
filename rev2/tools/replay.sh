@@ -24,9 +24,12 @@ mated_args=()
 if [[ -n ${PDF_LIB:-} ]]; then mated_args+=(--python-libs "$PDF_LIB"); fi
 if [[ -n ${CAM_LIB:-} ]]; then mated_args+=(--python-libs "$CAM_LIB"); fi
 "$pcbpython" tools/mated_fit.py cad/GR86_Rev1.kicad_pcb drawings "${mated_args[@]}"
-"$cli" pcb export step --component-filter Q1102,L121,L151 --user-origin 0x0mm --no-dnp --force -o drawings/board-and-power-envelopes.step cad/GR86_Rev1.kicad_pcb
+"$cli" pcb export step --component-filter Q1102,L121,L151,D121 --user-origin 0x0mm --no-dnp --force -o drawings/board-and-power-envelopes.step cad/GR86_Rev1.kicad_pcb
 python3 tools/buck.py > verification/buck.csv
 python3 tools/feedback.py >verification/feedback.csv
+python3 tools/production_sim.py --kicad-cli "$cli" verification/production-simulation.csv
+python3 tools/power_transient.py > "$work/power-transient.csv"
+cp "$work/power-transient.csv" verification/power-transient.csv
 python3 tools/stock.py verification/JLC-catalog.json assembly/stock-two.csv --boards 2
 python3 tools/stock.py verification/JLC-catalog.json assembly/stock-five.csv --exceptions assembly/quote-exceptions.csv
 python3 tools/validate.py --kicad-cli "$cli" | tee verification/package-check.txt

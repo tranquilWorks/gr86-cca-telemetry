@@ -112,7 +112,7 @@ def polygon(shape, color, fill=None, dashed=None):
     line.draw_polyline([pt(p) for p in shape.exterior.coords])
     line.finish(color=color,fill=fill,width=.65,dashes=dashed)
     line.commit()
-page.insert_text((42,52), "ASC-R2  |  Harness and enclosure fit", fontsize=19)
+page.insert_text((42,52), "ASC-R2B  |  Harness and enclosure fit", fontsize=19)
 page.insert_text((42,72), "US Letter. Print actual size. Dimensions in millimetres. Top view.", fontsize=10)
 polygon(edge,(.2,.2,.2),(.96,.96,.95))
 for fp in board.GetFootprints():

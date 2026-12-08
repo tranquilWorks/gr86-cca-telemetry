@@ -10,7 +10,7 @@ def limits(part, temperature):
 
 
 top = (11800, .001, 10)
-legs = {"ASC-H3": [(5050, .0001, 5)], "ASC-R2": [(4990, .0001, 5), (60.4, .001, 25)]}
+legs = {"ASC-H3": [(5050, .0001, 5)], "ASC-R2B": [(4990, .0001, 5), (60.4, .001, 25)]}
 writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow(("board", "ambient_C", "nominal_V", "worst_low_V", "worst_high_V"))
 for board, leg in legs.items():

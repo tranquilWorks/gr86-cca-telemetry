@@ -13,7 +13,7 @@ parser.add_argument("kicad_python")
 args = parser.parse_args()
 source = (root/"manufacturing/CPL.csv").read_text()
 results = []
-cases = [("U201", "Layer", "Bottom"), ("L151", "Rotation", "0.000000"),
+cases = [("U201", "Layer", "Bottom"), ("L151", "Rotation", "0.000000"), ("D121", "Layer", "Top"),
          ("J1201", "Mid X", "0.050000mm")]
 with tempfile.TemporaryDirectory() as scratch:
     temp = Path(scratch)

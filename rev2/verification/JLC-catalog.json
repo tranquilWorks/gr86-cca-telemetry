@@ -476,28 +476,6 @@
     "retrieved_utc": "2026-12-08T23:00:34.399176+00:00"
   },
   {
-    "code": "C2072225",
-    "url": "https://jlcpcb.com/partdetail/C2072225",
-    "references": [
-      "U121"
-    ],
-    "bom_mpn": [
-      "LM5164QDDARQ1"
-    ],
-    "per_board": 1,
-    "mpn": "LM5164QDDARQ1",
-    "brand": "Texas Instruments",
-    "overseas_stock": 1,
-    "presale": 0,
-    "base_loss": 0,
-    "minimum_placement": 0,
-    "package_quantity": 2500,
-    "assembly_mode": "smtWeld",
-    "initial_price_usd": 15.5359,
-    "page_sha256": "0252899bf8333784b367da67de2ca1dd3936f7fa58cf3f58c5db50a952e3b503",
-    "retrieved_utc": "2026-12-08T23:00:34.291174+00:00"
-  },
-  {
     "code": "C2079063",
     "url": "https://jlcpcb.com/partdetail/C2079063",
     "references": [
@@ -637,13 +615,14 @@
     "code": "C2191217",
     "url": "https://jlcpcb.com/partdetail/C2191217",
     "references": [
+      "C126",
       "C1001",
       "C1002"
     ],
     "bom_mpn": [
       "AC0603JRNPO9BN300"
     ],
-    "per_board": 2,
+    "per_board": 3,
     "mpn": "AC0603JRNPO9BN300",
     "brand": "YAGEO",
     "overseas_stock": 3952,
@@ -1156,28 +1135,6 @@
     "retrieved_utc": "2026-12-08T23:00:43.855387+00:00"
   },
   {
-    "code": "C3911473",
-    "url": "https://jlcpcb.com/partdetail/C3911473",
-    "references": [
-      "L121"
-    ],
-    "bom_mpn": [
-      "MSS1278-473MLD"
-    ],
-    "per_board": 1,
-    "mpn": "MSS1278-473MLD",
-    "brand": "Coilcraft",
-    "overseas_stock": 23,
-    "presale": 22,
-    "base_loss": 0,
-    "minimum_placement": 0,
-    "package_quantity": 2000,
-    "assembly_mode": "smtWeld",
-    "initial_price_usd": 5.7851,
-    "page_sha256": "67ff0d3beb960d49d228f6f2b20d2a533481df8d934c858071bc2bcd5dd592e3",
-    "retrieved_utc": "2026-12-08T23:00:43.751385+00:00"
-  },
-  {
     "code": "C3911557",
     "url": "https://jlcpcb.com/partdetail/C3911557",
     "references": [
@@ -1582,6 +1539,50 @@
     "retrieved_utc": "2026-12-08T23:00:49.975523+00:00"
   },
   {
+    "code": "C518961",
+    "url": "https://jlcpcb.com/partdetail/C518961",
+    "references": [
+      "D121"
+    ],
+    "bom_mpn": [
+      "RB088LAM150TFTR"
+    ],
+    "per_board": 1,
+    "mpn": "RB088LAM150TFTR",
+    "brand": "ROHM Semicon",
+    "overseas_stock": 4930,
+    "presale": 4929,
+    "base_loss": 0,
+    "minimum_placement": 5,
+    "package_quantity": 3000,
+    "assembly_mode": "smtWeld",
+    "initial_price_usd": 0.3462,
+    "page_sha256": "beb1723757731e9cb1552ffb5e84a8eb3cec2564d6d8c39898211d439eb76792",
+    "retrieved_utc": "2026-12-08T23:15:25.383073+00:00"
+  },
+  {
+    "code": "C5219285",
+    "url": "https://jlcpcb.com/partdetail/C5219285",
+    "references": [
+      "U121"
+    ],
+    "bom_mpn": [
+      "LM5013QDDARQ1"
+    ],
+    "per_board": 1,
+    "mpn": "LM5013QDDARQ1",
+    "brand": "Texas Instruments",
+    "overseas_stock": 672,
+    "presale": 612,
+    "base_loss": 0,
+    "minimum_placement": 0,
+    "package_quantity": 2500,
+    "assembly_mode": "smtWeld",
+    "initial_price_usd": 5.0973,
+    "page_sha256": "f2fc7bc8b072465e22a09f218150c5e5d7379ea422ff236ea38f9ae368b4dceb",
+    "retrieved_utc": "2026-12-08T23:15:25.195069+00:00"
+  },
+  {
     "code": "C5219894",
     "url": "https://jlcpcb.com/partdetail/C5219894",
     "references": [
@@ -1868,12 +1869,13 @@
     "url": "https://jlcpcb.com/partdetail/C705725",
     "references": [
       "R104",
+      "R121",
       "R1102"
     ],
     "bom_mpn": [
       "RT0603BRD0714K7L"
     ],
-    "per_board": 2,
+    "per_board": 3,
     "mpn": "RT0603BRD0714K7L",
     "brand": "YAGEO",
     "overseas_stock": 31256,
@@ -2026,13 +2028,12 @@
     "code": "C76709",
     "url": "https://jlcpcb.com/partdetail/C76709",
     "references": [
-      "C126",
       "C1211"
     ],
     "bom_mpn": [
       "CGA3E2C0G1H101JT0Y0N"
     ],
-    "per_board": 2,
+    "per_board": 1,
     "mpn": "CGA3E2C0G1H101JT0Y0N",
     "brand": "TDK",
     "overseas_stock": 14804,
@@ -2092,6 +2093,28 @@
     "retrieved_utc": "2026-12-08T23:00:55.563648+00:00"
   },
   {
+    "code": "C840530",
+    "url": "https://jlcpcb.com/partdetail/C840530",
+    "references": [
+      "L121"
+    ],
+    "bom_mpn": [
+      "SRP1265A-470M"
+    ],
+    "per_board": 1,
+    "mpn": "SRP1265A-470M",
+    "brand": "BOURNS",
+    "overseas_stock": 3575,
+    "presale": 3496,
+    "base_loss": 0,
+    "minimum_placement": 0,
+    "package_quantity": 500,
+    "assembly_mode": "smtWeld",
+    "initial_price_usd": 1.0758,
+    "page_sha256": "a8c2cc0500312261bdce6485e765f2e3eb1f85dccb0a87f8d4e6cbed9f1b476b",
+    "retrieved_utc": "2026-12-08T23:15:25.235070+00:00"
+  },
+  {
     "code": "C843859",
     "url": "https://jlcpcb.com/partdetail/C843859",
     "references": [
@@ -2114,28 +2137,6 @@
     "initial_price_usd": 0.0506,
     "page_sha256": "5fb4ab205b94478bd43efcea16bd432efdb6bee51d792604fe60f3df0f0914e0",
     "retrieved_utc": "2026-12-08T23:00:56.599671+00:00"
-  },
-  {
-    "code": "C843870",
-    "url": "https://jlcpcb.com/partdetail/C843870",
-    "references": [
-      "R121"
-    ],
-    "bom_mpn": [
-      "TNPW060331K6BEEA"
-    ],
-    "per_board": 1,
-    "mpn": "TNPW060331K6BEEA",
-    "brand": "Vishay Intertech",
-    "overseas_stock": 253,
-    "presale": 251,
-    "base_loss": 0,
-    "minimum_placement": 5,
-    "package_quantity": 5000,
-    "assembly_mode": "smtWeld",
-    "initial_price_usd": 0.2277,
-    "page_sha256": "91558b5eef8c6ac754f9ab53b8c153544d0d000abaa3da64c7fd94142186eeec",
-    "retrieved_utc": "2026-12-08T23:00:56.375666+00:00"
   },
   {
     "code": "C844057",
@@ -2235,12 +2236,13 @@
     "code": "C844758",
     "url": "https://jlcpcb.com/partdetail/C844758",
     "references": [
+      "R124",
       "R509"
     ],
     "bom_mpn": [
       "CRCW060322K0FKEA"
     ],
-    "per_board": 1,
+    "per_board": 2,
     "mpn": "CRCW060322K0FKEA",
     "brand": "Vishay Intertech",
     "overseas_stock": 16340,
@@ -2782,28 +2784,6 @@
     "initial_price_usd": 0.0285,
     "page_sha256": "0687c5bbbd746c14182743d78eb2e340da9cc17ef173ef480a1a70cd3ce23119",
     "retrieved_utc": "2026-12-08T23:01:05.323866+00:00"
-  },
-  {
-    "code": "C861404",
-    "url": "https://jlcpcb.com/partdetail/C861404",
-    "references": [
-      "R124"
-    ],
-    "bom_mpn": [
-      "RT0603BRD0743K2L"
-    ],
-    "per_board": 1,
-    "mpn": "RT0603BRD0743K2L",
-    "brand": "YAGEO",
-    "overseas_stock": 2561,
-    "presale": 2495,
-    "base_loss": 8,
-    "minimum_placement": 20,
-    "package_quantity": 5000,
-    "assembly_mode": "smtWeld",
-    "initial_price_usd": 0.0361,
-    "page_sha256": "ffa0d4a3b6154e4ec8a8c791f74a7349f1103dc3fcb0dbc12e472b3ffd9caaf8",
-    "retrieved_utc": "2026-12-08T23:01:05.659873+00:00"
   },
   {
     "code": "C861496",

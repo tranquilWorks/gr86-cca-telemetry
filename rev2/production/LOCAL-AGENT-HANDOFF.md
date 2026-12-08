@@ -1,5 +1,7 @@
 # Reevaluate Rev2 for recurring 25-board builds
 
+Historical ASC-R2 research. The [ASC-R2B layout and current stock evaluation](layout-review.md) identifies the issued configuration.
+
 Start from the parent repository's `design/rev2-production-25` branch and use the actual KiCad sources and manufacturing exports under `rev2/`. The December 8, 2026 sourcing snapshot and quote variant were issued at `d4aad44a76677fd13e44556b5e579b962b25f634`. Treat the previous conclusions as candidates to challenge with fresh evidence.
 
 ## Target

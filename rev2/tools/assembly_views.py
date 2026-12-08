@@ -33,13 +33,13 @@ edge = points(outline.Outline(0))
 xlo, xhi = min(x for x,y in edge), max(x for x,y in edge)
 ylo = min(y for x,y in edge)
 doc = pdf.open()
-focus = ["U201","J801","J1201","U1101","Q1102","U1001","U1301","U301","U1002","U151","L151","F101","F1101","F1","J701","J705","J706","C162","C206"]
+focus = ["U201","J801","J1201","U1101","Q1102","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
 for side in ("Top","Bottom"):
     flip = -1 if side=="Bottom" else 1
     def transform(x,y):
         return (42 + (x-xlo if flip==1 else xhi-x)*4.25, 100+(y-ylo)*4.25)
     page = doc.new_page(width=612,height=792)
-    page.insert_text((42,48),f"ASC-R2   {side} assembly",fontsize=21)
+    page.insert_text((42,48),f"ASC-R2B   {side} assembly",fontsize=21)
     page.insert_text((42,69),"Looking at the fitted side. Blue outlines mark the components detailed below.",fontsize=9)
     draw(page,edge,transform,(.20,.24,.29),(.97,.97,.97))
     side_refs=[ref for ref,d in datums.items() if d["side"]==side]

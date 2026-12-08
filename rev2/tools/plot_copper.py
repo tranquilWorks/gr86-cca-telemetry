@@ -49,7 +49,7 @@ def plot(archive, destination):
             with pdf.open(stream=ET.tostring(svg_root), filetype="svg") as svg:
                 with pdf.open(stream=svg.convert_to_pdf(), filetype="pdf") as drawing:
                     page = output.new_page(width=792, height=612)
-                    page.insert_text((36, 39), f"ASC-R2   |   {title}", fontsize=18)
+                    page.insert_text((36, 39), f"ASC-R2B   |   {title}", fontsize=18)
                     page.insert_text((36, 59), f"L{i} of 4    |    Viewed from above the PCB    |    Factory Gerber and Excellon", fontsize=10)
                     page.show_pdf_page(pdf.Rect(35, 76, 757, 560), drawing, 0)
                     page.insert_text((36, 590), "Orange shows the routed outline. White holes and slots follow the factory drills.", fontsize=9)
