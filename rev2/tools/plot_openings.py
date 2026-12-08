@@ -48,7 +48,7 @@ def run(archive, datums, destination):
             toc.append([1,name,number])
             page=doc.new_page(width=792,height=612)
             page.insert_text((36,40),name,fontsize=19,fontname="hebo")
-            page.insert_text((36,61),"ASC-R2   /   Viewed through the board from above   /   Factory X2 artwork",fontsize=10)
+            page.insert_text((36,61),"ASC-R2B   /   Viewed through the board from above   /   Factory X2 artwork",fontsize=10)
             svg_view(page,films[ext],pdf.Rect(36,75,756,563),all_bounds,True)
             desc="Dark shows exposed areas of the negative solder-mask film." if function=="Soldermask" else "Dark shows printed paste apertures in the positive stencil film."
             page.insert_text((36,589),desc+" Orange marks the board edge.",fontsize=10)

@@ -46,9 +46,11 @@ def generate(snapshot, quote_alternates=None):
             raise ValueError("The derived quote BOM needs regeneration")
         observed = {e["code"]: e for e in catalog}
         for e in json.loads(quote_alternates.read_text()):
-            if e.get("error") or e["code"] in observed:
+            if e.get("error") or e["bom_mpn"] != [e["mpn"]]:
                 raise ValueError(f"Duplicate or incomplete alternate {e['code']}")
-            observed[e["code"]] = e
+            if e["code"] in observed and observed[e["code"]]["mpn"] != e["mpn"]:
+                raise ValueError(f"Conflicting identity for {e['code']}")
+            observed.setdefault(e["code"], e)
         refs_by_code = defaultdict(list)
         for row in rows(ROOT / QUOTE_BOM):
             code = row["LCSC Part #"]

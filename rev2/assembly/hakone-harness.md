@@ -1,6 +1,6 @@
 # Hakone ASC-only H2 adapter · loose-loom inspection
 
-2025 U.S. LHD GR86, passenger dash. Match to a logger marked GR86 REV2 ASC-R2, ASC-H2 or ASC-H3, harness contract 2. SD-B.3 and earlier boards leave MAIN 4 open and can stay powered while parked.
+2025 U.S. LHD GR86, passenger dash. Match to a logger marked GR86 REV2 ASC-R2B, ASC-R2, ASC-H2 or ASC-H3, harness contract 2. SD-B.3 and earlier boards leave MAIN 4 open and can stay powered while parked.
 Development schedule, pending verification of source capacity, crimping and return paths. See the [housings, contacts, tooling and fit checks](review/connectors-and-harness.md) for procurement. Identify the mating face using the manufacturer's housing drawing and molded numbers.
 
 | ASC | MAIN | Circuit |

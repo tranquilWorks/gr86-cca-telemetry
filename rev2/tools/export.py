@@ -68,7 +68,7 @@ def export_all(cli, out):
                         "Layer": p["Side"].capitalize(), "Rotation": p["Rot"]})
         if len(flat) != len({r["Designator"] for r in flat}) or local != [{"Designator":"U401","MPN":"PA1616D"}]:
             raise ValueError("Duplicate factory reference or unexpected owner population")
-        if len(flat) != 300 or not any(r["Designator"] == "U201" and r["MPN"] == "ESP32-S3-WROOM-1-N8R2" for r in flat):
+        if len(flat) != 301 or not any(r["Designator"] == "U201" and r["MPN"] == "ESP32-S3-WROOM-1-N8R2" for r in flat):
             raise ValueError("Unexpected Rev2 assembly population or processor")
         bom = [dict(zip(FIELDS, (value, ",".join(refs), land, code, mpn, brand)))
                for (value, land, code, mpn, brand), refs in groups.items()]

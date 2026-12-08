@@ -1,3 +1,9 @@
 Designator,Native MPN,Native LCSC,Footprint,Quote MPN,Quote LCSC,Quote comment,Procurement and acceptance
 U101,LTC4367HMS8#PBF,C688370,RevB:I32_PROCUREMENT_U101,LTC4367HMS8#TRPBF,C688371,LTC4367HMS8#TRPBF,Quote Global Sourcing or accepted consignment for the tape carrier.
 U202,TPS3808G33QDBVRQ1,C414616,RevB:TPS3808_DBV0006A,TPS3808EG33DBVRQ1,C34172507,TPS3808E-Q1 3.07V RESET,First article must verify reset assertion and release during startup and brownout.
+U121,LM5164QDDARQ1,C2072225,RevB:TI_DDA0008B_4214849B,LM5013QDDARQ1,C5219285,LM5013QDDARQ1,"Use the asynchronous TI converter on ASC-R2B copper. Verify VIN, SW, FB, PGOOD and restart."
+L121,MSS1278-473MLD,C3911473,Rev1:Bourns_SRP1265A,SRP1265A-470M,C840530,47u / SRP1265A,"Inspect Bourns lands, peak current and hot winding temperature."
+D121,,,Rev1:ROHM_PMDTM,RB088LAM150TFTR,C518961,RB088LAM150TFTR,Fit on the rear. Stripe and pad 1 go to 5V_SW. Inspect both joints and capture SW ringing.
+R121,TNPW060331K6BEEA,C843870,RevB:R_0603_1608Metric,RT0603BRD0714K7L,C705725,14.7k /RON,14.7 kohm sets the LM5013 on time. Measure at minimum loaded input.
+R124,RT0603BRD0743K2L,C861404,RevB:R_0603_1608Metric,CRCW060322K0FKEA,C844758,22k /RA,22 kohm sets injected ripple. Measure FB at the converter pin.
+C126,CGA3E2C0G1H101JT0Y0N,C76709,RevB:C_0603_1608Metric,AC0603JRNPO9BN300,C2191217,30p /50V C0G,30 pF C0G shortens load-step settling. Verify with the downstream bank isolated and enabled.

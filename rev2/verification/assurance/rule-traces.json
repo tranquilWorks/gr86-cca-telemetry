@@ -1,0 +1,332 @@
+{
+  "footprint_name_filter": {
+    "R110": {
+      "Footprint": "Rev1:HoRS2512_2W",
+      "MPN": "HoRS2512-2W-470mR-1%",
+      "LCSC Part #": "C2912772"
+    },
+    "D121": {
+      "Footprint": "Rev1:ROHM_PMDTM",
+      "MPN": "RB088LAM150TFTR",
+      "LCSC Part #": "C518961"
+    },
+    "L121": {
+      "Footprint": "Rev1:Bourns_SRP1265A",
+      "MPN": "SRP1265A-470M",
+      "LCSC Part #": "C840530"
+    },
+    "C152": {
+      "Footprint": "RevB:I32_PROCUREMENT_C152",
+      "MPN": "GCM188R71H224KA64D",
+      "LCSC Part #": "C97857"
+    },
+    "C154": {
+      "Footprint": "RevB:I32_PROCUREMENT_C154",
+      "MPN": "GCM188R71H224KA64D",
+      "LCSC Part #": "C97857"
+    },
+    "C159": {
+      "Footprint": "RevB:I32_FINISHED_C159",
+      "MPN": "CGA4J1C0G2A333JT0Y0E",
+      "LCSC Part #": "C5139491"
+    },
+    "C161": {
+      "Footprint": "RevB:I32_FINISHED_C161",
+      "MPN": "GCM188R71H104KA57D",
+      "LCSC Part #": "C85864"
+    },
+    "C162": {
+      "Footprint": "Rev1:Polymer_7343_24mmTerminal",
+      "MPN": "PXTE010M477E040STU",
+      "LCSC Part #": "C2690546"
+    },
+    "C165": {
+      "Footprint": "RevB:I32_PROCUREMENT_C165",
+      "MPN": "GCM188R71H224KA64D",
+      "LCSC Part #": "C97857"
+    },
+    "C166": {
+      "Footprint": "RevB:I32_FINISHED_C166",
+      "MPN": "C3216C0G2A683JT000E",
+      "LCSC Part #": "C2991821"
+    },
+    "C167": {
+      "Footprint": "RevB:I32_FINISHED_C167",
+      "MPN": "GCM188R71C105KA64D",
+      "LCSC Part #": "C161212"
+    },
+    "C206": {
+      "Footprint": "Rev1:Polymer_7343_24mmTerminal",
+      "MPN": "6TPE680MI",
+      "LCSC Part #": "C79115"
+    },
+    "R151": {
+      "Footprint": "RevB:I32_FINISHED_R151",
+      "MPN": "CRCW12060000Z0EA",
+      "LCSC Part #": "C190124"
+    },
+    "R153": {
+      "Footprint": "RevB:WSLP0603_MANUFACTURER_R153",
+      "MPN": "PA0603FRE570R01L",
+      "LCSC Part #": "C5444291"
+    },
+    "R155": {
+      "Footprint": "RevB:I32_PROCUREMENT_R155",
+      "MPN": "PTFR0603B11K8N9",
+      "LCSC Part #": "C19679768"
+    },
+    "R158": {
+      "Footprint": "Rev1:HoRS2512_1W",
+      "MPN": "HoRS2512-1W-300mR-1%",
+      "LCSC Part #": "C2904492"
+    },
+    "R159": {
+      "Footprint": "RevB:I32_FINISHED_R159",
+      "MPN": "CRCW060347K0FKEA",
+      "LCSC Part #": "C844929"
+    },
+    "R160": {
+      "Footprint": "RevB:I32_PROCUREMENT_R160",
+      "MPN": "RN73C2A6K34BTDF",
+      "LCSC Part #": "C2093767"
+    },
+    "R161": {
+      "Footprint": "RevB:I32_PROCUREMENT_R161",
+      "MPN": "PTFR0603Q1K00N9",
+      "LCSC Part #": "C23067434"
+    },
+    "R162": {
+      "Footprint": "RevB:I32_PROCUREMENT_R162",
+      "MPN": "PTFR0603Q4K70N9",
+      "LCSC Part #": "C23067437"
+    },
+    "R163": {
+      "Footprint": "RevB:I32_PROCUREMENT_R163",
+      "MPN": "PTFR0603Q1K00N9",
+      "LCSC Part #": "C23067434"
+    },
+    "R164": {
+      "Footprint": "RevB:I32_FINISHED_R164",
+      "MPN": "CRCW06034K70FKEA",
+      "LCSC Part #": "C844931"
+    },
+    "R165": {
+      "Footprint": "Rev1:Bourns_CRM2512",
+      "MPN": "CRM2512-FX-4R70ELF",
+      "LCSC Part #": "C1694255"
+    },
+    "R166": {
+      "Footprint": "RevB:I32_FINISHED_R166",
+      "MPN": "CRCW0603330KFKEA",
+      "LCSC Part #": "C844776"
+    },
+    "R167": {
+      "Footprint": "RevB:I32_FINISHED_R167",
+      "MPN": "CRCW0603330KFKEA",
+      "LCSC Part #": "C844776"
+    },
+    "R168": {
+      "Footprint": "RevB:I32_FINISHED_R168",
+      "MPN": "CRCW06031K00FKEA",
+      "LCSC Part #": "C844920"
+    },
+    "R169": {
+      "Footprint": "RevB:I32_PROCUREMENT_R169",
+      "MPN": "PTFR0603B3K01N9",
+      "LCSC Part #": "C2692830"
+    },
+    "R170": {
+      "Footprint": "RevB:I32_PROCUREMENT_R170",
+      "MPN": "PTFR0603Q1K00N9",
+      "LCSC Part #": "C23067434"
+    },
+    "TP154": {
+      "Footprint": "RevB:I32_FINISHED_TP154",
+      "MPN": null,
+      "LCSC Part #": null
+    },
+    "R204": {
+      "Footprint": "RevB:I32_FINISHED_R204",
+      "MPN": "CRCW0603100KFKEA",
+      "LCSC Part #": "C844916"
+    },
+    "J202": {
+      "Footprint": "RevB:Wurth_61300211121_1x02",
+      "MPN": "61300211121",
+      "LCSC Part #": "C2915055"
+    },
+    "J203": {
+      "Footprint": "RevB:Wurth_61300211121_1x02",
+      "MPN": "61300211121",
+      "LCSC Part #": "C2915055"
+    },
+    "D402": {
+      "Footprint": "RevB:TI_DPY0002A_TPD1E05U06_SMDMask",
+      "MPN": "TPD1E05U06DPYR",
+      "LCSC Part #": "C436349"
+    },
+    "J401": {
+      "Footprint": "RevB:Hirose_UFL_R_SMT_1_80_RevB",
+      "MPN": "U.FL-R-SMT-1(80)",
+      "LCSC Part #": "C88374"
+    },
+    "L406": {
+      "Footprint": "Rev1:Fenghua_FHW0603UC",
+      "MPN": "FHW0603UC1N6KST",
+      "LCSC Part #": "C317978"
+    },
+    "C504": {
+      "Footprint": "RevB:KEMET_C1210_10u50V",
+      "MPN": "C1210C106K5RACTU",
+      "LCSC Part #": "C2167688"
+    },
+    "C505": {
+      "Footprint": "RevB:KEMET_C1210_10u50V",
+      "MPN": "C1210C106K5RACTU",
+      "LCSC Part #": "C2167688"
+    },
+    "C506": {
+      "Footprint": "RevB:KEMET_C1210_10u50V",
+      "MPN": "C1210C106K5RACTU",
+      "LCSC Part #": "C2167688"
+    },
+    "R507": {
+      "Footprint": "Rev1:HoRS2512_2W",
+      "MPN": "HoRS2512-2W-470mR-1%",
+      "LCSC Part #": "C2912772"
+    },
+    "Y1001": {
+      "Footprint": "Rev1:Abracon_ABM8AIG_3225",
+      "MPN": "ABM8AIG-20.000MHZ-2Z-T",
+      "LCSC Part #": "C1987105"
+    },
+    "C1107": {
+      "Footprint": "Rev1:TDK_C3216",
+      "MPN": "C3216X7R2E104KT0L0U",
+      "LCSC Part #": "C76671"
+    },
+    "C1108": {
+      "Footprint": "Rev1:TDK_C3216",
+      "MPN": "C3216X7R2E104KT0L0U",
+      "LCSC Part #": "C76671"
+    },
+    "D1101": {
+      "Footprint": "Rev1:Bourns_SMCJ_Q",
+      "MPN": "SMCJ24CAQ-13-F",
+      "LCSC Part #": "C1975850"
+    },
+    "R1211": {
+      "Footprint": "Rev1:Vishay_PHPA1206",
+      "MPN": "PHPA1206E1002BST1",
+      "LCSC Part #": "C4080919"
+    },
+    "R1217": {
+      "Footprint": "Rev1:Vishay_PHPA1206",
+      "MPN": null,
+      "LCSC Part #": null
+    }
+  },
+  "off_center_track_ends": [
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "via_xy_film_mm": [
+        71.0,
+        -7.5
+      ],
+      "track_uuid": "489aac9d-2199-5f39-8366-e4a1aaa1d58e",
+      "via_uuid": "84ed6f0f-5ac2-5d03-9052-bb5cc4e4fefb",
+      "nearest_endpoint_offset_mm": 0.09999999999999964,
+      "plated_drill_mm": 0.3,
+      "copper_overlap_outside_drill_mm2": 0.08075094905430932
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "via_xy_film_mm": [
+        79.719766,
+        -21.275
+      ],
+      "track_uuid": "b77e0463-9674-4f04-953d-411cd6a6feae",
+      "via_uuid": "14164b14-4235-54f1-8db8-d45c2850566b",
+      "nearest_endpoint_offset_mm": 0.2263883856473211,
+      "plated_drill_mm": 0.2,
+      "copper_overlap_outside_drill_mm2": 0.05268166646266562
+    },
+    {
+      "net": "CAN2_TXD",
+      "layer": "B.Cu",
+      "via_xy_film_mm": [
+        36.4169,
+        -64.6009
+      ],
+      "track_uuid": "484ff993-ed2e-4a91-bb7a-965c8a12d098",
+      "via_uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78",
+      "nearest_endpoint_offset_mm": 9.999999974752427e-07,
+      "plated_drill_mm": 0.3,
+      "copper_overlap_outside_drill_mm2": 0.011613216291886134
+    },
+    {
+      "net": "CAN2_TXD",
+      "layer": "B.Cu",
+      "via_xy_film_mm": [
+        36.4169,
+        -64.6009
+      ],
+      "track_uuid": "e0e2546c-bcb5-40f0-8529-acbb1e702070",
+      "via_uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78",
+      "nearest_endpoint_offset_mm": 0.1175218541421133,
+      "plated_drill_mm": 0.3,
+      "copper_overlap_outside_drill_mm2": 0.03511706411373546
+    },
+    {
+      "net": "CAN2_TXD",
+      "layer": "In2.Cu",
+      "via_xy_film_mm": [
+        36.4169,
+        -64.6009
+      ],
+      "track_uuid": "b07cc3fb-fa30-40fa-a123-4a214a7d0b7a",
+      "via_uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78",
+      "nearest_endpoint_offset_mm": 9.999999974752427e-07,
+      "plated_drill_mm": 0.3,
+      "copper_overlap_outside_drill_mm2": 0.031268961637882946
+    },
+    {
+      "net": "DISPLAY_EFUSE_RTN",
+      "layer": "F.Cu",
+      "via_xy_film_mm": [
+        27.14,
+        -66.459999
+      ],
+      "track_uuid": "4df54fb5-fc81-4093-8e5f-d1d11d37542d",
+      "via_uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7",
+      "nearest_endpoint_offset_mm": 0.09276963404584394,
+      "plated_drill_mm": 0.2,
+      "copper_overlap_outside_drill_mm2": 0.052733535807142816
+    },
+    {
+      "net": "DISPLAY_EFUSE_RTN",
+      "layer": "F.Cu",
+      "via_xy_film_mm": [
+        27.14,
+        -66.459999
+      ],
+      "track_uuid": "61b72406-3a52-4dd4-aa64-35a4cfaf0e03",
+      "via_uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7",
+      "nearest_endpoint_offset_mm": 0.09276963404584394,
+      "plated_drill_mm": 0.2,
+      "copper_overlap_outside_drill_mm2": 0.048953413486028184
+    }
+  ],
+  "sha256": {
+    "GR86_Rev1.kicad_pcb": "a9255b765a78db42dfbda281fd0dc346c1ec8835041a4a8b2c4f27ebfa2ab28b",
+    "GR86_Rev1-PTH.drl": "357887b8a747193320b2999ddc9c4d7b7d35a43e4c24c06657a8d2555577e9b0",
+    "by-designator.csv": "6a0c6162354be519ef9626d8b74cb4b95cadbcc0a082c68ad12843c15cbc2f45",
+    "drc.json": "33b487541252217682eb2c27ad1b8dad27215a682d5afa1360c2b3419f4733b2",
+    "erc.json": "d3d6b75ffbe89d23e99a29132711e5cef8325864ebd53f5a7f8ce9e8913f495c",
+    "GR86_Rev1-F_Cu.gtl": "1c07571adbdf0048f9f16a499dc4d677dcbadf9176160abe30ac2671bffa85d7",
+    "GR86_Rev1-B_Cu.gbl": "afe6232ea50293afcfb53fcd870f6696d2d10089f9bbcf179d590a3a835840b5",
+    "GR86_Rev1-In2_Cu.g2": "c39ef636faea6b50f3ae06ba1cc97a99639c325f7ae3037ff3911c21158d50d3"
+  }
+}

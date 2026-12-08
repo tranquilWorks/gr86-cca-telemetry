@@ -1,0 +1,854 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T16:27:17",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [
+        {
+            "description": "Rev1:HoRS2512_2W doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R110",
+                    "pos": {
+                        "x": 31.56,
+                        "y": 16.399999
+                    },
+                    "uuid": "0ec4334d-58f8-517f-9a50-38aa59b91098"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:ROHM_PMDTM doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Footprint D121",
+                    "pos": {
+                        "x": 47.25,
+                        "y": 26.1
+                    },
+                    "uuid": "4f193ca2-0ee5-5179-83a2-b87f0ef4c263"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Bourns_SRP1265A doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L121",
+                    "pos": {
+                        "x": 60.34,
+                        "y": 29.23
+                    },
+                    "uuid": "dd96e8c1-9284-5b82-9e58-3fce7ba1a8e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_C152 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C152",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 13.975
+                    },
+                    "uuid": "cb2ebaeb-5a7b-5248-a000-9971392dd4fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_C154 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C154",
+                    "pos": {
+                        "x": 30.3,
+                        "y": 15.2
+                    },
+                    "uuid": "b78155f5-4a19-5d64-8257-0f0a675298d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_C159 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C159",
+                    "pos": {
+                        "x": 44.3,
+                        "y": 0.7
+                    },
+                    "uuid": "17a39446-51d8-53a9-b116-9b4e3e0b96d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_C161 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C161",
+                    "pos": {
+                        "x": 40.6,
+                        "y": 4.5
+                    },
+                    "uuid": "7f2d0a12-eb1e-5cf3-8374-b1e5ae796db7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Polymer_7343_24mmTerminal doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C162",
+                    "pos": {
+                        "x": 49.0,
+                        "y": -5.0
+                    },
+                    "uuid": "766ee413-c5ef-51e8-84a3-6cd7f6cc8b1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_C165 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C165",
+                    "pos": {
+                        "x": 27.0,
+                        "y": -0.5
+                    },
+                    "uuid": "edd51990-3d8b-5da9-aaca-912f53b24a1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_C166 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C166",
+                    "pos": {
+                        "x": 86.0,
+                        "y": -3.0
+                    },
+                    "uuid": "51dc8a90-e38a-5dfd-9a73-71ff0f176883"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_C167 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C167",
+                    "pos": {
+                        "x": 78.5,
+                        "y": -0.4
+                    },
+                    "uuid": "1537bcc8-87e6-5cae-94c0-6261905abf0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Polymer_7343_24mmTerminal doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C206",
+                    "pos": {
+                        "x": 82.0,
+                        "y": -4.0
+                    },
+                    "uuid": "c951ec51-0d27-525f-87f8-8f0b629a81dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R151 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R151",
+                    "pos": {
+                        "x": 38.6,
+                        "y": 1.7
+                    },
+                    "uuid": "500f0996-338f-538f-8d6e-8d4762d76714"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:WSLP0603_MANUFACTURER_R153 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R153",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 21.0
+                    },
+                    "uuid": "45e05beb-c560-51dd-b743-a698234fd648"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R155 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R155",
+                    "pos": {
+                        "x": 44.0,
+                        "y": 10.8
+                    },
+                    "uuid": "480c7ee7-3d7d-57ab-a2b2-dcd9d1ab783d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:HoRS2512_1W doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R158",
+                    "pos": {
+                        "x": 82.7,
+                        "y": -4.0
+                    },
+                    "uuid": "41ed342c-0af0-59b1-9e4e-6eaa4644d1c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R159 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R159",
+                    "pos": {
+                        "x": 46.0,
+                        "y": -1.5
+                    },
+                    "uuid": "a7310fea-c6d1-59b9-8110-873622994d00"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R160 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R160",
+                    "pos": {
+                        "x": 27.0,
+                        "y": -7.5
+                    },
+                    "uuid": "a1aa8a20-1730-51bb-9438-5ef3bb9e1073"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R161 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R161",
+                    "pos": {
+                        "x": 30.5,
+                        "y": -7.5
+                    },
+                    "uuid": "faa55279-3ee6-56f0-92f3-243959e99148"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R162 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R162",
+                    "pos": {
+                        "x": 27.0,
+                        "y": -4.0
+                    },
+                    "uuid": "045fee61-9d5a-5446-8ddd-3f6f200a15c6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R163 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R163",
+                    "pos": {
+                        "x": 30.5,
+                        "y": -4.0
+                    },
+                    "uuid": "48e5e6b5-edff-51b6-bbf3-3f034c4ef659"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R164 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R164",
+                    "pos": {
+                        "x": 48.0,
+                        "y": 48.2
+                    },
+                    "uuid": "ad783a16-9900-572a-8421-143883cb08fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Bourns_CRM2512 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R165",
+                    "pos": {
+                        "x": 39.58,
+                        "y": 44.0
+                    },
+                    "uuid": "0aaf35ec-f5b8-5fb7-8aa4-2f7fd3079698"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R166 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R166",
+                    "pos": {
+                        "x": 35.0,
+                        "y": -7.5
+                    },
+                    "uuid": "5b4bf498-d091-509a-8b1b-eae3ac1e4b44"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R167 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R167",
+                    "pos": {
+                        "x": 39.0,
+                        "y": -7.5
+                    },
+                    "uuid": "0991eb35-03c0-5013-bd5e-425b5a9b2288"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R168 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R168",
+                    "pos": {
+                        "x": 86.35,
+                        "y": 2.0
+                    },
+                    "uuid": "0be06b29-d33b-5ef9-98bb-071577d035cc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R169 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R169",
+                    "pos": {
+                        "x": 79.8,
+                        "y": 1.7
+                    },
+                    "uuid": "2501389c-977f-52fc-8029-672200e69de4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_PROCUREMENT_R170 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R170",
+                    "pos": {
+                        "x": 83.2,
+                        "y": 1.7
+                    },
+                    "uuid": "68c71947-6e25-51ff-b12f-11d210e43343"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_TP154 doesn't match symbol's footprint filters (Pin* Test*)",
+            "items": [
+                {
+                    "description": "Footprint TP154",
+                    "pos": {
+                        "x": 33.0,
+                        "y": -1.0
+                    },
+                    "uuid": "61382bfc-177a-535a-b6ef-6cc3ddb32d57"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:I32_FINISHED_R204 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R204",
+                    "pos": {
+                        "x": 75.6,
+                        "y": 6.9
+                    },
+                    "uuid": "0cab1312-a596-5b63-a5f0-4de83929d303"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:Wurth_61300211121_1x02 doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J202",
+                    "pos": {
+                        "x": 6.0,
+                        "y": 38.5
+                    },
+                    "uuid": "4fbe86a9-05e0-5fe7-9bd8-20f76666db7e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:Wurth_61300211121_1x02 doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J203",
+                    "pos": {
+                        "x": 13.0,
+                        "y": 38.5
+                    },
+                    "uuid": "701d17a9-8f60-5663-8b38-e39f2a243f38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:TI_DPY0002A_TPD1E05U06_SMDMask doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Footprint D402",
+                    "pos": {
+                        "x": 63.6,
+                        "y": 12.3
+                    },
+                    "uuid": "2d08b973-07fe-49c2-ae93-128232e56286"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:Hirose_UFL_R_SMT_1_80_RevB doesn't match symbol's footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*)",
+            "items": [
+                {
+                    "description": "Footprint J401",
+                    "pos": {
+                        "x": 65.3,
+                        "y": 8.8
+                    },
+                    "uuid": "b9bb2269-c06d-5f1f-921a-c627f779a81b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Fenghua_FHW0603UC doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+            "items": [
+                {
+                    "description": "Footprint L406",
+                    "pos": {
+                        "x": 65.3,
+                        "y": 13.0
+                    },
+                    "uuid": "89e22158-c148-5dc6-a6f2-56ca0c17b08c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:KEMET_C1210_10u50V doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C504",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 24.25
+                    },
+                    "uuid": "623033a5-9484-445c-81c2-6690282d0910"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:KEMET_C1210_10u50V doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C505",
+                    "pos": {
+                        "x": 21.25,
+                        "y": 20.0
+                    },
+                    "uuid": "d08fa907-56c4-42a1-a556-a1d93132fab6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "RevB:KEMET_C1210_10u50V doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C506",
+                    "pos": {
+                        "x": 16.25,
+                        "y": 21.25
+                    },
+                    "uuid": "20a1e3aa-dec1-41ec-8bf6-deeca2244576"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:HoRS2512_2W doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R507",
+                    "pos": {
+                        "x": 17.5,
+                        "y": 15.6
+                    },
+                    "uuid": "b29ffaad-7261-4d50-a68f-a0b91fdf68b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Abracon_ABM8AIG_3225 doesn't match symbol's footprint filters (Crystal*)",
+            "items": [
+                {
+                    "description": "Footprint Y1001",
+                    "pos": {
+                        "x": 41.0,
+                        "y": 66.3
+                    },
+                    "uuid": "101f0fa8-1741-4540-90b2-cb494611fd3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:TDK_C3216 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C1107",
+                    "pos": {
+                        "x": -20.0,
+                        "y": 34.0
+                    },
+                    "uuid": "1608f8f6-3007-4f02-b3c0-5da3f640df27"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:TDK_C3216 doesn't match symbol's footprint filters (C_*)",
+            "items": [
+                {
+                    "description": "Footprint C1108",
+                    "pos": {
+                        "x": -20.0,
+                        "y": 39.7
+                    },
+                    "uuid": "fcf9efaa-34a9-4b38-978e-89ca601ad407"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Bourns_SMCJ_Q doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+            "items": [
+                {
+                    "description": "Footprint D1101",
+                    "pos": {
+                        "x": 26.9,
+                        "y": 54.95
+                    },
+                    "uuid": "a41d86f3-cdd6-4277-b4c3-899dc0ad7638"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Vishay_PHPA1206 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R1211",
+                    "pos": {
+                        "x": 9.75,
+                        "y": 65.75
+                    },
+                    "uuid": "c873b76c-4785-4539-8943-9fbb48f52867"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Rev1:Vishay_PHPA1206 doesn't match symbol's footprint filters (R_*)",
+            "items": [
+                {
+                    "description": "Footprint R1217",
+                    "pos": {
+                        "x": 4.25,
+                        "y": 65.75
+                    },
+                    "uuid": "7f1faeac-7b7b-415b-b1d3-3e429b9c915a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "GR86_Rev1.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.9650 mm",
+                    "pos": {
+                        "x": 71.0,
+                        "y": 6.635
+                    },
+                    "uuid": "489aac9d-2199-5f39-8366-e4a1aaa1d58e"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 71.0,
+                        "y": 7.5
+                    },
+                    "uuid": "84ed6f0f-5ac2-5d03-9052-bb5cc4e4fefb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.7000 mm",
+                    "pos": {
+                        "x": 79.7448,
+                        "y": 21.5
+                    },
+                    "uuid": "b77e0463-9674-4f04-953d-411cd6a6feae"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.719766,
+                        "y": 21.275
+                    },
+                    "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [CAN2_TXD] on B.Cu, length 0.1175 mm",
+                    "pos": {
+                        "x": 36.5,
+                        "y": 64.517799
+                    },
+                    "uuid": "484ff993-ed2e-4a91-bb7a-965c8a12d098"
+                },
+                {
+                    "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.4169,
+                        "y": 64.6009
+                    },
+                    "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [CAN2_TXD] on B.Cu, length 0.3338 mm",
+                    "pos": {
+                        "x": 36.5,
+                        "y": 64.183999
+                    },
+                    "uuid": "e0e2546c-bcb5-40f0-8529-acbb1e702070"
+                },
+                {
+                    "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.4169,
+                        "y": 64.6009
+                    },
+                    "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [CAN2_TXD] on In2.Cu, length 0.8498 mm",
+                    "pos": {
+                        "x": 36.4169,
+                        "y": 64.600899
+                    },
+                    "uuid": "b07cc3fb-fa30-40fa-a123-4a214a7d0b7a"
+                },
+                {
+                    "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.4169,
+                        "y": 64.6009
+                    },
+                    "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.4875 mm",
+                    "pos": {
+                        "x": 27.05,
+                        "y": 65.95
+                    },
+                    "uuid": "4df54fb5-fc81-4093-8e5f-d1d11d37542d"
+                },
+                {
+                    "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.14,
+                        "y": 66.459999
+                    },
+                    "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "items": [
+                {
+                    "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.4773 mm",
+                    "pos": {
+                        "x": 27.05,
+                        "y": 66.4375
+                    },
+                    "uuid": "61b72406-3a52-4dd4-aa64-35a4cfaf0e03"
+                },
+                {
+                    "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.14,
+                        "y": 66.459999
+                    },
+                    "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_not_centered_on_via"
+        }
+    ]
+}

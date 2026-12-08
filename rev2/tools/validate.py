@@ -43,6 +43,7 @@ trim = "/Power_3V3/FB_SERIES_TRIM"
 expected = {("R156", "2"): ("GND", trim), ("R180", "1"): (None, trim),
             ("R180", "2"): (None, "GND"), ("U301", "9"): ("GND", None),
             ("U1002", "9"): ("GND", None)}
+expected.update({("D121","1"): (None,"5V_SW"), ("D121","2"): (None,"GND")})
 delta = {k: (h3.get(k), native.get(k)) for k in h3.keys() | native.keys() if h3.get(k) != native.get(k)}
 require(delta == expected, f"Unexpected hardware-to-firmware wiring changes {delta}")
 drc = report("DRC.json")
@@ -75,10 +76,11 @@ for ref in flat:
     require(fields.get("ProcurementRoute") != "LOCAL_INSTALL", f"{ref} is factory fitted")
 bom = [(ref, row["LCSC Part #"]) for row in rows("manufacturing/BOM.csv") for ref in row["Designator"].split(",")]
 catalog = [(ref, row["code"]) for row in report("JLC-catalog.json") for ref in row["references"]]
-require(len(placements) == len(flat) == len(bom) == 300, "Factory population")
+require(len(placements) == len(flat) == len(bom) == 301, "Factory population")
 require({r["Designator"] for r in placements} == set(flat), "Positions and factory scope")
 require(sorted(bom) == sorted(catalog) == sorted((ref,r["LCSC Part #"]) for ref,r in flat.items()), "Factory BOM and supplier codes")
-for ref, mpn in {"U151":"LM63625DQPWPRQ1", "L151":"XGL6030-682MEC", "L121":"MSS1278-473MLD",
+for ref, mpn in {"U151":"LM63625DQPWPRQ1", "L151":"XGL6030-682MEC", "L121":"SRP1265A-470M", "D121":"RB088LAM150TFTR", "U121":"LM5013QDDARQ1",
+                 "R121":"RT0603BRD0714K7L", "R124":"CRCW060322K0FKEA",
                  "L406":"FHW0603UC1N6KST", "R158":"HoRS2512-1W-300mR-1%",
                  "R110":"HoRS2512-2W-470mR-1%", "R507":"HoRS2512-2W-470mR-1%"}.items():
     require(flat[ref]["MPN"] == mpn, "Unexpected sourced part at " + ref)

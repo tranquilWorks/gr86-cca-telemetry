@@ -2,10 +2,10 @@
   "target_mm": 0.2,
   "numerical_band_mm": 0.0001,
   "sha256": {
-    "GR86_Rev1-F_Cu.gtl": "5f18b1b65ffcab9b26930ad5db2bd18919b03408cfdae1cea23b01606a4ac939",
-    "GR86_Rev1-F_Mask.gts": "0c6b6382108a92efd20ab50586032c0d2c373778181422330288c445aff40e58",
-    "GR86_Rev1-B_Cu.gbl": "ac01569c628d75ac33ed33bfdc755fd9aba6f1aa7b7d02d0c55d2b64c09496c6",
-    "GR86_Rev1-B_Mask.gbs": "6cf50185dc070fb63614aace95c92a513631f27aede87a40c721c62973c9d6c2"
+    "GR86_Rev1-F_Cu.gtl": "1c07571adbdf0048f9f16a499dc4d677dcbadf9176160abe30ac2671bffa85d7",
+    "GR86_Rev1-F_Mask.gts": "ba9ce75448a15d438fa707590ba8a5b9ddd62deb11991a0a51f5878add193eab",
+    "GR86_Rev1-B_Cu.gbl": "afe6232ea50293afcfb53fcd870f6696d2d10089f9bbcf179d590a3a835840b5",
+    "GR86_Rev1-B_Mask.gbs": "ac35daead5c5eac25fc024f456ea5b75547d78cf32a05b0868f5c01504c64e7f"
   },
   "sides": {
     "Top": {
@@ -152,8 +152,8 @@
       "pad_spacings_at_limit": 24
     },
     "Bot": {
-      "openings": 598,
-      "tagged_pad_shapes": 581,
+      "openings": 600,
+      "tagged_pad_shapes": 583,
       "shared_openings": [
         {
           "pads": [

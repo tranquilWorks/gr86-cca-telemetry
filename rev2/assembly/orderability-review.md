@@ -1,5 +1,7 @@
 # ASC-R2 orderability review · 8 December 2026
 
+Historical ASC-R2 research. The [ASC-R2B layout and current stock evaluation](../production/layout-review.md) identifies the issued configuration.
+
 **Send for an engineering quote. Hold the assembly purchase.** Keep the routed design for the pilot while JLC quotes the two automotive LM5164-Q1 reel codes at U121. This is the one position where a repeatable traceable supply problem could justify rerouting the board. The exact display protection MOSFET is available at Mouser. The two passive shortages have exact distributor paths. Changing the processor, GNSS or connectors would add work without resolving the 5 V regulator shortage.
 
 ## What it takes to build two or five

@@ -1,4 +1,4 @@
-"""Verify the ASC-R2 25-board quote BOM and optionally build its supplier packet."""
+"""Verify the ASC-R2B 25-board quote BOM and optionally build its supplier packet."""
 import argparse
 import csv
 from collections import Counter
@@ -28,18 +28,21 @@ SUPPLIER_FILES = (
     "drawings/enclosure-fit.pdf",
     "drawings/mated-fit.pdf",
     "verification/first-article.csv",
+    "drawings/copper.pdf",
+    "drawings/mask-and-paste.pdf",
+    "drawings/board-and-power-envelopes.step",
 )
 
 # SHA-256 of the sorted path and content hashes of issued CAD and quote inputs.
 # A change in geometry, assembly, inspection inputs or variant needs engineering review.
-ISSUED_INPUTS = "16b5156dc8615064398ec09eef18b3805c78670b862136dba4590116e4de8e97"
+ISSUED_INPUTS = "057bbb09575cbab2f5c6248b3759c496b0249ed6274bfed58d8f5b173808c6bb"
 
 
 def read_inputs():
-    paths = {VARIANT, FACTORY_BOM, "manufacturing/by-designator.csv", *SUPPLIER_FILES}
+    paths = {ORDER, VARIANT, FACTORY_BOM, "manufacturing/by-designator.csv", *SUPPLIER_FILES}
     for path in (ROOT / "cad").rglob("*"):
         if path.suffix in (".kicad_sch", ".kicad_pcb", ".kicad_pro", ".kicad_dru",
-                           ".kicad_mod", ".kicad_sym") or path.name in ("fp-lib-table", "sym-lib-table"):
+                           ".kicad_mod", ".kicad_sym", ".step") or path.name in ("fp-lib-table", "sym-lib-table"):
             paths.add(path.relative_to(ROOT).as_posix())
     data = {name: (ROOT / name).read_bytes() for name in sorted(paths)}
     signature = sha256()
@@ -63,12 +66,12 @@ def make_bom(data):
                 raise ValueError(f"Duplicate native BOM designator {ref}")
             flat[ref] = dict(row, Designator=ref)
     by_ref = rows(data["manufacturing/by-designator.csv"])
-    if len(by_ref) != 300 or flat != {row["Designator"]: row for row in by_ref} or len(flat) != 300:
-        raise ValueError("The grouped BOM and 300 individually exported positions disagree")
+    if len(by_ref) != 301 or flat != {row["Designator"]: row for row in by_ref} or len(flat) != 301:
+        raise ValueError("The grouped BOM and 301 individually exported positions disagree")
     cpl = rows(data[CPL])
     if (Counter(r["Designator"] for r in cpl) != Counter(flat.keys()) or
-            Counter(r["Layer"] for r in cpl) != {"Top": 128, "Bottom": 172}):
-        raise ValueError("The placement file disagrees with the 300-position factory population")
+            Counter(r["Layer"] for r in cpl) != {"Top": 128, "Bottom": 173}):
+        raise ValueError("The placement file disagrees with the 301-position factory population")
     if rows(data[OWNER]) != [{"Designator": "U401", "MPN": "PA1616D"}] or "U401" in flat:
         raise ValueError("Expected only U401 PA1616D for owner installation")
     tht = {"F1", "J701", "J702", "J703", "J704", "J705", "J706", "J202", "J203"}
@@ -80,22 +83,15 @@ def make_bom(data):
     if actual_tht != tht or not tht <= flat.keys():
         raise ValueError("Expected the nine native factory through-hole headers")
     variant = rows(data[VARIANT])
-    if Counter(r["Designator"] for r in variant) != {"U101": 1, "U202": 1}:
-        raise ValueError("Expected exactly the U101 and U202 substitutions")
-    grouped = {r["Designator"]: r for r in native}
+    if Counter(r["Designator"] for r in variant) != dict.fromkeys(("U101","U202","U121","L121","D121","R121","R124","C126"), 1):
+        raise ValueError("Expected the eight selected engineering changes")
     for change in variant:
         ref = change["Designator"]
-        part = grouped.get(ref)  # Both approved positions must have their own BOM row.
-        if part is None or (part["MPN"], part["LCSC Part #"], part["Footprint"]) != (
-                change["Native MPN"], change["Native LCSC"], change["Footprint"]):
-            raise ValueError(f"{ref} differs from the reviewed native part or footprint")
-        part.update({"MPN": change["Quote MPN"], "LCSC Part #": change["Quote LCSC"],
-                     "Comment": change["Quote comment"]})
-    buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, native[0].keys(), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(native)
-    return buffer.getvalue().encode("utf-8")
+        part = flat[ref]
+        if (part["MPN"], part["LCSC Part #"], part["Footprint"], part["Comment"]) != (
+                change["Quote MPN"], change["Quote LCSC"], change["Footprint"], change["Quote comment"]):
+            raise ValueError(f"{ref} differs from the selected production BOM")
+    return data[FACTORY_BOM]
 
 
 def write_packet(path, files):
@@ -131,7 +127,7 @@ def main():
             pending.replace(bom_path)
     if bom_path.read_bytes() != bom:
         raise ValueError("Quote BOM does not match the variant. Inspect it, then regenerate with --write-bom.")
-    print("Verified 300 factory positions per board, nine through-hole headers and owner-fitted U401.")
+    print("Verified 301 factory positions per board, nine through-hole headers and owner-fitted U401.")
     if args.zip:
         order = (ROOT / ORDER).read_bytes()
         if not order.strip():

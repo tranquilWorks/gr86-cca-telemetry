@@ -1,4 +1,4 @@
-"""Calculate ideal CCM ripple for the ASC-R2 protected 3.3 V supply."""
+"""Calculate ideal CCM ripple for the ASC-R2B protected 3.3 V supply."""
 import csv
 import itertools
 import sys

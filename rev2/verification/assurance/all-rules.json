@@ -1,0 +1,34 @@
+{
+  "kicad": "10.0.6",
+  "project_sha256_after_severity_changes": "4b1d7e746c5c99b1775fb14bcd8f14839e9043d20e5341187c8268552ce58dff",
+  "erc": {
+    "enabled": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "ignored": [],
+    "exit_code": 5,
+    "counts": {
+      "footprint_filter": 45
+    }
+  },
+  "drc": {
+    "enabled": [
+      "missing_courtyard",
+      "track_not_centered_on_via",
+      "tuning_profile_track_geometries",
+      "footprint_filters_mismatch",
+      "pth_inside_courtyard",
+      "npth_inside_courtyard",
+      "footprint_type_mismatch"
+    ],
+    "ignored": [],
+    "exit_code": 5,
+    "counts": {
+      "footprint_filters_mismatch": 45,
+      "track_not_centered_on_via": 7
+    }
+  }
+}

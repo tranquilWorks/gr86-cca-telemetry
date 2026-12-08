@@ -1,5 +1,7 @@
 # Stock and circuit decisions
 
+Historical ASC-R2 research. The [ASC-R2B layout and current stock evaluation](../production/layout-review.md) identifies the issued configuration.
+
 The pilot uses five boards for sizing. Each source row links to the exact JLC part and records the retrieval time, manufacturer model and page digest. Public stock and public presale count are separate. A live match requires the placement quantity plus the supplier's feeder allowance. See [all 127 part codes](stock-five.csv) and [native substitutions](substitutions.csv).
 
 | Designators | Native selection and engineering consequence |
