@@ -63,6 +63,11 @@ catalog = [(ref, row["code"]) for row in report("JLC-catalog.json") for ref in r
 require(len(placements) == len(flat) == len(bom) == 300, "Factory population")
 require({r["Designator"] for r in placements} == set(flat), "Positions and factory scope")
 require(sorted(bom) == sorted(catalog) == sorted((ref,r["LCSC Part #"]) for ref,r in flat.items()), "Factory BOM and supplier codes")
+for ref, mpn in {"U151":"LM63625DQPWPRQ1", "L151":"XGL6030-682MEC", "L121":"MSS1278-473MLD",
+                 "L406":"FHW0603UC1N6KST", "R158":"HoRS2512-1W-300mR-1%",
+                 "R110":"HoRS2512-2W-470mR-1%", "R507":"HoRS2512-2W-470mR-1%"}.items():
+    require(flat[ref]["MPN"] == mpn, "Unexpected sourced part at " + ref)
+require(native[("L151","1")] == "3V3_SW" and native[("L151","2")] == "3V3_SOURCE", "Buck winding datum")
 require(flat["U201"]["MPN"] == "ESP32-S3-WROOM-1-N8R2", "Module variant")
 require(rows("manufacturing/owner-install.csv") == [{"Designator": "U401", "MPN": "PA1616D"}], "Owner population")
 require(all(k in flat for k in ("F1","F101","F1101",*(f"J70{i}" for i in range(1,7)))), "THT and fuse placement")

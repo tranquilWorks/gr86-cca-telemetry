@@ -33,7 +33,7 @@ edge = points(outline.Outline(0))
 xlo, xhi = min(x for x,y in edge), max(x for x,y in edge)
 ylo = min(y for x,y in edge)
 doc = pdf.open()
-focus = ["U201","J801","J1201","U1101","Q1102","U1001","U1301","U301","U1002","U151","F101","F1101","F1","J701","J705","J706","C162","C206"]
+focus = ["U201","J801","J1201","U1101","Q1102","U1001","U1301","U301","U1002","U151","L151","F101","F1101","F1","J701","J705","J706","C162","C206"]
 for side in ("Top","Bottom"):
     flip = -1 if side=="Bottom" else 1
     def transform(x,y):

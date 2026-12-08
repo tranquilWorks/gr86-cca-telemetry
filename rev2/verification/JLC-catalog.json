@@ -205,6 +205,24 @@
     "retrieved_utc": "2026-12-08T13:14:05.789753+00:00"
   },
   {
+    "code": "C1849527",
+    "url": "https://jlcpcb.com/partdetail/C1849527",
+    "references": [
+      "U151"
+    ],
+    "bom_mpn": [
+      "LM63625DQPWPRQ1"
+    ],
+    "per_board": 1,
+    "mpn": "LM63625DQPWPRQ1",
+    "brand": "Texas Instruments",
+    "overseas_stock": 1243,
+    "presale": 1243,
+    "initial_price_usd": 11.2868,
+    "page_sha256": "b91cb831c09e5cf75a6edd76759f950867b29e4d585a1c69a03f64a428606b1c",
+    "retrieved_utc": "2026-12-08T13:23:24.148032+00:00"
+  },
+  {
     "code": "C190124",
     "url": "https://jlcpcb.com/partdetail/C190124",
     "references": [
@@ -390,24 +408,6 @@
     "initial_price_usd": 15.5359,
     "page_sha256": "deb9367d3943762fb8777afcf426870fa06a2451a6eb5e50eea3bed4a3b5274c",
     "retrieved_utc": "2026-12-08T13:14:08.041790+00:00"
-  },
-  {
-    "code": "C2076134",
-    "url": "https://jlcpcb.com/partdetail/C2076134",
-    "references": [
-      "R158"
-    ],
-    "bom_mpn": [
-      "WSL2512R3000FEA"
-    ],
-    "per_board": 1,
-    "mpn": "WSL2512R3000FEA",
-    "brand": "Vishay Intertech",
-    "overseas_stock": 0,
-    "presale": 0,
-    "initial_price_usd": 0.2666,
-    "page_sha256": "5a1d56cd391f40d1ae2a979b3958b08b05b64c46355cc964752f8a957f7289e4",
-    "retrieved_utc": "2026-12-08T13:14:08.649800+00:00"
   },
   {
     "code": "C2079063",
@@ -651,24 +651,6 @@
     "retrieved_utc": "2026-12-08T13:14:13.229875+00:00"
   },
   {
-    "code": "C2867799",
-    "url": "https://jlcpcb.com/partdetail/C2867799",
-    "references": [
-      "U151"
-    ],
-    "bom_mpn": [
-      "LM63615DQPWPRQ1"
-    ],
-    "per_board": 1,
-    "mpn": "LM63615DQPWPRQ1",
-    "brand": "Texas Instruments",
-    "overseas_stock": 0,
-    "presale": 0,
-    "initial_price_usd": 8.1511,
-    "page_sha256": "c6e45096de0c29361f093571a8c409a474bb5a75ee0e808aff9d78559de364c7",
-    "retrieved_utc": "2026-12-08T13:14:13.245875+00:00"
-  },
-  {
     "code": "C2879865",
     "url": "https://jlcpcb.com/partdetail/C2879865",
     "references": [
@@ -686,6 +668,43 @@
     "initial_price_usd": 5.3135,
     "page_sha256": "3b24bb8f9fea07e0c9d7016b70c1bd8b50fa09afdd060f6d81cc15bd70e1b3ec",
     "retrieved_utc": "2026-12-08T13:14:30.958166+00:00"
+  },
+  {
+    "code": "C2904492",
+    "url": "https://jlcpcb.com/partdetail/C2904492",
+    "references": [
+      "R158"
+    ],
+    "bom_mpn": [
+      "HoRS2512-1W-300mR-1%"
+    ],
+    "per_board": 1,
+    "mpn": "HoRS2512-1W-300mR-1%",
+    "brand": "Milliohm",
+    "overseas_stock": 249,
+    "presale": 244,
+    "initial_price_usd": 0.0937,
+    "page_sha256": "052b154a79fe8ad93332e35924162f3fd84bcad6faa8c08a8b1a619d9c56dec2",
+    "retrieved_utc": "2026-12-08T14:10:33.994769+00:00"
+  },
+  {
+    "code": "C2912772",
+    "url": "https://jlcpcb.com/partdetail/C2912772",
+    "references": [
+      "R110",
+      "R507"
+    ],
+    "bom_mpn": [
+      "HoRS2512-2W-470mR-1%"
+    ],
+    "per_board": 2,
+    "mpn": "HoRS2512-2W-470mR-1%",
+    "brand": "Milliohm",
+    "overseas_stock": 18817,
+    "presale": 18749,
+    "initial_price_usd": 0.0965,
+    "page_sha256": "9a362560e6c89e60115e8c682eb6bada7413f1d6fc8a3c9ca015e2378df90f29",
+    "retrieved_utc": "2026-12-08T13:23:36.732282+00:00"
   },
   {
     "code": "C2913204",
@@ -777,6 +796,24 @@
     "initial_price_usd": 1.0218,
     "page_sha256": "6daefb23e616587cfdc2b97a941678accf260281eef2b05aaf016934eb6157dd",
     "retrieved_utc": "2026-12-08T13:14:14.037888+00:00"
+  },
+  {
+    "code": "C317978",
+    "url": "https://jlcpcb.com/partdetail/C317978",
+    "references": [
+      "L406"
+    ],
+    "bom_mpn": [
+      "FHW0603UC1N6KST"
+    ],
+    "per_board": 1,
+    "mpn": "FHW0603UC1N6KST",
+    "brand": "FH (Guangdong Fenghua Advanced Tech)",
+    "overseas_stock": 1411,
+    "presale": 1378,
+    "initial_price_usd": 0.0426,
+    "page_sha256": "46f84c8ce12119147ae58e6ac2cb947e44d10e960e558a1a3b36b364ded98d20",
+    "retrieved_utc": "2026-12-08T14:13:07.370167+00:00"
   },
   {
     "code": "C338047",
@@ -915,22 +952,22 @@
     "retrieved_utc": "2026-12-08T13:33:18.772304+00:00"
   },
   {
-    "code": "C3911485",
-    "url": "https://jlcpcb.com/partdetail/C3911485",
+    "code": "C3911557",
+    "url": "https://jlcpcb.com/partdetail/C3911557",
     "references": [
       "L151"
     ],
     "bom_mpn": [
-      "XGL5030-153MEC"
+      "XGL6030-682MEC"
     ],
     "per_board": 1,
-    "mpn": "XGL5030-153MEC",
+    "mpn": "XGL6030-682MEC",
     "brand": "Coilcraft",
-    "overseas_stock": 0,
-    "presale": 0,
-    "initial_price_usd": 5.51,
-    "page_sha256": "941ec91339159dd8fd43a31a2ad3b92cd924398a1e0905741b131b26fc572881",
-    "retrieved_utc": "2026-12-08T13:14:16.277925+00:00"
+    "overseas_stock": 237,
+    "presale": 236,
+    "initial_price_usd": 6.0716,
+    "page_sha256": "c2da2a91adbee21188385adba0e1b429b7a4f82f13f95a1197fb8110c811c4c4",
+    "retrieved_utc": "2026-12-08T14:17:23.719416+00:00"
   },
   {
     "code": "C3942722",
@@ -1058,25 +1095,6 @@
     "initial_price_usd": 0.0862,
     "page_sha256": "c4f3dfd35de46a17cebb6c7827b98971fd8729ff0a9776125b976db3a9e46c95",
     "retrieved_utc": "2026-12-08T13:14:18.045954+00:00"
-  },
-  {
-    "code": "C4273015",
-    "url": "https://jlcpcb.com/partdetail/C4273015",
-    "references": [
-      "R110",
-      "R507"
-    ],
-    "bom_mpn": [
-      "WSL2512R4700FEA"
-    ],
-    "per_board": 2,
-    "mpn": "WSL2512R4700FEA",
-    "brand": "Vishay Intertech",
-    "overseas_stock": 0,
-    "presale": 0,
-    "initial_price_usd": 0.4651,
-    "page_sha256": "1204ab0fe72e444e917b38c23f5ab414abb14b18049446ceee60bb6e4e5c7306",
-    "retrieved_utc": "2026-12-08T13:14:18.409960+00:00"
   },
   {
     "code": "C435841",
@@ -1609,24 +1627,6 @@
     "initial_price_usd": 0.0403,
     "page_sha256": "dbe7f3132507bd359722568c900c7a557bd358859af517bb462755f92f54b3bd",
     "retrieved_utc": "2026-12-08T13:23:53.216611+00:00"
-  },
-  {
-    "code": "C7295894",
-    "url": "https://jlcpcb.com/partdetail/C7295894",
-    "references": [
-      "L406"
-    ],
-    "bom_mpn": [
-      "LQW18AS1N6J0ZD"
-    ],
-    "per_board": 1,
-    "mpn": "LQW18AS1N6J0ZD",
-    "brand": "Murata Electronics",
-    "overseas_stock": 0,
-    "presale": 0,
-    "initial_price_usd": 0.08,
-    "page_sha256": "79382957f73b3eb0ad5ed2f82202744bf91b1060e84af57b8f3a849122065574",
-    "retrieved_utc": "2026-12-08T13:14:23.522044+00:00"
   },
   {
     "code": "C7507926",

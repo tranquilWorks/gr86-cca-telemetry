@@ -1,4 +1,4 @@
-"""DC setpoint bounds for the adjustable LM63615-Q1. Output the review CSV to stdout."""
+"""DC setpoint bounds for the adjustable LM63615-Q1 and LM63625-Q1. Output the review CSV to stdout."""
 import csv
 import sys
 

@@ -8,6 +8,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("snapshot", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--boards", type=int, default=5)
+parser.add_argument("--exceptions", type=Path, help="Also write the lines requiring a supplier stock or allocation decision")
 args = parser.parse_args()
 if args.boards < 1:
     parser.error("Board quantity must be positive")
@@ -26,3 +27,10 @@ with args.output.open("w", newline="") as stream:
                  (e.get("presale") or 0) < needed else "public quantity covers nominal demand")
         writer.writerow((e["code"], e["mpn"], " ".join(e["references"]), e["per_board"], args.boards,
                          needed, e["overseas_stock"], e["presale"], gap, state, e["retrieved_utc"], e["url"]))
+
+if args.exceptions:
+    with args.output.open() as source, args.exceptions.open("w", newline="") as out:
+        reader = csv.DictReader(source)
+        writer = csv.DictWriter(out, reader.fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(r for r in reader if r["assessment"] != "public quantity covers nominal demand")
