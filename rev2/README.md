@@ -1,8 +1,10 @@
 # GR86 logger Rev2 · ASC-R2
 
-**Ready for an engineering quote. Hold the assembly order.** The December 8 review matched all 127 factory part codes. For five boards, JLC public stock is short on U121 and Q1102 before assembly allowances, and on C907 and R1205 after estimated allowances. Three other codes need an allocation check. The exact Q1102 is available through Mouser. U121 remains the priority sourcing decision. The owner fits the bare PA1616D. [Orderability review and sourcing decisions](assembly/orderability-review.md) · [Two-board quantities](assembly/stock-two.csv) · [Five-board quantities](assembly/stock-five.csv) · [Quote exceptions](assembly/quote-exceptions.csv)
+**Recurring 25-board orders.** For two lots per year, use the [production sourcing review and 25-board quote inputs](production/README.md). The kit keeps U401 PA1616D as the sole owner-fit part. The 5 V regulator is the open supply and design decision.
 
-## Send for a JLC engineering quote
+**Pilot status. Ready for an engineering quote. Hold the assembly order.** The December 8 review matched all 127 factory part codes. For five boards, JLC public stock is short on U121 and Q1102 before assembly allowances, and on C907 and R1205 after estimated allowances. Three other codes need an allocation check. The exact Q1102 is available through Mouser. U121 remains the priority sourcing decision. The owner fits the bare PA1616D. [Orderability review and sourcing decisions](assembly/orderability-review.md) · [Two-board quantities](assembly/stock-two.csv) · [Five-board quantities](assembly/stock-five.csv) · [Quote exceptions](assembly/quote-exceptions.csv)
+
+## Two- and five-board pilot quote
 
 Download the [JLC quote packet](manufacturing/Rev2-JLC-quote.zip) and extract it. Upload the inner Factory-Gerbers-and-drills.zip for the PCB, then the grouped BOM and CPL for double-sided Standard assembly. Keep the electrical-test file and drawings available for the technical review. Five nominal boards require 1,500 factory placements before attrition. [Factory Gerbers and drills](manufacturing/Factory-Gerbers-and-drills.zip) · [JLC BOM](manufacturing/BOM.csv) · [JLC CPL](manufacturing/CPL.csv) · [IPC-D-356](manufacturing/electrical-test.d356) · [Process and preview request](manufacturing/quote-notes.md)
 

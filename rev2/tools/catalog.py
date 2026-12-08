@@ -17,11 +17,14 @@ parser.add_argument("bom", type=Path)
 parser.add_argument("cache", type=Path, help="private page cache outside the source tree")
 parser.add_argument("output", type=Path)
 parser.add_argument("--offline", action="store_true")
+parser.add_argument("--quote-variant", action="store_true", help="read Quote LCSC and Quote MPN fields from a quote variant CSV")
 args = parser.parse_args()
 args.cache.mkdir(exist_ok=True, parents=True)
 parts = defaultdict(list)
 with args.bom.open() as stream:
     for row in csv.DictReader(stream):
+        if args.quote_variant:
+            row["LCSC Part #"], row["MPN"] = row["Quote LCSC"], row["Quote MPN"]
         parts[row["LCSC Part #"]].append(row)
 
 def extract(page, code):
