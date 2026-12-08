@@ -1,0 +1,15 @@
+{
+  "source_sha256": "39014c680fee35364f5374f14bd57a634708dd0564be1b4e1bbb4442334bc055",
+  "arduino_esp32": "3.3.6",
+  "nimble": "2.3.6",
+  "source_archive_sha256": "0f7c78a901bae82fe89428ffb8c908cb6b2318292a756b21fb803758d968894e",
+  "rebuild_date_utc": "2026-12-08",
+  "matches_prior_build": true,
+  "sha256": {
+    "cca_telemetry.ino.bin": "b9b10a5524964ee4eb45e509ee498ff71fe2ab9f5965151011386710ece9b472",
+    "cca_telemetry.ino.merged.bin": "b0dbaf0b91f5b34f690d867f9c64b93322823edc387fd45c349042380e6a6c93",
+    "cca_telemetry.ino.bootloader.bin": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+    "cca_telemetry.ino.partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+    "cca_telemetry.ino.elf": "31da0f5d8c2ac4925a93729251a86c1cc1bf73cd98c161060b99fb00234cb94d"
+  }
+}

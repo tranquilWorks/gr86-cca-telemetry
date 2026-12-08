@@ -1,0 +1,51 @@
+{
+  "product_commit": "27d8ac0631b0acc7b1ff076e734a2b7fc50364fb",
+  "board": "ASC-H3",
+  "firmware_profile": 4,
+  "harness_contract": 2,
+  "esp32_arduino": "3.3.6",
+  "NimBLE": "2.3.6",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200",
+  "linked_sketch_bytes": 865879,
+  "static_ram_bytes": 80940,
+  "flash_layout": [
+    "--flash-mode dio --flash-freq 80m --flash-size 8MB",
+    "0x0 cca_telemetry.ino.bootloader.bin",
+    "0x8000 cca_telemetry.ino.partitions.bin",
+    "0xe000 boot_app0.bin",
+    "0x10000 cca_telemetry.ino.bin"
+  ],
+  "products": {
+    "cca_telemetry.ino.bin": {
+      "bytes": 866032,
+      "sha256": "b9b10a5524964ee4eb45e509ee498ff71fe2ab9f5965151011386710ece9b472",
+      "two_builds_identical": true,
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.merged.bin": {
+      "bytes": 8388608,
+      "sha256": "b0dbaf0b91f5b34f690d867f9c64b93322823edc387fd45c349042380e6a6c93",
+      "two_builds_identical": true,
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.bootloader.bin": {
+      "bytes": 20224,
+      "sha256": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+      "two_builds_identical": true,
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.partitions.bin": {
+      "bytes": 3072,
+      "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "two_builds_identical": true,
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.elf": {
+      "bytes": 15393584,
+      "sha256": "31da0f5d8c2ac4925a93729251a86c1cc1bf73cd98c161060b99fb00234cb94d",
+      "two_builds_identical": true,
+      "unpacked_source_rebuild_identical": true
+    }
+  },
+  "firmware_source_sha256": "39014c680fee35364f5374f14bd57a634708dd0564be1b4e1bbb4442334bc055"
+}

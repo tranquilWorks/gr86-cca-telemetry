@@ -1,0 +1,326 @@
+(kicad_symbol_lib (version 20220914) (generator kicad_symbol_editor)
+(symbol "MicroFit_0430450402" (pin_names (offset 0.5) hide) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "MicroFit_0430450402" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Footprint" "Rev1:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/430450402" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "MicroFit_0430450402_0_1" (rectangle (start -7.62 6.35) (end 5.08 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MicroFit_0430450402_1_1" (pin passive line (at -10.16 3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))))
+(symbol "MicroFit_0430450602" (pin_names (offset 0.5) hide) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "MicroFit_0430450602" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Footprint" "Rev1:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/430450602" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "MicroFit_0430450602_0_1" (rectangle (start -7.62 8.89) (end 5.08 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MicroFit_0430450602_1_1" (pin passive line (at -10.16 6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))))
+(symbol "MicroFit_0430450802" (pin_names (offset 0.5) hide) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "MicroFit_0430450802" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Footprint" "Rev1:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/430450802" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "MicroFit_0430450802_0_1" (rectangle (start -7.62 11.43) (end 5.08 -11.43) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MicroFit_0430450802_1_1" (pin passive line (at -10.16 8.89 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -8.89 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))))
+(symbol "MicroFit_0430451202" (pin_names (offset 0.5) hide) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "MicroFit_0430451202" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Footprint" "RevB:Molex_Micro-Fit_3.0_43045-1200_2x06_P3.00mm_Horizontal_RVB22_F1" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.molex.com/en-us/products/part-detail/430451202" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "MicroFit_0430451202_0_1" (rectangle (start -7.62 16.51) (end 5.08 -16.51) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MicroFit_0430451202_1_1" (pin power_out line (at -10.16 13.97 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 11.43 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+(pin power_out line (at -10.16 8.89 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -1.27 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -3.81 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -6.35 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -8.89 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -11.43 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0)))))
+(pin passive line (at -10.16 -13.97 0) (length 2.54) (name "~" (effects (font (size 1.0 1.0)))) (number "12" (effects (font (size 1.0 1.0)))))))
+
+(symbol "DM3AT-SF-PEJM5" (exclude_from_sim no) (in_bom yes) (on_board yes) (symbol "DM3AT-SF-PEJM5_0_1" (polyline (pts (xy -8.89 -8.89) (xy -8.89 11.43) (xy -1.27 11.43) (xy 2.54 15.24) (xy 3.81 15.24) (xy 3.81 13.97) (xy 6.35 13.97) (xy 7.62 15.24) (xy 20.32 15.24) (xy 20.32 -8.89) (xy -8.89 -8.89)) (stroke (width 0.254) (type default)) (fill (type background))) (rectangle (start -7.62 10.795) (end -5.08 9.525) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 8.255) (end -5.08 6.985) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 5.715) (end -5.08 4.445) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 3.175) (end -5.08 1.905) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 0.635) (end -5.08 -0.635) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 -1.905) (end -5.08 -3.175) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 -4.445) (end -5.08 -5.715) (stroke (width 0.254) (type default)) (fill (type outline))) (rectangle (start -7.62 -6.985) (end -5.08 -8.255) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy 16.51 15.24) (xy 16.51 16.51) (xy -19.05 16.51) (xy -19.05 -16.51) (xy 16.51 -16.51) (xy 16.51 -8.89)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "DM3AT-SF-PEJM5_1_1" (pin bidirectional line (at -22.86 10.16 0) (length 3.81) (name "DAT2" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -22.86 7.62 0) (length 3.81) (name "DAT3/CD" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin input line (at -22.86 5.08 0) (length 3.81) (name "CMD" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at -22.86 2.54 0) (length 3.81) (name "VDD" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin input line (at -22.86 0 0) (length 3.81) (name "CLK" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin power_in line (at -22.86 -2.54 0) (length 3.81) (name "VSS" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -22.86 -5.08 0) (length 3.81) (name "DAT0" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -22.86 -7.62 0) (length 3.81) (name "DAT1" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin passive line (at -22.86 -10.16 0) (length 3.81) (name "DET_A" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at -22.86 -12.7 0) (length 3.81) (name "DET_B" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin passive line (at 20.32 -12.7 180) (length 3.81) (name "SHIELD" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))) (embedded_fonts no) (property "Reference" "J" (at -16.51 17.78 0) (effects (font (size 1.27 1.27)))) (property "Value" "DM3AT-SF-PEJM5" (at 16.51 17.78 0) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 52.07 17.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.hirose.com/product/en/download_file/key_name/DM3/category/Catalog/doc_file_id/49662/?file_category_id=4&item_id=195&is_series=1" (at 0 2.54 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Micro SD Card Socket with card detection pins" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "connector SD microsd" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "microSD*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
+
+(symbol "TPD4E05U06DQA" (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes) (symbol "TPD4E05U06DQA_0_0" (rectangle (start -5.715 6.477) (end 5.715 -6.604) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -3.175 -6.604) (xy -3.175 6.477)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 6.477) (xy 0 -6.604)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.175 6.477) (xy 3.175 -6.604)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TPD4E05U06DQA_0_1" (polyline (pts (xy -7.747 2.54) (xy -3.175 2.54)) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background))) (polyline (pts (xy -7.62 -2.54) (xy -5.715 -2.54)) (stroke (width 0) (type default)) (fill (type none))) (circle (center -5.715 -2.54) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy -5.08 5.08) (xy -6.35 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -5.08 3.81) (xy -6.35 3.81) (xy -5.715 5.08) (xy -5.08 3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -5.08 -3.81) (xy -6.35 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -5.08 -5.08) (xy -6.35 -5.08) (xy -5.715 -3.81) (xy -5.08 -5.08)) (stroke (width 0) (type default)) (fill (type none))) (circle (center -3.175 6.477) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (circle (center -3.175 2.54) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (circle (center -3.175 -6.604) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy -2.54 5.08) (xy -3.81 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 3.81) (xy -3.81 3.81) (xy -3.175 5.08) (xy -2.54 3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -3.81) (xy -3.81 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -5.08) (xy -3.81 -5.08) (xy -3.175 -3.81) (xy -2.54 -5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -0.635 0.889) (xy -1.016 0.635)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 6.477) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 0 -6.604) (xy 0 -7.62)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 -6.604) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 0.635 0.889) (xy -0.635 0.889)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0.889) (xy 1.016 1.143)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.635 -0.381) (xy -0.635 -0.381) (xy 0 0.889) (xy 0.635 -0.381)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 3.175 6.477) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (circle (center 3.175 -2.54) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (circle (center 3.175 -6.604) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 3.81 5.08) (xy 2.54 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.81 3.81) (xy 2.54 3.81) (xy 3.175 5.08) (xy 3.81 3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.81 -3.81) (xy 2.54 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.81 -5.08) (xy 2.54 -5.08) (xy 3.175 -3.81) (xy 3.81 -5.08)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 5.715 2.54) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 6.35 5.08) (xy 5.08 5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 6.35 3.81) (xy 5.08 3.81) (xy 5.715 5.08) (xy 6.35 3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 6.35 -3.81) (xy 5.08 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 6.35 -5.08) (xy 5.08 -5.08) (xy 5.715 -3.81) (xy 6.35 -5.08)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 7.62 2.54) (xy 5.715 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 7.62 -2.54) (xy 3.175 -2.54)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TPD4E05U06DQA_1_1" (pin free line (at -12.7 7.62 0) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 2.54 0) (length 5.08) (name "D1+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -12.7 -2.54 0) (length 5.08) (name "D1-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin free line (at -12.7 -7.62 0) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 -12.7 90) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -12.7 90) (length 5.08) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin free line (at 12.7 7.62 180) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at 12.7 2.54 180) (length 5.08) (name "D2+" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 12.7 -2.54 180) (length 5.08) (name "D2-" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin free line (at 12.7 -7.62 180) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) (embedded_fonts no) (property "Reference" "U" (at -0.635 8.89 0) (effects (font (size 1.27 1.27)))) (property "Value" "TPD4E05U06DQA" (at 1.905 -10.16 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm" (at 1.905 -12.065 0) (effects (font (size 1.27 1.27) (italic yes)) (justify left) (hide yes))) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf" (at 1.905 -13.97 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "4-Channel ESD Protection for Super-Speed USB 3.0 Interface, USON-10" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "ESD protection USB 3.0" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "USON*2.5x1.0mm*P0.5mm*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
+
+(symbol "TPS22918DBVR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "TPS22918DBVR" (at 0 -7.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:SOT-23-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22918.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "TPS22918DBVR_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS22918DBVR_1_1" (pin power_in line (at -15.24 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at -15.24 0.0 0) (length 2.54) (name "ON" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin power_out line (at 15.24 2.54 180) (length 2.54) (name "VOUT" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin passive line (at 15.24 0.0 180) (length 2.54) (name "QOD" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin passive line (at 15.24 -2.54 180) (length 2.54) (name "CT" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))))
+
+(symbol "ADS112C04IPWR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 13.969999999999999 0) (effects (font (size 1.27 1.27)))) (property "Value" "ADS112C04IPWR" (at 0 -13.969999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:TSSOP-16_4.4x5mm_P0.65mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/ads112c04.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "ADS112C04IPWR_0_1" (rectangle (start -12.7 11.43) (end 12.7 -11.43) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ADS112C04IPWR_1_1" (pin input line (at -15.24 8.89 0) (length 2.54) (name "AIN0" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1))))) (pin input line (at -15.24 6.35 0) (length 2.54) (name "AIN1" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1))))) (pin input line (at -15.24 3.81 0) (length 2.54) (name "AIN2" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1))))) (pin input line (at -15.24 1.27 0) (length 2.54) (name "AIN3" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin input line (at -15.24 -1.27 0) (length 2.54) (name "REFP" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1))))) (pin input line (at -15.24 -3.81 0) (length 2.54) (name "REFN" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -6.35 0) (length 2.54) (name "AVDD" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -8.89 0) (length 2.54) (name "AVSS" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 8.89 180) (length 2.54) (name "SDA" (effects (font (size 1 1)))) (number "15" (effects (font (size 1 1))))) (pin input line (at 15.24 6.35 180) (length 2.54) (name "SCL" (effects (font (size 1 1)))) (number "16" (effects (font (size 1 1))))) (pin open_collector line (at 15.24 3.81 180) (length 2.54) (name "~{DRDY}" (effects (font (size 1 1)))) (number "14" (effects (font (size 1 1))))) (pin input line (at 15.24 1.27 180) (length 2.54) (name "~{RESET}" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin input line (at 15.24 -1.27 180) (length 2.54) (name "A0" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at 15.24 -3.81 180) (length 2.54) (name "A1" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -6.35 180) (length 2.54) (name "DVDD" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -8.89 180) (length 2.54) (name "DGND" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))))
+
+(symbol "MCP2518FDT-E_SL" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 12.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "MCP2518FDT-E_SL" (at 0 -12.7 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:SOIC-14_3.9x8.7mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "MCP2518FDT-E_SL_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MCP2518FDT-E_SL_1_1" (pin input line (at -15.24 7.62 0) (length 2.54) (name "SDI" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1))))) (pin input line (at -15.24 5.08 0) (length 2.54) (name "SCK" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1))))) (pin tri_state line (at -15.24 2.54 0) (length 2.54) (name "SDO" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1))))) (pin input line (at -15.24 0.0 0) (length 2.54) (name "~{CS}" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1))))) (pin output line (at -15.24 -2.54 0) (length 2.54) (name "~{INT}" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -5.08 0) (length 2.54) (name "VDD" (effects (font (size 1 1)))) (number "14" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -7.62 0) (length 2.54) (name "VSS" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1))))) (pin output line (at 15.24 7.62 180) (length 2.54) (name "TXCAN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at 15.24 5.08 180) (length 2.54) (name "RXCAN" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 2.54 180) (length 2.54) (name "INT1/GPIO1" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 0.0 180) (length 2.54) (name "INT0/GPIO0" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1))))) (pin output line (at 15.24 -2.54 180) (length 2.54) (name "OSC2" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin input line (at 15.24 -5.08 180) (length 2.54) (name "OSC1" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin output line (at 15.24 -7.62 180) (length 2.54) (name "CLKO/SOF" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))))
+
+(symbol "ABM8" (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "Y" (at 3.175 5.08 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "ABM8" (at 3.175 3.175 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Four pin crystal, GND on pins 2 and 4" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property private "KLC_S3.3" "The rectangle is not a symbol body but a graphical element" (at 0 -12.7 0) (show_name) (effects (font (size 1.27 1.27)) (hide yes))) (property private "KLC_S4.1" "Some pins are on 50mil grid to make the symbol small" (at 0 -15.24 0) (show_name) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "quartz ceramic resonator oscillator" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "Crystal*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "ABM8_0_1" (polyline (pts (xy -2.54 2.286) (xy -2.54 3.556) (xy 2.54 3.556) (xy 2.54 2.286)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 0) (xy -2.032 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -2.286) (xy -2.54 -3.556) (xy 2.54 -3.556) (xy 2.54 -2.286)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.032 -1.27) (xy -2.032 1.27)) (stroke (width 0.508) (type default)) (fill (type none))) (rectangle (start -1.143 2.54) (end 1.143 -2.54) (stroke (width 0.3048) (type default)) (fill (type none))) (polyline (pts (xy 0 -3.81) (xy 0 -3.556)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.032 0) (xy 2.54 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.032 -1.27) (xy 2.032 1.27)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "ABM8_1_1" (pin passive line (at -3.81 0 0) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -5.08 90) (length 1.27) (name "G" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -5.08 90) (length 1.27) (hide yes) (name "G" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 1.27) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+
+(symbol "SMCJ24CA" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMCJ24CA" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Bidirectional transient-voltage-suppression diode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "diode TVS thyrector" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "SMCJ24CA_0_1" (polyline (pts (xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "SMCJ24CA_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "A1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+
+(symbol "STPS2H100AY" (pin_numbers (hide yes)) (pin_names (offset 1.016) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "STPS2H100AY" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "STPS2H100AY_0_1" (polyline (pts (xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "STPS2H100AY_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+
+(symbol "DMG1012T" (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "Q" (at 5.08 1.905 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "DMG1012T" (at 5.08 0 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_TO_SOT_SMD:SOT-523" (at 5.08 -1.905 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf" (at 5.08 -3.81 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "20V Vds, 0.63 Id, N-Channel MOSFET with ESD protection, SOT-523" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "N-Channel MOSFET" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "SOT?523*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "DMG1012T_0_1" (polyline (pts (xy 2.54 -3.81) (xy -2.286 -3.81) (xy -2.286 0)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "DMG1012T_1_1" (circle (center -2.286 0) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy -1.016 -4.318) (xy -0.889 -4.191) (xy -0.889 -3.429) (xy -0.762 -3.302)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -0.889 -3.81) (xy -0.254 -4.191) (xy -0.254 -3.429) (xy -0.889 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.254 1.905) (xy 0.254 -1.905)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.254 0) (xy -2.54 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.762 2.286) (xy 0.762 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 0.508) (xy 0.762 -0.508)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 -1.27) (xy 0.762 -2.286)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 1.143 -3.81) (xy 0.508 -3.429) (xy 0.508 -4.191) (xy 1.143 -3.81)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 -3.302) (xy 1.143 -3.429) (xy 1.143 -4.191) (xy 1.016 -4.318)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 1.651 0) (radius 2.794) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy 2.54 2.54) (xy 2.54 1.778)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 2.54 1.778) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (circle (center 2.54 -1.778) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 2.54 -3.81) (radius 0.254) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)) (stroke (width 0) (type default)) (fill (type none))) (pin input line (at -5.08 0 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 5.08 270) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 2.54 -5.08 90) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+
+(symbol "THVD2410DR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27)))) (property "Value" "THVD2410DR" (at 0 -8.89 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/thvd2410.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "THVD2410DR_0_1" (rectangle (start -12.7 6.35) (end 12.7 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "THVD2410DR_1_1" (pin output line (at -15.24 3.81 0) (length 2.54) (name "R" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at -15.24 1.27 0) (length 2.54) (name "~{RE}" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin input line (at -15.24 -1.27 0) (length 2.54) (name "DE" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin input line (at -15.24 -3.81 0) (length 2.54) (name "D" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 3.81 180) (length 2.54) (name "A" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 1.27 180) (length 2.54) (name "B" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -1.27 180) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -3.81 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))))
+
+(symbol "USB4105-GF-A" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 22.225 0) (effects (font (size 1.27 1.27)))) (property "Value" "USB4105-GF-A" (at 0 19.685 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 3.81 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip" (at 3.81 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "USB 2.0-only 16P Type-C Receptacle connector" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "usb universal serial bus type-C USB2.0" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "USB*C*Receptacle*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "USB4105-GF-A_0_0" (rectangle (start -0.254 -17.78) (end 0.254 -16.764) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 15.494) (end 9.144 14.986) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 10.414) (end 9.144 9.906) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 7.874) (end 9.144 7.366) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 2.794) (end 9.144 2.286) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 0.254) (end 9.144 -0.254) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 -2.286) (end 9.144 -2.794) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 -4.826) (end 9.144 -5.334) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 -12.446) (end 9.144 -12.954) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start 10.16 -14.986) (end 9.144 -15.494) (stroke (width 0) (type default)) (fill (type none)))) (symbol "USB4105-GF-A_0_1" (rectangle (start -10.16 17.78) (end 10.16 -17.78) (stroke (width 0.254) (type default)) (fill (type background))) (polyline (pts (xy -8.89 -3.81) (xy -8.89 3.81)) (stroke (width 0.508) (type default)) (fill (type none))) (rectangle (start -7.62 -3.81) (end -6.35 3.81) (stroke (width 0.254) (type default)) (fill (type outline))) (arc (start -7.62 3.81) (mid -6.985 4.4423) (end -6.35 3.81) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start -7.62 3.81) (mid -6.985 4.4423) (end -6.35 3.81) (stroke (width 0.254) (type default)) (fill (type outline))) (arc (start -8.89 3.81) (mid -6.985 5.7067) (end -5.08 3.81) (stroke (width 0.508) (type default)) (fill (type none))) (arc (start -5.08 -3.81) (mid -6.985 -5.7067) (end -8.89 -3.81) (stroke (width 0.508) (type default)) (fill (type none))) (arc (start -6.35 -3.81) (mid -6.985 -4.4423) (end -7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type none))) (arc (start -6.35 -3.81) (mid -6.985 -4.4423) (end -7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy -5.08 3.81) (xy -5.08 -3.81)) (stroke (width 0.508) (type default)) (fill (type none))) (circle (center -2.54 1.143) (radius 0.635) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy -1.27 4.318) (xy 0 6.858) (xy 1.27 4.318) (xy -1.27 4.318)) (stroke (width 0.254) (type default)) (fill (type outline))) (polyline (pts (xy 0 -2.032) (xy 2.54 0.508) (xy 2.54 1.778)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy 0 -3.302) (xy -2.54 -0.762) (xy -2.54 0.508)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy 0 -5.842) (xy 0 4.318)) (stroke (width 0.508) (type default)) (fill (type none))) (circle (center 0 -5.842) (radius 1.27) (stroke (width 0) (type default)) (fill (type outline))) (rectangle (start 1.905 1.778) (end 3.175 3.048) (stroke (width 0.254) (type default)) (fill (type outline)))) (symbol "USB4105-GF-A_1_1" (pin passive line (at -7.62 -22.86 90) (length 5.08) (name "SHIELD" (effects (font (size 1.27 1.27)))) (number "S1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -22.86 90) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "A1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -22.86 90) (length 5.08) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "A12" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -22.86 90) (length 5.08) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "B1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -22.86 90) (length 5.08) (hide yes) (name "GND" (effects (font (size 1.27 1.27)))) (number "B12" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 15.24 180) (length 5.08) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "A4" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 15.24 180) (length 5.08) (hide yes) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "A9" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 15.24 180) (length 5.08) (hide yes) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "B4" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 15.24 180) (length 5.08) (hide yes) (name "VBUS" (effects (font (size 1.27 1.27)))) (number "B9" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 10.16 180) (length 5.08) (name "CC1" (effects (font (size 1.27 1.27)))) (number "A5" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 7.62 180) (length 5.08) (name "CC2" (effects (font (size 1.27 1.27)))) (number "B5" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 2.54 180) (length 5.08) (name "D-" (effects (font (size 1.27 1.27)))) (number "A7" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 0 180) (length 5.08) (name "D-" (effects (font (size 1.27 1.27)))) (number "B7" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -2.54 180) (length 5.08) (name "D+" (effects (font (size 1.27 1.27)))) (number "A6" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -5.08 180) (length 5.08) (name "D+" (effects (font (size 1.27 1.27)))) (number "B6" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -12.7 180) (length 5.08) (name "SBU1" (effects (font (size 1.27 1.27)))) (number "A8" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -15.24 180) (length 5.08) (name "SBU2" (effects (font (size 1.27 1.27)))) (number "B8" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+
+(symbol "TPD2EUSB30A" (pin_names (offset 0)) (exclude_from_sim no) (in_bom yes) (on_board yes) (symbol "TPD2EUSB30A_0_1" (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background))) (polyline (pts (xy -5.08 0) (xy -3.175 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -3.81 2.54) (xy -2.54 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -3.81 -1.27) (xy -2.54 -1.27)) (stroke (width 0) (type default)) (fill (type none))) (rectangle (start -3.175 3.81) (end 3.175 -3.81) (stroke (width 0) (type default)) (fill (type none))) (circle (center -3.175 0) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy -2.54 1.27) (xy -3.81 1.27) (xy -3.175 2.54) (xy -2.54 1.27)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy -2.54 -2.54) (xy -3.81 -2.54) (xy -3.175 -1.27) (xy -2.54 -2.54)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 3.81) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 0 3.81) (xy 0 -5.08)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 0 -3.81) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 0.635 -0.508) (xy -0.635 -0.508) (xy 0 0.762) (xy 0.635 -0.508)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0.762 0.762) (xy -0.762 0.762) (xy -0.762 0.508)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.54 2.54) (xy 3.81 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 2.54 -1.27) (xy 3.81 -1.27)) (stroke (width 0) (type default)) (fill (type none))) (circle (center 3.175 0) (radius 0.2794) (stroke (width 0) (type default)) (fill (type outline))) (polyline (pts (xy 3.81 1.27) (xy 2.54 1.27) (xy 3.175 2.54) (xy 3.81 1.27)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 3.81 -2.54) (xy 2.54 -2.54) (xy 3.175 -1.27) (xy 3.81 -2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 5.08 0) (xy 3.175 0)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TPD2EUSB30A_1_1" (pin passive line (at -10.16 0 0) (length 5.08) (name "D+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -10.16 90) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 0 180) (length 5.08) (name "D-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no) (property "Reference" "U" (at 0 6.35 0) (effects (font (size 1.27 1.27)))) (property "Value" "TPD2EUSB30A" (at 7.62 -7.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:Texas_DRT-3" (at -19.05 -7.62 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd2eusb30a.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "2-Channel ESD Protection for Super-Speed USB 3.0 Interface, DRT-3" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_keywords" "ESD protection USB 3.0" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "ki_fp_filters" "Texas*DRT*" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
+
+(symbol "TLV3012BIDBVR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.27 1.27)))) (property "Value" "TLV3012BIDBVR" (at 0 -7.62 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:SOT-23-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv3012.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "TLV3012BIDBVR_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TLV3012BIDBVR_1_1" (pin input line (at -15.24 2.54 0) (length 2.54) (name "IN+" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin input line (at -15.24 0.0 0) (length 2.54) (name "IN-" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1))))) (pin output line (at -15.24 -2.54 0) (length 2.54) (name "REF" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin output line (at 15.24 2.54 180) (length 2.54) (name "OUT" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin power_in line (at 15.24 0.0 180) (length 2.54) (name "VDD" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -2.54 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))))
+
+(symbol "BAS116" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 6.35 0) (effects (font (size 1.27 1.27)))) (property "Value" "BAS116" (at 0 -6.35 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS116.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "BAS116_0_1" (rectangle (start -12.7 3.81) (end 12.7 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "BAS116_1_1" (pin passive line (at -15.24 1.27 0) (length 2.54) (name "A" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin no_connect line (at -15.24 -1.27 0) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin passive line (at 15.24 1.27 180) (length 2.54) (name "K" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))))
+
+(symbol "LSM6DSOXTR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 12.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "LSM6DSOXTR" (at 0 -12.7 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:LSM6DSOX_LGA14_TN0018" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6dsox.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "LSM6DSOXTR_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "LSM6DSOXTR_1_1" (pin input line (at -15.24 7.62 0) (length 2.54) (name "SDO/SA0" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at -15.24 5.08 0) (length 2.54) (name "SDx" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))) (pin input line (at -15.24 2.54 0) (length 2.54) (name "SCx" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin output line (at -15.24 0.0 0) (length 2.54) (name "INT1" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "VDDIO" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -5.08 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -7.62 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 7.62 180) (length 2.54) (name "SDA" (effects (font (size 1 1)))) (number "14" (effects (font (size 1 1))))) (pin input line (at 15.24 5.08 180) (length 2.54) (name "SCL" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1))))) (pin input line (at 15.24 2.54 180) (length 2.54) (name "CS" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 0.0 180) (length 2.54) (name "SDO_AUX" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1))))) (pin bidirectional line (at 15.24 -2.54 180) (length 2.54) (name "OCS_AUX" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1))))) (pin output line (at 15.24 -5.08 180) (length 2.54) (name "INT2" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1))))) (pin power_in line (at 15.24 -7.62 180) (length 2.54) (name "VDD" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))))
+(symbol "Q_NMOS_Depletion_GDS"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_Depletion_GDS"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Depletion-mode N-channel MOSFET gate/drain/source"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "NMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Q_NMOS_Depletion_GDS_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_Depletion_GDS_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "TCAN3403DDFRQ1" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "TCAN3403DDFRQ1" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tcan3403-q1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "TCAN3403DDFRQ1_0_1" (rectangle (start -10.16 6.35) (end 10.16 -6.35) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TCAN3403DDFRQ1_1_1" (pin input line (at -12.7 3.81 0) (length 2.54) (name "TXD" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin output line (at -12.7 1.27 0) (length 2.54) (name "RXD" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -12.7 -1.27 0) (length 2.54) (name "STB" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0))))) (pin power_in line (at 12.7 3.81 180) (length 2.54) (name "VCC" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin power_in line (at 12.7 1.27 180) (length 2.54) (name "VIO" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin bidirectional line (at 12.7 -1.27 180) (length 2.54) (name "CANH" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin bidirectional line (at 12.7 -3.81 180) (length 2.54) (name "CANL" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin power_in line (at -12.7 -3.81 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) ))
+)
