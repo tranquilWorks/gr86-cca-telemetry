@@ -14047,7 +14047,7 @@
 				)
 			)
 		)
-		(property "Assembly" "FACTORY_SMT"
+		(property "Assembly" "FACTORY_THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18360,7 +18360,7 @@
 				)
 			)
 		)
-		(property "ProcurementRoute" "LOCAL_INSTALL"
+		(property "ProcurementRoute" "JLC_CATALOG"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19042,7 +19042,7 @@
 				)
 			)
 		)
-		(property "Assembly" "FACTORY_SMT"
+		(property "Assembly" "FACTORY_THT"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

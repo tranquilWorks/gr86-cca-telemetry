@@ -60,6 +60,8 @@ def read(code):
         d = extract(page.decode(), code)
         item.update(mpn=d["componentModelEn"], brand=d.get("componentBrandEn"),
                     overseas_stock=d["overseasStockCount"], presale=d.get("canPresaleNumber"),
+                    base_loss=d.get("lossNumber"), minimum_placement=d.get("leastPatchNumber"),
+                    package_quantity=d.get("encapsulationNumber"), assembly_mode=d.get("assemblyMode"),
                     initial_price_usd=d.get("initialPrice"), page_sha256=hashlib.sha256(page).hexdigest(),
                     retrieved_utc=datetime.fromtimestamp(cache.stat().st_mtime, timezone.utc).isoformat())
     except Exception as exc:
@@ -68,5 +70,9 @@ def read(code):
 
 with ThreadPoolExecutor(max_workers=4) as pool:
     records = list(pool.map(read, sorted(parts)))
+unresolved = [r["code"] for r in records if r.get("error") or r.get("mpn") not in r["bom_mpn"]
+              or len(r["bom_mpn"]) != 1]
+if unresolved:
+    parser.exit(1, "Unresolved supplier identity or read: " + ", ".join(unresolved) + "\n")
 args.output.write_text(json.dumps(records, indent=2) + "\n")
-print(len(records), "unique codes,", sum("error" in r for r in records), "unresolved reads")
+print(len(records), "unique codes, all matched")

@@ -31,6 +31,12 @@ with tempfile.TemporaryDirectory() as temp:
     subprocess.run([args.kicad_cli, "sch", "export", "netlist", "--format", "kicadxml",
                     "-o", netlist, ROOT / "cad/GR86_Rev1.kicad_sch"], check=True)
     xml = ET.parse(netlist)
+    smd_positions = Path(temp) / "smd.csv"
+    subprocess.run([args.kicad_cli, "pcb", "export", "pos", "--format", "csv", "--smd-only",
+                    "--side", "both", "--exclude-dnp", "-o", smd_positions,
+                    ROOT / "cad/GR86_Rev1.kicad_pcb"], check=True, stdout=subprocess.DEVNULL)
+    with smd_positions.open() as stream:
+        native_smd_refs = {row["Ref"] for row in csv.DictReader(stream)}
 native = {(n.get("ref"), n.get("pin")): net.get("name")
           for net in xml.findall("nets/net") for n in net.findall("node")}
 trim = "/Power_3V3/FB_SERIES_TRIM"
@@ -58,6 +64,15 @@ for side, count in (("Top", 1), ("Bot", 4)):
         require(len(refs) == 1 and refs <= {"U301", "U1002"} and web["mm"] >= .15, "CAN mask dam")
 placements = rows("manufacturing/CPL.csv")
 flat = {r["Designator"]: r for r in rows("manufacturing/by-designator.csv")}
+assembly_fields = {
+    c.get("ref"): {p.get("name"): p.get("value") for p in c.findall("property")}
+    for c in xml.findall("components/comp")
+}
+for ref in flat:
+    expected_process = "FACTORY_SMT" if ref in native_smd_refs else "FACTORY_THT"
+    fields = assembly_fields[ref]
+    require(fields.get("Assembly") == expected_process, f"{ref} requires {expected_process}")
+    require(fields.get("ProcurementRoute") != "LOCAL_INSTALL", f"{ref} is factory fitted")
 bom = [(ref, row["LCSC Part #"]) for row in rows("manufacturing/BOM.csv") for ref in row["Designator"].split(",")]
 catalog = [(ref, row["code"]) for row in report("JLC-catalog.json") for ref in row["references"]]
 require(len(placements) == len(flat) == len(bom) == 300, "Factory population")

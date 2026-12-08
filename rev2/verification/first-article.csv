@@ -1,9 +1,9 @@
 test_id,board_serial,loom_revision,firmware_sha256,setup_and_stimulus,probe_or_observable,comparison,instrument_id,measured_value_and_units,raw_capture_path,disposition,operator_date
-FA01,,,,Power off; both fuses and seven headers installed,factory placement list and PCB marks,Correct part and orientation per reference,,,,UNTESTED,
+FA01,,,,Power off; both fuses and nine through-hole headers installed,factory placement list and PCB marks,Correct part and orientation per reference,,,,UNTESTED,
 FA02,,,,Loose H2 loom both ends disconnected,all 66 terminal pairs and both fuse states,Match the loose-loom schedule and record actual resistances,,,,UNTESTED,
 FA03,,,,Cold board and disconnected loads,MAIN battery to GND; R301 and R306,Record settled resistance and verify the two DNP links are open,,,,UNTESTED,
 FA04,,,,Isolated nominal 12 V at MAIN3; MAIN4 low then high,TP121 TP203 TP124 TP201 and MAIN current,Record sequence and stable rails; compare 5.0 V and 3.34 V targets,,,,UNTESTED,
-FA05,,,,Blank N8R2 on fixture; boot via J201,verified flash readback and UART SHOW,Hash matches merged image; board H3 profile 4 harness H2,,,,UNTESTED,
+FA05,,,,Blank N8R2 on fixture; boot via J201,verified flash readback and UART SHOW,Hash matches merged image; physical board ASC-R2; firmware H3 profile 4; harness H2,,,,UNTESTED,
 FA06,,,,MAIN applied with ignition low; assert and remove ignition,MAIN settled draw and residual rail voltages,Record parked draw and shutdown timing; vehicle budget still requires disposition,,,,UNTESTED,
 FA07,,,,Dummy display load; command on then off,J705.1 to J705.2 and CAN2 STATUS,Controlled power-up and removal with validated fault recovery,,,,UNTESTED,
 FA08,,,,Isolated display transient fixture with known load and repetitions,Q1102 VDS/VGS/current and U1101 IN-RTN and fuse temperature,Compare captured extrema and measured case temperature to the sourced limits,,,,UNTESTED,
