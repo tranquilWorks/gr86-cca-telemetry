@@ -2,6 +2,8 @@
 
 **Design for 300 factory placements per logger. Hand-fit only U401 PA1616D, then flash and run the acceptance test.** At 50 boards per year the best use of a layout change is the U121 5 V regulator. The remaining shortages can largely be filled by exact parts or alternate packing and assembled by JLC on the existing copper. First establish a committed regulator supply for the existing artwork or qualify the new power stage. The branch includes a two-part engineering BOM variant for the existing artwork. The new power stage is a proposed ECO.
 
+**Local agent rerun.** Start with the [handoff and expected review evidence](LOCAL-AGENT-HANDOFF.md).
+
 ## What the current BOM will support
 
 All 127 order codes matched their exact MPN in a fresh JLC lookup on December 8, 2026. One 25-board build takes 7,500 factory placements and 25 owner-supplied modules. Across the two orders that is 15,000 factory placements and 50 GNSS modules before loss. The nine through-hole headers and two SMT fuses per board are in the factory BOM and placement file.
