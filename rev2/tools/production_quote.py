@@ -32,11 +32,11 @@ SUPPLIER_FILES = (
 
 # SHA-256 of the sorted path and content hashes of issued CAD and quote inputs.
 # A change in geometry, assembly, inspection inputs or variant needs engineering review.
-ISSUED_INPUTS = "16b5156dc8615064398ec09eef18b3805c78670b862136dba4590116e4de8e97"
+ISSUED_INPUTS = "9ff6ade6fc0b2d6a57ec1fcbf3b972cafc0e390779b257d25e45e4372b22a166"
 
 
 def read_inputs():
-    paths = {VARIANT, FACTORY_BOM, "manufacturing/by-designator.csv", *SUPPLIER_FILES}
+    paths = {ORDER, VARIANT, FACTORY_BOM, "manufacturing/by-designator.csv", *SUPPLIER_FILES}
     for path in (ROOT / "cad").rglob("*"):
         if path.suffix in (".kicad_sch", ".kicad_pcb", ".kicad_pro", ".kicad_dru",
                            ".kicad_mod", ".kicad_sym") or path.name in ("fp-lib-table", "sym-lib-table"):
@@ -82,20 +82,13 @@ def make_bom(data):
     variant = rows(data[VARIANT])
     if Counter(r["Designator"] for r in variant) != {"U101": 1, "U202": 1}:
         raise ValueError("Expected exactly the U101 and U202 substitutions")
-    grouped = {r["Designator"]: r for r in native}
     for change in variant:
         ref = change["Designator"]
-        part = grouped.get(ref)  # Both approved positions must have their own BOM row.
-        if part is None or (part["MPN"], part["LCSC Part #"], part["Footprint"]) != (
-                change["Native MPN"], change["Native LCSC"], change["Footprint"]):
-            raise ValueError(f"{ref} differs from the reviewed native part or footprint")
-        part.update({"MPN": change["Quote MPN"], "LCSC Part #": change["Quote LCSC"],
-                     "Comment": change["Quote comment"]})
-    buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, native[0].keys(), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(native)
-    return buffer.getvalue().encode("utf-8")
+        part = flat[ref]
+        if (part["MPN"], part["LCSC Part #"], part["Footprint"], part["Comment"]) != (
+                change["Quote MPN"], change["Quote LCSC"], change["Footprint"], change["Quote comment"]):
+            raise ValueError(f"{ref} differs from the selected production BOM")
+    return data[FACTORY_BOM]
 
 
 def write_packet(path, files):

@@ -1,8 +1,6 @@
 # GR86 logger Rev2 · ASC-R2
 
-**Recurring 25-board orders.** For two lots per year, use the [production sourcing review and 25-board quote inputs](production/README.md). The kit keeps U401 PA1616D as the sole owner-fit part. The 5 V regulator is the open supply and design decision.
-
-**Pilot status. Ready for an engineering quote. Hold the assembly order.** The December 8 review matched all 127 factory part codes. For five boards, JLC public stock is short on U121 and Q1102 before assembly allowances, and on C907 and R1205 after estimated allowances. Three other codes need an allocation check. The exact Q1102 is available through Mouser. U121 remains the priority sourcing decision. The owner fits the bare PA1616D. [Orderability review and sourcing decisions](assembly/orderability-review.md) · [Two-board quantities](assembly/stock-two.csv) · [Five-board quantities](assembly/stock-five.csv) · [Quote exceptions](assembly/quote-exceptions.csv)
+The native ASC-R2 assembly implements the 25-board production BOM, including the LTC4367 tape carrier and TPS3808E-Q1 supervisor. Factory work covers 300 placements, including the N8R2 module. The owner fits U401. The supplier has yet to allocate U121 or accept the external material. [Production review, simulation and order status](production/layout-review.md) · [25-board quote packet](production/ASC-R2-25-for-quote.zip)
 
 ## Two- and five-board pilot quote
 

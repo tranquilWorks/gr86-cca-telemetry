@@ -81514,7 +81514,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "TPS3808G33-Q1 3.07V RESET"
+		(property "Value" "TPS3808E-Q1 3.07V RESET"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81527,7 +81527,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808e-q1.pdf"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81540,7 +81540,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "I32 design history. RVB21 staged reset correction; native validation pending"
+		(property "Description" "Automotive supervisor, open-drain reset, 100k CT strap to VDD."
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81553,7 +81553,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TPS3808G33QDBVRQ1"
+		(property "MPN" "TPS3808EG33DBVRQ1"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81579,7 +81579,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C414616"
+		(property "LCSC" "C34172507"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81618,7 +81618,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C414616"
+		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C34172507"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81631,7 +81631,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierMPN" "TPS3808G33QDBVRQ1"
+		(property "SupplierMPN" "TPS3808EG33DBVRQ1"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -81644,7 +81644,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Qualification" "RVB21 source candidate; RESET_REVIEW.md; native ERC/DRC and assembly validation pending"
+		(property "Qualification" "First article must verify reset assertion and release during startup and brownout."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -90289,7 +90289,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "LTC4367HMS8#PBF"
+		(property "Value" "LTC4367HMS8#TRPBF"
 			(at 0 -2.45 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -90328,7 +90328,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "LTC4367HMS8#PBF"
+		(property "MPN" "LTC4367HMS8#TRPBF"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -90353,7 +90353,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C688370"
+		(property "LCSC" "C688371"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -90377,7 +90377,7 @@
 				)
 			)
 		)
-		(property "Qualification" "Owner accepts H-grade #PBF without #W controlled-manufacturing pedigree; electrical equivalence only"
+		(property "Qualification" "Quote Global Sourcing or accepted consignment for the tape carrier."
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -90403,7 +90403,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C688370"
+		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C688371"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -90416,7 +90416,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierMPN" "LTC4367HMS8#PBF"
+		(property "SupplierMPN" "LTC4367HMS8#TRPBF"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)

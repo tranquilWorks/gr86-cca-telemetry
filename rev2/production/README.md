@@ -1,4 +1,8 @@
-# Rev2 sourcing for two 25-board builds per year
+# Rev2 production sourcing
+
+**Current native assembly.** The U101 and U202 selections now appear in both KiCad and the factory BOM. The fresh [25-board material screen](stock-25x2-quote.csv), [distributor observations](distributor-recheck.csv) and [electrical and layout evaluation](layout-review.md) supersede the initial inventory counts below. Download the [25-board review packet](ASC-R2-25-for-quote.zip).
+
+## December 8 sourcing proposal
 
 **Design for 300 factory placements per logger. Hand-fit only U401 PA1616D, then flash and run the acceptance test.** At 50 boards per year the best use of a layout change is the U121 5 V regulator. The remaining shortages can largely be filled by exact parts or alternate packing and assembled by JLC on the existing copper. First establish a committed regulator supply for the existing artwork or qualify the new power stage. The branch includes a two-part engineering BOM variant for the existing artwork. The new power stage is a proposed ECO.
 
@@ -47,16 +51,15 @@ The [machine-readable alternative register](alternates.csv) records original and
 3. Approve one representative assembled first article for the selected supply configuration. Verify power, U202 brownout and boot, USB mechanical retention if the alternate is fitted, and Q1102 joint/thermal behavior. For routine units use one J201 pogo fixture to flash the controlled image and record ITP results against board serial and lot. The owner’s routine work is GNSS soldering, ITP and flashing. If shipped as a kit, order a finished tested harness separately. The earlier optional TE 1376607-1 loose tab has an aftermarket/EOL notice. Specify active strip terminal 1376109-1 on the supplier’s tooling. [First-article measurements](../verification/first-article.csv) · [Harness purchasing](research/connectors-and-harness.md)
 4. Repeat the exact-MPN stock and lifecycle check before each semiannual order. A manufacturer active flag and a distributor listing describe different things. The [lifecycle review](research/lifecycle.md) identifies the exact data source for approved parts and the remaining gaps. No order, factory material reservation or physical qualification is recorded here.
 
-## Regenerate the quote and stock report
+## Reproduce this production assembly
 
-Run from the rev2 directory. Supply an empty cache directory for a new observation. The ZIP is an engineering quote on the current copper with the U101 and U202 substitutions. It requires an exact LM5164-Q1 allocation.
+From the Rev2 directory, run the following commands with KiCad 9.0.9 and ngspice 39. Use a new cache directory for a dated inventory update.
 
 ```sh
-python3 tools/catalog.py manufacturing/by-designator.csv /tmp/gr86-new-catalog /tmp/gr86-catalog.json
-python3 tools/production_stock.py /tmp/gr86-catalog.json /tmp/gr86-25x2.csv
-python3 tools/catalog.py --quote-variant production/quote-variant.csv /tmp/gr86-new-catalog /tmp/gr86-quote-parts.json
-python3 tools/production_stock.py /tmp/gr86-catalog.json /tmp/gr86-25x2-quote.csv --quote-alternates /tmp/gr86-quote-parts.json
+python3 tools/production_sim.py verification/production-simulation.csv
 python3 tools/production_quote.py --zip /tmp/ASC-R2-25-for-quote.zip
+python3 tools/catalog.py manufacturing/by-designator.csv /tmp/gr86-fresh-pages /tmp/current-JLC.json
+python3 tools/production_stock.py /tmp/current-JLC.json /tmp/current-25x2.csv
 ```
 
-[Factory assembly request](assembly-order.md) · [Factory Gerbers with U401 paste omitted](../manufacturing/Factory-Gerbers-and-drills.zip) · [Assembly coordinates](../manufacturing/CPL.csv)
+The production quote command binds the selected parts to the issued artwork and inspection files. The historical sourcing and lifecycle ledgers retain the original ordering codes. The populated U202 still needs an assembled reset test.

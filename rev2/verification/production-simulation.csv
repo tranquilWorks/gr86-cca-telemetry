@@ -1,0 +1,17 @@
+screen,VIN_V,diode_Vf_V,tolerance_corner,ton_ns,fsw_kHz,FB_pp_mV,VDD_V,prescribed_release_ms,EN_low_V,EN_high_V,EN_reasserted_V,datasheet_screen
+feedback,6,0,-1,2104.56,395.9656,15.52786,,,,,,outside
+feedback,6,0,1,2108.773,395.1744,14.04535,,,,,,outside
+feedback,7.5,0,-1,1683.648,395.9656,31.03166,,,,,,outside
+feedback,7.5,0,1,1687.019,395.1744,28.06446,,,,,,outside
+feedback,9,0,-1,1403.04,395.9656,41.36451,,,,,,outside
+feedback,9,0,1,1405.849,395.1744,37.40755,,,,,,outside
+feedback,12,0,-1,1052.28,395.9656,54.29353,,,,,,outside
+feedback,12,0,1,1054.387,395.1744,49.10013,,,,,,outside
+feedback,16,0,-1,789.21,395.9656,64.0074,,,,,,inside
+feedback,16,0,1,790.79,395.1744,57.88792,,,,,,inside
+feedback,24,0,-1,526.14,395.9656,73.73969,,,,,,inside
+feedback,24,0,1,527.1933,395.1744,66.69614,,,,,,inside
+reset,,,,,,,3,180,0.6406988,3,0.6406988,inside
+reset,,,,,,,3,420,0.6406988,3,0.6406988,inside
+reset,,,,,,,3.393206,180,0.6771004,3.393206,0.6771005,inside
+reset,,,,,,,3.393206,420,0.6771004,3.393206,0.6771005,inside
