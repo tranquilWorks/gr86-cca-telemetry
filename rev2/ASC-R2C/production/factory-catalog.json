@@ -714,13 +714,12 @@
     "code": "C19679768",
     "url": "https://jlcpcb.com/partdetail/C19679768",
     "references": [
-      "R155",
-      "R1402"
+      "R155"
     ],
     "bom_mpn": [
       "PTFR0603B11K8N9"
     ],
-    "per_board": 2,
+    "per_board": 1,
     "mpn": "PTFR0603B11K8N9",
     "brand": "RESI",
     "overseas_stock": 157,
@@ -1537,12 +1536,13 @@
     "references": [
       "R161",
       "R163",
-      "R170"
+      "R170",
+      "R1403"
     ],
     "bom_mpn": [
       "PTFR0603Q1K00N9"
     ],
-    "per_board": 3,
+    "per_board": 4,
     "mpn": "PTFR0603Q1K00N9",
     "brand": "RESI",
     "overseas_stock": 15521,
@@ -1857,6 +1857,60 @@
     ],
     "page_sha256": "0044b34821a64447760bac0ce34747da388e6a77bf5459defa08c675c51d573a",
     "retrieved_utc": "2026-12-09T02:28:24.352371+00:00"
+  },
+  {
+    "code": "C2692831",
+    "url": "https://jlcpcb.com/partdetail/C2692831",
+    "references": [
+      "R1402"
+    ],
+    "bom_mpn": [
+      "PTFR0603B360RN9"
+    ],
+    "per_board": 1,
+    "mpn": "PTFR0603B360RN9",
+    "brand": "RESI",
+    "overseas_stock": 4286,
+    "presale": 4233,
+    "base_loss": 0,
+    "minimum_placement": 5,
+    "package_quantity": 5000,
+    "assembly_mode": "smtWeld",
+    "initial_price_usd": 0.1888,
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1888"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1532"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1378"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1187"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0917"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0866"
+      }
+    ],
+    "page_sha256": "cde4043cddb7aa863f8d6bddc4f304b7250feba2c25e65430b413c798d3a4876",
+    "retrieved_utc": "2026-12-09T03:30:29.881425+00:00"
   },
   {
     "code": "C2879865",
@@ -2797,7 +2851,7 @@
     "url": "https://jlcpcb.com/partdetail/C3942722",
     "references": [
       "R156",
-      "R1403"
+      "R1401"
     ],
     "bom_mpn": [
       "RNCF0603TKY4K99"
@@ -4514,13 +4568,12 @@
       "R104",
       "R121",
       "R1102",
-      "R1401",
       "R1123"
     ],
     "bom_mpn": [
       "RT0603BRD0714K7L"
     ],
-    "per_board": 5,
+    "per_board": 4,
     "mpn": "RT0603BRD0714K7L",
     "brand": "YAGEO",
     "overseas_stock": 31256,
@@ -4679,13 +4732,12 @@
     "references": [
       "R807",
       "R1203",
-      "R1204",
-      "R1404"
+      "R1204"
     ],
     "bom_mpn": [
       "CRCW060322R0FKEA"
     ],
-    "per_board": 4,
+    "per_board": 3,
     "mpn": "CRCW060322R0FKEA",
     "brand": "Vishay Intertech",
     "overseas_stock": 149433,
@@ -6576,6 +6628,60 @@
     ],
     "page_sha256": "ec9739a685480377cc4266144fe94b2b7682b9d6ab17148670a555694b11ca28",
     "retrieved_utc": "2026-12-09T02:28:45.300827+00:00"
+  },
+  {
+    "code": "C861082",
+    "url": "https://jlcpcb.com/partdetail/C861082",
+    "references": [
+      "R1404"
+    ],
+    "bom_mpn": [
+      "RT0603BRD0710RL"
+    ],
+    "per_board": 1,
+    "mpn": "RT0603BRD0710RL",
+    "brand": "YAGEO",
+    "overseas_stock": 38291,
+    "presale": 21938,
+    "base_loss": 8,
+    "minimum_placement": 5,
+    "package_quantity": 5000,
+    "assembly_mode": "smtWeld",
+    "initial_price_usd": 0.076,
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.076"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0642"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0583"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0539"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0503"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0485"
+      }
+    ],
+    "page_sha256": "5638b12eea280f685b05a32370fe8e18b6aff63017867601ea9afb9e44e392b9",
+    "retrieved_utc": "2026-12-09T03:30:26.645338+00:00"
   },
   {
     "code": "C861352",
