@@ -1,0 +1,1505 @@
+{
+  "native_component_and_pin_checks": 902,
+  "display_event_count": 123,
+  "display_ratings": {
+    "max_ds": {
+      "case": "negative220_low_pinch_off_30uH_30nF",
+      "volts": 155.8956,
+      "lower_V": 0,
+      "upper_V": 200,
+      "within_comparison": true
+    },
+    "min_gs": {
+      "case": "negative220_high_pinch_off_2uH_30nF",
+      "volts": -15.4893,
+      "lower_V": -20,
+      "upper_V": 0,
+      "within_comparison": true
+    },
+    "max_gs": {
+      "case": "negative220_hot_screen_off_2uH_30nF",
+      "volts": 0.6614086,
+      "lower_V": 0,
+      "upper_V": 20,
+      "within_comparison": true
+    },
+    "max_local": {
+      "case": "negative220_high_pinch_off_2uH_30nF",
+      "volts": 25.52598,
+      "lower_V": 0,
+      "upper_V": 62,
+      "within_comparison": true
+    },
+    "min_local": {
+      "case": "negative112_low_pinch_off_10uH_30nF",
+      "volts": -29.27037,
+      "lower_V": -60,
+      "upper_V": 62,
+      "within_comparison": true
+    },
+    "min_in_out": {
+      "case": "negative112_low_pinch_held_output_10uH_30nF",
+      "volts": -45.27037,
+      "lower_V": -60,
+      "upper_V": 62,
+      "within_comparison": true
+    },
+    "max_raw_cap": {
+      "case": "negative220_low_pinch_off_30uH_30nF",
+      "volts": 176.4187,
+      "lower_V": 0,
+      "upper_V": 250,
+      "within_comparison": true
+    },
+    "min_raw_cap": {
+      "case": "negative112_hot_screen_enabled_2uH_30nF",
+      "volts": -30.19417,
+      "lower_V": -250,
+      "upper_V": 250,
+      "within_comparison": true
+    }
+  },
+  "display_low_line": {
+    "hot_fuse_allocation_A": 0.6975,
+    "allowable_added_R_at_hot_fuse_allocation_ohm": 1.1190596139793247,
+    "load_A_by_pass_ohm": {
+      "0.095": 0.6410392932414322,
+      "0.285": 0.65011521554148,
+      "0.55": 0.6637098135974057,
+      "1.1": 0.696246170990677,
+      "1.375": 0.7153439790686549
+    }
+  },
+  "display_pulse_maxima": {
+    "pass_w": [
+      471.302,
+      "negative220_hot_screen_off_2uH_30nF"
+    ],
+    "pass_j": [
+      10.2388,
+      "dump101_low_pinch_held_on_10uH_30nF"
+    ],
+    "fuse_i2t": [
+      0.13982,
+      "negative112_low_pinch_enabled_10uH_200nF"
+    ],
+    "clamp_j": [
+      0.477401,
+      "negative112_low_pinch_enabled_10uH_30nF"
+    ]
+  },
+  "display_start": {
+    "cases": {
+      "fast": {
+        "timing_cap_nF": 359.55,
+        "slew_V_per_s": 390.0709219858156,
+        "capacitive_A": 0.08585460992907801,
+        "full_power_load_minimum_input_V": 6.807133393020468,
+        "shutdown_exit_typical_ms": 5.463475000000001,
+        "power_good_typical_ms": 8.066,
+        "estimated_release_ms": {
+          "9.5": 37.88402045454546,
+          "16": 54.54765681818183
+        }
+      },
+      "nominal": {
+        "timing_cap_nF": 470.0,
+        "slew_V_per_s": 246.0,
+        "capacitive_A": 0.0541446,
+        "full_power_load_minimum_input_V": 6.566185727268565,
+        "shutdown_exit_typical_ms": 7.065,
+        "power_good_typical_ms": 10.275,
+        "estimated_release_ms": {
+          "9.5": 55.957886178861784,
+          "16": 82.38065040650407
+        }
+      },
+      "slow": {
+        "timing_cap_nF": 594.5500000000001,
+        "slew_V_per_s": 159.7847111260617,
+        "capacitive_A": 0.03516861491884618,
+        "full_power_load_minimum_input_V": 6.42998593741365,
+        "shutdown_exit_typical_ms": 8.870975,
+        "power_good_typical_ms": 12.766000000000002,
+        "estimated_release_ms": {
+          "9.5": 81.09197500000002,
+          "16": 121.77171184210529
+        }
+      }
+    },
+    "modeled_output_cap_F": 0.0002201,
+    "full_power_input_W": 5.882352941176471,
+    "current_limit_comparison_A": 0.95,
+    "scope": "Linear no-overload ramp to MAIN voltage; conservative full swing plus typical delay terms",
+    "exclusions": [
+      "capacitor DC bias and aging",
+      "remote converter UVLO, startup demand and wiring drop",
+      "thermal regulation and overload",
+      "firmware polling latency"
+    ],
+    "current_limit_conditions": "TI overload minimum at 12 kOhm and 1 V IN-OUT differential under table 7.5 conditions"
+  },
+  "display_thresholds": {
+    "reference": "U1101 IN relative to U1101 RTN",
+    "fuse_loading": {
+      "F101": {
+        "modeled_continuous_A": 0.4865012607536142,
+        "25C_allocation_A": 0.75,
+        "25C_headroom_A": 0.2634987392463858,
+        "minimum_temperature_rerating_factor": 0.6486683476714856
+      },
+      "F1101": {
+        "modeled_continuous_A": 0.65011521554148,
+        "25C_allocation_A": 0.75,
+        "25C_headroom_A": 0.09988478445852,
+        "minimum_temperature_rerating_factor": 0.86682028738864
+      }
+    },
+    "edges": {
+      "uv_rise": {
+        "nominal_V": 7.453157894736842,
+        "initial_25C": {
+          "min_V": 7.328609566591305,
+          "max_V": 7.703557486591855,
+          "cases": 64
+        },
+        "minus40_to_125C": {
+          "min_V": 7.297872862312795,
+          "max_V": 7.735985526312602,
+          "cases": 64
+        }
+      },
+      "uv_fall": {
+        "nominal_V": 6.889473684210527,
+        "initial_25C": {
+          "min_V": 6.734608567590305,
+          "max_V": 7.076188011853959,
+          "cases": 64
+        },
+        "minus40_to_125C": {
+          "min_V": 6.706360646349207,
+          "max_V": 7.105972595560983,
+          "cases": 64
+        }
+      },
+      "ov_rise": {
+        "nominal_V": 18.409299999999998,
+        "initial_25C": {
+          "min_V": 18.038631495974023,
+          "max_V": 19.013734456986985,
+          "cases": 64
+        },
+        "minus40_to_125C": {
+          "min_V": 17.954430406408886,
+          "max_V": 19.102831957488988,
+          "cases": 64
+        }
+      },
+      "ov_fall": {
+        "nominal_V": 17.017,
+        "initial_25C": {
+          "min_V": 16.72613893853147,
+          "max_V": 17.463837560090088,
+          "cases": 64
+        },
+        "minus40_to_125C": {
+          "min_V": 16.648060006360055,
+          "max_V": 17.545667406973557,
+          "cases": 64
+        }
+      }
+    },
+    "display_load_A": 0.65011521554148,
+    "modeled_pre_IN_ohms": 0.44500000000000006,
+    "modeled_low_input_V": 9.210698729084042,
+    "model_margins_V": {
+      "startup_at_loaded_low_MAIN_V": 1.47471320277144,
+      "remain_on_at_loaded_low_MAIN_V": 2.1047261335230587,
+      "recover_from_OV_at_high_MAIN_V": 0.6480600063600548,
+      "avoid_OV_at_high_MAIN_V": 1.9544304064088855
+    },
+    "resistor_tcr_ppm_per_K": 25,
+    "comparator_leakage_bound_A": 1e-07,
+    "exclusions": [
+      "aging",
+      "board leakage",
+      "measured RTN-to-ground offset",
+      "actual harness and fuse drop",
+      "dynamic transients and thermal gradients beyond bounds"
+    ]
+  },
+  "asc_feed": {
+    "main_min_V": 9.5,
+    "required_source_capacity_A": 2,
+    "proposed_external_fuse_A": 3,
+    "low_corner": {
+      "core_only": {
+        "core_A": 0.4865012607536142,
+        "display_A": 0,
+        "shared_A": 0.4865012607536142,
+        "source_allocation_remaining_A": 1.5134987392463857,
+        "min_source_V_by_measured_loop_ohm": {
+          "0": 9.5,
+          "0.1": 9.548650126075362,
+          "0.25": 9.621625315188403,
+          "0.5": 9.743250630376806,
+          "0.75": 9.86487594556521,
+          "1.0": 9.986501260753615
+        },
+        "max_loop_ohm_by_source_V": {
+          "9.5": 0.0,
+          "10.0": 1.0277465658063776,
+          "10.5": 2.055493131612755,
+          "11.0": 3.0832396974191325,
+          "12.0": 5.138732829031888
+        }
+      },
+      "core_and_display": {
+        "core_A": 0.4865012607536142,
+        "display_A": 0.65011521554148,
+        "shared_A": 1.136616476295094,
+        "source_allocation_remaining_A": 0.8633835237049059,
+        "min_source_V_by_measured_loop_ohm": {
+          "0": 9.5,
+          "0.1": 9.61366164762951,
+          "0.25": 9.784154119073774,
+          "0.5": 10.068308238147548,
+          "0.75": 10.35246235722132,
+          "1.0": 10.636616476295094
+        },
+        "max_loop_ohm_by_source_V": {
+          "9.5": 0.0,
+          "10.0": 0.4399021221562756,
+          "10.5": 0.8798042443125512,
+          "11.0": 1.3197063664688267,
+          "12.0": 2.199510610781378
+        }
+      },
+      "peak_core_and_display": {
+        "core_A": 0.7009078903015195,
+        "display_A": 0.65011521554148,
+        "shared_A": 1.3510231058429993,
+        "source_allocation_remaining_A": 0.6489768941570007,
+        "min_source_V_by_measured_loop_ohm": {
+          "0": 9.5,
+          "0.1": 9.6351023105843,
+          "0.25": 9.83775577646075,
+          "0.5": 10.175511552921499,
+          "0.75": 10.513267329382249,
+          "1.0": 10.851023105843
+        },
+        "max_loop_ohm_by_source_V": {
+          "9.5": 0.0,
+          "10.0": 0.37008989545594373,
+          "10.5": 0.7401797909118875,
+          "11.0": 1.1102696863678312,
+          "12.0": 1.8504494772797186
+        }
+      }
+    },
+    "reference": "Source-side positive to source-side return, under the stated total load",
+    "loop": "ASC battery positive and return paths, harness fuse, conductors and contacts up to MAIN",
+    "exclusions": [
+      "vehicle supply regulation and inrush",
+      "alternate current through the ASC ground",
+      "connector or fuse temperature and pulse clearing",
+      "power interruption during cranking"
+    ]
+  },
+  "asc_returns": {
+    "main_min_V": 9.5,
+    "peak_A": 1.3510231058429993,
+    "allocation_A": 2,
+    "total_loop_limit_at_loaded_10V_ohm": {
+      "peak": 0.37008989545594373,
+      "allocation": 0.25
+    },
+    "one_way_length_m": 1.0,
+    "wire_max_R20_ohm_per_m": 0.0371,
+    "wire_only_equal_ground_potential": [
+      {
+        "return_state": "both",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 20,
+        "wire_drop_V": 0.0751844358401629,
+        "min_source_for_normal_MAIN_V": 9.575184435840162,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.31443989545594375,
+        "pin1_A": 0.6755115529214997,
+        "pin9_A": 0.6755115529214997,
+        "board_ground_V": 0.025061478613387637
+      },
+      {
+        "return_state": "both",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 20,
+        "wire_drop_V": 0.11130000000000001,
+        "min_source_for_normal_MAIN_V": 9.6113,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.19435,
+        "pin1_A": 1.0,
+        "pin9_A": 1.0,
+        "board_ground_V": 0.0371
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 20,
+        "wire_drop_V": 0.10024591445355055,
+        "min_source_for_normal_MAIN_V": 9.60024591445355,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2958898954559437,
+        "pin1_A": 1.3510231058429993,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.050122957226775275
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 20,
+        "wire_drop_V": 0.1484,
+        "min_source_for_normal_MAIN_V": 9.6484,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.1758,
+        "pin1_A": 2,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.0742
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 20,
+        "wire_drop_V": 0.10024591445355055,
+        "min_source_for_normal_MAIN_V": 9.60024591445355,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2958898954559437,
+        "pin1_A": 0.0,
+        "pin9_A": 1.3510231058429993,
+        "board_ground_V": 0.050122957226775275
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 20,
+        "wire_drop_V": 0.1484,
+        "min_source_for_normal_MAIN_V": 9.6484,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.1758,
+        "pin1_A": 0.0,
+        "pin9_A": 2,
+        "board_ground_V": 0.0742
+      },
+      {
+        "return_state": "both",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 85,
+        "wire_drop_V": 0.09439029997553253,
+        "min_source_for_normal_MAIN_V": 9.594390299975533,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.3002241029559437,
+        "pin1_A": 0.6755115529214997,
+        "pin9_A": 0.6755115529214997,
+        "board_ground_V": 0.03146343332517751
+      },
+      {
+        "return_state": "both",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 85,
+        "wire_drop_V": 0.139731585,
+        "min_source_for_normal_MAIN_V": 9.639731585,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.1801342075,
+        "pin1_A": 1.0,
+        "pin9_A": 1.0,
+        "board_ground_V": 0.046577195
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 85,
+        "wire_drop_V": 0.12585373330071004,
+        "min_source_for_normal_MAIN_V": 9.62585373330071,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2769355054559437,
+        "pin1_A": 1.3510231058429993,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.06292686665035502
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 85,
+        "wire_drop_V": 0.18630878,
+        "min_source_for_normal_MAIN_V": 9.68630878,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.15684561,
+        "pin1_A": 2,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.09315439
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 85,
+        "wire_drop_V": 0.12585373330071004,
+        "min_source_for_normal_MAIN_V": 9.62585373330071,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2769355054559437,
+        "pin1_A": 0.0,
+        "pin9_A": 1.3510231058429993,
+        "board_ground_V": 0.06292686665035502
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 85,
+        "wire_drop_V": 0.18630878,
+        "min_source_for_normal_MAIN_V": 9.68630878,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.15684561,
+        "pin1_A": 0.0,
+        "pin9_A": 2,
+        "board_ground_V": 0.09315439
+      },
+      {
+        "return_state": "both",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 105,
+        "wire_drop_V": 0.10029979663256934,
+        "min_source_for_normal_MAIN_V": 9.60029979663257,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2958500129559437,
+        "pin1_A": 0.6755115529214997,
+        "pin9_A": 0.6755115529214997,
+        "board_ground_V": 0.03343326554418978
+      },
+      {
+        "return_state": "both",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 105,
+        "wire_drop_V": 0.14847976499999999,
+        "min_source_for_normal_MAIN_V": 9.648479765,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.1757601175,
+        "pin1_A": 1.0,
+        "pin9_A": 1.0,
+        "board_ground_V": 0.049493255
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 105,
+        "wire_drop_V": 0.13373306217675912,
+        "min_source_for_normal_MAIN_V": 9.63373306217676,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2711033854559437,
+        "pin1_A": 1.3510231058429993,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.06686653108837956
+      },
+      {
+        "return_state": "pin1_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 105,
+        "wire_drop_V": 0.19797302,
+        "min_source_for_normal_MAIN_V": 9.69797302,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.15101349,
+        "pin1_A": 2,
+        "pin9_A": 0.0,
+        "board_ground_V": 0.09898651
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "coincident_peak",
+        "load_A": 1.3510231058429993,
+        "wire_C": 105,
+        "wire_drop_V": 0.13373306217675912,
+        "min_source_for_normal_MAIN_V": 9.63373306217676,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2711033854559437,
+        "pin1_A": 0.0,
+        "pin9_A": 1.3510231058429993,
+        "board_ground_V": 0.06686653108837956
+      },
+      {
+        "return_state": "pin9_only",
+        "load": "allocation_fixture",
+        "load_A": 2,
+        "wire_C": 105,
+        "wire_drop_V": 0.19797302,
+        "min_source_for_normal_MAIN_V": 9.69797302,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.15101349,
+        "pin1_A": 0.0,
+        "pin9_A": 2,
+        "board_ground_V": 0.09898651
+      }
+    ],
+    "sensitivity_100mohm_each_plus50mV_pin1": {
+      "at_peak": {
+        "pin1_A": 0.42551155292149967,
+        "pin9_A": 0.9255115529214997,
+        "board_ground_V": 0.09255115529214997
+      },
+      "zero_external_load": {
+        "pin1_A": -0.25,
+        "pin9_A": 0.25,
+        "board_ground_V": 0.025
+      }
+    },
+    "limitations": [
+      "Loaded pin 3 voltage is relative to the common vehicle reference.",
+      "Residual budget includes contacts, crimps, fuse and remaining return impedance between probe datums.",
+      "Unknown shared ground impedance also carries full load. Both-open behavior needs alternate-path analysis.",
+      "No inrush, fuse clearing, current rating, temperature-rise or vehicle capacity qualification."
+    ]
+  },
+  "asc_ignition": {
+    "DC_and_positive_pulse": {
+      "0": {
+        "pin_min_V": -0.00520251,
+        "pin_max_V": 0.00520251,
+        "ignition_max_A": 5.134214676374861e-09
+      },
+      "1": {
+        "pin_min_V": 0.31943947947124457,
+        "pin_max_V": 0.34741366310539207,
+        "ignition_max_A": 6.718653925536476e-07
+      },
+      "5": {
+        "pin_min_V": 1.6174562327738966,
+        "pin_max_V": 1.7165375768053552,
+        "ignition_max_A": 3.339326962768238e-06
+      },
+      "9": {
+        "pin_min_V": 2.9154729860765483,
+        "pin_max_V": 3.0856614905053186,
+        "ignition_max_A": 6.0067885329828286e-06
+      },
+      "10": {
+        "pin_min_V": 3.2399771744022114,
+        "pin_max_V": 3.4279424689303095,
+        "ignition_max_A": 6.673653925536476e-06
+      },
+      "12": {
+        "pin_min_V": 3.8889855510535374,
+        "pin_max_V": 4.1125044257802905,
+        "ignition_max_A": 8.007384710643772e-06
+      },
+      "15": {
+        "pin_min_V": 4.862498116030526,
+        "pin_max_V": 5.139347361055263,
+        "ignition_max_A": 1.0007980888304714e-05
+      },
+      "16": {
+        "pin_min_V": 5.18700230435619,
+        "pin_max_V": 5.481628339480254,
+        "ignition_max_A": 1.0674846280858364e-05
+      },
+      "35": {
+        "pin_min_V": 11.352581882543788,
+        "pin_max_V": 11.984966929555078,
+        "ignition_max_A": 2.334528873937767e-05
+      },
+      "101": {
+        "pin_min_V": 32.76985831203755,
+        "pin_max_V": 34.57551150560447,
+        "ignition_max_A": 6.73584046479184e-05
+      },
+      "150": {
+        "pin_min_V": 48.67056353999503,
+        "pin_max_V": 51.34727944842901,
+        "ignition_max_A": 0.00010003480888304714
+      }
+    },
+    "open_ignition_pin_abs_V": 0.007803764999999999,
+    "negative_220V_upper_bound_A": 0.00022006557954270373,
+    "negative_220V_per_series_resistor_max_V": 112.1997800219978,
+    "assumptions": "25 C nominal, 100 K resistor drift, assumed constant pin leakage. Zero board leakage/coupling, ideal return. No wake timing or SD flush guarantee."
+  },
+  "core_events": {
+    "input-crank-nominal": {
+      "pre": 12.49221,
+      "feed_min": -4.188043e-05,
+      "feed_max": 12.49221,
+      "controller_max": 12.01996,
+      "q_vds_max": 47.68893,
+      "q_vgs_min": -0.009506492,
+      "q_vgs_max": 14.68404,
+      "fuse_i2t": 6.61625e-05,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-crank-stress": {
+      "pre": 12.42188,
+      "feed_min": -7.780698e-05,
+      "feed_max": 12.42188,
+      "controller_max": 12.08531,
+      "q_vds_max": 52.51039,
+      "q_vgs_min": -0.01314344,
+      "q_vgs_max": 13.88391,
+      "fuse_i2t": 8.19031e-05,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    },
+    "input-dump35-nominal": {
+      "pre": 12.49221,
+      "feed_min": -0.0001035555,
+      "feed_max": 20.09641,
+      "controller_max": 33.5104,
+      "q_vds_max": 61.09251,
+      "q_vgs_min": -0.04481024,
+      "q_vgs_max": 11.06343,
+      "fuse_i2t": 0.000348556,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-dump35-stress": {
+      "pre": 12.42188,
+      "feed_min": -0.0003911721,
+      "feed_max": 20.0305,
+      "controller_max": 33.57574,
+      "q_vds_max": 59.20578,
+      "q_vgs_min": -0.06982346,
+      "q_vgs_max": 11.06727,
+      "fuse_i2t": 0.000318847,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    },
+    "input-dump101-nominal": {
+      "pre": 12.49221,
+      "feed_min": -0.0005466526,
+      "feed_max": 20.17285,
+      "controller_max": 40.50749,
+      "q_vds_max": 100.478,
+      "q_vgs_min": -0.1384412,
+      "q_vgs_max": 11.01836,
+      "fuse_i2t": 0.000149959,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-dump101-stress": {
+      "pre": 12.42188,
+      "feed_min": -0.001321153,
+      "feed_max": 20.13152,
+      "controller_max": 40.50798,
+      "q_vds_max": 100.4758,
+      "q_vgs_min": -0.1921803,
+      "q_vgs_max": 11.03301,
+      "fuse_i2t": 0.000115434,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    },
+    "input-reverse-nominal": {
+      "pre": 12.49221,
+      "feed_min": -0.0001069096,
+      "feed_max": 12.49221,
+      "controller_max": 12.01996,
+      "q_vds_max": 13.10908,
+      "q_vgs_min": -0.02016662,
+      "q_vgs_max": 14.5399,
+      "fuse_i2t": 4.66174e-07,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-reverse-stress": {
+      "pre": 12.42188,
+      "feed_min": -0.0002266691,
+      "feed_max": 12.42188,
+      "controller_max": 12.08531,
+      "q_vds_max": 13.10908,
+      "q_vgs_min": -0.03179134,
+      "q_vgs_max": 13.73462,
+      "fuse_i2t": 4.77479e-07,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    },
+    "input-negative112-nominal": {
+      "pre": 12.49221,
+      "feed_min": -1.42065e-06,
+      "feed_max": 12.49217,
+      "controller_max": 12.01996,
+      "q_vds_max": 14.08931,
+      "q_vgs_min": -0.006152516,
+      "q_vgs_max": 14.53651,
+      "fuse_i2t": 3.36914e-08,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-negative112-stress": {
+      "pre": 12.42188,
+      "feed_min": -4.847242e-05,
+      "feed_max": 12.42188,
+      "controller_max": 12.08531,
+      "q_vds_max": 13.46199,
+      "q_vgs_min": -0.009210132,
+      "q_vgs_max": 13.73405,
+      "fuse_i2t": 4.08154e-08,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    },
+    "input-negative220-nominal": {
+      "pre": 12.49221,
+      "feed_min": 10.13164,
+      "feed_max": 13.29232,
+      "controller_max": 12.01996,
+      "q_vds_max": 13.10908,
+      "q_vgs_min": -5.665965e-06,
+      "q_vgs_max": 12.48146,
+      "fuse_i2t": 8.79213e-09,
+      "restored": 12.49221,
+      "recovers_to_within_0p25V": true
+    },
+    "input-negative220-stress": {
+      "pre": 12.42188,
+      "feed_min": 7.728693,
+      "feed_max": 14.26402,
+      "controller_max": 12.08531,
+      "q_vds_max": 13.10908,
+      "q_vgs_min": -4.888668e-06,
+      "q_vgs_max": 13.61006,
+      "fuse_i2t": 8.79361e-09,
+      "restored": 12.42188,
+      "recovers_to_within_0p25V": true
+    }
+  },
+  "key_cycle": {
+    "5": {
+      "before_key": 1.330598e-08,
+      "first_start": 12.55223,
+      "key_off": 1.330598e-08,
+      "main_while_off": 13.49997,
+      "ignition_high_i": -3.267974e-06,
+      "second_start": 12.55223
+    },
+    "9": {
+      "before_key": 1.330598e-08,
+      "first_start": 12.55223,
+      "key_off": 1.330598e-08,
+      "main_while_off": 13.49997,
+      "ignition_high_i": -5.882354e-06,
+      "second_start": 12.55223
+    },
+    "12": {
+      "before_key": 1.330598e-08,
+      "first_start": 12.55223,
+      "key_off": 1.330598e-08,
+      "main_while_off": 13.49997,
+      "ignition_high_i": -7.843139e-06,
+      "second_start": 12.55223
+    }
+  },
+  "cascade": {
+    "cascade-slow-4.78": {
+      "first_ready": 0.493326,
+      "reset_drop": 0.620435,
+      "second_ready": 1.42798,
+      "load_min": 3.105123,
+      "release_max": 3.374644,
+      "low5": 4.658973,
+      "input_peak": 0.7267562,
+      "coil_peak": 0.8038198,
+      "final3": 3.265391,
+      "keyoff3": 0.004142108,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-slow-5.0": {
+      "first_ready": 0.490189,
+      "reset_drop": 0.620469,
+      "second_ready": 1.42499,
+      "load_min": 3.105085,
+      "release_max": 3.374627,
+      "low5": 4.883972,
+      "input_peak": 0.6933923,
+      "coil_peak": 0.8038211,
+      "final3": 3.265391,
+      "keyoff3": 0.004142343,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-slow-5.18": {
+      "first_ready": 0.488339,
+      "reset_drop": 0.620499,
+      "second_ready": 1.42325,
+      "load_min": 3.105092,
+      "release_max": 3.374645,
+      "low5": 5.067717,
+      "input_peak": 0.6683932,
+      "coil_peak": 0.8038208,
+      "final3": 3.265391,
+      "keyoff3": 0.004142688,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-fast-4.78": {
+      "first_ready": 0.251747,
+      "reset_drop": 0.620512,
+      "second_ready": 1.1864,
+      "load_min": 3.285764,
+      "release_max": 3.422121,
+      "low5": 4.75642,
+      "input_peak": 0.7059058,
+      "coil_peak": 0.7673864,
+      "final3": 3.379482,
+      "keyoff3": 0.005362589,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-fast-5.0": {
+      "first_ready": 0.248665,
+      "reset_drop": 0.62055,
+      "second_ready": 1.18347,
+      "load_min": 3.285767,
+      "release_max": 3.422116,
+      "low5": 4.977354,
+      "input_peak": 0.6747084,
+      "coil_peak": 0.7673865,
+      "final3": 3.379482,
+      "keyoff3": 0.005363468,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-fast-5.18": {
+      "first_ready": 0.246837,
+      "reset_drop": 0.620576,
+      "second_ready": 1.18175,
+      "load_min": 3.285765,
+      "release_max": 3.422121,
+      "low5": 5.158058,
+      "input_peak": 0.6512233,
+      "coil_peak": 0.7673864,
+      "final3": 3.379482,
+      "keyoff3": 0.00536594,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-nominal-4.78": {
+      "first_ready": 0.372413,
+      "reset_drop": 0.620471,
+      "second_ready": 1.30707,
+      "load_min": 3.210058,
+      "release_max": 3.383713,
+      "low5": 4.716951,
+      "input_peak": 0.7080095,
+      "coil_peak": 0.7777447,
+      "final3": 3.322331,
+      "keyoff3": 0.004617318,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-nominal-5.0": {
+      "first_ready": 0.36931,
+      "reset_drop": 0.620507,
+      "second_ready": 1.30411,
+      "load_min": 3.210068,
+      "release_max": 3.383719,
+      "low5": 4.939489,
+      "input_peak": 0.6762455,
+      "coil_peak": 0.7777447,
+      "final3": 3.322331,
+      "keyoff3": 0.00461786,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    },
+    "cascade-nominal-5.18": {
+      "first_ready": 0.367475,
+      "reset_drop": 0.620534,
+      "second_ready": 1.30238,
+      "load_min": 3.210071,
+      "release_max": 3.383721,
+      "low5": 5.121396,
+      "input_peak": 0.6523774,
+      "coil_peak": 0.7777446,
+      "final3": 3.322331,
+      "keyoff3": 0.004616853,
+      "ready_after": 1.0,
+      "rail_window_and_restart": true
+    }
+  },
+  "five_volt_corners": [
+    {
+      "source_V": 8.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.821153010002418,
+      "settled_min_V": 4.878451174803319,
+      "settled_max_V": 4.878814563493618,
+      "restart_min_V": 4.8784537871216,
+      "peak_coil_A": 0.9587446570555366,
+      "unload_max_V": 4.939500972576415,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 4.855498164706221,
+      "settled_min_V": 4.8785048317688045,
+      "settled_max_V": 4.8788555506366835,
+      "restart_min_V": 4.8784537871216,
+      "peak_coil_A": 0.9183908750137713,
+      "unload_max_V": 4.904868645265725,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.981980055472638,
+      "settled_min_V": 5.040689675060751,
+      "settled_max_V": 5.041007467499195,
+      "restart_min_V": 5.040690005243934,
+      "peak_coil_A": 0.9869187864853087,
+      "unload_max_V": 5.103988813528203,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 5.017921304596118,
+      "settled_min_V": 5.040726518026281,
+      "settled_max_V": 5.041042112612629,
+      "restart_min_V": 5.040690005243934,
+      "peak_coil_A": 0.9434800927536443,
+      "unload_max_V": 5.067886285250808,
+      "active_step_within_4p90_to_5p10": true
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.875412517203203,
+      "settled_min_V": 4.930372541899377,
+      "settled_max_V": 4.931029942937226,
+      "restart_min_V": 4.930373621962159,
+      "peak_coil_A": 0.9966146314965835,
+      "unload_max_V": 4.987885433228997,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 4.906391878098706,
+      "settled_min_V": 4.929916596637891,
+      "settled_max_V": 4.933149220154247,
+      "restart_min_V": 4.930373621962159,
+      "peak_coil_A": 0.9692824991609129,
+      "unload_max_V": 4.95608871233133,
+      "active_step_within_4p90_to_5p10": true
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": null,
+      "step_min_V": 5.038230229300881,
+      "settled_min_V": 5.09651631004376,
+      "settled_max_V": 5.097160927462983,
+      "restart_min_V": 5.096511951206737,
+      "peak_coil_A": 1.0274641999859142,
+      "unload_max_V": 5.155409859909689,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 5.070618187854412,
+      "settled_min_V": 5.096577378640851,
+      "settled_max_V": 5.0972134675221605,
+      "restart_min_V": 5.096511951206737,
+      "peak_coil_A": 0.9971478729225465,
+      "unload_max_V": 5.12310199550599,
+      "active_step_within_4p90_to_5p10": false
+    }
+  ],
+  "excitation_budget": {
+    "cases": [
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.816442460002418,
+        "cable_drop_budget_to_4p75_V": 0.06644246000241782,
+        "remote_V_at_95mV_drop": 4.721442460002418
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.873740624803318,
+        "cable_drop_budget_to_4p75_V": 0.12374062480331816,
+        "remote_V_at_95mV_drop": 4.778740624803318
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.766800510002418,
+        "cable_drop_budget_to_4p75_V": 0.016800510002418,
+        "remote_V_at_95mV_drop": 4.671800510002418
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.824098674803318,
+        "cable_drop_budget_to_4p75_V": 0.07409867480331833,
+        "remote_V_at_95mV_drop": 4.729098674803319
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.8507876147062206,
+        "cable_drop_budget_to_4p75_V": 0.10078761470622055,
+        "remote_V_at_95mV_drop": 4.755787614706221
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.873794281768804,
+        "cable_drop_budget_to_4p75_V": 0.12379428176880403,
+        "remote_V_at_95mV_drop": 4.778794281768804
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.801145664706221,
+        "cable_drop_budget_to_4p75_V": 0.05114566470622073,
+        "remote_V_at_95mV_drop": 4.706145664706221
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.824152331768804,
+        "cable_drop_budget_to_4p75_V": 0.0741523317688042,
+        "remote_V_at_95mV_drop": 4.7291523317688045
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.977269505472638,
+        "cable_drop_budget_to_4p75_V": 0.2272695054726377,
+        "remote_V_at_95mV_drop": 4.882269505472638
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.03597912506075,
+        "cable_drop_budget_to_4p75_V": 0.2859791250607504,
+        "remote_V_at_95mV_drop": 4.940979125060751
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.927627555472638,
+        "cable_drop_budget_to_4p75_V": 0.17762755547263787,
+        "remote_V_at_95mV_drop": 4.832627555472638
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.986337175060751,
+        "cable_drop_budget_to_4p75_V": 0.23633717506075058,
+        "remote_V_at_95mV_drop": 4.891337175060751
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.013210754596118,
+        "cable_drop_budget_to_4p75_V": 0.263210754596118,
+        "remote_V_at_95mV_drop": 4.918210754596118
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.03601596802628,
+        "cable_drop_budget_to_4p75_V": 0.2860159680262804,
+        "remote_V_at_95mV_drop": 4.941015968026281
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.963568804596118,
+        "cable_drop_budget_to_4p75_V": 0.21356880459611816,
+        "remote_V_at_95mV_drop": 4.868568804596118
+      },
+      {
+        "source_V": 8.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.9863740180262806,
+        "cable_drop_budget_to_4p75_V": 0.23637401802628055,
+        "remote_V_at_95mV_drop": 4.891374018026281
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.870701967203202,
+        "cable_drop_budget_to_4p75_V": 0.12070196720320236,
+        "remote_V_at_95mV_drop": 4.775701967203203
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.925661991899377,
+        "cable_drop_budget_to_4p75_V": 0.1756619918993767,
+        "remote_V_at_95mV_drop": 4.830661991899377
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.8210600172032025,
+        "cable_drop_budget_to_4p75_V": 0.07106001720320254,
+        "remote_V_at_95mV_drop": 4.726060017203203
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.876020041899377,
+        "cable_drop_budget_to_4p75_V": 0.12602004189937688,
+        "remote_V_at_95mV_drop": 4.781020041899377
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.9016813280987055,
+        "cable_drop_budget_to_4p75_V": 0.1516813280987055,
+        "remote_V_at_95mV_drop": 4.806681328098706
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 4.92520604663789,
+        "cable_drop_budget_to_4p75_V": 0.1752060466378902,
+        "remote_V_at_95mV_drop": 4.83020604663789
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.852039378098706,
+        "cable_drop_budget_to_4p75_V": 0.10203937809870567,
+        "remote_V_at_95mV_drop": 4.757039378098706
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.181,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.87556409663789,
+        "cable_drop_budget_to_4p75_V": 0.12556409663789037,
+        "remote_V_at_95mV_drop": 4.780564096637891
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.0335196793008805,
+        "cable_drop_budget_to_4p75_V": 0.2835196793008805,
+        "remote_V_at_95mV_drop": 4.938519679300881
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.091805760043759,
+        "cable_drop_budget_to_4p75_V": 0.3418057600437594,
+        "remote_V_at_95mV_drop": 4.99680576004376
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 4.983877729300881,
+        "cable_drop_budget_to_4p75_V": 0.2338777293008807,
+        "remote_V_at_95mV_drop": 4.888877729300881
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": null,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 5.04216381004376,
+        "cable_drop_budget_to_4p75_V": 0.2921638100437596,
+        "remote_V_at_95mV_drop": 4.94716381004376
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.065907637854411,
+        "cable_drop_budget_to_4p75_V": 0.3159076378544112,
+        "remote_V_at_95mV_drop": 4.9709076378544115
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.0065,
+        "board_excitation_V": 5.091866828640851,
+        "cable_drop_budget_to_4p75_V": 0.3418668286408506,
+        "remote_V_at_95mV_drop": 4.996866828640851
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "step",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 5.016265687854411,
+        "cable_drop_budget_to_4p75_V": 0.2662656878544114,
+        "remote_V_at_95mV_drop": 4.921265687854412
+      },
+      {
+        "source_V": 16.0,
+        "reference_V": 1.218,
+        "bank_ohm": 0.15,
+        "condition": "settled",
+        "sensor_rail_A": 0.075,
+        "board_excitation_V": 5.042224878640851,
+        "cable_drop_budget_to_4p75_V": 0.2922248786408508,
+        "remote_V_at_95mV_drop": 4.947224878640851
+      }
+    ],
+    "scope": "Assumes enabled U501, 0.25 ohm at sub-100 mA as sensitivity, worst R507, no copper or jumper drop, no reservoir dynamics, 95 mV remote loop allocation. Measure board and remote excitation simultaneously; the remote and other port loads differ."
+  },
+  "analog": {
+    "gains": {
+      "oil_and_excitation": {
+        "nominal": 0.8047847652437203,
+        "low": 0.801586451179824,
+        "high": 0.8079958436281706,
+        "maximum_buffer_V_at_5p25_V": 4.241978179047895
+      },
+      "auxiliary": {
+        "nominal": 0.7247066791498178,
+        "low": 0.7218273997081038,
+        "high": 0.7275974480624073,
+        "maximum_buffer_V_at_5p25_V": 3.8198866023276383
+      }
+    },
+    "divider_pole_Hz": 180.68153093976116,
+    "adc_input_RC_s": 4.7e-07,
+    "illustrative_uncalibrated": [
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 0,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": -0.14873357252293254,
+        "indicated_max_psi_before_calibration_or_clipping": 0.14992282894703973
+      },
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 0,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": -0.5093703706066716,
+        "indicated_max_psi_before_calibration_or_clipping": 3.447766506242904
+      },
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 75,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 74.25633213738533,
+        "indicated_max_psi_before_calibration_or_clipping": 75.7496141447352
+      },
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 75,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 72.45314814696665,
+        "indicated_max_psi_before_calibration_or_clipping": 77.58174952101069
+      },
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 150,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 148.66139784729359,
+        "indicated_max_psi_before_calibration_or_clipping": 151.34930546052337
+      },
+      {
+        "board_excitation_V": 4.9,
+        "actual_psi": 150,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 145.41566666453994,
+        "indicated_max_psi_before_calibration_or_clipping": 151.71573253577844
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 0,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": -0.14873357252293254,
+        "indicated_max_psi_before_calibration_or_clipping": 0.14992282894703973
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 0,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": -0.5021576346449966,
+        "indicated_max_psi_before_calibration_or_clipping": 3.381809632696985
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 75,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 74.25633213738533,
+        "indicated_max_psi_before_calibration_or_clipping": 75.7496141447352
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 75,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 72.48921182677502,
+        "indicated_max_psi_before_calibration_or_clipping": 77.54510681348518
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 150,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 148.66139784729359,
+        "indicated_max_psi_before_calibration_or_clipping": 151.34930546052337
+      },
+      {
+        "board_excitation_V": 5.0,
+        "actual_psi": 150,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 145.48058128819505,
+        "indicated_max_psi_before_calibration_or_clipping": 151.70840399427337
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 0,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": -0.14873357252292996,
+        "indicated_max_psi_before_calibration_or_clipping": 0.1499228289470423
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 0,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": -0.49522775107397204,
+        "indicated_max_psi_before_calibration_or_clipping": 3.3184393032116937
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 75,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 74.25633213738533,
+        "indicated_max_psi_before_calibration_or_clipping": 75.7496141447352
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 75,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 72.52386124463013,
+        "indicated_max_psi_before_calibration_or_clipping": 77.50990107488224
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 150,
+        "loop_drop_V": 0,
+        "indicated_min_psi_before_calibration_or_clipping": 148.6613978472936,
+        "indicated_max_psi_before_calibration_or_clipping": 151.34930546052337
+      },
+      {
+        "board_excitation_V": 5.1,
+        "actual_psi": 150,
+        "loop_drop_V": 0.095,
+        "indicated_min_psi_before_calibration_or_clipping": 145.54295024033425,
+        "indicated_max_psi_before_calibration_or_clipping": 151.70136284655277
+      }
+    ],
+    "scope": "Ideal buffer and ADC. Excludes offset, bandwidth, settling, timestamp skew, ADC and sensor errors. Calibration residuals and the distribution of cable/return drop must be measured on each setup."
+  },
+  "external_antenna": {
+    "series_reactance_at_L1_ohm": [
+      14.254064347157085,
+      15.837849274618982,
+      17.42163420208088
+    ],
+    "scope": "Direct DC path from PA1616D RF bias through L406 to J401 center, ESD shunt D402. Reactance only; impedance, insertion loss, antenna supply and reception require a physical fixture."
+  }
+}

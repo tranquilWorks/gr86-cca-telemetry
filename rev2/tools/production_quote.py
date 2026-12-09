@@ -25,6 +25,8 @@ SUPPLIER_FILES = (
     "assembly/placement-datums.csv",
     "drawings/schematic.pdf",
     "drawings/assembly-orientation.pdf",
+    "drawings/service-legend.pdf",
+    "assembly/test-points.csv",
     "drawings/enclosure-fit.pdf",
     "drawings/mated-fit.pdf",
     "verification/first-article.csv",
@@ -35,7 +37,7 @@ SUPPLIER_FILES = (
 
 # SHA-256 of the sorted path and content hashes of issued CAD and quote inputs.
 # A change in geometry, assembly, inspection inputs or variant needs engineering review.
-ISSUED_INPUTS = "057bbb09575cbab2f5c6248b3759c496b0249ed6274bfed58d8f5b173808c6bb"
+ISSUED_INPUTS = "b79284a45d6e126286724fb94e9c2017504db9ed2389f507c31fda2adff54e57"
 
 
 def read_inputs():

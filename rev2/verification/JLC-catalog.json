@@ -11,15 +11,47 @@
     "per_board": 1,
     "mpn": "DM3AT-SF-PEJM5",
     "brand": "HRS(Hirose)",
-    "overseas_stock": 6005,
-    "presale": 5677,
+    "overseas_stock": 6003,
+    "presale": 5675,
     "base_loss": 0,
     "minimum_placement": 0,
     "package_quantity": 1500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.3902,
-    "page_sha256": "dc6e2de06534062582b6a9cc63427a0772eb453f12e131097207d8978aca5452",
-    "retrieved_utc": "2026-12-08T23:00:27.727027+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.3902"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.1643"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.0415"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.9023"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.7958"
+      },
+      {
+        "minimum": 1500,
+        "maximum": -1,
+        "unit_usd": "0.768"
+      }
+    ],
+    "page_sha256": "ff493859f059162775bdec4331e95fda0d6466c05817b29669069e113452fb55",
+    "retrieved_utc": "2026-12-08T23:47:15.230861+00:00"
   },
   {
     "code": "C126589",
@@ -34,14 +66,46 @@
     "mpn": "GCM21BR71C225KA64L",
     "brand": "Murata Electronics",
     "overseas_stock": 17522,
-    "presale": 16733,
+    "presale": 16737,
     "base_loss": 6,
     "minimum_placement": 20,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0421,
-    "page_sha256": "d19a2758b00b7121a143169af7c3755cf4b3723a86c1fb7aa93f66f6f40b0035",
-    "retrieved_utc": "2026-12-08T23:00:27.863030+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0421"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0335"
+      },
+      {
+        "minimum": 600,
+        "maximum": 2999,
+        "unit_usd": "0.0285"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 8999,
+        "unit_usd": "0.0256"
+      },
+      {
+        "minimum": 9000,
+        "maximum": 20999,
+        "unit_usd": "0.0231"
+      },
+      {
+        "minimum": 21000,
+        "maximum": -1,
+        "unit_usd": "0.0218"
+      }
+    ],
+    "page_sha256": "9f4d0c3bc7a4ebfda2c981428f4b8cc9ba858d28836ce1a899a6c125d8482244",
+    "retrieved_utc": "2026-12-08T23:47:15.494867+00:00"
   },
   {
     "code": "C129676",
@@ -62,8 +126,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.4815,
-    "page_sha256": "c0347229b9f7796bf946770b50ad1b74c3872223bbb7b7fd5eb54d6fff588b36",
-    "retrieved_utc": "2026-12-08T23:00:27.983033+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.4815"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.3783"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.3341"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.2784"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.2539"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.2391"
+      }
+    ],
+    "page_sha256": "692bfea75d302475ca55c321e992cb039b425fb15a6fadfa3da399df9fcbc381",
+    "retrieved_utc": "2026-12-08T23:47:15.698871+00:00"
   },
   {
     "code": "C131941",
@@ -78,14 +174,46 @@
     "mpn": "TPS22918DBVR",
     "brand": "Texas Instruments",
     "overseas_stock": 38806,
-    "presale": 37583,
+    "presale": 37578,
     "base_loss": 0,
     "minimum_placement": 5,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3408,
-    "page_sha256": "6d2b9164fbea75e5e26223d2d25f59a2fbb4e93f751e490014b61d14deb100d4",
-    "retrieved_utc": "2026-12-08T23:00:27.815029+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3408"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2506"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.2065"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.1513"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.1405"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.1342"
+      }
+    ],
+    "page_sha256": "f6d176febdf98f48dd85fefcf865efa8d82762f1fb050c4ff4e10128438d2310",
+    "retrieved_utc": "2026-12-08T23:47:15.942877+00:00"
   },
   {
     "code": "C138714",
@@ -99,15 +227,47 @@
     "per_board": 1,
     "mpn": "TPD4E05U06DQAR",
     "brand": "Texas Instruments",
-    "overseas_stock": 40865,
-    "presale": 28586,
+    "overseas_stock": 40835,
+    "presale": 28556,
     "base_loss": 4,
     "minimum_placement": 5,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1044,
-    "page_sha256": "74f46ba37972ae02408b66aed13a16047fae4d893ebce233d417ff445dd6e186",
-    "retrieved_utc": "2026-12-08T23:00:28.987056+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1044"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0854"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0755"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.0675"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0647"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.0628"
+      }
+    ],
+    "page_sha256": "af21084551c893994b7eb494894d4b33cf087ed3747ea8936b2d78fc0637883d",
+    "retrieved_utc": "2026-12-08T23:47:16.150881+00:00"
   },
   {
     "code": "C161119",
@@ -128,8 +288,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2473,
-    "page_sha256": "19a310dce649de91c925a772a8eb09a7fd109d7f90cefcadbf953df00c332729",
-    "retrieved_utc": "2026-12-08T23:00:31.151104+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2473"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2408"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.2375"
+      },
+      {
+        "minimum": 500,
+        "maximum": 509,
+        "unit_usd": "0.2326"
+      },
+      {
+        "minimum": 510,
+        "maximum": 519,
+        "unit_usd": "0.2326"
+      },
+      {
+        "minimum": 520,
+        "maximum": -1,
+        "unit_usd": "0.2326"
+      }
+    ],
+    "page_sha256": "86b6a88772a1a93144cb7dd6bf432f5eb2a7412bf8a7ad66e3fa5c6ee78666ec",
+    "retrieved_utc": "2026-12-08T23:47:16.722893+00:00"
   },
   {
     "code": "C161212",
@@ -150,15 +342,47 @@
     "per_board": 8,
     "mpn": "GCM188R71C105KA64D",
     "brand": "Murata Electronics",
-    "overseas_stock": 17929,
-    "presale": 10479,
+    "overseas_stock": 17871,
+    "presale": 10421,
     "base_loss": 8,
     "minimum_placement": 20,
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0343,
-    "page_sha256": "c429789d62d77b95e82e3d8cf3b5f7332d74e015b3eff360498c3abe89ef7aef",
-    "retrieved_utc": "2026-12-08T23:00:29.023056+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0343"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0276"
+      },
+      {
+        "minimum": 600,
+        "maximum": 3999,
+        "unit_usd": "0.024"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0194"
+      },
+      {
+        "minimum": 8000,
+        "maximum": 19999,
+        "unit_usd": "0.0174"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0164"
+      }
+    ],
+    "page_sha256": "43ecb7ebfba3a56b542b2ba3f9740b8f6007c1b2f34969df0372ea7cd70a7f37",
+    "retrieved_utc": "2026-12-08T23:47:16.578890+00:00"
   },
   {
     "code": "C1694255",
@@ -179,8 +403,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.565,
-    "page_sha256": "08631e631931bc3faf9d8b39058926580363b9006a6155ee31de5f8ba705dc12",
-    "retrieved_utc": "2026-12-08T23:00:31.247106+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.565"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.5535"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.5453"
+      },
+      {
+        "minimum": 100,
+        "maximum": 101,
+        "unit_usd": "0.5371"
+      },
+      {
+        "minimum": 102,
+        "maximum": 103,
+        "unit_usd": "0.5371"
+      },
+      {
+        "minimum": 104,
+        "maximum": -1,
+        "unit_usd": "0.5371"
+      }
+    ],
+    "page_sha256": "f9a0c6f85cd9c67ba3d595fe667fd8cee8742e9f50caf8f7904986c4f3117761",
+    "retrieved_utc": "2026-12-08T23:47:16.718893+00:00"
   },
   {
     "code": "C179368",
@@ -201,8 +457,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0425,
-    "page_sha256": "2f40a4d18e5362acf400c6687892689905242a4779de3fd38ec7850db32f57ed",
-    "retrieved_utc": "2026-12-08T23:00:29.943077+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0425"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0341"
+      },
+      {
+        "minimum": 300,
+        "maximum": 2999,
+        "unit_usd": "0.03"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0231"
+      },
+      {
+        "minimum": 6000,
+        "maximum": 8999,
+        "unit_usd": "0.0207"
+      },
+      {
+        "minimum": 9000,
+        "maximum": -1,
+        "unit_usd": "0.0195"
+      }
+    ],
+    "page_sha256": "5547a117587c12b7f86ee663d1689d8566f4fcfb08749040ec442e12c3275467",
+    "retrieved_utc": "2026-12-08T23:47:17.470910+00:00"
   },
   {
     "code": "C181834",
@@ -217,14 +505,46 @@
     "mpn": "STPS2H100AY",
     "brand": "STMicroelectronics",
     "overseas_stock": 3894,
-    "presale": 3794,
+    "presale": 3793,
     "base_loss": 0,
     "minimum_placement": 2,
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.227,
-    "page_sha256": "5d1fe0490f74169bc2b4c35b7fbf163833da52c17a2db1c1d3f7d930ff220d9c",
-    "retrieved_utc": "2026-12-08T23:00:29.911076+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.227"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1803"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1602"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1351"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.124"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.1175"
+      }
+    ],
+    "page_sha256": "24a29d27bfb7a4be270a33c1fe231c7ee7134a7c9bb722a72d33194cbee6cc1b",
+    "retrieved_utc": "2026-12-08T23:47:17.538911+00:00"
   },
   {
     "code": "C1849398",
@@ -245,8 +565,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.8564,
-    "page_sha256": "e1db2f8543ee50b643a11859ea37d47a07e42259d5e88d94af326e6ad6e45f26",
-    "retrieved_utc": "2026-12-08T23:00:31.043101+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.8564"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.7238"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.6305"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.5551"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.5306"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.5158"
+      }
+    ],
+    "page_sha256": "ec65c266e50e172f983b1d945982ec5674011af82df080d89116ded2a2bf4637",
+    "retrieved_utc": "2026-12-08T23:47:20.242970+00:00"
   },
   {
     "code": "C1849527",
@@ -267,8 +619,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 11.2868,
-    "page_sha256": "66883975e7c1c9bf5e1cf81f379f6ad945ad31a9eb844ef8068af46d5877d810",
-    "retrieved_utc": "2026-12-08T23:00:30.987100+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "11.2868"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "9.3808"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "8.4099"
+      },
+      {
+        "minimum": 100,
+        "maximum": 101,
+        "unit_usd": "7.5944"
+      },
+      {
+        "minimum": 102,
+        "maximum": 103,
+        "unit_usd": "7.5944"
+      },
+      {
+        "minimum": 104,
+        "maximum": -1,
+        "unit_usd": "7.5944"
+      }
+    ],
+    "page_sha256": "fa82ca4bff72bcdf8e16ee33a9a302869d73fb2ddd5eceddc7a23b42df118818",
+    "retrieved_utc": "2026-12-08T23:47:17.846918+00:00"
   },
   {
     "code": "C190124",
@@ -291,8 +675,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0104,
-    "page_sha256": "e9715457c8683278945b7ac13b768700764945b8603a5231c8dca5c1b9790024",
-    "retrieved_utc": "2026-12-08T23:00:32.087125+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0104"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0083"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 4999,
+        "unit_usd": "0.0072"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 24999,
+        "unit_usd": "0.0056"
+      },
+      {
+        "minimum": 25000,
+        "maximum": 49999,
+        "unit_usd": "0.005"
+      },
+      {
+        "minimum": 50000,
+        "maximum": -1,
+        "unit_usd": "0.0047"
+      }
+    ],
+    "page_sha256": "63976739b42e58df9ecc4adc62d351780a277fac24a10a498931ad069c57b4d1",
+    "retrieved_utc": "2026-12-08T23:47:18.518932+00:00"
   },
   {
     "code": "C19679768",
@@ -313,8 +729,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1707,
-    "page_sha256": "cf5d3f9a1647cac7e6f269c83ea7cd9f3ed863409aa5aab6a210f71367f721e2",
-    "retrieved_utc": "2026-12-08T23:00:32.223128+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1707"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1348"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1196"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1004"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0919"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0867"
+      }
+    ],
+    "page_sha256": "9486a766ebaed5ba9a2b51358f9b6df6add14b343cb4607da8f1f45329ede536",
+    "retrieved_utc": "2026-12-08T23:47:18.462931+00:00"
   },
   {
     "code": "C1975286",
@@ -335,8 +783,40 @@
     "package_quantity": 850,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3477,
-    "page_sha256": "96156c5233c5b555dec7562529b7a80360555933ef6cc9c5d26a90c5ce472b02",
-    "retrieved_utc": "2026-12-08T23:00:32.143126+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3477"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2702"
+      },
+      {
+        "minimum": 150,
+        "maximum": 849,
+        "unit_usd": "0.237"
+      },
+      {
+        "minimum": 850,
+        "maximum": 2549,
+        "unit_usd": "0.1956"
+      },
+      {
+        "minimum": 2550,
+        "maximum": 5099,
+        "unit_usd": "0.1772"
+      },
+      {
+        "minimum": 5100,
+        "maximum": -1,
+        "unit_usd": "0.1661"
+      }
+    ],
+    "page_sha256": "7a0752fdc7f8d5e189477d37d9e8a2391de22887380585ecb98c82b67bbc7073",
+    "retrieved_utc": "2026-12-08T23:47:18.706936+00:00"
   },
   {
     "code": "C1975850",
@@ -357,8 +837,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.5306,
-    "page_sha256": "c63dd6ce775af405a70a99ae7e55148b25d0d5f06ee9c13af2e22a9dcac371b2",
-    "retrieved_utc": "2026-12-08T23:00:32.171126+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.5306"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.4405"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.4012"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.3521"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.3308"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.3177"
+      }
+    ],
+    "page_sha256": "1cbbe10c12e82466e73e5e8adf9d1335797a5b6a7246be0267ed90f7df3d73a9",
+    "retrieved_utc": "2026-12-08T23:47:19.322950+00:00"
   },
   {
     "code": "C1976646",
@@ -379,8 +891,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.084,
-    "page_sha256": "ee061e6a7d8ef6691ad10aa237441c0807c6eeb5e0ba35be3bcb05316d781a77",
-    "retrieved_utc": "2026-12-08T23:00:33.323152+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.084"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.0693"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.0595"
+      },
+      {
+        "minimum": 100,
+        "maximum": 101,
+        "unit_usd": "1.048"
+      },
+      {
+        "minimum": 102,
+        "maximum": 103,
+        "unit_usd": "1.048"
+      },
+      {
+        "minimum": 104,
+        "maximum": -1,
+        "unit_usd": "1.048"
+      }
+    ],
+    "page_sha256": "8886a56a6633625ea697da3d6870cf21475d5cf3b96e5cdc560c4d844e001746",
+    "retrieved_utc": "2026-12-08T23:47:19.454952+00:00"
   },
   {
     "code": "C1987105",
@@ -401,8 +945,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.8941,
-    "page_sha256": "f616ed0a70ab477a37ab9b809825bc501ee1fc72d5bbf3d48e1090529b7fff7e",
-    "retrieved_utc": "2026-12-08T23:00:33.931166+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.8941"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.7238"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.6386"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.5551"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.5551"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.5551"
+      }
+    ],
+    "page_sha256": "61f94de1baf3824350e2da4fd89dd104de2ff26cca2b015bd8d28d071c83a258",
+    "retrieved_utc": "2026-12-08T23:47:19.794960+00:00"
   },
   {
     "code": "C20345397",
@@ -427,8 +1003,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2214,
-    "page_sha256": "f695a85a23ebbf6eb57ba1f485a46bd823b701b647183bb824cf0dfe38fe9338",
-    "retrieved_utc": "2026-12-08T23:00:33.115148+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2214"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.179"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1584"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.1399"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.1348"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.1319"
+      }
+    ],
+    "page_sha256": "8732e1d8a64ca29327ab36d212a3a820a00ce5497547ea9b6c66393b3f27cbdd",
+    "retrieved_utc": "2026-12-08T23:47:20.226969+00:00"
   },
   {
     "code": "C20345924",
@@ -450,8 +1058,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 2.0239,
-    "page_sha256": "265f9b948aaf26eac3753986048a435194557bf780e513caf3d40dc8a191c0a7",
-    "retrieved_utc": "2026-12-08T23:00:33.167149+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "2.0239"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.7832"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.6129"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "1.4574"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.3853"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.3558"
+      }
+    ],
+    "page_sha256": "f2e3feace5803b7f2a364752c2a5704b6d9494923ed41663e02dc40fb9129565",
+    "retrieved_utc": "2026-12-08T23:47:20.362972+00:00"
   },
   {
     "code": "C20512",
@@ -466,14 +1106,46 @@
     "mpn": "DMG1012T-7",
     "brand": "Diodes Incorporated",
     "overseas_stock": 86240,
-    "presale": 82345,
+    "presale": 82300,
     "base_loss": 5,
     "minimum_placement": 5,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0734,
-    "page_sha256": "1e204802d3c17d23b32881f888ac82420556ab2c0973a3f6cd44e4c5b28a59e4",
-    "retrieved_utc": "2026-12-08T23:00:34.399176+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0734"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0588"
+      },
+      {
+        "minimum": 300,
+        "maximum": 2999,
+        "unit_usd": "0.0516"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0461"
+      },
+      {
+        "minimum": 6000,
+        "maximum": 8999,
+        "unit_usd": "0.0418"
+      },
+      {
+        "minimum": 9000,
+        "maximum": -1,
+        "unit_usd": "0.0395"
+      }
+    ],
+    "page_sha256": "3e7812f3d5e7d99def004b954e01cf0f087f52081c3512e0401f922ed5ed975b",
+    "retrieved_utc": "2026-12-08T23:47:20.742980+00:00"
   },
   {
     "code": "C2079063",
@@ -495,8 +1167,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2203,
-    "page_sha256": "6cbd77c9c82b0ba269bb69938af54f264a3aa9c4013a8cc637b23b2b3cce0109",
-    "retrieved_utc": "2026-12-08T23:00:34.783185+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2203"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2157"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.2126"
+      },
+      {
+        "minimum": 500,
+        "maximum": 509,
+        "unit_usd": "0.2095"
+      },
+      {
+        "minimum": 510,
+        "maximum": 519,
+        "unit_usd": "0.2095"
+      },
+      {
+        "minimum": 520,
+        "maximum": -1,
+        "unit_usd": "0.2095"
+      }
+    ],
+    "page_sha256": "ef364fc2fad7da29eb656c6977d2f0b717f1aa83c206cd81e77f90ff8643f665",
+    "retrieved_utc": "2026-12-08T23:47:22.035008+00:00"
   },
   {
     "code": "C2093767",
@@ -517,8 +1221,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.7402,
-    "page_sha256": "648e61728598ec43af9f83c9a6e75c387a75e7747b0be40f8e0351338bfa3e3e",
-    "retrieved_utc": "2026-12-08T23:00:34.839186+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.7402"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.7254"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.714"
+      },
+      {
+        "minimum": 100,
+        "maximum": 101,
+        "unit_usd": "0.7041"
+      },
+      {
+        "minimum": 102,
+        "maximum": 103,
+        "unit_usd": "0.7041"
+      },
+      {
+        "minimum": 104,
+        "maximum": -1,
+        "unit_usd": "0.7041"
+      }
+    ],
+    "page_sha256": "7528a2c2b7ff596315285241643d970c3ca1adeecb30df30438d97d13592c7f1",
+    "retrieved_utc": "2026-12-08T23:47:21.214991+00:00"
   },
   {
     "code": "C21404",
@@ -533,15 +1269,47 @@
     "per_board": 2,
     "mpn": "SN74LVC2G125DCUR",
     "brand": "Texas Instruments",
-    "overseas_stock": 780,
-    "presale": 472,
+    "overseas_stock": 775,
+    "presale": 467,
     "base_loss": 0,
     "minimum_placement": 5,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1903,
-    "page_sha256": "d19bdaf80c5343125fd8d1ad70a576d1d3e28b97c1f7450d352471ac804d19a4",
-    "retrieved_utc": "2026-12-08T23:00:35.395198+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1903"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1491"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1315"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.1094"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0996"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.0939"
+      }
+    ],
+    "page_sha256": "e0defead4ceaba4459559407031adf3ac1ceef854d5fb7503ef6b3ea86a191c2",
+    "retrieved_utc": "2026-12-08T23:47:21.330993+00:00"
   },
   {
     "code": "C2167688",
@@ -564,8 +1332,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 3.1816,
-    "page_sha256": "de2994396d5e40b3537f9997113e3e8293f3560981afe00f5a793d6894b92ab7",
-    "retrieved_utc": "2026-12-08T23:00:35.243195+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "3.1816"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "2.7444"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "2.4709"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "2.1909"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "2.0648"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "2.0092"
+      }
+    ],
+    "page_sha256": "42a4d831a6bbc01a93fda434bba05dc527e62a85274eedfad536719bbd6899ce",
+    "retrieved_utc": "2026-12-08T23:47:21.631000+00:00"
   },
   {
     "code": "C2170313",
@@ -586,8 +1386,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.5731,
-    "page_sha256": "146f90e0e6805619414586ca234beb0456f6c73da7644856cf4fd182a7c12842",
-    "retrieved_utc": "2026-12-08T23:00:36.623226+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.5731"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.4569"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.4078"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.3455"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.3177"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.3013"
+      }
+    ],
+    "page_sha256": "f4150ffb8f28e2c074a9405eeb6fbb8b1a59e79a36173c41b56433048f831fe8",
+    "retrieved_utc": "2026-12-08T23:47:22.447017+00:00"
   },
   {
     "code": "C2181213",
@@ -608,8 +1440,40 @@
     "package_quantity": 10000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0276,
-    "page_sha256": "bbdbf2fc65efdd9633ef0c813ae734f0f89c11fad1fbc358456b475700be609a",
-    "retrieved_utc": "2026-12-08T23:00:36.435221+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0276"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0212"
+      },
+      {
+        "minimum": 600,
+        "maximum": 1999,
+        "unit_usd": "0.0176"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 9999,
+        "unit_usd": "0.0154"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0136"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0126"
+      }
+    ],
+    "page_sha256": "8f52e71995cfe06214b3e35b55e72036c0f51720028f8e7b24a25683a3606eac",
+    "retrieved_utc": "2026-12-08T23:47:22.199012+00:00"
   },
   {
     "code": "C2191217",
@@ -632,8 +1496,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0085,
-    "page_sha256": "727b71daa9d67f32860c9adcf1bd9a2de226e0488fb0d26c268d2f56cc4821c4",
-    "retrieved_utc": "2026-12-08T23:00:36.327219+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0085"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0067"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 3999,
+        "unit_usd": "0.0057"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 23999,
+        "unit_usd": "0.0051"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 47999,
+        "unit_usd": "0.0046"
+      },
+      {
+        "minimum": 48000,
+        "maximum": -1,
+        "unit_usd": "0.0043"
+      }
+    ],
+    "page_sha256": "93ea98ce45e298e749c4a526e403f885f9a0eaf0b7083e740508fe14b5da8257",
+    "retrieved_utc": "2026-12-08T23:47:22.691022+00:00"
   },
   {
     "code": "C23067434",
@@ -656,8 +1552,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.6174,
-    "page_sha256": "92ee2e335f5aa0638aecfeea236a32772975f3f040d82deb0c1eb0fda463d28a",
-    "retrieved_utc": "2026-12-08T23:00:36.523223+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.6174"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.4962"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.4438"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.3799"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.3505"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.2981"
+      }
+    ],
+    "page_sha256": "f045e1d26dc5c19dfc8cc8816d95c7035c118c01519b3537433482c5c31b708c",
+    "retrieved_utc": "2026-12-08T23:47:22.919027+00:00"
   },
   {
     "code": "C23067437",
@@ -678,8 +1606,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.5371,
-    "page_sha256": "d36099377ec99bb09adc84027cc9eb431634ad1656b37421f80835c144e5622e",
-    "retrieved_utc": "2026-12-08T23:00:37.391243+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.5371"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.416"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.3636"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.2997"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.2702"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.2522"
+      }
+    ],
+    "page_sha256": "784880fa6d5826d6900b77e499911ec60792eb987b5e58364fa5cb72ca4716c5",
+    "retrieved_utc": "2026-12-08T23:47:23.227034+00:00"
   },
   {
     "code": "C2481526",
@@ -700,8 +1660,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.004,
-    "page_sha256": "46602dd60f4a35328c95a40b2f58606d991aab0cda45788f689840367e586b75",
-    "retrieved_utc": "2026-12-08T23:00:37.271240+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.004"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.003"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0025"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0023"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.002"
+      }
+    ],
+    "page_sha256": "e764f5201d99d4fbae736862aa40a8ab6d78985edb11d76271a6d1be84e3a220",
+    "retrieved_utc": "2026-12-08T23:47:23.663043+00:00"
   },
   {
     "code": "C266798",
@@ -722,8 +1714,40 @@
     "package_quantity": 1800,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.153,
-    "page_sha256": "ae78c5aa7e4b52cf30429daba2b8c229fc4ffcea4d8406f4d91238e5b64720d8",
-    "retrieved_utc": "2026-12-08T23:00:37.671249+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.153"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1183"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1009"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1799,
+        "unit_usd": "0.0878"
+      },
+      {
+        "minimum": 1800,
+        "maximum": 5399,
+        "unit_usd": "0.0665"
+      },
+      {
+        "minimum": 5400,
+        "maximum": -1,
+        "unit_usd": "0.0613"
+      }
+    ],
+    "page_sha256": "845492449d15ab1297c56c1310ff6f744ec53ccd43813ca721c2521d4af898d5",
+    "retrieved_utc": "2026-12-08T23:47:23.671044+00:00"
   },
   {
     "code": "C2690546",
@@ -744,8 +1768,40 @@
     "package_quantity": 500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 2.0288,
-    "page_sha256": "b5decfeabe89b0a1d46a46b3d96144a34b0a97c5b6bd9a6104dea0f432155f90",
-    "retrieved_utc": "2026-12-08T23:00:40.047302+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "2.0288"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.7324"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.5474"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "1.3591"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.2723"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.2363"
+      }
+    ],
+    "page_sha256": "f7aa72d3424d79d8b8e306bf3478cab45d2c7f3d3bc9acb1998beb59a11d69ba",
+    "retrieved_utc": "2026-12-08T23:47:23.787046+00:00"
   },
   {
     "code": "C2692830",
@@ -766,8 +1822,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1744,
-    "page_sha256": "ffeda374cf87e0ea56e32fe7cfa8c00a441b188d4960dee72690c922769ed712",
-    "retrieved_utc": "2026-12-08T23:00:38.575269+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1744"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1386"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1233"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1042"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0798"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0747"
+      }
+    ],
+    "page_sha256": "7b3d1890c5c4d2a2c2e25a4ff3fd52aedd1b68007260bc7064bd32d3e524a0e8",
+    "retrieved_utc": "2026-12-08T23:47:24.131054+00:00"
   },
   {
     "code": "C2879865",
@@ -789,8 +1877,40 @@
     "package_quantity": 1500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 5.3135,
-    "page_sha256": "bbeaa756ef71ba3b04248f3d343cd8ea8ab2175926f6c97ea18f431e4d9e25fe",
-    "retrieved_utc": "2026-12-08T23:00:38.619270+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "5.3135"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "4.5259"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "4.0576"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "3.5844"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "3.365"
+      },
+      {
+        "minimum": 1500,
+        "maximum": -1,
+        "unit_usd": "3.2667"
+      }
+    ],
+    "page_sha256": "ab05deee2ff6bb3596049beb83f1d8e17845eb5944960724daf5d8dba54076f1",
+    "retrieved_utc": "2026-12-08T23:47:24.771068+00:00"
   },
   {
     "code": "C2904492",
@@ -811,8 +1931,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0937,
-    "page_sha256": "70da8c2d35dae0581e6d38f374d61a10b286f9f1c5a65edcc80f679d981cdedb",
-    "retrieved_utc": "2026-12-08T23:00:40.979323+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0937"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0764"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0678"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0613"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.056"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0423"
+      }
+    ],
+    "page_sha256": "7d9d0230e2ac15329903085493e0a0d025f54d43f0429a054715e2afa4b99317",
+    "retrieved_utc": "2026-12-08T23:47:24.599064+00:00"
   },
   {
     "code": "C2912772",
@@ -834,8 +1986,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0965,
-    "page_sha256": "c2685aed0faf5426e92c38aabdaa2a1e773f8aebde268fba18e18d150291fcb9",
-    "retrieved_utc": "2026-12-08T23:00:39.815297+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0965"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0824"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0754"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 3999,
+        "unit_usd": "0.07"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0441"
+      },
+      {
+        "minimum": 8000,
+        "maximum": -1,
+        "unit_usd": "0.042"
+      }
+    ],
+    "page_sha256": "128bb87e72febcce5db0588c5b34403edfdbb24071f739f82b352a498e6398f9",
+    "retrieved_utc": "2026-12-08T23:47:25.527084+00:00"
   },
   {
     "code": "C2913204",
@@ -849,15 +2033,47 @@
     "per_board": 1,
     "mpn": "ESP32-S3-WROOM-1-N8R2",
     "brand": "Espressif Systems",
-    "overseas_stock": 5126,
+    "overseas_stock": 5121,
     "presale": 0,
     "base_loss": 0,
     "minimum_placement": 0,
     "package_quantity": 650,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 4.6323,
-    "page_sha256": "3287d44dd4c6e7ab74042c2d4d77a7b3cd82f11343c525c8730c82d960593974",
-    "retrieved_utc": "2026-12-08T23:00:39.371287+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "4.6323"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "4.0445"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "3.6138"
+      },
+      {
+        "minimum": 100,
+        "maximum": 649,
+        "unit_usd": "3.211"
+      },
+      {
+        "minimum": 650,
+        "maximum": 1299,
+        "unit_usd": "3.0669"
+      },
+      {
+        "minimum": 1300,
+        "maximum": -1,
+        "unit_usd": "3.0064"
+      }
+    ],
+    "page_sha256": "a08fe3dc8a2049605b963da574436532ceee317bb983d31a99961cd54d26920e",
+    "retrieved_utc": "2026-12-08T23:47:24.987072+00:00"
   },
   {
     "code": "C2915055",
@@ -879,8 +2095,40 @@
     "package_quantity": 1000,
     "assembly_mode": "manualWeld",
     "initial_price_usd": 0.1389,
-    "page_sha256": "3ef31701f65753f365d35b22e7f69931acf66cb670e90d27409761b6570dc4f6",
-    "retrieved_utc": "2026-12-08T23:00:40.395310+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1389"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1102"
+      },
+      {
+        "minimum": 150,
+        "maximum": 999,
+        "unit_usd": "0.096"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 1999,
+        "unit_usd": "0.0854"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 4999,
+        "unit_usd": "0.0767"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0724"
+      }
+    ],
+    "page_sha256": "55777bf5e760fe720e55f052f809b5175079e8dd7dea200d2e0cef5fa0598499",
+    "retrieved_utc": "2026-12-08T23:47:26.159098+00:00"
   },
   {
     "code": "C2980979",
@@ -901,8 +2149,40 @@
     "package_quantity": 30,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 37.1646,
-    "page_sha256": "575c718bf37b9f1543c5708827188ab51ac472da84ce650dc5f1c0a885399c61",
-    "retrieved_utc": "2026-12-08T23:00:40.747318+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "37.1646"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "36.102"
+      },
+      {
+        "minimum": 30,
+        "maximum": 89,
+        "unit_usd": "34.2599"
+      },
+      {
+        "minimum": 90,
+        "maximum": 91,
+        "unit_usd": "32.6535"
+      },
+      {
+        "minimum": 92,
+        "maximum": 93,
+        "unit_usd": "32.6535"
+      },
+      {
+        "minimum": 94,
+        "maximum": -1,
+        "unit_usd": "32.6535"
+      }
+    ],
+    "page_sha256": "8df74ddac6d075754620281bca7cf103fd0fe9f8f71e5b3acc897c4f9bc74402",
+    "retrieved_utc": "2026-12-08T23:47:25.811090+00:00"
   },
   {
     "code": "C2991821",
@@ -923,8 +2203,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3285,
-    "page_sha256": "5123fb2ff59315ca9754eefb8f6c81e3a64a1f134ab5fce4c638d058b81da2dc",
-    "retrieved_utc": "2026-12-08T23:00:41.755340+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3285"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2596"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.2301"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1999,
+        "unit_usd": "0.1931"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.1672"
+      },
+      {
+        "minimum": 4000,
+        "maximum": -1,
+        "unit_usd": "0.1574"
+      }
+    ],
+    "page_sha256": "ec4e821fafd3b9c231a5ab701da37768111e1a9d6cb671b85a30312b7c1b81b4",
+    "retrieved_utc": "2026-12-08T23:47:25.787090+00:00"
   },
   {
     "code": "C3020560",
@@ -938,15 +2250,47 @@
     "per_board": 1,
     "mpn": "USB4105-GF-A",
     "brand": "Global Connector Technology",
-    "overseas_stock": 823,
+    "overseas_stock": 748,
     "presale": 0,
     "base_loss": 0,
     "minimum_placement": 0,
     "package_quantity": 800,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.0218,
-    "page_sha256": "acea8a325a37e645a3f6951f1058946d41ccc4bdb2e797314f4cb82384ccd8a3",
-    "retrieved_utc": "2026-12-08T23:00:41.499334+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.0218"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.8286"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.7336"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.637"
+      },
+      {
+        "minimum": 500,
+        "maximum": 799,
+        "unit_usd": "0.5797"
+      },
+      {
+        "minimum": 800,
+        "maximum": -1,
+        "unit_usd": "0.5502"
+      }
+    ],
+    "page_sha256": "7d8bc33573f0859ea6e4c0c4057dbe483685558863270214e0e7d13917028e9a",
+    "retrieved_utc": "2026-12-08T23:47:26.831112+00:00"
   },
   {
     "code": "C317978",
@@ -961,14 +2305,46 @@
     "mpn": "FHW0603UC1N6KST",
     "brand": "FH (Guangdong Fenghua Advanced Tech)",
     "overseas_stock": 1417,
-    "presale": 1384,
+    "presale": 1385,
     "base_loss": 4,
     "minimum_placement": 5,
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0426,
-    "page_sha256": "71f779e1859a239a8f3fd088ff3f46d846e4084b26a881b31b0884846134ca87",
-    "retrieved_utc": "2026-12-08T23:00:41.915344+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0426"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0344"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0303"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 3999,
+        "unit_usd": "0.0272"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0248"
+      },
+      {
+        "minimum": 8000,
+        "maximum": -1,
+        "unit_usd": "0.0236"
+      }
+    ],
+    "page_sha256": "1fbc5a6be6b331bf91fc61c454b71c7299e5816a6da154673eec88e74575c0fd",
+    "retrieved_utc": "2026-12-08T23:47:26.611107+00:00"
   },
   {
     "code": "C338047",
@@ -989,8 +2365,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0161,
-    "page_sha256": "d2c40254dbf1af8bfbe8f123c26c797b54e12a5cbe203cd47fa0eddab7d32dbf",
-    "retrieved_utc": "2026-12-08T23:00:42.071347+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0161"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0129"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 3999,
+        "unit_usd": "0.011"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 23999,
+        "unit_usd": "0.0099"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 47999,
+        "unit_usd": "0.009"
+      },
+      {
+        "minimum": 48000,
+        "maximum": -1,
+        "unit_usd": "0.0085"
+      }
+    ],
+    "page_sha256": "9e88e46c83c63aa4c14335832a9990e011e6979ba55dd53629e6d119034529df",
+    "retrieved_utc": "2026-12-08T23:47:29.143162+00:00"
   },
   {
     "code": "C34172507",
@@ -1011,8 +2419,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 2.5724,
-    "page_sha256": "5b6373fbbe2182e1c858819e26dc35b116ae1fa2eb465f1c9c56c108ec3f4a1c",
-    "retrieved_utc": "2026-12-08T23:00:42.451356+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "2.5724"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "2.2057"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "2.019"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "1.7668"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.6768"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.6375"
+      }
+    ],
+    "page_sha256": "9fee4e27eb25321daa22ffe791bf93523c95f7afa726ea9dc02425942b33da9b",
+    "retrieved_utc": "2026-12-08T23:47:27.091118+00:00"
   },
   {
     "code": "C342652",
@@ -1036,8 +2476,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2471,
-    "page_sha256": "dc53ca75f86021e4dd10b7b8610834a8aa66f72e20b5695ff19d1d3969719d7b",
-    "retrieved_utc": "2026-12-08T23:00:42.899366+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2471"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1956"
+      },
+      {
+        "minimum": 150,
+        "maximum": 999,
+        "unit_usd": "0.1735"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 1999,
+        "unit_usd": "0.1459"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 4999,
+        "unit_usd": "0.1337"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.1263"
+      }
+    ],
+    "page_sha256": "3dd3c13cc4577982d0a3d1a4b278e11feab476d01237e725fa5f8f7f57124a7b",
+    "retrieved_utc": "2026-12-08T23:47:27.495126+00:00"
   },
   {
     "code": "C342919",
@@ -1062,8 +2534,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0433,
-    "page_sha256": "9fba2157b6e53b7b307fd66a4bfd2d5042a92a2cd24e80925fba48ffcb4e2ff4",
-    "retrieved_utc": "2026-12-08T23:00:45.231418+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0433"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0344"
+      },
+      {
+        "minimum": 300,
+        "maximum": 1999,
+        "unit_usd": "0.0299"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.0266"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 9999,
+        "unit_usd": "0.0238"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0225"
+      }
+    ],
+    "page_sha256": "562e16eb9b6296f9842cc39235789eb31f25ba4a6857f838270ce65442678635",
+    "retrieved_utc": "2026-12-08T23:47:28.003137+00:00"
   },
   {
     "code": "C35926232",
@@ -1085,8 +2589,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.1659,
-    "page_sha256": "82358ae1e13e595f2b070de566f627826a61de07083a04e1f7a935d5e3ab57bd",
-    "retrieved_utc": "2026-12-08T23:00:42.975367+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.1659"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.0316"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.9039"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.8089"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.7696"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.7516"
+      }
+    ],
+    "page_sha256": "ab227713ebc4a8240693f71ff5782b8dc9b3862dbdf2fa2ef06b98ada1e42629",
+    "retrieved_utc": "2026-12-08T23:47:28.555149+00:00"
   },
   {
     "code": "C38732",
@@ -1109,8 +2645,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.6845,
-    "page_sha256": "b8602e003dc7007cae446521b5e48896489b01245f72238c2ed40a5f8834d063",
-    "retrieved_utc": "2026-12-08T23:00:43.391377+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.6845"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.5715"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.4929"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.4291"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.4078"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.3963"
+      }
+    ],
+    "page_sha256": "d60af18ef70f99227a94a376354d199defbd75f603d028f32a10235a553e3980",
+    "retrieved_utc": "2026-12-08T23:47:28.611151+00:00"
   },
   {
     "code": "C388326",
@@ -1131,8 +2699,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.233,
-    "page_sha256": "6b4742f72a5f3b9f63ef4298945c2b33d5c4380f0e9cea075d55dcb344e9a402",
-    "retrieved_utc": "2026-12-08T23:00:43.855387+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.233"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.0267"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.9137"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.786"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.7287"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.7025"
+      }
+    ],
+    "page_sha256": "f4560878918c224f2407d60a9ebcfc74c8c52491685413bc49429937d1649b8f",
+    "retrieved_utc": "2026-12-08T23:47:29.011159+00:00"
   },
   {
     "code": "C3911557",
@@ -1153,8 +2753,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 6.0716,
-    "page_sha256": "de3d7da34d132189baeb1a141ae0afcef528307cbcc9d87f15e0dae73b6026b1",
-    "retrieved_utc": "2026-12-08T23:00:44.387399+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "6.0716"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "5.1972"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "4.6765"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "4.1509"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "3.9069"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "3.7989"
+      }
+    ],
+    "page_sha256": "699f34429d325d5649713483105099008a3b074103a429ea0185a34f1ba1240f",
+    "retrieved_utc": "2026-12-08T23:47:29.547171+00:00"
   },
   {
     "code": "C3942722",
@@ -1175,8 +2807,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 2.1009,
-    "page_sha256": "1d406165b3abdd75e02d95a8fa1a34b802a83e628a9c60b04ab433e41eb075ba",
-    "retrieved_utc": "2026-12-08T23:00:44.767407+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "2.1009"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.7783"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.5753"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "1.3689"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.274"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.2347"
+      }
+    ],
+    "page_sha256": "4f11fdbe77f78f6c7ff996e4d3d5ae9e559918943c14073d5e0a0a14eba95bfc",
+    "retrieved_utc": "2026-12-08T23:47:29.467169+00:00"
   },
   {
     "code": "C4080919",
@@ -1197,8 +2861,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 3.4861,
-    "page_sha256": "2ffb8b3bfeacef43e57a110cae60d718baeb67c3832f800757aeb37aeb826d76",
-    "retrieved_utc": "2026-12-08T23:00:45.387421+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "3.4861"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "3.0047"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "2.7165"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "2.4267"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "2.2924"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "2.2335"
+      }
+    ],
+    "page_sha256": "761ed0ee23384e90f880a6d9881758025871cc5d9d1c40ef274f3f5274b02db1",
+    "retrieved_utc": "2026-12-08T23:47:30.391189+00:00"
   },
   {
     "code": "C412299",
@@ -1219,8 +2915,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0405,
-    "page_sha256": "149f60c061f6e5659bdf6316c4a5527c78765638b3617042936d9ae7bb19f3c1",
-    "retrieved_utc": "2026-12-08T23:00:45.395421+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0405"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0321"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.028"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 3999,
+        "unit_usd": "0.0249"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0223"
+      },
+      {
+        "minimum": 8000,
+        "maximum": -1,
+        "unit_usd": "0.0212"
+      }
+    ],
+    "page_sha256": "d3b9cc60b2efb6db6fa602ef9cb40e1196fb272b1441deb2b2385f94356ed71b",
+    "retrieved_utc": "2026-12-08T23:47:29.971180+00:00"
   },
   {
     "code": "C4131290",
@@ -1242,8 +2970,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.2674,
-    "page_sha256": "c2feac7ce5656c09d574cb1ba748324f1d28cd10eea4aa92765c1a43b82ef3e4",
-    "retrieved_utc": "2026-12-08T23:00:45.599426+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.2674"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.0611"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.9481"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.8204"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.7631"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.7385"
+      }
+    ],
+    "page_sha256": "4637ccf10984e941a71ad92613894d0fd77589fd0b6bb45a391c99cf1f473201",
+    "retrieved_utc": "2026-12-08T23:47:30.799198+00:00"
   },
   {
     "code": "C4263918",
@@ -1264,8 +3024,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2517,
-    "page_sha256": "550a55c86f4b35c5fb56a5e03f2c7ac41b9cfd4f90dbfb3c32eb0d1e8d670b4f",
-    "retrieved_utc": "2026-12-08T23:00:46.483446+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2517"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2006"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1788"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1999,
+        "unit_usd": "0.1515"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.1394"
+      },
+      {
+        "minimum": 4000,
+        "maximum": -1,
+        "unit_usd": "0.1322"
+      }
+    ],
+    "page_sha256": "de2ed0a908ba2bf03dc30b1e42fb5d5456a395e86df35b20fe239892fa4e3a7d",
+    "retrieved_utc": "2026-12-08T23:47:30.803198+00:00"
   },
   {
     "code": "C4269123",
@@ -1286,8 +3078,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0862,
-    "page_sha256": "469d6f5b8d7fc51dd78ef4b7d7e315a76f20a8eccabaa730e4962d8fa452883f",
-    "retrieved_utc": "2026-12-08T23:00:47.187461+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0862"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0673"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.058"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0511"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0454"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0426"
+      }
+    ],
+    "page_sha256": "1f6f0c05bc10f5c1127456c997b5bfd730e3074a2d898fa74b1a3ac68c89b2c8",
+    "retrieved_utc": "2026-12-08T23:47:30.903200+00:00"
   },
   {
     "code": "C435841",
@@ -1308,8 +3132,40 @@
     "package_quantity": 1800,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1084,
-    "page_sha256": "d04fc00dcd7bed6f19398f5a05d43de7faa0c0e8f08eab6022d7c925d29e5a01",
-    "retrieved_utc": "2026-12-08T23:00:47.055458+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1084"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0852"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0736"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1799,
+        "unit_usd": "0.0649"
+      },
+      {
+        "minimum": 1800,
+        "maximum": 5399,
+        "unit_usd": "0.0579"
+      },
+      {
+        "minimum": 5400,
+        "maximum": -1,
+        "unit_usd": "0.0544"
+      }
+    ],
+    "page_sha256": "cc9d693f4f9350ab61d4ffd68c52eabd1c328dac6e7164fc1649691c4c320993",
+    "retrieved_utc": "2026-12-08T23:47:31.543214+00:00"
   },
   {
     "code": "C436349",
@@ -1324,14 +3180,46 @@
     "mpn": "TPD1E05U06DPYR",
     "brand": "Texas Instruments",
     "overseas_stock": 41184,
-    "presale": 40217,
+    "presale": 40104,
     "base_loss": 8,
     "minimum_placement": 5,
     "package_quantity": 10000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.049,
-    "page_sha256": "ee6e5fdd914c8f344ddb175a24ef777249e17016ef6bfec938bd9fcb1ae8a5de",
-    "retrieved_utc": "2026-12-08T23:00:47.343465+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.049"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0387"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0336"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0299"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0267"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0251"
+      }
+    ],
+    "page_sha256": "6791578835813e017220f0d7eed0969521b7f90dd993184c8aaf65d62ea835f7",
+    "retrieved_utc": "2026-12-08T23:47:32.095226+00:00"
   },
   {
     "code": "C473315",
@@ -1352,8 +3240,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0798,
-    "page_sha256": "14cbd24fa16a8dc3a2957a5f9336f22ce6d8833ae25f5e4cea89d3cd21f1cd25",
-    "retrieved_utc": "2026-12-08T23:00:48.135482+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0798"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0623"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0534"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0469"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0415"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0389"
+      }
+    ],
+    "page_sha256": "3861eb2ded4164811599872cb7d4cf1086ae30b0c43e48b6947f571165f640c8",
+    "retrieved_utc": "2026-12-08T23:47:31.883221+00:00"
   },
   {
     "code": "C473319",
@@ -1376,8 +3296,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0796,
-    "page_sha256": "d4f77b059238c06f13d078e3b888060add381a93305f9f2bb2a1882f57062e22",
-    "retrieved_utc": "2026-12-08T23:00:48.751496+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0796"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0631"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0547"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0485"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0434"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.041"
+      }
+    ],
+    "page_sha256": "3ce5b6d39352fc6c53c984c18ca180b1719df73c905fbe8d995289bd387cac23",
+    "retrieved_utc": "2026-12-08T23:47:31.995224+00:00"
   },
   {
     "code": "C476815",
@@ -1398,8 +3350,40 @@
     "package_quantity": 84,
     "assembly_mode": "manualWeld",
     "initial_price_usd": 3.7661,
-    "page_sha256": "9b01378a2941cecdca3c08c4e73c3f07718b92c592d23c79bee6db9b8162193b",
-    "retrieved_utc": "2026-12-08T23:00:48.107482+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "3.7661"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "3.1914"
+      },
+      {
+        "minimum": 30,
+        "maximum": 83,
+        "unit_usd": "2.8508"
+      },
+      {
+        "minimum": 84,
+        "maximum": 503,
+        "unit_usd": "2.5053"
+      },
+      {
+        "minimum": 504,
+        "maximum": 1007,
+        "unit_usd": "2.3448"
+      },
+      {
+        "minimum": 1008,
+        "maximum": -1,
+        "unit_usd": "2.2744"
+      }
+    ],
+    "page_sha256": "9a57a2ec09f853c1ff0472c7b8d1ac83a1d43edfcb91bcff924afce096e541b4",
+    "retrieved_utc": "2026-12-08T23:47:32.399233+00:00"
   },
   {
     "code": "C481766",
@@ -1420,8 +3404,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 3.6057,
-    "page_sha256": "520adf029df80c6dc89682e81fd2b6d70a545053be55d7f4c2eb04638e56795d",
-    "retrieved_utc": "2026-12-08T23:00:48.475490+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "3.6057"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "3.1341"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "2.8524"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "2.5692"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "2.4382"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "2.3792"
+      }
+    ],
+    "page_sha256": "0a2ef489c91a17db9e47a896dcec5b6b7a90b6c55813517d3e45247611607852",
+    "retrieved_utc": "2026-12-08T23:47:33.051247+00:00"
   },
   {
     "code": "C48502",
@@ -1437,14 +3453,46 @@
     "mpn": "BAS116,215",
     "brand": "Nexperia",
     "overseas_stock": 104903,
-    "presale": 104710,
+    "presale": 104717,
     "base_loss": 4,
     "minimum_placement": 5,
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0171,
-    "page_sha256": "66f9172011aae85383a1a045348fb43a145053f92345b8cc2d02ad572570f059",
-    "retrieved_utc": "2026-12-08T23:00:49.731518+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0171"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.0131"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0109"
+      },
+      {
+        "minimum": 6000,
+        "maximum": 23999,
+        "unit_usd": "0.0096"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 50999,
+        "unit_usd": "0.0085"
+      },
+      {
+        "minimum": 51000,
+        "maximum": -1,
+        "unit_usd": "0.0079"
+      }
+    ],
+    "page_sha256": "62ec8f3df797b582020b34aaf97068ff619ee92e72fc5455b1235a942e74709d",
+    "retrieved_utc": "2026-12-08T23:47:32.843242+00:00"
   },
   {
     "code": "C491130",
@@ -1469,8 +3517,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.078,
-    "page_sha256": "b96de3f3f060c1cd1bdeff9a68e93e607a072c1fa50486f238120ef486f9adf5",
-    "retrieved_utc": "2026-12-08T23:00:49.191506+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.078"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0621"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0542"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0484"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0413"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.039"
+      }
+    ],
+    "page_sha256": "a534b4bff4d5bed9b18c3a812e1e9187257437787d6fa1df22d1150bacad8831",
+    "retrieved_utc": "2026-12-08T23:47:33.127248+00:00"
   },
   {
     "code": "C505074",
@@ -1491,8 +3571,40 @@
     "package_quantity": 120,
     "assembly_mode": "manualWeld",
     "initial_price_usd": 1.5785,
-    "page_sha256": "2fe1bd7bcb6f48598ee9a89a1f14d4ca8a466ca053b9dee99d6fa308f051c460",
-    "retrieved_utc": "2026-12-08T23:00:49.331509+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.5785"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.3378"
+      },
+      {
+        "minimum": 30,
+        "maximum": 119,
+        "unit_usd": "1.2052"
+      },
+      {
+        "minimum": 120,
+        "maximum": 479,
+        "unit_usd": "1.0562"
+      },
+      {
+        "minimum": 480,
+        "maximum": 959,
+        "unit_usd": "0.9891"
+      },
+      {
+        "minimum": 960,
+        "maximum": -1,
+        "unit_usd": "0.9596"
+      }
+    ],
+    "page_sha256": "30f12e96d54f19aad2425fec05f4924b16b320bc3031ce20d6c9b18ee5265730",
+    "retrieved_utc": "2026-12-08T23:47:33.383254+00:00"
   },
   {
     "code": "C511410",
@@ -1513,8 +3625,40 @@
     "package_quantity": 850,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3672,
-    "page_sha256": "e5bc352c9030f0157edd0a20eb60e40d9df732d52988cdf1c9f540a7aa5e28e7",
-    "retrieved_utc": "2026-12-08T23:00:49.723518+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3672"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2877"
+      },
+      {
+        "minimum": 150,
+        "maximum": 849,
+        "unit_usd": "0.2539"
+      },
+      {
+        "minimum": 850,
+        "maximum": 2549,
+        "unit_usd": "0.2114"
+      },
+      {
+        "minimum": 2550,
+        "maximum": 5099,
+        "unit_usd": "0.1924"
+      },
+      {
+        "minimum": 5100,
+        "maximum": -1,
+        "unit_usd": "0.1811"
+      }
+    ],
+    "page_sha256": "89154d76127b5817e1bffd53dc26d0e2b2e4c8770a7ff3cd800974e39b72f66a",
+    "retrieved_utc": "2026-12-08T23:47:33.739262+00:00"
   },
   {
     "code": "C5139491",
@@ -1535,8 +3679,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2895,
-    "page_sha256": "3a99c28f2379093bd56c39d077608ddeb3b91d810be40d6631797f2f7a2e535e",
-    "retrieved_utc": "2026-12-08T23:00:49.975523+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2895"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2296"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.2039"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1999,
+        "unit_usd": "0.1719"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.1505"
+      },
+      {
+        "minimum": 4000,
+        "maximum": -1,
+        "unit_usd": "0.142"
+      }
+    ],
+    "page_sha256": "93367fd710efb1205a42a10c16fc5c423774d69312e72684e4fc5feac5234ddb",
+    "retrieved_utc": "2026-12-08T23:47:34.019268+00:00"
   },
   {
     "code": "C518961",
@@ -1557,8 +3733,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3462,
-    "page_sha256": "beb1723757731e9cb1552ffb5e84a8eb3cec2564d6d8c39898211d439eb76792",
-    "retrieved_utc": "2026-12-08T23:15:25.383073+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3462"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2684"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.235"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.1934"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.1748"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.1638"
+      }
+    ],
+    "page_sha256": "ca206b0c80d469101aa82e8c09d077124ff42227a8c31b1a8744ed08f0def34a",
+    "retrieved_utc": "2026-12-08T23:47:34.275273+00:00"
   },
   {
     "code": "C5219285",
@@ -1579,8 +3787,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 5.0973,
-    "page_sha256": "f2fc7bc8b072465e22a09f218150c5e5d7379ea422ff236ea38f9ae368b4dceb",
-    "retrieved_utc": "2026-12-08T23:15:25.195069+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "5.0973"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "4.3703"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "3.9364"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "3.4992"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "3.2978"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "3.2061"
+      }
+    ],
+    "page_sha256": "44d8dc6927583ef2741a3b77eb7c6abcd03e5f4fd1d3c1abb8983c1e76d08506",
+    "retrieved_utc": "2026-12-08T23:47:34.399276+00:00"
   },
   {
     "code": "C5219894",
@@ -1602,8 +3842,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.8859,
-    "page_sha256": "9bc723581bb11bb3c70c4d601c4cebc8a923737bfe0aad858cf9ed35b8b39204",
-    "retrieved_utc": "2026-12-08T23:00:50.215529+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.8859"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.7123"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.6255"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.5404"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.488"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.4618"
+      }
+    ],
+    "page_sha256": "c766d62f0d87e8495722912e02617f6e38c7c05b761a36f8979e5ac742bf91b0",
+    "retrieved_utc": "2026-12-08T23:47:34.679282+00:00"
   },
   {
     "code": "C5224573",
@@ -1625,8 +3897,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.4122,
-    "page_sha256": "9881934eb80131e6e3c426d7778b09fe406785c86092c928d3bb6e161767dba5",
-    "retrieved_utc": "2026-12-08T23:00:51.379555+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.4122"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.3378"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.3059"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.2661"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.2396"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.229"
+      }
+    ],
+    "page_sha256": "1552a47ead74889a6b8d38d3e7dd0e54a3e32aa4e90d042c23528839c7c7e8a5",
+    "retrieved_utc": "2026-12-08T23:47:35.003289+00:00"
   },
   {
     "code": "C5372271",
@@ -1657,8 +3961,40 @@
     "package_quantity": 1000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.3135,
-    "page_sha256": "e12e4e969b6f44159c493375dc3ff085e2da7f8a7f532d99bfe0c0156f8ef8d2",
-    "retrieved_utc": "2026-12-08T23:00:50.691539+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.3135"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.2475"
+      },
+      {
+        "minimum": 150,
+        "maximum": 999,
+        "unit_usd": "0.2191"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 1999,
+        "unit_usd": "0.1839"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 4999,
+        "unit_usd": "0.1682"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.1589"
+      }
+    ],
+    "page_sha256": "39dd7fce6f995c8448e7083d954fb740d64e4670c0ca9fc42abc3cbe04aa7c84",
+    "retrieved_utc": "2026-12-08T23:47:35.235294+00:00"
   },
   {
     "code": "C544399",
@@ -1673,15 +4009,47 @@
     "per_board": 2,
     "mpn": "TPS26600PWPR",
     "brand": "Texas Instruments",
-    "overseas_stock": 3576,
-    "presale": 3267,
+    "overseas_stock": 3556,
+    "presale": 3247,
     "base_loss": 0,
     "minimum_placement": 0,
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.5343,
-    "page_sha256": "d590c4534e02112436d1e4a4e13b6d1496357dce34fa98f7c20f0e8622ad4b57",
-    "retrieved_utc": "2026-12-08T23:00:51.255552+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.5343"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.2691"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.1233"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.9579"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.8859"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.8531"
+      }
+    ],
+    "page_sha256": "0b5a1498020d4fc330a7da20f6a44d9462a1f061d2874ad1b9d0905af2c70022",
+    "retrieved_utc": "2026-12-08T23:47:35.275295+00:00"
   },
   {
     "code": "C5444291",
@@ -1702,8 +4070,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1139,
-    "page_sha256": "3261a33b3b90ec915bef2e09b270cf6f5446b072a6a791824afa6716f2e55567",
-    "retrieved_utc": "2026-12-08T23:00:51.003546+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1139"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0958"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0868"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0801"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0747"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0721"
+      }
+    ],
+    "page_sha256": "7f06cf4e5312082194dd2ee7848717fe4c361e8e3212ba520966fb491c5c8a82",
+    "retrieved_utc": "2026-12-08T23:47:35.655303+00:00"
   },
   {
     "code": "C587568",
@@ -1727,8 +4127,40 @@
     "package_quantity": 186,
     "assembly_mode": "manualWeld",
     "initial_price_usd": 1.7816,
-    "page_sha256": "cb1883dff3ce7d225ffaeacf30a9db46be152904f44b9f10c8881f6325473b90",
-    "retrieved_utc": "2026-12-08T23:00:52.351576+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.7816"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.5048"
+      },
+      {
+        "minimum": 30,
+        "maximum": 185,
+        "unit_usd": "1.3526"
+      },
+      {
+        "minimum": 186,
+        "maximum": 557,
+        "unit_usd": "1.1806"
+      },
+      {
+        "minimum": 558,
+        "maximum": 929,
+        "unit_usd": "1.1037"
+      },
+      {
+        "minimum": 930,
+        "maximum": -1,
+        "unit_usd": "1.0693"
+      }
+    ],
+    "page_sha256": "269c9a8193aa525aa2eb0e3dc890eba1e10392b6bb87cf7e7f9ea0f451e8fe39",
+    "retrieved_utc": "2026-12-08T23:47:35.999310+00:00"
   },
   {
     "code": "C5875754",
@@ -1751,8 +4183,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1279,
-    "page_sha256": "689f0da1cd150818adfde0d0c6859ffe127368205ab7a30bbb0f9f3b7ad8e487",
-    "retrieved_utc": "2026-12-08T23:00:52.011569+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1279"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1008"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0873"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1999,
+        "unit_usd": "0.0772"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.069"
+      },
+      {
+        "minimum": 4000,
+        "maximum": -1,
+        "unit_usd": "0.0649"
+      }
+    ],
+    "page_sha256": "1fe1b8ba9a542a0bcb62a64d47562007940e8e433a65b4bc0e3e4b34c9e857d7",
+    "retrieved_utc": "2026-12-08T23:47:36.371319+00:00"
   },
   {
     "code": "C587577",
@@ -1773,8 +4237,40 @@
     "package_quantity": 144,
     "assembly_mode": "manualWeld",
     "initial_price_usd": 1.4885,
-    "page_sha256": "537344040192d2df553e2050ede64fb7bd764f9e5589d8ceb26f73b36c08cc91",
-    "retrieved_utc": "2026-12-08T23:00:52.283575+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.4885"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.2723"
+      },
+      {
+        "minimum": 30,
+        "maximum": 143,
+        "unit_usd": "1.1544"
+      },
+      {
+        "minimum": 144,
+        "maximum": 431,
+        "unit_usd": "0.9743"
+      },
+      {
+        "minimum": 432,
+        "maximum": 1007,
+        "unit_usd": "0.9154"
+      },
+      {
+        "minimum": 1008,
+        "maximum": -1,
+        "unit_usd": "0.8875"
+      }
+    ],
+    "page_sha256": "6521ecdbf0ddf055fbcedc27ae764000bd9bcf2222f85692c46f8bb277db1c9d",
+    "retrieved_utc": "2026-12-08T23:47:36.139313+00:00"
   },
   {
     "code": "C599861",
@@ -1795,8 +4291,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2275,
-    "page_sha256": "1d9bd7f61737fc1e887119f412d2eaebecc2ae04db9531c8b61ea6c3a22455a7",
-    "retrieved_utc": "2026-12-08T23:00:52.395577+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2275"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1797"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1592"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1337"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.1222"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.1155"
+      }
+    ],
+    "page_sha256": "1ef37198f2864dd920f855455d17c81c45669263aa2868455f73d03a058d00ea",
+    "retrieved_utc": "2026-12-08T23:47:36.483321+00:00"
   },
   {
     "code": "C626758",
@@ -1817,8 +4345,40 @@
     "package_quantity": 2600,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.4,
-    "page_sha256": "1fe9a16bc203d81611caf1c2407fccbaef5a0de7f75474f2fb26f365e0acff8d",
-    "retrieved_utc": "2026-12-08T23:00:52.943590+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.4"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.2183"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.0447"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.917"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.863"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.8368"
+      }
+    ],
+    "page_sha256": "584c3570313b4c32ff4f8ed96fa16992dd8b701d61043b8ff0a8f0571591bf89",
+    "retrieved_utc": "2026-12-08T23:47:36.883330+00:00"
   },
   {
     "code": "C688371",
@@ -1839,8 +4399,40 @@
     "package_quantity": 2500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 4.3621,
-    "page_sha256": "247d6befda295afa76563a9864e1344f8a6159fe38c25b256e2fabd5f2823124",
-    "retrieved_utc": "2026-12-08T23:00:52.991591+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "4.3621"
+      },
+      {
+        "minimum": 10,
+        "maximum": 11,
+        "unit_usd": "4.3621"
+      },
+      {
+        "minimum": 12,
+        "maximum": 199,
+        "unit_usd": "4.3621"
+      },
+      {
+        "minimum": 200,
+        "maximum": 499,
+        "unit_usd": "1.6882"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.6293"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.5998"
+      }
+    ],
+    "page_sha256": "0757358e9e7612a54544068c81f31b4969c8a6a56e5f92482f08b19b3c5c51bc",
+    "retrieved_utc": "2026-12-08T23:47:37.035333+00:00"
   },
   {
     "code": "C701615",
@@ -1861,8 +4453,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 6.2026,
-    "page_sha256": "8e693006f87547928b35d9eab59ae309d75d09ebc6380bedb408827a660fe40c",
-    "retrieved_utc": "2026-12-08T23:00:53.059592+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "6.2026"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "5.3757"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "4.8828"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "4.3867"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "4.1575"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "4.0543"
+      }
+    ],
+    "page_sha256": "5c5edaab2db6ca279ed976845ffd2ec0491935c48259374051c0cbd473b29a32",
+    "retrieved_utc": "2026-12-08T23:47:37.399341+00:00"
   },
   {
     "code": "C705725",
@@ -1885,8 +4509,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0438,
-    "page_sha256": "0dd7f3f856ffe46ebdc9a8092d9ee3315dae36ff39d024c24d8deb344eff6fd7",
-    "retrieved_utc": "2026-12-08T23:00:53.507602+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0438"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0374"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0336"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0315"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0297"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0287"
+      }
+    ],
+    "page_sha256": "5a08d142d8bf557b9fd17efa7a0c5ec94129ffca296d16d5eee575ac612c4943",
+    "retrieved_utc": "2026-12-08T23:47:37.279338+00:00"
   },
   {
     "code": "C705753",
@@ -1907,8 +4563,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.023,
-    "page_sha256": "a5be24fa016466f315739a9a718138da301e773f808cc9c5b4f602a117d1e005",
-    "retrieved_utc": "2026-12-08T23:00:53.699606+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.028"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.023"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0204"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0182"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0169"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0161"
+      }
+    ],
+    "page_sha256": "f8ec4df155f4cf2f151088a16ed47901100a4021d4c742bc039b636462ad2ffe",
+    "retrieved_utc": "2026-12-08T23:47:37.895352+00:00"
   },
   {
     "code": "C706212",
@@ -1929,8 +4617,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0448,
-    "page_sha256": "d21fad3a2defe5f78e45bc251f2a6f715954dab94c545cc652115dc987fa33bb",
-    "retrieved_utc": "2026-12-08T23:00:53.795609+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0448"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0369"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0326"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.03"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0277"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0266"
+      }
+    ],
+    "page_sha256": "2a6ea99c56ae681552e54f3f9832189d226d022d2d86263d0794b4a63edda7f1",
+    "retrieved_utc": "2026-12-08T23:47:38.275360+00:00"
   },
   {
     "code": "C71618",
@@ -1953,8 +4673,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0037,
-    "page_sha256": "4ab3ffc0dd30618d034f66a69ff33e3f7bdd197e4e7f5102a74d3c8f2bba6011",
-    "retrieved_utc": "2026-12-08T23:00:54.367621+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0037"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "f6d8fd53cf0a32fc698cd002ef1ee74574c8e419ed380a478963236a8b07b218",
+    "retrieved_utc": "2026-12-08T23:47:38.507365+00:00"
   },
   {
     "code": "C728586",
@@ -1975,8 +4727,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0403,
-    "page_sha256": "465e75da2bdc5c914aa78c19e678b9dd8668e2cfd7e948ca7e42323df9f0cb5c",
-    "retrieved_utc": "2026-12-08T23:00:54.675628+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0403"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0341"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0307"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0284"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0266"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0256"
+      }
+    ],
+    "page_sha256": "ed03808c507088b7902ac2ca14f9969fdeccb5b12246af45245a0fceed32e075",
+    "retrieved_utc": "2026-12-08T23:47:38.395362+00:00"
   },
   {
     "code": "C7507926",
@@ -1998,8 +4782,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0472,
-    "page_sha256": "62a0f0b69797df389de07c7f7cb7a04204ca43b2cc3a7c5615f1ed2bc793b0bd",
-    "retrieved_utc": "2026-12-08T23:00:54.591626+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0472"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0371"
+      },
+      {
+        "minimum": 300,
+        "maximum": 2999,
+        "unit_usd": "0.032"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.0282"
+      },
+      {
+        "minimum": 6000,
+        "maximum": 8999,
+        "unit_usd": "0.0253"
+      },
+      {
+        "minimum": 9000,
+        "maximum": -1,
+        "unit_usd": "0.0236"
+      }
+    ],
+    "page_sha256": "4e61a2e8a2ff0711ac8f36153e4dce4b294819ed3e2710320337083df3278eec",
+    "retrieved_utc": "2026-12-08T23:47:38.819371+00:00"
   },
   {
     "code": "C76671",
@@ -2021,8 +4837,40 @@
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0998,
-    "page_sha256": "358242a45f70019f7b972ec6729a532a918f4ddc1bc293123b6689adbc34d1ee",
-    "retrieved_utc": "2026-12-08T23:00:55.519647+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0998"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0834"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0754"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1999,
+        "unit_usd": "0.0691"
+      },
+      {
+        "minimum": 2000,
+        "maximum": 3999,
+        "unit_usd": "0.0633"
+      },
+      {
+        "minimum": 4000,
+        "maximum": -1,
+        "unit_usd": "0.0608"
+      }
+    ],
+    "page_sha256": "3f49b75db8528db36d658ef96e40b7d5f7500ae905d86c4e652dcfe776bde5e8",
+    "retrieved_utc": "2026-12-08T23:47:39.163379+00:00"
   },
   {
     "code": "C76709",
@@ -2037,14 +4885,46 @@
     "mpn": "CGA3E2C0G1H101JT0Y0N",
     "brand": "TDK",
     "overseas_stock": 14804,
-    "presale": 14622,
+    "presale": 14625,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0152,
-    "page_sha256": "6781184e7b6901ae9ce452a22900d845c5ee589421871676783d3eb6df1a49f3",
-    "retrieved_utc": "2026-12-08T23:00:55.343643+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0152"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0121"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0103"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 3999,
+        "unit_usd": "0.0093"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0084"
+      },
+      {
+        "minimum": 8000,
+        "maximum": -1,
+        "unit_usd": "0.0079"
+      }
+    ],
+    "page_sha256": "1063f1c975d69861efc0be8755871776d1aa825b844523c10591cb49edfe1c60",
+    "retrieved_utc": "2026-12-08T23:47:39.559388+00:00"
   },
   {
     "code": "C77026",
@@ -2067,8 +4947,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0164,
-    "page_sha256": "8dd3a9f745dd816ecfb767365255cf690424458fc1df81d0dfd1e1f7cb0fe6a2",
-    "retrieved_utc": "2026-12-08T23:00:55.635650+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0164"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0129"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 3999,
+        "unit_usd": "0.0109"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 23999,
+        "unit_usd": "0.0098"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 47999,
+        "unit_usd": "0.0087"
+      },
+      {
+        "minimum": 48000,
+        "maximum": -1,
+        "unit_usd": "0.0082"
+      }
+    ],
+    "page_sha256": "cee5106ac811aee30b29c0adadd4b86547ed6114330f6b9fb669fdd7eabe51af",
+    "retrieved_utc": "2026-12-08T23:47:39.539387+00:00"
   },
   {
     "code": "C79115",
@@ -2083,14 +4995,46 @@
     "mpn": "6TPE680MI",
     "brand": "PANASONIC",
     "overseas_stock": 1895,
-    "presale": 1857,
+    "presale": 1854,
     "base_loss": 0,
     "minimum_placement": 0,
     "package_quantity": 2000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 2.2384,
-    "page_sha256": "2f50796900aab3369f152c88038230f8e229b407760318e28cec1a8f900aa272",
-    "retrieved_utc": "2026-12-08T23:00:55.563648+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "2.2384"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "1.942"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "1.757"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "1.5671"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "1.4819"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "1.4443"
+      }
+    ],
+    "page_sha256": "525ec22544512399196ca81f43540eb53d25fabaae88310f0c0fc60a2ac96569",
+    "retrieved_utc": "2026-12-08T23:47:40.015398+00:00"
   },
   {
     "code": "C840530",
@@ -2111,8 +5055,40 @@
     "package_quantity": 500,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 1.0758,
-    "page_sha256": "a8c2cc0500312261bdce6485e765f2e3eb1f85dccb0a87f8d4e6cbed9f1b476b",
-    "retrieved_utc": "2026-12-08T23:15:25.235070+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "1.0758"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.8892"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.7877"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.6714"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.619"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.5961"
+      }
+    ],
+    "page_sha256": "bb072075ca901255f6749fe64942fa543a7bce83d2167a8c9798895640169edd",
+    "retrieved_utc": "2026-12-08T23:47:40.231402+00:00"
   },
   {
     "code": "C843859",
@@ -2135,8 +5111,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0506,
-    "page_sha256": "5fb4ab205b94478bd43efcea16bd432efdb6bee51d792604fe60f3df0f0914e0",
-    "retrieved_utc": "2026-12-08T23:00:56.599671+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0506"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0403"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0353"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0313"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0284"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0267"
+      }
+    ],
+    "page_sha256": "8ff6a25748121ea285fbd438bff36ddc009f93532485fed3b767544232ea8def",
+    "retrieved_utc": "2026-12-08T23:47:40.963418+00:00"
   },
   {
     "code": "C844057",
@@ -2157,8 +5165,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.4585,
-    "page_sha256": "518ebdcd90adedc5e9399495d55563b4b33184ef6a7f05c4ac26ce297d7b2830",
-    "retrieved_utc": "2026-12-08T23:00:56.891678+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.4585"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.3554"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.3112"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.2571"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.2326"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.2178"
+      }
+    ],
+    "page_sha256": "734a6c82f8adb93879ec66178e0b783ed6e82a602249334128245fab608220e6",
+    "retrieved_utc": "2026-12-08T23:47:40.551409+00:00"
   },
   {
     "code": "C844679",
@@ -2183,8 +5223,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2095,
-    "page_sha256": "272f59ac765ad3232a9d643cd2691248c9396962f3666bd8d3f0e828a21b5413",
-    "retrieved_utc": "2026-12-08T23:00:56.603671+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2095"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1661"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1476"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.1243"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.114"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.1078"
+      }
+    ],
+    "page_sha256": "e373026f0094daa18e1d191206275eb722084c46908f342f58c531dece3639a3",
+    "retrieved_utc": "2026-12-08T23:47:41.015419+00:00"
   },
   {
     "code": "C844752",
@@ -2205,8 +5277,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0225,
-    "page_sha256": "7731293613fd76d3b2e6bb563bde176bccaaf92be1417ec9dc1f92845b5e8e28",
-    "retrieved_utc": "2026-12-08T23:00:57.931701+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0225"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0174"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0145"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0128"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0113"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0105"
+      }
+    ],
+    "page_sha256": "9c04d68bf3d4652f8fe4a6af3cdd91d1c12ed3f90cc2ee6a459694218f9fcf56",
+    "retrieved_utc": "2026-12-08T23:47:41.295425+00:00"
   },
   {
     "code": "C844757",
@@ -2229,8 +5333,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0044,
-    "page_sha256": "130425bb21347501158cbf4e7245ea5da43bd9a2806bfb5d4c5786f9201bb158",
-    "retrieved_utc": "2026-12-08T23:00:57.507691+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0044"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0034"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0026"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0023"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.002"
+      }
+    ],
+    "page_sha256": "163ff21b89a912611a87539da02d0503d590131892a72e1671bb02b393a99115",
+    "retrieved_utc": "2026-12-08T23:47:41.639433+00:00"
   },
   {
     "code": "C844758",
@@ -2252,8 +5388,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0036,
-    "page_sha256": "bd0bdba295ed3e5ff82b1ce6b35950dab19458fa1ac0e4d9e83d5d034559a7b5",
-    "retrieved_utc": "2026-12-08T23:00:57.727696+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0036"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0028"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0023"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0021"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0019"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0019"
+      }
+    ],
+    "page_sha256": "3ef8a38f6ea5b57d5c7ce585df7d953d6a6a23b1777d7aaaf3180e2c04fb3632",
+    "retrieved_utc": "2026-12-08T23:47:42.835459+00:00"
   },
   {
     "code": "C844776",
@@ -2275,8 +5443,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0174,
-    "page_sha256": "19999b52e82f8d414d500ec8407ffa9f8ac71e22fc6b4ab72b80264add70484f",
-    "retrieved_utc": "2026-12-08T23:00:57.983702+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0174"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0137"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 4999,
+        "unit_usd": "0.0117"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 24999,
+        "unit_usd": "0.0104"
+      },
+      {
+        "minimum": 25000,
+        "maximum": 49999,
+        "unit_usd": "0.0093"
+      },
+      {
+        "minimum": 50000,
+        "maximum": -1,
+        "unit_usd": "0.0087"
+      }
+    ],
+    "page_sha256": "a3778a1ec9ec7c8e1021d89f8ec0d21f6d74f9ecab77e499468f031845e81504",
+    "retrieved_utc": "2026-12-08T23:47:42.007441+00:00"
   },
   {
     "code": "C844816",
@@ -2297,8 +5497,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0089,
-    "page_sha256": "38d6f8e4d57d66348b0b37b7cac0fda535b8f3b1c1ae711394a8824c7ff5e47e",
-    "retrieved_utc": "2026-12-08T23:00:58.439712+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0089"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0071"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 4999,
+        "unit_usd": "0.0061"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 24999,
+        "unit_usd": "0.0052"
+      },
+      {
+        "minimum": 25000,
+        "maximum": 49999,
+        "unit_usd": "0.0047"
+      },
+      {
+        "minimum": 50000,
+        "maximum": -1,
+        "unit_usd": "0.0044"
+      }
+    ],
+    "page_sha256": "b611fc65f3d1213d307d9bb0f2765fb499b9df94382d9c37ef8142dd0c914d49",
+    "retrieved_utc": "2026-12-08T23:47:42.363448+00:00"
   },
   {
     "code": "C844863",
@@ -2320,8 +5552,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.016,
-    "page_sha256": "8e2f1a0255ecd6750036a7394d149f54dca7d09fef58726d289a25027447f3bc",
-    "retrieved_utc": "2026-12-08T23:00:58.579715+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.016"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0135"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 4999,
+        "unit_usd": "0.0121"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 24999,
+        "unit_usd": "0.0112"
+      },
+      {
+        "minimum": 25000,
+        "maximum": 49999,
+        "unit_usd": "0.0104"
+      },
+      {
+        "minimum": 50000,
+        "maximum": -1,
+        "unit_usd": "0.0101"
+      }
+    ],
+    "page_sha256": "9f302d99b0425d6bcaba25817acee310e409c8e826075ae5be46c8f17b8f6083",
+    "retrieved_utc": "2026-12-08T23:47:42.763457+00:00"
   },
   {
     "code": "C844888",
@@ -2346,8 +5610,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0755,
-    "page_sha256": "a9e45e171b09e951c0e2ee44f024da051217f4c716a4c0b5581972aed31f2fc0",
-    "retrieved_utc": "2026-12-08T23:00:59.279731+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.0755"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.059"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0508"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0446"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0397"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0372"
+      }
+    ],
+    "page_sha256": "ab1b9384abf070ad66d0add992a509fa7c3e7c4f660e09dbc48586b1683bd363",
+    "retrieved_utc": "2026-12-08T23:47:43.867481+00:00"
   },
   {
     "code": "C844890",
@@ -2370,8 +5666,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0706,
-    "page_sha256": "570b3719c44c59c0ba6495aa3a4c5ec4b5d83237bac27be547013f1af6c75c67",
-    "retrieved_utc": "2026-12-08T23:00:58.771720+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0706"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0557"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0484"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0428"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0382"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0361"
+      }
+    ],
+    "page_sha256": "9c51a1fdf56886d04dcf095f7aea6e12247430b5b6fa64d43b7730ff9bd880d8",
+    "retrieved_utc": "2026-12-08T23:47:43.259468+00:00"
   },
   {
     "code": "C844891",
@@ -2396,8 +5724,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0695,
-    "page_sha256": "7d18eb41715f06eb4209dfb91b4d5ca61a973214b7c4070ca1b7645fa761ac95",
-    "retrieved_utc": "2026-12-08T23:00:59.591738+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0695"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0551"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0479"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0423"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.038"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0357"
+      }
+    ],
+    "page_sha256": "ff90c5d89154dda39854600136a96295e76c5bcd399bc06915d953e379a529b1",
+    "retrieved_utc": "2026-12-08T23:47:43.591475+00:00"
   },
   {
     "code": "C844915",
@@ -2411,15 +5771,47 @@
     "per_board": 1,
     "mpn": "CRCW06030000Z0EA",
     "brand": "Vishay Intertech",
-    "overseas_stock": 348125,
-    "presale": 332399,
+    "overseas_stock": 347725,
+    "presale": 331999,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0028,
-    "page_sha256": "a8db557f8838609203d9cbbf4b404570c19db195bf5ab904c23077c93efaca2a",
-    "retrieved_utc": "2026-12-08T23:00:59.623739+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0028"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0021"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0018"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0016"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0014"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0014"
+      }
+    ],
+    "page_sha256": "38e0714f1bdbe3f34fe5c60803bdd6e6005d1cafa45a2bebf041f8c0cf514924",
+    "retrieved_utc": "2026-12-08T23:47:43.759479+00:00"
   },
   {
     "code": "C844916",
@@ -2448,8 +5840,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0035,
-    "page_sha256": "a1e2a2df6e12b8afb39e7c8363a894bf4448c3405d80746b106273e4fde73fc8",
-    "retrieved_utc": "2026-12-08T23:00:59.871744+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0035"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0026"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "0d5fd22bf39706846786183ebdb3161b5bf60ec0e713d8eff26f511368dc9d12",
+    "retrieved_utc": "2026-12-08T23:47:44.259489+00:00"
   },
   {
     "code": "C844917",
@@ -2467,15 +5891,47 @@
     "per_board": 5,
     "mpn": "CRCW0603100RFKEA",
     "brand": "Vishay Intertech",
-    "overseas_stock": 284620,
-    "presale": 277275,
+    "overseas_stock": 284510,
+    "presale": 277165,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0036,
-    "page_sha256": "fa464596a49b3cfd24667c56b17e2f9d43f2fa5333667917227c2dd490e3bd9f",
-    "retrieved_utc": "2026-12-08T23:01:00.287753+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0036"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0028"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "de57d254a5f0e5f118effacf20eae211e71121ded05445c5a7b0e8d8e3f581e9",
+    "retrieved_utc": "2026-12-08T23:47:44.591496+00:00"
   },
   {
     "code": "C844918",
@@ -2511,15 +5967,47 @@
     "per_board": 23,
     "mpn": "CRCW060310K0FKEA",
     "brand": "Vishay Intertech",
-    "overseas_stock": 487711,
-    "presale": 364466,
+    "overseas_stock": 487541,
+    "presale": 364296,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0039,
-    "page_sha256": "a5b293bcd1df023a9edebb4d55afecc3fbb30635b45dd42c38dca520650a26fd",
-    "retrieved_utc": "2026-12-08T23:01:01.247775+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0039"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.003"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0021"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0019"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "b3ada6fec397ceac0e2fc70e4c65662154c35ec6b0be98e3b2ff3fb94f3470e4",
+    "retrieved_utc": "2026-12-08T23:47:47.099551+00:00"
   },
   {
     "code": "C844919",
@@ -2540,8 +6028,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.004,
-    "page_sha256": "d88efa507293d30b7a5b6a4af458564efba8c5195a8878a9d07cbe28f58e197e",
-    "retrieved_utc": "2026-12-08T23:01:01.151773+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.004"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.003"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.0025"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0023"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 5019,
+        "unit_usd": "0.0019"
+      },
+      {
+        "minimum": 5020,
+        "maximum": -1,
+        "unit_usd": "0.0019"
+      }
+    ],
+    "page_sha256": "f518c30871c754636fc3f98ddb1f0f56a02c87162e6fa618c0ab780c951dbcb5",
+    "retrieved_utc": "2026-12-08T23:47:44.903503+00:00"
   },
   {
     "code": "C844920",
@@ -2569,15 +6089,47 @@
     "per_board": 15,
     "mpn": "CRCW06031K00FKEA",
     "brand": "Vishay Intertech",
-    "overseas_stock": 1012766,
-    "presale": 1002081,
+    "overseas_stock": 1012546,
+    "presale": 1001861,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0038,
-    "page_sha256": "3c0e111bdd5552a9df3886bd2dd969d83527f14d7609e8458725b01baa54f934",
-    "retrieved_utc": "2026-12-08T23:01:01.155773+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0038"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "a3dc429ca9965b5bb0c798a28b328dbef79a38234bbd0a3e7870bf5e48bcc7b8",
+    "retrieved_utc": "2026-12-08T23:47:45.543517+00:00"
   },
   {
     "code": "C844925",
@@ -2599,8 +6151,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0038,
-    "page_sha256": "26358f46d60f71780a5ef2c68d40d2c8867c5db5e8baa55ed03eb7caa0928482",
-    "retrieved_utc": "2026-12-08T23:01:03.931835+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0038"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0024"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0019"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0019"
+      }
+    ],
+    "page_sha256": "e86d64defdd759b4ada7dc66582b6fa5ed980ae4abe5a6792215c827478ea2e2",
+    "retrieved_utc": "2026-12-08T23:47:45.663520+00:00"
   },
   {
     "code": "C844929",
@@ -2621,8 +6205,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0038,
-    "page_sha256": "8bfe35543d7f7f3775628b2a6553d7c16effcae749b00bba793b9725a417f302",
-    "retrieved_utc": "2026-12-08T23:01:02.355799+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0038"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0022"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.002"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0017"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0017"
+      }
+    ],
+    "page_sha256": "afab1a8628c85b98d52a721aa6dcc1300acfaaaaefefe58f7baa946d2ac7e2b4",
+    "retrieved_utc": "2026-12-08T23:47:45.995527+00:00"
   },
   {
     "code": "C844931",
@@ -2644,8 +6260,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0038,
-    "page_sha256": "d2883bbf4b031c5c26008bb88ae7a999d5a345dd54b876d5f0e5bde9b765e519",
-    "retrieved_utc": "2026-12-08T23:01:02.191796+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0038"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0024"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0021"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 50199,
+        "unit_usd": "0.0019"
+      },
+      {
+        "minimum": 50200,
+        "maximum": -1,
+        "unit_usd": "0.0019"
+      }
+    ],
+    "page_sha256": "439978295880362e862a2fc7ecc2a59292ab8ec23de8cd6f6a08010f615c8897",
+    "retrieved_utc": "2026-12-08T23:47:46.531538+00:00"
   },
   {
     "code": "C844933",
@@ -2668,8 +6316,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0048,
-    "page_sha256": "fef0b54ea4841ebb3d822f7bfcb31dfab5bece86a07e29305feed898c045ab01",
-    "retrieved_utc": "2026-12-08T23:01:02.307798+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 999,
+        "unit_usd": "0.0048"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0038"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0029"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 49999,
+        "unit_usd": "0.0026"
+      },
+      {
+        "minimum": 50000,
+        "maximum": 99999,
+        "unit_usd": "0.0023"
+      },
+      {
+        "minimum": 100000,
+        "maximum": -1,
+        "unit_usd": "0.0022"
+      }
+    ],
+    "page_sha256": "f65945a702c376d263eaeab7b0c3a325fea04f54f2ca8bcd649db86949829ea1",
+    "retrieved_utc": "2026-12-08T23:47:46.655541+00:00"
   },
   {
     "code": "C85864",
@@ -2712,8 +6392,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0133,
-    "page_sha256": "94fa93e55344cb84bf6ac0d5770ce7ab01a041905ba4008588f69976af89f1f8",
-    "retrieved_utc": "2026-12-08T23:01:03.887834+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0133"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0104"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 3999,
+        "unit_usd": "0.0091"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 23999,
+        "unit_usd": "0.0081"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 47999,
+        "unit_usd": "0.0077"
+      },
+      {
+        "minimum": 48000,
+        "maximum": -1,
+        "unit_usd": "0.0075"
+      }
+    ],
+    "page_sha256": "1f30d288d0c5d4186f13a535e75f7b80e0f28ba563d53bf1ce0b39f7f852c100",
+    "retrieved_utc": "2026-12-08T23:47:47.655563+00:00"
   },
   {
     "code": "C85973",
@@ -2734,8 +6446,40 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0348,
-    "page_sha256": "34937ffa83441d62bdf95c6b0f3d576f679a9b0649e8fe36e661afe3e868d835",
-    "retrieved_utc": "2026-12-08T23:01:04.091838+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0348"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0279"
+      },
+      {
+        "minimum": 600,
+        "maximum": 3999,
+        "unit_usd": "0.0244"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.021"
+      },
+      {
+        "minimum": 8000,
+        "maximum": 19999,
+        "unit_usd": "0.02"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0194"
+      }
+    ],
+    "page_sha256": "32df7b55bfacda1eb3f3b80fdf7740bb2da39ee50aa492ce7648fb8579bb2165",
+    "retrieved_utc": "2026-12-08T23:47:48.179574+00:00"
   },
   {
     "code": "C85980",
@@ -2753,15 +6497,47 @@
     "per_board": 5,
     "mpn": "GRM1885C1H472JA01D",
     "brand": "Murata Electronics",
-    "overseas_stock": 133692,
-    "presale": 121509,
+    "overseas_stock": 133672,
+    "presale": 121489,
     "base_loss": 10,
     "minimum_placement": 20,
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0199,
-    "page_sha256": "44d406c5801b85cd49daf138cad2b1ee6dc35314d4a26bc9a09078c9efeb735f",
-    "retrieved_utc": "2026-12-08T23:01:04.127839+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 499,
+        "unit_usd": "0.0199"
+      },
+      {
+        "minimum": 500,
+        "maximum": 1499,
+        "unit_usd": "0.0159"
+      },
+      {
+        "minimum": 1500,
+        "maximum": 3999,
+        "unit_usd": "0.0137"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 23999,
+        "unit_usd": "0.0124"
+      },
+      {
+        "minimum": 24000,
+        "maximum": 47999,
+        "unit_usd": "0.0113"
+      },
+      {
+        "minimum": 48000,
+        "maximum": -1,
+        "unit_usd": "0.0107"
+      }
+    ],
+    "page_sha256": "5b146544c61a7ee9cda9e12171fb26f55b8faa12f6695e990963da98ee5fc258",
+    "retrieved_utc": "2026-12-08T23:47:47.755565+00:00"
   },
   {
     "code": "C861352",
@@ -2782,8 +6558,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0285,
-    "page_sha256": "0687c5bbbd746c14182743d78eb2e340da9cc17ef173ef480a1a70cd3ce23119",
-    "retrieved_utc": "2026-12-08T23:01:05.323866+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0285"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0233"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0205"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0189"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0174"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0166"
+      }
+    ],
+    "page_sha256": "41a977e9d338ea80a8aac1357a20c13407a6d1a451c15a51a6ec5d3cf1976e7a",
+    "retrieved_utc": "2026-12-08T23:47:48.035571+00:00"
   },
   {
     "code": "C861496",
@@ -2804,8 +6612,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.048,
-    "page_sha256": "8ebe345aa2615caac5133f77ba16877bd94ff4f69794028fca197f7e5fa1fe25",
-    "retrieved_utc": "2026-12-08T23:01:05.275865+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.048"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0411"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0374"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0344"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0325"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0313"
+      }
+    ],
+    "page_sha256": "66ee088a7c6305300bfb3d8189be45a8ba16096484a847de88b3abc1dfc862a5",
+    "retrieved_utc": "2026-12-08T23:47:48.607584+00:00"
   },
   {
     "code": "C865390",
@@ -2826,8 +6666,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0451,
-    "page_sha256": "f5f6b07d5f9cb3bc5225e2a41c31cfe2743bc76d56e7c4488e722fb1fc66c36a",
-    "retrieved_utc": "2026-12-08T23:01:05.127861+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0451"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0372"
+      },
+      {
+        "minimum": 600,
+        "maximum": 4999,
+        "unit_usd": "0.0328"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0302"
+      },
+      {
+        "minimum": 10000,
+        "maximum": 19999,
+        "unit_usd": "0.0277"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0266"
+      }
+    ],
+    "page_sha256": "f2cf3448a7414d282910d9c71566227b3b62e04812a93726803ca434b9622639",
+    "retrieved_utc": "2026-12-08T23:47:48.855589+00:00"
   },
   {
     "code": "C870790",
@@ -2848,8 +6720,40 @@
     "package_quantity": 5000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0433,
-    "page_sha256": "286a5c5c85700877db416edc625d88f3b955080de7e7c5f63f6b397f75ac7614",
-    "retrieved_utc": "2026-12-08T23:01:05.895879+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 99,
+        "unit_usd": "0.0433"
+      },
+      {
+        "minimum": 100,
+        "maximum": 299,
+        "unit_usd": "0.0338"
+      },
+      {
+        "minimum": 300,
+        "maximum": 999,
+        "unit_usd": "0.029"
+      },
+      {
+        "minimum": 1000,
+        "maximum": 4999,
+        "unit_usd": "0.0254"
+      },
+      {
+        "minimum": 5000,
+        "maximum": 9999,
+        "unit_usd": "0.0226"
+      },
+      {
+        "minimum": 10000,
+        "maximum": -1,
+        "unit_usd": "0.0212"
+      }
+    ],
+    "page_sha256": "0dd24c8cd9603ed479e78a44ec830d1e40fd054f651b8157bf080bb3a3507c82",
+    "retrieved_utc": "2026-12-08T23:47:49.095594+00:00"
   },
   {
     "code": "C88374",
@@ -2863,15 +6767,47 @@
     "per_board": 1,
     "mpn": "U.FL-R-SMT-1(80)",
     "brand": "HRS(Hirose)",
-    "overseas_stock": 392311,
-    "presale": 388371,
+    "overseas_stock": 392288,
+    "presale": 388348,
     "base_loss": 4,
     "minimum_placement": 5,
     "package_quantity": 10000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.1006,
-    "page_sha256": "59b42d27e487c67ac5170d002791c865d2543b3d60ead4b0b6994903b9168815",
-    "retrieved_utc": "2026-12-08T23:01:06.343889+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.1006"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.0804"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.0701"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2499,
+        "unit_usd": "0.0616"
+      },
+      {
+        "minimum": 2500,
+        "maximum": 4999,
+        "unit_usd": "0.0587"
+      },
+      {
+        "minimum": 5000,
+        "maximum": -1,
+        "unit_usd": "0.0565"
+      }
+    ],
+    "page_sha256": "647307c416f99458bafb0643a0740c52ddf4bf1a3ac5a667d00bd76f4c504b1d",
+    "retrieved_utc": "2026-12-08T23:47:51.587648+00:00"
   },
   {
     "code": "C88419",
@@ -2892,8 +6828,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.2539,
-    "page_sha256": "ab71511d43093e3a67d7efd7f77a3b31187cb207016de147e54a9820dd7f58ba",
-    "retrieved_utc": "2026-12-08T23:01:07.015903+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 49,
+        "unit_usd": "0.2539"
+      },
+      {
+        "minimum": 50,
+        "maximum": 149,
+        "unit_usd": "0.1977"
+      },
+      {
+        "minimum": 150,
+        "maximum": 499,
+        "unit_usd": "0.1737"
+      },
+      {
+        "minimum": 500,
+        "maximum": 2999,
+        "unit_usd": "0.1437"
+      },
+      {
+        "minimum": 3000,
+        "maximum": 5999,
+        "unit_usd": "0.1283"
+      },
+      {
+        "minimum": 6000,
+        "maximum": -1,
+        "unit_usd": "0.1202"
+      }
+    ],
+    "page_sha256": "86ad0b7dacded219cb48826ed62ef8a32bb5fbc60cfcc9aa3c9d4ebd5941b146",
+    "retrieved_utc": "2026-12-08T23:47:49.503603+00:00"
   },
   {
     "code": "C94934",
@@ -2914,8 +6882,40 @@
     "package_quantity": 3000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.5093,
-    "page_sha256": "74713743b346899e2454c7674d5d2b15e4367c0975f5c43517a2d44c88e4748c",
-    "retrieved_utc": "2026-12-08T23:01:06.687896+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 9,
+        "unit_usd": "0.5093"
+      },
+      {
+        "minimum": 10,
+        "maximum": 29,
+        "unit_usd": "0.416"
+      },
+      {
+        "minimum": 30,
+        "maximum": 99,
+        "unit_usd": "0.375"
+      },
+      {
+        "minimum": 100,
+        "maximum": 499,
+        "unit_usd": "0.3259"
+      },
+      {
+        "minimum": 500,
+        "maximum": 999,
+        "unit_usd": "0.303"
+      },
+      {
+        "minimum": 1000,
+        "maximum": -1,
+        "unit_usd": "0.2899"
+      }
+    ],
+    "page_sha256": "25ea8a404872ede40c222d11555325f099bba0ee28e79a8e3cc9a28c3f412558",
+    "retrieved_utc": "2026-12-08T23:47:49.739608+00:00"
   },
   {
     "code": "C97857",
@@ -2943,7 +6943,39 @@
     "package_quantity": 4000,
     "assembly_mode": "smtWeld",
     "initial_price_usd": 0.0344,
-    "page_sha256": "26d3028ffb5361739bbf2dd3ec98eb97ed90e48090c6f5b6271c9808a5a9c32c",
-    "retrieved_utc": "2026-12-08T23:01:06.863900+00:00"
+    "price_tiers_usd": [
+      {
+        "minimum": 1,
+        "maximum": 199,
+        "unit_usd": "0.0344"
+      },
+      {
+        "minimum": 200,
+        "maximum": 599,
+        "unit_usd": "0.0279"
+      },
+      {
+        "minimum": 600,
+        "maximum": 3999,
+        "unit_usd": "0.0241"
+      },
+      {
+        "minimum": 4000,
+        "maximum": 7999,
+        "unit_usd": "0.0197"
+      },
+      {
+        "minimum": 8000,
+        "maximum": 19999,
+        "unit_usd": "0.0177"
+      },
+      {
+        "minimum": 20000,
+        "maximum": -1,
+        "unit_usd": "0.0168"
+      }
+    ],
+    "page_sha256": "656bd81b2a707fcf07d17a322f90b4af5a5a8baeddfe61c5f8ec356b1b6e9908",
+    "retrieved_utc": "2026-12-08T23:47:50.083615+00:00"
   }
 ]

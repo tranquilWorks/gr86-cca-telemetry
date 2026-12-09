@@ -1,0 +1,56 @@
+{
+  "parent_factory_archive_sha256": "ac296cba28fbee4a606a2640572b3cbb2c0db2da5468876fe8783a737980d73b",
+  "native_test_points": 40,
+  "films_with_matching_commands_except_dates": [
+    "GR86_Rev1-B_Cu.gbl",
+    "GR86_Rev1-B_Mask.gbs",
+    "GR86_Rev1-B_Paste.gbp",
+    "GR86_Rev1-Edge_Cuts.gm1",
+    "GR86_Rev1-F_Cu.gtl",
+    "GR86_Rev1-F_Mask.gts",
+    "GR86_Rev1-F_Paste.gtp",
+    "GR86_Rev1-In1_Cu.g1",
+    "GR86_Rev1-In2_Cu.g2",
+    "GR86_Rev1-NPTH.drl",
+    "GR86_Rev1-PTH.drl",
+    "GR86_Rev1-job.gbrjob"
+  ],
+  "verified_new_legend": {
+    "Grind2Grid LLC": {
+      "side": "Top",
+      "added_ink_mm2": 4.6901,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    },
+    "Kian Bianco": {
+      "side": "Top",
+      "added_ink_mm2": 3.8691,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    },
+    "PROG": {
+      "side": "Top",
+      "added_ink_mm2": 2.1266,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    },
+    "MAIN": {
+      "side": "Bottom",
+      "added_ink_mm2": 1.9963,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    },
+    "GPS ANT": {
+      "side": "Bottom",
+      "added_ink_mm2": 2.8916,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    },
+    "502 MID": {
+      "side": "Bottom",
+      "added_ink_mm2": 2.2449,
+      "removed_ink_mm2": 0.0,
+      "added_ink_on_openings_mm2": 0.0
+    }
+  }
+}

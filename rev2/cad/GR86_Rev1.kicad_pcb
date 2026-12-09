@@ -104150,6 +104150,12 @@
 		(layer "Edge.Cuts")
 		(uuid "71545c51-8d5b-4d8a-a0d3-4a452917ab88")
 	)
+	(gr_text "502 MID" (at 84.8 43 0) (layer "B.SilkS") (uuid "483cf1f5-1aac-40f7-bada-d2049f157936") (effects (font (size 1 1) (thickness 0.15)) (justify mirror)))
+	(gr_text "Grind2Grid LLC" (at 46 54 0) (layer "F.SilkS") (uuid "f190ed6b-bc80-559a-9847-23744986bb40") (effects (font (size 1.1 1.1) (thickness 0.18))))
+	(gr_text "Kian Bianco" (at 48 56.4 0) (layer "F.SilkS") (uuid "d92d4b06-8ce9-5f72-8ed2-96e92acc5196") (effects (font (size 1.1 1.1) (thickness 0.18))))
+	(gr_text "MAIN" (at 8 28 0) (layer "B.SilkS") (uuid "0d55efc4-c4cc-5803-b0c4-4278ba802342") (effects (font (size 1.1 1.1) (thickness 0.18)) (justify mirror)))
+	(gr_text "GPS ANT" (at 63 5 0) (layer "B.SilkS") (uuid "e6dc87fb-0748-5a46-bc54-8708ec91a160") (effects (font (size 1.1 1.1) (thickness 0.18)) (justify mirror)))
+	(gr_text "PROG" (at 70.8 3.0 0) (layer "F.SilkS") (uuid "4d5ed249-ed7f-5f12-89f6-d6c076d23482") (effects (font (size 1.1 1.1) (thickness 0.18))))
 	(gr_text "RST"
 		(at 2.882308 37.9 0)
 		(layer "F.SilkS")
