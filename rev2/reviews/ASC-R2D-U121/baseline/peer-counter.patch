@@ -1,0 +1,36 @@
+--- a/core_intervals.cpp
++++ b/core_intervals.cpp
+@@ -67,6 +67,8 @@
+     const double en_alpha=en_tau>0 ? -std::expm1(-dt/en_tau) : 1.;
+     double filtered_vin=0;
+     unsigned enables=0, resets=0;
++    unsigned settledStarts = 0;
++    double firstStart = 0.0, lastStart = 0.0;
+     double on_until=0, off_until=0, start=-1;
+     for (long tick=0; tick<std::lround((bank_model>=2 ? .130 : .009)/dt); ++tick) {
+         double t=tick*dt, drive=source*std::min(1.,t/.001);
+@@ -76,6 +78,11 @@
+         double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/(arg_soft_start));
+         double fb=out+vca-vcb;
+         if (start>=0 && fb<ref && t>=std::max(on_until,off_until)) {
++            if (t >= 0.007 && t < 0.008) {
++                if (settledStarts == 0) firstStart = t;
++                lastStart = t;
++                ++settledStarts;
++            }
+             double ton=ron*ron_scale/(2.5e9*vin);
+             on_until=t+ton;
+             off_until=on_until+(ton<.3e-6 ? .25e-6 : .05e-6);
+@@ -134,6 +141,12 @@
+         if (!std::isfinite(out) || !std::isfinite(fb)) return 3;
+         if (t>=.006) intervals[t<.007 ? 0 : (t<.008 ? 1 : 2)].sample(out,vin,il);
+     }
++    if (settledStarts < 2) {
++        std::cerr << "Insufficient switch starts to measure settled frequency\n";
++        return 4;
++    }
++    const double frequencyHz = (settledStarts - 1) / (lastStart - firstStart);
++    std::cerr << "fsw_Hz=" << std::setprecision(10) << frequencyHz << '\n';
+     std::cout<<std::setprecision(12);
+     for (auto &a:intervals)
+         std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<' '<<start_peak<<' '<<min_iz<<' '<<max_iz<<' '<<all_peak_current<<' '<<enables<<' '<<resets<<'\n';

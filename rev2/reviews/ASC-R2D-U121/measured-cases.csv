@@ -1,0 +1,12 @@
+study,case,source_or_floor_V,measurement,value,unit
+E2,issued timing row 195 at 5 ns,16,settled frequency,1162592.752,Hz
+E2,issued timing row 195 at 0.625 ns,16,settled frequency,1162709.182,Hz
+E3,issued timing row 211 at 5 ns,16,settled frequency,994542.025404,Hz
+E3,issued UVLO row 1762 at 5 ns,8,regulated maximum on-time,996.712977769,ns
+E3,held brownout,6.5,maximum on-time with TP122 in band,1224.40726611,ns
+E3,held brownout,7,maximum on-time with TP122 in band,1136.27788933,ns
+E3,held brownout,7.5,maximum on-time with TP122 in band,1060.17848522,ns
+E3,held brownout,7.9,maximum on-time with TP122 in band,1006.49481826,ns
+E3,held brownout,8,maximum on-time with TP122 in band,993.898279044,ns
+E3,held brownout,9.5,maximum on-time with TP122 in band,836.761094114,ns
+E3,constant high-line sensitivity 1.25 ns,20,settled frequency,1002967.86399,Hz
