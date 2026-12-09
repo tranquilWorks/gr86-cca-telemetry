@@ -34,8 +34,8 @@ CORE-FA32,FA32,OPEN,Open physical qualification,first-article.csv row FA32 and .
 CORE-FA33,FA33,OPEN,Open physical qualification,first-article.csv row FA33 and README.md,"Core and board excitation 4.90–5.10 V, remote 4.75–5.25 V, settled operation. Record ripple, frequency and time outside window. Test all ports up to 75 mA shared."
 CORE-FA34,FA34,OPEN,Open physical qualification,first-article.csv row FA34 and ../../ASC-R2D/assembly/first-article-guide.md,Prove actual kit mapping and scaling. GJP Gen2 3.3.4 decode applies only to the matched documented stream. Verify all factory bus write paths disabled.
 CORE-FA35,FA35,OPEN,Open physical qualification,first-article.csv row FA35 and RFQ/README.md,"U401 is the only owner-install item. Capture actual JLC DFM/approval, serial records, wetting and first-article acceptance separately for each lot."
-CORE-MODEL-EXC-LOOP-ge,MODEL-EXC-LOOP-ge,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv and vendor-cold-traces.csv",Correlate the rail on an assembled board.
-CORE-MODEL-EXC-LOOP-le,MODEL-EXC-LOOP-le,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv and vendor-cold-traces.csv",Correlate the rail on an assembled board.
+CORE-MODEL-EXC-LOOP-ge,MODEL-EXC-LOOP-ge,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv, vendor-cold-traces.csv and vendor-cold.csv",Correlate the rail on an assembled board.
+CORE-MODEL-EXC-LOOP-le,MODEL-EXC-LOOP-le,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv, vendor-cold-traces.csv and vendor-cold.csv",Correlate the rail on an assembled board.
 RUNTIME-PINS-U1401,PINS-U1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U1401,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-L1401,PINS-L1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row L1401,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-U601,PINS-U601,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U601,Approve exact-MPN datasheet-to-land and pin mapping.

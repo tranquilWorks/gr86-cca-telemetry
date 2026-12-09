@@ -41,7 +41,8 @@ def build(cad, out):
         run(cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", xml, board.with_suffix(".kicad_sch"))
         run(cli, "pcb", "export", "pos", "--exclude-dnp", "--format", "csv", "--units", "mm",
             "--side", "both", "-o", pos, board)
-        run(sys.executable, HERE / "assembly_preview.py", xml, pos, work / "population.csv")
+        run(sys.executable, HERE / "assembly_preview.py", xml, pos, work / "population.csv",
+            "--owner-csv", out / "owner-install.csv")
         with (work / "population.csv").open() as stream:
             population = list(csv.DictReader(stream))
         lots = defaultdict(list)
@@ -70,12 +71,13 @@ def build(cad, out):
         files = sorted(films.iterdir())
         if len(files)!=14 or {p.suffix for p in files}!={".gtl",".g1",".g2",".gbl",".gts",".gbs",".gtp",".gbp",".gto",".gbo",".gm1",".drl",".gbrjob"}:
             raise ValueError("Missing or unexpected factory film")
-        with ZipFile(work / "native.zip", "w", ZIP_DEFLATED) as archive:
+        native_films = out.parent / "native-kicad-films.zip"
+        with ZipFile(native_films, "w", ZIP_DEFLATED) as archive:
             for path in files:
                 archive.write(path, path.name)
-        build_factory_films(work / "native.zip", out / "DFM-only-factory-films.zip")
+        build_factory_films(native_films, out / "DFM-only-factory-films.zip")
         export(board, out / "electrical-test.d356", cli)
-    names = ("DFM-only-factory-films.zip", "electrical-test.d356", "BOM.csv", "CPL.csv", "placement-datums.csv", "quote-material.csv")
+    names = ("DFM-only-factory-films.zip", "electrical-test.d356", "BOM.csv", "CPL.csv", "placement-datums.csv", "quote-material.csv", "owner-install.csv")
     (out / "SHA256SUMS").write_text("".join(hashlib.sha256((out/n).read_bytes()).hexdigest()+"  "+n+"\n" for n in names))
     print(f"{len(placements)} placements, {len(bom)} BOM lines, {sum(q['net_25'] for q in quantities)} components per lot of 25")
 

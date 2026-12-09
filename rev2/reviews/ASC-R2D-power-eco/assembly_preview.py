@@ -19,6 +19,7 @@ EDITS={
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("xml",type=Path);p.add_argument("positions",type=Path);p.add_argument("csv",type=Path)
+    p.add_argument("--owner-csv", type=Path, help="Write the owner-installed population from the checked schematic")
     a=p.parse_args()
     with a.positions.open() as f:slots=list(csv.DictReader(f))
     positions={r["Ref"]:r for r in slots}
@@ -47,5 +48,10 @@ if __name__=="__main__":
         raise ValueError(f"Unexpected factory population {changed} or owner assembly {owner}")
     with a.csv.open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n");w.writeheader();w.writerows(sorted(rows,key=lambda r:r["ref"]))
+    if a.owner_csv:
+        with a.owner_csv.open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["Designator", "MPN"])
+            writer.writerows(owner)
     print(json.dumps(dict(factory=len(rows),sides=dict(Counter(r["side"] for r in rows)),owner=owner,
                           exact_quote=[r["ref"] for r in rows if not r["catalog_code"]])))

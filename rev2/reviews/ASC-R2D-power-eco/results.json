@@ -139,5 +139,34 @@
     },
     "archive_sha256": "2f72ca6d2c610b2e5fbc372949533aa34872f876f34b546e8f484db9b19dc545"
   },
-  "vendor_cold_refinement": "pending"
+  "vendor_cold_refinement": "complete",
+  "paired_service_host_sha256": {
+    "service-host.json": "0f100db52ff8d980586583fe03cb1fcf31f9cbb10d1a7584ede44f28fe9cd716",
+    "station-link-host.json": "d02cb3117b3451c8ce2ca5eebe94ee0fe958c1867c67902f44027635e3b4651f"
+  },
+  "vendor_cold": {
+    "fine_configuration": "breakpoint-stream",
+    "five_ns_cases": 4,
+    "five_ns_passed": 4,
+    "five_ns_settled_min_V": 4.9563842529984,
+    "five_ns_settled_max_V": 5.0796628831874475,
+    "five_ns_whole_startup_peak_V": 5.0796628831874475,
+    "largest_5_vs_20_ns_extrema_difference_V": 8.118111485266866e-05,
+    "capture_methods": {
+      "cold-4.9--1-0-0-5-gear": "ngspice adaptive raw stream",
+      "cold-4.9-1-0-0-5-gear": "ngspice adaptive raw stream",
+      "cold-5.1--1-0-0-5-gear": "ngspice adaptive raw stream",
+      "cold-5.1-1-0-0-5-gear": "ngspice adaptive raw stream"
+    },
+    "OVP_min_V": 5.407,
+    "settled_window_ms": [
+      7,
+      8
+    ],
+    "TI_library_sha256": "251545a36d3a9d9295eb00a061f622ef492035feacaaef2a61bf33f606caddb8",
+    "evidence_zip_sha256": "d124c7b2cec653a9e9cc0d057097d85c8adfbe4501961d2d21ffb90ee59dc828",
+    "fine_all_settled_by_ms": 4.15,
+    "independent_KLU_passed": 4,
+    "independent_KLU_max_extrema_difference_V": 8.31555154334751e-06
+  }
 }

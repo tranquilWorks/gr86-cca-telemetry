@@ -79,13 +79,15 @@ def main(out):
         label(x+21,230,f"{vin} V, {'low' if sign<0 else 'high'} FB corner",8)
     cold=result["vendor_cold_waveforms"]
     label(42,199,f"At 20 ns the settled range was {cold['min_V']:.5f} to {cold['max_V']:.5f} V. Startup peaked at {cold['peak_V']:.5f} V.",10,True)
-    label(42,178,"Curves show the last sample in each 50 us bin from the 20 ns maximum-step runs.",9)
-    label(42,163,"The archived bins also retain every local minimum and maximum. Dotted limits are 4.90 and 5.10 V.",9)
-    label(42,148,"Input rises in 20 us. The eFuse output is isolated in this startup model. Hardware correlation is open.",9)
+    fine=result["vendor_cold"]
+    label(42,183,f"At 5 ns all four cases passed. Settled range {fine['five_ns_settled_min_V']:.5f} to {fine['five_ns_settled_max_V']:.5f} V.",10,True)
+    label(42,165,"Curves show the last sample in each 50 us bin from the 20 ns maximum-step runs.",9)
+    label(42,151,"The archived bins also retain every local minimum and maximum. Dotted limits are 4.90 and 5.10 V.",9)
+    label(42,137,"Input rises in 20 us. The eFuse output is isolated in this startup model. Hardware correlation is open.",9)
     label(42,113,"Main regulator at 8 V",10,True)
     label(42,96,"PWR-E1 restarted in 96 of 128 cases. PWR-E2 started once in 2,048 of 2,048 cases.",10)
     label(42,76,"All 4,512 main operating cases and all 768 four-port sensor load-step cases passed.",10)
-    label(42,44,"Data from uvlo.csv, rejected-enable.csv, main.csv, sensor.csv and cold-waveforms.zip.",8)
+    label(42,44,"Data from uvlo.csv, rejected-enable.csv, main.csv, sensor.csv, cold-waveforms.zip and vendor-cold.csv.",8)
     c.showPage();c.save()
 
 if __name__ == "__main__":
