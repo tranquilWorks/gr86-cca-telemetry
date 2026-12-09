@@ -1,0 +1,2520 @@
+{
+  "drc": [
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on F.Cu, length 0.0550 mm",
+          "pos": {
+            "x": 77.9518,
+            "y": 70.4018
+          },
+          "uuid": "269c31d5-ef43-44e8-a800-9929425390b6"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 77.76,
+            "y": 70.209999
+          },
+          "uuid": "5b7ca300-e6fb-4d7a-a2bf-4d426f8fe991"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on F.Cu, length 0.9650 mm",
+          "pos": {
+            "x": 71.0,
+            "y": 6.635
+          },
+          "uuid": "489aac9d-2199-5f39-8366-e4a1aaa1d58e"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 71.0,
+            "y": 7.5
+          },
+          "uuid": "84ed6f0f-5ac2-5d03-9052-bb5cc4e4fefb"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on F.Cu, length 1.2172 mm",
+          "pos": {
+            "x": 48.1393,
+            "y": 62.3857
+          },
+          "uuid": "54c48797-613f-4180-9925-01753293e419"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 47.9216,
+            "y": 62.3857
+          },
+          "uuid": "c5da909b-ba01-4f77-904a-fbc4cf77fb40"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on F.Cu, length 0.3182 mm",
+          "pos": {
+            "x": 79.4948,
+            "y": 21.5
+          },
+          "uuid": "6fbbe310-6a2d-44e3-b607-d267d7519351"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.719766,
+            "y": 21.275
+          },
+          "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on F.Cu, length 0.7000 mm",
+          "pos": {
+            "x": 79.7448,
+            "y": 21.5
+          },
+          "uuid": "b77e0463-9674-4f04-953d-411cd6a6feae"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.719766,
+            "y": 21.275
+          },
+          "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 1.3258 mm",
+          "pos": {
+            "x": 8.7625,
+            "y": 75.2768
+          },
+          "uuid": "0a51df76-7d28-4a91-a423-1bd422c7456e"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 8.7625,
+            "y": 75.0045
+          },
+          "uuid": "58473f2c-7131-48ef-8359-28c611240c3d"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 0.7313 mm",
+          "pos": {
+            "x": 92.4406,
+            "y": 54.2656
+          },
+          "uuid": "13444898-81ac-4e71-a767-c505ef42c5e5"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 93.2518,
+            "y": 54.2656
+          },
+          "uuid": "8a646fec-68fa-4411-af8e-8addbd5cb554"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 1.2869 mm",
+          "pos": {
+            "x": 19.16,
+            "y": -0.0832
+          },
+          "uuid": "31aeeabf-f0bf-405d-8bee-70bba0e9a566"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 19.16,
+            "y": -0.205
+          },
+          "uuid": "f3b218a5-05a6-43ab-b80a-ba770f8f1c57"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 0.9016 mm",
+          "pos": {
+            "x": 70.7875,
+            "y": 53.0
+          },
+          "uuid": "3c5fd943-58e4-4476-a506-b0d62e76d06f"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 70.5,
+            "y": 53.0
+          },
+          "uuid": "13385856-888c-434c-8761-386360226d67"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 0.4311 mm",
+          "pos": {
+            "x": 64.1218,
+            "y": 56.725
+          },
+          "uuid": "b5400e4b-0dcb-4940-94ff-4d4c7a11b6da"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 63.81701,
+            "y": 56.4202
+          },
+          "uuid": "4ce90c7f-963b-40f3-91e4-b749d0be80d5"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 1.3203 mm",
+          "pos": {
+            "x": 77.0,
+            "y": 62.9254
+          },
+          "uuid": "d141e4a7-9272-42f9-8687-95acdaa95b6f"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 77.0,
+            "y": 62.945
+          },
+          "uuid": "f8a856e5-087e-48b4-bc82-0d24ed2f76f3"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 1.3051 mm",
+          "pos": {
+            "x": 22.825,
+            "y": 0.5001
+          },
+          "uuid": "dbcca1e7-39f6-4570-bf8f-637b12b2453e"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 22.8594,
+            "y": 0.5345
+          },
+          "uuid": "f1fced14-1866-4bf0-b335-8da0799fa68d"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on B.Cu, length 1.0253 mm",
+          "pos": {
+            "x": 50.75,
+            "y": 67.55
+          },
+          "uuid": "e043642f-28c0-4016-b956-718418834f61"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 50.75,
+            "y": 67.8
+          },
+          "uuid": "6d729693-5415-4a21-855b-18c5f59c857d"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.9000 mm",
+          "pos": {
+            "x": 78.3698,
+            "y": 21.275
+          },
+          "uuid": "0053c177-98ee-4cca-bcb3-6f80a0a39d62"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 78.369766,
+            "y": 21.275
+          },
+          "uuid": "6c5a68b8-1b52-5e12-8412-10d2cd189d1d"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.6364 mm",
+          "pos": {
+            "x": 79.7198,
+            "y": 21.275
+          },
+          "uuid": "07898e11-35cd-45d1-bfd7-13b0cc37bd00"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.719766,
+            "y": 21.275
+          },
+          "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.4500 mm",
+          "pos": {
+            "x": 78.3698,
+            "y": 21.275
+          },
+          "uuid": "0d27826f-93a0-44e8-93d8-abb87d61fa28"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 78.369766,
+            "y": 21.275
+          },
+          "uuid": "6c5a68b8-1b52-5e12-8412-10d2cd189d1d"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 1.4483 mm",
+          "pos": {
+            "x": 69.7071,
+            "y": 41.3554
+          },
+          "uuid": "21f571ef-a6b1-4096-b569-37f702e12732"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 69.625,
+            "y": 41.4375
+          },
+          "uuid": "ef87f4a6-e166-4095-8e60-51eadf505329"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.6364 mm",
+          "pos": {
+            "x": 79.7198,
+            "y": 21.275
+          },
+          "uuid": "2ae1ec18-22c7-4846-9179-a61cc5ab8d5e"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.719766,
+            "y": 21.275
+          },
+          "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.5060 mm",
+          "pos": {
+            "x": 45.394,
+            "y": 14.7274
+          },
+          "uuid": "3f82b96d-017c-4cee-b817-a252322f0f31"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 45.2,
+            "y": 14.575
+          },
+          "uuid": "bc17732c-7fa9-4415-898c-aeac857741eb"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.6364 mm",
+          "pos": {
+            "x": 79.2698,
+            "y": 22.175
+          },
+          "uuid": "9fd7dd8c-391f-49da-8e29-d22ae93deb65"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.269766,
+            "y": 22.175
+          },
+          "uuid": "7fe1fc58-4404-5dc0-8a32-d32b13a215f6"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 4.5750 mm",
+          "pos": {
+            "x": 35.0,
+            "y": 6.625
+          },
+          "uuid": "a5817768-27da-4031-9e10-7eafac796f05"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 34.9,
+            "y": 6.525
+          },
+          "uuid": "3e6207d4-c5c8-48c4-860a-97ba22a1f2f2"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.4500 mm",
+          "pos": {
+            "x": 78.8198,
+            "y": 20.825
+          },
+          "uuid": "a6ba821b-a8b2-4951-85c7-19d28d28ee9f"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 78.819766,
+            "y": 20.825
+          },
+          "uuid": "347575c4-650f-5f7a-8a86-4845297e1b3a"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 1.4117 mm",
+          "pos": {
+            "x": 24.8514,
+            "y": 9.2018
+          },
+          "uuid": "b721eee1-c156-4b1b-be3e-e0bcdf1df4b2"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 24.8514,
+            "y": 9.1816
+          },
+          "uuid": "9d5bd943-e62c-4721-a3b2-39386d87717a"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.9000 mm",
+          "pos": {
+            "x": 79.7198,
+            "y": 21.275
+          },
+          "uuid": "d876bb81-5e1a-4f0e-b1c6-3eca8e0690ea"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.719766,
+            "y": 21.275
+          },
+          "uuid": "14164b14-4235-54f1-8db8-d45c2850566b"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.5838 mm",
+          "pos": {
+            "x": 45.6703,
+            "y": 14.1047
+          },
+          "uuid": "e5f960ab-0f13-472a-abe0-2b40da8c8951"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 45.2,
+            "y": 14.575
+          },
+          "uuid": "bc17732c-7fa9-4415-898c-aeac857741eb"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.4500 mm",
+          "pos": {
+            "x": 78.3698,
+            "y": 20.825
+          },
+          "uuid": "f200c9cc-db9f-44dc-9061-74320c251182"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 78.369766,
+            "y": 20.375
+          },
+          "uuid": "d72b7fda-9a42-544b-8389-2a21a70fede0"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In1.Cu, length 0.4500 mm",
+          "pos": {
+            "x": 79.2698,
+            "y": 21.725
+          },
+          "uuid": "f52cbd02-6e3a-4990-b0e3-00b5291679f6"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.269766,
+            "y": 22.175
+          },
+          "uuid": "7fe1fc58-4404-5dc0-8a32-d32b13a215f6"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.3500 mm",
+          "pos": {
+            "x": 76.7648,
+            "y": 21.18
+          },
+          "uuid": "5db94547-069d-4e71-b12b-d4b0a52890d9"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 76.764766,
+            "y": 21.18
+          },
+          "uuid": "bda0c4bc-81b2-52be-83e1-883a89cc7b84"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.9000 mm",
+          "pos": {
+            "x": 78.3698,
+            "y": 22.175
+          },
+          "uuid": "7f1949b7-1845-4e19-b37c-4c6f8c3504b9"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 77.469766,
+            "y": 22.175
+          },
+          "uuid": "9840c434-1445-5f6d-824a-61dd19494463"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 2.9467 mm",
+          "pos": {
+            "x": 45.6482,
+            "y": 30.3
+          },
+          "uuid": "8267be75-30de-42e9-a090-8220cd28fd60"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 45.7,
+            "y": 30.3
+          },
+          "uuid": "ea41e0a5-d6a0-458d-a4b9-6641344bbb38"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.9000 mm",
+          "pos": {
+            "x": 78.3698,
+            "y": 22.175
+          },
+          "uuid": "8bcdc8da-2946-486a-b34c-88f80a718eca"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.269766,
+            "y": 22.175
+          },
+          "uuid": "7fe1fc58-4404-5dc0-8a32-d32b13a215f6"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 3.0796 mm",
+          "pos": {
+            "x": 41.6013,
+            "y": 24.8724
+          },
+          "uuid": "a8903fc9-2566-4d1d-86e0-83bb72b8cd4a"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 41.7737,
+            "y": 24.7
+          },
+          "uuid": "4bb6a98e-c1ff-4c6f-b2c2-88fcddf766af"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.2362 mm",
+          "pos": {
+            "x": 76.9318,
+            "y": 22.467
+          },
+          "uuid": "b777a15f-cf6b-44ad-8023-2b996f85572d"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 76.764766,
+            "y": 22.3
+          },
+          "uuid": "8cb29710-771b-5273-89a4-5dbcb9a6258f"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.5020 mm",
+          "pos": {
+            "x": 77.1148,
+            "y": 21.18
+          },
+          "uuid": "eecf99ba-3fd7-4b65-b36d-a0550edcb03e"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 77.469766,
+            "y": 20.825
+          },
+          "uuid": "84fbb7f2-7bee-5553-89b1-b75e49bdef76"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 1.6867 mm",
+          "pos": {
+            "x": 66.6073,
+            "y": 18.0
+          },
+          "uuid": "f0ba0897-2ea3-47d4-bb79-5c02c380809a"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 66.425,
+            "y": 18.0
+          },
+          "uuid": "8b8f9a91-d4ad-46ec-9571-f5a4bf92d219"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.5380 mm",
+          "pos": {
+            "x": 77.4698,
+            "y": 22.467
+          },
+          "uuid": "f248b6f4-4b85-4209-89bf-26d4f2187e0a"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 76.764766,
+            "y": 22.3
+          },
+          "uuid": "8cb29710-771b-5273-89a4-5dbcb9a6258f"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [GND] on In2.Cu, length 0.9000 mm",
+          "pos": {
+            "x": 79.2698,
+            "y": 22.175
+          },
+          "uuid": "f469580d-72b3-411a-bce1-93cb0adf1649"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 79.269766,
+            "y": 22.175
+          },
+          "uuid": "7fe1fc58-4404-5dc0-8a32-d32b13a215f6"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [OIL_EFUSE_RTN] on In2.Cu, length 1.9600 mm",
+          "pos": {
+            "x": 19.48,
+            "y": 27.38
+          },
+          "uuid": "50e10194-2f04-4c46-abfb-bf9008328048"
+        },
+        {
+          "description": "Via [OIL_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 19.6,
+            "y": 27.5
+          },
+          "uuid": "2c4b0058-5b14-46b4-b065-26cbcd5ab9c9"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [CAN2_TXD] on B.Cu, length 0.1175 mm",
+          "pos": {
+            "x": 36.5,
+            "y": 64.517799
+          },
+          "uuid": "484ff993-ed2e-4a91-bb7a-965c8a12d098"
+        },
+        {
+          "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+          "pos": {
+            "x": 36.4169,
+            "y": 64.6009
+          },
+          "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [CAN2_TXD] on B.Cu, length 0.3338 mm",
+          "pos": {
+            "x": 36.5,
+            "y": 64.183999
+          },
+          "uuid": "e0e2546c-bcb5-40f0-8529-acbb1e702070"
+        },
+        {
+          "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+          "pos": {
+            "x": 36.4169,
+            "y": 64.6009
+          },
+          "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [CAN2_TXD] on In2.Cu, length 0.8498 mm",
+          "pos": {
+            "x": 36.4169,
+            "y": 64.600899
+          },
+          "uuid": "b07cc3fb-fa30-40fa-a123-4a214a7d0b7a"
+        },
+        {
+          "description": "Via [CAN2_TXD] on F.Cu - B.Cu",
+          "pos": {
+            "x": 36.4169,
+            "y": 64.6009
+          },
+          "uuid": "11c5df12-5344-4a46-b1ed-2923497e9b78"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.4875 mm",
+          "pos": {
+            "x": 27.05,
+            "y": 65.95
+          },
+          "uuid": "4df54fb5-fc81-4093-8e5f-d1d11d37542d"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.1652 mm",
+          "pos": {
+            "x": 27.14,
+            "y": 66.46
+          },
+          "uuid": "569ef2ce-0951-4fbf-bbf9-186e7e3c4b37"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.4773 mm",
+          "pos": {
+            "x": 27.05,
+            "y": 66.4375
+          },
+          "uuid": "61b72406-3a52-4dd4-aa64-35a4cfaf0e03"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on F.Cu, length 0.1125 mm",
+          "pos": {
+            "x": 27.0232,
+            "y": 66.5768
+          },
+          "uuid": "ce8a7842-ca2e-448a-8f41-30706878f3ee"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on B.Cu, length 0.4808 mm",
+          "pos": {
+            "x": 28.32,
+            "y": 66.8
+          },
+          "uuid": "6d12dd16-d7c3-461c-bfec-997e8c6912d5"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 28.66,
+            "y": 66.459999
+          },
+          "uuid": "c86fb28b-f6e4-48b2-86c2-55383c4b47b5"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on In2.Cu, length 0.5600 mm",
+          "pos": {
+            "x": 27.9,
+            "y": 66.66
+          },
+          "uuid": "3f4f676f-604c-4272-8f08-29705b52a8c5"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "items": [
+        {
+          "description": "Track [DISPLAY_EFUSE_RTN] on In2.Cu, length 0.2828 mm",
+          "pos": {
+            "x": 27.34,
+            "y": 66.66
+          },
+          "uuid": "5ffbac59-0937-4032-a0c3-7c64aee4c9ed"
+        },
+        {
+          "description": "Via [DISPLAY_EFUSE_RTN] on F.Cu - B.Cu",
+          "pos": {
+            "x": 27.14,
+            "y": 66.459999
+          },
+          "uuid": "2710da6b-4fa7-441a-b537-ceb5782630e7"
+        }
+      ],
+      "severity": "warning",
+      "type": "track_not_centered_on_via"
+    },
+    {
+      "description": "Rev1:HoRS2512_2W doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R110",
+          "pos": {
+            "x": 31.56,
+            "y": 16.399999
+          },
+          "uuid": "0ec4334d-58f8-517f-9a50-38aa59b91098"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:ROHM_PMDTM doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Footprint D121",
+          "pos": {
+            "x": 47.25,
+            "y": 26.1
+          },
+          "uuid": "4f193ca2-0ee5-5179-83a2-b87f0ef4c263"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Bourns_SRP1265A doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+      "items": [
+        {
+          "description": "Footprint L121",
+          "pos": {
+            "x": 60.34,
+            "y": 29.23
+          },
+          "uuid": "dd96e8c1-9284-5b82-9e58-3fce7ba1a8e8"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_C152 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C152",
+          "pos": {
+            "x": 40.0,
+            "y": 13.975
+          },
+          "uuid": "cb2ebaeb-5a7b-5248-a000-9971392dd4fb"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_C154 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C154",
+          "pos": {
+            "x": 30.3,
+            "y": 15.2
+          },
+          "uuid": "b78155f5-4a19-5d64-8257-0f0a675298d0"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_C159 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C159",
+          "pos": {
+            "x": 44.3,
+            "y": 0.7
+          },
+          "uuid": "17a39446-51d8-53a9-b116-9b4e3e0b96d9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_C161 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C161",
+          "pos": {
+            "x": 40.6,
+            "y": 4.5
+          },
+          "uuid": "7f2d0a12-eb1e-5cf3-8374-b1e5ae796db7"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Polymer_7343_24mmTerminal doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C162",
+          "pos": {
+            "x": 49.0,
+            "y": -5.0
+          },
+          "uuid": "766ee413-c5ef-51e8-84a3-6cd7f6cc8b1f"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_C165 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C165",
+          "pos": {
+            "x": 27.0,
+            "y": -0.5
+          },
+          "uuid": "edd51990-3d8b-5da9-aaca-912f53b24a1e"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_C166 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C166",
+          "pos": {
+            "x": 86.0,
+            "y": -3.0
+          },
+          "uuid": "51dc8a90-e38a-5dfd-9a73-71ff0f176883"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_C167 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C167",
+          "pos": {
+            "x": 78.5,
+            "y": -0.4
+          },
+          "uuid": "1537bcc8-87e6-5cae-94c0-6261905abf0a"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Polymer_7343_24mmTerminal doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C206",
+          "pos": {
+            "x": 82.0,
+            "y": -4.0
+          },
+          "uuid": "c951ec51-0d27-525f-87f8-8f0b629a81dd"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R151 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R151",
+          "pos": {
+            "x": 38.6,
+            "y": 1.7
+          },
+          "uuid": "500f0996-338f-538f-8d6e-8d4762d76714"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:WSLP0603_MANUFACTURER_R153 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R153",
+          "pos": {
+            "x": 41.0,
+            "y": 21.0
+          },
+          "uuid": "45e05beb-c560-51dd-b743-a698234fd648"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R155 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R155",
+          "pos": {
+            "x": 44.0,
+            "y": 10.8
+          },
+          "uuid": "480c7ee7-3d7d-57ab-a2b2-dcd9d1ab783d"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:HoRS2512_1W doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R158",
+          "pos": {
+            "x": 82.7,
+            "y": -4.0
+          },
+          "uuid": "41ed342c-0af0-59b1-9e4e-6eaa4644d1c1"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R159 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R159",
+          "pos": {
+            "x": 46.0,
+            "y": -1.5
+          },
+          "uuid": "a7310fea-c6d1-59b9-8110-873622994d00"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R160 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R160",
+          "pos": {
+            "x": 27.0,
+            "y": -7.5
+          },
+          "uuid": "a1aa8a20-1730-51bb-9438-5ef3bb9e1073"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R161 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R161",
+          "pos": {
+            "x": 30.5,
+            "y": -7.5
+          },
+          "uuid": "faa55279-3ee6-56f0-92f3-243959e99148"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R162 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R162",
+          "pos": {
+            "x": 27.0,
+            "y": -4.0
+          },
+          "uuid": "045fee61-9d5a-5446-8ddd-3f6f200a15c6"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R163 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R163",
+          "pos": {
+            "x": 30.5,
+            "y": -4.0
+          },
+          "uuid": "48e5e6b5-edff-51b6-bbf3-3f034c4ef659"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R164 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R164",
+          "pos": {
+            "x": 48.0,
+            "y": 48.2
+          },
+          "uuid": "ad783a16-9900-572a-8421-143883cb08fd"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Bourns_CRM2512 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R165",
+          "pos": {
+            "x": 39.58,
+            "y": 44.0
+          },
+          "uuid": "0aaf35ec-f5b8-5fb7-8aa4-2f7fd3079698"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R166 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R166",
+          "pos": {
+            "x": 35.0,
+            "y": -7.5
+          },
+          "uuid": "5b4bf498-d091-509a-8b1b-eae3ac1e4b44"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R167 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R167",
+          "pos": {
+            "x": 39.0,
+            "y": -7.5
+          },
+          "uuid": "0991eb35-03c0-5013-bd5e-425b5a9b2288"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R168 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R168",
+          "pos": {
+            "x": 86.35,
+            "y": 2.0
+          },
+          "uuid": "0be06b29-d33b-5ef9-98bb-071577d035cc"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R169 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R169",
+          "pos": {
+            "x": 79.8,
+            "y": 1.7
+          },
+          "uuid": "2501389c-977f-52fc-8029-672200e69de4"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R170 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R170",
+          "pos": {
+            "x": 83.2,
+            "y": 1.7
+          },
+          "uuid": "68c71947-6e25-51ff-b12f-11d210e43343"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_TP154 doesn't match symbol's footprint filters (Pin* Test*)",
+      "items": [
+        {
+          "description": "Footprint TP154",
+          "pos": {
+            "x": 33.0,
+            "y": -1.0
+          },
+          "uuid": "61382bfc-177a-535a-b6ef-6cc3ddb32d57"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_FINISHED_R204 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R204",
+          "pos": {
+            "x": 75.6,
+            "y": 6.9
+          },
+          "uuid": "0cab1312-a596-5b63-a5f0-4de83929d303"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:Wurth_61300211121_1x02 doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+      "items": [
+        {
+          "description": "Footprint J202",
+          "pos": {
+            "x": 6.0,
+            "y": 38.5
+          },
+          "uuid": "4fbe86a9-05e0-5fe7-9bd8-20f76666db7e"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:Wurth_61300211121_1x02 doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+      "items": [
+        {
+          "description": "Footprint J203",
+          "pos": {
+            "x": 13.0,
+            "y": 38.5
+          },
+          "uuid": "701d17a9-8f60-5663-8b38-e39f2a243f38"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:TI_DPY0002A_TPD1E05U06_SMDMask doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Footprint D402",
+          "pos": {
+            "x": 63.6,
+            "y": 12.3
+          },
+          "uuid": "2d08b973-07fe-49c2-ae93-128232e56286"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:Hirose_UFL_R_SMT_1_80_RevB doesn't match symbol's footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*)",
+      "items": [
+        {
+          "description": "Footprint J401",
+          "pos": {
+            "x": 65.3,
+            "y": 8.8
+          },
+          "uuid": "b9bb2269-c06d-5f1f-921a-c627f779a81b"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Fenghua_FHW0603UC doesn't match symbol's footprint filters (Choke_* *Coil* Inductor_* L_*)",
+      "items": [
+        {
+          "description": "Footprint L406",
+          "pos": {
+            "x": 65.3,
+            "y": 13.0
+          },
+          "uuid": "89e22158-c148-5dc6-a6f2-56ca0c17b08c"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Murata_GRM32_1210 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C504",
+          "pos": {
+            "x": 22.0,
+            "y": 24.25
+          },
+          "uuid": "623033a5-9484-445c-81c2-6690282d0910"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Murata_GRM32_1210 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C505",
+          "pos": {
+            "x": 21.25,
+            "y": 20.0
+          },
+          "uuid": "d08fa907-56c4-42a1-a556-a1d93132fab6"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Murata_GRM32_1210 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C506",
+          "pos": {
+            "x": 16.25,
+            "y": 21.25
+          },
+          "uuid": "20a1e3aa-dec1-41ec-8bf6-deeca2244576"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:HoRS2512_2W doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R507",
+          "pos": {
+            "x": 17.5,
+            "y": 15.6
+          },
+          "uuid": "b29ffaad-7261-4d50-a68f-a0b91fdf68b8"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Abracon_ABM8AIG_3225 doesn't match symbol's footprint filters (Crystal*)",
+      "items": [
+        {
+          "description": "Footprint Y1001",
+          "pos": {
+            "x": 41.0,
+            "y": 66.3
+          },
+          "uuid": "101f0fa8-1741-4540-90b2-cb494611fd3b"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Bourns_SMCJ_Q doesn't match symbol's footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Footprint D1101",
+          "pos": {
+            "x": 26.9,
+            "y": 54.95
+          },
+          "uuid": "a41d86f3-cdd6-4277-b4c3-899dc0ad7638"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Vishay_PHPA1206 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R1211",
+          "pos": {
+            "x": 9.75,
+            "y": 65.75
+          },
+          "uuid": "c873b76c-4785-4539-8943-9fbb48f52867"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Vishay_PHPA1206 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R1217",
+          "pos": {
+            "x": 4.25,
+            "y": 65.75
+          },
+          "uuid": "7f1faeac-7b7b-415b-b1d3-3e429b9c915a"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Murata_GRM32_1210 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C1401",
+          "pos": {
+            "x": 43.45,
+            "y": 49.1
+          },
+          "uuid": "920f260b-54e6-470d-a6f6-3937eaf20309"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Rev1:Murata_GRM32_1210 doesn't match symbol's footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Footprint C1402",
+          "pos": {
+            "x": 60.1,
+            "y": 54.95
+          },
+          "uuid": "2095033d-9bbb-488a-84e8-9c53720f6aa9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R162 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R1403",
+          "pos": {
+            "x": 42.7,
+            "y": 71.52
+          },
+          "uuid": "0775cd47-21be-469f-b976-6cacb7206755"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    },
+    {
+      "description": "RevB:I32_PROCUREMENT_R169 doesn't match symbol's footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Footprint R1131",
+          "pos": {
+            "x": -2.75,
+            "y": 41.2
+          },
+          "uuid": "bab50a34-08ef-4e2f-b60a-9eaf5ad9eda2"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filters_mismatch"
+    }
+  ],
+  "erc": [
+    {
+      "description": "Assigned footprint (i32_procurement_r155) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R155 [R]",
+          "pos": {
+            "x": 0.3556,
+            "y": 2.9464
+          },
+          "uuid": "3821ea0f-547d-5dfb-a9bd-077efddee02a"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r151) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R151 [R]",
+          "pos": {
+            "x": 0.4064,
+            "y": 0.5588
+          },
+          "uuid": "9cda2b36-6cf1-5000-8ee6-4bf52ccfa4e9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_c152) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C152 [C]",
+          "pos": {
+            "x": 0.4064,
+            "y": 1.4224
+          },
+          "uuid": "4fc38154-fbf7-5a69-9921-9465f3e5fcf9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r169) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R169 [R]",
+          "pos": {
+            "x": 0.4572,
+            "y": 3.5052
+          },
+          "uuid": "5b5dcd3c-1674-5e3e-838c-31c0d8f2b632"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (polymer_7343_24mmterminal) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C162 [C]",
+          "pos": {
+            "x": 0.4572,
+            "y": 3.7719
+          },
+          "uuid": "50cc5655-7eeb-533c-b4c6-7d5ebd1a7e03"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_c167) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C167 [C]",
+          "pos": {
+            "x": 1.1176,
+            "y": 3.556
+          },
+          "uuid": "ef8c1db9-13c7-54bb-9c79-d5f5e87eaf57"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r170) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R170 [R]",
+          "pos": {
+            "x": 1.1176,
+            "y": 4.0005
+          },
+          "uuid": "d397750c-6d7f-5657-b953-4a06fe9dd97b"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_c154) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C154 [C]",
+          "pos": {
+            "x": 2.1844,
+            "y": 0.5588
+          },
+          "uuid": "9a606bb0-47e1-58d3-b82d-c0a5d0b53bd9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_c166) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C166 [C]",
+          "pos": {
+            "x": 2.8448,
+            "y": 3.81
+          },
+          "uuid": "d32efedc-d591-52f3-bb26-67613297f51f"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (wslp0603_manufacturer_r153) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R153 [R]",
+          "pos": {
+            "x": 2.9464,
+            "y": 1.5367
+          },
+          "uuid": "63ef99fe-33e8-56eb-bfab-f0fe1c8ec769"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (hors2512_1w) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R158 [R]",
+          "pos": {
+            "x": 2.9464,
+            "y": 2.9464
+          },
+          "uuid": "9e5d8769-5a1e-5085-a814-a0cddcfa6e70"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r168) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R168 [R]",
+          "pos": {
+            "x": 3.683,
+            "y": 3.7719
+          },
+          "uuid": "8bf4fc50-f3b5-51cf-9e5d-b62d60771cc1"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_c165) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C165 [C]",
+          "pos": {
+            "x": 3.683,
+            "y": 4.0005
+          },
+          "uuid": "4cb2c729-1667-5442-9c3a-d8bb89b2ab32"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (polymer_7343_24mmterminal) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C206 [C]",
+          "pos": {
+            "x": 3.81,
+            "y": 2.9464
+          },
+          "uuid": "6b11a41b-fa44-52b6-80aa-c61f14c67e69"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r162) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R162 [R]",
+          "pos": {
+            "x": 4.4958,
+            "y": 1.27
+          },
+          "uuid": "3a3e6cc8-c718-556a-8c8c-3bd8c1b168ec"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r159) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R159 [R]",
+          "pos": {
+            "x": 4.4958,
+            "y": 1.778
+          },
+          "uuid": "dd466b6c-7b71-5c00-9d7b-85a0d2486727"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r160) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R160 [R]",
+          "pos": {
+            "x": 4.4958,
+            "y": 2.286
+          },
+          "uuid": "4b3a70cc-476d-54e5-8b25-a6eef75510cf"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r166) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R166 [R]",
+          "pos": {
+            "x": 4.4958,
+            "y": 2.5781
+          },
+          "uuid": "56a622d7-80e7-58f2-a529-8a93ea718613"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_tp154) doesn't match footprint filters (Pin* Test*)",
+      "items": [
+        {
+          "description": "Symbol TP154 [TestPoint]",
+          "pos": {
+            "x": 4.4958,
+            "y": 2.794
+          },
+          "uuid": "f2bfaf45-864c-5719-bfdf-a08da725ba2b"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r164) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R164 [R]",
+          "pos": {
+            "x": 4.4958,
+            "y": 3.3528
+          },
+          "uuid": "83a883b7-5f69-5abe-947d-8a49285478bb"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_c161) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C161 [C]",
+          "pos": {
+            "x": 4.4958,
+            "y": 3.6068
+          },
+          "uuid": "ec17850d-a128-5f71-adef-4aa3a0e0858c"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (bourns_crm2512) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R165 [R]",
+          "pos": {
+            "x": 5.08,
+            "y": 3.556
+          },
+          "uuid": "3139fcbf-e54f-5474-974a-eeaeb192f106"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_c159) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C159 [C]",
+          "pos": {
+            "x": 5.334,
+            "y": 1.27
+          },
+          "uuid": "f3467be6-de30-5dd2-a3f0-553816c705e1"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r163) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R163 [R]",
+          "pos": {
+            "x": 5.334,
+            "y": 1.778
+          },
+          "uuid": "1b5c1ce4-17f2-5b98-8cc3-2b8878ce13d1"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r161) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R161 [R]",
+          "pos": {
+            "x": 5.334,
+            "y": 2.286
+          },
+          "uuid": "79f207d7-6dcf-55b1-b9ee-20b41e9f9c08"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r167) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R167 [R]",
+          "pos": {
+            "x": 5.334,
+            "y": 2.794
+          },
+          "uuid": "57f8348f-2951-5fdd-abd5-a72e8c3905f7"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (vishay_phpa1206) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R1211 [R]",
+          "pos": {
+            "x": 0.4064,
+            "y": 2.7178
+          },
+          "uuid": "d74ca3af-e5b2-537f-9ef2-d4ef3e93f6cf"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (vishay_phpa1206) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R1217 [R]",
+          "pos": {
+            "x": 1.2192,
+            "y": 3.2766
+          },
+          "uuid": "a697feb6-426d-5f4e-be45-8622fdd73fd2"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (hors2512_2w) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R110 [R]",
+          "pos": {
+            "x": 3.0226,
+            "y": 1.8415
+          },
+          "uuid": "c82f0351-d3e1-5a22-b38b-58fd99cc4378"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_finished_r204) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R204 [R]",
+          "pos": {
+            "x": 0.508,
+            "y": 2.159
+          },
+          "uuid": "c6be967f-2bf9-5e98-8023-ef5f711a9e85"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (fenghua_fhw0603uc) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)",
+      "items": [
+        {
+          "description": "Symbol L406 [L]",
+          "pos": {
+            "x": 2.3368,
+            "y": 1.9431
+          },
+          "uuid": "fc2ca575-9948-5e92-ac97-f9bdb0c60528"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (hirose_ufl_r_smt_1_80_revb) doesn't match footprint filters (*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*)",
+      "items": [
+        {
+          "description": "Symbol J401 [Conn_Coaxial]",
+          "pos": {
+            "x": 3.0734,
+            "y": 1.9558
+          },
+          "uuid": "c6a1db38-eb35-5665-b4d1-22a90ec53012"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (ti_dpy0002a_tpd1e05u06_smdmask) doesn't match footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Symbol D402 [TPD1E05U06DPYR]",
+          "pos": {
+            "x": 4.445,
+            "y": 1.9304
+          },
+          "uuid": "0f3cf5c2-8159-5483-ad0b-91f850e69cce"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (abracon_abm8aig_3225) doesn't match footprint filters (Crystal*)",
+      "items": [
+        {
+          "description": "Symbol Y1001 [ABM8]",
+          "pos": {
+            "x": 0.7366,
+            "y": 1.1938
+          },
+          "uuid": "8eea2b10-7494-5df4-b2cf-a25da81d1156"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r169) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R1131 [R]",
+          "pos": {
+            "x": 2.7813,
+            "y": 1.397
+          },
+          "uuid": "67235444-9abc-5c8b-9aca-4aa84498fd92"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (bourns_srp1265a) doesn't match footprint filters (Choke_* *Coil* Inductor_* L_*)",
+      "items": [
+        {
+          "description": "Symbol L121 [L]",
+          "pos": {
+            "x": 2.7432,
+            "y": 0.5588
+          },
+          "uuid": "7a6c2727-b0c3-53f7-9e8e-6c908019ee57"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (rohm_pmdtm) doesn't match footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Symbol D121 [D]",
+          "pos": {
+            "x": 3.175,
+            "y": 2.032
+          },
+          "uuid": "66614809-1b0e-5ec8-8a5f-531a3548d6ca"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (wurth_61300211121_1x02) doesn't match footprint filters (Connector*:*_1x??_*)",
+      "items": [
+        {
+          "description": "Symbol J202 [Conn_01x02]",
+          "pos": {
+            "x": 0.762,
+            "y": 1.1938
+          },
+          "uuid": "a07b5046-8371-53d3-a3dd-417cc7e303d4"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (wurth_61300211121_1x02) doesn't match footprint filters (Connector*:*_1x??_*)",
+      "items": [
+        {
+          "description": "Symbol J203 [Conn_01x02]",
+          "pos": {
+            "x": 1.778,
+            "y": 1.1938
+          },
+          "uuid": "3a96c76f-72d8-5187-8c3e-86736863761f"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (murata_grm32_1210) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C504 [C]",
+          "pos": {
+            "x": 4.3688,
+            "y": 1.8034
+          },
+          "uuid": "21b62c87-7660-5d41-baaf-ce249272892c"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (hors2512_2w) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R507 [R]",
+          "pos": {
+            "x": 4.445,
+            "y": 2.3622
+          },
+          "uuid": "9658eb10-c6c6-5e77-902f-547b937d8de9"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (murata_grm32_1210) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C505 [C]",
+          "pos": {
+            "x": 4.8768,
+            "y": 1.8034
+          },
+          "uuid": "b9730a2a-b3dc-5134-88d3-cd6a25c84ab7"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (murata_grm32_1210) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C506 [C]",
+          "pos": {
+            "x": 5.3848,
+            "y": 1.8034
+          },
+          "uuid": "be20ca62-c0d4-52a5-94c0-ef97d91bb2ee"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (bourns_smcj_q) doesn't match footprint filters (TO-???* *_Diode_* *SingleDiode* D_*)",
+      "items": [
+        {
+          "description": "Symbol D1101 [SMCJ24CA]",
+          "pos": {
+            "x": 1.4986,
+            "y": 0.5842
+          },
+          "uuid": "f0518215-ad59-5961-b2c5-4b4fcdce2242"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (murata_grm32_1210) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C1401 [C]",
+          "pos": {
+            "x": 0.3048,
+            "y": 0.9525
+          },
+          "uuid": "af31f3ca-2612-58bc-9ebc-f8019553ce41"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (murata_grm32_1210) doesn't match footprint filters (C_*)",
+      "items": [
+        {
+          "description": "Symbol C1402 [C]",
+          "pos": {
+            "x": 0.762,
+            "y": 0.9525
+          },
+          "uuid": "b1822888-432a-5d3e-a5ce-3e40f49ed327"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    },
+    {
+      "description": "Assigned footprint (i32_procurement_r162) doesn't match footprint filters (R_*)",
+      "items": [
+        {
+          "description": "Symbol R1403 [R]",
+          "pos": {
+            "x": 1.2192,
+            "y": 1.7399
+          },
+          "uuid": "b9fd8fbf-e494-5029-898c-b76a82433913"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_filter"
+    }
+  ]
+}

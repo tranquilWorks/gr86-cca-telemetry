@@ -134,6 +134,21 @@ def calibrate(port):
         uart(port,f"CAL VERIFY {channel} {error:.7f}","ADC measured error bound saved")
 
 
+def pressure_endpoints(port, spec):
+    uncertainty=float(spec["expanded_uncertainty_psi"])
+    tolerance=float(spec["endpoint_tolerance_psi"])
+    require(0<=uncertainty<tolerance and spec["approval_id"].strip() and spec["instrument"].strip(),
+            "Missing pressure calibration approval, instrument or tolerance")
+    readings=[]
+    for index,nominal in enumerate((0.,150.)):
+        actual=measured(f"Apply {nominal:g} psi sealed-gauge reference. Enter measured psi.",
+                        nominal-tolerance+uncertainty,nominal+tolerance-uncertainty)
+        uart(port,f"CAL {index}","Pressure ratio endpoint saved")
+        readings.append(actual)
+    return dict(approval=spec["approval_id"],instrument=spec["instrument"],reference_psi=readings,
+                expanded_uncertainty_psi=uncertainty,tolerance_psi=tolerance)
+
+
 def display_status(path):
     """Act as the display client on a Linux auto-direction RS485 adapter."""
     import fcntl
@@ -243,8 +258,12 @@ def service(a,travel):
     input("Power-cycle the board into normal operation. Wait for acquisition, then press Enter. ")
     if a.mode=="blank":
         calibrate(a.port)
+        if device.get("pressure_calibration"):
+            travel["pressure_endpoints"]=pressure_endpoints(a.port,device["pressure_calibration"])
         input("Power-cycle again to verify NVS persistence. Press Enter when UART0 is ready. ")
     travel["cal_after"]=calibration(a.port,mac)
+    if device.get("pressure_calibration"):
+        require("sensor_points=3" in travel["cal_after"][2],"Missing saved pressure endpoints")
     if a.mode=="field":require(travel["cal_after"]==travel["cal_before"],"Post-update calibration changed")
     travel["core_5V"]=measured("TP122 to TP123 in V",4.90,5.10)
     travel["board_excitation_V"]=measured("Active sensor port pin 1 to pin 2 in V",4.90,5.10)

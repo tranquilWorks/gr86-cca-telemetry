@@ -110,6 +110,7 @@
         "track_segment_length": "error",
         "track_width": "error",
         "tracks_crossing": "error",
+        "track_not_centered_on_via": "warning",
         "unconnected_items": "error",
         "unresolved_variable": "error",
         "via_dangling": "warning",

@@ -2,8 +2,8 @@ test_id,board_serial,loom_revision,firmware_sha256,setup_and_stimulus,probe_or_o
 FA01,,,,Power off; both fuses and nine through-hole headers installed,factory placement list and PCB marks,Correct part and orientation per reference,,,,UNTESTED,,per lot and per serial
 FA02,,,,Loose H2 loom both ends disconnected,all 66 terminal pairs and both fuse states,Match the loose-loom schedule and record actual resistances,,,,UNTESTED,,per loom
 FA03,,,,Cold board and disconnected loads,MAIN battery to GND; R301 and R306,Record settled resistance and verify the two DNP links are open,,,,UNTESTED,,per serial
-FA04,,,,Isolated nominal 12 V at MAIN3; MAIN4 low then high,TP121 TP203 TP124 TP201 and MAIN current,Record sequence and stable rails; compare 5.0 V and 3.34 V targets,,,,UNTESTED,,per serial
-FA05,,,,Blank N8R2 on fixture; boot via J201,verified flash readback and UART SHOW,Hash matches ASC-R2C merged image. UART0 and GR1 identify profile 5 and H2 harness.,,,,UNTESTED,,design qualification
+FA04,,,,Isolated nominal 12 V at MAIN3; MAIN4 low then high,TP121 TP203 TP124 TP201 and MAIN current,Record sequence and stable rails; compare 5.0 V and 3.365 V targets,,,,UNTESTED,,per serial
+FA05,,,,Blank N8R2 on fixture; boot via J201,verified flash readback and UART SHOW,Hash matches ASC-R2D merged image. UART0 and GR1 identify profile 5 and H2 harness.,,,,UNTESTED,,design qualification
 FA06,,,,MAIN applied with ignition low; assert and remove ignition,MAIN settled draw and residual rail voltages,Record parked draw and shutdown timing; vehicle budget still requires disposition,,,,UNTESTED,,design qualification
 FA07,,,,Dummy display load; command on then off,J705.1 to J705.2 and CAN2 STATUS,Controlled power-up and removal with validated fault recovery,,,,UNTESTED,,design qualification
 FA08,,,,Isolated display transient fixture with known load and repetitions,"Q1103 VDS, VGS and current; U1103 gate and fault; U1101 IN-RTN; fuse temperature","Capture cutoff, interruptions and recovery. Compare measured energy with the pulsed SOA at the measured case temperature. Check short-circuit latch, and upstream recovery separately.",,,,UNTESTED,,design qualification

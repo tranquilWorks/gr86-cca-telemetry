@@ -7,6 +7,7 @@ from itertools import product
 import json
 import os
 from pathlib import Path
+from system_models.regulation import INTERVALS, inside, passes_normal
 import re
 import subprocess
 from tempfile import TemporaryDirectory
@@ -37,8 +38,6 @@ PARTS = {
     "R128": ("CRCW12060000Z0EA","5V_SOURCE +5V",0),
     "R401": ("CRCW06030000Z0EA","+5V GPS_5V_IN",0),
 }
-LIMITS = (4.90, 5.10)
-INTERVALS = ("load", "settled", "unload")
 
 
 CANDIDATE = {
@@ -107,7 +106,7 @@ def run_case(executable, values, case, condition=None):
                          model=("resistive","constant_current")[load_model], step_A=load, dt_ns=dt_ns,
                          interval=label, min_V=lo, max_V=hi, outside_us=outside*1e6,
                          peak_inductor_A=peak, ic_vin_min_V=vin_min, ic_vin_max_V=vin_max,
-                         passed=LIMITS[0] <= lo <= hi <= LIMITS[1] and outside == 0))
+                         passed=inside(lo,hi,outside*1e6)))
     if condition is not None:
         for row in rows:
             row.update(bank_start=bank_state,C_fraction=cf,L_fraction=lf,coil_DCR_ohm=dcr,
@@ -157,7 +156,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     nominal = [g for g in data if (args.baseline or (g[0]["C_fraction"]==.5 and g[0]["bank_start"]=="precharged")) and g[0]["dt_ns"]==5 and g[0]["step_A"]==.85 and g[0]["model"]=="resistive"]
-    passed = sum(all(row["passed"] for row in group) for group in nominal)
+    passed = sum(passes_normal(group) for group in nominal)
     low = min(row["min_V"] for g in nominal for row in g)
     high = max(row["max_V"] for g in nominal for row in g)
     print(json.dumps(dict(screen="load, settled, unload 6–9 ms; controlled discharged-bank cases through 130 ms",required=8,passed=passed,min_V=low,max_V=high,

@@ -1,0 +1,327 @@
+{
+  "revision": "ASC-R2D",
+  "scope": "Candidate circuit intent for release review. Port names are GR86 design decisions. Manufacturer sources establish pin functions and package identity.",
+  "parts": [
+    {
+      "reference": "U1401",
+      "mpn": "TPS63070RNMR",
+      "footprint": "Rev1:TI_RNM0015A",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "location": "TI SLVSC58B, pin functions and RNM0015A land pattern",
+      "role": "sensor buck-boost",
+      "nets": [
+        "GND",
+        "unconnected-(U1401-PG-Pad2)",
+        "EXC_VAUX",
+        "GND",
+        "EXC_FB",
+        "unconnected-(U1401-FB2-Pad6)",
+        "SENSOR_REG",
+        "SENSOR_REG",
+        "EXC_L2",
+        "GND",
+        "EXC_L1",
+        "+5V",
+        "+5V",
+        "CORE_RAILS_GOOD",
+        "GND"
+      ]
+    },
+    {
+      "reference": "L1401",
+      "mpn": "XFL4020-152MEC",
+      "footprint": "Rev1:Coilcraft_XFL4020",
+      "source": "https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf",
+      "location": "Coilcraft XFL4020 dimensions and recommended land pattern",
+      "role": "sensor converter inductor",
+      "nets": [
+        "EXC_L1",
+        "EXC_L2"
+      ]
+    },
+    {
+      "reference": "U601",
+      "mpn": "TCA9534APWR",
+      "footprint": "Rev1:TSSOP-16_4.4x5mm_P0.65mm",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9534a.pdf",
+      "location": "TI TCA9534A PW pin functions",
+      "role": "indicator and fault monitor",
+      "nets": [
+        "GND",
+        "GND",
+        "GND",
+        "LED_GPS_K",
+        "LED_FIX_K",
+        "LED_CAN_K",
+        "LED_BLE_K",
+        "GND",
+        "LED_OIL_K",
+        "DISPLAY_LINE_GOOD",
+        "DISPLAY_FAULT_MCU_N",
+        "unconnected-(U601-P7-Pad12)",
+        "unconnected-(U601-INT-Pad13)",
+        "I2C_SCL",
+        "I2C_SDA",
+        "+3V3"
+      ]
+    },
+    {
+      "reference": "U1103",
+      "mpn": "LTC4367HMS8#TRPBF",
+      "footprint": "RevB:I32_PROCUREMENT_U101",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/4367fb.pdf",
+      "location": "LTC4367 MS8 pin configuration and recovery option",
+      "role": "display cutoff controller",
+      "nets": [
+        "DISPLAY_CTRL_VIN",
+        "DISPLAY_CTRL_UV",
+        "DISPLAY_CTRL_OV",
+        "GND",
+        "DISPLAY_CTRL_EN",
+        "DISPLAY_LINE_GOOD",
+        "DISPLAY_LIMITED",
+        "DISPLAY_GATE_DRV"
+      ]
+    },
+    {
+      "reference": "Q1103",
+      "mpn": "STD25NF20",
+      "footprint": "RevB:TO-252-2",
+      "source": "https://www.st.com/resource/en/datasheet/std25nf20.pdf",
+      "location": "ST DPAK connection diagram including drain tab",
+      "role": "display cutoff MOSFET",
+      "nets": [
+        "DISPLAY_GATE",
+        "DISPLAY_RECTIFIED",
+        "DISPLAY_LIMITED"
+      ]
+    },
+    {
+      "reference": "R122",
+      "mpn": "RNCF0805TKY4K99",
+      "footprint": "RevB:R_0805_2012Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_SOURCE",
+        "5V_FB"
+      ]
+    },
+    {
+      "reference": "R123",
+      "mpn": "RNCF0603TKY1K60",
+      "footprint": "RevB:R_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_FB",
+        "GND"
+      ]
+    },
+    {
+      "reference": "R124",
+      "mpn": "RT0603BRD074K22L",
+      "footprint": "RevB:R_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_SW",
+        "5V_RIPPLE"
+      ]
+    },
+    {
+      "reference": "C125",
+      "mpn": "GRM1885C1H103FA01D",
+      "footprint": "RevB:C_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_RIPPLE",
+        "5V_SOURCE"
+      ]
+    },
+    {
+      "reference": "C126",
+      "mpn": "C0603C910F5GACTU",
+      "footprint": "RevB:C_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_RIPPLE",
+        "5V_FB"
+      ]
+    },
+    {
+      "reference": "L121",
+      "mpn": "SRP1265A-100M",
+      "footprint": "Rev1:Bourns_SRP1265A",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed main buck component",
+      "nets": [
+        "5V_SW",
+        "5V_SOURCE"
+      ]
+    },
+    {
+      "reference": "R180",
+      "mpn": "CRCW06030000Z0EA",
+      "footprint": "RevB:R_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed supervisor setpoint component",
+      "nets": [
+        "/Power_3V3/FB_SERIES_TRIM",
+        "GND"
+      ]
+    },
+    {
+      "reference": "R507",
+      "mpn": "HoRS2512-1W-300mR-1%",
+      "footprint": "Rev1:HoRS2512_1W",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "OIL_EFUSE_OUT",
+        "OIL_5V"
+      ]
+    },
+    {
+      "reference": "R1402",
+      "mpn": "PTFR0603B360RN9",
+      "footprint": "RevB:I32_PROCUREMENT_R162",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "EXC_DIV_TOP",
+        "EXC_FB"
+      ]
+    },
+    {
+      "reference": "R1404",
+      "mpn": "RT0603BRD0712RL",
+      "footprint": "RevB:R_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "EXC_DIV_BOT",
+        "GND"
+      ]
+    },
+    {
+      "reference": "C503",
+      "mpn": "GRM21BZ71A226ME15L",
+      "footprint": "RevB:C_0805_2012Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "OIL_5V",
+        "GND"
+      ]
+    },
+    {
+      "reference": "C504",
+      "mpn": "GRM32ER71E226KE15L",
+      "footprint": "Rev1:Murata_GRM32_1210",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "OIL_EFUSE_OUT",
+        "GND"
+      ]
+    },
+    {
+      "reference": "C505",
+      "mpn": "GRM32ER71E226KE15L",
+      "footprint": "Rev1:Murata_GRM32_1210",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "OIL_EFUSE_OUT",
+        "GND"
+      ]
+    },
+    {
+      "reference": "C506",
+      "mpn": "GRM32ER71E226KE15L",
+      "footprint": "Rev1:Murata_GRM32_1210",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed sensor distribution component",
+      "nets": [
+        "OIL_EFUSE_OUT",
+        "GND"
+      ]
+    },
+    {
+      "reference": "F1101",
+      "mpn": "08851.25DR",
+      "footprint": "Rev1:Littelfuse_885_Reflow",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed display protection component",
+      "nets": [
+        "RAW_12V",
+        "DISPLAY_FUSED_RAW"
+      ]
+    },
+    {
+      "reference": "R1101",
+      "mpn": "RT0805BRD07137KL",
+      "footprint": "RevB:R_0805_2012Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed display protection component",
+      "nets": [
+        "DISPLAY_LIMITED",
+        "DISPLAY_UV"
+      ]
+    },
+    {
+      "reference": "R1102",
+      "mpn": "RT0603BRD0716K9L",
+      "footprint": "RevB:R_0603_1608Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed display protection component",
+      "nets": [
+        "DISPLAY_UV",
+        "DISPLAY_OV"
+      ]
+    },
+    {
+      "reference": "R1121",
+      "mpn": "RT1206BRC07590KL",
+      "footprint": "RevB:R_1206_3216Metric",
+      "source": "production/quote-material.csv",
+      "location": "Exact manufacturer part and sourcing register",
+      "role": "Changed display protection component",
+      "nets": [
+        "DISPLAY_RECTIFIED",
+        "DISPLAY_CTRL_UV"
+      ]
+    }
+  ],
+  "routing": {
+    "nets": [
+      "EXC_L1",
+      "EXC_L2"
+    ],
+    "layer": "F.Cu",
+    "min_width_mm": 0.32,
+    "max_length_mm_per_net": 5.0,
+    "max_vias": 0
+  },
+  "routing_scope": "The 5 mm length, width and via limits preserve the reviewed compact placement. They are project regression targets. Electrical acceptance requires measured ripple, efficiency and transient response."
+}

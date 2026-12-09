@@ -128,6 +128,11 @@ int main(){
  upstream=false;tick(1);assert(reg[0xe05]==1);upstream=true;tick(1);tick(499);
  assert(reg[0xe05]==1);tick(1);assert(reg[0xe05]==3);
  port=false;tick(1);port=true;tick(1);assert(!can2::displayPowerFault());
+ // A second upstream dip restarts the qualification timer. Manual OFF cancels recovery.
+ upstream=false;tick(1);upstream=true;tick(1);tick(420);
+ upstream=false;tick(1);upstream=true;tick(1);tick(240);
+ assert(reg[0xe05]==1 && requestDisplay(false));tick(600);assert(reg[0xe05]==1);
+ assert(requestDisplay(true));port=false;tick(1);port=true;tick(1);
  feedbackValid=false;tick(1);assert(reg[0xe05]==1);feedbackValid=true;tick(600);
  assert(reg[0xe05]==1 && can2::displayPowerFault());
  // Persistent low, a missing FLT assertion, and repeated ON cannot leave power enabled.

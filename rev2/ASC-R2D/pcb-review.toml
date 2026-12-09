@@ -1,0 +1,9 @@
+version = 1
+
+[boards.asc_logger]
+project = "rev2/ASC-R2D/cad/GR86_Rev1.kicad_pro"
+include = [
+  "rev2/ASC-R2D/assembly/hakone-harness.md",
+  "rev2/ASC-R2D/assembly/hakone-continuity.csv",
+  "rev2/ASC-R2D/production/assembly-order.md",
+]

@@ -1,0 +1,99 @@
+{
+  "blank_features": {
+    "D402": {
+      "aperture": 2
+    },
+    "F1": {
+      "mounting_hole": 2
+    },
+    "F101": {
+      "aperture": 8
+    },
+    "F1101": {
+      "aperture": 8
+    },
+    "J1201": {
+      "mounting_hole": 2
+    },
+    "J201": {
+      "mounting_hole": 3
+    },
+    "J401": {
+      "aperture": 3
+    },
+    "J701": {
+      "mounting_hole": 1
+    },
+    "J702": {
+      "mounting_hole": 1
+    },
+    "J703": {
+      "mounting_hole": 1
+    },
+    "J704": {
+      "mounting_hole": 1
+    },
+    "J705": {
+      "mounting_hole": 1
+    },
+    "J706": {
+      "mounting_hole": 2
+    },
+    "MH1401": {
+      "mounting_hole": 1
+    },
+    "MH1402": {
+      "mounting_hole": 1
+    },
+    "MH901": {
+      "mounting_hole": 1
+    },
+    "MH902": {
+      "mounting_hole": 1
+    },
+    "MH903": {
+      "mounting_hole": 1
+    },
+    "MH904": {
+      "mounting_hole": 1
+    },
+    "U1101": {
+      "aperture": 5
+    },
+    "U121": {
+      "aperture": 5
+    },
+    "U1401": {
+      "aperture": 10
+    },
+    "U151": {
+      "aperture": 3
+    },
+    "U152": {
+      "aperture": 2
+    },
+    "U153": {
+      "aperture": 2
+    },
+    "U201": {
+      "aperture": 9
+    },
+    "U401": {
+      "mounting_hole": 1
+    },
+    "U501": {
+      "aperture": 5
+    }
+  },
+  "board_only": [
+    "MH1401",
+    "MH1402",
+    "MH901",
+    "MH902",
+    "MH903",
+    "MH904"
+  ],
+  "electrical_terminals": 1088,
+  "physical_numbered_pads": 1105,
+  "xml_components": 389
+}

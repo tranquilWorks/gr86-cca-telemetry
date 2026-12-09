@@ -7,7 +7,9 @@
     "used_board_full_flash_refused": "Factory full image would erase previously used flash",
     "changed_partition_refused": "Field update requires the matching on-device partition table",
     "bad_OTA_CRC_refused": "OTA selector CRC mismatch",
-    "wrong_application_digest_refused": "Wrong issued bin digest"
+    "wrong_application_digest_refused": "Wrong issued bin digest",
+    "optional_traceable_endpoint_sequence": true,
+    "out_of_guard_endpoint_refused": true
   },
   "nvs_start": 36864,
   "nvs_size": 20480,

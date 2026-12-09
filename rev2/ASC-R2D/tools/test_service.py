@@ -6,7 +6,8 @@ from pathlib import Path
 import struct
 import subprocess
 import sys
-from service import FW,FLASH_SIZE,write_plan,selected_slot
+from unittest.mock import patch
+from service import pressure_endpoints,FW,FLASH_SIZE,write_plan,selected_slot
 
 def main():
     identity=json.loads((FW/"build-identity.json").read_text())
@@ -39,6 +40,18 @@ def main():
         try:task()
         except ValueError as e:cases[name]=str(e)
         else:raise AssertionError(name)
+    spec=dict(approval_id="fixture-test",instrument="synthetic-reference",expanded_uncertainty_psi=.1,endpoint_tolerance_psi=.25)
+    with patch("builtins.input",side_effect=["0.02","149.98"]),patch("service.uart") as serial:
+        captured=pressure_endpoints("host",spec)
+        assert captured["reference_psi"]==[.02,149.98]
+        assert [c.args[1] for c in serial.call_args_list]==["CAL 0","CAL 1"]
+    cases["optional_traceable_endpoint_sequence"]=True
+    with patch("builtins.input",return_value="0.20"),patch("service.uart") as serial:
+        try:pressure_endpoints("host",spec)
+        except ValueError:pass
+        else:raise AssertionError("unguarded pressure point")
+        serial.assert_not_called()
+    cases["out_of_guard_endpoint_refused"]=True
     print(json.dumps(dict(scope="Host flash-memory tests using the issued images. Physical station demonstration pending.",cases=cases,
                           nvs_start=nv,nvs_size=nlen,nvs_sha256_before_and_after=before),indent=2))
 if __name__=="__main__":main()

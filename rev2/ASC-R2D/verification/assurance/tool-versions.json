@@ -1,0 +1,27 @@
+{
+  "agent_runs": "NOT_RUN",
+  "framework": "0.2.1",
+  "manufacturing_uploads": "DISABLED",
+  "note": "Discovery is not adapter qualification or an authenticated supplier result.",
+  "platform": "Linux-6.1.0-44-amd64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "tools": {
+    "codex": {
+      "available": true,
+      "path": "/home/kbianco/.local/bin/codex",
+      "probe_exit": 0,
+      "version": "codex-cli 0.174.0"
+    },
+    "kicad-cli": {
+      "available": true,
+      "path": "/home/kbianco/act-a100-execution-current-20261008/kicad-extract/squashfs-root/bin/kicad-cli",
+      "probe_exit": 0,
+      "version": "10.0.6"
+    },
+    "ngspice": {
+      "available": false,
+      "path": null,
+      "version": null
+    }
+  }
+}
