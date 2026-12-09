@@ -1,21 +1,32 @@
 {
   "netlist_checks": 85,
   "excitation": {
-    "nominal_V": 5.029848363926576,
+    "nominal_V": 5.0376237623762385,
+    "positive_leg_copper": {
+      "feed_ohm_100C": 0.1446,
+      "post_efuse_ohm_100C": 0.016080999999999998,
+      "port_ohm_100C": {
+        "J701": 0.095181,
+        "J702": 0.101452,
+        "J703": 0.106695,
+        "J704": 0.118927
+      },
+      "worst_ohm_100C": 0.279608
+    },
     "cases": {
       "delta_T_0K": {
         "corners": 64,
         "regulator_V": [
-          4.972114939288508,
-          5.087685209140068
+          4.985167060736916,
+          5.09011251487038
         ],
         "board_V": [
-          4.9177624392885075,
-          5.087685209140068
+          4.909843960736915,
+          5.09011251487038
         ],
         "remote_V": [
-          4.822762439288508,
-          5.087685209140068
+          4.814843960736916,
+          5.09011251487038
         ],
         "board_dc_in_window": true,
         "remote_dc_in_window": true
@@ -23,22 +34,22 @@
       "delta_T_100K": {
         "corners": 64,
         "regulator_V": [
-          4.962188889083611,
-          5.0978407826088015
+          4.978680521192086,
+          5.0967500814662685
         ],
         "board_V": [
-          4.907836389083611,
-          5.0978407826088015
+          4.903357421192085,
+          5.0967500814662685
         ],
         "remote_V": [
-          4.812836389083611,
-          5.0978407826088015
+          4.808357421192086,
+          5.0967500814662685
         ],
         "board_dc_in_window": true,
         "remote_dc_in_window": true
       }
     },
-    "scope": "Static sensitivity. Regulator ripple, load/line response, wiring and copper losses require synchronous TP122, TP505 and remote B-to-A measurement.",
+    "scope": "Static sensitivity includes one positive copper path per port at 100 C. Ground rise, contact losses, actual stack/plating, converter dynamics, eFuse resistance and wiring require simultaneous Kelvin measurement.",
     "sensor_signal": {
       "gains": {
         "oil_and_excitation": {
@@ -303,8 +314,10 @@
       "current_limit_conditions": "TI overload minimum at 12 kOhm and 1 V IN-OUT differential under table 7.5 conditions"
     },
     "scope": "Thresholds refer to their local inputs. Hysteresis, diode drop, source impedance, propagation and circuit energy determine actual J705 operation.",
-    "low_line_efuse_IN_V": 8.288633667243417,
-    "low_line_uv_start_margin_V": 0.552648140930815
+    "positive_copper_before_efuse_ohm_100C": 0.12784800000000002,
+    "positive_copper_to_display_ohm_100C": 0.14201600000000003,
+    "low_line_efuse_IN_V": 8.213633982650322,
+    "low_line_uv_start_margin_V": 0.4776484563377199
   },
   "core_regulation": [
     {
@@ -823,44 +836,44 @@
       },
       "core_and_display": {
         "core_A": 0.4865012607536142,
-        "display_A": 0.7290553214967449,
-        "shared_A": 1.2155565822503591,
-        "source_allocation_remaining_A": 0.7844434177496409,
+        "display_A": 0.7370822647402384,
+        "shared_A": 1.2235835254938525,
+        "source_allocation_remaining_A": 0.7764164745061475,
         "min_source_V_by_measured_loop_ohm": {
           "0": 9.5,
-          "0.1": 9.621555658225036,
-          "0.25": 9.80388914556259,
-          "0.5": 10.107778291125179,
-          "0.75": 10.41166743668777,
-          "1.0": 10.71555658225036
+          "0.1": 9.622358352549385,
+          "0.25": 9.805895881373463,
+          "0.5": 10.111791762746925,
+          "0.75": 10.41768764412039,
+          "1.0": 10.723583525493853
         },
         "max_loop_ohm_by_source_V": {
           "9.5": 0.0,
-          "10.0": 0.4113342046771285,
-          "10.5": 0.822668409354257,
-          "11.0": 1.2340026140313856,
-          "12.0": 2.0566710233856424
+          "10.0": 0.4086357731877717,
+          "10.5": 0.8172715463755434,
+          "11.0": 1.2259073195633152,
+          "12.0": 2.0431788659388586
         }
       },
       "peak_core_and_display": {
         "core_A": 0.7009078903015195,
-        "display_A": 0.7290553214967449,
-        "shared_A": 1.4299632117982644,
-        "source_allocation_remaining_A": 0.5700367882017356,
+        "display_A": 0.7370822647402384,
+        "shared_A": 1.4379901550417578,
+        "source_allocation_remaining_A": 0.5620098449582422,
         "min_source_V_by_measured_loop_ohm": {
           "0": 9.5,
-          "0.1": 9.642996321179826,
-          "0.25": 9.857490802949567,
-          "0.5": 10.214981605899132,
-          "0.75": 10.572472408848698,
-          "1.0": 10.929963211798265
+          "0.1": 9.643799015504175,
+          "0.25": 9.85949753876044,
+          "0.5": 10.218995077520878,
+          "0.75": 10.578492616281318,
+          "1.0": 10.937990155041758
         },
         "max_loop_ohm_by_source_V": {
           "9.5": 0.0,
-          "10.0": 0.34965934499197365,
-          "10.5": 0.6993186899839473,
-          "11.0": 1.048978034975921,
-          "12.0": 1.7482967249598682
+          "10.0": 0.3477075265410844,
+          "10.5": 0.6954150530821688,
+          "11.0": 1.043122579623253,
+          "12.0": 1.7385376327054218
         }
       }
     },
@@ -875,10 +888,10 @@
   },
   "returns": {
     "main_min_V": 9.5,
-    "peak_A": 1.4299632117982644,
+    "peak_A": 1.4379901550417578,
     "allocation_A": 2,
     "total_loop_limit_at_loaded_10V_ohm": {
-      "peak": 0.34965934499197365,
+      "peak": 0.3477075265410844,
       "allocation": 0.25
     },
     "one_way_length_m": 1.0,
@@ -887,14 +900,14 @@
       {
         "return_state": "both",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 20,
-        "wire_drop_V": 0.07957745273657342,
-        "min_source_for_normal_MAIN_V": 9.579577452736574,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.2940093449919737,
-        "pin1_A": 0.7149816058991322,
-        "pin9_A": 0.7149816058991322,
-        "board_ground_V": 0.026525817578857806
+        "wire_drop_V": 0.08002415212807382,
+        "min_source_for_normal_MAIN_V": 9.580024152128074,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.29205752654108436,
+        "pin1_A": 0.7189950775208789,
+        "pin9_A": 0.7189950775208789,
+        "board_ground_V": 0.026674717376024608
       },
       {
         "return_state": "both",
@@ -911,14 +924,14 @@
       {
         "return_state": "pin1_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 20,
-        "wire_drop_V": 0.10610327031543122,
-        "min_source_for_normal_MAIN_V": 9.606103270315431,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.27545934499197366,
-        "pin1_A": 1.4299632117982644,
+        "wire_drop_V": 0.10669886950409843,
+        "min_source_for_normal_MAIN_V": 9.606698869504099,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.27350752654108434,
+        "pin1_A": 1.4379901550417578,
         "pin9_A": 0.0,
-        "board_ground_V": 0.05305163515771561
+        "board_ground_V": 0.053349434752049216
       },
       {
         "return_state": "pin1_only",
@@ -935,14 +948,14 @@
       {
         "return_state": "pin9_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 20,
-        "wire_drop_V": 0.10610327031543122,
-        "min_source_for_normal_MAIN_V": 9.606103270315431,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.27545934499197366,
+        "wire_drop_V": 0.10669886950409843,
+        "min_source_for_normal_MAIN_V": 9.606698869504099,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.27350752654108434,
         "pin1_A": 0.0,
-        "pin9_A": 1.4299632117982644,
-        "board_ground_V": 0.05305163515771561
+        "pin9_A": 1.4379901550417578,
+        "board_ground_V": 0.053349434752049216
       },
       {
         "return_state": "pin9_only",
@@ -959,14 +972,14 @@
       {
         "return_state": "both",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 85,
-        "wire_drop_V": 0.09990551303813108,
-        "min_source_for_normal_MAIN_V": 9.59990551303813,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.27979355249197363,
-        "pin1_A": 0.7149816058991321,
-        "pin9_A": 0.7149816058991323,
-        "board_ground_V": 0.033301837679377035
+        "wire_drop_V": 0.10046632178919027,
+        "min_source_for_normal_MAIN_V": 9.60046632178919,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.27784173404108437,
+        "pin1_A": 0.7189950775208789,
+        "pin9_A": 0.7189950775208789,
+        "board_ground_V": 0.03348877392973009
       },
       {
         "return_state": "both",
@@ -983,14 +996,14 @@
       {
         "return_state": "pin1_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 85,
-        "wire_drop_V": 0.1332073507175081,
-        "min_source_for_normal_MAIN_V": 9.633207350717509,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.2565049549919737,
-        "pin1_A": 1.4299632117982644,
+        "wire_drop_V": 0.13395509571892036,
+        "min_source_for_normal_MAIN_V": 9.633955095718921,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.25455313654108436,
+        "pin1_A": 1.4379901550417578,
         "pin9_A": 0.0,
-        "board_ground_V": 0.06660367535875406
+        "board_ground_V": 0.06697754785946018
       },
       {
         "return_state": "pin1_only",
@@ -1007,14 +1020,14 @@
       {
         "return_state": "pin9_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 85,
-        "wire_drop_V": 0.1332073507175081,
-        "min_source_for_normal_MAIN_V": 9.633207350717509,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.2565049549919737,
+        "wire_drop_V": 0.13395509571892036,
+        "min_source_for_normal_MAIN_V": 9.633955095718921,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.25455313654108436,
         "pin1_A": 0.0,
-        "pin9_A": 1.4299632117982644,
-        "board_ground_V": 0.06660367535875406
+        "pin9_A": 1.4379901550417578,
+        "board_ground_V": 0.06697754785946018
       },
       {
         "return_state": "pin9_only",
@@ -1031,14 +1044,14 @@
       {
         "return_state": "both",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 105,
-        "wire_drop_V": 0.10616030082322575,
-        "min_source_for_normal_MAIN_V": 9.606160300823225,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.27541946249197363,
-        "pin1_A": 0.7149816058991322,
-        "pin9_A": 0.7149816058991322,
-        "board_ground_V": 0.03538676694107525
+        "wire_drop_V": 0.10675622014645689,
+        "min_source_for_normal_MAIN_V": 9.606756220146456,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.2734676440410843,
+        "pin1_A": 0.718995077520879,
+        "pin9_A": 0.7189950775208788,
+        "board_ground_V": 0.03558540671548562
       },
       {
         "return_state": "both",
@@ -1055,14 +1068,14 @@
       {
         "return_state": "pin1_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 105,
-        "wire_drop_V": 0.141547067764301,
-        "min_source_for_normal_MAIN_V": 9.641547067764302,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.2506728349919736,
-        "pin1_A": 1.4299632117982644,
+        "wire_drop_V": 0.14234162686194252,
+        "min_source_for_normal_MAIN_V": 9.642341626861942,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.24872101654108436,
+        "pin1_A": 1.4379901550417578,
         "pin9_A": 0.0,
-        "board_ground_V": 0.0707735338821505
+        "board_ground_V": 0.07117081343097126
       },
       {
         "return_state": "pin1_only",
@@ -1079,14 +1092,14 @@
       {
         "return_state": "pin9_only",
         "load": "coincident_peak",
-        "load_A": 1.4299632117982644,
+        "load_A": 1.4379901550417578,
         "wire_C": 105,
-        "wire_drop_V": 0.141547067764301,
-        "min_source_for_normal_MAIN_V": 9.641547067764302,
-        "residual_loop_budget_at_loaded_10V_ohm": 0.2506728349919736,
+        "wire_drop_V": 0.14234162686194252,
+        "min_source_for_normal_MAIN_V": 9.642341626861942,
+        "residual_loop_budget_at_loaded_10V_ohm": 0.24872101654108436,
         "pin1_A": 0.0,
-        "pin9_A": 1.4299632117982644,
-        "board_ground_V": 0.0707735338821505
+        "pin9_A": 1.4379901550417578,
+        "board_ground_V": 0.07117081343097126
       },
       {
         "return_state": "pin9_only",
@@ -1103,9 +1116,9 @@
     ],
     "sensitivity_100mohm_each_plus50mV_pin1": {
       "at_peak": {
-        "pin1_A": 0.4649816058991322,
-        "pin9_A": 0.9649816058991322,
-        "board_ground_V": 0.09649816058991323
+        "pin1_A": 0.4689950775208789,
+        "pin9_A": 0.9689950775208789,
+        "board_ground_V": 0.09689950775208789
       },
       "zero_external_load": {
         "pin1_A": -0.25,

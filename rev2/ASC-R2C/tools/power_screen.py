@@ -30,10 +30,10 @@ def check_parts(c, parts):
         c.pins(ref, pins)
 
 def excitation(c):
-    feedback = [('R1401','RT0603BRD0714K7L',14700,.001,25,'SENSOR_REG','EXC_DIV_TOP'),
-                ('R1402','PTFR0603B11K8N9',11800,.001,10,'EXC_DIV_TOP','EXC_FB'),
-                ('R1403','RNCF0603TKY4K99',4990,.0001,5,'EXC_FB','EXC_DIV_BOT'),
-                ('R1404','CRCW060322R0FKEA',22,.01,100,'EXC_DIV_BOT','GND')]
+    feedback = [('R1401','RNCF0603TKY4K99',4990,.0001,5,'SENSOR_REG','EXC_DIV_TOP'),
+                ('R1402','PTFR0603B360RN9',360,.001,10,'EXC_DIV_TOP','EXC_FB'),
+                ('R1403','PTFR0603Q1K00N9',1000,.0002,10,'EXC_FB','EXC_DIV_BOT'),
+                ('R1404','RT0603BRD0710RL',10,.001,25,'EXC_DIV_BOT','GND')]
     check_parts(c,{ref:(mpn,{1:a,2:b}) for ref,mpn,_,_,_,a,b in feedback})
     check_parts(c,{'U1401':('TPS63070RNMR',{1:'GND',3:'EXC_VAUX',4:'GND',5:'EXC_FB',7:'SENSOR_REG',8:'SENSOR_REG',9:'EXC_L2',10:'GND',11:'EXC_L1',12:'+5V',13:'+5V',14:'CORE_RAILS_GOOD',15:'GND'}),
                    'L1401':('XFL4020-152MEC',{1:'EXC_L1',2:'EXC_L2'}),
@@ -42,6 +42,7 @@ def excitation(c):
                    'C1402':('GRM32ER71H106KA12L',{1:'+5V',2:'GND'})})
     for i in range(701,705): c.pins(f'J{i}',{1:'OIL_5V',2:'GND'})
     c.value('R507','0.47R /1%')
+    copper=json.loads((ROOT/"verification/power-paths.json").read_text())["sensor_forward"]
     cases={}
     for delta in (0,100):
         board=[];remote=[];no_load=[]
@@ -52,15 +53,15 @@ def excitation(c):
             no_load.append(reg)
             for current in (0,.0065,.075):
                 # U501 limit for >=100 mA extended as a sensitivity to this lower-current application.
-                for ohms in (0,.25+.47*1.01):
+                for ohms in (0,.25+.47*1.01+copper["worst_ohm_100C"]):
                     v=reg-current*ohms;board.append(v)
                     remote.extend([v-.095,v])
         cases[f'delta_T_{delta}K']=dict(corners=64,regulator_V=[min(no_load),max(no_load)],
                 board_V=[min(board),max(board)],remote_V=[min(remote),max(remote)],
                 board_dc_in_window=min(board)>=4.90 and max(board)<=5.10,
                 remote_dc_in_window=min(remote)>=4.75 and max(remote)<=5.25)
-    return dict(nominal_V=.8*(1+(14700+11800)/(4990+22)),cases=cases,
-                scope='Static sensitivity. Regulator ripple, load/line response, wiring and copper losses require synchronous TP122, TP505 and remote B-to-A measurement.',
+    return dict(nominal_V=.8*(1+(4990+360)/(1000+10)),positive_leg_copper=copper,cases=cases,
+                scope='Static sensitivity includes one positive copper path per port at 100 C. Ground rise, contact losses, actual stack/plating, converter dynamics, eFuse resistance and wiring require simultaneous Kelvin measurement.',
                 sensor_signal=sensors.evaluate())
 
 def display(c,doc):
@@ -115,10 +116,16 @@ def run(out):
     core_cases=core_events.run(core,exe)
     power=json.loads((MODELS/'power-allocation.json').read_text())
     asc_ignition.check_candidate(doc)
-    supply=accessory_feed.evaluate(doc,power)
+    paths=json.loads((ROOT/"verification/power-paths.json").read_text())["sections"]
+    before_switch=sum(paths[name]["resistance_mohm_100C"] for name in (
+        "F1.3 to F1101.1","F1101.2 to D1111.2","D1111.1 to Q1103.2","Q1103.3 to U1101.1"))/1000
+    full_copper=before_switch+paths["U1101.15 to J705.1"]["resistance_mohm_100C"]/1000
+    supply=accessory_feed.evaluate(doc,power,full_copper)
+    d["positive_copper_before_efuse_ohm_100C"]=before_switch
+    d["positive_copper_to_display_ohm_100C"]=full_copper
     # Compare eFuse startup at the modeled minimum loaded MAIN after the series diode.
     amps=supply['low_corner']['core_and_display']['display_A']
-    before_efuse=.078+accessory_feed.PASS_R_HOT+accessory_feed.NEW_COPPER_R
+    before_efuse=.078+accessory_feed.PASS_R_HOT+before_switch
     loaded=9.5-accessory_feed.SERIES_DIODE_DROP-amps*before_efuse
     d['low_line_efuse_IN_V']=loaded
     d['low_line_uv_start_margin_V']=loaded-d['efuse_thresholds']['uv_rise']['minus40_to_125C']['max_V']

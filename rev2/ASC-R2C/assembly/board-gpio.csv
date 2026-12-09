@@ -1,0 +1,34 @@
+gpio,firmware_signal,module_pad,schematic_net,constraint
+0,BOOT_N,27,ESP_GPIO0,Boot strap/recovery only
+1,ETH_FREQ,39,ETH_FREQ_MCU,Protected pulse input; capture both edges
+2,USB_VBUS_VALID,38,USB_VBUS_VALID,"Comparator output, not direct 5 V"
+4,CAN1_RX,4,CAN_RX_MCU,Vehicle CAN reception
+5,CAN1_TX,5,CAN_TX_MCU,Hardware TX link unpopulated by default
+6,ADC_DRDY_N,6,ADC_READY_MCU,ADC completed conversion interrupt
+7,IMU_INT1,7,IMU_INT_MCU,FIFO data-ready/watermark
+8,I2C_SDA,12,I2C_SDA,Onboard ADC and IMU
+9,I2C_SCL,17,I2C_SCL,Onboard ADC and IMU
+10,SD_CD_N,18,SD_CD_N,Card detect from the onboard socket
+11,CAN2_SPI_MOSI,19,CAN2_MOSI,Dedicated SPI bus
+12,CAN2_SPI_SCK,20,CAN2_SCK,Initial 8 MHz for 20 MHz MCP clock
+13,CAN2_SPI_MISO,21,CAN2_MISO,Dedicated SPI bus
+14,CAN2_INT_N,22,CAN2_INT_MCU,Controller RX/FIFO interrupt
+15,CAN1_STB,8,CAN1_STB,Low during reception; standby is NOT full-rate receive
+16,GPS_PPS,9,GPS_PPS_MCU,Timestamp interrupt
+17,GPS_TX,10,GPS_TX_MCU,S3 to GNSS
+18,GPS_RX,11,GPS_TX_MODULE_BUFFERED,GNSS to S3
+19,USB_D_MINUS,13,USB_DM_MCU,Native USB PHY
+20,USB_D_PLUS,14,USB_DP_MCU,Native USB PHY
+21,RS485_DE,23,DISPLAY_DE,"Driver enable, default low"
+35,RS485_TX,28,DISPLAY_TX,Valid for N8R2; not pin-compatible with octal-PSRAM variants
+36,RS485_RX,29,DISPLAY_RX,Valid for N8R2
+37,PORT_FAULT_N,30,PORT_FAULT_N,Active-low shared sensor eFuse fault. Display feedback uses U601 P5/P6.
+38,SD_CMD,31,SD_CMD,Native SDMMC; ROM default low
+39,SD_CLK,32,SD_CLK_MCU,Native SDMMC; ROM default low
+40,CAN2_CS_N,33,CAN2_CS_N,ROM default high is inactive
+41,SD_D0,34,SD_DAT0,Native SDMMC one-bit data path
+42,SD_PWR_EN,35,SD_POWER_EN,Default low
+43,UART0_TX,37,UART0_TX,Independent recovery/debug
+44,UART0_RX,36,UART0_RX,Independent recovery/debug
+47,STATUS_LED,24,STATUS_LED,SYS indicator. PWR is hardwired and five status lamps use U601.
+48,CORE_RAILS_GOOD,25,CORE_GOOD_MCU,Core supply status from the fitted LM5013-Q1 and LM63625-Q1. SD flush time is unqualified.

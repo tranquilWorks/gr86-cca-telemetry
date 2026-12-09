@@ -1,0 +1,792 @@
+{
+  "findings": [
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA01",
+      "location": "FA01",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA01"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA02",
+      "location": "FA02",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA02"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA03",
+      "location": "FA03",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA03"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA04",
+      "location": "FA04",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA04"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA05",
+      "location": "FA05",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA05"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA06",
+      "location": "FA06",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA06"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA07",
+      "location": "FA07",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA07"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA08",
+      "location": "FA08",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA08"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA09",
+      "location": "FA09",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA09"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA10",
+      "location": "FA10",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA10"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA11",
+      "location": "FA11",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA11"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA12",
+      "location": "FA12",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA12"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA13",
+      "location": "FA13",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA13"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA14",
+      "location": "FA14",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA14"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA15",
+      "location": "FA15",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA15"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA16",
+      "location": "FA16",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA16"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA17",
+      "location": "FA17",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA17"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA18",
+      "location": "FA18",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA18"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA19",
+      "location": "FA19",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA19"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA20",
+      "location": "FA20",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA20"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA21",
+      "location": "FA21",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA21"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA22",
+      "location": "FA22",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA22"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA23",
+      "location": "FA23",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA23"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA24",
+      "location": "FA24",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA24"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA25",
+      "location": "FA25",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA25"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA26",
+      "location": "FA26",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA26"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA27",
+      "location": "FA27",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA27"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA28",
+      "location": "FA28",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA28"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA29",
+      "location": "FA29",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA29"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA30",
+      "location": "FA30",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA30"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA31",
+      "location": "FA31",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA31"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA32",
+      "location": "FA32",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA32"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA33",
+      "location": "FA33",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA33"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA34",
+      "location": "FA34",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA34"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "requirement-results.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Insufficient evidence to establish the required claim.",
+      "id": "CORE-FA35",
+      "location": "FA35",
+      "observation": "Acceptance criterion is not approved.",
+      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
+      "requirement_ids": [
+        "FA35"
+      ],
+      "severity": "major",
+      "source_refs": [
+        "r2c-bac1f770f9bb1ab7be1a"
+      ]
+    },
+    {
+      "acceptance_for_closure": "Correct owner-accepted findings outside this service and rerun; retain criteria.",
+      "category": "evidence_gap",
+      "confidence": "demonstrated",
+      "disposition": "OPEN",
+      "evidence_paths": [
+        "runtime/result.json",
+        "input-manifest.json"
+      ],
+      "failure_mechanism": "Evaluated defect or unclosed evidence dependency in the declared method.",
+      "id": "RUNTIME-RUNTIME-CONTRACT",
+      "location": "RUNTIME-CONTRACT",
+      "observation": "native extraction is unvalidated; dependent checks blocked",
+      "reproduction": "Repeat the same command against the sealed submitted snapshot.",
+      "requirement_ids": [],
+      "severity": "major",
+      "source_refs": []
+    }
+  ]
+}

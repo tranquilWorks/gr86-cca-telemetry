@@ -41,9 +41,12 @@ python3 tools/plot_openings.py "$factory_zip" assembly/placement-datums.csv draw
 "$pcbpython" tools/service_artwork.py >verification/service-artwork.json
 "$cli" pcb export step --component-filter Q1103,L121,L151,D121 --user-origin 0x0mm --no-dnp --force -o drawings/board-and-power-envelopes.step "$board"
 python3 tools/production_sim.py verification/production-simulation.csv
+"$pcbpython" tools/power_paths.py >verification/power-paths.json
 python3 tools/power_screen.py "$work/power" verification/power.json
+python3 tools/excitation_step.py "$work/excitation-step" verification/excitation-step.csv
 python3 tools/production_stock.py production/factory-catalog.json production/stock-25x2-quote.csv
 python3 tools/cost.py
+"$pcbpython" tools/changed_circuits.py >verification/changed-circuits.json
 python3 tools/test_measure_excitation.py
 echo "Independent copper check exit code $cam_status. Review native, CAM, mask and power reports."
 exit "$cam_status"

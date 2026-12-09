@@ -59,11 +59,13 @@ def main():
                       ("verification/cam-connectivity.json","analysis_input"),("verification/mask-webs.json","analysis_input"),
                       ("manufacturing/ENGINEERING-REVIEW-Factory-films.zip","manufacturing"),
                       ("verification/power.json","analysis_input"),("verification/production-simulation.csv","analysis_input"),
-                      ("verification/service-artwork.json","analysis_input"),("production/cost-25x2.csv","analysis_input"),
+                      ("verification/service-artwork.json","analysis_input"),("verification/power-paths.json","analysis_input"),("verification/excitation-step.csv","analysis_input"),
+                      ("verification/changed-circuits.json","analysis_input"),
+                      ("verification/criteria/changed-circuits.json","requirement"),("production/cost-25x2.csv","analysis_input"),
                       ("verification/firmware-host.txt","analysis_input")):
         path=out/name;path.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(ROOT/name,path)
         paths[name]=register(path,role)
-    models = [ROOT/"tools/power_screen.py",ROOT/"tools/power_transient.py",ROOT/"tools/measure_excitation.py",
+    models = [ROOT/"tools/power_screen.py",ROOT/"tools/power_transient.py",ROOT/"tools/measure_excitation.py",ROOT/"tools/excitation_step.py",ROOT/"tools/changed_circuits.py",ROOT/"tools/power_paths.py",
               *(p for p in (ROOT/"tools/system_models").iterdir() if p.is_file())]
     for model in sorted(models):
         name=model.relative_to(ROOT).as_posix()
@@ -129,7 +131,34 @@ def main():
     for comp in tree.findall("components/comp"):
         if comp.findall("property[@name='dnp']"):
             population[comp.get("ref")]="dnp"
-    emit("runtime.json",dict(schema_version="1.0",sources=[],parts=[],cases=[],rules=[],coverage=[],
+    # Source IDs refer to locally captured design intent. The manufacturer links
+    # in that register identify which published pin/package tables underpin it.
+    rel="verification/criteria/changed-circuits.json"
+    criteria=json.loads((out/rel).read_text())
+    sources=[dict(id="changed-circuit-intent", issuer="GR86 telemetry project",
+                  title="R2C changed circuit criteria",revision=VARIANT,location=rel,
+                  applicability="R2C changed sensor and display circuits",
+                  local_artifact=paths[rel],sha256=sha(out/rel),status="VERIFIED",
+                  retrieved_at="2026-12-09",url=None),
+             dict(id="production-intent",issuer="GR86 telemetry project",title="R2C assembly instructions",
+                  revision=VARIANT,location="production/assembly-order.md",applicability=VARIANT,
+                  local_artifact=source_ref,sha256=sha(out/"production/assembly-order.md"),
+                  status="VERIFIED",retrieved_at="2026-12-09",url=None)]
+    candidate=dict(approval="CANDIDATE",approval_record=None,source_refs=["changed-circuit-intent"])
+    parts=[dict(id="PINS-"+r["reference"],reference=r["reference"],mpn=r["mpn"],
+                footprint=r["footprint"],expected_nets={str(i):v for i,v in enumerate(r["nets"],1)},
+                **candidate) for r in criteria["parts"]]
+    rule=criteria["routing"]
+    rules=[dict(id="SWITCH-WIDTH",rule="track-width@1",parameters={"nets":rule["nets"]},
+                criterion=dict(unit="mm",operator="ge",limit=rule["min_width_mm"]),**candidate)]
+    coverage=[]
+    for r in criteria["parts"]:
+        required=["PINS-"+r["reference"]]
+        if r["reference"] in ("U1401","L1401"):
+            required.append("SWITCH-WIDTH")
+        coverage.append(dict(reference=r["reference"],risk="high",role=r["role"],required_checks=required))
+    status=dict(approval="CANDIDATE",approval_record=None,source_refs=["production-intent"])
+    emit("runtime.json",dict(schema_version="1.0",sources=sources,parts=parts,cases=[],rules=rules,coverage=coverage,
          assembly=dict(id="R2C-PCBA",variant=VARIANT,components=[dict(reference=k,scope=v) for k,v in sorted(population.items())],**status),
          process_profile=dict(id="R2C-JLC",process="JLCPCB",settings=settings,limits=[],**status),
          z1=dict(id="R2C-Z1-UNUSED",envelope=dict.fromkeys(("angle_deg","available_clearance_mm","depth_mm","registration_mm",

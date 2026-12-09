@@ -1,0 +1,28 @@
+{
+  "numbered_pins": {
+    "U1401": 15,
+    "L1401": 2,
+    "U601": 16,
+    "U1103": 8,
+    "Q1103": 3
+  },
+  "routing": {
+    "EXC_L1": {
+      "length_mm": 4.12874,
+      "min_width_mm": 0.32,
+      "layers": [
+        "F.Cu"
+      ],
+      "vias": 0
+    },
+    "EXC_L2": {
+      "length_mm": 4.12874,
+      "min_width_mm": 0.32,
+      "layers": [
+        "F.Cu"
+      ],
+      "vias": 0
+    }
+  },
+  "module_assignments": 33
+}

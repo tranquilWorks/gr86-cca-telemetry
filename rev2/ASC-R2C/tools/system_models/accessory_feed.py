@@ -19,7 +19,7 @@ def current(watts, voltage, ohms):
     return 2 * watts / (voltage + math.sqrt(discriminant))
 
 
-def evaluate(netlist, power):
+def evaluate(netlist, power, display_copper_ohm=NEW_COPPER_R):
     wires = {(p.get("ref"), p.get("pin")): net.get("name")
              for net in netlist.findall("nets/net") for p in net.findall("node")}
     for net, pins in {"GND": (("F1","1"), ("F1","2")),
@@ -33,7 +33,7 @@ def evaluate(netlist, power):
     if not math.isclose(core_v, power["protected_bus_calculation_V"]):
         raise ValueError("Core drop allowance disagrees with the protected bus calculation")
     display = current(power["display_max_regulated_W"] / power["display_conversion_efficiency_assumption"],
-                      low - SERIES_DIODE_DROP, power["display_branch"]["path_series_resistance_model_ohm"] + PASS_R_HOT + NEW_COPPER_R)
+                      low - SERIES_DIODE_DROP, power["display_branch"]["path_series_resistance_model_ohm"] + PASS_R_HOT + display_copper_ohm)
     cases = {}
     for label, w, display_a in (("core_only", "core_continuous_W", 0),
                                 ("core_and_display", "core_continuous_W", display),
