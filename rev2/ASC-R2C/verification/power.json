@@ -1,5 +1,5 @@
 {
-  "netlist_checks": 73,
+  "netlist_checks": 85,
   "excitation": {
     "nominal_V": 5.029848363926576,
     "cases": {
@@ -413,6 +413,114 @@
     }
   ],
   "core_passing_corners": 2,
+  "populated_core_regulation": [
+    {
+      "source_V": 8.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.829098336839882,
+      "settled_min_V": 4.878515259981934,
+      "settled_max_V": 4.878866176838972,
+      "restart_min_V": 4.878515319275496,
+      "peak_coil_A": 0.9728082897995727,
+      "unload_max_V": 4.93156492705928,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 4.856618813480966,
+      "settled_min_V": 4.878564875303941,
+      "settled_max_V": 4.878906579841752,
+      "restart_min_V": 4.8785184620036555,
+      "peak_coil_A": 0.9231557102834171,
+      "unload_max_V": 4.903847602430939,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.9901246966175234,
+      "settled_min_V": 5.040733187894819,
+      "settled_max_V": 5.041051947164049,
+      "restart_min_V": 5.040733375538948,
+      "peak_coil_A": 1.0017654534475418,
+      "unload_max_V": 5.095890638650194,
+      "active_step_within_4p90_to_5p10": true
+    },
+    {
+      "source_V": 8.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 5.0186804809153545,
+      "settled_min_V": 5.0407655664904185,
+      "settled_max_V": 5.041073431129296,
+      "restart_min_V": 5.040733375538948,
+      "peak_coil_A": 0.950007800307421,
+      "unload_max_V": 5.066910547279923,
+      "active_step_within_4p90_to_5p10": true
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": null,
+      "step_min_V": 4.882565277978127,
+      "settled_min_V": 4.930038020247408,
+      "settled_max_V": 4.932755505009165,
+      "restart_min_V": 4.93003856054685,
+      "peak_coil_A": 1.013876710200983,
+      "unload_max_V": 4.981352195246715,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.181,
+      "ratio_scale": 0.9980019980019981,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 4.907550417063002,
+      "settled_min_V": 4.929923740995749,
+      "settled_max_V": 4.933248401331576,
+      "restart_min_V": 4.930038560569974,
+      "peak_coil_A": 0.9752241701843092,
+      "unload_max_V": 4.954566246627117,
+      "active_step_within_4p90_to_5p10": true
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": null,
+      "step_min_V": 5.046040693440936,
+      "settled_min_V": 5.096594492950852,
+      "settled_max_V": 5.097230678642938,
+      "restart_min_V": 5.096595995889859,
+      "peak_coil_A": 1.0440101487582747,
+      "unload_max_V": 5.147559445327503,
+      "active_step_within_4p90_to_5p10": false
+    },
+    {
+      "source_V": 16.0,
+      "reference_V": 1.218,
+      "ratio_scale": 1.002002002002002,
+      "enabled_bank_ohm": 0.15,
+      "step_min_V": 5.0719003627161365,
+      "settled_min_V": 5.096655718850051,
+      "settled_max_V": 5.097278520594915,
+      "restart_min_V": 5.096599043308413,
+      "peak_coil_A": 1.0033922515385096,
+      "unload_max_V": 5.121923375535798,
+      "active_step_within_4p90_to_5p10": false
+    }
+  ],
+  "populated_core_passing_corners": 3,
+  "core_model_scope": "core_regulation retains the R2B control. populated_core_regulation adds C1401/C1402/C1408 at 50% effective capacitance with a 100 milliohm aggregate branch. The imposed 0.60/0.85 A steps cover the combined load; converter dynamics and trace impedances are unmeasured.",
   "core_events": {
     "input-crank-nominal": {
       "pre": 12.49221,

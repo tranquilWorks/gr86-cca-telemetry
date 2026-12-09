@@ -1,0 +1,96 @@
+{
+  "factory_archive_sha256": "016fa36674bff49836bab1fb962e620b9f3e27c1665e8815e6abfaf41efa0eb2",
+  "native_test_points": 40,
+  "service_labels": {
+    "Grind2Grid LLC": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 4.6901,
+      "ink_on_openings_mm2": 0.0
+    },
+    "Kian Bianco": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 3.8691,
+      "ink_on_openings_mm2": 0.0
+    },
+    "PROG": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 2.1266,
+      "ink_on_openings_mm2": 0.0
+    },
+    "PWR": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.4583,
+      "ink_on_openings_mm2": 0.0
+    },
+    "SYS": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.1301,
+      "ink_on_openings_mm2": 0.0
+    },
+    "GPS": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.2042,
+      "ink_on_openings_mm2": 0.0
+    },
+    "FIX": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 0.9054,
+      "ink_on_openings_mm2": 0.0
+    },
+    "CAN": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.2447,
+      "ink_on_openings_mm2": 0.0
+    },
+    "BLE": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.1794,
+      "ink_on_openings_mm2": 0.0
+    },
+    "OIL": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 0.9053,
+      "ink_on_openings_mm2": 0.0
+    },
+    "A1 OIL": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.6001,
+      "ink_on_openings_mm2": 0.0
+    },
+    "DISPLAY": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 2.3418,
+      "ink_on_openings_mm2": 0.0
+    },
+    "FLEX": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 1.3378,
+      "ink_on_openings_mm2": 0.0
+    },
+    "SD": {
+      "side": "Top",
+      "ink_in_label_bounds_mm2": 0.8299,
+      "ink_on_openings_mm2": 0.0
+    },
+    "GR86 REV2 ASC-R2C": {
+      "side": "Bottom",
+      "ink_in_label_bounds_mm2": 5.4954,
+      "ink_on_openings_mm2": 0.0
+    },
+    "MAIN": {
+      "side": "Bottom",
+      "ink_in_label_bounds_mm2": 1.9963,
+      "ink_on_openings_mm2": 0.0
+    },
+    "GPS ANT": {
+      "side": "Bottom",
+      "ink_in_label_bounds_mm2": 2.8916,
+      "ink_on_openings_mm2": 0.0
+    },
+    "502 MID": {
+      "side": "Bottom",
+      "ink_in_label_bounds_mm2": 2.2449,
+      "ink_on_openings_mm2": 0.0
+    }
+  }
+}

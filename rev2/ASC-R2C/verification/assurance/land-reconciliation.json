@@ -1,0 +1,77 @@
+{
+  "board_sha256": "3b2e4e2ab0c832ede75f5de81d156644fd1d7481c937ca21c3f2a6643d6c9dd7",
+  "original_crosscheck": "FAIL",
+  "matched_component_rows_after_reconciliation": 389,
+  "differences": {
+    "D402": {
+      "aperture": 2
+    },
+    "F1": {
+      "NPTH": 2
+    },
+    "F101": {
+      "aperture": 8
+    },
+    "F1101": {
+      "aperture": 8
+    },
+    "J1201": {
+      "NPTH": 2
+    },
+    "J201": {
+      "NPTH": 3
+    },
+    "J401": {
+      "aperture": 3
+    },
+    "J701": {
+      "NPTH": 1
+    },
+    "J702": {
+      "NPTH": 1
+    },
+    "J703": {
+      "NPTH": 1
+    },
+    "J704": {
+      "NPTH": 1
+    },
+    "J705": {
+      "NPTH": 1
+    },
+    "J706": {
+      "NPTH": 2
+    },
+    "U1101": {
+      "aperture": 5
+    },
+    "U121": {
+      "aperture": 5
+    },
+    "U1401": {
+      "aperture": 10
+    },
+    "U151": {
+      "aperture": 3
+    },
+    "U152": {
+      "aperture": 2
+    },
+    "U153": {
+      "aperture": 2
+    },
+    "U201": {
+      "aperture": 9
+    },
+    "U401": {
+      "NPTH": 1
+    },
+    "U501": {
+      "aperture": 5
+    }
+  },
+  "KiCad_ERC": "PASS",
+  "KiCad_DRC": "PASS",
+  "KiCad_parity": "PASS",
+  "exclusion_review": "BLOCKED"
+}

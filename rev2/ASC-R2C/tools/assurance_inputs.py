@@ -35,7 +35,7 @@ def main():
     files=[]
     def register(path,role):
         relative=path.relative_to(out).as_posix()
-        ident="r2b-"+hashlib.sha256(relative.encode()).hexdigest()[:20]
+        ident="r2c-"+hashlib.sha256(relative.encode()).hexdigest()[:20]
         files.append(dict(id=ident,path=relative,role=role,sha256=sha(path),review_visible=True))
         return ident
     def emit(name,data,role):
@@ -58,7 +58,8 @@ def main():
                       ("verification/first-article.csv","requirement"),("verification/version-comparison.json","analysis_input"),
                       ("verification/cam-connectivity.json","analysis_input"),("verification/mask-webs.json","analysis_input"),
                       ("manufacturing/ENGINEERING-REVIEW-Factory-films.zip","manufacturing"),
-                      ("verification/power.json","analysis_input"),("production/cost-25x2.csv","analysis_input"),
+                      ("verification/power.json","analysis_input"),("verification/production-simulation.csv","analysis_input"),
+                      ("verification/service-artwork.json","analysis_input"),("production/cost-25x2.csv","analysis_input"),
                       ("verification/firmware-host.txt","analysis_input")):
         path=out/name;path.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(ROOT/name,path)
         paths[name]=register(path,role)
@@ -95,12 +96,20 @@ def main():
         register(p,"design")
     flat=read_csv("manufacturing/by-designator.csv")
     pins={r:net for net,r,p in wiring[0] if p=="1"}
+    nodes={(r,p):net for net,r,p in wiring[0]}
+    for datum in read_csv("assembly/placement-datums.csv"):
+        ref=datum["reference"]
+        if ref not in pins:
+            observed=nodes[ref,datum["contact"]]
+            if observed!=datum["contact_net"]:
+                raise ValueError(f"Assembly datum disagrees with schematic for {ref}")
+            pins[ref]=observed
     bom=[dict(reference=r["Designator"],mpn=r["MPN"],value=r["Comment"],footprint=r["Footprint"],quantity=1) for r in flat]
     emit("bom.json",dict(schema_version="1.0",variant=VARIANT,components=bom),"manufacturing")
     positions=read_csv("manufacturing/CPL.csv")
     cpl=[dict(reference=r["Designator"],at=[float(r[k].removesuffix("mm")) for k in ("Mid X","Mid Y")],
               side=r["Layer"].lower(),rotation=float(r["Rotation"]),pin1_net=pins[r["Designator"]])
-         for r in positions if r["Designator"] in pins]
+         for r in positions]
     emit("cpl.json",dict(schema_version="1.0",variant=VARIANT,units="mm",origin="Absolute KiCad coordinates in mm",
                          rotation_convention="Native KiCad top view; supplier rotation confirmation pending",components=cpl),"manufacturing")
     source_ref=paths["production/assembly-order.md"]
@@ -131,7 +140,7 @@ def main():
         ecad=dict(project="cad/GR86_Rev1.kicad_pro",schematic="cad/GR86_Rev1.kicad_sch",pcb=board.as_posix()),
         policy=dict(findings_only=True,canonical_writes=False,hardware_execution=False,supplier_uploads=False))
     (out/"assurance.json").write_text(json.dumps(project,indent=2,sort_keys=True)+"\n")
-    print(f"{len(files)} artifacts and {len(cpl)} numeric pin-one datums for {len(flat)} factory positions.")
+    print(f"{len(files)} artifacts and {len(cpl)} schematic-bound contact datums for {len(flat)} factory positions.")
 
 
 if __name__=="__main__":

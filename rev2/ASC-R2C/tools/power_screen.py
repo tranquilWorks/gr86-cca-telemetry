@@ -122,8 +122,19 @@ def run(out):
     loaded=9.5-accessory_feed.SERIES_DIODE_DROP-amps*before_efuse
     d['low_line_efuse_IN_V']=loaded
     d['low_line_uv_start_margin_V']=loaded-d['efuse_thresholds']['uv_rise']['minus40_to_125C']['max_V']
+    for ref in ('C1401','C1402','C1408'):
+        c.pins(ref,{1:'+5V',2:'GND'})
+    for ref in ('C1401','C1402'):
+        c.value(ref,'10u /50V X7R')
+    c.pins('R128',{1:'5V_SOURCE',2:'+5V'})
+    c.value('R128','0R 5V ISOLATION')
+    c.value('C1408','10u /10V X7R')
+    populated_regulation=regulation.run(30e-6)
     result=dict(netlist_checks=c.checks,excitation=e,display=d,core_regulation=reg,
                 core_passing_corners=sum(r['active_step_within_4p90_to_5p10'] for r in reg),
+                populated_core_regulation=populated_regulation,
+                populated_core_passing_corners=sum(r["active_step_within_4p90_to_5p10"] for r in populated_regulation),
+                core_model_scope="core_regulation retains the R2B control. populated_core_regulation adds C1401/C1402/C1408 at 50% effective capacitance with a 100 milliohm aggregate branch. The imposed 0.60/0.85 A steps cover the combined load; converter dynamics and trace impedances are unmeasured.",
                 core_events=core_cases,switched_rails=downstream.run(out,exe),
                 accessory=supply,returns=asc_supply.budget(supply),ignition=asc_ignition.corner_screen(),
                 display_events=sim_display(out/'display',exe),

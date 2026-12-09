@@ -1,6 +1,6 @@
 # Connectors, harness and mechanical fit
 
-Reviewed the ASC-R2 KiCad connector footprints, the JLC BOM, the six-circuit H2 loose-loom schedule, the first-article sheet and the published connector drawings. Keep the seven Micro-Fit board headers and the exact GCT USB-C receptacle. The practical changes are in the assembly quotation and bench harness shopping list.
+Reviewed the retained ASC-R2C connector footprints, the JLC BOM, the six-circuit H2 loose-loom schedule, the first-article sheet and the published connector drawings. Keep the seven Micro-Fit board headers and the exact GCT USB-C receptacle. The practical changes are in the assembly quotation and bench harness shopping list.
 
 ## Assembly
 

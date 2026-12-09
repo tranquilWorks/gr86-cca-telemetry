@@ -5,7 +5,6 @@
 (descr "TI DDF0008A drawing 4222047/E, 8 gull-wing pads, 0.65 mm pitch and 2.6 mm row span.")
 (tags "TI DDF TSOT23-8")
 (attr smd)
-(solder_mask_margin 0.025)
 (property "Reference" "REF**" (at 0 -2.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
 (property "Value" "TI_DDF0008A_TCAN3403" (at 0 2.6 0) (layer "F.Fab") (effects (font (size 0.7 0.7) (thickness 0.1))))
 (fp_line (start -0.80 -1.05) (end -0.40 -1.45) (stroke (width 0.1) (type solid)) (layer "F.Fab"))

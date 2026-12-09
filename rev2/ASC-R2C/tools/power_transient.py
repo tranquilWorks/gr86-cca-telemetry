@@ -5,7 +5,7 @@ import sys
 
 
 def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bulk_path=None,
-             reference_v=1.2, divider_scale=1.0):
+             reference_v=1.2, divider_scale=1.0, excitation_input_f=0.):
     # Piecewise linear power switches. Timestamps are integer ticks to limit drift.
     coil = 47e-6 * .8
     cin, cout = 6.7e-6*c_scale, 44e-6*c_scale
@@ -15,6 +15,7 @@ def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bul
     vin = out = il = vca = vcb = gps_cap = 0.0
     on_until = off_until = 0.
     enabled_at = pg_since = None
+    excitation_voltage = 0.0
     bulk_voltage = 0.0
     unload_high = 0.0
     pg, last_pg = False, False
@@ -68,7 +69,13 @@ def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bul
             bulk_voltage += dt*bulk_charge/(470e-6*.8+22e-6*c_scale)
         else:
             bulk_voltage = out
-        out += dt*(il-iout-gps_charge-bulk_charge)/cout
+        # New +5V ceramic bank behind the R128 jumper. Use a separate lumped path
+        # to retain the GNSS branch and its separate fitted jumper independently.
+        excitation_charge = 0.
+        if excitation_input_f:
+            excitation_charge = (out-excitation_voltage)/.10
+            excitation_voltage += dt*excitation_charge/(excitation_input_f*c_scale)
+        out += dt*(il-iout-gps_charge-bulk_charge-excitation_charge)/cout
         il = max(0.,il+dt*(sw-out-dcr*il)/coil)
         if fault and on and il >= 3.7:
             # Stop at the minimum published limit; the proprietary foldback timer is unmodeled.
