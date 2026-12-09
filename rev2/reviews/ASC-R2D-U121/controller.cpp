@@ -95,6 +95,9 @@ int main(int argc, char **argv) {
     const double sag_load=sag_text?std::stod(std::getenv("U121_SAG_LOAD")):initial;
     double hold_min=100,hold_max=-100,local_min=100,local_max=-100;
     double recovered_min=100,recovered_max=-100,fb_min=100,fb_max=-100,irms=0;
+    double cycle_lo=1e6,cycle_hi=-1e6,min_pp=1e6,max_pp=0;
+    unsigned complete_cycles=0;
+    bool seen_edge=false;
     std::ofstream wave;
     if(const char *file=std::getenv("U121_WAVE")) {
         wave.open(file);
@@ -111,7 +114,16 @@ int main(int argc, char **argv) {
         if (filtered_vin<en_fall) {if (start>=0) ++resets; start=-1; on_until=t;}
         double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/(arg_soft_start));
         double fb=out+vca-vcb;
+        const bool fb_window=sag_text ? (t>=.021 && t<.024) : (t>=.007 && t<.008);
         if (start>=0 && (!sag_text || vin>=6.) && fb<ref && t>=std::max(on_until,off_until)) {
+            if(fb_window) {
+                if(seen_edge) {
+                    min_pp=std::min(min_pp,cycle_hi-cycle_lo);
+                    max_pp=std::max(max_pp,cycle_hi-cycle_lo);
+                    ++complete_cycles;
+                }
+                seen_edge=true; cycle_lo=1e6; cycle_hi=-1e6;
+            }
             double ton=ron*ron_scale/(2.5e9*vin);
             if(t<.006) windows[0].pulse(t,ton,il==0);
             if(t>=.00585 && t<.006) windows[1].pulse(t,ton,il==0);
@@ -125,6 +137,7 @@ int main(int argc, char **argv) {
             on_until=t+ton;
             off_until=on_until+(ton<.3e-6 ? .25e-6 : .05e-6);
         }
+        if(fb_window && seen_edge){cycle_lo=std::min(cycle_lo,fb); cycle_hi=std::max(cycle_hi,fb);}
         bool on=t<on_until;
         double target=t<.006 || t>=.008 ? initial : loaded;
         if (slew_s>0 && t>=.006 && t<.006+slew_s) target=initial+(loaded-initial)*(t-.006)/slew_s;
@@ -193,7 +206,7 @@ int main(int argc, char **argv) {
     }
     std::cerr<<std::setprecision(12);
     for(auto &w:windows) w.emit();
-    std::cerr<<fb_min<<' '<<fb_max<<' '<<std::sqrt(irms/.001)<<'\n';
+    std::cerr<<fb_min<<' '<<fb_max<<' '<<std::sqrt(irms/.001)<<' '<<complete_cycles<<' '<<(complete_cycles?min_pp*1000:0)<<' '<<max_pp*1000<<'\n';
     std::cerr<<hold_min<<' '<<hold_max<<' '<<local_min<<' '<<local_max<<' '<<recovered_min<<' '<<recovered_max<<'\n';
     std::cout<<std::setprecision(12);
     for (auto &a:intervals)

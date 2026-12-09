@@ -97,7 +97,8 @@ def simulate(engine, values, case, environment=None):
     r.update(min_V=min(t[0] for t in rails), max_V=max(t[1] for t in rails), cold_peak_V=rails[0][6],
              min_shunt_mA=1000*rails[0][7], whole_peak_A=rails[0][9], enables=int(rails[0][10]),
              resets=int(rails[0][11]), VIN_min_V=min(t[3] for t in rails), VIN_max_V=max(t[4] for t in rails),
-             settled_max_Hz=max(r[k+"_Hz"] for k in settled), loaded_rms_A=metrics[9][2])
+             settled_max_Hz=max(r[k+"_Hz"] for k in settled), loaded_rms_A=metrics[9][2],
+             complete_FB_cycles=int(metrics[9][3]), cycle_FB_min_mV=metrics[9][4], cycle_FB_max_mV=metrics[9][5])
     if environment and "U121_SAG" in environment:
         r.update(zip(["hold_min_V","hold_max_V","hold_local_min_V","hold_local_max_V",
                       "recovery_min_V","recovery_max_V"],metrics[10]))

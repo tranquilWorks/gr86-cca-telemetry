@@ -1,0 +1,224 @@
+{
+  "native_disposition": "hold",
+  "baseline_rows": 256,
+  "baseline_over_1MHz": 128,
+  "baseline_waveforms_checked": 256,
+  "independent": {
+    "main": {
+      "rows": 4528,
+      "expected_success": 4512,
+      "expected_failure": 16,
+      "unexpected": [],
+      "extrema": {
+        "low": {
+          "value": 4.908741297984658,
+          "line": 2463
+        },
+        "high": {
+          "value": 5.095760166207511,
+          "line": 3873
+        },
+        "stpeak": {
+          "value": 5.070089316710792,
+          "line": 2165
+        },
+        "peak": {
+          "value": 3.3504344659940544,
+          "line": 1228
+        },
+        "min_shunt_mA": {
+          "value": 0.3764269505798526,
+          "line": 1097
+        },
+        "settled_Hz": {
+          "value": 835144.1474820508,
+          "line": 2170
+        },
+        "regulated_ton_max_ns": {
+          "value": 862.8304358608532,
+          "line": 3683
+        },
+        "regulated_ton_min_ns": {
+          "value": 430.000111381476,
+          "line": 2199
+        },
+        "min_period_ns": {
+          "value": 554.999999999306,
+          "line": 1373
+        },
+        "min_off_slack_ns": {
+          "value": 1.2180797215679655,
+          "line": 2446
+        }
+      }
+    },
+    "uvlo": {
+      "rows": 2048,
+      "expected_success": 2048,
+      "expected_failure": 0,
+      "unexpected": [],
+      "extrema": {
+        "low": {
+          "value": 4.903208630829535,
+          "line": 709
+        },
+        "high": {
+          "value": 5.0995366702102105,
+          "line": 2004
+        },
+        "stpeak": {
+          "value": 5.060861019190983,
+          "line": 1569
+        },
+        "peak": {
+          "value": 3.3282362145199285,
+          "line": 1905
+        },
+        "min_shunt_mA": {
+          "value": 0.3821383684138817,
+          "line": 709
+        },
+        "settled_Hz": {
+          "value": 966270.6458993584,
+          "line": 1433
+        },
+        "regulated_ton_max_ns": {
+          "value": 996.7129777692786,
+          "line": 1762
+        },
+        "regulated_ton_min_ns": {
+          "value": 727.9848071909554,
+          "line": 1505
+        },
+        "min_period_ns": {
+          "value": 779.9999999997045,
+          "line": 1505
+        },
+        "min_off_slack_ns": {
+          "value": 0.33006929979935995,
+          "line": 979
+        }
+      }
+    },
+    "timing": {
+      "rows": 256,
+      "expected_success": 256,
+      "expected_failure": 0,
+      "unexpected": [],
+      "extrema": {
+        "low": {
+          "value": 4.9068058667554695,
+          "line": 62
+        },
+        "high": {
+          "value": 5.095947245253141,
+          "line": 110
+        },
+        "stpeak": {
+          "value": 5.070987650632345,
+          "line": 254
+        },
+        "peak": {
+          "value": 3.414645795687622,
+          "line": 248
+        },
+        "min_shunt_mA": {
+          "value": 0.37607364042457897,
+          "line": 191
+        },
+        "settled_Hz": {
+          "value": 994542.0254038444,
+          "line": 211
+        },
+        "regulated_ton_max_ns": {
+          "value": 996.5250006792651,
+          "line": 64
+        },
+        "regulated_ton_min_ns": {
+          "value": 363.99240495697615,
+          "line": 223
+        },
+        "min_period_ns": {
+          "value": 469.9999999998108,
+          "line": 223
+        },
+        "min_off_slack_ns": {
+          "value": 0.3533155632986493,
+          "line": 107
+        }
+      }
+    }
+  },
+  "front_end": {
+    "original": {
+      "peak_local_V": 20.17284,
+      "resistor_peak_A": 2.019992,
+      "max_whole_event_J": 0.00835034
+    },
+    "trial": {
+      "peak_local_V": 20.39521,
+      "resistor_peak_A": 2.185033,
+      "max_whole_event_J": 0.0005866
+    },
+    "input_disturbances": [
+      "5 V crank",
+      "35 V load dump",
+      "101 V load dump",
+      "-16 V reverse",
+      "-112 V pulse",
+      "-220 V pulse"
+    ],
+    "corners": [
+      "nominal",
+      "stress"
+    ],
+    "load_proxy_A": 0.4
+  },
+  "ngspice_ripple": {
+    "rows": 514,
+    "min_at_or_above_7p938_V_mV": 18.92362,
+    "forced_6V_min_mV": 8.411977,
+    "maximum_mV": 54.4796
+  },
+  "fine": {
+    "native_rows": 108,
+    "independent_rows": 112,
+    "minimum_headroom_us": 0.0032808984113950144,
+    "frequency_headroom_Hz": 3702.3222747632535
+  },
+  "assertions": {
+    "predecessor_enable_suite_rows": 128,
+    "predecessor_unwanted_restart_or_failure": 96,
+    "unsupported_winding": "rejected",
+    "BOM_terminal_or_part_mismatch": "rejected"
+  },
+  "physics": {
+    "TI_time_scale": "0.85 and 1.15 are engineering sensitivities, without TI production min/max silicon timing",
+    "physical_FA24": "UNTESTED",
+    "physical_FA26": "UNTESTED"
+  },
+  "low_line_feedback": {
+    "rows": 80,
+    "regulated": 70,
+    "under": 4,
+    "worst": [
+      6.25,
+      1.218,
+      0.4,
+      0.45,
+      0.85,
+      6.216696911122127,
+      5.043799859651367,
+      5.0446715620537885,
+      2821,
+      0,
+      11.070831805732428,
+      11.26686795965437,
+      932.723100828206
+    ],
+    "timestep_refinement_min_mV": 11.056672706887039,
+    "timestep_refinement_max_mV": 11.081171454677463,
+    "dt_ns": 0.625
+  },
+  "evidence_format": "Independent per-case replay agrees on all native suite dispositions. Width and frequency limits use unrounded measurements."
+}
