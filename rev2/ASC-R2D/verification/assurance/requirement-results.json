@@ -176,24 +176,44 @@
       "status": "BLOCKED"
     },
     {
-      "detail": "Acceptance criterion is not approved.",
+      "detail": "Observed [4.90105383113, 5.09795567286] V; criterion ge 4.9.",
+      "evidence_method": "simulation",
+      "limitation": "Evaluates supplied source-bound observations; does not authenticate their derivation.",
       "requirement_id": "MODEL-CORE-ge",
-      "status": "BLOCKED"
+      "status": "PASS"
     },
     {
-      "detail": "Acceptance criterion is not approved.",
+      "detail": "Observed [4.90105383113, 5.09795567286] V; criterion le 5.1.",
+      "evidence_method": "simulation",
+      "limitation": "Evaluates supplied source-bound observations; does not authenticate their derivation.",
       "requirement_id": "MODEL-CORE-le",
-      "status": "BLOCKED"
+      "status": "PASS"
     },
     {
-      "detail": "Acceptance criterion is not approved.",
+      "detail": "Observed [4.912934, 5.096196] V; criterion ge 4.9.",
+      "evidence_method": "simulation",
+      "limitation": "Evaluates supplied source-bound observations; does not authenticate their derivation.",
       "requirement_id": "MODEL-EXC-ge",
-      "status": "BLOCKED"
+      "status": "PASS"
     },
     {
-      "detail": "Acceptance criterion is not approved.",
+      "detail": "Observed [4.912934, 5.096196] V; criterion le 5.1.",
+      "evidence_method": "simulation",
+      "limitation": "Evaluates supplied source-bound observations; does not authenticate their derivation.",
       "requirement_id": "MODEL-EXC-le",
-      "status": "BLOCKED"
+      "status": "PASS"
+    },
+    {
+      "detail": "Observed [4.824254, 5.173158] V; criterion ge 4.9.",
+      "evidence_method": "simulation",
+      "requirement_id": "MODEL-EXC-LOOP-ge",
+      "status": "FAIL"
+    },
+    {
+      "detail": "Observed [4.824254, 5.173158] V; criterion le 5.1.",
+      "evidence_method": "simulation",
+      "requirement_id": "MODEL-EXC-LOOP-le",
+      "status": "FAIL"
     }
   ]
 }

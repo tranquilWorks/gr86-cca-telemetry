@@ -1,0 +1,64 @@
+{
+  "board": "ASC-R2D",
+  "comparisons": "Both ZIPs include every member. Only KiCad generation timestamps in recognized header lines are normalized.",
+  "film_content_sha256": {
+    "Factory-films": {
+      "GR86_Rev1-B_Cu.gbl": "ce9e6c7eb90583169f474b9717f91d5b5f4d3ee5ba4c3e8666d628b3431c1be4",
+      "GR86_Rev1-B_Mask.gbs": "a0f24f2fbc286971c731a3f1111de830fce23b5a0d5a778793ee7f368559a45d",
+      "GR86_Rev1-B_Paste.gbp": "a8adf05567371978e6263726669a564b734d618de8cf6df4334959d5a8740dae",
+      "GR86_Rev1-B_Silkscreen.gbo": "577ee6bb434b954cccc2204ec7a25e186002bfceb1854ce17431cacabd7a4473",
+      "GR86_Rev1-Edge_Cuts.gm1": "77086b6bbddd3ccd2a8de4bb030cf5f74d92c74983130c77102ef0318593ed71",
+      "GR86_Rev1-F_Cu.gtl": "c3ada73f6159d99b99c4e3fb542ec0c8479a62cb1e3bd4d07628077a06787f53",
+      "GR86_Rev1-F_Mask.gts": "7619911aaaec0538a6d2d68dbc1a18da7e32ab60752b9d3fdea0fc57436e3923",
+      "GR86_Rev1-F_Paste.gtp": "ce91f079b4e55a3aeb463576008c3e74e96ed2ffb03498464c7c531ce6ddaa13",
+      "GR86_Rev1-F_Silkscreen.gto": "e6ab81c826664b72c54546745f63820f73fc665c465a3e035887d28c8db2fad4",
+      "GR86_Rev1-In1_Cu.g1": "a4478bfc3cd70fef01fdbbf62578db5b639d2c1c4ff9e11e1a825b5d7e6c6a5c",
+      "GR86_Rev1-In2_Cu.g2": "836064945ecd75f035b134b49b60cebd9bfcfad653db310b5a8bab11094d0bfe",
+      "GR86_Rev1-NPTH.drl": "5f594aee3cba6b30b1fc8abcb555d984bfd2e866eb0c4ada47f9a44b6718aa95",
+      "GR86_Rev1-PTH.drl": "81b96f43c2a4fdfae7f8b492b4e41e404c3eee5886c999fcb39cc09834f1e1fc",
+      "GR86_Rev1-job.gbrjob": "9dbcdf7c83ae4619fa3542c41d71d60a523d9580b7b7bcf3f52d27ce767e5b13"
+    },
+    "Gerbers-and-drills": {
+      "GR86_Rev1-B_Cu.gbl": "ce9e6c7eb90583169f474b9717f91d5b5f4d3ee5ba4c3e8666d628b3431c1be4",
+      "GR86_Rev1-B_Mask.gbs": "a0f24f2fbc286971c731a3f1111de830fce23b5a0d5a778793ee7f368559a45d",
+      "GR86_Rev1-B_Paste.gbp": "a8adf05567371978e6263726669a564b734d618de8cf6df4334959d5a8740dae",
+      "GR86_Rev1-B_Silkscreen.gbo": "577ee6bb434b954cccc2204ec7a25e186002bfceb1854ce17431cacabd7a4473",
+      "GR86_Rev1-Edge_Cuts.gm1": "77086b6bbddd3ccd2a8de4bb030cf5f74d92c74983130c77102ef0318593ed71",
+      "GR86_Rev1-F_Cu.gtl": "c3ada73f6159d99b99c4e3fb542ec0c8479a62cb1e3bd4d07628077a06787f53",
+      "GR86_Rev1-F_Mask.gts": "7619911aaaec0538a6d2d68dbc1a18da7e32ab60752b9d3fdea0fc57436e3923",
+      "GR86_Rev1-F_Paste.gtp": "717128317d306428b180dcc432a4d9bf25efa532365daddc65464a9288583517",
+      "GR86_Rev1-F_Silkscreen.gto": "e6ab81c826664b72c54546745f63820f73fc665c465a3e035887d28c8db2fad4",
+      "GR86_Rev1-In1_Cu.g1": "a4478bfc3cd70fef01fdbbf62578db5b639d2c1c4ff9e11e1a825b5d7e6c6a5c",
+      "GR86_Rev1-In2_Cu.g2": "836064945ecd75f035b134b49b60cebd9bfcfad653db310b5a8bab11094d0bfe",
+      "GR86_Rev1-NPTH.drl": "5f594aee3cba6b30b1fc8abcb555d984bfd2e866eb0c4ada47f9a44b6718aa95",
+      "GR86_Rev1-PTH.drl": "81b96f43c2a4fdfae7f8b492b4e41e404c3eee5886c999fcb39cc09834f1e1fc",
+      "GR86_Rev1-job.gbrjob": "9dbcdf7c83ae4619fa3542c41d71d60a523d9580b7b7bcf3f52d27ce767e5b13"
+    }
+  },
+  "byte_identical": {
+    "manufacturing/BOM.csv": "ab3d954b4f0c36fcb7665790fd495e7b4cfb44cf3ad1ad7f0601e78caa1f9a8f",
+    "manufacturing/CPL.csv": "10143842b400e2f86a2d545ee07cd64b5365cdb06e08f2967bf6a6ec97581a66",
+    "manufacturing/by-designator.csv": "ade88523c789a521f98fda2e13664c16c1266f272978ee6501abc7da51a9d0e9",
+    "manufacturing/owner-install.csv": "603306a2284e2c1eeaf78d4b77e14fe02083bf49d3e24988b9d89f0b71a1d967",
+    "production/quote-material.csv": "424673736d2278088120a00192907dc17cb538461d5d7d967c1036a68fb3a703",
+    "assembly/factory-preview.csv": "5fed75bfe887d7e8b3dafb81f1e138d3ab5ebbb2dc57536788c10fb75700bd88",
+    "firmware/firmware-source.tar.gz": "2239496e6c94118c04312256703d6e1163726a8c971261fe17893dd54a4f8516",
+    "firmware/build-identity.json": "289e375c1cc4685591ac4857ee7bd9e7787ceee27b5f6d9ae96711d02c47a7ea",
+    "verification/core-corners.csv": "a8bc84a43626858900f4c59ad2448541a3e890c6c2550882afab9d4836a2f0c4",
+    "verification/production-simulation.csv": "b9038e4b5fd763e5552abe6baed07b911ecd7cf8bac8e84fbe1bd1808457d2d5",
+    "verification/excitation-step.csv": "fdbdfa4deb05cc26264b1af6c4928d4706a3df40938ed0ec34d4f25541513c78",
+    "verification/core-alternatives.csv": "8057eafd33a86bf5c7eaa2153d07052907898925f1e29a2cf50ae58feecf42ee",
+    "verification/sensor-loop.csv": "f7878fd0aeef26c6acc09065bdcc0ee044016b70de6ddab8d5e60eb821168ccb",
+    "verification/pressure-harness-budget.csv": "03f81c9e46fd4ac0e06d5b11b5a7c8a36f19ed26b79a28d774c601bea9007d2c",
+    "verification/display-recovery.csv": "8f8699a7102b1455485557f0a9919ce9072aabf0f52d10c6d94b070325ef91bb",
+    "verification/station-link-host.json": "d02cb3117b3451c8ce2ca5eebe94ee0fe958c1867c67902f44027635e3b4651f",
+    "verification/sensor-distribution-trials.csv": "6a817b112501fa324ca9b56e82d9c5842d739e4f463f9d761c7d6849d7ca93d6",
+    "verification/release.json": "bf541798ee9c8a4d0dc2627dbb58f572701ab014d73d6f50d69b27aa1a5bc35c"
+  },
+  "replay_seal": {
+    "integrity": "PASS",
+    "files": 651,
+    "root_hash": "d1783254f524825033e09a0d19ec0de01eb7446e6c0d13c219edb39441100db4",
+    "meaning": "Byte integrity only. Not authorship, authority, engineering validity, or external trust."
+  }
+}

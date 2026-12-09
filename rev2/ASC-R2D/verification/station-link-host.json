@@ -1,0 +1,13 @@
+{
+  "scope": "Linux PTY at configured bus speed; physical transceiver and cable timing require a scope.",
+  "direct_status": {
+    "logging_state": 1,
+    "sd_state": 1,
+    "health_flags": 15,
+    "can_rx_dropped": 3,
+    "sd_samples_dropped": 4,
+    "stream_frames_dropped": 5,
+    "sd_free_kib": 123456
+  },
+  "deliberate_busy_response": "J705 rejected fixture request"
+}

@@ -1,10 +1,10 @@
 {
   "canonical_inputs_unchanged": true,
-  "findings_count": 461,
+  "findings_count": 459,
   "framework_version": "0.2.1",
   "gates": {
     "bounded_case_checks": "BLOCKED",
-    "controlled_observation_checks": "BLOCKED",
+    "controlled_observation_checks": "FAIL",
     "declared_instance_coverage": "BLOCKED",
     "exact_datasheet_pin_footprint_audit": "NOT_RUN",
     "exact_part_map_checks": "BLOCKED",
@@ -25,14 +25,14 @@
     "z1_digital_feasibility": "BLOCKED"
   },
   "lifecycle": "ONBOARDED",
-  "overall": "BLOCKED",
+  "overall": "FAIL",
   "process": "JLCPCB",
   "project_id": "gr86-r2d-k10-analysis",
   "release_authorized": false,
   "review_sessions_executed": 0,
   "schema_version": "1.0",
   "scope": "Findings-only bounded assessment; all unperformed gates remain explicit",
-  "snapshot_id": "7c2fba0de5eb039b5e8f4a6a61cfac595fc354a8d5543cf18eb06b57bc1d3008",
+  "snapshot_id": "f78dd9e0e30df22b547bdc284acc2fae9af4a9d0a38e88f55c818e8befb2ada3",
   "unimplemented_capabilities": [
     "Unrestricted native/entity coverage",
     "Production geometric/topological qualification",

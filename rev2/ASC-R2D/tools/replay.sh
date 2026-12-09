@@ -47,16 +47,19 @@ python3 tools/expanded_rules.py cad "$KICAD10_CLI" verification/expanded-rules.j
 "$KICAD_PYTHON" tools/power_paths.py --minimum >verification/power-paths.json
 python3 tools/core_corners.py ../ASC-R2C/cad/GR86_Rev1.kicad_sch verification/cases/r2c-core.csv --baseline >verification/cases/r2c-core.json
 python3 tools/power_screen.py "$work/power" verification/power.json
-python3 tools/reset_screen.py "$sch" "$work/reset" verification/supervisor.json
+python3 -c 'import json;from pathlib import Path;p=Path("verification");d=json.loads((p/"power.json").read_text());(p/"supervisor.json").write_text(json.dumps(d["switched_rails"],indent=2,sort_keys=True)+"\n")'
 python3 tools/production_sim.py verification/production-simulation.csv
 python3 tools/excitation_step.py "$work/excitation" verification/excitation-step.csv
 "$CAM_PCB_PYTHON" tools/return_paths.py "$work/films" verification/returns-010.json --pitch .10
 "$CAM_PCB_PYTHON" tools/return_paths.py "$work/films" verification/returns-015.json --pitch .15
 python3 tools/display_return.py
 python3 tools/sensor_loop.py "$work/loop" "$work/native.xml"
+python3 tools/pressure_budget.py
+python3 tools/sensor_distribution_study.py "$work/loop" verification/sensor-distribution-trials.csv
 bash "$repo/firmware/rev1/check.sh" >verification/firmware-host.txt 2>&1
 python3 "$src/tools/rebuild_firmware.py" "$work/build" --issue "$PWD"
 python3 tools/test_service.py >verification/service-host.json
+python3 tools/test_station_link.py >verification/station-link-host.json
 python3 tools/test_measure_excitation.py
 python3 tools/test_regulation.py
 python3 tools/core_alternatives.py

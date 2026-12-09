@@ -56,7 +56,7 @@ def main():
             shutil.copyfile(src,path)
             if src.suffix!=".kicad_pcb":
                 paths[name]=register(path,"model" if src.suffix==".step" else role)
-    for name,role in (("production/assembly-order.md","source"),("production/lot-quotes.csv","manufacturing"),
+    for name,role in (("production/assembly-order.md","source"),("production/lot-quotes.csv","manufacturing"),("verification/criteria/issued-work-order.md","requirement"),
                       ("verification/first-article.csv","requirement"),("verification/version-comparison.json","analysis_input"),
                       ("verification/cases/r2d-cam.json","analysis_input"),("verification/cases/r2d-mask.json","analysis_input"),
                       ("manufacturing/ENGINEERING-REVIEW-Factory-films.zip","manufacturing"),
@@ -64,10 +64,10 @@ def main():
                       ("verification/service-artwork.json","analysis_input"),("verification/power-paths.json","analysis_input"),("verification/excitation-step.csv","analysis_input"),
                       ("verification/changed-circuits.json","analysis_input"),
                       ("verification/criteria/changed-circuits.json","requirement"),("production/quote-material.csv","analysis_input"),
-                      *(("verification/"+n,"analysis_input") for n in ("candidate-pads.json","expanded-rules.json","footprint-filters.csv","core-alternatives.csv","display-recovery.csv","sensor-bulk-trials.csv","sensor-loop.csv","sensor-ports.csv","pressure-sensitivity.csv","formal-native.json","core-corners.csv","display-window.json","returns-010.json","returns-015.json","service-host.json","supervisor.json","criteria/native-contract.json")),("verification/firmware-host.txt","analysis_input")):
+                      *(("verification/"+n,"analysis_input") for n in ("candidate-pads.json","expanded-rules.json","station-link-host.json","sensor-distribution-trials.csv","footprint-filters.csv","core-alternatives.csv","display-recovery.csv","pressure-harness-budget.csv","sensor-bulk-trials.csv","sensor-loop.csv","sensor-ports.csv","pressure-sensitivity.csv","formal-native.json","core-corners.csv","display-window.json","returns-010.json","returns-015.json","service-host.json","supervisor.json","criteria/native-contract.json")),("verification/firmware-host.txt","analysis_input")):
         path=out/name;path.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(ROOT/name,path)
         paths[name]=register(path,role)
-    models = [ROOT/"tools/power_screen.py",ROOT/"tools/sensor_loop.py",ROOT/"tools/core_corners.py",ROOT/"tools/core_intervals.cpp",ROOT/"tools/rebuild_firmware.py",ROOT/"tools/display_return.py",ROOT/"tools/service.py",ROOT/"tools/core_alternatives.py",ROOT/"tools/check_physical_pads.py",ROOT/"tools/assurance/physical-pads.patch",ROOT/"tools/measure_excitation.py",ROOT/"tools/excitation_step.py",ROOT/"tools/changed_circuits.py",ROOT/"tools/power_paths.py",
+    models = [ROOT/"tools/power_screen.py",ROOT/"tools/sensor_loop.py",ROOT/"tools/core_corners.py",ROOT/"tools/core_intervals.cpp",ROOT/"tools/rebuild_firmware.py",ROOT/"tools/display_return.py",ROOT/"tools/service.py",ROOT/"tools/core_alternatives.py",ROOT/"tools/pressure_budget.py",ROOT/"tools/sensor_distribution_study.py",ROOT/"tools/test_station_link.py",ROOT/"tools/check_physical_pads.py",ROOT/"tools/assurance/physical-pads.patch",ROOT/"tools/measure_excitation.py",ROOT/"tools/excitation_step.py",ROOT/"tools/changed_circuits.py",ROOT/"tools/power_paths.py",
               *(p for p in (ROOT/"tools/system_models").iterdir() if p.is_file())]
     for model in sorted(models):
         name=model.relative_to(ROOT).as_posix()
@@ -123,6 +123,12 @@ def main():
     checks=[dict(id=r["test_id"],statement=r["setup_and_stimulus"]+" — "+r["comparison"],approval="CANDIDATE",approval_record=None,
                  source_refs=[require_ref],required_methods=["measurement"],check=dict(kind="manual",expected_mapping=None,
                  limit=None,observation_key=None,operator=None,unit=None)) for r in read_csv("verification/first-article.csv")]
+    # The owner explicitly supplied both voltage windows in the issued work order.
+    # Its receipt establishes the criterion only, never an approval of the hardware.
+    issued="verification/criteria/issued-work-order.md"
+    if sha(out/issued)!="1ea9e99442c0d137d777ecd86adefcaacae7b204a2940b81eb64a74a006ee437":
+        raise ValueError("Review the changed owner-issued voltage criterion")
+    owner_record=paths[issued]
     intervals = {}
     def model_check(key, filename, bounds, limit_low, limit_high, label):
         dep = paths[filename]
@@ -130,8 +136,8 @@ def main():
                               method="simulation", mapping=None, dependency_hashes={dep:sha(out/filename)},
                               derivation=label)
         for bound, op in ((limit_low,"ge"),(limit_high,"le")):
-            checks.append(dict(id=key+"-"+op, statement=label, approval="CANDIDATE",approval_record=None,
-                               source_refs=[dep], required_methods=["simulation"],
+            checks.append(dict(id=key+"-"+op, statement=label, approval="APPROVED",approval_record=owner_record,
+                               source_refs=[owner_record], required_methods=["simulation"],
                                check=dict(kind="interval",expected_mapping=None,limit=bound,observation_key=key,operator=op,unit="V")))
     normal = [v for v in read_csv("verification/core-corners.csv")
               if float(v["step_A"])==.85 and v["bank_start"]!="hard_connected"]
@@ -141,6 +147,10 @@ def main():
     model_check("MODEL-EXC","verification/excitation-step.csv",
                 [float(v["connector_V"]) for v in read_csv("verification/excitation-step.csv")],
                 4.90,5.10,"75 mA passive excitation step under imposed current hold")
+    loop=read_csv("verification/sensor-loop.csv")
+    model_check("MODEL-EXC-LOOP","verification/sensor-loop.csv",
+                [float(row[k]) for row in loop for k in ("vmin","vmax")],4.90,5.10,
+                "Board-side excitation across the stated averaged-loop parameter sensitivities")
     import_records(args.records,ROOT,out,register,checks,intervals)
     emit("requirements.json",dict(schema_version="1.0",requirements=checks),"requirement")
     emit("observations.json",dict(schema_version="1.0",observations=intervals),"analysis_input")

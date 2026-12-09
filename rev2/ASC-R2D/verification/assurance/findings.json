@@ -772,90 +772,46 @@
     },
     {
       "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
-      "category": "evidence_gap",
+      "category": "defect",
       "confidence": "demonstrated",
       "disposition": "OPEN",
       "evidence_paths": [
         "requirement-results.json",
         "input-manifest.json"
       ],
-      "failure_mechanism": "Insufficient evidence to establish the required claim.",
-      "id": "CORE-MODEL-CORE-ge",
-      "location": "MODEL-CORE-ge",
-      "observation": "Acceptance criterion is not approved.",
+      "failure_mechanism": "Supplied bounded result violates its controlled criterion.",
+      "id": "CORE-MODEL-EXC-LOOP-ge",
+      "location": "MODEL-EXC-LOOP-ge",
+      "observation": "Observed [4.824254, 5.173158] V; criterion ge 4.9.",
       "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
       "requirement_ids": [
-        "MODEL-CORE-ge"
+        "MODEL-EXC-LOOP-ge"
       ],
       "severity": "major",
       "source_refs": [
-        "r2d-e3941d5ec07b976be8f9"
+        "r2d-bcfb6d7114ace91a729f"
       ]
     },
     {
       "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
-      "category": "evidence_gap",
+      "category": "defect",
       "confidence": "demonstrated",
       "disposition": "OPEN",
       "evidence_paths": [
         "requirement-results.json",
         "input-manifest.json"
       ],
-      "failure_mechanism": "Insufficient evidence to establish the required claim.",
-      "id": "CORE-MODEL-CORE-le",
-      "location": "MODEL-CORE-le",
-      "observation": "Acceptance criterion is not approved.",
+      "failure_mechanism": "Supplied bounded result violates its controlled criterion.",
+      "id": "CORE-MODEL-EXC-LOOP-le",
+      "location": "MODEL-EXC-LOOP-le",
+      "observation": "Observed [4.824254, 5.173158] V; criterion le 5.1.",
       "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
       "requirement_ids": [
-        "MODEL-CORE-le"
+        "MODEL-EXC-LOOP-le"
       ],
       "severity": "major",
       "source_refs": [
-        "r2d-e3941d5ec07b976be8f9"
-      ]
-    },
-    {
-      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
-      "category": "evidence_gap",
-      "confidence": "demonstrated",
-      "disposition": "OPEN",
-      "evidence_paths": [
-        "requirement-results.json",
-        "input-manifest.json"
-      ],
-      "failure_mechanism": "Insufficient evidence to establish the required claim.",
-      "id": "CORE-MODEL-EXC-ge",
-      "location": "MODEL-EXC-ge",
-      "observation": "Acceptance criterion is not approved.",
-      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
-      "requirement_ids": [
-        "MODEL-EXC-ge"
-      ],
-      "severity": "major",
-      "source_refs": [
-        "r2d-1fed904bc5a82929ab9b"
-      ]
-    },
-    {
-      "acceptance_for_closure": "Provide valid independent evidence and rerun; do not relax acceptance to pass.",
-      "category": "evidence_gap",
-      "confidence": "demonstrated",
-      "disposition": "OPEN",
-      "evidence_paths": [
-        "requirement-results.json",
-        "input-manifest.json"
-      ],
-      "failure_mechanism": "Insufficient evidence to establish the required claim.",
-      "id": "CORE-MODEL-EXC-le",
-      "location": "MODEL-EXC-le",
-      "observation": "Acceptance criterion is not approved.",
-      "reproduction": "Repeat this assessment against the same sealed submitted snapshot.",
-      "requirement_ids": [
-        "MODEL-EXC-le"
-      ],
-      "severity": "major",
-      "source_refs": [
-        "r2d-1fed904bc5a82929ab9b"
+        "r2d-bcfb6d7114ace91a729f"
       ]
     },
     {

@@ -19,6 +19,7 @@
     "registered_native_mutations": true,
     "factory_scope": true,
     "firmware_bytes": true,
+    "proposed_harness_budget": true,
     "full_audit_contract": true,
     "loop_cases_present": true
   },
@@ -36,7 +37,7 @@
     5.173158
   ],
   "sensor_loop_pass": 28,
-  "formal_verdict": "BLOCKED",
+  "formal_verdict": "FAIL",
   "design_gaps": [
     "Excitation window depends on uncorrelated regulator dynamics.",
     "The 95 mV loom-loss allocation can exceed the proposed complete pressure-error budget by itself.",

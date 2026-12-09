@@ -63,6 +63,8 @@ def evaluate():
     result("factory_scope",len(cpl)==340 and cpl==set(qmap) and qmap=={r["Designator"]:r["MPN"] for r in flat} and sum(int(r["net_25"]) for r in material)==8500 and [r["Designator"] for r in rows("manufacturing/owner-install.csv")]==["U401"])
     fw=read("firmware/build-identity.json")
     result("firmware_bytes",fw["editable_and_archived_builds_match"] and fw["source_archive_sha256"]==digest((ROOT/"firmware/firmware-source.tar.gz").read_bytes()) and all(digest(subprocess.check_output(["zstd","-dc",ROOT/f"firmware/ASC-R2D-{k}.bin.zst"]))==fw["products"][n] for k,n in (("app","cca_telemetry.ino.bin"),("merged","cca_telemetry.ino.merged.bin"))))
+    harness=rows(verification+"pressure-harness-budget.csv")
+    result("proposed_harness_budget",len(harness)==84 and all(float(r["combined_bound_psi"])<=3. for r in harness))
     full=read(verification+"assurance/summary.json")
     found=read(verification+"assurance/findings.json")["findings"]
     result("full_audit_contract",full["gates"]["native_erc_drc_parity"]=="PASS" and all(r["id"]!="RUNTIME-RUNTIME-CONTRACT" for r in found))

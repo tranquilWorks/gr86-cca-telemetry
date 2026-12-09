@@ -1,14 +1,14 @@
 # Assurance assessment
 
-**BLOCKED — no release approval.**
+**FAIL — no release approval.**
 
-Snapshot: `7c2fba0de5eb039b5e8f4a6a61cfac595fc354a8d5543cf18eb06b57bc1d3008`
+Snapshot: `f78dd9e0e30df22b547bdc284acc2fae9af4a9d0a38e88f55c818e8befb2ada3`
 
 This is a generic foundation run, not a complete PCB review.
 
 | Gate | Status |
 |---|---|
-| controlled_observation_checks | BLOCKED |
+| controlled_observation_checks | FAIL |
 | inventory_completeness | BLOCKED |
 | native_erc_drc_parity | PASS |
 | exact_datasheet_pin_footprint_audit | NOT_RUN |
@@ -171,21 +171,13 @@ Acceptance criterion is not approved.
 
 Acceptance criterion is not approved.
 
-### CORE-MODEL-CORE-ge
+### CORE-MODEL-EXC-LOOP-ge
 
-Acceptance criterion is not approved.
+Observed [4.824254, 5.173158] V; criterion ge 4.9.
 
-### CORE-MODEL-CORE-le
+### CORE-MODEL-EXC-LOOP-le
 
-Acceptance criterion is not approved.
-
-### CORE-MODEL-EXC-ge
-
-Acceptance criterion is not approved.
-
-### CORE-MODEL-EXC-le
-
-Acceptance criterion is not approved.
+Observed [4.824254, 5.173158] V; criterion le 5.1.
 
 ### RUNTIME-PINS-U1401
 

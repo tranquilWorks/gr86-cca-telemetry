@@ -17,7 +17,7 @@ export NGSPICE=/path/to/ngspice
 bash rev2/ASC-R2D/tools/replay.sh /tmp/gr86-independent-build
 ```
 
-The script regenerates the native and supplier films, placement data, drawings, copper and drill checks, load-event models, ground mesh, service tests and both firmware builds. The checks bind models to actual pin assignments and parts. The new tree has its own formal run and seal. KiCad timestamps and PDF metadata can change between equivalent exports. Compare copper topology, source hashes, case results and firmware digests. Compare the issued files byte-for-byte with the submission SHA256SUMS.
+The script regenerates the native and supplier films, placement data, drawings, copper and drill checks, load-event models, ground mesh, service tests and both firmware builds. The checks bind models to actual pin assignments and parts. The new tree has its own formal run and seal. KiCad timestamps and PDF metadata can change between equivalent exports. Compare copper topology, source hashes, case results and firmware digests. Compare the issued files byte-for-byte with the submission SHA256SUMS. The [independent replay comparison](fresh-replay.json) includes every member of both ZIPs and the exact BOM, CPL, source archive, firmware identity, model CSVs and release verdict. Reproduce it with `python3 tools/compare_replay.py /tmp/gr86-independent-build/rev2/ASC-R2D` from the issue directory.
 
 The final gate exits 2 when a regression or required case fails, and 3 when an unresolved design or production condition blocks release. Read `verification/release.json` to identify which. The audit framework reports its own findings-only verdict. An intact seal confirms the recorded bytes. The 35 first-article rows still require their individual observations and sign-offs.
 
@@ -31,3 +31,5 @@ python3 tools/release.py --require-production
 
 For controlled first-article evidence, set `QUALIFICATION_RECORDS` to a private directory when running `tools/formal_audit.sh`. Its `records.json` identifies the native `board_sha256` and uncompressed `app_sha256`. The `artifacts` list supplies each relative filename as `name`, `sha256` and `role`. Each `criteria` entry identifies the existing test ID, approval filename, approver, required methods and schema-defined check. An optional observation identifies its method, unit, interval or mapping, derivation, and raw filenames under `files`. Measured observations also require serial, instrument, operator and date. Input preparation checks the registered bytes. Reviewers establish the authority of the supplied records.
 
+
+The passive redesign sweep consumes the ngspice decks from the fresh run. Run `python3 tools/sensor_distribution_study.py /tmp/gr86-independent-build/loop /tmp/sensor-distribution-trials.csv` from the issue directory to compare 42 alternative capacitor/series-resistor arrangements at the slowest assumed loop corner.

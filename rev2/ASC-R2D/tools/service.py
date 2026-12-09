@@ -174,9 +174,15 @@ def display_status(path):
             frame,value=link.receive(deadline)
             if (not sent and frame.message_type==wire.MessageType.COMMAND and value.opcode==wire.Opcode.POLL
                     and frame.flags==wire.FLAG_REQUEST_REPLY):
+                received=time.monotonic_ns()
                 wire.validate_command(value,sender="logger")
+                window_us,max_bytes,_=struct.unpack("<IHH",value.body)
                 cmd=wire.Command(request_id,wire.Opcode.GET_STATUS,b"")
                 packet=wire.encode_frame(wire.Frame(wire.MessageType.COMMAND,1,0,wire.encode_command(cmd),wire.FLAG_REQUEST_REPLY))
+                if len(packet)>max_bytes:continue
+                time.sleep(wire.RS485_GUARD_US/1e6)
+                elapsed_us=(time.monotonic_ns()-received)/1000
+                if elapsed_us+40*len(packet)+wire.RS485_GUARD_US>window_us:continue
                 require(os.write(fd,packet)==len(packet),"Incomplete J705 poll response")
                 sent=True
             if sent and frame.flags==wire.FLAG_RESPONSE:
