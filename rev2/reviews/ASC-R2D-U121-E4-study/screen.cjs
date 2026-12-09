@@ -58,14 +58,14 @@ function feedback(bottomNominal) {
   return {volts, shunt};
 }
 
-function timing(vin) {
+function timing(vin, clocks = clockHz, windingLimit = maxWindingDrop) {
   const onNs = [];
   const offNs = [];
-  for (const f of clockHz) {
+  for (const f of clocks) {
     for (const rail of [voltLimit.low, voltLimit.high]) {
       for (const highDrop of [0, maxSwitchDrop]) {
         for (const lowDrop of [0, maxSwitchDrop]) {
-          for (const windingDrop of [0, maxWindingDrop]) {
+          for (const windingDrop of [0, windingLimit]) {
             const duty = (rail + windingDrop + lowDrop) / (vin - highDrop + lowDrop);
             onNs.push(1e9 * duty / f);
             offNs.push(1e9 * (1 - duty) / f);
@@ -165,4 +165,5 @@ function run() {
   return rows.join("\n") + "\n";
 }
 
-process.stdout.write(run());
+module.exports = {dividerCases, fallingTrip, timing, run};
+if (require.main === module) process.stdout.write(run());

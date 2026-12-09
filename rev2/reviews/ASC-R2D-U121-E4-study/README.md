@@ -2,7 +2,9 @@
 
 **Engineering study. The routed board is still PWR-E3, which failed the sustained brownout test. Both 25-board lots remain on hold.** This study keeps the 9.5 V loaded-MAIN cold start, the existing upstream LTC4367 divider and the four-layer construction. It tests a local enable circuit and feedback divider for the automotive LM5146-Q1 synchronous controller. No native E4 board or factory packet has been issued. [Issued assignment](../ASC-R2D-U121-timing.md) · [PWR-E3 failures and files](../ASC-R2D-U121/README.md)
 
-## Circuit values to carry into the schematic
+The [clock and current-limit follow-up](clock-review.md) evaluates the 6.5 V timing failure below and gives the component values for the next trial. The tables on this page preserve the original 900 kHz screen.
+
+## Original circuit trial
 
 | Circuit | Proposed change | Calculated result |
 | --- | --- | --- |
