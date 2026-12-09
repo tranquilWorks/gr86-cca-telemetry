@@ -1,0 +1,5 @@
+finished_outer_um,finished_inner_um,drawn_width_fraction,forward_to_worst_port_ohm_100C,additional_dc_drop_mV_at_75mA,worst_archived_case,rerun_min_V,rerun_max_V,held_issued_return_and_other_model_inputs,within_4p90_5p10V
+60.0,30.0,0.9,0.313783,0.0,"compensated,0.35,0.25,2500.0,0.5,load,176.0,160.0,0.075,120.0",4.907705,4.960889,True,True
+60.0,30.0,0.8,0.349994,2.715825,"compensated,0.35,0.25,2500.0,0.5,load,176.0,160.0,0.075,120.0",4.905213,4.960889,True,True
+60.0,17.5,0.9,0.457743,10.797,"compensated,0.35,0.25,2500.0,0.5,load,176.0,160.0,0.075,120.0",4.897784,4.960889,True,False
+60.0,17.5,0.8,0.51195,14.862525,"compensated,0.35,0.25,2500.0,0.5,load,176.0,160.0,0.075,120.0",4.893992,4.960889,True,False
