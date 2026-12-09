@@ -1,0 +1,1387 @@
+{
+  "board": "ASC-R2D",
+  "dnp": [
+    "C203",
+    "D1203",
+    "R1006",
+    "R1217",
+    "R301",
+    "R306"
+  ],
+  "factory": {
+    "C1001": [
+      "AC0603JRNPO9BN300",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1002": [
+      "AC0603JRNPO9BN300",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1003": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1004": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1005": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1006": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C101": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C102": [
+      "CGA3E2X7R2A103KT0Y0N",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C103": [
+      "CGA6N3X7R2A225KT0Y0U",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1101": [
+      "GCM188R71C474KA55J",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1102": [
+      "C1210C105K1RACAUTO",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1103": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C1104": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C1105": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1106": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1111": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C1112": [
+      "CGA3E2X7R2A103KT0Y0N",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1201": [
+      "GRM1885C1H102JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1202": [
+      "GRM1885C1H102JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1203": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C121": [
+      "CGA6N3X7R2A225KT0Y0U",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1211": [
+      "CGA3E2C0G1H101JT0Y0N",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1212": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C122": [
+      "CGA6N3X7R2A225KT0Y0U",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C123": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C124": [
+      "CGA3E2C0G1H222JT0Y0N",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C125": [
+      "C0603C332J1GAC7867",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C126": [
+      "AC0603JRNPO9BN300",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C127": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C128": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C129": [
+      "CGA6N3X7R2A225KT0Y0U",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1301": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1302": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1303": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1401": [
+      "GRM32ER71H106KA12L",
+      "Rev1:Murata_GRM32_1210"
+    ],
+    "C1402": [
+      "GRM32ER71H106KA12L",
+      "Rev1:Murata_GRM32_1210"
+    ],
+    "C1403": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C1404": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1405": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1406": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C1407": [
+      "C0805C106J8RACAUTO",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C1408": [
+      "C0805C106J8RACAUTO",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C151": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C152": [
+      "GCM188R71H224KA64D",
+      "RevB:I32_PROCUREMENT_C152"
+    ],
+    "C153": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C154": [
+      "GCM188R71H224KA64D",
+      "RevB:I32_PROCUREMENT_C154"
+    ],
+    "C155": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C156": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C157": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C158": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C159": [
+      "CGA4J1C0G2A333JT0Y0E",
+      "RevB:I32_FINISHED_C159"
+    ],
+    "C161": [
+      "GCM188R71H104KA57D",
+      "RevB:I32_FINISHED_C161"
+    ],
+    "C162": [
+      "PXTE010M477E040STU",
+      "Rev1:Polymer_7343_24mmTerminal"
+    ],
+    "C165": [
+      "GCM188R71H224KA64D",
+      "RevB:I32_PROCUREMENT_C165"
+    ],
+    "C166": [
+      "C3216C0G2A683JT000E",
+      "RevB:I32_FINISHED_C166"
+    ],
+    "C167": [
+      "GCM188R71C105KA64D",
+      "RevB:I32_FINISHED_C167"
+    ],
+    "C201": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C202": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C204": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C205": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric_RVB22_C205"
+    ],
+    "C206": [
+      "6TPE680MI",
+      "Rev1:Polymer_7343_24mmTerminal"
+    ],
+    "C301": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C302": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C401": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C402": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C403": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C404": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C405": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C501": [
+      "GCM21BR71C225KA64L",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C502": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C503": [
+      "CGA4J2X7R2A104KT0Y0U",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C504": [
+      "GRM32ER71H106KA12L",
+      "Rev1:Murata_GRM32_1210"
+    ],
+    "C505": [
+      "GRM32ER71H106KA12L",
+      "Rev1:Murata_GRM32_1210"
+    ],
+    "C506": [
+      "GRM32ER71H106KA12L",
+      "Rev1:Murata_GRM32_1210"
+    ],
+    "C511": [
+      "GCM188R71H224KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C513": [
+      "GRM1885C1H472JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C521": [
+      "GCM188R71H224KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C523": [
+      "GRM1885C1H472JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C531": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C532": [
+      "GRM1885C1H103JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C601": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C801": [
+      "C0805C106J8RACAUTO",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C802": [
+      "GRM1885C1H102JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C803": [
+      "MCAST32MSB7226KPNA01",
+      "RevB:C_1210_3225Metric"
+    ],
+    "C804": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C901": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C902": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C903": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C904": [
+      "GCM188R71C105KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C905": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C906": [
+      "GCM188R71H104KA57D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C907": [
+      "GCJ21BR71C475KA01L",
+      "RevB:C_0805_2012Metric"
+    ],
+    "C911": [
+      "GCM188R71H224KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C913": [
+      "GRM1885C1H472JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C921": [
+      "GCM188R71H224KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C923": [
+      "GRM1885C1H472JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C931": [
+      "GCM188R71H224KA64D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "C933": [
+      "GRM1885C1H472JA01D",
+      "RevB:C_0603_1608Metric"
+    ],
+    "D1001": [
+      "ESD752DBZR",
+      "RevB:SOT-23"
+    ],
+    "D101": [
+      "S5JHE3_A/H",
+      "RevB:D_SMC"
+    ],
+    "D102": [
+      "SMAJ30A-E3/61",
+      "RevB:D_SMA"
+    ],
+    "D103": [
+      "SMCJ24AQ-13-F",
+      "RevB:D_SMC_RVB22_D103"
+    ],
+    "D104": [
+      "BZT52H-B15-QX",
+      "RevB:D_SOD-123F"
+    ],
+    "D105": [
+      "SMCJ110A-E3/57T",
+      "RevB:D_SMC"
+    ],
+    "D1101": [
+      "SMCJ24CAQ-13-F",
+      "Rev1:Bourns_SMCJ_Q"
+    ],
+    "D1102": [
+      "STPS2H100AY",
+      "RevB:D_SMA"
+    ],
+    "D1111": [
+      "S5JHE3_A/H",
+      "RevB:D_SMC"
+    ],
+    "D1112": [
+      "SMAJ30A-E3/61",
+      "RevB:D_SMA"
+    ],
+    "D1114": [
+      "BZT52H-B15-QX",
+      "RevB:D_SOD-123F"
+    ],
+    "D1115": [
+      "SMCJ110A-E3/57T",
+      "RevB:D_SMC"
+    ],
+    "D1201": [
+      "TPD2EUSB30ADRTR",
+      "Rev1:Texas_DRT-3"
+    ],
+    "D1202": [
+      "BAS116,215",
+      "RevB:SOT-23"
+    ],
+    "D121": [
+      "RB088LAM150TFTR",
+      "Rev1:ROHM_PMDTM"
+    ],
+    "D301": [
+      "ESD752DBZR",
+      "RevB:SOT-23"
+    ],
+    "D401": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D402": [
+      "TPD1E05U06DPYR",
+      "RevB:TI_DPY0002A_TPD1E05U06_SMDMask"
+    ],
+    "D501": [
+      "ESD752DBZR",
+      "RevB:SOT-23"
+    ],
+    "D502": [
+      "SS16HE3_B/H",
+      "RevB:D_SMA"
+    ],
+    "D601": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D605": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D606": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D607": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D608": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D609": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D610": [
+      "APT1608SGC",
+      "RevB:LED_0603_1608Metric"
+    ],
+    "D801": [
+      "TPD4E05U06DQAR",
+      "Rev1:USON-10_2.5x1.0mm_P0.5mm"
+    ],
+    "D901": [
+      "ESD752DBZR",
+      "RevB:SOT-23"
+    ],
+    "D902": [
+      "ESD752DBZR",
+      "RevB:SOT-23"
+    ],
+    "F1": [
+      "430451202",
+      "RevB:Molex_Micro-Fit_3.0_43045-1200_2x06_P3.00mm_Horizontal_RVB22_F1"
+    ],
+    "F101": [
+      "0885001.DR",
+      "Rev1:Littelfuse_885_Reflow"
+    ],
+    "F1101": [
+      "0885001.DR",
+      "Rev1:Littelfuse_885_Reflow"
+    ],
+    "J1201": [
+      "USB4105-GF-A",
+      "Rev1:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+    ],
+    "J202": [
+      "61300211121",
+      "RevB:Wurth_61300211121_1x02"
+    ],
+    "J203": [
+      "61300211121",
+      "RevB:Wurth_61300211121_1x02"
+    ],
+    "J401": [
+      "U.FL-R-SMT-1(80)",
+      "RevB:Hirose_UFL_R_SMT_1_80_RevB"
+    ],
+    "J701": [
+      "430450402",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+    ],
+    "J702": [
+      "430450402",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+    ],
+    "J703": [
+      "430450402",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+    ],
+    "J704": [
+      "430450402",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal"
+    ],
+    "J705": [
+      "430450602",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal"
+    ],
+    "J706": [
+      "430450802",
+      "Rev1:Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal"
+    ],
+    "J801": [
+      "DM3AT-SF-PEJM5",
+      "Rev1:microSD_HC_Hirose_DM3AT-SF-PEJM5"
+    ],
+    "L121": [
+      "SRP1265A-470M",
+      "Rev1:Bourns_SRP1265A"
+    ],
+    "L1401": [
+      "XFL4020-152MEC",
+      "Rev1:Coilcraft_XFL4020"
+    ],
+    "L151": [
+      "XGL6030-682MEC",
+      "Rev1:Coilcraft_XGL6030"
+    ],
+    "L406": [
+      "FHW0603UC1N6KST",
+      "Rev1:Fenghua_FHW0603UC"
+    ],
+    "Q101": [
+      "STD25NF20",
+      "RevB:TO-252-2"
+    ],
+    "Q1101": [
+      "DMG1012T-7",
+      "Rev1:SOT-523"
+    ],
+    "Q1103": [
+      "STD25NF20",
+      "RevB:TO-252-2"
+    ],
+    "Q152": [
+      "DMG2302UKQ-7",
+      "RevB:I32_FINISHED_Q152"
+    ],
+    "Q153": [
+      "DMG2302UKQ-7",
+      "RevB:I32_FINISHED_Q153"
+    ],
+    "R1001": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1002": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1003": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1004": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1005": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R101": [
+      "CRCW251212K1FKEG",
+      "RevB:R_2512_6332Metric"
+    ],
+    "R102": [
+      "RT1206BRD07549KL",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R103": [
+      "TNPW060324K3BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R104": [
+      "RT0603BRD0714K7L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R105": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R106": [
+      "CRCW060310R0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R107": [
+      "CRCW06035K10FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R108": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R109": [
+      "CRCW12060000Z0EA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R110": [
+      "HoRS2512-2W-470mR-1%",
+      "Rev1:HoRS2512_2W"
+    ],
+    "R1101": [
+      "RT0805BRD07130KL",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R1102": [
+      "RT0603BRD0714K7L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1103": [
+      "TNPW060310K0BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1104": [
+      "TNPW060312K0BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1105": [
+      "RMCF0603FT402K",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1106": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1107": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1108": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1109": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R111": [
+      "CRCW1206100KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1110": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1111": [
+      "CRCW0805120RFKEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R112": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1120": [
+      "CRCW251212K1FKEG",
+      "RevB:R_2512_6332Metric"
+    ],
+    "R1121": [
+      "RT1206BRD07549KL",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1122": [
+      "TNPW060324K3BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1123": [
+      "RT0603BRD0714K7L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1124": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1125": [
+      "CRCW060310R0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1126": [
+      "CRCW06035K10FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1127": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1128": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1129": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R113": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1130": [
+      "CRCW1206510KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1131": [
+      "PTFR0603B3K01N9",
+      "RevB:I32_PROCUREMENT_R169"
+    ],
+    "R1201": [
+      "CRCW06035K10FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1202": [
+      "CRCW06035K10FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1203": [
+      "CRCW060322R0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1204": [
+      "CRCW060322R0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1205": [
+      "RT0603BRD07267KL",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1206": [
+      "TNPW0603100KBEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1207": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R121": [
+      "RT0603BRD0714K7L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1211": [
+      "PHPA1206E1002BST1",
+      "Rev1:Vishay_PHPA1206"
+    ],
+    "R1212": [
+      "TNPW0603100KBEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1213": [
+      "TNPW060327K4BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1214": [
+      "TNPW0603100KBEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1215": [
+      "TNPW0603100KBEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1216": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1218": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R122": [
+      "RT0805BRD07309KL",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R123": [
+      "TNPW0603100KBEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R124": [
+      "CRCW060322K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R125": [
+      "CRCW1206100KFKEA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R126": [
+      "RT0603BRD0726K1L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R128": [
+      "CRCW12060000Z0EA",
+      "RevB:R_1206_3216Metric"
+    ],
+    "R1301": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1401": [
+      "RNCF0603TKY4K99",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R1402": [
+      "PTFR0603B360RN9",
+      "RevB:I32_PROCUREMENT_R162"
+    ],
+    "R1403": [
+      "PTFR0603Q1K00N9",
+      "RevB:I32_PROCUREMENT_R162"
+    ],
+    "R1404": [
+      "RT0603BRD0710RL",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R151": [
+      "CRCW12060000Z0EA",
+      "RevB:I32_FINISHED_R151"
+    ],
+    "R153": [
+      "PA0603FRE570R01L",
+      "RevB:WSLP0603_MANUFACTURER_R153"
+    ],
+    "R154": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R155": [
+      "PTFR0603B11K8N9",
+      "RevB:I32_PROCUREMENT_R155"
+    ],
+    "R156": [
+      "RNCF0603TKY4K99",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R157": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric_RVB22_R157"
+    ],
+    "R158": [
+      "HoRS2512-1W-300mR-1%",
+      "Rev1:HoRS2512_1W"
+    ],
+    "R159": [
+      "CRCW060347K0FKEA",
+      "RevB:I32_FINISHED_R159"
+    ],
+    "R160": [
+      "RN73C2A6K34BTDF",
+      "RevB:I32_PROCUREMENT_R160"
+    ],
+    "R161": [
+      "PTFR0603Q1K00N9",
+      "RevB:I32_PROCUREMENT_R161"
+    ],
+    "R162": [
+      "PTFR0603Q4K70N9",
+      "RevB:I32_PROCUREMENT_R162"
+    ],
+    "R163": [
+      "PTFR0603Q1K00N9",
+      "RevB:I32_PROCUREMENT_R163"
+    ],
+    "R164": [
+      "CRCW06034K70FKEA",
+      "RevB:I32_FINISHED_R164"
+    ],
+    "R165": [
+      "CRM2512-FX-4R70ELF",
+      "Rev1:Bourns_CRM2512"
+    ],
+    "R166": [
+      "CRCW0603330KFKEA",
+      "RevB:I32_FINISHED_R166"
+    ],
+    "R167": [
+      "CRCW0603330KFKEA",
+      "RevB:I32_FINISHED_R167"
+    ],
+    "R168": [
+      "CRCW06031K00FKEA",
+      "RevB:I32_FINISHED_R168"
+    ],
+    "R169": [
+      "PTFR0603B3K01N9",
+      "RevB:I32_PROCUREMENT_R169"
+    ],
+    "R170": [
+      "PTFR0603Q1K00N9",
+      "RevB:I32_PROCUREMENT_R170"
+    ],
+    "R180": [
+      "CRCW06030000Z0EA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R201": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R202": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R203": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric_RVB22_R203"
+    ],
+    "R204": [
+      "CRCW0603100KFKEA",
+      "RevB:I32_FINISHED_R204"
+    ],
+    "R302": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R303": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R307": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R401": [
+      "CRCW06030000Z0EA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R402": [
+      "CRCW0603220RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R403": [
+      "CRCW0603220RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R404": [
+      "CRCW0603220RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R405": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R407": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R408": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R409": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R410": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R411": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R501": [
+      "TNPW060327K4BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R502": [
+      "TNPW060310K0BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R503": [
+      "RT0603BRD0736K5L",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R504": [
+      "TNPW060310K0BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R505": [
+      "ERA6AEB124V",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R506": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R507": [
+      "HoRS2512-2W-470mR-1%",
+      "Rev1:HoRS2512_2W"
+    ],
+    "R508": [
+      "CRCW06034K70FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R509": [
+      "CRCW060322K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R510": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R511": [
+      "TNPW08051M00BEEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R512": [
+      "ERA3AEB4021V",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R513": [
+      "RQ73C2A200KBTD",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R514": [
+      "TNPW06031K00BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R515": [
+      "CRCW0603100RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R521": [
+      "TNPW08051M00BEEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R522": [
+      "ERA3AEB4021V",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R523": [
+      "RQ73C2A200KBTD",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R524": [
+      "TNPW06031K00BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R525": [
+      "CRCW0603100RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R601": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R605": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R606": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R607": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R608": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R609": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R610": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R801": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R802": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R803": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R804": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R805": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R806": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R807": [
+      "CRCW060322R0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R808": [
+      "CRCW0603100KFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R809": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R901": [
+      "CRCW06032K20FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R902": [
+      "CRCW06032K20FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R903": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R904": [
+      "CRCW06031K00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R905": [
+      "CRCW060310K0FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R906": [
+      "CRCW06031R00FKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R911": [
+      "TNPW08051M00BEEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R912": [
+      "ERA3AEB4021V",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R913": [
+      "ERA6AEB184V",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R914": [
+      "TNPW06031K00BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R915": [
+      "CRCW0603100RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R921": [
+      "TNPW08051M00BEEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R922": [
+      "ERA3AEB4021V",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R923": [
+      "ERA6AEB184V",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R924": [
+      "TNPW06031K00BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R925": [
+      "CRCW0603100RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R931": [
+      "TNPW08051M00BEEA",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R932": [
+      "ERA3AEB4021V",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R933": [
+      "ERA6AEB184V",
+      "RevB:R_0805_2012Metric"
+    ],
+    "R934": [
+      "TNPW06031K00BEEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "R935": [
+      "CRCW0603100RFKEA",
+      "RevB:R_0603_1608Metric"
+    ],
+    "U1001": [
+      "MCP2518FDT-E/SL",
+      "Rev1:SOIC-14_3.9x8.7mm_P1.27mm"
+    ],
+    "U1002": [
+      "TCAN3403DDFRQ1",
+      "Rev1:TI_DDF0008A_TCAN3403"
+    ],
+    "U101": [
+      "LTC4367HMS8#TRPBF",
+      "RevB:I32_PROCUREMENT_U101"
+    ],
+    "U1101": [
+      "TPS26600PWPR",
+      "Rev1:TI_PWP0016A_TPS2660_DISPLAY"
+    ],
+    "U1102": [
+      "THVD2410DR",
+      "RevB:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "U1103": [
+      "LTC4367HMS8#TRPBF",
+      "RevB:I32_PROCUREMENT_U101"
+    ],
+    "U1201": [
+      "TLV3012BIDBVR",
+      "Rev1:SOT-23-6"
+    ],
+    "U1202": [
+      "TLV3012BIDBVR",
+      "Rev1:SOT-23-6"
+    ],
+    "U121": [
+      "LM5013QDDARQ1",
+      "RevB:TI_DDA0008B_4214849B"
+    ],
+    "U1301": [
+      "LSM6DSOXTR",
+      "Rev1:LSM6DSOX_LGA14_TN0018"
+    ],
+    "U1401": [
+      "TPS63070RNMR",
+      "Rev1:TI_RNM0015A"
+    ],
+    "U151": [
+      "LM63625DQPWPRQ1",
+      "RevB:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_RVB22_U151"
+    ],
+    "U152": [
+      "TPS22953QDQCRQ1",
+      "RevB:I32_FINISHED_U152"
+    ],
+    "U153": [
+      "TPS22953QDQCRQ1",
+      "RevB:I32_FINISHED_U153"
+    ],
+    "U201": [
+      "ESP32-S3-WROOM-1-N8R2",
+      "RevB:ESP32-S3-WROOM-1_RVB22_U201_TH48"
+    ],
+    "U202": [
+      "TPS3808EG33DBVRQ1",
+      "RevB:TPS3808_DBV0006A"
+    ],
+    "U301": [
+      "TCAN3403DDFRQ1",
+      "Rev1:TI_DDF0008A_TCAN3403"
+    ],
+    "U402": [
+      "SN74LVC2G125DCUR",
+      "RevB:VSSOP-8_2.3x2mm_P0.5mm"
+    ],
+    "U403": [
+      "MIC5504-3.3YM5-TR",
+      "RevB:SOT-23-5"
+    ],
+    "U404": [
+      "SN74LVC2G125DCUR",
+      "RevB:VSSOP-8_2.3x2mm_P0.5mm"
+    ],
+    "U501": [
+      "TPS26600PWPR",
+      "RevB:TI_PWP0016A_TPS2660"
+    ],
+    "U502": [
+      "OPA2333AIDR",
+      "RevB:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "U601": [
+      "TCA9534APWR",
+      "Rev1:TSSOP-16_4.4x5mm_P0.65mm"
+    ],
+    "U801": [
+      "TPS22918DBVR",
+      "Rev1:SOT-23-6"
+    ],
+    "U903": [
+      "OPA2333AIDR",
+      "RevB:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "U904": [
+      "OPA2333AIDR",
+      "RevB:SOIC-8_3.9x4.9mm_P1.27mm"
+    ],
+    "U905": [
+      "ADS112C04IPWR",
+      "Rev1:TSSOP-16_4.4x5mm_P0.65mm"
+    ],
+    "Y1001": [
+      "ABM8AIG-20.000MHZ-2Z-T",
+      "Rev1:Abracon_ABM8AIG_3225"
+    ]
+  },
+  "owner_install": {
+    "U401": "PA1616D"
+  },
+  "repeated_pad_counts": {
+    "J1201.S1": 4,
+    "J401.2": 2,
+    "J801.11": 4,
+    "Q101.2": 5,
+    "Q1103.2": 5,
+    "U1401.13": 2,
+    "U1401.7": 2
+  },
+  "source": "R2C issued candidate 5146db0 plus listed ECOs",
+  "wiring_digest": "b92b1b226d008d64df6982419e4864dc8f950d3745092e733f4f4875f693054b"
+}

@@ -115,7 +115,7 @@ bool removed=false,interrupted=false;
 MountedCard SD_MMC;
 uint32_t millis(){return clockMs;}
 int64_t esp_timer_get_time(){return UINT64_C(0xfffe0000)+uint32_t(clockMs-started)*1000ULL;}
-uint32_t esp_random(){return openAttempts ? 0x1234 : 0xaabbccdd;}
+uint32_t esp_random(){if(scenario.rfind("seated-",0)==0)return 0x1234+openAttempts;return openAttempts ? 0x1234 : 0xaabbccdd;}
 int esp_vfs_fat_info(const char*,uint64_t* total,uint64_t* free){*total=4096*1024;*free=1024*1024;return 0;}
 int digitalRead(int pin){
  assert(pin==board::sdDetectN);
@@ -139,13 +139,18 @@ void pinMode(int pin,int mode){
 void delay(unsigned ms){
  clockMs+=ms;
  if(scenario=="retry-failed" && powerCycles==2 && ms==100)throw Finished{};
+ if(scenario.rfind("seated-",0)==0){
+   if(powerCycles>=2 && (ms==100 || ms==150))throw Finished{};
+   return;
+ }
  if(powerCycles && openAttempts && (ms==100 || ms==150))throw Finished{};
 }
 bool MountedCard::setPins(int a,int b,int c){return a==39&&b==38&&c==41;}
 bool MountedCard::begin(const char* path,bool oneBit,bool format,unsigned freq){
  assert(std::string(path)=="/sdcard"&&oneBit&&!format&&socketPower);
- const bool slow=mountAttempts==1 && (scenario=="retry-good" || scenario=="retry-failed");
+ const bool slow=mountAttempts==1 && (scenario.rfind("seated-",0)==0 || scenario=="retry-good" || scenario=="retry-failed");
  assert(freq==(slow?10000u:20000u));
+ if(slow && scenario.rfind("seated-",0)==0)assert(uint32_t(clockMs-poweredOffAt)>=500);
  ++mountAttempts;
  if(scenario=="retry-failed" || (scenario.rfind("retry-",0)==0 && mountAttempts==1))return false;
  if(scenario=="detect-bounce")assert(uint32_t(clockMs-started)>=193+50);
@@ -177,14 +182,15 @@ int xQueueReceive(QueueHandle_t,void* ptr,unsigned ticks){
  }
  assert(session.load()!=0);
  if(!produce)fifo.push_back(Pending{event('P',0,1),99}); // Earlier mount's queued item.
- if(produce<(scenario=="aligned" ? 70u : 20u)){
+ if(produce<(scenario.rfind("seated-",0)==0 ? (mountAttempts==1 ? 25u : 65u) : scenario=="aligned" ? 70u : 20u)){
    twai_message_t can{};can.identifier=0x321;can.data_length_code=2;
    can.data[0]=produce;can.data[1]=0x86;capture(can);++produce;
  }
  if(scenario=="remove" && produce==5)removed=true;
  if(fifo.empty()){
    clockMs+=ticks;
-   if(uint32_t(clockMs-started)>1300)removed=true;
+   if(scenario.rfind("seated-",0)==0){if(mountAttempts>=2 && uint32_t(clockMs-started)>3500)removed=true;}
+   else if(uint32_t(clockMs-started)>1300)removed=true;
    return 0;
  }
  *static_cast<Pending*>(ptr)=fifo.front();fifo.pop_front();return pdTRUE;
@@ -210,12 +216,17 @@ extern "C" int __wrap_fsync(int fd){
  if((scenario=="roll-sync" && syncCount==2)||(scenario=="roll-header" && syncCount==3)){
    errno=EIO;return -1;
  }
+ if(scenario=="seated-sync" && mountAttempts==1 && syncCount==2){errno=ETIMEDOUT;return -1;}
  if((scenario=="sync" && syncCount==2)||(scenario=="header" && syncCount==1)){errno=EIO;return -1;}
  return __real_fsync(fd);
 }
 extern "C" ssize_t __wrap_write(int fd,const void* p,size_t size){
  if(fd!=fdActive)return __real_write(fd,p,size);
  ++writeCount;
+ if((scenario=="seated-data" && mountAttempts==1 && writeCount==3) ||
+    (scenario=="seated-persistent" && lseek(fd,0,SEEK_CUR)>=32)){
+   errno=ETIMEDOUT;return -1;
+ }
  if(scenario=="roll-bulk"){
    const off_t pos=lseek(fd,0,SEEK_CUR);
    assert(size<=4096);
@@ -352,6 +363,12 @@ int main(int argc,char** argv){
    return 0;
  }
  try{callback(nullptr);return 2;}catch(const Finished&){}
+ if(scenario.rfind("seated-",0)==0){
+   assert(seatedRetries==1 && slowerMountAttempts==1 && mountAttempts==2);
+   assert(!socketPower && !session.load() && closes==2);
+   assert(lastMediaError==ETIMEDOUT && writeErrors==(scenario=="seated-persistent"?2u:1u));
+   return 0;
+ }
  if(scenario.rfind("retry-",0)==0){
    const bool removedDuringDischarge=scenario=="retry-removed";
    assert(!socketPower && !session.load() && powerUps==2 && powerCycles==2 && mountAttempts==2);
@@ -633,6 +650,22 @@ class StorageWorker(unittest.TestCase):
             self.assertEqual(torn.returncode, 1)
             self.assertIn(b"stopped in 00001234.001", torn.stderr)
             self.assertFalse(any(json.loads(line).get("sequence", 0) > 31 for line in torn.stdout.splitlines()))
+
+    def test_seated_retry(self):
+        for mode in ("seated-sync", "seated-data", "seated-persistent"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                subprocess.run([self.exe, mode], cwd=root, check=True, timeout=6)
+                first, second = sorted(root.glob("*.GR1"))
+                for path in (first, second):
+                    result = subprocess.run([sys.executable, BASE / "tools/read_session.py", "--family", path],
+                                            capture_output=True, check=True)
+                    rows = [json.loads(line) for line in result.stdout.splitlines()]
+                    self.assertEqual(rows[0]["kind"], "header")
+                    if path == second and mode != "seated-persistent":
+                        sequences = [row["sequence"] for row in rows[1:]]
+                        self.assertGreater(len(sequences), 1)
+                        self.assertEqual(sequences, sorted(set(sequences)))
 
     def test_worker_and_reader(self):
         for mode in ("normal", "retry-good", "retry-failed", "retry-removed", "detect-bounce", "power-bounce", "aligned", "short", "full", "sync", "header", "remove", "capacity", "psram", "no-worker"):

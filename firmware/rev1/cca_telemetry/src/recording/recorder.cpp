@@ -32,6 +32,9 @@ constexpr uint8_t probing = 0xff;
 std::atomic<uint8_t> cardState{probing};
 std::atomic<uint32_t> interruptedInsertions{0};
 constexpr uint32_t socketDischargeMs = 150;
+constexpr uint32_t mediaRetryBackoffMs = 500;
+std::atomic<uint32_t> seatedRetries{0};
+std::atomic<int> lastMediaError{0};
 constexpr unsigned normalClockKHz = 20000, recoveryClockKHz = 10000;
 std::atomic<unsigned> lastMountClockKHz{0};
 std::atomic<uint32_t> mountFailures{0}, slowerMountAttempts{0};
@@ -228,6 +231,7 @@ bool contactStaysClosed(unsigned durationMs) {
 
 void worker(void*) {
   uint32_t generation = 0;
+  bool seatedRetryUsed = false;
   unsigned clockKHz = normalClockKHz;
   // An MCU-only reset can leave the card charged. begin() has released the
   // bus and commanded the switch off. Keep other acquisition unblocked.
@@ -235,6 +239,7 @@ void worker(void*) {
   for (;;) {
     if (digitalRead(board::sdDetectN) == HIGH) {
       clockKHz = normalClockKHz;
+      seatedRetryUsed = false;
       cardState.store(REV1_SD_ABSENT);
       delay(100);
       continue;
@@ -308,8 +313,26 @@ void worker(void*) {
     if (!ok) {
       cardState.store(failure == ENOSPC ? REV1_SD_FULL : REV1_SD_IO_ERROR);
       ++writeErrors;
+      lastMediaError.store(failure);
+      // A timeout or temporarily busy device may recover after power cycling.
+      // Unclassified EIO can indicate damaged media. Leave it for inspection.
+      if (!seatedRetryUsed && (failure == ETIMEDOUT || failure == EAGAIN) &&
+          digitalRead(board::sdDetectN) == LOW) {
+        seatedRetryUsed = true;
+        ++seatedRetries;
+        const uint32_t offAt = millis();
+        if (contactStaysClosed(mediaRetryBackoffMs)) {
+          clockKHz = recoveryClockKHz;
+        } else {
+          seatedRetryUsed = false;
+          const uint32_t elapsed = millis() - offAt;
+          if (elapsed < socketDischargeMs) delay(socketDischargeMs - elapsed);
+        }
+        continue;
+      }
       // A persistent full or failing card must not accumulate empty retries.
       while (digitalRead(board::sdDetectN) == LOW) delay(100);
+      seatedRetryUsed = false;
     }
     delay(socketDischargeMs);  // Allow the switched socket supply to discharge.
   }
@@ -439,6 +462,8 @@ void printStatus(Print& output) {
   output.printf("SD queue: depth=%u pending=%u memory=%s\n", queueDepth,
                 queue ? unsigned(uxQueueMessagesWaiting(queue)) : 0,
                 externalQueueStorage ? "PSRAM" : queue ? "internal" : "unavailable");
+  output.printf("SD recovery: seated_retries=%lu last_errno=%d backoff_ms=%lu\n",
+                (unsigned long)seatedRetries.load(), lastMediaError.load(), (unsigned long)mediaRetryBackoffMs);
   output.printf("SD mount: last_ceiling_kHz=%u mount_failures=%lu slower_attempts=%lu\n",
                 lastMountClockKHz.load(), (unsigned long)mountFailures.load(),
                 (unsigned long)slowerMountAttempts.load());

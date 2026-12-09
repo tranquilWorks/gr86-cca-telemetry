@@ -2,7 +2,7 @@
 
 // Integrated Rev1, ESP32-S3-WROOM-1-N8R2 (quad PSRAM).
 namespace board {
-constexpr unsigned pcbProfile = 5;  // ASC-R2C independent display fault and regulated excitation, harness H2.
+constexpr unsigned pcbProfile = 5;  // ASC-R2C/R2D independent display fault and regulated excitation, harness H2.
 constexpr unsigned harnessContract = 2;
 constexpr int flexFrequency = 1;
 constexpr int canRx = 4, canTx = 5, canStandby = 15;

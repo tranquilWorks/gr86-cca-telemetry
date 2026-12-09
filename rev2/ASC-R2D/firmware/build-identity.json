@@ -1,0 +1,23 @@
+{
+  "input_sha256": "dc5c27a64cc7b980a03366a43a4622fee6dc702c01f480a1980b50e9d82dddec",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200",
+  "arduino_cli": "1.3.1",
+  "esp32_arduino": "3.3.6",
+  "NimBLE_Arduino": "2.3.6",
+  "board": "ASC-R2D",
+  "compatible_hardware": [
+    "ASC-R2C",
+    "ASC-R2D"
+  ],
+  "firmware_profile": 5,
+  "harness_contract": 2,
+  "editable_and_archived_builds_match": true,
+  "source_archive_sha256": "b50bf2b26fb5595575773831eed846e5aad783367fe3fe54286902d05c4475a8",
+  "products": {
+    "cca_telemetry.ino.bin": "68020c12a4ed6b4101990ec779daca564dacc6621bfb9655c64c625c242bf51a",
+    "cca_telemetry.ino.bootloader.bin": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+    "cca_telemetry.ino.elf": "66f823191fde3ae9afa39e1172295ad6cdc15c12960749062d5315fda5c2e9a4",
+    "cca_telemetry.ino.merged.bin": "780ddea315dac9f4b12c359be1363f14e7996a1bf5d298e255ffcf2403d18e7f",
+    "cca_telemetry.ino.partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+  }
+}

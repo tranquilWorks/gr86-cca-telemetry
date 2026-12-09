@@ -1,0 +1,26 @@
+{
+  "cascade-slow-4.78-3.11605-0.01-0.42": {
+    "normal_reset_low_s": 0.0689668,
+    "normal_dwell_below_trip_s": 0.0,
+    "normal_en_min": 0.6463302,
+    "normal_reset_raw_min": 0.4000123,
+    "normal_rail_max": 3.304154,
+    "off_ready": 0.0,
+    "first_ready": 0.493354,
+    "reset_drop": 0.550033,
+    "second_ready": 1.428,
+    "load_min": 3.116059,
+    "release_max": 3.276417,
+    "low5": 4.728977,
+    "input_peak": 0.2617387,
+    "coil_peak": 0.4490776,
+    "final3": 3.265391,
+    "keyoff3": 0.004142774,
+    "ready_after": 1.0,
+    "rail_window_and_restart": false,
+    "trip_V": 3.11605,
+    "hysteresis_fraction": 0.01,
+    "delay_s": 0.42,
+    "load_decoupler_uF": 22
+  }
+}

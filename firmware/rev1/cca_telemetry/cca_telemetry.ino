@@ -2199,7 +2199,7 @@ static void serviceStatusLeds(uint32_t now) {
 
 static void showConfig() {
   g_log.println("=== CCA Config ===");
-  g_log.println("GR86 REV2 ASC-R2C, PCB profile 5, N8R2, harness H2, listen-only CAN1, ADS112C04, UART0 debug.");
+  g_log.println("GR86 REV2 ASC-R2D firmware (R2C compatible), PCB profile 5, N8R2, harness H2, listen-only CAN1, ADS112C04, UART0 debug.");
   g_log.printf("Excitation ADC: %.4f V (nominal 4.024 V)\n", g_oilExcitationAdcVolts);
   g_log.printf("Build:          %s\n", BUILD_ID);
   g_log.printf("Device:         %s\n", DEVICE_NAME);
