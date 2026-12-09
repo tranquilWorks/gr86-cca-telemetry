@@ -2,6 +2,8 @@
 
 **Assignment for the local agent:** Implement the next Rev 2 board in native KiCad and firmware, regenerate its factory order package, and push the candidate and its evidence on `design/asc-r2d-remediation`. Carry each finding below through design, implementation and verification. Finish the work available offline even while JLC answers or hardware is pending. Return the candidate commit, manufacturing files and specific open decisions so the owner can request an independent re-review.
 
+**Current follow-up for PWR-E2.** Use the [U121 timing handoff](../ASC-R2D-U121-timing.md) for the next local engineering pass. It starts from the routed ECO and defines the offline and first-article closure criteria.
+
 ## Product to deliver
 
 - Two factory assemblies of 25 boards per year. For each build JLC fits the ESP32-S3-WROOM-1-N8R2, connectors, fuses and all components in the machine/through-hole population. U401 PA1616D is the sole owner-soldered item. The normal owner workflow is incoming inspection, U401 installation, fixture flash, serial calibration and ITP. Avoid production bodge wires, hand-fitting shortages and per-board component tuning.
