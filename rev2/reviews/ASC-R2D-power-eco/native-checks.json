@@ -1,0 +1,30 @@
+{
+  "9.0.9": {
+    "erc": 0,
+    "drc": 0,
+    "unconnected": 0,
+    "parity": 0
+  },
+  "10.0.6": {
+    "erc": 0,
+    "drc": 0,
+    "unconnected": 0,
+    "parity": 0
+  },
+  "expanded": {
+    "drc": {
+      "footprint_filters_mismatch": 48
+    },
+    "erc": {
+      "footprint_filter": 48
+    }
+  },
+  "native_sha256": {
+    "GR86_Rev1.kicad_pcb": "8eff61f63b81b9ec228186cf6de29cba36b18431b895f00bbd4d1613e512b1e8",
+    "GR86_Rev1.kicad_sch": "046e8112da80dcf8ea23da0ca929f49627d8a0d4e5de51d485f8236cdbd97a3f",
+    "Power_5V.kicad_sch": "87b3ddf4af985c2a7e5d43fed8c5b4e7a0afbdf5dfc607594fa21366980ff59c",
+    "Sensor_Supply.kicad_sch": "636babc00305f3738242011366a8c03d81cb32be949886fe507924519b1fb85b",
+    "Oil_Pressure.kicad_sch": "4d62744a98f0a3050ef15fd376c03e979a68753e23727a849dd42b81e405c822"
+  },
+  "archive_sha256": "f4468c1eb0cd171bbc640430d009f48fdfe2a41f6a2b10677c7ab391146ff409"
+}

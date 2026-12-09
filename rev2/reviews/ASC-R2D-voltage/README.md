@@ -1,5 +1,7 @@
 # ASC-R2D voltage review
 
+The later [routed PWR-E1 review](../ASC-R2D-power-eco/README.md) contains the main-rail fix, the sensor PCB and updated verification.
+
 **Hold the order.** The fitted sensor supply comes within 0.161 mV of the 4.90 V limit in the TPS63070 switching simulation. The proposed change clears the earlier sensitivity sweep. Its turn-on behavior and the separate main-supply failure keep it out of the fabrication package.
 
 ## Editable schematic

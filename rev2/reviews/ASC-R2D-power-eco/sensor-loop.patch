@@ -1,0 +1,43 @@
+--- a/feedback.py
++++ b/feedback.py
+@@ -16,11 +16,11 @@
+ import json
+ 
+ 
+-def stability(c0, c1, c2, ru, rs, lead, bulk, esr, kp, ki, w, bottom, top):
++def stability(c0, c1, c2, ru, rs, lead, bulk, esr, kp, ki, w, bottom, top, inductance):
+     """Lowest phase margin at a unity crossing in the continuous-time PI model."""
+     def gain(hz):
+         s = 2j * math.pi * hz
+-        yport = s * c2 + s * bulk / (1 + s * bulk * esr)
++        yport = s * c2 + s * bulk / (1 + s * bulk * (esr+s*inductance))
+         yef = s * c1 + yport / (1 + rs * yport)
+         yreg = s * c0 + yef / (1 + ru * yef)
+         compensation = (1 + s * top * lead) / (1 + s * (top*bottom/(top+bottom)) * lead)
+@@ -46,7 +46,7 @@
+ 
+ 
+ def run(job, banks, copper, port):
+-    name, frac, efuse, fn, zeta, edge, cf_nf, bulk_uf, esr = job
++    name, frac, efuse, fn, zeta, edge, cf_nf, bulk_uf, esr, loop_nh = job
+     sign = -1 if edge == "load" else 1
+     before, after = (0., .075) if sign == -1 else (.075, 0.)
+     trim = 12 if name == "fitted" else 14.3
+@@ -67,7 +67,7 @@
+ Clead raw fb {cf_nf}n IC=0
+ Eerror err 0 fb 0 {(top+bottom)/bottom}"""
+     if bulk_uf:
+-        reservoir = f"Rbulk rail bulk {esr}\nCbulk bulk 0 {bulk_uf}u IC={voltage-before*(ru+rs)}"
++        reservoir = f"Rbulk rail series {esr}\nLrail series bulk {loop_nh}n IC=0\nCbulk bulk 0 {bulk_uf}u IC={voltage-before*(ru+rs)}"
+     positive, negative = sense.split()
+     duration = "1m" if name == "fitted" else "5m"
+     circuit = f"""ASC-R2D output-referred loop, initial state at previous steady load
+@@ -100,7 +100,7 @@
+                                       text=True, stderr=subprocess.DEVNULL)
+     values = {k:float(v) for k,v in re.findall(r"^(low|high|last)\s*=\s*([-+0-9.eE]+)",out,re.M)}
+     settled = abs(values["last"] - (voltage-after*(ru+rs+port)))
+-    pm = stability(c0,c1,c2,ru,rs,cf_nf*1e-9,bulk_uf*1e-6,esr,kp,ki,w,bottom,top)
++    pm = stability(c0,c1,c2,ru,rs,cf_nf*1e-9,bulk_uf*1e-6,esr,kp,ki,w,bottom,top,loop_nh*1e-9)
+     return [*job,values["low"],values["high"],settled,round(pm,3),
+             values["low"]>=4.9 and values["high"]<=5.1]
+ 

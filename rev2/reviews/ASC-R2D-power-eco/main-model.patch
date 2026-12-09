@@ -1,0 +1,90 @@
+--- a/core_intervals.cpp
++++ b/core_intervals.cpp
+@@ -24,7 +24,7 @@
+ };
+ 
+ int main(int argc, char **argv) {
+-    if (argc != 20 && argc != 23 && argc != 29) return 2;
++    if (argc != 37) return 2;
+     auto arg = [&](int n) { return std::stod(argv[n]); };
+     const double source=arg(1), vref=arg(2), bank=arg(3), dt=arg(4)*1e-9;
+     const double rt=arg(5), rb=arg(6), ra=arg(7), ca=arg(8), cb=arg(9);
+@@ -36,13 +36,26 @@
+     const double extra_cap = argc >= 23 ? arg(20) : 0;
+     const double extra_esr = argc >= 23 ? arg(21) : 0;
+     const double feed_resistance = argc >= 23 ? arg(22) : 0;
+-    const double dcr = argc == 29 ? arg(23) : .09;
+-    const double diode = argc == 29 ? arg(24) : .65;
+-    const double switch_r = argc == 29 ? arg(25) : .25;
+-    const int bank_model = argc == 29 ? int(arg(26)) : 0;
++    const double dcr = argc >= 29 ? arg(23) : .09;
++    const double diode = argc >= 29 ? arg(24) : .65;
++    const double switch_r = argc >= 29 ? arg(25) : .25;
++    const int bank_model = argc >= 29 ? int(arg(26)) : 0;
+     const bool discharged = bank_model != 0;
+-    const double slew_s = argc == 29 ? arg(27) * 1e-6 : 0;
+-    const double ron_scale = argc == 29 ? arg(28) : 1;
++    const double slew_s = argc >= 29 ? arg(27) * 1e-6 : 0;
++    const double ron_scale = argc >= 29 ? arg(28) : 1;
++    // Pin 4 (cathode) on 5V_SOURCE, pin 5 (anode) on R122's upper terminal.
++    // Integrate the parallel shunt capacitor exactly in each linear region.
++    const double vz=arg(29), bypass=arg(30), rd=arg(31), cz=arg(32);
++    const double turn_delay=arg(33)*1e-6, knee_current=arg(34);
++    const double open_g=1/rt+1/bypass, closed_g=open_g+1/rd;
++    const double open_fraction=-std::expm1(-dt*open_g/cz);
++    const double closed_fraction=-std::expm1(-dt*closed_g/cz);
++    double shunt_v=0, knee_time=-1, start_peak=0, min_iz=1, max_iz=0;
++    const double arg_soft_start=arg(35)*1e-3;
++    double all_peak_current=0;
++    const double reservoir_l=arg(36)*1e-9;
++    const double rl_fraction=-std::expm1(-dt*extra_esr/reservoir_l);
++    double reservoir_i=0;
+     double extra_voltage = 0;
+     std::array<Interval,3> intervals;
+     double out=0, vin=0, il=0, vca=0, vcb=0, gps=0, aux=0, bulk=0;
+@@ -51,7 +64,7 @@
+         double t=tick*dt, drive=source*std::min(1.,t/.001);
+         if (start<0 && vin>=1.5*(1.+100./26.1)) start=t;
+         if (vin<1.4*(1.+100./26.1)) {start=-1; on_until=t;}
+-        double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/.00475);
++        double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/(arg_soft_start));
+         double fb=out+vca-vcb;
+         if (start>=0 && fb<ref && t>=std::max(on_until,off_until)) {
+             double ton=ron*ron_scale/(2.5e9*vin);
+@@ -86,12 +99,26 @@
+         if (excitation>0) { iaux=(out-aux)/.10; aux+=dt*iaux/excitation; }
+         double extra_current = 0;
+         if (extra_cap > 0) {
+-            extra_current=(out-extra_voltage)/extra_esr;
++            reservoir_i+=rl_fraction*((out-extra_voltage)/extra_esr-reservoir_i);
++            extra_current=reservoir_i;
+             extra_voltage+=dt*extra_current/extra_cap;
+         }
+-        out+=dt*(il-load-igps-ibulk-iaux-extra_current)/cout;
++        const double drive_z=(out-fb)/rt;
++        const double open_eq=drive_z/open_g;
++        if (knee_time<0 && shunt_v>=vz) knee_time=t;
++        // A deliberately delayed knee and leakage bracket startup sensitivity.
++        const bool regulating=knee_time>=0 && t>=knee_time+turn_delay &&
++                              shunt_v>=vz && drive_z-open_g*vz>=knee_current;
++        const double eq=regulating ? (drive_z+vz/rd)/closed_g : open_eq;
++        shunt_v+=(eq-shunt_v)*(regulating ? closed_fraction : open_fraction);
++        const double upper=(out-fb-shunt_v)/rt;
++        const double iz=regulating ? (shunt_v-vz)/rd : 0;
++        if (t>=.006) { min_iz=std::min(min_iz,iz); max_iz=std::max(max_iz,iz); }
++        out+=dt*(il-load-igps-ibulk-iaux-extra_current-upper)/cout;
++        if (t<.006) start_peak=std::max(start_peak,out);
+         il=std::max(0.,il+dt*(sw-out-dcr*il)/coil);
+-        double iq=(fb-out)/rt+fb/rb;
++        all_peak_current=std::max(all_peak_current,il);
++        double iq=fb/rb-upper;
+         if (feed_resistance>0) iq+=(fb-vin)/feed_resistance;
+         vca+=dt*((sw-out-vca)/ra-iq)/ca;
+         vcb+=dt*iq/cb;
+@@ -100,5 +127,5 @@
+     }
+     std::cout<<std::setprecision(12);
+     for (auto &a:intervals)
+-        std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<'\n';
++        std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<' '<<start_peak<<' '<<min_iz<<' '<<max_iz<<' '<<all_peak_current<<'\n';
+ }
