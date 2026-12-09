@@ -1,0 +1,51 @@
+--- a/pcb_assure/native.py
++++ b/pcb_assure/native.py
+@@ -145,7 +145,7 @@
+     return {'status':'FAIL' if any(v['severity'] in {'error','warning'} for v in items) else 'BLOCKED' if items else 'PASS',
+             'count':len(items),'items':items}
+ 
+-def crosscheck(inventory: dict, netlist: Path) -> dict:
++def crosscheck(inventory: dict, netlist: Path, physical_pads=None) -> dict:
+     try:root=ET.parse(netlist).getroot()
+     except ET.ParseError as exc:raise AssuranceError('invalid native XML netlist') from exc
+     actual={}
+@@ -161,8 +161,18 @@
+             actual[ref]['pads'][pin]=name
+     expected={r:{'value':c['value'],'footprint':c['footprint'], 'pads':{p:n for p,n in c['pads'].items()}}
+               for r,c in inventory['components'].items() if not c.get('mechanical_only', False)}
++    if physical_pads is not None:
++        if physical_pads.get('status') != 'PASS':
++            return {'status':'FAIL','physical_pads':physical_pads,'expected':expected,'actual':actual}
++        for ref in physical_pads['blank_features']:
++            if ref in expected:
++                expected[ref]['pads'].pop('', None)
++        for c in root.findall('./components/comp'):
++            ref=c.attrib['ref']
++            if inventory['components'].get(ref,{}).get('mpn') != c.findtext("fields/field[@name='MPN']"):
++                return {'status':'FAIL','mismatched_mpn':ref,'expected':expected,'actual':actual}
+     mechanical = [r for r,c in inventory['components'].items() if c.get('mechanical_only', False)]
+-    return {'status':'PASS' if expected==actual and actual else 'FAIL','expected':expected,'actual':actual,
++    return {'status':'PASS' if expected==actual and actual else 'FAIL','expected':expected,'actual':actual,'physical_pads':physical_pads,
+             'board_only_mechanical_references': mechanical,
+             'mechanical_scope': 'Explicit board_only footprints with only unconnected NPTH pads remain in inventory and mechanical coverage; omitted only from electrical netlist comparison.',
+             'library_pins':[dict(p.attrib) for p in root.findall('./libparts/libpart/pins/pin')]}
+@@ -230,7 +240,18 @@
+         result['parity']={'status':'FAIL' if load(out/'drc.json')['schematic_parity'] else 'PASS','enabled':True}
+         p=command(['sch','export','netlist','--format','kicadxml','-o',str((out/'netlist.xml').resolve()),str(sch.resolve())])
+         if p.returncode:raise AssuranceError('netlist export failed')
+-        result['netlist_crosscheck']=crosscheck(result['inventory'],out/'netlist.xml')
++        # This revision-local board contract is installed with the adapter, outside submitted inputs.
++        import json
++        helper = Path(os.environ['PCB_ASSURE_PHYSICAL_HELPER']).resolve(strict=True)
++        python = Path(os.environ['PCB_ASSURE_KICAD_PYTHON']).resolve(strict=True)
++        process=subprocess.run([str(python),str(helper),str(pcb),str(out/'netlist.xml')],
++                               capture_output=True,text=True,timeout=90)
++        if process.returncode:
++            pads={'status':'FAIL','error':process.stderr.splitlines()[-1] if process.stderr else 'physical pad audit failed'}
++        else:
++            pads=json.loads(process.stdout)
++            pads['status']='PASS'
++        result['netlist_crosscheck']=crosscheck(result['inventory'],out/'netlist.xml',pads)
+         states=[result[k]['status'] for k in ('erc','drc','parity','netlist_crosscheck')]
+         result['status']='FAIL' if 'FAIL' in states else 'PASS' if all(s=='PASS' for s in states) else 'BLOCKED'
+         result['ignored_checks']={kind:load(out/f'{kind}.json')['ignored_checks'] for kind in ('erc','drc')}

@@ -1,0 +1,15 @@
+{
+  "scope": "Host flash-memory tests using the issued images. Physical station demonstration pending.",
+  "cases": {
+    "blank_factory_write": true,
+    "app0_field_NVS_preserved": true,
+    "app1_selected_from_valid_OTA_record": true,
+    "used_board_full_flash_refused": "Factory full image would erase previously used flash",
+    "changed_partition_refused": "Field update requires the matching on-device partition table",
+    "bad_OTA_CRC_refused": "OTA selector CRC mismatch",
+    "wrong_application_digest_refused": "Wrong issued bin digest"
+  },
+  "nvs_start": 36864,
+  "nvs_size": 20480,
+  "nvs_sha256_before_and_after": "91e603431e8b13844d03df02669fc2d4ade4f6fd18d07a682eefca92b203f911"
+}

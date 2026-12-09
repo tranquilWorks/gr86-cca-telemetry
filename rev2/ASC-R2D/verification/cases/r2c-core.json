@@ -1,1 +1,1 @@
-{"screen": "active 6\u20139 ms", "required": 8, "passed": 3, "min_V": 4.82909833684, "max_V": 5.14755944533, "tested_intervals": 192, "csv_sha256": "ea55d7375265c16e51a1458ecc588e17a5fc717a9ba38da3ffbf16b9ef9e3ce8"}
+{"screen": "load, settled, unload 6\u20139 ms; controlled discharged-bank cases through 130 ms", "required": 8, "passed": 3, "min_V": 4.82909833684, "max_V": 5.14755944533, "tested_intervals": 192, "normal_sensitivity_failures": 46, "csv_sha256": "ca23ba402c89258d3e0cff0a05a1575d06fdd8bebf9507aabd7df35ba1cf4333"}

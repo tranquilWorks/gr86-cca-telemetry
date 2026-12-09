@@ -1,0 +1,213 @@
+{
+  "ltc4367_rectified_to_ground_V": {
+    "uv_fall": [
+      6.876658097013128,
+      7.193370985831776
+    ],
+    "uv_rise": [
+      7.156229055048377,
+      7.646449302463203
+    ],
+    "ov_rise": [
+      16.317111929796155,
+      17.05849194672914
+    ],
+    "ov_fall": [
+      15.25618713633935,
+      16.386679940178244
+    ]
+  },
+  "tps26600_IN_to_RTN_V": {
+    "uv_rise": [
+      7.297872862312795,
+      7.735985526312602
+    ],
+    "uv_fall": [
+      6.706360646349207,
+      7.105972595560983
+    ],
+    "ov_rise": [
+      17.954430406408886,
+      19.102831957488988
+    ],
+    "ov_fall": [
+      16.648060006360055,
+      17.545667406973557
+    ]
+  },
+  "return_cases": [
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "discharged",
+      "upstream_margin_V": 1.8535506975367966,
+      "efuse_margin_V": 1.5026481409308143,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "running",
+      "upstream_margin_V": 1.8535506975367966,
+      "efuse_margin_V": 1.5026481409308143,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "discharged",
+      "upstream_margin_V": 1.4035506975367973,
+      "efuse_margin_V": 1.052648140930815,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "running",
+      "upstream_margin_V": 1.4035506975367973,
+      "efuse_margin_V": 1.052648140930815,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "discharged",
+      "upstream_margin_V": 0.9035506975367973,
+      "efuse_margin_V": 0.552648140930815,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 9.5,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "running",
+      "upstream_margin_V": 0.9035506975367973,
+      "efuse_margin_V": 0.552648140930815,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "discharged",
+      "upstream_margin_V": 1.7561871363393493,
+      "efuse_margin_V": 3.148060006360055,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "running",
+      "upstream_margin_V": 1.7561871363393493,
+      "efuse_margin_V": 3.148060006360055,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "discharged",
+      "upstream_margin_V": 2.2061871363393486,
+      "efuse_margin_V": 3.598060006360054,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "running",
+      "upstream_margin_V": 2.2061871363393486,
+      "efuse_margin_V": 3.598060006360054,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "discharged",
+      "upstream_margin_V": 2.7061871363393486,
+      "efuse_margin_V": 4.098060006360054,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 13.5,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "running",
+      "upstream_margin_V": 2.7061871363393486,
+      "efuse_margin_V": 4.098060006360054,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "discharged",
+      "upstream_margin_V": -0.7438128636606507,
+      "efuse_margin_V": 0.6480600063600548,
+      "static_return_pass": false
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.0,
+      "initial": "running",
+      "upstream_margin_V": -0.7438128636606507,
+      "efuse_margin_V": 0.6480600063600548,
+      "static_return_pass": false
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "discharged",
+      "upstream_margin_V": -0.2938128636606514,
+      "efuse_margin_V": 1.098060006360054,
+      "static_return_pass": false
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.45,
+      "initial": "running",
+      "upstream_margin_V": -0.2938128636606514,
+      "efuse_margin_V": 1.098060006360054,
+      "static_return_pass": false
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "discharged",
+      "upstream_margin_V": 0.2061871363393486,
+      "efuse_margin_V": 1.598060006360054,
+      "static_return_pass": true
+    },
+    {
+      "main_V": 16.0,
+      "diode_drop_sensitivity_V": 0.95,
+      "initial": "running",
+      "upstream_margin_V": 0.2061871363393486,
+      "efuse_margin_V": 1.598060006360054,
+      "static_return_pass": true
+    }
+  ],
+  "static_coordination_margin_V": 0.8959384596797442,
+  "fuses": {
+    "F101": {
+      "mpn": "0885001.DR",
+      "modeled_load_A": 0.4865012607536142,
+      "rated_A": 1.0,
+      "limit_25C_A": 0.75,
+      "limit_85C_A": 0.71,
+      "hot_margin_A": 0.22349873924638575
+    },
+    "F1101": {
+      "mpn": "0885001.DR",
+      "modeled_load_A": 0.7290553214967449,
+      "rated_A": 1.0,
+      "limit_25C_A": 0.75,
+      "limit_85C_A": 0.71,
+      "hot_margin_A": -0.019055321496744937
+    }
+  },
+  "divider_mpns": {
+    "R1121": "RT1206BRD07549KL",
+    "R1122": "TNPW060324K3BEEA",
+    "R1123": "RT0603BRD0714K7L",
+    "R1131": "PTFR0603B3K01N9",
+    "R1101": "RT0805BRD07130KL",
+    "R1102": "RT0603BRD0714K7L",
+    "R1103": "TNPW060310K0BEEA"
+  },
+  "gated_scope": "Static threshold, separate local references and assumed diode/copper bounds. Initial-state rows share a DC end point. Actual temperatures, startup load, delay, overshoot, FET SOA, repeated fuse pulses and screen limits require correlation."
+}

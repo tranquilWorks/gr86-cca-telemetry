@@ -1,0 +1,11 @@
+{
+  "screen": "load, settled, unload 6\u20139 ms; controlled discharged-bank cases through 130 ms",
+  "required": 8,
+  "passed": 8,
+  "min_V": 4.90856061479,
+  "max_V": 5.08752783147,
+  "tested_intervals": 3300,
+  "normal_sensitivity_failures": 0,
+  "csv_sha256": "a8bc84a43626858900f4c59ad2448541a3e890c6c2550882afab9d4836a2f0c4",
+  "normal_design_pass": true
+}

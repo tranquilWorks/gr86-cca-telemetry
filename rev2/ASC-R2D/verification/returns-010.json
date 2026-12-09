@@ -1,0 +1,49 @@
+{
+  "pitch_mm": 0.1,
+  "window_mm": [
+    21.0,
+    -84.0,
+    72.0,
+    -62.0
+  ],
+  "reference": "C1404.2, output capacitor return",
+  "finish_min_um": [
+    60,
+    30,
+    30,
+    60
+  ],
+  "plating_um": 20,
+  "board_depth_mm": 1.67,
+  "ports": {
+    "J701": {
+      "ohm_at_100C": 0.0010547070114796358,
+      "residual_A": 9.851629457298442e-09,
+      "iterations": 4918
+    },
+    "J702": {
+      "ohm_at_100C": 0.0010170163510240069,
+      "residual_A": 9.935011725312324e-09,
+      "iterations": 4851
+    },
+    "J703": {
+      "ohm_at_100C": 0.0011368626020017182,
+      "residual_A": 9.979318662500535e-09,
+      "iterations": 4892
+    },
+    "J704": {
+      "ohm_at_100C": 0.001324926128860466,
+      "residual_A": 9.99559989183213e-09,
+      "iterations": 4799
+    }
+  },
+  "film_sha256": {
+    "GR86_Rev1-PTH.drl": "0f166bc5ec1afb1eb593f30974fda9f7f9e20b10b9ed0f61e564f73f310986f8",
+    "GR86_Rev1-NPTH.drl": "981a47a326cfa5312f57301946786f1fec3244663d605200840cec47586ac000",
+    "GR86_Rev1-F_Cu.gtl": "8182637f96c7786970299db145c3e1f0cb78c2425d968dd6a8b1dc58ecff17c3",
+    "GR86_Rev1-In1_Cu.g1": "1f984ae085a4b0172b2cbe671259224729bf1daf2367afd14be2dc5b3fed3ffc",
+    "GR86_Rev1-In2_Cu.g2": "f1c991b113ae85c7ed8be36929b934affcdb9aa4d4f0902f515ffc4739e825ff",
+    "GR86_Rev1-B_Cu.gbl": "c75b978de3f668f43dc45c7f4b771e60fb0cc3223b800f5adcbc6a6f670d2465"
+  },
+  "scope": "Sampled local sheet conductance with native GND barrels only. Conductive paths outside the crop, contact/solder resistance, harness return, self-heating and nonuniform etch require measurement. Mesh resolution is a sensitivity, not a supplier guarantee."
+}

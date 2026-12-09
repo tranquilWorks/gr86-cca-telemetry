@@ -1,0 +1,458 @@
+{
+  "R2C": {
+    "status": "PASS",
+    "crosscheck": "PASS",
+    "pads": {
+      "blank_features": {
+        "D402": {
+          "aperture": 2
+        },
+        "F1": {
+          "mounting_hole": 2
+        },
+        "F101": {
+          "aperture": 8
+        },
+        "F1101": {
+          "aperture": 8
+        },
+        "J1201": {
+          "mounting_hole": 2
+        },
+        "J201": {
+          "mounting_hole": 3
+        },
+        "J401": {
+          "aperture": 3
+        },
+        "J701": {
+          "mounting_hole": 1
+        },
+        "J702": {
+          "mounting_hole": 1
+        },
+        "J703": {
+          "mounting_hole": 1
+        },
+        "J704": {
+          "mounting_hole": 1
+        },
+        "J705": {
+          "mounting_hole": 1
+        },
+        "J706": {
+          "mounting_hole": 2
+        },
+        "MH1401": {
+          "mounting_hole": 1
+        },
+        "MH1402": {
+          "mounting_hole": 1
+        },
+        "MH901": {
+          "mounting_hole": 1
+        },
+        "MH902": {
+          "mounting_hole": 1
+        },
+        "MH903": {
+          "mounting_hole": 1
+        },
+        "MH904": {
+          "mounting_hole": 1
+        },
+        "U1101": {
+          "aperture": 5
+        },
+        "U121": {
+          "aperture": 5
+        },
+        "U1401": {
+          "aperture": 10
+        },
+        "U151": {
+          "aperture": 3
+        },
+        "U152": {
+          "aperture": 2
+        },
+        "U153": {
+          "aperture": 2
+        },
+        "U201": {
+          "aperture": 9
+        },
+        "U401": {
+          "mounting_hole": 1
+        },
+        "U501": {
+          "aperture": 5
+        }
+      },
+      "board_only": [
+        "MH1401",
+        "MH1402",
+        "MH901",
+        "MH902",
+        "MH903",
+        "MH904"
+      ],
+      "board_sha256": "e7d921a489f1115c9654a27214adc83744210deaf84f8701c2bb3a3bf3c66601",
+      "electrical_terminals": 1088,
+      "physical_numbered_pads": 1105,
+      "xml_components": 389,
+      "xml_sha256": "03f54cfcbdf38bd96a5cc72a28be43ff9ef05d4287f533c55cfbe31202bdf5c9",
+      "status": "PASS"
+    },
+    "native_sha256": "520fff32e166639d4acc0b42b962b74f110fa1a9025dd004d08f4911f5d039f6",
+    "derivative_sha256": "e7d921a489f1115c9654a27214adc83744210deaf84f8701c2bb3a3bf3c66601",
+    "patched_adapter_sha256": "b12f7f3ac4310f51b4ede14d8d908339576d530e32bb25b2b095b5b777a935bd",
+    "erc": "PASS",
+    "drc": "PASS",
+    "parity": {
+      "status": "PASS",
+      "enabled": true
+    },
+    "blocker": null,
+    "error": null,
+    "commands": [
+      {
+        "name": "kicad-cli",
+        "args": [
+          "--version"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "erc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "pcb",
+          "drc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "export"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "R2D": {
+    "status": "PASS",
+    "crosscheck": "PASS",
+    "pads": {
+      "blank_features": {
+        "D402": {
+          "aperture": 2
+        },
+        "F1": {
+          "mounting_hole": 2
+        },
+        "F101": {
+          "aperture": 8
+        },
+        "F1101": {
+          "aperture": 8
+        },
+        "J1201": {
+          "mounting_hole": 2
+        },
+        "J201": {
+          "mounting_hole": 3
+        },
+        "J401": {
+          "aperture": 3
+        },
+        "J701": {
+          "mounting_hole": 1
+        },
+        "J702": {
+          "mounting_hole": 1
+        },
+        "J703": {
+          "mounting_hole": 1
+        },
+        "J704": {
+          "mounting_hole": 1
+        },
+        "J705": {
+          "mounting_hole": 1
+        },
+        "J706": {
+          "mounting_hole": 2
+        },
+        "MH1401": {
+          "mounting_hole": 1
+        },
+        "MH1402": {
+          "mounting_hole": 1
+        },
+        "MH901": {
+          "mounting_hole": 1
+        },
+        "MH902": {
+          "mounting_hole": 1
+        },
+        "MH903": {
+          "mounting_hole": 1
+        },
+        "MH904": {
+          "mounting_hole": 1
+        },
+        "U1101": {
+          "aperture": 5
+        },
+        "U121": {
+          "aperture": 5
+        },
+        "U1401": {
+          "aperture": 10
+        },
+        "U151": {
+          "aperture": 3
+        },
+        "U152": {
+          "aperture": 2
+        },
+        "U153": {
+          "aperture": 2
+        },
+        "U201": {
+          "aperture": 9
+        },
+        "U401": {
+          "mounting_hole": 1
+        },
+        "U501": {
+          "aperture": 5
+        }
+      },
+      "board_only": [
+        "MH1401",
+        "MH1402",
+        "MH901",
+        "MH902",
+        "MH903",
+        "MH904"
+      ],
+      "board_sha256": "027b34f4a2ab57ffddad38facd30888d3e0c86ae481755b36784566b0348318e",
+      "electrical_terminals": 1088,
+      "physical_numbered_pads": 1105,
+      "xml_components": 389,
+      "xml_sha256": "2ff1dd128a4523e7c3429654e5e04b748698cf3ee928a78ba71a0715fd882d4f",
+      "status": "PASS"
+    },
+    "native_sha256": "411e0a8c3695b716c47006e66b2029560464fea381731056b8a35cc90b30f3f4",
+    "derivative_sha256": "027b34f4a2ab57ffddad38facd30888d3e0c86ae481755b36784566b0348318e",
+    "patched_adapter_sha256": "b12f7f3ac4310f51b4ede14d8d908339576d530e32bb25b2b095b5b777a935bd",
+    "erc": "PASS",
+    "drc": "PASS",
+    "parity": {
+      "status": "PASS",
+      "enabled": true
+    },
+    "blocker": null,
+    "error": null,
+    "commands": [
+      {
+        "name": "kicad-cli",
+        "args": [
+          "--version"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "erc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "pcb",
+          "drc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "export"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "ring": {
+    "status": "FAIL",
+    "crosscheck": "FAIL",
+    "pads": {
+      "status": "FAIL",
+      "error": "ValueError: F1 has copper or a missing drill on an unnumbered mounting hole"
+    },
+    "native_sha256": "411e0a8c3695b716c47006e66b2029560464fea381731056b8a35cc90b30f3f4",
+    "derivative_sha256": "d152527bb1d2dcd00cf480448910ef9d3114b2179a2093f8bc2e2a6476b62755",
+    "patched_adapter_sha256": "b12f7f3ac4310f51b4ede14d8d908339576d530e32bb25b2b095b5b777a935bd",
+    "erc": "PASS",
+    "drc": "FAIL",
+    "parity": {
+      "status": "PASS",
+      "enabled": true
+    },
+    "blocker": null,
+    "error": null,
+    "commands": [
+      {
+        "name": "kicad-cli",
+        "args": [
+          "--version"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "erc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "pcb",
+          "drc"
+        ],
+        "exit": 5
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "export"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "swap": {
+    "status": "FAIL",
+    "crosscheck": "FAIL",
+    "pads": {
+      "status": "FAIL",
+      "error": "ValueError: C1003.1 expected +3V3, found GND"
+    },
+    "native_sha256": "411e0a8c3695b716c47006e66b2029560464fea381731056b8a35cc90b30f3f4",
+    "derivative_sha256": "f65b2ed2491b2842ed1412ec23890e836a42bca5d1ece1c346ea387b093fec2c",
+    "patched_adapter_sha256": "b12f7f3ac4310f51b4ede14d8d908339576d530e32bb25b2b095b5b777a935bd",
+    "erc": "PASS",
+    "drc": "FAIL",
+    "parity": {
+      "status": "FAIL",
+      "enabled": true
+    },
+    "blocker": null,
+    "error": null,
+    "commands": [
+      {
+        "name": "kicad-cli",
+        "args": [
+          "--version"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "erc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "pcb",
+          "drc"
+        ],
+        "exit": 5
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "export"
+        ],
+        "exit": 0
+      }
+    ]
+  },
+  "repeat": {
+    "status": "FAIL",
+    "crosscheck": "FAIL",
+    "pads": {
+      "status": "FAIL",
+      "error": "ValueError: U1401.7 expected SENSOR_REG, found GND"
+    },
+    "native_sha256": "411e0a8c3695b716c47006e66b2029560464fea381731056b8a35cc90b30f3f4",
+    "derivative_sha256": "401611bbf851a3b30f6defe92ef62654423bfbba85c9907ead53250aaa67695e",
+    "patched_adapter_sha256": "b12f7f3ac4310f51b4ede14d8d908339576d530e32bb25b2b095b5b777a935bd",
+    "erc": "PASS",
+    "drc": "FAIL",
+    "parity": {
+      "status": "FAIL",
+      "enabled": true
+    },
+    "blocker": null,
+    "error": null,
+    "commands": [
+      {
+        "name": "kicad-cli",
+        "args": [
+          "--version"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "erc"
+        ],
+        "exit": 0
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "pcb",
+          "drc"
+        ],
+        "exit": 5
+      },
+      {
+        "name": "kicad-cli",
+        "args": [
+          "sch",
+          "export"
+        ],
+        "exit": 0
+      }
+    ]
+  }
+}
