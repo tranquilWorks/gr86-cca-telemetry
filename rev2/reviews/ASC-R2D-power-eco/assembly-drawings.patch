@@ -1,0 +1,45 @@
+--- a/rev2/ASC-R2D/tools/assembly_views.py
++++ b/rev2/ASC-R2D/tools/assembly_views.py
+@@ -34,5 +34,5 @@
+ ylo = min(y for x,y in edge)
+ doc = pdf.open()
+-focus = ["U201","J801","J1201","U1101","Q1103","U1103","U1401","L1401","U601","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
++focus = ["U122","C131","C507","U201","J801","J1201","U1101","Q1103","U1103","U1401","L1401","U601","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
+ for side in ("Top","Bottom"):
+     flip = -1 if side=="Bottom" else 1
+@@ -40,5 +40,5 @@
+         return (42 + (x-xlo if flip==1 else xhi-x)*4.25, 100+(y-ylo)*4.25)
+     page = doc.new_page(width=612,height=792)
+-    page.insert_text((42,48),f"ASC-R2D   {side} assembly",fontsize=21)
++    page.insert_text((42,48),f"R2D PWR-E1   {side} assembly",fontsize=21)
+     page.insert_text((42,69),"Looking at the fitted side. Blue outlines mark the components detailed below.",fontsize=9)
+     draw(page,edge,transform,(.20,.24,.29),(.97,.97,.97))
+@@ -59,5 +59,5 @@
+     for i,ref in enumerate(detail):
+         d=datums[ref]
+-        page.insert_text((42,596+i*11),f"{ref:<8} {d['contact']:>2}  {d['contact_net']:<23} native {float(d['native_degrees']):>7.1f} deg",fontname="cour",fontsize=8)
++        page.insert_text((42+(i//13)*262,596+(i%13)*11),f"{ref:<8} {d['contact']:>2}  {d['contact_net']:<23} native {float(d['native_degrees']):>7.1f} deg",fontname="cour",fontsize=8)
+     page.insert_text((42,760),"Placement CSV uses top-view coordinates on both sides. Confirm feeder rotation in the supplier preview.",fontsize=8)
+ if not set(focus) <= set(datums):
+--- a/rev2/ASC-R2D/tools/fit_sheet.py
++++ b/rev2/ASC-R2D/tools/fit_sheet.py
+@@ -31,5 +31,5 @@
+     stream.append('0 G 0.7 w')
+     path([tuple(v/1e6 for v in loop.CPoint(i)) for i in range(loop.PointCount())], True)
+-    text(60, 738, 'GR86 Rev2 ASC-R2D  /  Enclosure fit', 19)
++    text(60, 738, 'GR86 Rev2 R2D PWR-E1  /  Enclosure fit', 19)
+     text(60, 715, 'Top view. Print on US Letter at 100% or Actual Size. Measure the scale bar first.')
+     text(60, 700, 'Solid line is Edge.Cuts. Dashed boxes are projected component courtyards.')
+@@ -37,5 +37,5 @@
+     labels = {'F1': 'MAIN', 'J706': 'FLEX', 'J705': 'DISPLAY', 'J701': 'A1',
+               'J702': 'A2', 'J703': 'A3', 'J704': 'A4', 'J1201': 'USB', 'J801': 'SD',
+-              'Q1103': 'Q1103'}
++              'Q1103': 'Q1103', 'C131': 'C131', 'C507': 'C507'}
+     for ref, label in labels.items():
+         fp = board.FindFootprintByReference(ref)
+@@ -59,4 +59,5 @@
+     text(60, 285, 'Mounting holes are plotted at the six native drill centers. All six are nominal 4.4 mm NPTH.')
+     text(60, 265, 'Check the left extension with MAIN and FLEX mated and latched. Check USB and card withdrawal.')
++    text(60, 217, 'C131/C507 rear polymer cans: 5.9 mm nominal height. Check each 7 x 7 x 6.7 mm envelope.')
+     text(60, 244, 'Q1103 is on the rear face. Include its body, insulation clearance and shell standoffs.')
+     x = 60

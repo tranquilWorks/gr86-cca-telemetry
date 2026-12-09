@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "nets": [
+      "EXC_L1",
+      "EXC_L2"
+    ],
+    "layer": "F.Cu",
+    "min_width_mm": 0.32,
+    "max_length_mm_per_net": 5.0,
+    "max_vias": 0
+  },
+  "measured": {
+    "EXC_L1": {
+      "min_width_mm": 0.32,
+      "total_length_mm": 4.128736997332838,
+      "vias": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "segments": 3
+    },
+    "EXC_L2": {
+      "min_width_mm": 0.32,
+      "total_length_mm": 4.128736290225571,
+      "vias": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "segments": 3
+    }
+  }
+}

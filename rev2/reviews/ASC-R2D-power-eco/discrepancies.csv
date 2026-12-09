@@ -59,10 +59,10 @@ RUNTIME-PINS-F1101,PINS-F1101,OPEN,Schematic and PCB agree; independent part rev
 RUNTIME-PINS-R1101,PINS-R1101,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1101,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-R1102,PINS-R1102,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1102,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-R1121,PINS-R1121,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1121,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-SWITCH-WIDTH,SWITCH-WIDTH,OPEN,Configured DRC passes; switch geometry signoff open,native-checks.json,Approve the switch trace-width criterion.
-RUNTIME-R2D-PCBA,R2D-PCBA,OPEN,Native placement cross-check done; assembly approval open,as-routed-pins.csv,"Review rotations, polarity, rear retention and factory population against the final preview."
+RUNTIME-SWITCH-WIDTH,SWITCH-WIDTH,OPEN,"Width, length, layer and via limits measured; criterion approval open",switch-routing.json,Approve the compact switch-routing criterion.
+RUNTIME-R2D-PCBA,R2D-PCBA,OPEN,Native placement cross-check done; assembly approval open,assembly-preview.csv and RFQ/placement-datums.csv,"Review rotations, polarity, rear retention and factory population against the final preview."
 RUNTIME-R2D-JLC,R2D-JLC,OPEN,Supplier acceptance open,issued assembly-order.md,Obtain written process and exact material acceptance for the final build files.
-RUNTIME-R2D-Z1-UNUSED,R2D-Z1-UNUSED,OPEN,Independent unused-pad disposition open,issued physical-pads.json,Approve the declared unused physical pad classification.
+RUNTIME-R2D-Z1-UNUSED,R2D-Z1-UNUSED,OPEN,Makera Z1 milling outside the JLC plated-board process; scope approval open,issued production/assembly-order.md and cam-connectivity.json,Record owner concurrence that the Z1 milled-board process is outside this four-layer plated build.
 RUNTIME-COVERAGE-U1401,COVERAGE-U1401,OPEN,Native footprint inventoried; independent coverage approval open,as-routed-pins.csv row U1401,Approve the applicable per-instance check set and repeat the formal assessment.
 RUNTIME-COVERAGE-L1401,COVERAGE-L1401,OPEN,Native footprint inventoried; independent coverage approval open,as-routed-pins.csv row L1401,Approve the applicable per-instance check set and repeat the formal assessment.
 RUNTIME-COVERAGE-U601,COVERAGE-U601,OPEN,Native footprint inventoried; independent coverage approval open,as-routed-pins.csv row U601,Approve the applicable per-instance check set and repeat the formal assessment.

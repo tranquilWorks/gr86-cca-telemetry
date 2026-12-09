@@ -43,14 +43,22 @@ def run_case(case):
     name=f"{args.kind}-{line}-{sign}-{r:g}-{l:g}-{args.dt:g}-{args.method}"
     path=args.work/name;path.mkdir(parents=True,exist_ok=True)
     deck,measures=circuit(args.kind,line,sign,r,l,args.dt,args.method,doc,power)
-    (path/"board.cir").write_text(deck)
-    (path/".spiceinit").write_text("set ngbehavior=ps\n")
-    shutil.copy(args.model,path/"vendor.lib")
-    status=subprocess.run([os.environ.get("NGSPICE","ngspice"),"-b","-o","board.log","board.cir"],cwd=path,stdout=subprocess.DEVNULL)
+    deck_file=path/"board.cir"
+    if args.collect_only:
+        if deck_file.read_text()!=deck:
+            raise ValueError(f"Archived circuit differs from input at {path}")
+        returncode=0
+    else:
+        deck_file.write_text(deck)
+        (path/".spiceinit").write_text("set ngbehavior=ps\n")
+        shutil.copy(args.model,path/"vendor.lib")
+        status=subprocess.run([os.environ.get("NGSPICE","ngspice"),"-b","-o","board.log","board.cir"],cwd=path,stdout=subprocess.DEVNULL)
+        returncode=status.returncode
     log=(path/"board.log").read_text(errors="replace")
     values={k:float(v) for k,v in re.findall(r"^([a-z]+)\s*=\s*([-+0-9.eE]+)",log,re.M) if k in measures}
-    complete=status.returncode==0 and set(values)==set(measures) and "aborted" not in log.lower()
-    row=dict(case=name,input_V=line,sign=sign,series_ohm=r,loop_nH=l,max_step_ns=args.dt,method=args.method,completed=complete,**values)
+    complete=returncode==0 and set(values)==set(measures) and "aborted" not in log.lower() and "Total analysis time" in log
+    row=dict(case=name,input_V=line,sign=sign,series_ohm=r,loop_nH=l,max_step_ns=args.dt,method=args.method,converged=complete)
+    row.update(values)
     if complete and args.kind=="warm":
         lo=min(values[k] for k in ("prelow","applylow","releaselow"));hi=max(values[k] for k in ("prehigh","applyhigh","releasehigh"))
         row.update(min_V=lo,max_V=hi,result="PASS" if lo>=4.90 and hi<=5.10 else "FAIL")
@@ -66,6 +74,7 @@ if __name__=="__main__":
     p.add_argument("--dt",type=float,default=5)
     p.add_argument("--method",choices=("gear","trap"),default="trap")
     p.add_argument("--case",nargs=4,type=float,metavar=("VIN","SIGN","R","L_NH"))
+    p.add_argument("--collect-only",action="store_true",help="Check saved decks against the inputs and reduce their existing simulator logs.")
     args=p.parse_args()
     if hashlib.sha256(args.model.read_bytes()).hexdigest()!=switching.MODEL_SHA256:raise ValueError("Unexpected TI model")
     doc=ElementTree.parse(args.fitted_xml)

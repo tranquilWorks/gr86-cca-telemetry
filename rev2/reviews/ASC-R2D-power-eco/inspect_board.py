@@ -44,6 +44,20 @@ def save(name,rows):
     with (args.out/name).open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n");w.writeheader();w.writerows(rows)
 save("as-routed-pins.csv",footprints)
+criteria=json.loads((ISSUED/"verification/criteria/changed-circuits.json").read_text())
+routing=criteria["routing"]
+routes={}
+for name in routing["nets"]:
+    tracks=[t for t in pcb.GetTracks() if t.GetNetname()==name]
+    vias=sum(t.GetClass()=="PCB_VIA" for t in tracks)
+    segments=[t for t in tracks if t.GetClass()!="PCB_VIA"]
+    width=min(pcbnew.ToMM(t.GetWidth()) for t in segments)
+    length=sum(pcbnew.ToMM(t.GetLength()) for t in segments)
+    layers=sorted({pcb.GetLayerName(t.GetLayer()) for t in segments})
+    if width<routing["min_width_mm"] or length>routing["max_length_mm_per_net"] or vias>routing["max_vias"] or layers!=[routing["layer"]]:
+        raise ValueError("Switch routing outside issued limits on "+name)
+    routes[name]=dict(min_width_mm=width,total_length_mm=length,vias=vias,layers=layers,segments=len(segments))
+(args.out/"switch-routing.json").write_text(json.dumps(dict(criteria=routing,measured=routes),indent=2)+"\n")
 findings=json.loads((ISSUED/"verification/assurance/findings.json").read_text())["findings"]
 rows=[]
 for issue in findings:
@@ -66,10 +80,10 @@ for issue in findings:
         evidence="as-routed-pins.csv row "+ref;close="Approve exact-MPN datasheet-to-land and pin mapping."
     else:
         checks={
-            "RUNTIME-SWITCH-WIDTH":("Configured DRC passes; switch geometry signoff open","native-checks.json","Approve the switch trace-width criterion."),
+            "RUNTIME-SWITCH-WIDTH":("Width, length, layer and via limits measured; criterion approval open","switch-routing.json","Approve the compact switch-routing criterion."),
             "RUNTIME-R2D-JLC":("Supplier acceptance open","issued assembly-order.md","Obtain written process and exact material acceptance for the final build files."),
-            "RUNTIME-R2D-PCBA":("Native placement cross-check done; assembly approval open","as-routed-pins.csv","Review rotations, polarity, rear retention and factory population against the final preview."),
-            "RUNTIME-R2D-Z1-UNUSED":("Independent unused-pad disposition open","issued physical-pads.json","Approve the declared unused physical pad classification.")}
+            "RUNTIME-R2D-PCBA":("Native placement cross-check done; assembly approval open","assembly-preview.csv and RFQ/placement-datums.csv","Review rotations, polarity, rear retention and factory population against the final preview."),
+            "RUNTIME-R2D-Z1-UNUSED":("Makera Z1 milling outside the JLC plated-board process; scope approval open","issued production/assembly-order.md and cam-connectivity.json","Record owner concurrence that the Z1 milled-board process is outside this four-layer plated build.")}
         status,evidence,close=checks[key]
     rows.append(dict(issued_finding=key,item=loc,original_disposition=issue["disposition"],candidate_status=status,
                      evidence=evidence,remaining=close))

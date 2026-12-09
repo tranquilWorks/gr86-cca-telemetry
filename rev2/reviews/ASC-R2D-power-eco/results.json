@@ -1,0 +1,50 @@
+{
+  "main": {
+    "cases": 4512,
+    "whole_run_peak_A": 3.30936734019,
+    "passed": 4512,
+    "min_V": 4.91708187148,
+    "max_V": 5.09206914666,
+    "cold_peak_V": 5.06389857174,
+    "min_shunt_mA": 0.37709581221,
+    "controls": 16,
+    "controls_rejected": 16,
+    "original_solver_sha256": "c599f99913c40f7037d880ed6e3560b49962bcbb35dfed126eeea3c8472c220d"
+  },
+  "sensor": {
+    "cases": 768,
+    "passed": 768,
+    "min_V": 4.907705,
+    "max_V": 5.09161,
+    "min_phase_margin_deg": 31.976
+  },
+  "sensor_ramp": {
+    "rows": 192,
+    "maximum_ramp_mA": 78.1512512462006,
+    "longest_ramp_s": 3.015091753973113,
+    "latest_valid_after_enable_ms": 2880,
+    "invalid_pressure_leaks": 0,
+    "restored": 768,
+    "UV_enable_V": [
+      4.369311692640758,
+      4.607827613080783
+    ],
+    "OV_trip_V": [
+      5.407073537331838,
+      5.731321455381335
+    ]
+  },
+  "inputs": {
+    "original_solver": "c599f99913c40f7037d880ed6e3560b49962bcbb35dfed126eeea3c8472c220d",
+    "issued_cases": "a8bc84a43626858900f4c59ad2448541a3e890c6c2550882afab9d4836a2f0c4",
+    "firmware_pressure_model": "187f2a9c64183be3daa009516c45aaa7a569c8a5fa6a3114be24603016e16758"
+  },
+  "vendor_warm": {
+    "runs": 8,
+    "passed": 8,
+    "minimum_V": 4.919663,
+    "maximum_V": 5.082742,
+    "precharge_fixture_peak_V": 5.135473,
+    "TI_library_sha256": "251545a36d3a9d9295eb00a061f622ef492035feacaaef2a61bf33f606caddb8"
+  }
+}

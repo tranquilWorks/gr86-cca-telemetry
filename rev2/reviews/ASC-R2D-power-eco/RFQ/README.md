@@ -1,0 +1,11 @@
+# GR86 R2D PWR-E1 supplier RFQ
+
+**For DFM and quotation only. Both orders of 25 are on hold.** Quote the smallest instrumented build and five boards. Price 25 now and 25 approximately six months later. Identify the reviewed files by the supplied hashes. [Factory films and drills](DFM-only-factory-films.zip) · [BOM](BOM.csv) · [CPL](CPL.csv) · [File hashes](SHA256SUMS)
+
+Fit 346 components per board, 148 on top and 198 on the back. The owner installs the PA1616D at U401. Its 20 front paste deposits are omitted. Keep R301 and R306 open. Use the 139 exact MPNs in the material register. Its 8,650 components per lot of 25 exclude feeder loading and attrition. Return the actual quantities, allocation, expiry, lead time and PCN/PDN status separately for each lot. The exact non-catalog parts are F1101 (08851.25DR), R122 (RNCF0805TKY2K49) and R123 (RNCF0603TKY2K34). Obtain buyer approval for substitutions. [Material register](quote-material.csv)
+
+- Confirm the four-layer 70/35/35/70 µm nominal copper stack, 60/30/30/60 µm finished minimum, 20 µm minimum barrel plating, 90% minimum of drawn trace width, and final thickness 1.47–1.67 mm. Return drill/slot and mask registration tolerances, the stencil settings, coupon or cross-section, and bare-board electrical-test coverage. [IPC-D-356](electrical-test.d356)
+- Return the two-sided placement preview and confirm the pad landmarks, polarity and land patterns at U122, C131 and C507. Both 10SVPE220M capacitors are rear-mounted, 6.3 mm diameter × 5.9 mm nominal. Confirm retention through second reflow, the through-hole operation for all nine headers and USB shell stakes, inspection, and fixture clearance at the rear. [Placement landmarks](placement-datums.csv) · [Assembly orientations](assembly-orientation.pdf) · [Enclosure fit drawing](enclosure-fit.pdf)
+- Mark up the common mask opening at U1301, the fine gaps at U1401 and the separate top and bottom shared openings shown in the film check. Confirm the process can produce and inspect them. The artwork retains the copper and mask at U401. [Measured mask openings](../mask.json)
+
+Return the quote ID, date, stack/stencil/process exceptions, actual material allocations and any added inspection or setup charges. The engineering review lists the rail, pressure, mechanical and service checks required for production. [Engineering review](../README.md)
