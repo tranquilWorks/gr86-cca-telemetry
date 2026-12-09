@@ -1,0 +1,80 @@
+{
+  "original_files": 208,
+  "identical_files": 202,
+  "E2_zip_sha256": "1cc0319e98e8cff86923b9338438d1235a079cb3a77d0eaddaaa0bc2c547a417",
+  "E3_zip_sha256": "8171134e789b60201504aa425f52d863e155e387bec25171376227bcb5ff3a2c",
+  "changed_files": [
+    {
+      "file": "cad/GR86_Rev1.kicad_pcb",
+      "E2": "663b5124e02c24b321f810d45426a0df3f9e62f9ef85ee833ae1eb324d4dc4b8",
+      "E3": "c7510a00403abb40cda2514e58c97c524bad62eefb4fb9445fff269fdd4d6c0b"
+    },
+    {
+      "file": "cad/GR86_Rev1.kicad_sch",
+      "E2": "d5b0bedb112efb234239f3b6314a6a502b206da5d44842b2489deab12f71c2d0",
+      "E3": "8b7d0f4aa3c396fe61985a29fe8903a7c36255cda2203e927c0dc5240a631e4f"
+    },
+    {
+      "file": "cad/Input_Protection.kicad_sch",
+      "E2": "903d0d6f3dbb20ea18269e2305b25edf915d686e533249e5f59ddb38b4351f8c",
+      "E3": "df0667b71bd35d5139821f8359231ad640ad1b79830a938070e9e5adb8f455ea"
+    },
+    {
+      "file": "cad/Oil_Pressure.kicad_sch",
+      "E2": "afd9266ae81552f9f8420955d6ec7592d6ff04349eb6e0ec82077a0b315c55e2",
+      "E3": "dae66fb58a5d0dbb5c5e7a588ac4f21d125539acb110d7cce987be32fa4ad911"
+    },
+    {
+      "file": "cad/Power_5V.kicad_sch",
+      "E2": "425757d1e31dc6c5700adcff24f97f1a50768e43848418466c531e1c86ef74df",
+      "E3": "786785cf8ce1286c0a53e11bdea0fda8a3bdf57f24c1acb719af9e0387ebb62f"
+    },
+    {
+      "file": "cad/Sensor_Supply.kicad_sch",
+      "E2": "84dd718818b770fab5c0708297bb453027429b7add3b8f2d1eb870d6e246ae5f",
+      "E3": "eba01f3ede3ae910b25ee787c575e99071e12b92683fdd5729d7ecb0ad73f269"
+    }
+  ],
+  "normalized_native_board_sha256": "60f494083ab878732ab3d679fdc9af49e5c56cce445fd59aabd1ef123914b9f2",
+  "normalization": "At R110 and R121 only, replace the Value/MPN/Manufacturer/LCSC/Datasheet/Description/SupplierMPN/ProcurementURL strings. Normalize the PWR-E2/PWR-E3 revision text. All other board bytes must match.",
+  "substitutions": {
+    "R121": {
+      "Value": "17.2k /RON 0.1%",
+      "MPN": "RN73H1JTTD1722B25",
+      "Manufacturer": "KOA Speer",
+      "LCSC": "C4342889",
+      "Datasheet": "https://www.koaspeer.com/pdfs/RN73H.pdf",
+      "Description": "U121 on-time resistor, 25 ppm/K"
+    },
+    "R110": {
+      "Value": "0.033R /1%",
+      "MPN": "WSL2512R0330FEA18",
+      "Manufacturer": "Vishay",
+      "LCSC": "C2076261",
+      "Datasheet": "https://www.vishay.com/docs/31057/wslhigh.pdf",
+      "Description": "U121 series input resistor, 33 milliohms"
+    }
+  },
+  "stack": {
+    "nominal_copper_um": [
+      70,
+      35,
+      35,
+      70
+    ],
+    "finished_min_um": [
+      60,
+      30,
+      30,
+      60
+    ],
+    "min_barrel_um": 20,
+    "min_finished_track_as_fraction_drawn": 0.9,
+    "thickness_mm": [
+      1.47,
+      1.67
+    ],
+    "supplier_confirmation": "OPEN"
+  },
+  "disposition": "HOLD - sustained brownout; held high-line sensitivity; instrumented hardware UNTESTED"
+}

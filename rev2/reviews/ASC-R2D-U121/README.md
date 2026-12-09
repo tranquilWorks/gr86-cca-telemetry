@@ -8,7 +8,9 @@
 
 The baseline is the PWR-E2 CAD and BOM at `cc1566865e7950bafbfe214964107cb0769ccad7`. The independent counter counted switch starts in [7, 8) ms and divided count minus one by the elapsed time between the first and last starts. Exactly 128 of 256 rows exceeded 1 MHz. All used the 0.85× timing assumption. Row 195 reached 1.162593 MHz at 5 ns and 1.162709 MHz at 0.625 ns. [Baseline rows](baseline/frequency.csv) · [Convergence](baseline/convergence.csv) · [Fine waveform](baseline/limiting-fine-waveform.csv) · [Counter patch](baseline/peer-counter.patch)
 
-The PWR-E3 trial uses a 17.2 kΩ R121 and a 33 mΩ R110 on the existing lands. L121 remains the 10 µH Bourns SRP1265A-100M. R124/C125/C126 remain 4.22 kΩ, 10 nF and 91 pF. Changing R121 alone to 17.2 kΩ leaves too much input drop across the original 0.47 Ω feed resistor. The switching and ripple drivers read the selected components from a KiCad netlist cross-checked against the fitted BOM. A 14.7 kΩ mutation restores an overfrequency result. A 47 µH winding with unsupported DCR and a mismatched BOM both trigger explicit errors.
+The PWR-E3 trial uses a 17.2 kΩ R121 and a 33 mΩ R110 on the existing lands. L121 remains the 10 µH Bourns SRP1265A-100M. R124/C125/C126 remain 4.22 kΩ, 10 nF and 91 pF. Changing R121 alone to 17.2 kΩ leaves too much input drop across the original 0.47 Ω feed resistor. A 17.2 kΩ, 1 µH trial reached 4.327 A in the 16 V fast corner. A 20 mΩ feed trial reached 5.100051 V in one 5 ns startup-suite row. The same row fell within limits at 2.5 and 0.625 ns. Both observations are retained. [Alternative component tests](evidence/passive-alternatives.csv)
+
+The switching and ripple drivers read the selected components from a KiCad netlist cross-checked against the fitted BOM. A 14.7 kΩ mutation restores an overfrequency result. A 47 µH winding with unsupported DCR and a mismatched BOM both trigger explicit errors.
 
 | Simulation at the specified source settings | Result |
 |---|---|
@@ -21,7 +23,7 @@ The PWR-E3 trial uses a 17.2 kΩ R121 and a 33 mΩ R110 on the existing lands. L
 | Sustained brownout | At a 7.5 V stage feed, TP122 stayed in range while a programmed pulse reached 1,060.18 ns. At 6.5 V it reached 1,224.41 ns. Six enable/timing profiles, two loads, eight sag floors and three ramp rates were exercised. |
 | Protected-input surge sensitivity | The input protection model peaked at 20.395 V. Holding a separate stage source at 20.0 V produced 1.00297 MHz. At the 20.395 V envelope peak, a 0.625 ns independent replay measured 1.003364 MHz. The forced plateau establishes a sensitivity. Actual simultaneous switching through the short surge remains open. |
 
-[Selected case measurements](measured-cases.csv) · [Input-cutoff trials](upstream-cutoff.csv)
+[Selected case measurements](measured-cases.csv) · [Editable project identity](evidence/native-identity.json) · [Input-cutoff trials](upstream-cutoff.csv)
 
 ## Why a resistor cannot close brownout
 
@@ -29,9 +31,9 @@ At the 7.5 V operating point, the slow timer's 1 µs limit permits at most about
 
 The upstream LTC4367 trial varied R103 with the original R102 and R104, measured loaded VIN at gate turn-off, and cold-started directly at 9.5 V MAIN. With 20.0 kΩ the earliest turn-off left 7.9730 V locally, but the late corner did not start. With 20.2 kΩ the earliest turn-off was already down to 7.9288 V. The 24.3 kΩ baseline started at 9.5 V and allowed local VIN to reach 7.1217 V. This sweep includes 0.15/0.80 A input proxies and an extra 0/0.14 V diode-drop sensitivity. It does not qualify a new input protection setting. [LTC4367 thresholds](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4367.pdf#page=4)
 
-**Proposed fix.** preserve the 9.5 V loaded-MAIN requirement and evaluate a fixed-frequency synchronous stage with a guaranteed timing window, adequate current during reservoir startup, and coordinated UVLO. One candidate for the topology review is the externally synchronizable automotive LMR38025-Q1. Its 80 V rating, new pinout, startup clock behavior, current limits and compensation require a new schematic, layout and protection review. Raising the minimum restart voltage changes crank behavior and needs an explicit product decision. Neither path has a released board. [TI controller datasheet](https://www.ti.com/lit/ds/symlink/lmr38025-q1.pdf)
+**Proposed fix.** preserve the 9.5 V loaded-MAIN requirement and evaluate a fixed-frequency synchronous stage with a guaranteed timing window, adequate current during reservoir startup, and coordinated UVLO. The LM70840-Q1 with an external clock has enough preliminary off-time margin at 6.5 V. The LMR38025-Q1's 300 ns maximum minimum off-time makes it a poorer fit at that voltage. Clock acquisition, fault and thermal performance, the 80 V input rating, compensation and new copper still need qualification. Raising the minimum restart voltage would change crank behavior. [Design options and calculations](design-options.md) · [TI electrical limits](https://www.ti.com/lit/ds/symlink/lm70840-q1.pdf)
 
-The ±15% silicon factor is an engineering sensitivity. TI does not give a production min/max for these on-time rows. TI lists typical on-times at selected RON/VIN combinations. Keep FA24/FA26 open for signed scope data and uncertainty, and obtain a production bound or document the limits of lot characterization. [First-article supplement](first-article.md)
+The ±15% silicon factor is an engineering sensitivity. TI does not give a production min/max for these on-time rows. TI lists typical on-times at selected RON/VIN combinations. Keep FA24/FA26 open for signed scope data and uncertainty, and obtain a production bound or document the limits of lot characterization. [First-article supplement](first-article.md) · [Serial measurement sheet](first-article.csv)
 
 ## Trial material
 

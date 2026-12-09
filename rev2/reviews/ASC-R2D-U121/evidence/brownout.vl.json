@@ -1,0 +1,124 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Maximum simulated pulse width in held brownouts while the 5 V output stayed in regulation.",
+  "title": {
+    "text": "PWR-E3 can hold 5 V with an overlong switch pulse",
+    "subtitle": "Six enable/timing profiles, two loads and three supply ramps. Each point is the maximum held-plateau width."
+  },
+  "width": 540,
+  "height": 285,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "feed": 6.5,
+            "width": 1224.40726611
+          },
+          {
+            "feed": 7,
+            "width": 1136.27788933
+          },
+          {
+            "feed": 7.5,
+            "width": 1060.17848522
+          },
+          {
+            "feed": 7.9,
+            "width": 1006.49481826
+          },
+          {
+            "feed": 8,
+            "width": 993.898279044
+          },
+          {
+            "feed": 9.5,
+            "width": 836.761094114
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "point": {
+          "filled": true,
+          "size": 85
+        },
+        "color": "#245275"
+      },
+      "encoding": {
+        "x": {
+          "field": "feed",
+          "type": "quantitative",
+          "title": "Stage feed ahead of R110 (V)",
+          "scale": {
+            "domain": [
+              6.25,
+              9.75
+            ],
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "width",
+          "type": "quantitative",
+          "title": "Programmed pulse width (ns)",
+          "scale": {
+            "domain": [
+              800,
+              1260
+            ],
+            "zero": false
+          }
+        },
+        "tooltip": [
+          {
+            "field": "feed",
+            "title": "Input (V)"
+          },
+          {
+            "field": "width",
+            "format": ".2f",
+            "title": "On-time (ns)"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "limit": 1000
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "color": "#a03920"
+      },
+      "encoding": {
+        "y": {
+          "field": "limit",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "gridColor": "#d8dcde",
+      "titleFontSize": 13,
+      "labelFontSize": 11
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 17
+    }
+  }
+}
