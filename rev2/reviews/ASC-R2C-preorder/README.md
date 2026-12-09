@@ -1,5 +1,7 @@
 # ASC-R2C independent review before ordering
 
+**Implementation handoff:** [Build the ASC-R2D candidate and close the review findings](REMEDIATION.md).
+
 **Hold the 25-board order. Start the JLC DFM and allocation discussion.** The sensor regulator and independent display protection are worth retaining. The present evidence supports a targeted engineering prototype after the pre-build issues below have dispositions. A production release requires a measured serial, a defined pressure accuracy limit, and a buildable, reserved configuration.
 
 Reviewed `design/asc-r2c` at `cb42716f9a52e11161cc26bf2aa5da7bcbe7226b`, with hardware and evidence at `5146db0`. The operating plan is 25 units twice per year. JLC fits all 340 listed components, including the ESP module and all nine through-hole headers. The owner fits U401 PA1616D, flashes, calibrates and runs the ITP. The findings below apply to that configuration. [Owner checklist](../../ASC-R2C/HUMAN-REVIEW-BEFORE-ORDERING.md) · [Issued evidence](../../ASC-R2C/verification/release-review.md)
