@@ -2,6 +2,8 @@
 
 **Hold both 25-board lots. PWR-E2 exceeds 1 MHz. The PWR-E3 two-resistor trial resolves that failure over the issued 8–16 V cases, but still exceeds the 1,000 ns programmed pulse limit during a sustained brownout.** Raising the upstream cutoff also lost the required 9.5 V MAIN start in the tested corners. Physical verification is open. [Assignment](../ASC-R2D-U121-timing.md) · [TI operating limits, §§6.3 and 7.3](https://www.ti.com/lit/ds/symlink/lm5013-q1.pdf)
 
+[Editable trial CAD](editable-PWR-E3.zip) · [Trial BOM](RFQ/BOM.csv) · [Replay instructions](replay.md) · [Independent waveforms](evidence/limiting-waveforms.zip)
+
 ## What was tested
 
 The baseline is the PWR-E2 CAD and BOM at `cc1566865e7950bafbfe214964107cb0769ccad7`. The independent counter counted switch starts in [7, 8) ms and divided count minus one by the elapsed time between the first and last starts. Exactly 128 of 256 rows exceeded 1 MHz. All used the 0.85× timing assumption. Row 195 reached 1.162593 MHz at 5 ns and 1.162709 MHz at 0.625 ns. [Baseline rows](baseline/frequency.csv) · [Convergence](baseline/convergence.csv) · [Fine waveform](baseline/limiting-fine-waveform.csv) · [Counter patch](baseline/peer-counter.patch)
@@ -17,7 +19,7 @@ The PWR-E3 trial uses a 17.2 kΩ R121 and a 33 mΩ R110 on the existing lands. L
 | Pulse spacing | Shortest individual period 470 ns during the full post-step record. Its reciprocal is an instantaneous rate. Settled frequency above was measured separately in each steady window. All compared off-times met the model's 50/250 ns condition. |
 | Type-3 injection | Minimum 18.924 mV p-p for local VIN ≥7.938 V in the prescribed CCM test. Forced 6 V, 5.1 V output and 0.4 V switch loss produced 8.412 mV against the 12 mV criterion. No 6 V shutdown plateau maintained 4.90–5.10 V. The largest forced ripple, 54.480 mV, includes the high-line sensitivity. |
 | Sustained brownout | At a 7.5 V stage feed, TP122 stayed in range while a programmed pulse reached 1,060.18 ns. At 6.5 V it reached 1,224.41 ns. Six enable/timing profiles, two loads, eight sag floors and three ramp rates were exercised. |
-| Protected-input surge sensitivity | The input protection model peaked at 20.395 V. Holding a separate stage source at 20.0 V produced 1.00297 MHz. The forced plateau establishes a sensitivity. Actual simultaneous switching through the short surge remains open. |
+| Protected-input surge sensitivity | The input protection model peaked at 20.395 V. Holding a separate stage source at 20.0 V produced 1.00297 MHz. At the 20.395 V envelope peak, a 0.625 ns independent replay measured 1.003364 MHz. The forced plateau establishes a sensitivity. Actual simultaneous switching through the short surge remains open. |
 
 [Selected case measurements](measured-cases.csv) · [Input-cutoff trials](upstream-cutoff.csv)
 
@@ -27,9 +29,9 @@ At the 7.5 V operating point, the slow timer's 1 µs limit permits at most about
 
 The upstream LTC4367 trial varied R103 with the original R102 and R104, measured loaded VIN at gate turn-off, and cold-started directly at 9.5 V MAIN. With 20.0 kΩ the earliest turn-off left 7.9730 V locally, but the late corner did not start. With 20.2 kΩ the earliest turn-off was already down to 7.9288 V. The 24.3 kΩ baseline started at 9.5 V and allowed local VIN to reach 7.1217 V. This sweep includes 0.15/0.80 A input proxies and an extra 0/0.14 V diode-drop sensitivity. It does not qualify a new input protection setting. [LTC4367 thresholds](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4367.pdf#page=4)
 
-**Proposed fix:** preserve the 9.5 V loaded-MAIN requirement and evaluate a fixed-frequency synchronous stage with a guaranteed timing window, adequate current during reservoir startup, and coordinated UVLO. One candidate for the topology review is the externally synchronizable automotive LMR38025-Q1. Its 80 V rating, new pinout, startup clock behavior, current limits and compensation require a new schematic, layout and protection review. Raising the minimum restart voltage changes crank behavior and needs an explicit product decision. Neither path has a released board. [TI controller datasheet](https://www.ti.com/lit/ds/symlink/lmr38025-q1.pdf)
+**Proposed fix.** preserve the 9.5 V loaded-MAIN requirement and evaluate a fixed-frequency synchronous stage with a guaranteed timing window, adequate current during reservoir startup, and coordinated UVLO. One candidate for the topology review is the externally synchronizable automotive LMR38025-Q1. Its 80 V rating, new pinout, startup clock behavior, current limits and compensation require a new schematic, layout and protection review. Raising the minimum restart voltage changes crank behavior and needs an explicit product decision. Neither path has a released board. [TI controller datasheet](https://www.ti.com/lit/ds/symlink/lmr38025-q1.pdf)
 
-The ±15% silicon factor is an engineering sensitivity, not a guaranteed production distribution. TI lists typical on-times at selected RON/VIN combinations. Keep FA24/FA26 open for signed scope data and uncertainty, and obtain a production bound or document the limits of lot characterization. [First-article supplement](first-article.md)
+The ±15% silicon factor is an engineering sensitivity. TI does not give a production min/max for these on-time rows. TI lists typical on-times at selected RON/VIN combinations. Keep FA24/FA26 open for signed scope data and uncertainty, and obtain a production bound or document the limits of lot characterization. [First-article supplement](first-article.md)
 
 ## Trial material
 
