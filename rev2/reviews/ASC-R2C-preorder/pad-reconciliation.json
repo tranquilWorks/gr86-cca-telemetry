@@ -1,0 +1,109 @@
+{
+  "board_sha256": "520fff32e166639d4acc0b42b962b74f110fa1a9025dd004d08f4911f5d039f6",
+  "XML_components": 389,
+  "numbered_schematic_ref_pin_pairs": 1088,
+  "physical_numbered_pads_checked_including_duplicates": 1105,
+  "repeated_pad_numbers": {
+    "U1401.7": 2,
+    "U1401.13": 2,
+    "J801.11": 4,
+    "Q101.2": 5,
+    "J1201.S1": 4,
+    "J401.2": 2,
+    "Q1103.2": 5
+  },
+  "total_native_pads": 1188,
+  "discrepancy_refs": 22,
+  "discrepancy_feature_totals": {
+    "NPTH": 15,
+    "aperture": 62
+  },
+  "board_only_mechanical": {
+    "MH902": {
+      "NPTH": 1
+    },
+    "MH903": {
+      "NPTH": 1
+    },
+    "MH904": {
+      "NPTH": 1
+    },
+    "MH1402": {
+      "NPTH": 1
+    },
+    "MH1401": {
+      "NPTH": 1
+    },
+    "MH901": {
+      "NPTH": 1
+    }
+  },
+  "individual_discrepancies": {
+    "J702": {
+      "NPTH": 1
+    },
+    "J703": {
+      "NPTH": 1
+    },
+    "U1401": {
+      "aperture": 10
+    },
+    "U201": {
+      "aperture": 9
+    },
+    "J704": {
+      "NPTH": 1
+    },
+    "U1101": {
+      "aperture": 5
+    },
+    "F101": {
+      "aperture": 8
+    },
+    "J706": {
+      "NPTH": 2
+    },
+    "J201": {
+      "NPTH": 3
+    },
+    "J705": {
+      "NPTH": 1
+    },
+    "F1101": {
+      "aperture": 8
+    },
+    "U121": {
+      "aperture": 5
+    },
+    "U401": {
+      "NPTH": 1
+    },
+    "J701": {
+      "NPTH": 1
+    },
+    "F1": {
+      "NPTH": 2
+    },
+    "D402": {
+      "aperture": 2
+    },
+    "U501": {
+      "aperture": 5
+    },
+    "J1201": {
+      "NPTH": 2
+    },
+    "U152": {
+      "aperture": 2
+    },
+    "J401": {
+      "aperture": 3
+    },
+    "U153": {
+      "aperture": 2
+    },
+    "U151": {
+      "aperture": 3
+    }
+  }
+}

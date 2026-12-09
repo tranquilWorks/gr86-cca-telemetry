@@ -1,0 +1,112 @@
+{
+  "sensor_forward": {
+    "feed_ohm_100C": 0.221129,
+    "post_efuse_ohm_100C": 0.023325,
+    "port_ohm_100C": {
+      "J701": 0.13127699999999998,
+      "J702": 0.142027,
+      "J703": 0.147269,
+      "J704": 0.16824
+    },
+    "worst_ohm_100C": 0.412694
+  },
+  "scope": "Centerline copper sensitivity. One available tracked path, 70/30/30/70 um copper, assumed 1.6 mm barrel length and 20 um plating. Contact, solder, pad spreading, pours, component resistance, self-heating and supplier tolerances excluded.",
+  "sections": {
+    "F1.3 to F101.1": {
+      "net": "RAW_12V",
+      "status": "traced",
+      "resistance_mohm_20C": 5.541,
+      "resistance_mohm_100C": 7.284,
+      "min_track_mm": 0.6,
+      "vias": 0
+    },
+    "F1.3 to F1101.1": {
+      "net": "RAW_12V",
+      "status": "traced",
+      "resistance_mohm_20C": 7.736,
+      "resistance_mohm_100C": 10.168,
+      "min_track_mm": 0.6,
+      "vias": 0
+    },
+    "F1101.2 to D1111.2": {
+      "net": "DISPLAY_FUSED_RAW",
+      "status": "traced",
+      "resistance_mohm_20C": 8.96,
+      "resistance_mohm_100C": 11.777,
+      "min_track_mm": 0.15,
+      "vias": 0
+    },
+    "D1111.1 to Q1103.2": {
+      "net": "DISPLAY_RECTIFIED",
+      "status": "traced",
+      "resistance_mohm_20C": 11.231,
+      "resistance_mohm_100C": 14.762,
+      "min_track_mm": 0.2,
+      "vias": 1
+    },
+    "Q1103.3 to U1101.1": {
+      "net": "DISPLAY_LIMITED",
+      "status": "traced",
+      "resistance_mohm_20C": 105.831,
+      "resistance_mohm_100C": 139.104,
+      "min_track_mm": 0.15,
+      "vias": 2
+    },
+    "U1101.15 to J705.1": {
+      "net": "DISPLAY_VIN_PROTECTED",
+      "status": "traced",
+      "resistance_mohm_20C": 10.779,
+      "resistance_mohm_100C": 14.168,
+      "min_track_mm": 0.5,
+      "vias": 2
+    },
+    "U1401.7 to U501.1": {
+      "net": "SENSOR_REG",
+      "status": "traced",
+      "resistance_mohm_20C": 168.235,
+      "resistance_mohm_100C": 221.129,
+      "min_track_mm": 0.15,
+      "vias": 2
+    },
+    "U501.15 to R507.1": {
+      "net": "OIL_EFUSE_OUT",
+      "status": "traced",
+      "resistance_mohm_20C": 17.746,
+      "resistance_mohm_100C": 23.325,
+      "min_track_mm": 0.4,
+      "vias": 2
+    },
+    "R507.2 to J701.1": {
+      "net": "OIL_5V",
+      "status": "traced",
+      "resistance_mohm_20C": 99.876,
+      "resistance_mohm_100C": 131.277,
+      "min_track_mm": 0.5,
+      "vias": 8
+    },
+    "R507.2 to J702.1": {
+      "net": "OIL_5V",
+      "status": "traced",
+      "resistance_mohm_20C": 108.055,
+      "resistance_mohm_100C": 142.027,
+      "min_track_mm": 0.5,
+      "vias": 8
+    },
+    "R507.2 to J703.1": {
+      "net": "OIL_5V",
+      "status": "traced",
+      "resistance_mohm_20C": 112.043,
+      "resistance_mohm_100C": 147.269,
+      "min_track_mm": 0.5,
+      "vias": 8
+    },
+    "R507.2 to J704.1": {
+      "net": "OIL_5V",
+      "status": "traced",
+      "resistance_mohm_20C": 127.998,
+      "resistance_mohm_100C": 168.24,
+      "min_track_mm": 0.5,
+      "vias": 8
+    }
+  }
+}
