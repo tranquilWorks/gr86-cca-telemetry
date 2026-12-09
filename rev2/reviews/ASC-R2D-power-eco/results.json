@@ -118,5 +118,26 @@
       7,
       6.7
     ]
-  }
+  },
+  "vendor_cold_waveforms": {
+    "status": "complete",
+    "max_step_ns": 20,
+    "window_ms": [
+      7,
+      8
+    ],
+    "passes": 4,
+    "by_ms": 4.15,
+    "peak_V": 5.079708877562347,
+    "min_V": 4.956333823011726,
+    "max_V": 5.079708877562347,
+    "samples_by_corner": {
+      "4.9V-sign-1": 13980034,
+      "4.9V-sign1": 14035879,
+      "5.1V-sign-1": 14141893,
+      "5.1V-sign1": 14286619
+    },
+    "archive_sha256": "2f72ca6d2c610b2e5fbc372949533aa34872f876f34b546e8f484db9b19dc545"
+  },
+  "vendor_cold_refinement": "pending"
 }

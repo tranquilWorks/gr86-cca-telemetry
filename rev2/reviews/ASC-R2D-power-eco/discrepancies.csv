@@ -1,41 +1,41 @@
 issued_finding,item,original_disposition,candidate_status,evidence,remaining
-CORE-FA01,FA01,OPEN,Open physical qualification,issued first-article.csv row FA01,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA02,FA02,OPEN,Open physical qualification,issued first-article.csv row FA02,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA03,FA03,OPEN,Open physical qualification,issued first-article.csv row FA03,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA04,FA04,OPEN,Open physical qualification,issued first-article.csv row FA04,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA05,FA05,OPEN,Open physical qualification,issued first-article.csv row FA05,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA06,FA06,OPEN,Open physical qualification,issued first-article.csv row FA06,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA07,FA07,OPEN,Open physical qualification,issued first-article.csv row FA07,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA08,FA08,OPEN,Open physical qualification,issued first-article.csv row FA08,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA09,FA09,OPEN,Open physical qualification,issued first-article.csv row FA09,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA10,FA10,OPEN,Open physical qualification,issued first-article.csv row FA10,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA11,FA11,OPEN,Open physical qualification,issued first-article.csv row FA11,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA12,FA12,OPEN,Open physical qualification,issued first-article.csv row FA12,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA13,FA13,OPEN,Open physical qualification,issued first-article.csv row FA13,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA14,FA14,OPEN,Open physical qualification,issued first-article.csv row FA14,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA15,FA15,OPEN,Open physical qualification,issued first-article.csv row FA15,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA16,FA16,OPEN,Open physical qualification,issued first-article.csv row FA16,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA17,FA17,OPEN,Open physical qualification,issued first-article.csv row FA17,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA18,FA18,OPEN,Open physical qualification,issued first-article.csv row FA18,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA19,FA19,OPEN,Open physical qualification,issued first-article.csv row FA19,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA20,FA20,OPEN,Open physical qualification,issued first-article.csv row FA20,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA21,FA21,OPEN,Open physical qualification,issued first-article.csv row FA21,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA22,FA22,OPEN,Open physical qualification,issued first-article.csv row FA22,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA23,FA23,OPEN,Open physical qualification,issued first-article.csv row FA23,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA24,FA24,OPEN,Open physical qualification,issued first-article.csv row FA24,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA25,FA25,OPEN,Open physical qualification,issued first-article.csv row FA25,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA26,FA26,OPEN,Open physical qualification,issued first-article.csv row FA26,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA27,FA27,OPEN,Open physical qualification,issued first-article.csv row FA27,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA28,FA28,OPEN,Open physical qualification,issued first-article.csv row FA28,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA29,FA29,OPEN,Open physical qualification,issued first-article.csv row FA29,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA30,FA30,OPEN,Open physical qualification,issued first-article.csv row FA30,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA31,FA31,OPEN,Open physical qualification,issued first-article.csv row FA31,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA32,FA32,OPEN,Open physical qualification,issued first-article.csv row FA32,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA33,FA33,OPEN,Open physical qualification,issued first-article.csv row FA33,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA34,FA34,OPEN,Open physical qualification,issued first-article.csv row FA34,"Complete this traveler with an identified board, fixture and evidence."
-CORE-FA35,FA35,OPEN,Open physical qualification,issued first-article.csv row FA35,"Complete this traveler with an identified board, fixture and evidence."
-CORE-MODEL-EXC-LOOP-ge,MODEL-EXC-LOOP-ge,OPEN,Passed in routed candidate simulation,sensor.csv,Correlate the rail on an assembled board.
-CORE-MODEL-EXC-LOOP-le,MODEL-EXC-LOOP-le,OPEN,Passed in routed candidate simulation,sensor.csv,Correlate the rail on an assembled board.
+CORE-FA01,FA01,OPEN,Open physical qualification,first-article.csv row FA01 and RFQ/assembly-orientation.pdf,Correct part and orientation per reference.
+CORE-FA02,FA02,OPEN,Open physical qualification,first-article.csv row FA02 and ../../ASC-R2D/assembly/first-article-guide.md,Match the loose-loom schedule and record actual resistances.
+CORE-FA03,FA03,OPEN,Open physical qualification,first-article.csv row FA03 and ../../ASC-R2D/assembly/first-article-guide.md,Record settled resistance and verify the two DNP links are open.
+CORE-FA04,FA04,OPEN,Open physical qualification,first-article.csv row FA04 and power-schematic.pdf,Record sequence and stable rails; compare 5.0 V and 3.365 V targets.
+CORE-FA05,FA05,OPEN,Open physical qualification,first-article.csv row FA05 and ../../ASC-R2D/firmware/build-identity.json,Hash matches ASC-R2D merged image. UART0 and GR1 identify profile 5 and H2 harness.
+CORE-FA06,FA06,OPEN,Open physical qualification,first-article.csv row FA06 and enable-shutdown.csv,Record parked draw and shutdown timing; vehicle budget still requires disposition.
+CORE-FA07,FA07,OPEN,Open physical qualification,first-article.csv row FA07 and ../../ASC-R2D/assembly/first-article-guide.md,Controlled power-up and removal with validated fault recovery.
+CORE-FA08,FA08,OPEN,Open physical qualification,first-article.csv row FA08 and ../../ASC-R2D/assembly/first-article-guide.md,"Capture cutoff, interruptions and recovery. Compare measured energy with the pulsed SOA at the measured case temperature. Check short-circuit latch, and upstream recovery separately."
+CORE-FA09,FA09,OPEN,Open physical qualification,first-article.csv row FA09 and ramp.csv,Compare inputs to references; remove rail and check invalid flags on all affected channels.
+CORE-FA10,FA10,OPEN,Open physical qualification,first-article.csv row FA10 and ../../ASC-R2D/assembly/first-article-guide.md,No logger-driven dominant bits; known RX frames arrive and expire as specified.
+CORE-FA11,FA11,OPEN,Open physical qualification,first-article.csv row FA11 and ../../ASC-R2D/assembly/first-article-guide.md,Verify identifiers scaling source age and intended ACK policy; preserve CAN1 isolation.
+CORE-FA12,FA12,OPEN,Open physical qualification,first-article.csv row FA12 and ../../ASC-R2D/assembly/first-article-guide.md,Record achieved fix rate and gaps against 10 Hz target; compare timestamps.
+CORE-FA13,FA13,OPEN,Open physical qualification,first-article.csv row FA13 and ../../ASC-R2D/assembly/first-article-guide.md,Check axis signs cadence and overrun against 208 Hz target.
+CORE-FA14,FA14,OPEN,Open physical qualification,first-article.csv row FA14 and ../../ASC-R2D/assembly/first-article-guide.md,Acquisition persists; app fields expire locally when source stops.
+CORE-FA15,FA15,OPEN,Open physical qualification,first-article.csv row FA15 and ../../ASC-R2D/assembly/first-article-guide.md,Verify CDC subscriptions and RS485 stale/source status; check reverse operating power.
+CORE-FA16,FA16,OPEN,Open physical qualification,first-article.csv row FA16 and ../../ASC-R2D/assembly/first-article-guide.md,"Record valid prefix or empty result and gaps; reject wrong records Require an old valid prefix, new synced header and increasing fixture records with the card seated after a transient; full media and permanent faults remain reported."
+CORE-FA17,FA17,OPEN,Open physical qualification,first-article.csv row FA17 and ../../ASC-R2D/assembly/first-article-guide.md,At 10 V loaded source and 2 A test verify at least 9.5 V at MAIN; record temperatures.
+CORE-FA18,FA18,OPEN,Open physical qualification,first-article.csv row FA18 and ../../ASC-R2D/assembly/first-article-guide.md,Verify suitable 18 AWG termination or qualified transition; preserve wire strands.
+CORE-FA19,FA19,OPEN,Open physical qualification,first-article.csv row FA19 and drawings/step-solids.json,Record interference clearances and cable bends on actual parts.
+CORE-FA20,FA20,OPEN,Open physical qualification,first-article.csv row FA20 and part-review.csv,"Capture instantaneous power and pulse duration, verify part-specific limits and intended rail regulation."
+CORE-FA21,FA21,OPEN,Open physical qualification,first-article.csv row FA21 and ../../ASC-R2D/assembly/first-article-guide.md,"Record against the prior network under identical antenna, supply and cable conditions."
+CORE-FA22,FA22,OPEN,Open physical qualification,first-article.csv row FA22 and ../../ASC-R2D/assembly/first-article-guide.md,"Check repetitive fault energy, hot saturation, loop margin, 3.3 V window, reset and fuse coordination."
+CORE-FA23,FA23,OPEN,Open physical qualification,first-article.csv row FA23 and ../../ASC-R2D/assembly/first-article-guide.md,At CT high verify 180–420 ms release and >=50 us valid EN-low time; verify normal boot and downloader entry.
+CORE-FA24,FA24,OPEN,Open physical qualification,first-article.csv row FA24 and uvlo.csv,"Record frequency, 50–1000 ns on-time, at least 12 mV FB ripple, nominal 5 V rail and upstream 1 A fuse disposition; obtain TI disposition for excursions."
+CORE-FA25,FA25,OPEN,Open physical qualification,first-article.csv row FA25 and RFQ/placement-datums.csv,Verify ROHM polarity and both recommended land patterns. Confirm assembly retention and joint coverage.
+CORE-FA26,FA26,OPEN,Open physical qualification,first-article.csv row FA26 and HUMAN-REVIEW-BEFORE-ORDERING.md,"Mark excursion duration outside 4.90–5.10 V. Verify validity behavior at the sensor rail, including excursions below 4.75 V. Record real startup and recovery at hot and cold."
+CORE-FA27,FA27,OPEN,Open physical qualification,first-article.csv row FA27 and ramp.csv,"Reconcile thermal margin, intermittent and sustained fault energy with source, F101/F1101 and protection ratings. Record parked current against vehicle budget."
+CORE-FA28,FA28,OPEN,Open physical qualification,first-article.csv row FA28 and ../../ASC-R2D/verification/display-window.json,"Observe local data with phone disconnected; app fields expire. Capture P5/P6 separately. Confirm restart following a line fault after 500 ms stable. No spontaneous restart on a display overload, loss of feedback or manual OFF. Sensor data must remain qualified during display-only faults. Return directly to 9.5, 13.5 and 16.0 V with logger kept powered. Test manual OFF during the 500 ms interval and MCU-only reset; measure J705 until default OFF."
+CORE-FA29,FA29,OPEN,Open physical qualification,first-article.csv row FA29 and fa29.py,"Proposed owner disposition: |recorded minus applied pressure| + expanded setup uncertainty <= 3.0 psi at every increasing/decreasing point; remote B-A 4.75 to 5.25 V, board 4.90 to 5.10 V; healthy zero distinct from invalid."
+CORE-FA30,FA30,OPEN,Open physical qualification,first-article.csv row FA30 and uvlo.csv,"Stop on wrong cavities, inadequate source margin, warm terminals or dominant CAN transmission; preserve raw frames and compare supported channels to independent references."
+CORE-FA31,FA31,OPEN,Open physical qualification,first-article.csv row FA31 and drawings/service-legend.pdf,"Compare service drawing against both faces. Apply independent stimuli. GPS responds to parsed traffic even without a fix. FIX expires on loss, CAN on loss of received traffic, OIL on a stale sample or rail fault."
+CORE-FA32,FA32,OPEN,Open physical qualification,first-article.csv row FA32 and ../../ASC-R2D/assembly/serial-itp.md,"Disposition each unit and retain actual numeric results and setup identity; first lot, process or material changes require engineering review Execute assembly/serial-itp.md and attach the traveler, source ID, calibrated reading and decoded SD recording."
+CORE-FA33,FA33,OPEN,Open physical qualification,first-article.csv row FA33 and README.md,"Core and board excitation 4.90–5.10 V, remote 4.75–5.25 V, settled operation. Record ripple, frequency and time outside window. Test all ports up to 75 mA shared."
+CORE-FA34,FA34,OPEN,Open physical qualification,first-article.csv row FA34 and ../../ASC-R2D/assembly/first-article-guide.md,Prove actual kit mapping and scaling. GJP Gen2 3.3.4 decode applies only to the matched documented stream. Verify all factory bus write paths disabled.
+CORE-FA35,FA35,OPEN,Open physical qualification,first-article.csv row FA35 and RFQ/README.md,"U401 is the only owner-install item. Capture actual JLC DFM/approval, serial records, wetting and first-article acceptance separately for each lot."
+CORE-MODEL-EXC-LOOP-ge,MODEL-EXC-LOOP-ge,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv and vendor-cold-traces.csv",Correlate the rail on an assembled board.
+CORE-MODEL-EXC-LOOP-le,MODEL-EXC-LOOP-le,OPEN,Passed in routed candidate simulation,"sensor.csv, vendor-warm.csv and vendor-cold-traces.csv",Correlate the rail on an assembled board.
 RUNTIME-PINS-U1401,PINS-U1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U1401,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-L1401,PINS-L1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row L1401,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-PINS-U601,PINS-U601,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U601,Approve exact-MPN datasheet-to-land and pin mapping.

@@ -1,5 +1,6 @@
 """Verify that the archived results, released-for-quote films and native design describe one candidate."""
 import csv
+from io import TextIOWrapper
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -109,6 +110,14 @@ def verify():
     dispositions=table("discrepancies.csv")
     check(len(dispositions)==459 and {r["issued_finding"] for r in dispositions}=={r["id"] for r in issued},"Issue coverage")
 
+    traveler = table("first-article.csv")
+    with (ISSUED / "verification/first-article.csv").open() as source:
+        original = list(csv.DictReader(source))
+    check(len(traveler) == len(original) == 35, "Qualification traveler length")
+    for current, issued_row in zip(traveler, original):
+        check(all(current[key] == val for key, val in issued_row.items()), "Travelers differ at " + issued_row["test_id"])
+        check(current["candidate_mark"] == "GR86 R2D PWR-E2" and (HERE / current["reference_file"]).is_file(), "Qualification cross-reference")
+
     main=table("main.csv")
     operating=[r for r in main if r["bank_start"]!="hard_connected"]
     controls=[r for r in main if r["bank_start"]=="hard_connected"]
@@ -133,6 +142,50 @@ def verify():
         check(0 < float(row["delay_from_static_crossing_us"]) <= 917.13, "Filtered shutdown delay")
     warm=table("vendor-warm.csv")
     check(len(warm)==8 and rails(warm,"min_V","max_V") and all(r["result"]=="PASS" for r in warm),"Powered TI runs")
+    raw = table("vendor-cold-traces.csv")
+    corners = {(vin, sign) for vin in (4.9, 5.1) for sign in (-1, 1)}
+    def check_corners(rows, label):
+        check(len(rows) == 4 and {(float(r["input_V"]), int(r["sign"])) for r in rows} == corners, label)
+        check(all(r["result"] == "PASS" for r in rows), label + " limits")
+    check_corners(raw, "20 ns corners")
+    check(rails(raw, "settled_min_V", "settled_max_V") and all(float(r["whole_peak_V"]) < 5.407 for r in raw), "20 ns cold startup")
+    archive = HERE / "cold-waveforms.zip"
+    results = report("results.json")
+    summary = results["vendor_cold_waveforms"]
+    check(digest(archive.read_bytes()) == summary["archive_sha256"], "Cold waveform archive")
+    with ZipFile(archive) as evidence:
+        for row in raw:
+            folder = f"waveforms/{row['input_V']}V-sign{row['sign']}/"
+            log = evidence.read(folder + "simulator.log").decode()
+            key = f"{row['input_V']}V-sign{row['sign']}"
+            count = int(re.search(r"No. of Data Rows\s*:\s*(\d+)", log)[1])
+            check(count == summary["samples_by_corner"][key] and "Total analysis time" in log and "aborted" not in log.lower(), folder + "solver log")
+            check(".tran 20n 8m 0 20n" in evidence.read(folder + "cold.cir").decode(), folder + "netlist")
+            with evidence.open(folder + "envelope.csv") as stream:
+                bins = [{k: float(v) for k, v in point.items()} for point in csv.DictReader(TextIOWrapper(stream))]
+            check(len(bins) in (160,161) and len(bins) == int(row["envelope_bins"]), folder + "coverage")
+            check(abs(bins[-1]["time_s"] - .008) <= 1e-12, folder + "8 ms endpoint")
+            check(all(0 < b["time_s"]-a["time_s"] <= 51e-6 for a,b in zip(bins, bins[1:])), folder + "sample bins")
+            check(all(p["minimum_V"] <= p["end_V"] <= p["maximum_V"] for p in bins), folder + "extrema")
+            final = [p for p in bins if int(p["time_s"]/50e-6) >= 140]
+            check(len(final) in (20,21) and min(p["minimum_V"] for p in final) == float(row["settled_min_V"]), folder + "settled low")
+            check(max(p["maximum_V"] for p in final) == float(row["settled_max_V"]), folder + "settled high")
+            check(max(p["maximum_V"] for p in bins) == float(row["whole_peak_V"]), folder + "whole-run peak")
+    state = results["vendor_cold_refinement"]
+    check(state in ("pending", "complete"), "Unknown cold-start refinement state")
+    if state == "complete":
+        cold = table("vendor-cold.csv")
+        check_corners(cold, "5 ns corners")
+        check(rails(cold, "settledlo", "settledhi") and all(float(r["peak"]) < 5.407 for r in cold), "5 ns cold startup")
+        path = HERE / "switching-evidence.zip"
+        check(digest(path.read_bytes()) == results["vendor_cold"]["evidence_zip_sha256"], "Switching archive")
+        with ZipFile(path) as evidence:
+            check_switching_logs(evidence, "warm", warm, ("prelow", "prehigh", "applylow", "applyhigh", "releaselow", "releasehigh",
+                                                           "fullavg", "endavg", "startuphigh", "completed"))
+            check_switching_logs(evidence, "cold", cold, ("peak", "settledlo", "settledhi", "atend", "atone", "atthree", "atfive"))
+        retries = table("vendor-retries.csv")
+        check(sum(r["result"] == "solver timestep failure" for r in retries) == 3, "Original cold-start solver controls")
+    print(f"Four cold sensor waveforms verified. 5 ns refinement is {state}.")
     print("Candidate design, films, manufacturing quantities, rail sweeps and issued findings verified.")
 
 if __name__=="__main__":
