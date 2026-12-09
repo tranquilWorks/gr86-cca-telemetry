@@ -25,6 +25,9 @@ def components(xml):
     expected = {
         "R122":("RNCF0805TKY2K49","5V_SHUNT_ANODE 5V_FB"),
         "R123":("RNCF0603TKY2K34","5V_FB GND"),
+        "C132":("GRM1885C1H103FA01D","5V_EN GND"),
+        "R125":("CRCW1206100KFKEA","5V_VIN 5V_EN"),
+        "R126":("TNPW060327K4BEEA","5V_EN GND"),
         "R129":("CRCW060322K0FKEA","5V_SOURCE 5V_SHUNT_ANODE"),
         "C130":("GRM1885C1H103FA01D","5V_SOURCE 5V_SHUNT_ANODE"),
         "C131":("10SVPE220M","5V_SOURCE GND"),
@@ -73,15 +76,17 @@ def simulate(exe,case):
           val("poly_uF")*1e-6,val("poly_ESR"),0,val("coil_DCR_ohm"),val("diode_V"),
           val("switch_ohm"),bank,val("slew_us"),val("ton_scale"),
           2.5+sign*.010,22000,.275,val("shunt_cap_nF")*1e-9,val("shunt_delay_us"),120e-6,val("soft_start_ms"),val("loop_nH")]
+    args.extend(case.get(k,v) for k,v in (("en_top",100000),("en_bottom",27400),("en_cap_nF",10),("en_rise",1.5),("en_fall",1.4),("en_bias_nA",0)))
     result=subprocess.check_output([exe,*map(str,args)],text=True)
     rows=[list(map(float,line.split())) for line in result.splitlines()]
-    if len(rows)!=3 or any(len(r)!=10 for r in rows):
+    if len(rows)!=3 or any(len(r)!=12 for r in rows):
         raise ValueError("Malformed controller output")
     lo=min(r[0] for r in rows); hi=max(r[1] for r in rows)
     peak=max(r[6] for r in rows); iz=min(r[7] for r in rows)*1e3
     return case | dict(min_V=lo,max_V=hi,cold_peak_V=peak,min_shunt_mA=iz,
                        max_shunt_mA=max(r[8] for r in rows)*1e3,peak_active_A=max(r[5] for r in rows),
-                       whole_run_peak_A=rows[0][9],passed=rows[0][9]<3.7 and lo>=4.9 and hi<=5.1 and peak<=5.1 and iz>=.12)
+                       whole_run_peak_A=rows[0][9],enable_count=int(rows[0][10]),reset_count=int(rows[0][11]),
+                       passed=rows[0][10]==1 and rows[0][11]==0 and rows[0][9]<3.7 and lo>=4.9 and hi<=5.1 and peak<=5.1 and iz>=.12)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

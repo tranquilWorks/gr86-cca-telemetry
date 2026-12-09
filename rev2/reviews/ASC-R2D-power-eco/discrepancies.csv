@@ -36,29 +36,29 @@ CORE-FA34,FA34,OPEN,Open physical qualification,issued first-article.csv row FA3
 CORE-FA35,FA35,OPEN,Open physical qualification,issued first-article.csv row FA35,"Complete this traveler with an identified board, fixture and evidence."
 CORE-MODEL-EXC-LOOP-ge,MODEL-EXC-LOOP-ge,OPEN,Passed in routed candidate simulation,sensor.csv,Correlate the rail on an assembled board.
 CORE-MODEL-EXC-LOOP-le,MODEL-EXC-LOOP-le,OPEN,Passed in routed candidate simulation,sensor.csv,Correlate the rail on an assembled board.
-RUNTIME-PINS-U1401,PINS-U1401,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row U1401,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-L1401,PINS-L1401,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row L1401,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-U601,PINS-U601,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row U601,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-U1103,PINS-U1103,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row U1103,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-Q1103,PINS-Q1103,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row Q1103,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R122,PINS-R122,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R122,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R123,PINS-R123,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R123,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R124,PINS-R124,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R124,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C125,PINS-C125,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C125,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C126,PINS-C126,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C126,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-L121,PINS-L121,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row L121,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R180,PINS-R180,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R180,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R507,PINS-R507,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R507,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R1402,PINS-R1402,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1402,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R1404,PINS-R1404,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1404,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C503,PINS-C503,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C503,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C504,PINS-C504,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C504,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C505,PINS-C505,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C505,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-C506,PINS-C506,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row C506,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-F1101,PINS-F1101,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row F1101,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R1101,PINS-R1101,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1101,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R1102,PINS-R1102,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1102,Approve exact-MPN datasheet-to-land and pin mapping.
-RUNTIME-PINS-R1121,PINS-R1121,OPEN,Schematic and PCB agree; independent part review open,as-routed-pins.csv row R1121,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-U1401,PINS-U1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U1401,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-L1401,PINS-L1401,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row L1401,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-U601,PINS-U601,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U601,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-U1103,PINS-U1103,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row U1103,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-Q1103,PINS-Q1103,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row Q1103,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R122,PINS-R122,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R122,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R123,PINS-R123,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R123,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R124,PINS-R124,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R124,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C125,PINS-C125,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C125,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C126,PINS-C126,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C126,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-L121,PINS-L121,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row L121,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R180,PINS-R180,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R180,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R507,PINS-R507,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R507,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R1402,PINS-R1402,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R1402,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R1404,PINS-R1404,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R1404,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C503,PINS-C503,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C503,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C504,PINS-C504,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C504,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C505,PINS-C505,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C505,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-C506,PINS-C506,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row C506,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-F1101,PINS-F1101,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row F1101,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R1101,PINS-R1101,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R1101,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R1102,PINS-R1102,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R1102,Approve exact-MPN datasheet-to-land and pin mapping.
+RUNTIME-PINS-R1121,PINS-R1121,OPEN,Schematic and PCB agree; independent part review open,part-review.csv row R1121,Approve exact-MPN datasheet-to-land and pin mapping.
 RUNTIME-SWITCH-WIDTH,SWITCH-WIDTH,OPEN,"Width, length, layer and via limits measured; criterion approval open",switch-routing.json,Approve the compact switch-routing criterion.
 RUNTIME-R2D-PCBA,R2D-PCBA,OPEN,Native placement cross-check done; assembly approval open,assembly-preview.csv and RFQ/placement-datums.csv,"Review rotations, polarity, rear retention and factory population against the final preview."
 RUNTIME-R2D-JLC,R2D-JLC,OPEN,Supplier acceptance open,issued assembly-order.md,Obtain written process and exact material acceptance for the final build files.

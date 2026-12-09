@@ -2,8 +2,10 @@
 import argparse
 import csv
 import json
+import hashlib
 from pathlib import Path
 from xml.etree import ElementTree
+from assembly_preview import EDITS
 import pcbnew
 
 HERE=Path(__file__).resolve().parent
@@ -45,6 +47,51 @@ def save(name,rows):
         w=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n");w.writeheader();w.writerows(rows)
 save("as-routed-pins.csv",footprints)
 criteria=json.loads((ISSUED/"verification/criteria/changed-circuits.json").read_text())
+issued_parts={r["reference"]:r for r in criteria["parts"]}
+updated_pins={
+    "R122":["5V_SHUNT_ANODE","5V_FB"],
+    "U122":["unconnected-(U122-NC1-Pad1)","unconnected-(U122-NC_OR_ANODE-Pad2)","unconnected-(U122-NC3-Pad3)","5V_SOURCE","5V_SHUNT_ANODE"],
+    "R129":["5V_SOURCE","5V_SHUNT_ANODE"],"C130":["5V_SOURCE","5V_SHUNT_ANODE"],
+    "C132":["5V_EN","GND"],"R126":["5V_EN","GND"],
+    "C131":["5V_SOURCE","GND"],"C507":["OIL_5V","GND"],"C1409":["SENSOR_REG","EXC_FB"],
+    "C501":["OIL_DVDT","OIL_EFUSE_RTN"]}
+contract=json.loads((ISSUED/"verification/criteria/native-contract.json").read_text())["factory"]
+review=[]
+for ref in sorted(issued_parts.keys()|EDITS.keys()):
+    original=issued_parts.get(ref,{})
+    old_mpn,old_land=contract.get(ref,("",""))
+    expected_mpn,expected_land=EDITS.get(ref,(original.get("mpn"),original.get("footprint")))
+    expected={str(i):net for i,net in enumerate(updated_pins.get(ref,original.get("nets",[])),1)}
+    component=parts[ref]
+    actual={p:net for (part,p),net in pins.items() if part==ref}
+    if actual!=expected or expected_land!=component.findtext("footprint") or expected_mpn!=component.findtext("fields/field[@name='SupplierMPN']"):
+        raise ValueError("Part, land or designed net differs at "+ref)
+    prior=original.get("nets",[])
+    net_change="; ".join(f"{i}: {old} to {expected.get(str(i))}" for i,old in enumerate(prior,1) if expected.get(str(i))!=old)
+    review.append(dict(reference=ref,issued_criterion=bool(original),issued_mpn=old_mpn,
+                       current_mpn=expected_mpn,issued_land=old_land,current_land=expected_land,
+                       expected_and_routed_nets=json.dumps(actual,sort_keys=True),change_to_issued_pin_criteria=net_change,
+                       source=component.findtext("datasheet") or original.get("source",""),
+                       status="Native MPN, land, schematic and copper match; independent approval open"))
+save("part-review.csv",review)
+added=EDITS.keys()-contract.keys()
+previous={(r,k):v for (r,k),v in pins.items() if r not in added}
+previous["R122","1"]="5V_SOURCE"
+def wiring_hash(wires):
+    values=sorted((net,r,pin) for (r,pin),net in wires.items())
+    return hashlib.sha256(json.dumps(values,separators=(",",":")).encode()).hexdigest()
+previous_hash=wiring_hash(previous)
+expected_hash=json.loads((ISSUED/"verification/criteria/native-contract.json").read_text())["wiring_digest"]
+if previous_hash!=expected_hash:
+    raise ValueError("Unexpected delta from the issued full wiring contract")
+firmware=json.loads((ISSUED/"firmware/build-identity.json").read_text())
+change=dict(issued_pins=len(previous),candidate_pins=len(pins),added_components=sorted(added),
+            added_pin_count=len(pins)-len(previous),moved_existing_pin="R122.1 from 5V_SOURCE to 5V_SHUNT_ANODE",
+            verified_issued_wiring_sha256=previous_hash,candidate_wiring_sha256=wiring_hash(pins),
+            firmware_profile=firmware["firmware_profile"],harness_contract=firmware["harness_contract"],
+            paired_app_sha256=firmware["products"]["cca_telemetry.ino.bin"])
+(args.out/"wiring-delta.json").write_text(json.dumps(change,indent=2)+"\n")
+
 routing=criteria["routing"]
 routes={}
 for name in routing["nets"]:
@@ -77,7 +124,7 @@ for issue in findings:
         ref=key.removeprefix("RUNTIME-PINS-")
         if not covered.get(ref):raise ValueError("Unmapped electrical part "+ref)
         status="Schematic and PCB agree; independent part review open"
-        evidence="as-routed-pins.csv row "+ref;close="Approve exact-MPN datasheet-to-land and pin mapping."
+        evidence="part-review.csv row "+ref;close="Approve exact-MPN datasheet-to-land and pin mapping."
     else:
         checks={
             "RUNTIME-SWITCH-WIDTH":("Width, length, layer and via limits measured; criterion approval open","switch-routing.json","Approve the compact switch-routing criterion."),

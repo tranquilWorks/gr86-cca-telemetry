@@ -1,4 +1,4 @@
-"""Build the PWR-E1 files for supplier DFM and quotation from one native board."""
+"""Build the PWR-E2 files for supplier DFM and quotation from one native board."""
 import argparse
 import csv
 import hashlib

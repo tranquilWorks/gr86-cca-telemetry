@@ -5,11 +5,11 @@
  
  int main(int argc, char **argv) {
 -    if (argc != 20 && argc != 23 && argc != 29) return 2;
-+    if (argc != 37) return 2;
++    if (argc != 43) return 2;
      auto arg = [&](int n) { return std::stod(argv[n]); };
      const double source=arg(1), vref=arg(2), bank=arg(3), dt=arg(4)*1e-9;
      const double rt=arg(5), rb=arg(6), ra=arg(7), ca=arg(8), cb=arg(9);
-@@ -36,13 +36,26 @@
+@@ -36,22 +36,44 @@
      const double extra_cap = argc >= 23 ? arg(20) : 0;
      const double extra_esr = argc >= 23 ? arg(21) : 0;
      const double feed_resistance = argc >= 23 ? arg(22) : 0;
@@ -42,16 +42,28 @@
      double extra_voltage = 0;
      std::array<Interval,3> intervals;
      double out=0, vin=0, il=0, vca=0, vcb=0, gps=0, aux=0, bulk=0;
-@@ -51,7 +64,7 @@
++    const double en_top=arg(37), en_bottom=arg(38), en_cap=arg(39)*1e-9;
++    const double ratio=1.+en_top/en_bottom;
++    const double en_bias=arg(42)*1e-9*en_top;
++    const double en_rise=arg(40)*ratio+en_bias, en_fall=arg(41)*ratio+en_bias;
++    const double en_tau=en_top*en_bottom/(en_top+en_bottom)*en_cap;
++    const double en_alpha=en_tau>0 ? -std::expm1(-dt/en_tau) : 1.;
++    double filtered_vin=0;
++    unsigned enables=0, resets=0;
+     double on_until=0, off_until=0, start=-1;
+     for (long tick=0; tick<std::lround((bank_model>=2 ? .130 : .009)/dt); ++tick) {
          double t=tick*dt, drive=source*std::min(1.,t/.001);
-         if (start<0 && vin>=1.5*(1.+100./26.1)) start=t;
-         if (vin<1.4*(1.+100./26.1)) {start=-1; on_until=t;}
+-        if (start<0 && vin>=1.5*(1.+100./26.1)) start=t;
+-        if (vin<1.4*(1.+100./26.1)) {start=-1; on_until=t;}
 -        double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/.00475);
++        filtered_vin+=en_alpha*(vin-filtered_vin);
++        if (start<0 && filtered_vin>=en_rise) {start=t; ++enables;}
++        if (filtered_vin<en_fall) {if (start>=0) ++resets; start=-1; on_until=t;}
 +        double ref=start<0 ? 0 : vref*std::min(1.,(t-start)/(arg_soft_start));
          double fb=out+vca-vcb;
          if (start>=0 && fb<ref && t>=std::max(on_until,off_until)) {
              double ton=ron*ron_scale/(2.5e9*vin);
-@@ -86,12 +99,26 @@
+@@ -86,12 +108,26 @@
          if (excitation>0) { iaux=(out-aux)/.10; aux+=dt*iaux/excitation; }
          double extra_current = 0;
          if (extra_cap > 0) {
@@ -81,10 +93,10 @@
          if (feed_resistance>0) iq+=(fb-vin)/feed_resistance;
          vca+=dt*((sw-out-vca)/ra-iq)/ca;
          vcb+=dt*iq/cb;
-@@ -100,5 +127,5 @@
+@@ -100,5 +136,5 @@
      }
      std::cout<<std::setprecision(12);
      for (auto &a:intervals)
 -        std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<'\n';
-+        std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<' '<<start_peak<<' '<<min_iz<<' '<<max_iz<<' '<<all_peak_current<<'\n';
++        std::cout<<a.lo<<' '<<a.hi<<' '<<a.outside*dt<<' '<<a.vin_lo<<' '<<a.vin_hi<<' '<<a.peak_current<<' '<<start_peak<<' '<<min_iz<<' '<<max_iz<<' '<<all_peak_current<<' '<<enables<<' '<<resets<<'\n';
  }

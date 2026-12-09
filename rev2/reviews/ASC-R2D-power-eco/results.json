@@ -1,12 +1,12 @@
 {
   "main": {
     "cases": 4512,
-    "whole_run_peak_A": 3.30936734019,
+    "whole_run_peak_A": 3.3083762004,
     "passed": 4512,
-    "min_V": 4.91708187148,
-    "max_V": 5.09206914666,
-    "cold_peak_V": 5.06389857174,
-    "min_shunt_mA": 0.37709581221,
+    "min_V": 4.91667534312,
+    "max_V": 5.09213987758,
+    "cold_peak_V": 5.06386199421,
+    "min_shunt_mA": 0.37674705764500005,
     "controls": 16,
     "controls_rejected": 16,
     "original_solver_sha256": "c599f99913c40f7037d880ed6e3560b49962bcbb35dfed126eeea3c8472c220d"
@@ -46,5 +46,61 @@
     "maximum_V": 5.082742,
     "precharge_fixture_peak_V": 5.135473,
     "TI_library_sha256": "251545a36d3a9d9295eb00a061f622ef492035feacaaef2a61bf33f606caddb8"
+  },
+  "main_timing_sensitivity": {
+    "cases": 256,
+    "passed": 256,
+    "min_V": 4.907757432,
+    "max_V": 5.09343376299,
+    "cold_peak_V": 5.06694463649,
+    "peak_A": 3.36201168412
+  },
+  "candidate": "GR86 R2D PWR-E2",
+  "main_8V_startup": {
+    "cases": 2048,
+    "passed": 2048,
+    "single_start": 2048,
+    "minimum_V": 4.90726763717,
+    "maximum_V": 5.09733186974,
+    "cold_peak_V": 5.0595939629,
+    "peak_current_A": 3.20676571203,
+    "rising_V": [
+      6.51695988056401,
+      7.587324314663365
+    ],
+    "falling_V": [
+      6.151826460672318,
+      6.971682964096967
+    ]
+  },
+  "rejected_E1_startup": {
+    "cases": 128,
+    "passed": 32,
+    "single_start": 32,
+    "minimum_V": 4.90816835235,
+    "maximum_V": 5.09737486492,
+    "cold_peak_V": 5.0596024774,
+    "peak_current_A": 3.13115102421,
+    "rising_V": [
+      7.885035487424377,
+      7.885035487424377
+    ],
+    "falling_V": [
+      7.245205104071146,
+      7.245205104071146
+    ]
+  },
+  "refinement": {
+    "runs": 24,
+    "passed": 24,
+    "minimum_V": 4.90846233032,
+    "maximum_V": 5.09309127886,
+    "cold_peak_V": 5.06693287472,
+    "peak_A": 3.36069056818
+  },
+  "harness_bound_psi_by_hot_loop_ohms": {
+    "0.15": 2.7331222220313407,
+    "0.2": 2.8619995281821957,
+    "0.24": 2.965101373102897
   }
 }

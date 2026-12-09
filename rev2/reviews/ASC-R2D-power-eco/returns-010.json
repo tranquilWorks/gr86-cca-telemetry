@@ -38,12 +38,12 @@
     }
   },
   "film_sha256": {
-    "GR86_Rev1-PTH.drl": "281e635ba5d347e04d9efc6d182382243c2be79f360a6d39a17dff8dcb9c4d58",
-    "GR86_Rev1-NPTH.drl": "be26bb63008b77d9d86a0c9b803e12d0e29bd4d98f1687ea5a1c6147ce2a83b0",
-    "GR86_Rev1-F_Cu.gtl": "0e5fd24059e82dc337f95cf108a101c5edd14d859373fef2646446890ebfa485",
-    "GR86_Rev1-In1_Cu.g1": "ec2490d2f6c78a4f49c3f1f7b7937e446609aba8282f19997b11b4b249b67473",
-    "GR86_Rev1-In2_Cu.g2": "8a7b96a5247fee5526e7e2dfb9a533aa9996fe20ac43b58145d1f550b0923647",
-    "GR86_Rev1-B_Cu.gbl": "cc771940ae8083ce0d2493708dc830e8a0436f825b8a8d934cd3fda993e16684"
+    "GR86_Rev1-PTH.drl": "b0e25dc025d66e651b083fbd2004122ca77f4f93df774c12cf5d60267fc90cb6",
+    "GR86_Rev1-NPTH.drl": "34f22b3ed372b87830e55529dbb293dc8bbc0d25624c4053cdf8fd52d0c2d0d9",
+    "GR86_Rev1-F_Cu.gtl": "6fb73bcfb342740a5487d8749c60dd538c438773c6282e016e3c07aad60f25f1",
+    "GR86_Rev1-In1_Cu.g1": "c26a0fbc0a11233b52087427eeeddfaf4a3734d091c43c76264e6202a003cece",
+    "GR86_Rev1-In2_Cu.g2": "8c97b265a13c313f7be0b410223cce050227de91f61d8b505e601b13aa63e73a",
+    "GR86_Rev1-B_Cu.gbl": "b2c81f511746949435210f1c7657ecec4dc52282190a6127066b8786f3ed438c"
   },
   "scope": "Sampled local sheet conductance with native GND barrels only. Conductive paths outside the crop, contact/solder resistance, harness return, self-heating and nonuniform etch require measurement. Mesh resolution is a sensitivity, not a supplier guarantee."
 }

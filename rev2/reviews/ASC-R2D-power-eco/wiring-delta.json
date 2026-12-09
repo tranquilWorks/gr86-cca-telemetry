@@ -1,0 +1,20 @@
+{
+  "issued_pins": 1088,
+  "candidate_pins": 1105,
+  "added_components": [
+    "C130",
+    "C131",
+    "C132",
+    "C1409",
+    "C507",
+    "R129",
+    "U122"
+  ],
+  "added_pin_count": 17,
+  "moved_existing_pin": "R122.1 from 5V_SOURCE to 5V_SHUNT_ANODE",
+  "verified_issued_wiring_sha256": "b92b1b226d008d64df6982419e4864dc8f950d3745092e733f4f4875f693054b",
+  "candidate_wiring_sha256": "47379201047cbab20a6b854e6564d2a0a5d655e903653af2877e7ee42db0f36f",
+  "firmware_profile": 5,
+  "harness_contract": 2,
+  "paired_app_sha256": "68020c12a4ed6b4101990ec779daca564dacc6621bfb9655c64c625c242bf51a"
+}

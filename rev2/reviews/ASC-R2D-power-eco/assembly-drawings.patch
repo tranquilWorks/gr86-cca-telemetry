@@ -4,14 +4,14 @@
  ylo = min(y for x,y in edge)
  doc = pdf.open()
 -focus = ["U201","J801","J1201","U1101","Q1103","U1103","U1401","L1401","U601","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
-+focus = ["U122","C131","C507","U201","J801","J1201","U1101","Q1103","U1103","U1401","L1401","U601","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
++focus = ["C132","R126","U122","C131","C507","U201","J801","J1201","U1101","Q1103","U1103","U1401","L1401","U601","U1001","U1301","U301","U1002","U151","L151","U121","L121","D121","F101","F1101","F1","J701","J705","J706","C162","C206"]
  for side in ("Top","Bottom"):
      flip = -1 if side=="Bottom" else 1
 @@ -40,5 +40,5 @@
          return (42 + (x-xlo if flip==1 else xhi-x)*4.25, 100+(y-ylo)*4.25)
      page = doc.new_page(width=612,height=792)
 -    page.insert_text((42,48),f"ASC-R2D   {side} assembly",fontsize=21)
-+    page.insert_text((42,48),f"R2D PWR-E1   {side} assembly",fontsize=21)
++    page.insert_text((42,48),f"R2D PWR-E2   {side} assembly",fontsize=21)
      page.insert_text((42,69),"Looking at the fitted side. Blue outlines mark the components detailed below.",fontsize=9)
      draw(page,edge,transform,(.20,.24,.29),(.97,.97,.97))
 @@ -59,5 +59,5 @@
@@ -27,7 +27,7 @@
      stream.append('0 G 0.7 w')
      path([tuple(v/1e6 for v in loop.CPoint(i)) for i in range(loop.PointCount())], True)
 -    text(60, 738, 'GR86 Rev2 ASC-R2D  /  Enclosure fit', 19)
-+    text(60, 738, 'GR86 Rev2 R2D PWR-E1  /  Enclosure fit', 19)
++    text(60, 738, 'GR86 Rev2 R2D PWR-E2  /  Enclosure fit', 19)
      text(60, 715, 'Top view. Print on US Letter at 100% or Actual Size. Measure the scale bar first.')
      text(60, 700, 'Solid line is Edge.Cuts. Dashed boxes are projected component courtyards.')
 @@ -37,5 +37,5 @@

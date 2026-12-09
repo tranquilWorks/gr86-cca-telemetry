@@ -15,7 +15,7 @@ class PressureReview(unittest.TestCase):
             instrument="synthetic",condition="example",sweep=d,reference_psi=p,recorded_psi=p,
             expanded_uncertainty_psi=.20,board_excitation_V=5,remote_B_minus_A_V=4.95,
             signal_C_minus_A_V=2.5,return_A_to_board_V=.01,raw_SIG=128,raw_EXC=255,
-            valid="1",raw_capture="samples.bin") for d in ("up","down") for p in (0,75,150)]
+            valid="1",raw_capture="samples.bin") for d in ("up","down") for p in ((0,75,150) if d=="up" else (150,75,0))]
     def result(self):
         path=self.directory/"measurements.csv"
         with path.open("w",newline="") as f:
@@ -26,6 +26,12 @@ class PressureReview(unittest.TestCase):
         self.rows.pop();self.assertFalse(self.result()["passed"])
     def test_duplicate_cannot_replace_point(self):
         self.rows[-1]=self.rows[-2];self.assertFalse(self.result()["passed"])
+    def test_extra_duplicate(self):
+        self.rows.append(self.rows[-1].copy());self.assertFalse(self.result()["passed"])
+    def test_downward_sweep_taken_upward(self):
+        self.rows[3:]=reversed(self.rows[3:]);self.assertFalse(self.result()["passed"])
+    def test_capture_pinned(self):
+        self.assertEqual(len(self.result()["raw_capture_sha256"]["samples.bin"]),64)
     def test_rail(self):
         self.rows[0]["board_excitation_V"]=4.899;self.assertFalse(self.result()["passed"])
     def test_guard(self):

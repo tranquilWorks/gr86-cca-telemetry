@@ -93,14 +93,14 @@
     "MH903",
     "MH904"
   ],
-  "board_sha256": "23952014cbb631d0c64b38a9fbc8d176ad5c4fa0813b5d1141f0508da62410c2",
-  "electrical_terminals": 1103,
-  "physical_numbered_pads": 1120,
+  "board_sha256": "663b5124e02c24b321f810d45426a0df3f9e62f9ef85ee833ae1eb324d4dc4b8",
+  "electrical_terminals": 1105,
+  "physical_numbered_pads": 1122,
   "rejected_controls": {
     "copper_ring": "F1 has copper or a missing drill on an unnumbered mounting hole",
     "one_repeated_pad": "U1401.7 expected SENSOR_REG, found GND",
     "swapped_net": "C1003.1 expected +3V3, found GND"
   },
-  "xml_components": 395,
-  "xml_sha256": "55668514bfaec7c4bf38838e9f244bc12b033549ac009b1fade247a12d7ee97c"
+  "xml_components": 396,
+  "xml_sha256": "914b891c2062db0b780536ce26fac7019da800b71dbb75180c8319b9242a97ad"
 }

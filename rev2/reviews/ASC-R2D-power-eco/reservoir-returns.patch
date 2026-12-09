@@ -1,0 +1,72 @@
+--- a/return_paths.py
++++ b/return_paths.py
+@@ -16,10 +16,17 @@
+ LAYERS=("gtl","g1","g2","gbl")
+ MIN_THICK=(.060,.030,.030,.060)
+ 
+-def run(films, pitch):
++def run(films, pitch, sink, source):
+     board=pcb.LoadBoard(str(ROOT/'cad/GR86_Rev1.kicad_pcb'))
+     # Truncate the board locally. Copper outside this rectangle provides parallel paths.
+-    bounds=(21.,-84.,72.,-62.)
++    def pad(ref):
++        return next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber()=="2")
++    def center(ref):
++        point=pad(ref).GetPosition()
++        return pcb.ToMM(point.x),-pcb.ToMM(point.y)
++    (ax,ay),(bx,by)=center(sink),center(source)
++    bounds=(math.floor(min(ax,bx)-8),math.floor(min(ay,by)-8),
++            math.ceil(max(ax,bx)+8),math.ceil(max(ay,by)+8))
+     window=box(*bounds)
+     xx=np.arange(bounds[0],bounds[2],pitch); yy=np.arange(bounds[1],bounds[3],pitch)
+     x,y=np.meshgrid(xx,yy);ny,nx=x.shape
+@@ -72,18 +79,18 @@
+             edges.append(np.array([(n,m) for n in a for m in b],dtype=int))
+             conduct.append(np.full(len(a)*len(b),wire_g/(len(a)*len(b))))
+     ends=np.vstack(edges);g=np.concatenate(conduct)
+-    def terminal(ref,pin,ring):
+-        p=next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber()==pin)
+-        pt=p.GetPosition();px=pcb.ToMM(pt.x);py=-pcb.ToMM(pt.y)
+-        if ring:
+-            radius=pcb.ToMM(p.GetDrillSize().x)/2
+-            return grid(0,px,py,radius+.20,lambda d:d>=radius)
+-        # Subset wholly within the top-side output capacitor's return pad.
+-        return grid(0,px,py,.40)
+-    ground=terminal('C1404','2',False)
+-    if len(ground)==0:raise ValueError("No sampled output capacitor ground pad")
++    def terminal(ref):
++        land=pad(ref)
++        if land.GetNetname()!="GND":
++            raise ValueError("Expected a grounded capacitor terminal at "+ref)
++        fx,fy=center(ref)
++        layer={pcb.F_Cu:0,pcb.B_Cu:3}[board.FindFootprintByReference(ref).GetLayer()]
++        radius=min(.40,pcb.ToMM(min(land.GetSize()))*.35)
++        return grid(layer,fx,fy,radius)
++    ground=terminal(sink)
++    if len(ground)==0:raise ValueError("No sampled capacitor ground pad")
+     from collections import deque
+-    # The graph includes isolated foreign copper; solve only the component connected to C1404.2.
++    # The graph includes isolated foreign copper; solve only the component connected to the sink pad.
+     near=[[] for _ in range(total)]
+     for a,b in ends:near[a].append(b);near[b].append(a)
+     active=np.zeros(total,dtype=bool);todo=deque(ground);active[ground]=True
+@@ -98,8 +105,8 @@
+         q=(z[u]-z[v])*g
+         out=np.bincount(u,q,size)-np.bincount(v,q,size);out[fixed]=z[fixed];return out
+     results={}
+-    for ref in ('J701','J702','J703','J704'):
+-        port=terminal(ref,'2',True)
++    for ref in (source,):
++        port=terminal(ref)
+         if not len(port) or not np.all(active[port]):raise ValueError(f"{ref}.2 is disconnected at mesh pitch {pitch}")
+         inject=ids[port];rhs=np.zeros(size);rhs[inject]=1/len(inject)
+         z=np.zeros(size);r=rhs.copy();h=r/diag;d=h.copy();rq=np.dot(r,h)
+@@ -110,7 +117,7 @@
+             h=r/diag;new=np.dot(r,h);d=h+(new/rq)*d;rq=new
+         else:raise ValueError("Return solve did not converge")
+         results[ref]=dict(ohm_at_100C=float(np.mean(z[inject])),residual_A=float(norm),iterations=iteration+1)
+-    return dict(pitch_mm=pitch,window_mm=bounds,reference='C1404.2, output capacitor return',
++    return dict(pitch_mm=pitch,window_mm=bounds,reference=sink+'.2',
+                 finish_min_um=[60,30,30,60],plating_um=20,board_depth_mm=1.67,ports=results,
+                 film_sha256={p.name:sha256(p.read_bytes()).hexdigest() for p in films_used},
+                 scope="Sampled local sheet conductance with native GND barrels only. Conductive paths outside the crop, contact/solder resistance, harness return, self-heating and nonuniform etch require measurement. Mesh resolution is a sensitivity, not a supplier guarantee.")
