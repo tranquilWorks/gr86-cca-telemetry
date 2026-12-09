@@ -1,0 +1,75 @@
+{
+  "cases": {
+    "dump101_low_pinch_held_on_10uH_30nF": {
+      "samples": 94192,
+      "peak_W": 33.64077781371413,
+      "simultaneous_peak": {
+        "time_s": 0.022128149151604486,
+        "drain_source_V": 30.980403228086075,
+        "gate_source_V": -1.4288234212212174,
+        "drain_current_A": 1.0858728198610477
+      },
+      "forward_absorbed_J": 10.238763398090255,
+      "reverse_absorbed_J": 5.7596532232612025e-09,
+      "forward_seconds_over_420W": 0.0,
+      "max_forward_A": 1.3448251781354508
+    },
+    "negative112_low_pinch_enabled_10uH_200nF": {
+      "samples": 27068,
+      "peak_W": 84.13253296615403,
+      "simultaneous_peak": {
+        "time_s": 0.022037207823697887,
+        "drain_source_V": 58.587594747409504,
+        "gate_source_V": -1.3298737408029844,
+        "drain_current_A": 1.4360127485840168
+      },
+      "forward_absorbed_J": 0.001305446544606589,
+      "reverse_absorbed_J": 0.012555116795032347,
+      "forward_seconds_over_420W": 0.0,
+      "max_forward_A": 7.5376150093288175
+    },
+    "negative112_low_pinch_enabled_10uH_30nF": {
+      "samples": 27631,
+      "peak_W": 61.720471619985545,
+      "simultaneous_peak": {
+        "time_s": 0.02202392514787849,
+        "drain_source_V": 39.642713832270054,
+        "gate_source_V": -1.3717148639965728,
+        "drain_current_A": 1.5569184259465028
+      },
+      "forward_absorbed_J": 0.0012751535508070684,
+      "reverse_absorbed_J": 0.012558599624868305,
+      "forward_seconds_over_420W": 0.0,
+      "max_forward_A": 8.087620765276228
+    },
+    "negative220_hot_screen_off_2uH_30nF": {
+      "samples": 240768,
+      "peak_W": 471.30200971594815,
+      "simultaneous_peak": {
+        "time_s": 0.020053257912459575,
+        "drain_source_V": 51.316525312571486,
+        "gate_source_V": 0.5723844805024427,
+        "drain_current_A": 9.184215159643495
+      },
+      "forward_absorbed_J": 0.0004582819527033956,
+      "reverse_absorbed_J": 0.00014997684056268997,
+      "forward_seconds_over_420W": 2.6301419887506117e-07,
+      "max_forward_A": 9.545520977243653
+    },
+    "negative220_low_pinch_off_30uH_30nF": {
+      "samples": 240986,
+      "peak_W": 31.378552762541386,
+      "simultaneous_peak": {
+        "time_s": 0.020060486633168034,
+        "drain_source_V": 31.51886524014162,
+        "gate_source_V": -1.5162966330840177,
+        "drain_current_A": 0.995548301738302
+      },
+      "forward_absorbed_J": 0.0004616439867077522,
+      "reverse_absorbed_J": 0.00010817424746391284,
+      "forward_seconds_over_420W": 0.0,
+      "max_forward_A": 5.194758144871571
+    }
+  },
+  "comparison": "Littelfuse DS100260F specifies a 420 W point at 200 V, 2.1 A, 75 C case and one 5 s forward pulse. Time above that wattage is descriptive. Use the pulse-width-specific SOA curves and case temperature; a single power limit cannot certify SOA."
+}

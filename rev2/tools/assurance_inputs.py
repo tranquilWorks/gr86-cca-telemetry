@@ -57,9 +57,21 @@ def main():
     for name,role in (("production/BOM-for-quote.csv","manufacturing"),("production/assembly-order.md","manufacturing"),
                       ("verification/first-article.csv","requirement"),("verification/version-comparison.json","analysis_input"),
                       ("verification/CAM-continuity.json","analysis_input"),("manufacturing/Factory-Gerbers-and-drills.zip","manufacturing"),
-                      ("verification/production-simulation.csv","analysis_input"),("verification/power-transient.csv","analysis_input")):
+                      ("verification/limiter-waveforms.json","analysis_input"),("verification/system-simulation.json","analysis_input"),("verification/service-artwork.json","analysis_input"),
+                      ("production/cost-25x2.csv","analysis_input"),("verification/production-simulation.csv","analysis_input"),("verification/power-transient.csv","analysis_input")):
         path=out/name;path.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(ROOT/name,path)
         paths[name]=register(path,role)
+    models = [ROOT/"tools/system_sim.py",ROOT/"tools/power_transient.py",ROOT/"tools/measure_excitation.py",
+              ROOT/"tools/limiter_waveforms.py",ROOT/"tools/display_surge.py",ROOT/"tools/sd_power.py",
+              *(ROOT/"tools/system_models").glob("*.py"),*(ROOT/"tools/system_models").glob("*.inc"),
+              *(ROOT/"tools/system_models").glob("*.lib"),*(ROOT/"tools/system_models").glob("*.cir"),
+              *(ROOT/"tools/system_models").glob("*.csv"),*(ROOT/"tools/system_models").glob("*.json")]
+    for model in sorted(models):
+        name=model.relative_to(ROOT).as_posix()
+        path=out/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(model,path)
+        paths[name]=register(path,"analysis_input")
     board=Path("cad/GR86_Rev1.kicad_pcb")
     original=out/"source-format"/board.name
     original.parent.mkdir();shutil.copyfile(out/board,original);register(original,"source")

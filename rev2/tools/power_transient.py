@@ -4,12 +4,14 @@ from pathlib import Path
 import sys
 
 
-def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bulk_path=None):
+def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bulk_path=None,
+             reference_v=1.2, divider_scale=1.0):
     # Piecewise linear power switches. Timestamps are integer ticks to limit drift.
     coil = 47e-6 * .8
     cin, cout = 6.7e-6*c_scale, 44e-6*c_scale
     rin, dcr, rdson, vf = .47, .09, .25, .65
     ra, ca, cb, rt, rb = 22e3, 3.3e-9, 30e-12, 309e3, 100e3
+    rt *= divider_scale
     vin = out = il = vca = vcb = gps_cap = 0.0
     on_until = off_until = 0.
     enabled_at = pg_since = None
@@ -37,7 +39,7 @@ def simulate(source, load, softstart, c_scale, dt, initial=.15, fault=False, bul
         if vin < 1.4*(1+100/26.1):
             enabled_at = None
             on_until = t
-        reference = 0. if enabled_at is None else 1.2*min(1.,(t-enabled_at)/softstart)
+        reference = 0. if enabled_at is None else reference_v*min(1.,(t-enabled_at)/softstart)
         fb = out + vca - vcb
         if enabled_at is not None and fb < reference and t >= max(on_until, off_until):
             ton = 14.7e3/(2.5e9*vin)

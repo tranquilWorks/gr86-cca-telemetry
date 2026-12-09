@@ -36,7 +36,18 @@ def extract(page, code):
     # Next.js can split one component record in the middle of a JSON field.
     full = "".join(chunks)
     start = full.index('{"componentCode":"' + code + '","componentModelEn"')
-    return json.JSONDecoder().raw_decode(full[start:])[0]
+    record = json.JSONDecoder().raw_decode(full[start:])[0]
+    # Price records occur both as RSC references and hydrated JSON. Match the
+    # exact supplier code, deduplicate both copies, then check all boundaries.
+    pattern = (r'"componentCode":"' + re.escape(code) + r'","startNumber":(\d+),'
+               r'"endNumber":(-?\d+),"productPrice":([0-9.]+)')
+    tiers = sorted({(int(low),int(high),price) for low,high,price in re.findall(pattern,full)})
+    if (not tiers or tiers[0][0] != 1 or tiers[-1][1] != -1
+            or any(b[0] != a[1]+1 for a,b in zip(tiers,tiers[1:]))
+            or not any(abs(float(t[2])-record["initialPrice"]) < .000001 for t in tiers)):
+        raise ValueError(f"Unresolved USD quantity breaks for {code}")
+    record["verifiedTiers"] = [dict(minimum=lo,maximum=hi,unit_usd=price) for lo,hi,price in tiers]
+    return record
 
 def read(code):
     cache = args.cache / (code + ".html.gz")
@@ -65,7 +76,7 @@ def read(code):
                     overseas_stock=d["overseasStockCount"], presale=d.get("canPresaleNumber"),
                     base_loss=d.get("lossNumber"), minimum_placement=d.get("leastPatchNumber"),
                     package_quantity=d.get("encapsulationNumber"), assembly_mode=d.get("assemblyMode"),
-                    initial_price_usd=d.get("initialPrice"), page_sha256=hashlib.sha256(page).hexdigest(),
+                    initial_price_usd=d.get("initialPrice"), price_tiers_usd=d["verifiedTiers"], page_sha256=hashlib.sha256(page).hexdigest(),
                     retrieved_utc=datetime.fromtimestamp(cache.stat().st_mtime, timezone.utc).isoformat())
     except Exception as exc:
         item["error"] = str(exc)

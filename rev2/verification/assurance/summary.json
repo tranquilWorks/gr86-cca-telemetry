@@ -1,6 +1,6 @@
 {
   "canonical_inputs_unchanged": true,
-  "findings_count": 28,
+  "findings_count": 33,
   "framework_version": "0.2.1",
   "gates": {
     "bounded_case_checks": "BLOCKED",
@@ -32,7 +32,7 @@
   "review_sessions_executed": 0,
   "schema_version": "1.0",
   "scope": "Findings-only bounded assessment; all unperformed gates remain explicit",
-  "snapshot_id": "93d134f1cf94e198786984d3248817255d54be49188a0b73f2cd192064a8e651",
+  "snapshot_id": "52cca353147ae8270b893d0424a4830d29f0026f914f74428d54d7aacb1a9b96",
   "unimplemented_capabilities": [
     "Unrestricted native/entity coverage",
     "Production geometric/topological qualification",
