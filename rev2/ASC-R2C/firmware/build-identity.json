@@ -1,0 +1,40 @@
+{
+  "board": "ASC-R2C",
+  "firmware_profile": 5,
+  "harness_contract": 2,
+  "source_ancestor": "27d8ac0631b0acc7b1ff076e734a2b7fc50364fb",
+  "input_sha256": "bb3e69bc0d189a01315f95fe3fce318daf4a8a5d61a38505d3f5aebc95627fb4",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200",
+  "arduino_cli": "1.3.1",
+  "esp32_arduino": "3.3.6",
+  "NimBLE_Arduino": "2.3.6",
+  "linked_sketch_bytes": 866903,
+  "static_ram_bytes": 80964,
+  "products": {
+    "cca_telemetry.ino.bin": {
+      "bytes": 867056,
+      "sha256": "f4ba42c6672d7fccc33fd4effe9f5541148c26fb2275d5c8037839b238939d14",
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.bootloader.bin": {
+      "bytes": 20224,
+      "sha256": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.elf": {
+      "bytes": 15412736,
+      "sha256": "37d989efdcf9d51ab81b569121324d8867cda34c7e5b50c6476b45c80b4d8509",
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.merged.bin": {
+      "bytes": 8388608,
+      "sha256": "8661acbe4fa38574ba197a698f8b99b0c89d724d14a16efafcf908b8b1cd901a",
+      "unpacked_source_rebuild_identical": true
+    },
+    "cca_telemetry.ino.partitions.bin": {
+      "bytes": 3072,
+      "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "unpacked_source_rebuild_identical": true
+    }
+  }
+}

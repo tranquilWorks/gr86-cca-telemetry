@@ -1,0 +1,25 @@
+{
+  "normal_vehicle_input_V": [
+    9.5,
+    16
+  ],
+  "source_allocation_A": 2,
+  "source_fuse_A": 3,
+  "core_branch": {
+    "local_series_resistance_model_ohm": 0.6,
+    "main_to_protected_drop_model_V": 1.5
+  },
+  "display_branch": {
+    "path_series_resistance_model_ohm": 0.38,
+    "dvdT_capacitance_F": 4.7e-07,
+    "ilim_ohm": 12000,
+    "mode_resistor_ohm": 402000,
+    "remote_input_capacitance_budget_F": 0.00022
+  },
+  "protected_bus_calculation_V": 8,
+  "display_max_regulated_W": 5,
+  "core_continuous_W": 3,
+  "core_short_peak_W": 4.25,
+  "display_conversion_efficiency_assumption": 0.85,
+  "core_conversion_efficiency_assumption": 0.8
+}

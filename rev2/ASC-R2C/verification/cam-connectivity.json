@@ -1,0 +1,47 @@
+{
+  "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+  "layers": {
+    "1": 489,
+    "2": 458,
+    "3": 396,
+    "4": 509
+  },
+  "records": {
+    "317": 758,
+    "327": 1055,
+    "367": 21
+  },
+  "nets": 268,
+  "plated_barrels": 758,
+  "unprobed_conductive_groups": 0,
+  "unmatched": [
+    "327LED_GPS_A        D606  -2          A01X+022968Y-018524X0344Y0374R000S2",
+    "327SENSOR_REG       U1401 -8          A01X+018533Y-026161X0138Y0276R000S2",
+    "327LED_CAN_K        D608  -1          A01X+027662Y-027913X0344Y0374R000S2",
+    "327LED_CAN_A        D608  -2          A01X+028282Y-027913X0344Y0374R000S2",
+    "327SPLAY_GATE_DRV   R1126 -1          A01X-007077Y-016929X0315Y0374R000S2",
+    "327+3V3             R1127 -1          A01X-001407Y-017106X0315Y0374R000S2",
+    "327+5V              C1401 -1          A01X+016043Y-027559X0394Y0866R000S2",
+    "327EXC_FB           R1402 -2          A01X+015719Y-028799X0315Y0374R000S2",
+    "327LED_BLE_A        D609  -2          A01X+035901Y-021890X0344Y0374R000S2",
+    "327LED_OIL_K        D610  -1          A01X+036698Y-021890X0344Y0374R000S2",
+    "327LED_OIL_A        D610  -2          A01X+037318Y-021890X0344Y0374R000S2",
+    "327EXC_DIV_TOP      R1401 -2          A01X+018199Y-028799X0315Y0374R000S2",
+    "327EXC_DIV_BOT      R1404 -1          A01X+019291Y-028947X0315Y0374R270S2",
+    "327LED_GPS_A        R606  -2          A04X+022982Y-018524X0315Y0374R000S1",
+    "327+3V3             C601  -1          A04X+020049Y-025610X0354Y0374R000S1",
+    "327SPLAY_GATE_DRV   R1125 -1          A04X-004242Y-018524X0315Y0374R000S1",
+    "327DISPLAY_GATE     R1125 -2          A04X-003593Y-018524X0315Y0374R000S1"
+  ],
+  "shorts": [],
+  "opens": {},
+  "test_sha256": "30c51788105c3e79c0824a28f16b88c3f93b0f224a05e4fdacf075ef3ff206b3",
+  "film_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "1fe62d347dc7b0f9e8cd3c527689569672314877ba5038cede5358b0b64864c6",
+    "GR86_Rev1-In1_Cu.g1": "03bb7eb34b7933210c65561aa4aacde268984fad06a9c141e903137231ffe543",
+    "GR86_Rev1-In2_Cu.g2": "cec4643f5af3d6b6a88eb2b7a980c30395c6e33481c154e36b74965acb8f58e7",
+    "GR86_Rev1-B_Cu.gbl": "9911c750e5fd21110eef0bdd07d24b50e4b88d13d742b67b2eef9d14f47e9770",
+    "GR86_Rev1-PTH.drl": "0b91da3d9fa2660f0259ddce6c5a578ed5981ed28cc8925723ee930107bf3cca",
+    "GR86_Rev1-NPTH.drl": "8e0c6fafb7b969e97368ed55ebd4de856ec8e99b32bfd34c24f6565e67235db8"
+  }
+}

@@ -1,5 +1,7 @@
 # GR86 logger · ASC-R2B
 
+The separately versioned [ASC-R2C engineering issue](ASC-R2C/README.md) contains the updated board, firmware, drawings and disposition. The files at this directory level belong to ASC-R2B.
+
 This is the routed 25-board engineering candidate for the 2025 US LHD GR86 Hakone. The marking on the PCB is **GR86 REV2 ASC-R2B**. JLC fits the ESP32-S3-WROOM-1-N8R2, nine through-hole headers, two 1 A fuses and the rest of the 301-position factory population. The owner fits the PA1616D at U401. The four external analog ports, onboard SD, ASC vehicle interface, expansion CAN, RS485, USB and harness H2 retain their prior assignments.
 
 **Engineering quote only.** The marked issue carries Grind2Grid LLC and Kian Bianco. Six of eight new regulator tolerance/load corners exceeded the 4.90–5.10 V engineering window. Probe the pressure sensor and close the display transient-energy and vehicle source budgets before approving a production lot. JLC material allocation, the loaded supply measurements and independent review remain open. The formal assessment returned FAIL. [25-board packet](production/ASC-R2B-25-for-quote.zip) · [Layout, simulations and disposition](production/layout-review.md) · [Formal findings](verification/assurance/summary.json)

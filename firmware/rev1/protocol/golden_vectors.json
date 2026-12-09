@@ -1,0 +1,29 @@
+{
+  "description": "Fixed Rev1 little-endian/IEEE-CRC32/COBS vectors; wire_hex includes the final 00 delimiter.",
+  "crc_check_ascii": "123456789",
+  "crc_check_hex": "cbf43926",
+  "vectors": [
+    {
+      "name": "hello",
+      "sequence": 1,
+      "mono_us": 1000000,
+      "boot_id_hex": "0102030405060708",
+      "schema_id": 34305,
+      "schema_revision": 1,
+      "capabilities": 15,
+      "raw_hex": "53860101100000000100000040420f000000000008070605040302010186000001000f007c533d82",
+      "wire_hex": "0653860101100101020101010440420f010101010b08070605040302010186010201020f057c533d8200"
+    },
+    {
+      "name": "rpm_and_oil_pressure",
+      "sequence": 2,
+      "mono_us": 1000000,
+      "samples": [
+        {"channel_id": 1, "value": 4200, "age_us": 5000, "validity": 1, "quality": 0},
+        {"channel_id": 2, "value": 345000, "age_us": 10000, "validity": 1, "quality": 0}
+      ],
+      "raw_hex": "538601031c0000000200000040420f00000000000200000001000100681000008813000002000100a843050010270000024ad50c",
+      "wire_hex": "06538601031c0101020201010440420f01010101020201010201020103681001038813010202020104a843050310270105024ad50c00"
+    }
+  ]
+}

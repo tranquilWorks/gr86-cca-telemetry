@@ -1,0 +1,9 @@
+# Kit and client compatibility
+
+The 2025 US LHD Hakone uses the H2 ASC-only adapter. The native CAN1 transmitter link and termination are open and the S3 runs Classical CAN in listen-only mode. A different car requires an electrically compatible adapter and a validated profile. CAN FD on another vehicle consumes CAN2 and needs a deliberate assignment.
+
+J706 provides the independent CAN2 bus and a raw pulse provision. Confirm vendor, hardware and firmware revision, connector cavities, reference/return, electrical output and any permissible sharing before connecting a kit. Reserved power stays off. The existing GJP Gen2 OBD2 3.3.4 decoder is opt-in and requires its documented message. The receive-only controller needs another node to acknowledge a transmitter on a two-node bus. The logger supplies no ACK in its present listen mode. Retain independent oil and auxiliary analog inputs for a later pressure or boost sensor. Confirm sensor supply, scaling and the shared 75 mA limit.
+
+The Hachi ASC adapter provides harness information. Its listing does not establish an ethanol-kit message, frequency scale or permission to parallel an ECU sensor. Raw captures and known ethanol/temperature references are required before reporting decoded Hachi values. [Hachi ASC adapter](https://hachielectronics.com/products/2022-gr86-brz-asc-can-adapter) · [GJP downloads](https://geraldjustprojects.com/gjp-io-box-download-frs-gt86-brz-gr86/)
+
+RaceChrono uses its DIY BLE characteristics for GNSS, CAN and synthetic channels. The logger also records to SD without BLE. USB CDC and RS485 carry the versioned wired protocol in the firmware source archive. The separate host supplies USB attachment VBUS. J705 pins 1–4 provide protected vehicle power, ground, A and B. A remote screen can show local information without the phone. App-derived Monitor fields require a current phone session. [RaceChrono BLE specification](https://github.com/aollin/racechrono-ble-diy-device)
