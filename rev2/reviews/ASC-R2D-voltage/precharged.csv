@@ -1,0 +1,5 @@
+variant,input_V,cap_fraction,corner,efuse_ohm,max_step_ns,prelow,prehigh,applylow,applyhigh,releaselow,releasehigh,fullavg,endavg,startuphigh,completed,min_operating_V,max_operating_V,window_ok,startup_bypassed_ok,result
+precharged,4.9,0.35,-1,0.25,5,4.963863,4.964322,4.919614,4.963871,4.919619,4.961888,4.919864,4.961709,5.018673,4.961874,4.919614,4.964322,True,N/A,PASS
+precharged,4.9,0.35,1,0.25,5,5.08215,5.082679,5.037749,5.082158,5.037755,5.079887,5.038006,5.079714,5.135475,5.079872,5.037749,5.082679,True,N/A,PASS
+precharged,5.1,0.35,-1,0.25,5,4.963707,4.964139,4.919517,4.963716,4.919523,4.961808,4.919766,4.961627,5.018248,4.961793,4.919517,4.964139,True,N/A,PASS
+precharged,5.1,0.35,1,0.25,5,5.081884,5.082391,5.037565,5.081893,5.037571,5.079757,5.03782,5.079579,5.135258,5.079742,5.037565,5.082391,True,N/A,PASS

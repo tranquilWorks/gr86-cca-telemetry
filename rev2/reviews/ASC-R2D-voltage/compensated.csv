@@ -1,0 +1,5 @@
+variant,input_V,cap_fraction,corner,efuse_ohm,max_step_ns,prelow,prehigh,applylow,applyhigh,releaselow,releasehigh,fullavg,endavg,startuphigh,completed,min_operating_V,max_operating_V,window_ok,startup_bypassed_ok,result
+compensated,4.9,0.35,-1,0.25,5,2.717552,2.94472,2.935217,3.453225,3.453225,3.952397,3.429764,3.92483,2.94472,3.952386,2.717552,3.952397,False,True,FAIL
+compensated,4.9,0.35,1,0.25,5,,,,,,,,,,,,,,,INCOMPLETE
+compensated,5.1,0.35,-1,0.25,5,2.723763,2.950282,2.940772,3.457254,3.457254,3.955163,3.433858,3.927674,2.950282,3.955157,2.723763,3.955163,False,True,FAIL
+compensated,5.1,0.35,1,0.25,5,2.752498,2.987749,2.978322,3.516028,3.516028,4.031724,3.491714,4.003158,2.987749,4.031715,2.752498,4.031724,False,True,FAIL

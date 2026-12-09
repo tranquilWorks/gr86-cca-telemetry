@@ -1,0 +1,54 @@
+{
+  "kicad": "9.0.9",
+  "fitted_erc": 0,
+  "trial_erc": 0,
+  "existing_netlisted_pins_preserved": 1088,
+  "new_pins": 4,
+  "parts": {
+    "R507": {
+      "value": "0.020R /1%",
+      "mpn": "WSL2512R0200FEA",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "pins": [
+        "OIL_EFUSE_OUT",
+        "OIL_5V"
+      ]
+    },
+    "R1404": {
+      "value": "14.3R /0.1% 10ppm",
+      "mpn": "RT0603BRB0714R3L",
+      "footprint": "RevB:R_0603_1608Metric",
+      "pins": [
+        "EXC_DIV_BOT",
+        "GND"
+      ]
+    },
+    "C501": {
+      "value": "47u /10V X7R",
+      "mpn": "GRM32ER71A476KE15L",
+      "footprint": "Rev1:Murata_GRM32_1210",
+      "pins": [
+        "OIL_DVDT",
+        "OIL_EFUSE_RTN"
+      ]
+    },
+    "C507": {
+      "value": "220u /10V POLYMER",
+      "mpn": "10SVPE220M",
+      "footprint": "Capacitor_SMD:CP_Elec_6.3x5.9",
+      "pins": [
+        "OIL_5V",
+        "GND"
+      ]
+    },
+    "C1409": {
+      "value": "220n /25V X7R",
+      "mpn": "GRM188R71E224KA88D",
+      "footprint": "RevB:C_0603_1608Metric",
+      "pins": [
+        "SENSOR_REG",
+        "EXC_FB"
+      ]
+    }
+  }
+}

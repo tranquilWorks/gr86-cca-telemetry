@@ -1,0 +1,2 @@
+variant,input_V,cap_fraction,corner,efuse_ohm,max_step_ns,prelow,prehigh,applylow,applyhigh,releaselow,releasehigh,fullavg,endavg,startuphigh,completed,min_operating_V,max_operating_V,window_ok,startup_bypassed_ok,result
+compensated,4.9,0.35,1,0.25,2.5,2.746036,2.981963,2.972543,3.511834,3.511834,4.028837,3.487452,4.000193,2.981963,4.028827,2.746036,4.028837,False,True,FAIL

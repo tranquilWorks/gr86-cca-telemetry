@@ -1,0 +1,405 @@
+--- a/rev2/ASC-R2D/cad/Sensor_Supply.kicad_sch
++++ b/rev2/ASC-R2D/cad/Sensor_Supply.kicad_sch
+@@ -5,3 +5,3 @@
+  (paper "A3")
+- (title_block (title "Four-port precision sensor excitation") (rev "ASC-R2D") (comment 1 "Development source"))
++ (title_block (title "Four-port precision sensor excitation") (rev "R2D VOLTAGE TRIAL") (comment 1 "Development source"))
+  (lib_symbols (symbol "Rev1:TPS63070RNMR" (pin_names (offset 0.762)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 13.969999999999999 0) (effects (font (size 1.27 1.27)))) (property "Value" "TPS63070RNMR" (at 0 -13.969999999999999 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Rev1:TI_RNM0015A" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps63070.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "TPS63070RNMR_0_1" (rectangle (start -12.7 11.43) (end 12.7 -11.43) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS63070RNMR_1_1" (pin power_in line (at -15.24 8.89 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1))))) (pin power_in line (at -15.24 6.35 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "13" (effects (font (size 1 1))))) (pin input line (at -15.24 3.81 0) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "14" (effects (font (size 1 1))))) (pin input line (at -15.24 1.27 0) (length 2.54) (name "PS/SYNC" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))) (pin input line (at -15.24 -1.27 0) (length 2.54) (name "VSEL" (effects (font (size 1 1)))) (number "15" (effects (font (size 1 1))))) (pin output line (at -15.24 -3.81 0) (length 2.54) (name "VAUX" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -6.35 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1))))) (pin power_in line (at -15.24 -8.89 0) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "10" (effects (font (size 1 1))))) (pin passive line (at 15.24 8.89 180) (length 2.54) (name "L1" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1))))) (pin passive line (at 15.24 6.35 180) (length 2.54) (name "L2" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1))))) (pin power_out line (at 15.24 3.81 180) (length 2.54) (name "VOUT" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1))))) (pin passive line (at 15.24 1.27 180) (length 2.54) (name "VOUT" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1))))) (pin input line (at 15.24 -1.27 180) (length 2.54) (name "FB" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1))))) (pin passive line (at 15.24 -3.81 180) (length 2.54) (name "FB2" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1))))) (pin open_collector line (at 15.24 -6.35 180) (length 2.54) (name "PG" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1))))))) (symbol "Device:L" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "L" (at -1.27 0 90) (effects (font (size 1.27 1.27)))) (property "Value" "L" (at 1.905 0 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "inductor choke coil reactor magnetic" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Inductor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "L_0_1" (arc (start 0 -2.54) (mid 0.6323 -1.905) (end 0 -1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 -1.27) (mid 0.6323 -0.635) (end 0 0) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 0) (mid 0.6323 0.635) (end 0 1.27) (stroke (width 0) (type default)) (fill (type none))) (arc (start 0 1.27) (mid 0.6323 1.905) (end 0 2.54) (stroke (width 0) (type default)) (fill (type none)))) (symbol "L_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:C" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes) (property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "C" (at 0.635 -2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Unpolarized capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "C_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "C_0_1" (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "C_1_1" (pin passive line (at 0 3.81 270) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "R" (at 2.032 0 90) (effects (font (size 1.27 1.27)))) (property "Value" "R" (at 0 0 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at -1.778 0 90) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "R res resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "R_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))))
+@@ -96,3 +96,3 @@
+  (global_label "EXC_DIV_BOT" (shape bidirectional) (at 121.92 182.88 0) (effects (font (size 1 1)) (justify left)) (uuid "de64a35c-d325-5db5-a36d-59015d6a6f14"))
+- (symbol (lib_id "Device:R") (at 167.64 173.99 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b6987b90-5d96-51c6-aaee-70cb66ed6f70") (property "Reference" "R1404" (at 171.45 172.72 0) (effects (font (size 1 1)) (justify left))) (property "Value" "12R /0.1%" (at 171.45 175.26 0) (effects (font (size 1 1)) (justify left))) (property "Footprint" "RevB:R_0603_1608Metric" (at 167.64 173.99 0) (effects (font (size 1 1)) hide)) (property "MPN" "RT0603BRD0712RL" (at 167.64 173.99 0) (effects (font (size 1 1)) hide)) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/671d4f77-3385-535b-98e6-1598e2bb08f0" (reference "R1404") (unit 1)))) (pin "1" (uuid "f11d81cf-4bbc-5f29-babc-d800d4c6b36c")) (pin "2" (uuid "166f7362-61ee-5e8d-ae49-7ce1fa97bdbc")) (property "Datasheet" "https://jlcpcb.com/partdetail/C861108" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "YAGEO" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "LCSC" "C861108" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "FACTORY_SMT" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementRoute" "JLC_CATALOG" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://jlcpcb.com/partdetail/C861108" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "RT0603BRD0712RL" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "12 ohm divider trim to provide unload headroom. Verify board and harness limits at both endpoints." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "12 ohm divider trim to provide unload headroom. Verify board and harness limits at both endpoints." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
++ (symbol (lib_id "Device:R") (at 167.64 173.99 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b6987b90-5d96-51c6-aaee-70cb66ed6f70") (property "Reference" "R1404" (at 171.45 172.72 0) (effects (font (size 1 1)) (justify left))) (property "Value" "14.3R /0.1% 10ppm" (at 171.45 175.26 0) (effects (font (size 1 1)) (justify left))) (property "Footprint" "RevB:R_0603_1608Metric" (at 167.64 173.99 0) (effects (font (size 1 1)) hide)) (property "MPN" "RT0603BRB0714R3L" (at 167.64 173.99 0) (effects (font (size 1 1)) hide)) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/671d4f77-3385-535b-98e6-1598e2bb08f0" (reference "R1404") (unit 1)))) (pin "1" (uuid "f11d81cf-4bbc-5f29-babc-d800d4c6b36c")) (pin "2" (uuid "166f7362-61ee-5e8d-ae49-7ce1fa97bdbc")) (property "Datasheet" "https://www.lcsc.com/product-detail/C860123.html" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "YAGEO" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "LCSC" "C860123" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "CIRCUIT_TRIAL" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementRoute" "JLC_CATALOG" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://www.lcsc.com/product-detail/C860123.html" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "RT0603BRB0714R3L" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "Feedback trim. Sensitivity analysis budgets 25 ppm/K." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "Feedback trim. Sensitivity analysis budgets 25 ppm/K." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
+  (wire (pts (xy 167.64 170.18) (xy 167.64 165.1)) (stroke (width 0) (type default)) (uuid "f80b6ea0-2748-5e50-86fe-4a7ff7b0eb8b"))
+@@ -102,2 +102,22 @@
+  (text "U501 protects the four ports downstream. TP505 measures the delivered excitation. PS/SYNC low selects forced PWM." (at 22.86 15.24 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "4164509e-72e0-5f59-a4d6-837e64d08538"))
++ (symbol (lib_id "Device:C") (at 223.52 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b1732f45-c8c3-5b08-b4b8-7c57860ff835")
++ (property "Reference" "C1409" (at 228.60 173.99 0) (effects (font (size 1 1)) (justify left)))
++ (property "Value" "220n /25V X7R" (at 228.60 176.53 0) (effects (font (size 1 1)) (justify left)))
++ (property "Footprint" "RevB:C_0603_1608Metric" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "MPN" "GRM188R71E224KA88D" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "SupplierMPN" "GRM188R71E224KA88D" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Manufacturer" "Murata Electronics" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "LCSC" "" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "ProcurementURL" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Qualification" "Feedback lead. Verify effective capacitance at 4.2 V bias across temperature." (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Description" "Feedback lead. Verify effective capacitance at 4.2 V bias across temperature." (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Assembly" "CIRCUIT_TRIAL" (at 228.60 176.53 0) (effects (font (size 1 1)) (hide yes)))
++ (pin "1" (uuid "c6806d20-5771-5031-b5fa-680f01a0d0d1"))
++ (pin "2" (uuid "044e5902-26df-50ea-a503-23e80a7490d0"))
++ (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/671d4f77-3385-535b-98e6-1598e2bb08f0" (reference "C1409") (unit 1)))))
++ (wire (pts (xy 223.52 171.45) (xy 223.52 166.37)) (stroke (width 0) (type default)) (uuid "37d0149b-fa0f-513a-b111-74be34c7ffac"))
++ (global_label "SENSOR_REG" (shape bidirectional) (at 223.52 166.37 0) (effects (font (size 1 1)) (justify left)) (uuid "b8c9fb92-c590-5f0b-9a93-6257992a6a71"))
++ (wire (pts (xy 223.52 179.07) (xy 223.52 184.15)) (stroke (width 0) (type default)) (uuid "0f09bb44-2b85-508d-a9b6-e7f080a1c229"))
++ (global_label "EXC_FB" (shape bidirectional) (at 223.52 184.15 0) (effects (font (size 1 1)) (justify left)) (uuid "8bdc42e6-78a6-5930-9922-9a97f9a23864"))
+ )
+--- a/rev2/ASC-R2D/cad/Oil_Pressure.kicad_sch
++++ b/rev2/ASC-R2D/cad/Oil_Pressure.kicad_sch
+@@ -5,4 +5,165 @@
+  (paper "A2")
+- (title_block (title "Sensor excitation and oil-pressure input") (date "2026-12-08") (rev "ASC-R2D") (company "GR86 / BRZ telemetry") (comment 1 "Engineering candidate for supplier review"))
+- (lib_symbols (symbol "Connector:TestPoint" (pin_numbers hide) (pin_names (offset 0.762) hide) (in_bom yes) (on_board yes) (property "Reference" "TP" (at 0 6.858 0) (effects (font (size 1.27 1.27)))) (property "Value" "TestPoint" (at 0 5.08 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "test point tp" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "test point" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "Pin* Test*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "TestPoint_0_1" (circle (center 0 3.302) (radius 0.762) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TestPoint_1_1" (pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))))) (symbol "Device:C" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes) (property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "C" (at 0.635 -2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Unpolarized capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "C_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "C_0_1" (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "C_1_1" (pin passive line (at 0 3.81 270) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "R" (at 2.032 0 90) (effects (font (size 1.27 1.27)))) (property "Value" "R" (at 0 0 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at -1.778 0 90) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "R res resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "R_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "RevB:ESD2CAN24DBZRQ1" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "ESD2CAN24DBZRQ1" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "ESD2CAN24DBZRQ1_0_1" (rectangle (start -6.35 5.08) (end 6.35 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ESD2CAN24DBZRQ1_1_1" (pin passive line (at -8.89 2.54 0) (length 2.54) (name "IO1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin passive line (at -8.89 0 0) (length 2.54) (name "IO2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin passive line (at 8.89 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))))) (symbol "RevB:OPA2333AIDR" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "OPA2333AIDR" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa333.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "OPA2333AIDR_0_1" (rectangle (start -11.43 7.62) (end 11.43 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "OPA2333AIDR_1_1" (pin output line (at 13.97 5.08 180) (length 2.54) (name "OUT_A" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 5.08 0) (length 2.54) (name "INA_N" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 2.54 0) (length 2.54) (name "INA_P" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin power_in line (at -13.97 0 0) (length 2.54) (name "VNEG" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 -2.54 0) (length 2.54) (name "INB_P" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 -5.08 0) (length 2.54) (name "INB_N" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin output line (at 13.97 2.54 180) (length 2.54) (name "OUT_B" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin power_in line (at 13.97 0 180) (length 2.54) (name "VPOS" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0))))))) (symbol "RevB:TPS26600PWPR" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "TPS26600PWPR" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2660.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "TPS26600PWPR_0_1" (rectangle (start -12.7 13.97) (end 12.7 -13.97) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS26600PWPR_1_1" (pin power_in line (at -15.24 11.43 0) (length 2.54) (name "IN1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin power_in line (at -15.24 8.89 0) (length 2.54) (name "IN2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 6.35 0) (length 2.54) (name "UVLO" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin no_connect line (at -15.24 3.81 0) (length 2.54) (name "NC1" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 1.27 0) (length 2.54) (name "OVP" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 -1.27 0) (length 2.54) (name "MODE" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 -3.81 0) (length 2.54) (name "SHDN" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin passive line (at -15.24 -6.35 0) (length 2.54) (name "RTN" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0))))) (pin power_in line (at -15.24 -8.89 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0))))) (pin output line (at 15.24 11.43 180) (length 2.54) (name "IMON" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 8.89 180) (length 2.54) (name "ILIM" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 6.35 180) (length 2.54) (name "DVDT" (effects (font (size 1.0 1.0)))) (number "12" (effects (font (size 1.0 1.0))))) (pin no_connect line (at 15.24 3.81 180) (length 2.54) (name "NC2" (effects (font (size 1.0 1.0)))) (number "13" (effects (font (size 1.0 1.0))))) (pin open_collector line (at 15.24 1.27 180) (length 2.54) (name "FLT_N" (effects (font (size 1.0 1.0)))) (number "14" (effects (font (size 1.0 1.0))))) (pin power_out line (at 15.24 -1.27 180) (length 2.54) (name "OUT1" (effects (font (size 1.0 1.0)))) (number "15" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 -3.81 180) (length 2.54) (name "OUT2" (effects (font (size 1.0 1.0)))) (number "16" (effects (font (size 1.0 1.0))))) (pin passive line (at -15.24 -11.43 0) (length 2.54) (name "EP_RTN" (effects (font (size 1.0 1.0)))) (number "17" (effects (font (size 1.0 1.0))))))) (symbol "power:PWR_FLAG" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes) (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "flag power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Special symbol for telling ERC where power comes from" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "PWR_FLAG_0_0" (pin power_out line (at 0 0 90) (length 0) (name "pwr" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (symbol "PWR_FLAG_0_1" (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)) (stroke (width 0) (type default)) (fill (type none))))) (symbol "RevB:PMEG2010BEA" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMEG2010BEA,115" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:Nexperia_SOD323_PMEG2010BEA" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG2010BEA.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "PMEG2010BEA_0_1" (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "PMEG2010BEA_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "RevB:SS16HE3_B_H" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "SS16HE3_B/H" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:D_SMA" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "SS16HE3_B_H_0_1" (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "SS16HE3_B_H_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))))
++ (title_block (title "Sensor excitation and oil-pressure input") (date "2026-12-08") (rev "R2D VOLTAGE TRIAL") (company "GR86 / BRZ telemetry") (comment 1 "Engineering candidate for supplier review"))
++ (lib_symbols 	(symbol "Device:C_Polarized"
++		(pin_numbers
++			(hide yes)
++		)
++		(pin_names
++			(offset 0.254)
++		)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(property "Reference" "C"
++			(at 0.635 2.54 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "C_Polarized"
++			(at 0.635 -2.54 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" ""
++			(at 0.9652 -3.81 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" "~"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Polarized capacitor"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "ki_keywords" "cap capacitor"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "ki_fp_filters" "CP_*"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(symbol "C_Polarized_0_1"
++			(rectangle
++				(start -2.286 0.508)
++				(end 2.286 1.016)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(polyline
++				(pts
++					(xy -1.778 2.286) (xy -0.762 2.286)
++				)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(polyline
++				(pts
++					(xy -1.27 2.794) (xy -1.27 1.778)
++				)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(rectangle
++				(start 2.286 -0.508)
++				(end -2.286 -1.016)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type outline)
++				)
++			)
++		)
++		(symbol "C_Polarized_1_1"
++			(pin passive line
++				(at 0 3.81 270)
++				(length 2.794)
++				(name "~"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++				(number "1"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++			)
++			(pin passive line
++				(at 0 -3.81 90)
++				(length 2.794)
++				(name "~"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++				(number "2"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++			)
++		)
++		(embedded_fonts no)
++	)
++ (symbol "Connector:TestPoint" (pin_numbers hide) (pin_names (offset 0.762) hide) (in_bom yes) (on_board yes) (property "Reference" "TP" (at 0 6.858 0) (effects (font (size 1.27 1.27)))) (property "Value" "TestPoint" (at 0 5.08 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 5.08 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "test point tp" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "test point" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "Pin* Test*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "TestPoint_0_1" (circle (center 0 3.302) (radius 0.762) (stroke (width 0) (type default)) (fill (type none)))) (symbol "TestPoint_1_1" (pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))))) (symbol "Device:C" (pin_numbers hide) (pin_names (offset 0.254)) (in_bom yes) (on_board yes) (property "Reference" "C" (at 0.635 2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "C" (at 0.635 -2.54 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 0.9652 -3.81 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "cap capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Unpolarized capacitor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "C_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "C_0_1" (polyline (pts (xy -2.032 -0.762) (xy 2.032 -0.762)) (stroke (width 0.508) (type default)) (fill (type none))) (polyline (pts (xy -2.032 0.762) (xy 2.032 0.762)) (stroke (width 0.508) (type default)) (fill (type none)))) (symbol "C_1_1" (pin passive line (at 0 3.81 270) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 2.794) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes) (property "Reference" "R" (at 2.032 0 90) (effects (font (size 1.27 1.27)))) (property "Value" "R" (at 0 0 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at -1.778 0 90) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "R res resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "R_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "RevB:ESD2CAN24DBZRQ1" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "ESD2CAN24DBZRQ1" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "ESD2CAN24DBZRQ1_0_1" (rectangle (start -6.35 5.08) (end 6.35 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ESD2CAN24DBZRQ1_1_1" (pin passive line (at -8.89 2.54 0) (length 2.54) (name "IO1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin passive line (at -8.89 0 0) (length 2.54) (name "IO2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin passive line (at 8.89 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))))) (symbol "RevB:OPA2333AIDR" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "OPA2333AIDR" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa333.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "OPA2333AIDR_0_1" (rectangle (start -11.43 7.62) (end 11.43 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "OPA2333AIDR_1_1" (pin output line (at 13.97 5.08 180) (length 2.54) (name "OUT_A" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 5.08 0) (length 2.54) (name "INA_N" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 2.54 0) (length 2.54) (name "INA_P" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin power_in line (at -13.97 0 0) (length 2.54) (name "VNEG" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 -2.54 0) (length 2.54) (name "INB_P" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin input line (at -13.97 -5.08 0) (length 2.54) (name "INB_N" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin output line (at 13.97 2.54 180) (length 2.54) (name "OUT_B" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin power_in line (at 13.97 0 180) (length 2.54) (name "VPOS" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0))))))) (symbol "RevB:TPS26600PWPR" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "TPS26600PWPR" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2660.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "TPS26600PWPR_0_1" (rectangle (start -12.7 13.97) (end 12.7 -13.97) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS26600PWPR_1_1" (pin power_in line (at -15.24 11.43 0) (length 2.54) (name "IN1" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin power_in line (at -15.24 8.89 0) (length 2.54) (name "IN2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 6.35 0) (length 2.54) (name "UVLO" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin no_connect line (at -15.24 3.81 0) (length 2.54) (name "NC1" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 1.27 0) (length 2.54) (name "OVP" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 -1.27 0) (length 2.54) (name "MODE" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin input line (at -15.24 -3.81 0) (length 2.54) (name "SHDN" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin passive line (at -15.24 -6.35 0) (length 2.54) (name "RTN" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0))))) (pin power_in line (at -15.24 -8.89 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0))))) (pin output line (at 15.24 11.43 180) (length 2.54) (name "IMON" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 8.89 180) (length 2.54) (name "ILIM" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 6.35 180) (length 2.54) (name "DVDT" (effects (font (size 1.0 1.0)))) (number "12" (effects (font (size 1.0 1.0))))) (pin no_connect line (at 15.24 3.81 180) (length 2.54) (name "NC2" (effects (font (size 1.0 1.0)))) (number "13" (effects (font (size 1.0 1.0))))) (pin open_collector line (at 15.24 1.27 180) (length 2.54) (name "FLT_N" (effects (font (size 1.0 1.0)))) (number "14" (effects (font (size 1.0 1.0))))) (pin power_out line (at 15.24 -1.27 180) (length 2.54) (name "OUT1" (effects (font (size 1.0 1.0)))) (number "15" (effects (font (size 1.0 1.0))))) (pin passive line (at 15.24 -3.81 180) (length 2.54) (name "OUT2" (effects (font (size 1.0 1.0)))) (number "16" (effects (font (size 1.0 1.0))))) (pin passive line (at -15.24 -11.43 0) (length 2.54) (name "EP_RTN" (effects (font (size 1.0 1.0)))) (number "17" (effects (font (size 1.0 1.0))))))) (symbol "power:PWR_FLAG" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes) (property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) hide)) (property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "flag power" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Special symbol for telling ERC where power comes from" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "PWR_FLAG_0_0" (pin power_out line (at 0 0 90) (length 0) (name "pwr" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (symbol "PWR_FLAG_0_1" (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)) (stroke (width 0) (type default)) (fill (type none))))) (symbol "RevB:PMEG2010BEA" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "PMEG2010BEA,115" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:Nexperia_SOD323_PMEG2010BEA" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PMEG2010BEA.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "PMEG2010BEA_0_1" (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "PMEG2010BEA_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "RevB:SS16HE3_B_H" (pin_numbers hide) (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 2.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "SS16HE3_B/H" (at 0 -2.54 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RevB:D_SMA" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_keywords" "diode Schottky" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_description" "Schottky diode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*" (at 0 0 0) (effects (font (size 1.27 1.27)) hide)) (symbol "SS16HE3_B_H_0_1" (polyline (pts (xy 1.27 0) (xy -1.27 0)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none))) (polyline (pts (xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "SS16HE3_B_H_1_1" (pin passive line (at -3.81 0 0) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 3.81 0 180) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))))
+  (text "Honeywell oil and excitation sense. OPA2333 gain 201 after the 1 M / 4.02 k input divider (nominal overall gain 0.805).\nR515 and R525 isolate the ADC capacitors. Reference sensed at the protected board-side oil supply." (at 17.78 15.24 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "51892816-5922-5566-aec2-0e6bfee70ae6"))
+@@ -63,3 +224,3 @@
+  (global_label "OIL_EFUSE_RTN" (shape bidirectional) (at 157.48 176.53 180) (effects (font (size 1.0 1.0)) (justify right)) (uuid "3017e32e-adf0-544c-a34c-1aa336987d5d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 157.48 176.53 0) (effects (font (size 1.27 1.27)) (justify left) hide)))
+- (symbol (lib_id "Device:C") (at 157.48 167.64 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "df1e2f0b-d9ea-56de-a0a4-5ae6aef800c4") (property "Reference" "C501" (at 162.56 166.37 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "2.2u /16V X7R 10%" (at 162.56 168.91 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "RevB:C_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (pin "1" (uuid "42902793-1e51-5ef3-913e-250e5d3b7490")) (pin "2" (uuid "84b71534-fac1-5bba-b0cb-ca9b57883b39")) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/10a4431b-b75e-5b80-9907-22de0cb05020" (reference "C501") (unit 1)))) (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/4e37ff87ae5a43519497b323e80d5f6c.pdf?productCode=C126589" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "Rev2 substitution. See assembly/substitutions.csv and verification." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "MPN" "GCM21BR71C225KA64L" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "LCSC" "C126589" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "GCM21BR71C225KA64L" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "Murata Electronics" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://jlcpcb.com/partdetail/C126589" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "FACTORY_SMT" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "GCM21BR71C225KA64L selected for ASC-R2. See assembly/substitutions.csv." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
++ (symbol (lib_id "Device:C") (at 157.48 167.64 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "df1e2f0b-d9ea-56de-a0a4-5ae6aef800c4") (property "Reference" "C501" (at 162.56 166.37 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "47u /10V X7R" (at 162.56 168.91 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Rev1:Murata_GRM32_1210" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (pin "1" (uuid "42902793-1e51-5ef3-913e-250e5d3b7490")) (pin "2" (uuid "84b71534-fac1-5bba-b0cb-ca9b57883b39")) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/10a4431b-b75e-5b80-9907-22de0cb05020" (reference "C501") (unit 1)))) (property "Datasheet" "https://jlcpcb.com/partdetail/C84494" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "Slows U501 turn-on. Verify effective capacitance and time to valid pressure." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "MPN" "GRM32ER71A476KE15L" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "LCSC" "C84494" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "GRM32ER71A476KE15L" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "Murata Electronics" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://jlcpcb.com/partdetail/C84494" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "CIRCUIT_TRIAL" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "Slows U501 turn-on. Verify effective capacitance and time to valid pressure." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
+  (wire (pts (xy 30.48 209.55) (xy 30.48 204.47)) (stroke (width 0) (type default)) (uuid "4ad4dafc-7c0b-56a5-858b-41349c9a44d4"))
+@@ -232,3 +393,3 @@
+  (global_label "OIL_5V" (shape bidirectional) (at 444.5 245.11 180) (effects (font (size 1 1)) (justify right)) (uuid "3b670670-b2cf-51e4-b621-27c8786a06c2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 444.5 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))))
+- (symbol (lib_id "Device:R") (at 444.5 236.22 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9658eb10-c6c6-5e77-902f-547b937d8de9") (property "Reference" "R507" (at 448.31 234.95 0) (effects (font (size 1.0 1.0)) (justify left))) (property "Value" "0.30R /1%" (at 448.31 237.49 0) (effects (font (size 1.0 1.0)) (justify left))) (property "Footprint" "Rev1:HoRS2512_1W" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "HoRS2512-1W-300mR-1%" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e5a61074-b54c-517a-ab93-a30f2b78899d")) (pin "2" (uuid "7f93094c-16f7-550e-98c7-2538dea5a56c")) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/10a4431b-b75e-5b80-9907-22de0cb05020" (reference "R507") (unit 1)))) (property "LCSC" "C2904492" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "HoRS2512-1W-300mR-1%" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "Milliohm" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://jlcpcb.com/partdetail/C2904492" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "FACTORY_SMT" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Datasheet" "https://jlcpcb.com/partdetail/C2904492" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "Shared excitation series damping. Use R158 land and confirm short clearing and recovery on the fixture." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "Shared excitation series damping. Use R158 land and confirm short clearing and recovery on the fixture." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
++ (symbol (lib_id "Device:R") (at 444.5 236.22 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9658eb10-c6c6-5e77-902f-547b937d8de9") (property "Reference" "R507" (at 448.31 234.95 0) (effects (font (size 1.0 1.0)) (justify left))) (property "Value" "0.020R /1%" (at 448.31 237.49 0) (effects (font (size 1.0 1.0)) (justify left))) (property "Footprint" "Resistor_SMD:R_2512_6332Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "WSL2512R0200FEA" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e5a61074-b54c-517a-ab93-a30f2b78899d")) (pin "2" (uuid "7f93094c-16f7-550e-98c7-2538dea5a56c")) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/10a4431b-b75e-5b80-9907-22de0cb05020" (reference "R507") (unit 1)))) (property "LCSC" "C553969" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "SupplierMPN" "WSL2512R0200FEA" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Manufacturer" "Vishay" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "ProcurementURL" "https://www.lcsc.com/product-detail/C553969.html" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Assembly" "CIRCUIT_TRIAL" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Datasheet" "https://www.lcsc.com/product-detail/C553969.html" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Description" "Sensor series path. Verify the replacement land and fault clearing." (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (property "Qualification" "Sensor series path. Verify the replacement land and fault clearing." (at 0 0 0) (effects (font (size 1 1)) (hide yes))))
+  (wire (pts (xy 514.35 236.22) (xy 509.27 236.22)) (stroke (width 0) (type default)) (uuid "7730b11a-6d09-5aba-9c60-1d06e318c216"))
+@@ -267,2 +428,22 @@
+  (global_label "5V_ANALOG" (shape bidirectional) (at 500.38 353.06 0) (effects (font (size 1 1)) (justify left)) (uuid "b2c7a392-55ac-5b90-83d0-0f4146e09b7e"))
++ (symbol (lib_id "Device:C_Polarized") (at 414.02 330.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2d4fd715-ce0c-5638-9ca6-8d74731fa041")
++ (property "Reference" "C507" (at 419.10 328.93 0) (effects (font (size 1 1)) (justify left)))
++ (property "Value" "220u /10V POLYMER" (at 419.10 331.47 0) (effects (font (size 1 1)) (justify left)))
++ (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "MPN" "10SVPE220M" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "SupplierMPN" "10SVPE220M" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Manufacturer" "Panasonic" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "LCSC" "C165949" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "ProcurementURL" "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/os-con-aluminum-polymer/series/91121/model/91257" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Datasheet" "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/os-con-aluminum-polymer/series/91121/model/91257" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Qualification" "Positive terminal on OIL_5V. Verify capacitor land, height, temperature, ESR and stored fault energy." (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Description" "Positive terminal on OIL_5V. Verify capacitor land, height, temperature, ESR and stored fault energy." (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (property "Assembly" "CIRCUIT_TRIAL" (at 419.10 331.47 0) (effects (font (size 1 1)) (hide yes)))
++ (pin "1" (uuid "1e27c1b2-b89c-5bb5-bab7-7301090feb62"))
++ (pin "2" (uuid "a5dca304-d851-5728-98c6-690e245f4535"))
++ (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/10a4431b-b75e-5b80-9907-22de0cb05020" (reference "C507") (unit 1)))))
++ (wire (pts (xy 414.02 326.39) (xy 414.02 321.31)) (stroke (width 0) (type default)) (uuid "31c29a5a-64bd-5a82-8f9e-8004145e5838"))
++ (global_label "OIL_5V" (shape bidirectional) (at 414.02 321.31 0) (effects (font (size 1 1)) (justify left)) (uuid "827b5c19-5b93-5a91-ad50-d60008b8b07d"))
++ (wire (pts (xy 414.02 334.01) (xy 414.02 339.09)) (stroke (width 0) (type default)) (uuid "0eaccb82-ada1-5524-b8f3-f4947afa3ac0"))
++ (global_label "GND" (shape bidirectional) (at 414.02 339.09 0) (effects (font (size 1 1)) (justify left)) (uuid "e9b1a468-e85e-5faa-9e47-0c6f87427650"))
+ )
+--- a/rev2/ASC-R2D/cad/libraries/RevB.kicad_sym
++++ b/rev2/ASC-R2D/cad/libraries/RevB.kicad_sym
+@@ -36,2 +36,164 @@
+ (symbol "LTC4367HMS8_PBF" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Value" "LTC4367HMS8_PBF" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4367.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (justify left) hide)) (symbol "LTC4367HMS8_PBF_0_1" (rectangle (start -13.97 7.62) (end 13.97 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "LTC4367HMS8_PBF_1_1" (pin power_in line (at -16.51 5.08 0) (length 2.54) (name "VIN" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0))))) (pin input line (at -16.51 2.54 0) (length 2.54) (name "UV" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0))))) (pin input line (at -16.51 0 0) (length 2.54) (name "OV" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0))))) (pin power_in line (at -16.51 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0))))) (pin input line (at -16.51 -5.08 0) (length 2.54) (name "SHDN_N" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0))))) (pin open_collector line (at 16.51 5.08 180) (length 2.54) (name "FAULT_N" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0))))) (pin input line (at 16.51 2.54 180) (length 2.54) (name "VOUT_SENSE" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0))))) (pin output line (at 16.51 0 180) (length 2.54) (name "GATE" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))))
++
++	(symbol "C_Polarized"
++		(pin_numbers
++			(hide yes)
++		)
++		(pin_names
++			(offset 0.254)
++		)
++		(exclude_from_sim no)
++		(in_bom yes)
++		(on_board yes)
++		(property "Reference" "C"
++			(at 0.635 2.54 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Value" "C_Polarized"
++			(at 0.635 -2.54 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(justify left)
++			)
++		)
++		(property "Footprint" ""
++			(at 0.9652 -3.81 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Datasheet" "~"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "Description" "Polarized capacitor"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "ki_keywords" "cap capacitor"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(property "ki_fp_filters" "CP_*"
++			(at 0 0 0)
++			(effects
++				(font
++					(size 1.27 1.27)
++				)
++				(hide yes)
++			)
++		)
++		(symbol "C_Polarized_0_1"
++			(rectangle
++				(start -2.286 0.508)
++				(end 2.286 1.016)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(polyline
++				(pts
++					(xy -1.778 2.286) (xy -0.762 2.286)
++				)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(polyline
++				(pts
++					(xy -1.27 2.794) (xy -1.27 1.778)
++				)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type none)
++				)
++			)
++			(rectangle
++				(start 2.286 -0.508)
++				(end -2.286 -1.016)
++				(stroke
++					(width 0)
++					(type default)
++				)
++				(fill
++					(type outline)
++				)
++			)
++		)
++		(symbol "C_Polarized_1_1"
++			(pin passive line
++				(at 0 3.81 270)
++				(length 2.794)
++				(name "~"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++				(number "1"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++			)
++			(pin passive line
++				(at 0 -3.81 90)
++				(length 2.794)
++				(name "~"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++				(number "2"
++					(effects
++						(font
++							(size 1.27 1.27)
++						)
++					)
++				)
++			)
++		)
++		(embedded_fonts no)
++	)
+ )
