@@ -102,5 +102,21 @@
     "0.15": 2.7331222220313407,
     "0.2": 2.8619995281821957,
     "0.24": 2.965101373102897
+  },
+  "main_shutdown": {
+    "cases": 384,
+    "maximum_threshold_delay_us": {
+      "16V_to_0V": 209.33879203748236,
+      "16V_to_6V": 917.1282474956874
+    }
+  },
+  "mechanical_export": {
+    "selected_components_with_solids": 7,
+    "rejected_previous_empty_components": 6,
+    "rear_envelope_mm": [
+      7,
+      7,
+      6.7
+    ]
   }
 }

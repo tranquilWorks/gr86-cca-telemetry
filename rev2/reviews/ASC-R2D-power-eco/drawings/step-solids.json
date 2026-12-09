@@ -1,0 +1,96 @@
+{
+  "step_sha256": "11740a3e8cf429aadfb637935d5c2e223372dcae2bfce747ac94ae612bfafa60",
+  "components": {
+    "L121": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        12.8,
+        14.0,
+        6.5
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        1.616,
+        8.116
+      ]
+    },
+    "L151": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        6.71,
+        6.91,
+        3.1
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -3.22,
+        -0.12
+      ]
+    },
+    "D121": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        4.84,
+        2.7,
+        1.05
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -1.17,
+        -0.12
+      ]
+    },
+    "C507": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        7.0,
+        7.0,
+        6.7
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -6.82,
+        -0.12
+      ]
+    },
+    "U122": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        3.2,
+        3.15,
+        1.5
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -1.62,
+        -0.12
+      ]
+    },
+    "Q1103": {
+      "faces": 80,
+      "vertices": 146,
+      "local_vertex_span_mm": [
+        9.9,
+        6.5,
+        2.32
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -2.44,
+        -0.12
+      ]
+    },
+    "C131": {
+      "faces": 6,
+      "vertices": 8,
+      "local_vertex_span_mm": [
+        7.0,
+        7.0,
+        6.7
+      ],
+      "board_Z_at_vertex_extremes_mm": [
+        -6.82,
+        -0.12
+      ]
+    }
+  }
+}

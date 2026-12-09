@@ -24,6 +24,8 @@ A further 256 heavy-step cases varied the LM5013 on time by ±15% and crossed re
 
 R126 reuses the same Vishay 27.4 kΩ 0.1% resistor already fitted at R501. C132 reuses the 10 nF C0G part at C130. C132 connects from 5V_EN to ground next to the divider. The 8 V test uses a 1 ms input ramp, a 1.75 ms soft start, the heavy load step, ±100 nA of assumed enable bias, and the resistor tolerance and 100 K drift extremes. It includes near-zero positive hysteresis. The resulting rising input thresholds span 6.517–7.588 V, with falling thresholds of 6.151–6.972 V. The closest modeled steady upper margin is 2.67 mV. In 24 selected worst-case reruns, using 2.5 and 1.25 ns time steps, the main rail stayed within 4.908462–5.093092 V. Capture VIN at U121, 5V_EN and TP122 together during actual cranking and slow ramps. [UVLO sweep driver](uvlo.py) · [Time-step convergence](refined.csv) · [Vishay TNPW](https://www.vishay.com/docs/28758/tnpwe3.pdf)
 
+The enable filter also delays shutdown after an input sag. Across 384 tolerance cases, a step from 16 V to zero crosses the modeled falling EN threshold within 209.34 µs. A step from 16 V to 6 V takes up to 917.13 µs. These delays cover the divider and C132. Verify regulator turn-off, stored energy and restart at TP122 on the assembled board. [Power-loss cases](enable-shutdown.csv)
+
 The sensor trial uses a 20 mΩ R507, a 14.3 Ω R1404, a 220 nF C1409 across the upper feedback leg, a 220 µF C507 on OIL_5V and a 47 µF C501 on U501's timing pin. The PCB includes those lands and routes. The copper calculation uses 100 °C, minimum finished copper and 10% trace-width loss. Positive copper from C507 to C503 contributes 84.565 mΩ. C131 to C127 contributes 26.482 mΩ. The sensor sweep includes total reservoir branch resistance of 75–180 mΩ and inductance of 20–120 nH. The main sweep uses 40–120 mΩ and 15–100 nH. Copper geometry establishes the positive-path DC estimates. The AC bounds also budget the capacitor, vias and return path. [Copper extraction](copper.json) · [0.10 mm ground mesh](returns-010.json) · [0.15 mm ground mesh](returns-015.json)
 
 The reservoir ground paths were solved separately on three meshes from the final factory films. C131.2 to C127.2 adds 3.327–3.340 mΩ, and C507.2 to C503.2 adds 8.921–9.209 mΩ at 100 °C. The calculated copper loops are about 29.8 mΩ main and 93.5–93.8 mΩ sensor. With the capacitor's 20 mΩ catalog ESR at 100 kHz the estimates fall inside both simulated branch ranges. Frequency dependence, solder contacts and mounting inductance still need physical correlation. [0.075 mm mesh](reservoir-mesh-075.json) · [0.10 mm mesh](reservoir-mesh-100.json) · [0.15 mm mesh](reservoir-mesh-150.json)
@@ -37,6 +39,14 @@ The native placement export and schematic reconcile to 347 factory placements. U
 Both sensor switch nets measure 0.32 mm wide and 4.129 mm long, on the front copper with zero vias. The issued limits are at least 0.32 mm wide and at most 5 mm long. [Measured switch routing](switch-routing.json)
 
 Both new polymer cans are on the rear face. Each is nominally 6.3 mm in diameter and 5.9 mm tall. The project includes 7.0 × 7.0 × 6.7 mm clearance envelopes. The part is rated to 105 °C, with 20 mΩ ESR specified at 100 kHz. Check the standoff gap, fixture support, local temperature and rear-side reflow retention before production. C501's effective timing capacitance and U501's low-input current limit still need corroboration. The datasheet's 80 mA minimum short-circuit limit uses a 24 V input test condition. [Panasonic part dimensions and ESR](https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/os-con-aluminum-polymer/series/91121/model/91257) · [TI TPS2660, section 7.5](https://www.ti.com/lit/ds/symlink/tps2660.pdf)
+
+## Drawings and firmware for PWR-E2
+
+The fabrication drawing reconciles 777 plated hits, four plated slots and 21 non-plated hits against the routed board and both factory drill files. The copper, mask, paste and service drawings use the exact films in the supplier ZIP. The STEP file includes the board, four original power packages, U122 and both rear capacitor clearance envelopes. Fifteen rectangular library models were converted to closed solids with their original vertex coordinates. In the first export KiCad kept the placements but dropped the solid bodies of the original box models. The revised export checks all seven placed components for solid faces and vertices. Each rear capacitor measures 7.0 × 7.0 × 6.7 mm and projects to Z = −6.82 mm in the board datum. [Exported solid dimensions](drawings/step-solids.json) · [Before and after model hashes](mechanical-iteration.json) · [Rejected STEP export](rejected-mechanical-export.step.gz) Q1103 uses Ray Benitez’s KiCad TO-252-2 model. [Original model and license](https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/TO-252-2.step)
+
+The mated-fit drawing covers the seven harness connectors, SD card access and antenna clearance. [Fabrication and drills](drawings/fabrication-and-drill.pdf) · [Four copper layers](drawings/copper.pdf) · [Copper changes from issued R2D](drawings/issued-to-pwr-e2-copper.pdf) · [Mask and stencil](drawings/mask-and-paste.pdf) · [Service legend](drawings/service-legend.pdf) · [Test-point table](drawings/test-points.csv) · [Mated fit](drawings/mated-fit.pdf) · [Mechanical STEP](drawings/board-and-power-envelopes.step) · [Drawing hashes](drawings/manifest.json)
+
+Record **PWR-E2** on the physical traveler. The programming station identifies this hardware as **ASC-R2D**, firmware profile **5**, H2 harness contract **2**. The ECO changes the power circuits and preserves the firmware and harness interfaces. The verification script decompresses both archived images and checks their SHA-256 against the issued build identity and the candidate wiring record. [Blank-board image](../../ASC-R2D/firmware/ASC-R2D-merged.bin.zst) · [Application image](../../ASC-R2D/firmware/ASC-R2D-app.bin.zst) · [Build identity](../../ASC-R2D/firmware/build-identity.json) · [Serial flash and calibration](../../ASC-R2D/assembly/serial-itp.md)
 
 ## Remaining discrepancies
 
@@ -62,13 +72,24 @@ python3 "$study/main_screen.py" trial.xml main.csv
 python3 "$study/ripple.py" ripple.csv
 python3 "$study/timing_sensitivity.py" trial.xml timing.csv
 python3 "$study/uvlo.py" trial.xml uvlo.csv
+python3 "$study/enable_shutdown.py" trial.xml enable-shutdown.csv
 python3 "$study/sensor_screen.py" trial.xml sensor.csv
 python3 "$study/startup_envelope.py" trial.xml ramp.csv
 python3 "$study/harness.py"
 python3 "$study/test_fa29.py"
 ```
 
+For the TI switching tests, export the issued netlist and save the model as `TPS63070_TRANS.LIB`. The runner checks its SHA-256, the populated ceramic banks, the revised sensor parts and the routed port loss before simulation. Set `NGSPICE` to the ngspice executable if it is outside PATH. Each output directory holds the simulator log and circuit for every case.
+
+```sh
+kicad-cli sch export netlist --format kicadxml -o fitted.xml rev2/ASC-R2D/cad/GR86_Rev1.kicad_sch
+python3 "$study/vendor.py" TPS63070_TRANS.LIB fitted.xml trial.xml warm-runs vendor-warm.csv --kind warm --method trap
+python3 "$study/vendor.py" TPS63070_TRANS.LIB fitted.xml trial.xml cold-runs vendor-cold.csv --kind cold --method gear
+```
+
 Use the KiCad Python environment for `copper.py BOARD OUTPUT` and `inspect_board.py BOARD XML OUTPUT_DIRECTORY`. Export four Protel-extension copper Gerbers plus separate PTH and NPTH Excellons in millimetres from that same board. Run `returns.py CAD FILMS OUTPUT --pitch .10` and repeat at .15 in the CAM environment. The voltage screens read the archived copper and return results from this directory. Export the candidate position file with KiCad's footprint-position exporter using CSV, millimetres, both sides and the project origin. Run `assembly_preview.py trial.xml positions.csv assembly-preview.csv` to reproduce the factory population check. The issued `tools/check_copper_connectivity.py` and `tools/check_mask_webs.py` scripts accept the final copper/drill and mask films respectively.
+
+Rebuild the manufacturing drawings and STEP file with `python3 "$study/drawings.py" "$cad" drawings` using the CAM and KiCad executables from the issued replay environment.
 
 Regenerate the quote files with `python3 "$study/rfq.py" "$cad" RFQ`. The assembly and fit drawing generators use [these changes](assembly-drawings.patch) to the issued scripts. The quote script uses the issued absolute-coordinate and U401 stencil exporters and validates every current MPN and land against the candidate population.
 

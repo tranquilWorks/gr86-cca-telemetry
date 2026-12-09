@@ -1,0 +1,205 @@
+{
+  "rf_no_metal_xy_mm": [
+    88.254766,
+    -1.0,
+    109.254766,
+    47.0
+  ],
+  "ejected_card_projection_mm": 4.424999999999997,
+  "board_harness_card_and_rf_xy_mm": [
+    -28.12,
+    -10.0,
+    109.254766,
+    109.47
+  ],
+  "board_sha256": "663b5124e02c24b321f810d45426a0df3f9e62f9ef85ee833ae1eb324d4dc4b8",
+  "ports": {
+    "MAIN": {
+      "reference": "F1",
+      "peg_xy_mm": [
+        [
+          3.98,
+          21.34
+        ],
+        [
+          3.98,
+          10.64
+        ]
+      ],
+      "direction": [
+        -1,
+        0
+      ],
+      "shroud_allowance_width_mm": 23.15,
+      "note7_distances_mm": [
+        3.979999414496367,
+        3.9799985966257565
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 19.1,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "A1": {
+      "reference": "J701",
+      "peg_xy_mm": [
+        [
+          67.5,
+          83.57
+        ]
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "shroud_allowance_width_mm": 11.15,
+      "note7_distances_mm": [
+        5.430000000000007
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "A2": {
+      "reference": "J702",
+      "peg_xy_mm": [
+        [
+          54.8,
+          83.57
+        ]
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "shroud_allowance_width_mm": 11.15,
+      "note7_distances_mm": [
+        5.430000000000007
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "A3": {
+      "reference": "J703",
+      "peg_xy_mm": [
+        [
+          42.1,
+          83.57
+        ]
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "shroud_allowance_width_mm": 11.15,
+      "note7_distances_mm": [
+        5.430000000000007
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "A4": {
+      "reference": "J704",
+      "peg_xy_mm": [
+        [
+          29.4,
+          83.57
+        ]
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "shroud_allowance_width_mm": 11.15,
+      "note7_distances_mm": [
+        5.430000000000007
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "DISPLAY": {
+      "reference": "J705",
+      "peg_xy_mm": [
+        [
+          13.0,
+          83.77
+        ]
+      ],
+      "direction": [
+        0,
+        1
+      ],
+      "shroud_allowance_width_mm": 14.15,
+      "note7_distances_mm": [
+        5.230000000000004
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    },
+    "FLEX": {
+      "reference": "J706",
+      "peg_xy_mm": [
+        [
+          5.38,
+          60.94
+        ],
+        [
+          5.38,
+          56.24
+        ]
+      ],
+      "direction": [
+        -1,
+        0
+      ],
+      "shroud_allowance_width_mm": 17.15,
+      "note7_distances_mm": [
+        5.38,
+        5.38
+      ],
+      "peg_to_wire_exit_nominal_mm": 12.249999999999998,
+      "wire_free_mm": 12.7,
+      "qualified_edge_limit_mm": 10.16,
+      "downstream_pcb_overlap_mm2": 0.0
+    }
+  },
+  "minimum_interport_gap_mm": 1.5499999999999972,
+  "gaps_mm": {
+    "MAIN/A1": 87.0910044149222,
+    "MAIN/A2": 78.46967599015558,
+    "MAIN/A3": 71.08246654414856,
+    "MAIN/A4": 65.34924674393729,
+    "MAIN/DISPLAY": 61.156234759834575,
+    "MAIN/FLEX": 22.450000000000003,
+    "A1/A2": 1.5499999999999972,
+    "A1/A3": 14.25,
+    "A1/A4": 26.949999999999996,
+    "A1/DISPLAY": 41.84999999999999,
+    "A1/FLEX": 64.65230893015345,
+    "A2/A3": 1.5499999999999972,
+    "A2/A4": 14.249999999999993,
+    "A2/DISPLAY": 29.149999999999995,
+    "A2/FLEX": 52.80272767575553,
+    "A3/A4": 1.5500000000000043,
+    "A3/DISPLAY": 16.450000000000006,
+    "A3/FLEX": 41.459800409553345,
+    "A4/DISPLAY": 3.749999999999996,
+    "A4/FLEX": 31.18143758712864,
+    "DISPLAY/FLEX": 21.82024404079843
+  },
+  "board_plus_straight_wires_xy_mm": [
+    -28.12,
+    -10.0,
+    98.0,
+    109.47
+  ]
+}

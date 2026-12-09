@@ -1,0 +1,75 @@
+{
+  "previous_archive_sha256": "5370ddf8fc9bef5773f07fbbdeb2d75e2b5b2ef6a35f4bb1c0c5269319d881ba",
+  "previous_step_sha256": "487b4fd36881507928c0c9dadbf238115fa8da0ceee4e5d22fa4ffb0a8d43472",
+  "before": {
+    "C131": "C131 has 0 solid bodies in exported STEP",
+    "C507": "C507 has 0 solid bodies in exported STEP",
+    "D121": "D121 has 0 solid bodies in exported STEP",
+    "L121": "L121 has 0 solid bodies in exported STEP",
+    "L151": "L151 has 0 solid bodies in exported STEP",
+    "Q1103": "1 solid body",
+    "U122": "U122 has 0 solid bodies in exported STEP"
+  },
+  "converted_models": {
+    "cad/models/ECO_DBV5.step": {
+      "before_sha256": "6a723b15c24a4ab1f071a3850ef0d1a5e95d264f7ea63bc853ccf2f22a84a437",
+      "after_sha256": "461fa08d0e70df9bdfead5cfd56932aa336c668e438a0857490b50bc182f8cd3"
+    },
+    "cad/models/ECO_SVPE_C6.step": {
+      "before_sha256": "a078d49a9ba2f5710636d019bfa24ae50e03f2e5e4be4f0336ce9d7962796f53",
+      "after_sha256": "e63af2f0b67437b8330b69a564db00da9c7d1d4e8bd1a032bbd4c4786c4433df"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_L121.step": {
+      "before_sha256": "012827c008c724df60c1e5c3be7b19e7256c292075d3cf10b0846c84b075f756",
+      "after_sha256": "a5b6ff20920170b5c68e556700cb365baa06ccdd6583ab791def2cb7ca449108"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R155.step": {
+      "before_sha256": "0f0c8defdcd9cffd023581c836e61cbc068773961e7c442b740bcc510300c875",
+      "after_sha256": "20cbe5ed43e0c169b19f619c8fd88e1d01ed46ebb3194c4173e88af29fbffc28"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R156.step": {
+      "before_sha256": "a93960ff860ceb9a15c4834c0f4ad3597ca07c5d0935c50a705f1761b92ef198",
+      "after_sha256": "b4ce71f9495ecfc66487643b62de5946cefb9e376f6d80900a990e763e4df7d2"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R160.step": {
+      "before_sha256": "e20321a795b07c624dba2ebb1a7727554907337c5a03993c7013fb14abf358cb",
+      "after_sha256": "9b4335f65b6164f56aab916d180ee7dc8ab4f65184eb4d61039d7faca7b432d5"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R161.step": {
+      "before_sha256": "c4d10ae18fa4b3d448bd15992b8d00860cea42566ef9e77320e533a6d1eb5375",
+      "after_sha256": "d8bfb71dea6555319b4b0afabcdc6431434478591ec652526425bd6c5bd34512"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R162.step": {
+      "before_sha256": "0b3a847fd13707e5ff8ea19bd0827e81b2618212671f6bc720590729f96d1a5c",
+      "after_sha256": "f0a9a005e1ebb361b84d85b656c9d663e8006b0ddeb852f383b3578560a71a01"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R163.step": {
+      "before_sha256": "707c3ed5248ee4f3edaa481145a9332ac49b1a179a976739869f149554e69e3a",
+      "after_sha256": "61eae8e9632ad57287c082c631104008152c767571a3fa07d341fc9039db0444"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R169.step": {
+      "before_sha256": "1c192d1898eca17b8fa1cfeb62195cc3eac08e6c4a6dd1c5ad2e6ae0650c63c7",
+      "after_sha256": "2b2826f78fe645aea855acfd53ded1588a58a8770b8476d468805760a045d9ea"
+    },
+    "cad/models/ENVELOPE_I32_PROCUREMENT_R170.step": {
+      "before_sha256": "ea72a49cbb923093490d12d1367e18481f262080f9b88974f5d955cfb8a710ec",
+      "after_sha256": "ea50994923c0b62ba38a3ed626ae7de408eb68700ce5522334e977055b40f73d"
+    },
+    "cad/models/Envelope_Bourns_SRP1265A.step": {
+      "before_sha256": "40cef81ec66c3efe61573dea74d215c8c19c8e126bc6b2186b11cf1851c3b612",
+      "after_sha256": "2a2c312dfce5527fb1024f1d04efb0702b29ce93ca44b3ef4ab0d3ef301d3e1c"
+    },
+    "cad/models/Envelope_Coilcraft_MSS1278.step": {
+      "before_sha256": "eb5b9832cd73f856259a23843f621de0b945763b28b94a5bce1d7cf456972dc6",
+      "after_sha256": "ba7b74b1d8aae5b8c2501cfaec69c0dc1cab9e08a6c9e0726d48822c01e66097"
+    },
+    "cad/models/Envelope_Coilcraft_XGL6030.step": {
+      "before_sha256": "95a2d9d9b2c064c4e3d280c20781eb4f84a18ec5727d9d67e8103959dee13ae1",
+      "after_sha256": "2ad5f740c4c8b2beee4f8c57d2a75b9d1d5677478b88cecac7b877360c8acbf2"
+    },
+    "cad/models/Envelope_ROHM_PMDTM.step": {
+      "before_sha256": "564ec29553c2faebc3a332e6371d1e6556c1129d08d6903e31a49a4676687877",
+      "after_sha256": "db65da4a6b8c8447818d7331feb958b4b0ed8510c15458a148f829355dc8386b"
+    }
+  }
+}

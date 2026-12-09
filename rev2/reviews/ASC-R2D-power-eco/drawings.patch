@@ -1,0 +1,84 @@
+--- a/plot_copper.py
++++ b/plot_copper.py
+@@ -49,7 +49,7 @@
+             with pdf.open(stream=ET.tostring(svg_root), filetype="svg") as svg:
+                 with pdf.open(stream=svg.convert_to_pdf(), filetype="pdf") as drawing:
+                     page = output.new_page(width=792, height=612)
+-                    page.insert_text((36, 39), f"ASC-R2D   |   {title}", fontsize=18)
++                    page.insert_text((36, 39), f"GR86 R2D PWR-E2   |   {title}", fontsize=18)
+                     page.insert_text((36, 59), f"L{i} of 4    |    Viewed from above the PCB    |    Factory Gerber and Excellon", fontsize=10)
+                     page.show_pdf_page(pdf.Rect(35, 76, 757, 560), drawing, 0)
+                     page.insert_text((36, 590), "Orange shows the routed outline. White holes and slots follow the factory drills.", fontsize=9)
+--- a/plot_openings.py
++++ b/plot_openings.py
+@@ -48,7 +48,7 @@
+             toc.append([1,name,number])
+             page=doc.new_page(width=792,height=612)
+             page.insert_text((36,40),name,fontsize=19,fontname="hebo")
+-            page.insert_text((36,61),"ASC-R2D   /   Viewed through the board from above   /   Factory X2 artwork",fontsize=10)
++            page.insert_text((36,61),"GR86 R2D PWR-E2   /   Viewed through the board from above   /   Factory X2 artwork",fontsize=10)
+             svg_view(page,films[ext],pdf.Rect(36,75,756,563),all_bounds,True)
+             desc="Dark shows exposed areas of the negative solder-mask film." if function=="Soldermask" else "Dark shows printed paste apertures in the positive stencil film."
+             page.insert_text((36,589),desc+" Orange marks the board edge.",fontsize=10)
+--- a/fab_drawing.py
++++ b/fab_drawing.py
+@@ -22,7 +22,7 @@
+ d=pdf.open();page=d.new_page(width=595,height=842)
+ def text(x,y,t,s=10):page.insert_text((x,y),t,fontsize=s)
+ def pt(x,y):return pdf.Point(70+(x-xmin)*3.6,105+(y-ymin)*3.6)
+-text(40,40,'ASC-R2D  |  Fabrication drawing and drill map',18)
++text(40,40,'GR86 R2D PWR-E2  |  Fabrication drawing and drill map',18)
+ text(40,62,'Engineering quote candidate. All dimensions in mm. Use supplied Excellon for drill locations.')
+ page.draw_polyline([pt(*p) for p in points+[points[0]]],color=(0,0,0),width=.9)
+ for ref,h in holes:
+@@ -40,7 +40,7 @@
+        'J1201 USB4105-GF-A: two diameter 0.65 locators and four plated 0.60 wide slots,',
+        'two 1.40 long and two 1.70 long. Quote achievable finished slot and locator tolerances.',
+        'U1301: common mask opening; U1401: 0.15 copper gaps between pins 9/10/11.',
+-       'Approve mask webs, stencil and inspection against the two supplied film ZIPs.',
++       'Approve mask webs, stencil and inspection against the supplied PWR-E2 factory films.',
+        'Factory film removes all 20 U401 front paste deposits. Confirm top and bottom processes.',
+        'Supplier drawing response, material stack, tolerances, coupon and first-article measurements pending.']
+ for i,line in enumerate(lines):text(40,570+18*i,line,9)
+--- a/mated_fit.py
++++ b/mated_fit.py
+@@ -112,7 +112,7 @@
+     line.draw_polyline([pt(p) for p in shape.exterior.coords])
+     line.finish(color=color,fill=fill,width=.65,dashes=dashed)
+     line.commit()
+-page.insert_text((42,52), "ASC-R2D  |  Harness and enclosure fit", fontsize=19)
++page.insert_text((42,52), "GR86 R2D PWR-E2  |  Harness and enclosure fit", fontsize=19)
+ page.insert_text((42,72), "US Letter. Print actual size. Dimensions in millimetres. Top view.", fontsize=10)
+ polygon(edge,(.2,.2,.2),(.96,.96,.95))
+ for fp in board.GetFootprints():
+--- a/service_artwork.py
++++ b/service_artwork.py
+@@ -69,7 +69,7 @@
+         writer.writerow(["reference","net","probe_side","native_x_mm","native_y_mm","same_side_native_label"])
+         writer.writerows(rows)
+     info={}
+-    names=("Grind2Grid LLC","Kian Bianco","GR86 REV2 ASC-R2D","MAIN","GPS ANT","PROG","502 MID",
++    names=("Grind2Grid LLC","Kian Bianco","GR86 R2D PWR-E2","MAIN","GPS ANT","PROG","502 MID",
+            "PWR","SYS","GPS","FIX","CAN","BLE","OIL","A1 OIL","DISPLAY","FLEX","SD")
+     archive=ROOT/"manufacturing/ENGINEERING-REVIEW-Factory-films.zip"
+     with TemporaryDirectory() as tmp,ZipFile(archive) as current,pdf.open() as doc:
+@@ -94,7 +94,7 @@
+                 info[name]=dict(side=side,ink_in_label_bounds_mm2=round(ink.area,4),
+                                 ink_on_openings_mm2=round(overlap,6))
+             page=doc.new_page(width=597,height=700)
+-            page.insert_text((35,39),f"ASC-R2D   |   {side} service legend",fontsize=22)
++            page.insert_text((35,39),f"GR86 R2D PWR-E2   |   {side} service legend",fontsize=22)
+             page.insert_text((35,63),"View toward the fitted face. Black is factory legend. Grey is the routed board outline.",fontsize=9)
+             plot(page,actual,edge,bounds,side=="Bottom")
+             page.insert_text((35,604),"PWR    3V3      SYS    firmware      GPS    GNSS traffic      FIX    current GNSS fix",fontsize=11)
+--- a/film_changes.py
++++ b/film_changes.py
+@@ -48,7 +48,7 @@
+                        paths(old.intersection(new), "#dedede") + paths(lost, "#b23a24") + paths(gained, "#006998") + "</g></svg>")
+             with pdf.open(stream=drawing.encode(),filetype="svg") as svg, pdf.open(stream=svg.convert_to_pdf(),filetype="pdf") as converted:
+                 page=document.new_page(width=792,height=612)
+-                page.insert_text((32,35),f"ASC-R2C to ASC-R2D   |   {side} copper, viewed from component side",fontsize=16)
++                page.insert_text((32,35),f"Issued R2D to PWR-E2   |   {side} copper, viewed from component side",fontsize=16)
+                 page.insert_text((32,55),f"Gray shared copper     Red removed {lost.area:.3f} mm2     Blue added {gained.area:.3f} mm2",fontsize=10)
+                 page.show_pdf_page(pdf.Rect(25,70,765,585),converted,0)
+         document.save(a.pdf,garbage=4,deflate=True,no_new_id=True)
