@@ -1,0 +1,7 @@
+# Feedback ripple and regulator voltage
+
+The feedback-connected TI fixture starts with a precharged 5 V rail, a 0.99 A load, the E4.11 enable circuit and modeled gate capacitance. It uses a supply-dependent VCC sensitivity. Each nominal simulation lasts 350 µs. The table reports the smallest ripple in any complete switching cycle during the final 24 µs. The two unmodified baselines measure 0.058 and 0.128 mV at 8 and 16 V. The issued minimum is 12 mV.
+
+A 10 kΩ resistor from SW to a 3.3 nF capacitor to ground, coupled through 2.2 nF and 220 Ω to FB, gives 14.13 and 32.11 mV. The rail stays within 4.9126–4.9519 V across both nominal observation windows. Reducing the 10 kΩ resistor to 4.7 kΩ pulls the low-line rail down to 4.651 V. Using 1 nF for the integrating capacitor pulls it down to 4.597 V. The 10 kΩ/3.3 nF circuit is an experimental overlay. The schematic and order BOM do not fit this network. Its startup behavior, component variation, load response and effect on loop stability require qualification. [Every nominal result](nominal.csv) · [Circuit decks and time samples](nominal-fixtures.zip) · [Replay](../../replay/ripple_trial.py)
+
+The circuit decks refer to vendor.lib. The replay takes the TI controller library from the closed-loop fixture, checks the VCC expression and applies the same modification to each test. The feedback capacitor starts with its correct nominal DC voltage. The test uses constant device capacitances and a typical controller macromodel. No supplier switching-time guarantees are inferred.

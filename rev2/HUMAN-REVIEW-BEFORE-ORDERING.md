@@ -2,6 +2,8 @@
 
 **Hold both 25-board orders.** E4.11 passed all 4,768 issued averaged voltage cases, all 132 local startup and recovery cases, and all 32 protected-input restarts. The worst rail minimum was 4.90088 V at the finer timestep. The closed-loop cold-start switching evidence and PCB qualification are still open. [Results and traces](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
+The compact regulator board has 72 open connections. A four-part feedback trial met the 12 mV ripple minimum at nominal 8 V and 16 V. The fitted switching MOSFET is end of life, and one same-package alternative dipped to 4.89960 V. [PCB findings](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/layout/README.md) · [Feedback trial](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/ripple-injection/README.md) · [Replacement test](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/alternate-fet-loss.csv)
+
 ## Earlier revisions
 
 **Hold both 25-board orders.** The new E4.9 power schematic corrected the intermittent brownout in eight loaded slow-ramp tests. Each shut down once and restarted once. The lowest regulated voltage before shutdown was 4.958 V. The board files still describe the prior regulator. Cold-start and switching qualification, PCB layout, factory stock and serial-linked first-article measurements remain open. [Current checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/supervised-start/HUMAN-REVIEW-BEFORE-ORDERING.md) · [Schematic and test results](reviews/ASC-R2D-U121-E4-native/supervised-start/README.md)
