@@ -1,5 +1,8 @@
 # Rev 2 E4.9 main 5 V regulator
 
+E4.11 supersedes this rejected trial. The archived MAIN table uses independent node names for the upstream and converter supervisors. [Current design](../reset-monitor/README.md)
+
+
 **Hold both 25-board lots.** The E4.8 converter could stay on at 4.71 V during a brownout or repeatedly restart on a slow input ramp. E4.9 adds an automotive TPS3700-Q1 undervoltage supervisor. On the same 8 → 6 → 8 V ramp, all eight cold/hot, resistor and reservoir combinations shut down once and restarted once. The lowest regulated rail before shutdown was 4.958 V. The current PCB still carries the previous power stage. [Brownout evidence](evidence/brownout.csv) · [Earlier failure](../branch-damping/evidence/local.csv) · [Checks before ordering](HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 U130 senses the input before the reverse-blocking diode. R125/R126 are 68.1 kΩ and 3.83 kΩ. R176 feeds the enable voltage back through 169 kΩ to give separate turn-on and turn-off thresholds. R177/R178 are 10 kΩ and 8.2 kΩ. C132 uses the same 220 nF C0G part as C137. The open-drain OUTA can pull the controller enable low independently of its internal threshold. The KiCad export verified 91 power-sheet references and all 368 components on the other sheets, with zero ERC violations. [Editable schematic overlay](schematic-delta.zip) · [Schematic PDF](evidence/power-schematic.pdf) · [Checked population](evidence/power-parts.csv) · [ERC](evidence/erc.rpt) · [Native checks](evidence/native-check.json) · [TI pinout and specifications](https://www.ti.com/lit/ds/symlink/tps3700-q1.pdf)

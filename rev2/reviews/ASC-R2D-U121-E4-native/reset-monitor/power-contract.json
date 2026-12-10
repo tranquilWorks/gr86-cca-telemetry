@@ -1,0 +1,1037 @@
+{
+  "U121": {
+    "symbol": "E4:LM5146QRGYRQ1",
+    "value": "LM5146QRGYRQ1",
+    "footprint": "E4:TI_RGY0020B_E_EP1.7x2.7mm",
+    "mpn": "LM5146QRGYRQ1",
+    "pins": {
+      "1": "5V_EN",
+      "2": "5V_RT",
+      "3": "5V_SS",
+      "4": "5V_COMP",
+      "5": "5V_FB",
+      "6": "GND",
+      "7": null,
+      "8": "5V_SYNC",
+      "9": null,
+      "10": "CORE_RAILS_GOOD",
+      "11": "5V_ILIM",
+      "12": "GND",
+      "13": "5V_LO",
+      "14": "5V_VCC",
+      "15": "GND",
+      "16": null,
+      "17": "5V_BST",
+      "18": "5V_HO",
+      "19": "5V_SW",
+      "20": "5V_VIN_BLOCKED",
+      "21": "GND"
+    }
+  },
+  "Q121": {
+    "symbol": "E4:BUK9M60-100L",
+    "value": "BUK9M60-100L",
+    "footprint": "E4:LFPAK33",
+    "mpn": "BUK9M60-100L,115",
+    "pins": {
+      "1": "5V_SW",
+      "2": "5V_SW",
+      "3": "5V_SW",
+      "4": "5V_HO",
+      "5": "5V_VIN_BLOCKED"
+    }
+  },
+  "Q122": {
+    "symbol": "E4:BUK9M60-100L",
+    "value": "BUK9M60-100L",
+    "footprint": "E4:LFPAK33",
+    "mpn": "BUK9M60-100L,115",
+    "pins": {
+      "1": "5V_LS_SENSE",
+      "2": "5V_LS_SENSE",
+      "3": "5V_LS_SENSE",
+      "4": "5V_LO",
+      "5": "5V_SW"
+    }
+  },
+  "U123": {
+    "symbol": "E4:TPS70933QDBVRQ1",
+    "value": "TPS70933QDBVRQ1",
+    "footprint": "E4:SOT-23-5",
+    "mpn": "TPS70933QDBVRQ1",
+    "pins": {
+      "1": "5V_CLK_BIAS",
+      "2": "GND",
+      "3": null,
+      "4": null,
+      "5": "5V_CLK3V3"
+    }
+  },
+  "Y121": {
+    "symbol": "E4:SiT8924B",
+    "value": "13.56 MHz",
+    "footprint": "E4:Oscillator_SMD_SiT_PQFN-4Pin_2.5x2.0mm",
+    "mpn": "SIT8924BA-11-XXE-13.560000",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND",
+      "3": "5V_XO",
+      "4": "5V_CLK3V3"
+    }
+  },
+  "U124": {
+    "symbol": "E4:74VHC393FT",
+    "value": "74VHC393FT",
+    "footprint": "E4:TSSOP-14_4.4x5mm_P0.65mm",
+    "mpn": "74VHC393FT(BJ)",
+    "pins": {
+      "1": "5V_XO",
+      "2": "GND",
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": "5V_SYNC",
+      "7": "GND",
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null,
+      "12": "5V_CLK3V3",
+      "13": "GND",
+      "14": "5V_CLK3V3"
+    }
+  },
+  "Q123": {
+    "symbol": "E4:BSP129",
+    "value": "BSP129",
+    "footprint": "E4:SOT-223-3_TabPin2",
+    "mpn": "BSP129H6327XTSA1",
+    "pins": {
+      "1": "5V_CLK_CLAMP",
+      "2": "5V_VIN_BLOCKED",
+      "3": "5V_CLK_BIAS"
+    }
+  },
+  "D122": {
+    "symbol": "Device:D",
+    "value": "8.2V",
+    "footprint": "E4:D_SOD-123F",
+    "mpn": "BZT52H-C8V2-QX",
+    "pins": {
+      "1": "5V_CLK_CLAMP",
+      "2": "GND"
+    }
+  },
+  "U122": {
+    "symbol": "RevB:LM4030_DBV",
+    "value": "LM4030A-2.5",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "mpn": "LM4030AMF-2.5/NOPB",
+    "pins": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": "5V_SOURCE",
+      "5": "5V_SHUNT_ANODE"
+    }
+  },
+  "C121": {
+    "symbol": "Device:C",
+    "value": "2.2u /100V X7R",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "CGA6N3X7R2A225KT0Y0U",
+    "pins": {
+      "1": "5V_VIN_BLOCKED",
+      "2": "GND"
+    }
+  },
+  "C122": {
+    "symbol": "Device:C",
+    "value": "2.2u /100V X7R",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "CGA6N3X7R2A225KT0Y0U",
+    "pins": {
+      "1": "5V_VIN_BLOCKED",
+      "2": "GND"
+    }
+  },
+  "C129": {
+    "symbol": "Device:C",
+    "value": "2.2u /100V X7R",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "CGA6N3X7R2A225KT0Y0U",
+    "pins": {
+      "1": "5V_VIN_BLOCKED",
+      "2": "GND"
+    }
+  },
+  "C123": {
+    "symbol": "Device:C",
+    "value": "100n /100V X7R",
+    "footprint": "RevB:C_0805_2012Metric",
+    "mpn": "CGA4J2X7R2A104KT0Y0U",
+    "pins": {
+      "1": "5V_VIN_BLOCKED",
+      "2": "GND"
+    }
+  },
+  "C124": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_BST",
+      "2": "5V_SW"
+    }
+  },
+  "C133": {
+    "symbol": "Device:C",
+    "value": "2.2u /100V X7R",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "CGA6N3X7R2A225KT0Y0U",
+    "pins": {
+      "1": "5V_VCC",
+      "2": "GND"
+    }
+  },
+  "C134": {
+    "symbol": "Device:C",
+    "value": "2.2u /100V X7R",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "CGA6N3X7R2A225KT0Y0U",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C135": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C136": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "R125": {
+    "symbol": "Device:R",
+    "value": "51.1k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060351K1BEEA",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "5V_UV_SENSE"
+    }
+  },
+  "R126": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_UV_SENSE",
+      "2": "GND"
+    }
+  },
+  "C132": {
+    "symbol": "Device:C",
+    "value": "10p",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GRM1885C1H100JA01D",
+    "pins": {
+      "1": "5V_EN",
+      "2": "GND"
+    }
+  },
+  "R121": {
+    "symbol": "Device:R",
+    "value": "11.8k",
+    "footprint": "RevB:I32_PROCUREMENT_R155",
+    "mpn": "PTFR0603B11K8N9",
+    "pins": {
+      "1": "5V_RT",
+      "2": "GND"
+    }
+  },
+  "C137": {
+    "symbol": "Device:C",
+    "value": "220n",
+    "footprint": "E4:C_1210_3225Metric",
+    "mpn": "C1210X224J3GACAUTO",
+    "pins": {
+      "1": "5V_SS",
+      "2": "GND"
+    }
+  },
+  "R130": {
+    "symbol": "Device:R",
+    "value": "620R",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW0603620RFKEA",
+    "pins": {
+      "1": "5V_ILIM",
+      "2": "5V_LS_SENSE"
+    }
+  },
+  "R131": {
+    "symbol": "Device:R",
+    "value": "0.033R /1%",
+    "footprint": "Rev1:HoRS2512_2W",
+    "mpn": "WSL2512R0330FEA18",
+    "pins": {
+      "1": "5V_LS_SENSE",
+      "2": "GND"
+    }
+  },
+  "R134": {
+    "symbol": "Device:R",
+    "value": "1k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW06031K00FKEA",
+    "pins": {
+      "1": "5V_CLK_BIAS",
+      "2": "5V_CLK_CLAMP"
+    }
+  },
+  "R137": {
+    "symbol": "Device:R",
+    "value": "88.7k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060388K7BEEA",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "5V_SS"
+    }
+  },
+  "L121": {
+    "symbol": "Device:L",
+    "value": "22u",
+    "footprint": "Rev1:Bourns_SRP1265A",
+    "mpn": "SRP1265A-220M",
+    "pins": {
+      "1": "5V_SW",
+      "2": "5V_COIL_RETURN"
+    }
+  },
+  "C127": {
+    "symbol": "Device:C",
+    "value": "22u /25V X7R 10%",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "MCAST32MSB7226KPNA01",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "GND"
+    }
+  },
+  "C128": {
+    "symbol": "Device:C",
+    "value": "22u /25V X7R 10%",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "MCAST32MSB7226KPNA01",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "GND"
+    }
+  },
+  "C131": {
+    "symbol": "Device:C_Polarized",
+    "value": "220u /10V POLYMER",
+    "footprint": "Capacitor_SMD:CP_Elec_6.3x5.9",
+    "mpn": "10SVPE220M",
+    "pins": {
+      "1": "5V_BANK_A",
+      "2": "GND"
+    }
+  },
+  "R128": {
+    "symbol": "Device:R",
+    "value": "0R 5V ISOLATION",
+    "footprint": "RevB:R_1206_3216Metric",
+    "mpn": "CRCW12060000Z0EA",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "+5V"
+    }
+  },
+  "R129": {
+    "symbol": "Device:R",
+    "value": "22k /1%",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW060322K0FKEA",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_SHUNT_ANODE"
+    }
+  },
+  "C130": {
+    "symbol": "Device:C",
+    "value": "10n /50V C0G 1%",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GRM1885C1H103FA01D",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_SHUNT_ANODE"
+    }
+  },
+  "C139": {
+    "symbol": "Device:C",
+    "value": "1u /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71C105KA64D",
+    "pins": {
+      "1": "5V_CLK_BIAS",
+      "2": "GND"
+    }
+  },
+  "R135": {
+    "symbol": "Device:R",
+    "value": "2.34k /0.01%",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "RNCF0603TKY2K34",
+    "pins": {
+      "1": "5V_FB_FEED",
+      "2": "5V_FB"
+    }
+  },
+  "R122": {
+    "symbol": "Device:R",
+    "value": "2.49k /0.01%",
+    "footprint": "RevB:R_0805_2012Metric",
+    "mpn": "RNCF0805TKY2K49",
+    "pins": {
+      "1": "5V_SHUNT_ANODE",
+      "2": "5V_FB"
+    }
+  },
+  "R123": {
+    "symbol": "Device:R",
+    "value": "2.34k /0.01%",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "RNCF0603TKY2K34",
+    "pins": {
+      "1": "5V_FB",
+      "2": "GND"
+    }
+  },
+  "R132": {
+    "symbol": "Device:R",
+    "value": "2.34k /0.01%",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "RNCF0603TKY2K34",
+    "pins": {
+      "1": "5V_FB",
+      "2": "GND"
+    }
+  },
+  "R124": {
+    "symbol": "Device:R",
+    "value": "1.8k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW06031K80FKEA",
+    "pins": {
+      "1": "5V_COMP",
+      "2": "5V_COMP_Z"
+    }
+  },
+  "C125": {
+    "symbol": "Device:C",
+    "value": "220n /50V X7R 10%",
+    "footprint": "RevB:I32_PROCUREMENT_C152",
+    "mpn": "GCM188R71H224KA64D",
+    "pins": {
+      "1": "5V_COMP_Z",
+      "2": "5V_FB"
+    }
+  },
+  "C126": {
+    "symbol": "Device:C",
+    "value": "100p /50V C0G",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "CGA3E2C0G1H101JT0Y0N",
+    "pins": {
+      "1": "5V_COMP",
+      "2": "5V_FB"
+    }
+  },
+  "C138": {
+    "symbol": "Device:C",
+    "value": "15n",
+    "footprint": "E4:C_1206_3216Metric",
+    "mpn": "C1206C153J5GACAUTO",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_COMP_FF"
+    }
+  },
+  "R133": {
+    "symbol": "Device:R",
+    "value": "470R",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW0603470RFKEA",
+    "pins": {
+      "1": "5V_COMP_FF",
+      "2": "5V_FB"
+    }
+  },
+  "R136": {
+    "symbol": "Device:R",
+    "value": "2.49k /0.01%",
+    "footprint": "RevB:R_0805_2012Metric",
+    "mpn": "RNCF0805TKY2K49",
+    "pins": {
+      "1": "5V_FB",
+      "2": "GND"
+    }
+  },
+  "TP121": {
+    "symbol": "Connector:TestPoint",
+    "value": "TP_5V",
+    "footprint": "RevB:TestPoint_Pad_D1.5mm",
+    "mpn": "BARE PCB PAD",
+    "pins": {
+      "1": "+5V"
+    }
+  },
+  "TP122": {
+    "symbol": "Connector:TestPoint",
+    "value": "TP_5V_SOURCE",
+    "footprint": "RevB:TestPoint_Pad_D1.5mm",
+    "mpn": "BARE PCB PAD",
+    "pins": {
+      "1": "5V_SOURCE"
+    }
+  },
+  "TP123": {
+    "symbol": "Connector:TestPoint",
+    "value": "TP_5V_GND",
+    "footprint": "RevB:TestPoint_Pad_D1.5mm",
+    "mpn": "BARE PCB PAD",
+    "pins": {
+      "1": "GND"
+    }
+  },
+  "TP124": {
+    "symbol": "Connector:TestPoint",
+    "value": "TP_CORE_RAILS_GOOD",
+    "footprint": "RevB:TestPoint_Pad_D1.5mm",
+    "mpn": "BARE PCB PAD",
+    "pins": {
+      "1": "CORE_RAILS_GOOD"
+    }
+  },
+  "U125": {
+    "symbol": "E4:TLV9020QDBVRQ1",
+    "value": "TLV9020QDBVRQ1",
+    "footprint": "E4:SOT-23-5",
+    "mpn": "TLV9020QDBVRQ1",
+    "pins": {
+      "1": "5V_SS_LIMIT_REF",
+      "2": "GND",
+      "3": "5V_COMP_MON",
+      "4": "5V_SS_LIMIT",
+      "5": "5V_CLK3V3"
+    }
+  },
+  "R138": {
+    "symbol": "Device:R",
+    "value": "36k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060336K0BEEA",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "5V_SS_LIMIT_REF"
+    }
+  },
+  "R139": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_SS_LIMIT_REF",
+      "2": "GND"
+    }
+  },
+  "R140": {
+    "symbol": "Device:R",
+    "value": "2.2k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW06032K20FKEA",
+    "pins": {
+      "1": "5V_SS_LIMIT",
+      "2": "5V_SS"
+    }
+  },
+  "R141": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW060310K0FKEA",
+    "pins": {
+      "1": "5V_COMP",
+      "2": "5V_COMP_MON"
+    }
+  },
+  "C140": {
+    "symbol": "Device:C",
+    "value": "100p /50V C0G",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "CGA3E2C0G1H101JT0Y0N",
+    "pins": {
+      "1": "5V_COMP_MON",
+      "2": "GND"
+    }
+  },
+  "C141": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "R142": {
+    "symbol": "E4:WSK2512",
+    "value": "0.005R",
+    "footprint": "E4:R_Shunt_Vishay_WSK2512_6332Metric_T1.19mm",
+    "mpn": "WSK25125L000FEA",
+    "pins": {
+      "1": "5V_COIL_RETURN",
+      "2": "5V_I_KPLUS",
+      "3": "5V_I_KMINUS",
+      "4": "5V_SOURCE"
+    }
+  },
+  "U126": {
+    "symbol": "E4:INA240A4QPWRQ1",
+    "value": "INA240A4QPWRQ1",
+    "footprint": "E4:TSSOP-8_4.4x3mm_P0.65mm",
+    "mpn": "INA240A4QPWRQ1",
+    "pins": {
+      "1": null,
+      "2": "5V_I_KPLUS",
+      "3": "5V_I_KMINUS",
+      "4": "GND",
+      "5": "5V_CLK3V3",
+      "6": "GND",
+      "7": "GND",
+      "8": "5V_IAMP"
+    }
+  },
+  "U127": {
+    "symbol": "E4:TLV9030QDBVRQ1",
+    "value": "TLV9030QDBVRQ1",
+    "footprint": "E4:SOT-23-5",
+    "mpn": "TLV9030QDBVRQ1",
+    "pins": {
+      "1": "5V_I_FILTER",
+      "2": "GND",
+      "3": "5V_I_THRESHOLD",
+      "4": "5V_I_ALERT",
+      "5": "5V_CLK3V3"
+    }
+  },
+  "U128": {
+    "symbol": "E4:REF3125AQDBZRQ1",
+    "value": "REF3125AQDBZRQ1",
+    "footprint": "E4:SOT-23",
+    "mpn": "REF3125AQDBZRQ1",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "5V_IREF25",
+      "3": "GND"
+    }
+  },
+  "D123": {
+    "symbol": "Device:D",
+    "value": "BAS116H-Q",
+    "footprint": "E4:D_SOD-123F",
+    "mpn": "BAS116H-QX",
+    "pins": {
+      "1": "5V_I_INJECT",
+      "2": "5V_I_ALERT"
+    }
+  },
+  "R143": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_IREF25",
+      "2": "5V_I_THRESHOLD"
+    }
+  },
+  "R144": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_I_THRESHOLD",
+      "2": "GND"
+    }
+  },
+  "R145": {
+    "symbol": "Device:R",
+    "value": "1k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW06031K00FKEA",
+    "pins": {
+      "1": "5V_IAMP",
+      "2": "5V_I_FILTER"
+    }
+  },
+  "C142": {
+    "symbol": "Device:C",
+    "value": "1n /50V C0G",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GRM1885C1H102JA01D",
+    "pins": {
+      "1": "5V_I_FILTER",
+      "2": "GND"
+    }
+  },
+  "R146": {
+    "symbol": "Device:R",
+    "value": "4.3k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW06034K30FKEA",
+    "pins": {
+      "1": "5V_I_INJECT",
+      "2": "5V_FB"
+    }
+  },
+  "C143": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C144": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C145": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C146": {
+    "symbol": "Device:C",
+    "value": "1u /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71C105KA64D",
+    "pins": {
+      "1": "5V_IREF25",
+      "2": "GND"
+    }
+  },
+  "D124": {
+    "symbol": "Device:D",
+    "value": "STPS3H100UFY",
+    "footprint": "E4:ST_SMB_Flat",
+    "mpn": "STPS3H100UFY",
+    "pins": {
+      "1": "5V_VIN_BLOCKED",
+      "2": "5V_VIN"
+    }
+  },
+  "U129": {
+    "symbol": "E4:TLV9030QDBVRQ1",
+    "value": "TLV9030QDBVRQ1",
+    "footprint": "E4:SOT-23-5",
+    "mpn": "TLV9030QDBVRQ1",
+    "pins": {
+      "1": "5V_START_REF",
+      "2": "GND",
+      "3": "5V_SS",
+      "4": "5V_START_ALERT",
+      "5": "5V_CLK3V3"
+    }
+  },
+  "D125": {
+    "symbol": "Device:D",
+    "value": "BAS116H-Q",
+    "footprint": "E4:D_SOD-123F",
+    "mpn": "BAS116H-QX",
+    "pins": {
+      "1": "5V_START_INJ",
+      "2": "5V_START_ALERT"
+    }
+  },
+  "R147": {
+    "symbol": "Device:R",
+    "value": "191k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW0603191KBEEA",
+    "pins": {
+      "1": "5V_IREF25",
+      "2": "5V_START_REF"
+    }
+  },
+  "R148": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_START_REF",
+      "2": "GND"
+    }
+  },
+  "R149": {
+    "symbol": "Device:R",
+    "value": "47k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "CRCW060347K0FKEA",
+    "pins": {
+      "1": "5V_START_INJ",
+      "2": "5V_FB"
+    }
+  },
+  "U130": {
+    "symbol": "E4:TPS389001QDSERQ1",
+    "value": "TPS389001QDSERQ1",
+    "footprint": "E4:TI_DSE0006A",
+    "mpn": "TPS389001QDSERQ1",
+    "pins": {
+      "1": "5V_UV_SENSE",
+      "2": "GND",
+      "3": "5V_CLK3V3",
+      "4": "5V_CLK3V3",
+      "5": null,
+      "6": "5V_EN"
+    }
+  },
+  "R176": {
+    "symbol": "Device:R",
+    "value": "133k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW0603133KBEEA",
+    "pins": {
+      "1": "5V_EN",
+      "2": "5V_UV_SENSE"
+    }
+  },
+  "R177": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "5V_EN"
+    }
+  },
+  "R178": {
+    "symbol": "Device:R",
+    "value": "8.2k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW06038K20BEEA",
+    "pins": {
+      "1": "5V_EN",
+      "2": "GND"
+    }
+  },
+  "U131": {
+    "symbol": "E4:TLV9020QDBVRQ1",
+    "value": "TLV9020QDBVRQ1",
+    "footprint": "E4:SOT-23-5",
+    "mpn": "TLV9020QDBVRQ1",
+    "pins": {
+      "1": "5V_UV_SENSE",
+      "2": "GND",
+      "3": "5V_FAST_UV_REF",
+      "4": "5V_EN",
+      "5": "5V_CLK3V3"
+    }
+  },
+  "R182": {
+    "symbol": "Device:R",
+    "value": "13.3k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060313K3BEEA",
+    "pins": {
+      "1": "5V_IREF25",
+      "2": "5V_FAST_UV_REF"
+    }
+  },
+  "R183": {
+    "symbol": "Device:R",
+    "value": "10k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060310K0BEEA",
+    "pins": {
+      "1": "5V_FAST_UV_REF",
+      "2": "GND"
+    }
+  },
+  "C182": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C160": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "C148": {
+    "symbol": "Device:C_Polarized",
+    "value": "220u /10V POLYMER",
+    "footprint": "Capacitor_SMD:CP_Elec_6.3x5.9",
+    "mpn": "10SVPE220M",
+    "pins": {
+      "1": "5V_BANK_B",
+      "2": "GND"
+    }
+  },
+  "R150": {
+    "symbol": "Device:R",
+    "value": "2.34k /0.01%",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "RNCF0603TKY2K34",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_FB_FEED"
+    }
+  },
+  "R171": {
+    "symbol": "Device:R",
+    "value": "63.4k",
+    "footprint": "RevB:R_0603_1608Metric",
+    "mpn": "TNPW060363K4BEEA",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_FB"
+    }
+  },
+  "R172": {
+    "symbol": "Device:R",
+    "value": "2.49k /0.01%",
+    "footprint": "RevB:R_0805_2012Metric",
+    "mpn": "RNCF0805TKY2K49",
+    "pins": {
+      "1": "5V_FB",
+      "2": "GND"
+    }
+  },
+  "R173": {
+    "symbol": "Device:R",
+    "value": "2.49k /0.01%",
+    "footprint": "RevB:R_0805_2012Metric",
+    "mpn": "RNCF0805TKY2K49",
+    "pins": {
+      "1": "5V_FB",
+      "2": "GND"
+    }
+  },
+  "R174": {
+    "symbol": "Device:R",
+    "value": "0.056R",
+    "footprint": "E4:Vishay_WSL1206_6m_to_200m",
+    "mpn": "WSL1206R0560FEA",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_BANK_A"
+    }
+  },
+  "R175": {
+    "symbol": "Device:R",
+    "value": "0.056R",
+    "footprint": "E4:Vishay_WSL1206_6m_to_200m",
+    "mpn": "WSL1206R0560FEA",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "5V_BANK_B"
+    }
+  },
+  "C149": {
+    "symbol": "Device:C",
+    "value": "22u /25V X7R 10%",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "MCAST32MSB7226KPNA01",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "GND"
+    }
+  },
+  "C150": {
+    "symbol": "Device:C",
+    "value": "22u /25V X7R 10%",
+    "footprint": "RevB:C_1210_3225Metric",
+    "mpn": "MCAST32MSB7226KPNA01",
+    "pins": {
+      "1": "5V_SOURCE",
+      "2": "GND"
+    }
+  },
+  "C147": {
+    "symbol": "Device:C",
+    "value": "100n /16V X7R",
+    "footprint": "RevB:C_0603_1608Metric",
+    "mpn": "GCM188R71H104KA57D",
+    "pins": {
+      "1": "5V_CLK3V3",
+      "2": "GND"
+    }
+  },
+  "#FLG2": {
+    "symbol": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "mpn": "",
+    "pins": {
+      "1": "5V_VIN_BLOCKED"
+    }
+  },
+  "#FLG121": {
+    "symbol": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "mpn": "",
+    "pins": {
+      "1": "5V_CLK_BIAS"
+    }
+  }
+}

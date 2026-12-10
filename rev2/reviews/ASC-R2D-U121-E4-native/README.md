@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Current engineering revision.** [E4.9 schematic, tests and order hold](supervised-start/README.md)
+**Current engineering revision.** [E4.11 schematic, engineering PCB, tests and order hold](reset-monitor/README.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)
