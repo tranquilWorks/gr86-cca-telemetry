@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.11 passed all 4,768 issued averaged voltage cases, all 132 local startup and recovery cases, and all 32 protected-input restarts. The worst rail minimum was 4.90088 V at the finer timestep. The closed-loop cold-start switching evidence and PCB qualification are still open. [Results and traces](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.12 adds a feedback circuit driven from the controller’s own clock. It cleared the 12 mV ripple target in six powered-start tests and passed all 68,157,440 small-signal cases. Cold-start switching, the final routed board and factory allocation remain open. [Latest candidate, schematic and evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/syncout-candidate/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
-The compact regulator board has 72 open connections. A four-part feedback trial met the 12 mV ripple minimum at nominal 8 V and 16 V. The fitted switching MOSFET is end of life, and one same-package alternative dipped to 4.89960 V. [PCB findings](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/layout/README.md) · [Feedback trial](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/ripple-injection/README.md) · [Replacement test](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/alternate-fet-loss.csv)
+E4.11 passed all 4,768 issued averaged voltage cases, with a 4.90088 V minimum at the finer timestep. Its compact engineering board has 54 open connections and zero schematic-parity findings. The fitted MOSFET ordering code was corrected to BUK9M60-100LX. [E4.11 test results](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [PCB evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/layout/README.md)
 
 ## Earlier revisions
 

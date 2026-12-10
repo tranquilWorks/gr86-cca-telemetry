@@ -38,6 +38,8 @@ Slower sw ls lo ls gates
 Cgatehigh ho sw 1n
 Cgatelow lo ls 1n
 """+deck[b:]
+    # In the switching circuit the real controller drives its SYNCOUT pin.
+    deck=re.sub(r'(?m)^Bsyncavg .*\n','',deck)
     deck=deck.replace('Dfree 0 sw','Dfree ls sw')
     # The TI behavioral model uses typical FB reference. Preserve the specified refererence offset
     # in the feedback measurement presented to the macro, without disturbing the external EA network.

@@ -5,7 +5,7 @@ from native import read,verify,value
 import stability
 
 
-def trial(parts,row,scales,mode,out,label):
+def trial(parts,row,scales,mode,out,label,injection=None):
     v=lambda k:value(parts,k)
     n=lambda k:float(row[k])
     rc,cc,ch,cf,rf=[v(key)*s for key,s in zip(('R124','C125','C126','C138','R133'),scales)]
@@ -31,7 +31,19 @@ def trial(parts,row,scales,mode,out,label):
         gd=sum(1/v(k) for k in ('R123','R132','R136','R172','R173'))
         a=10**(94/20)/(1+s/(2*math.pi*6.5e6/10**(94/20)))
         a=(a-5*yf)/(1+5*(yf+1/(v('R141')+1/(s*v('C140')))))
-        total.append(plant*a*yi/(yi+gd+(1+a)*yf)*cmath.exp(-s*(.5/830507.8+150e-9)))
+        drive=plant*yi
+        feedback_load=0
+        if injection:
+            resistor,cap,couple,series,excitation=injection
+            g=1/resistor;yc=s*cap;gi=1/(series+1/(s*couple))
+            den=g+yc+gi
+            # Eliminate the ramp node. Only SW contains a duty perturbation.
+            # The oscillator/divider is an independent source in the clock-driven trial.
+            feedback_load=gi*(g+yc)/den
+            if excitation=='sw':
+                vsw=15-n('Rsw_ohm')*(y+n('load_S'))*plant
+                drive+=gi*g/den*vsw
+        total.append(a*drive/(yi+gd+(1+a)*yf+feedback_load)*cmath.exp(-s*(.5/830507.8+150e-9)))
     with (out/(label+'.csv')).open('w') as f:
         w=csv.writer(f,lineterminator='\n');w.writerow(['Hz','magnitude_dB','phase_principal_deg']);w.writerows((round(f,6),round(20*math.log10(abs(z)),6),round(math.degrees(cmath.phase(z)),6)) for f,z in zip(freq,total))
     return stability.margins(total)

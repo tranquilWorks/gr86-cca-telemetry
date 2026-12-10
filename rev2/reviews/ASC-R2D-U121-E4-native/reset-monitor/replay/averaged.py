@@ -34,6 +34,15 @@ def deck(parts,source,floor,load,initial,bank,corner,css=None,divider_corner=0):
     startref=2.5*v('R148')/(v('R147')+v('R148'))
     fclk=847500
     # All currents and passive branches use SI units. Source and rail align with original R110 and TP122.
+    sync_network=''
+    if 'R184' in parts:
+        sync_network=f"""* Mean of the controller's 3 V SYNCOUT clock while enabled.
+Bsyncavg syncout 0 V={{1.5*v(enabled)}}
+Rsyncfilter syncout ripple_ramp {value(parts,'R184')}
+Csyncfilter ripple_ramp 0 {value(parts,'C183')}
+Csyncfeed ripple_ramp ripple_ac {value(parts,'C184')}
+Rsyncfeed ripple_ac fb {value(parts,'R185')}
+"""
     return f"""Closed-loop LM5146-Q1 averaged CCM sensitivity. Timing and gate drive are tested separately.
 Vsrc src 0 PWL(0 0 1m {source} 10m {source} 10.00001m {floor} 24m {floor} 25m {source} 42m {source})
 Rfeed src sensed {v('R110')}
@@ -144,7 +153,7 @@ Rbleed bank 0 1e12
 Bpre 0 bank I={{(1-v(connect))*max(0,v(rail)-v(bank))/.02}}
 Vtarget target 0 PWL(0 {initial} 6m {initial} 6.001m {load} 8m {load} 8.001m {initial} 9m {initial} 9.001m {load})
 Bload rail 0 I={{v(target)*max(0,min(1,v(rail)/4.5))}}
-.options method=gear reltol=.0001 abstol=1n
+{sync_network}.options method=gear reltol=.0001 abstol=1n
 .tran .25u 42m 0 .75u uic
 .save v(rail) v(vin) v(en) v(enabled) v(ss) v(ref) v(comp) v(fb) i(Lpower) v(duty) v(act) v(rail,za)
 .control

@@ -69,9 +69,10 @@ def component_types():
       '74VHC393FT':[(1,'1CK','input'),(2,'1CLR','input'),(3,'1QA','output'),(4,'1QB','output'),(5,'1QC','output'),(6,'1QD','output'),(7,'GND','power_in'),(8,'2QD','output'),(9,'2QC','output'),(10,'2QB','output'),(11,'2QA','output'),(12,'2CLR','input'),(13,'2CK','input'),(14,'VCC','power_in')]
     }
 
-def build(cad, xml, review, footprints):
+def build(cad, xml, review, footprints, *, sync_ripple=False):
+    revision="E4.12" if sync_ripple else "E4.11"
     root=cad/'GR86_Rev1.kicad_sch'
-    root.write_text(root.read_text().replace('2026-12-08','2026-12-09').replace('R2D PWR-E3','R2D PWR-E4.11 engineering schematic'))
+    root.write_text(root.read_text().replace('2026-12-08','2026-12-09').replace('R2D PWR-E3','R2D PWR-'+revision+' engineering schematic'))
     sheet=cad/'Power_5V.kicad_sch'
     native=sheet.read_text()
     if 'PWR-E3' not in native: raise ValueError('Expected the published E3 sheet')
@@ -151,9 +152,9 @@ def build(cad, xml, review, footprints):
     ti='https://www.ti.com/lit/ds/symlink/lm5146-q1.pdf'
     fet='https://assets.nexperia.com/documents/data-sheet/BUK9M60-100L.pdf'
     name='LM5146QRGYRQ1'
-    add('U121','E4:'+name,(100.33,54.61),nn(en,rt,ss,comp,fb,g,None,sync,None,pg,ilim,g,lo,vcc,g,None,bst,hi,sw,vin,g),special(name,name,'TI_RGY0020B_E_EP1.7x2.7mm',name,'Texas Instruments',ti))
+    add('U121','E4:'+name,(100.33,54.61),nn(en,rt,ss,comp,fb,g,'5V_SYNC_OUT' if sync_ripple else None,sync,None,pg,ilim,g,lo,vcc,g,None,bst,hi,sw,vin,g),special(name,name,'TI_RGY0020B_E_EP1.7x2.7mm',name,'Texas Instruments',ti))
     for ref,pos,nets in [('Q121',(245.11,43.18),nn(sw,sw,sw,hi,vin)),('Q122',(245.11,71.12),nn(ls,ls,ls,lo,sw))]:
-        add(ref,'E4:BUK9M60-100L',pos,nets,special('FET','BUK9M60-100L','LFPAK33','BUK9M60-100L,115','Nexperia',fet))
+        add(ref,'E4:BUK9M60-100L',pos,nets,special('FET','BUK9M60-100L','LFPAK33','BUK9M60-100LX','Nexperia',fet))
     add('U123','E4:TPS70933QDBVRQ1',(99.06,106.68),nn('5V_CLK_BIAS',g,None,None,clk),special('LDO','TPS70933QDBVRQ1','SOT-23-5','TPS70933QDBVRQ1','Texas Instruments','https://www.ti.com/lit/ds/symlink/tps709-q1.pdf'))
     add('Y121','E4:SiT8924B',(193.04,106.68),nn(clk,g,osc,clk),special('XO','13.56 MHz','Oscillator_SMD_SiT_PQFN-4Pin_2.5x2.0mm','SIT8924BA-11-XXE-13.560000','SiTime','https://www.sitime.com/support/resource-library/datasheets/sit8924-datasheet'))
     add('U124','E4:74VHC393FT',(298.45,106.68),nn(osc,g,None,None,None,sync,g,None,None,None,None,clk,g,clk),special('DIV','74VHC393FT','TSSOP-14_4.4x5mm_P0.65mm','74VHC393FT(BJ)','Toshiba','https://toshiba.semicon-storage.com/info/74VHC393FT_datasheet_en_20170222.pdf?did=15617'))
@@ -220,10 +221,16 @@ def build(cad, xml, review, footprints):
     passive('C150','C128',(419.10,382.27),out,g)
     passive('C147','C1203',(500.38,284.48),clk,g)
     # PWR_FLAG identifies the protected 5V_VIN feed after passive R110.
+    if sync_ripple:
+        # Pin 7 follows the controller clock, including its RT free-running mode.
+        passive('R184','R125',(55.88,403.86),'5V_SYNC_OUT','5V_RIPPLE_RAMP',named('3.3k',r0603,'CRCW06033K30FKEA','Vishay'))
+        passive('C183','C1203',(119.38,403.86),'5V_RIPPLE_RAMP',g,named('3.3n',c0603,'GCM1885C1H332JA16D','Murata'))
+        passive('C184','C1203',(182.88,403.86),'5V_RIPPLE_RAMP','5V_RIPPLE_AC',named('2.2n',c0603,'C0603C222J5GACAUTO','KEMET'))
+        passive('R185','R125',(246.38,403.86),'5V_RIPPLE_AC',fb,named('220R',r0603,'CRCW0603220RFKEA','Vishay'))
     add('#FLG2','power:PWR_FLAG',(314.96,247.65),nn(vin),('PWR_FLAG','','','','',''))
     add('#FLG121','power:PWR_FLAG',(365.76,247.65),nn('5V_CLK_BIAS'),('PWR_FLAG','','','','',''))
     head=[s for s in tokens if s.startswith(('(version','(generator ','(uuid','(paper ','(title_block'))]
-    head=[s.replace('(paper "A3")','(paper "A2")').replace('2026-12-08','2026-12-09').replace('PWR-E3','PWR-E4.11 ENG').replace('Protected input to 5 V','Controller, switching stage and precision 5 V feedback') for s in head]
+    head=[s.replace('(paper "A3")','(paper "A2")').replace('2026-12-08','2026-12-09').replace('PWR-E3','PWR-'+revision+' ENG').replace('Protected input to 5 V','Controller, switching stage and precision 5 V feedback') for s in head]
     for txt,x,y in [('LM5146-Q1 5 V engineering trial',17.78,18.0),('Restart current limiting',431.8,25.4),('Winding current monitor and feedback limiter',22.86,305.0),('R142: current pads 1 and 4. Route sense pads 2 and 3 separately to U126.',17.78,392.0),('Input reverse blocking and startup feedback',17.78,266.70),('Controller',66.04,25.4),('Synchronous switches',210.82,25.4),('Shunt reference',320.04,25.4),('Clock supply, oscillator and divide by 16',17.78,83.82),('Bypass',17.78,134.62),('Enable, soft start and valley current limit',17.78,162.56),('Output, isolation and reference bias',17.78,190.5),('Feedback and loop compensation',17.78,218.44)]:
         items.append(f'(text {q(txt)} (at {x} {y} 0) (effects (font (size 1.45 1.45)) (justify left)) (uuid "{ident(txt)}"))')
     sheet.write_text('(kicad_sch\n'+'\n'.join(head)+'\n(lib_symbols\n'+'\n'.join(defs[x] for x in sorted(used))+')\n'+'\n'.join(items)+'\n)\n')
@@ -278,4 +285,5 @@ def build(cad, xml, review, footprints):
     review.write_text(json.dumps(contract,indent=2)+'\n')
 
 if __name__=='__main__':
-    build(*map(Path,sys.argv[1:]))
+    args=sys.argv[1:];flag='--sync-ripple' in args
+    build(*(Path(x) for x in args if x!='--sync-ripple'),sync_ripple=flag)

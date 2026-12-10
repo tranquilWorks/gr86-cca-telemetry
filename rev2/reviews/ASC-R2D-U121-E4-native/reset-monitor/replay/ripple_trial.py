@@ -14,8 +14,13 @@ def run(job,a):
     s=physical((src/'closed.cir').read_text()).replace('linearize\n','')
     if r:
         # Initial capacitor voltages match a 5 V precharged rail without a startup kick.
-        network=f'Rintegrate sw ramp {r}k\nCramp ramp 0 {c}n IC=5\nCinjection ramp rp 2.2n IC=4.2\nRinjection rp fb 220\n'
+        bias=5 if a.excitation=='sw' else 1.5
+        network=f'Rintegrate {a.excitation} ramp {r}k\nCramp ramp 0 {c}n IC={bias}\nCinjection ramp rp 2.2n IC={bias-.8}\nRinjection rp fb 220\n'
         s=s.replace('.options',network+'.options')
+    if a.clock_state!='locked':
+        s=s.replace('Vsync sync 0 PULSE','Vsync sync_clock 0 PULSE')
+        hold=3.3 if a.clock_state=='lost-high' else 0
+        s=s.replace('Rrt rt 0',f'Bhold sync 0 V={{time<150u ? v(sync_clock) : {hold}}}\nRrt rt 0')
     if profile:
         s=s.replace('Rfeed in sensed 0.033',f'Rfeed in sensed {supply}').replace('SW(Ron=.065 ',f'SW(Ron={ron} ')
         s=s.replace('Bload rail 0 I={.99*',f'Bload rail 0 I={{{step}*').replace(' IC=0.99',f' IC={step}')
@@ -25,6 +30,7 @@ def run(job,a):
         try:rc=subprocess.run([a.spice,'-b','trial.cir'],cwd=out,stdout=h,stderr=subprocess.STDOUT,timeout=a.timeout).returncode
         except subprocess.TimeoutExpired:rc=None
     log=(out/'run.log').read_bytes();ans=dict(line_V=source,R_kohm=r,C_nF=c,solve='timeout' if rc is None else 'incomplete')
+    ans.update(excitation=a.excitation,clock=a.clock_state)
     if profile:ans.update(source_R_including_R110_ohm=supply,FET_R_ohm=ron,load_A=step,stop_us=stop)
     if rc==0 and not re.search(rb'aborted|^Error:|timestep too small',log,re.M|re.I):
         with (out/'closed.dat').open() as f:
@@ -43,11 +49,11 @@ def run(job,a):
     (out/'result.json').write_text(json.dumps(ans,indent=2)+'\n');return ans
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('input',type=Path);p.add_argument('output',type=Path);p.add_argument('--stress',action='store_true');p.add_argument('--spice',default='ngspice');p.add_argument('--timeout',type=int,default=300);p.add_argument('--jobs',type=int,default=6);a=p.parse_args()
+    p.add_argument('input',type=Path);p.add_argument('output',type=Path);p.add_argument('--stress',action='store_true');p.add_argument('--excitation',choices=['sw','syncout'],default='sw');p.add_argument('--clock-state',choices=['locked','lost-low','lost-high'],default='locked');p.add_argument('--r-kohm',type=float,default=10);p.add_argument('--c-nf',type=float,default=3.3);p.add_argument('--spice',default='ngspice');p.add_argument('--timeout',type=int,default=300);p.add_argument('--jobs',type=int,default=6);a=p.parse_args()
     cases=[(v,r,c) for v in (8,16) for r,c in [(0,0),(10,3.3),(4.7,3.3),(10,1)]]
     if a.stress:
         # Resistor and capacitor tolerances load the SW integrator in opposite directions.
-        cases=[(v,r,c,.503,drive,load,420) for v in (8,16) for r,c,drive,load in [(10.1,3.465,.160,.99),(9.9,3.135,.160,.99),(10,3.3,.040,.15)]]
+        cases=[(v,round(a.r_kohm*r,6),round(a.c_nf*c,6),.503,drive,load,420) for v in (8,16) for r,c,drive,load in [(1.01,1.05,.160,.99),(.99,.95,.160,.99),(1,1,.040,.15)]]
     with ThreadPoolExecutor(a.jobs) as pool:rs=list(pool.map(lambda c:run(c,a),cases))
     with (a.output/'results.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rs for k in r)),lineterminator='\n');w.writeheader();w.writerows(rs)

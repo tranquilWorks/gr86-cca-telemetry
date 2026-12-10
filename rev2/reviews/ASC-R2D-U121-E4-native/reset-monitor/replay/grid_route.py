@@ -24,6 +24,11 @@ def main(o,data=None):
     tree=STRtree([v[2] for v in allitems]);classes=d['classes'];route=ctypes.CDLL(str(o.kernel.resolve())).route
     arr=np.ctypeslib.ndpointer(dtype=np.uint8,flags='C_CONTIGUOUS');resptr=np.ctypeslib.ndpointer(dtype=np.int32,flags='C_CONTIGUOUS')
     route.argtypes=[ctypes.c_int,ctypes.c_int,arr,arr,*([ctypes.c_int]*6),ctypes.c_float,resptr,ctypes.c_int];route.restype=ctypes.c_int
+    multi=getattr(o,'multi',False)
+    if multi:
+        kernel=ctypes.CDLL(str(o.multi.resolve())).connect_islands
+        kernel.argtypes=[ctypes.c_int,ctypes.c_int,arr,arr,resptr,ctypes.c_int,resptr,ctypes.c_int,ctypes.c_float,resptr]
+        kernel.restype=ctypes.c_int
     ranks={'5V_HO':0,'5V_LO':0,'5V_BST':0,'5V_ILIM':0,'5V_LS_SENSE':1,'5V_SW':1,'5V_VCC':1,'5V_VIN_BLOCKED':1,'5V_COIL_RETURN':2,'5V_I_KPLUS':3,'5V_I_KMINUS':3,'5V_FB':3}
     def priority(item):n,a,b=item;return ranks.get(n,4),math.dist(a[:2],b[:2])
     def sep(n):
@@ -62,11 +67,32 @@ def main(o,data=None):
                 ls=[l for l in end[2] if ok[l,j,i] and not LineString([end[:2],(xs[i],ys[j])]).intersects(zones[l])]
                 if ls:variants.append((math.hypot(end[0]-xs[i],end[1]-ys[j]),i,j,masks(ls)))
             return min(variants) if variants else None
-        s=anchors(a,sx,sy);t=anchors(b,ex,ey)
-        if not s or not t:return None
         ret=np.empty(nx*ny*4,dtype=np.int32)
-        count=route(nx,ny,ok,via_ok,*s[1:],*t[1:],14 if ranks.get(n,4)>1 else 45,ret,len(ret))
-        if count<=0:return None
+        cost=14 if ranks.get(n,4)>1 else 45
+        if multi:
+            def reachable(end):
+                lookup={}
+                for pt in [end,*end[5]]:
+                    x,y=pt[:2];ix,iy=round((x-x0)/p),round((y-y0)/p)
+                    if not(1<=ix<nx-1 and 1<=iy<ny-1):continue
+                    for l in pt[2]:
+                        for di,dj in ((0,0),(-1,0),(1,0),(0,-1),(0,1)):
+                            xx,yy=ix+di,iy+dj;cell=xx+nx*(yy+ny*l)
+                            if cell in lookup or not ok[l,yy,xx]:continue
+                            if LineString([(x,y),(xs[xx],ys[yy])]).intersects(zones[l]):continue
+                            lookup[cell]=pt
+                return lookup
+            st,go=reachable(a),reachable(b)
+            if not(st and go):return None
+            ss=np.array(list(st),dtype=np.int32);gg=np.array(list(go),dtype=np.int32)
+            count=kernel(nx,ny,ok,via_ok,ss,len(ss),gg,len(gg),cost,ret)
+            if count<=0:return None
+            a=st[ret[0]];b=go[ret[count-1]]
+        else:
+            s=anchors(a,sx,sy);t=anchors(b,ex,ey)
+            if not s or not t:return None
+            count=route(nx,ny,ok,via_ok,*s[1:],*t[1:],cost,ret,len(ret))
+            if count<=0:return None
         nodes=[(int(k)//(nx*ny),(round(xs[int(k)%nx],5),round(ys[(int(k)//nx)%ny],5))) for k in ret[:count]]
         nodes=[(nodes[0][0],tuple(a[:2])),*nodes,(nodes[-1][0],tuple(b[:2]))];out=[]
         i=0
@@ -97,7 +123,7 @@ def main(o,data=None):
         sense_branch=any((' of U121 ' in e[3] or ' of R125 ' in e[3]) for e in (a,b))
         if w>.3 and sense_branch:w=.30
         if len(a)>5 and a[5] is b[5]:continue
-        if len(a)>5:
+        if len(a)>5 and not multi:
             attempts=[(a,b)]
             opts=sorted(((math.dist(x[:2],y[:2])+(.7 if not set(x[2])&set(y[2]) else 0),ix,iy,x,y) for ix,x in enumerate(accessible(a,b)) for iy,y in enumerate(accessible(b,a))),key=lambda k:k[:3])
             for _,_,_,x,y in opts:
@@ -113,6 +139,8 @@ def main(o,data=None):
             for x,y in attempts[:3]:
                 result=raster(n,x,y,.17,o.margin)
                 if result is not None:break
+        if result is None and multi and n in ('5V_HO','5V_LO','5V_BST','5V_EN','5V_FB','5V_COMP','5V_SS','5V_SYNC','5V_RT'):
+            result=raster(n,a,b,.17,o.margin)
         if result is None:unrouted.append([n,a[:5],b[:5]]);continue
         routed.append([n,result])
         for l,end,start,width in result:

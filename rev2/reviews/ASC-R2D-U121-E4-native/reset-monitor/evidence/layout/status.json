@@ -1,12 +1,12 @@
 {
-  "board_sha256": "4a394665d05670958d425bfededb4f49d2b09a979138122396a585b57410c052",
-  "unconnected": 72,
+  "board_sha256": "99832cc152a8706cf19667a05d087a689f82cda5090d9fc1e8c9483630295359",
+  "unconnected": 54,
   "parity": 0,
   "violations": {
-    "track_dangling": 19,
-    "silk_over_copper": 55,
-    "silk_overlap": 109,
+    "track_dangling": 1,
+    "silk_over_copper": 3,
+    "silk_overlap": 2,
     "copper_sliver": 2
   },
-  "stage": "compact-clean"
+  "stage": "order-code"
 }
