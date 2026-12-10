@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Current engineering revision.** [E4.8 schematic, tests and order hold](branch-damping/README.md)
+**Current engineering revision.** [E4.9 schematic, tests and order hold](supervised-start/README.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

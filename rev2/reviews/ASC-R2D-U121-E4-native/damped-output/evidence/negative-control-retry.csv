@@ -1,0 +1,4 @@
+source,source_row,bank,variant,solve,startup_peak_V,reg_min_V,reg_max_V,whole_peak_V,winding_min_A,winding_max_A,min_shunt_mA,min_local_V,starts,stops,limited_clock_equivalents
+main,4133,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,4133,hard_connected,trap-fine,complete,5.08362066e+00,2.88102693e+00,5.07240650e+00,5.08362066e+00,-6.62729171e-05,2.57925524e+00,-2.73713e-05,6.39324607e+00,1,0,372.794
+main,4133,hard_connected,gear-loose,complete,5.08362072e+00,2.88102920e+00,5.07243049e+00,5.08362072e+00,-6.62735811e-05,2.57925513e+00,0,6.39349818e+00,1,0,372.529

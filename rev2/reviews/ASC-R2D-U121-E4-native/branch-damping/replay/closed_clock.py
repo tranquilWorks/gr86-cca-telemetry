@@ -16,7 +16,7 @@ def trial(line, args):
     for name in ('.spiceinit', 'vendor.lib'):
         shutil.copyfile(src / name, dest / name)
     circuit = (src / 'warm.cir').read_text().split('.save')[0]
-    circuit = circuit.replace('2n 100u 0 4n', f'2n {args.duration}u 0 4n')
+    circuit = circuit.replace('2n 100u 0 4n', f'{args.sample_ns:g}n {args.duration}u 0 {args.max_ns:g}n')
     circuit += """.save v(vin) v(rail) v(ho) v(sw) v(lo) v(ls) v(fb) v(comp) v(ss) v(pg) v(bst) i(Lcoil)
 .control
 set wr_singlescale
@@ -50,7 +50,7 @@ quit
     high=[next((f-r for f in down if f>r),None) for r in up]
     low=[next((r-f for r in up if r>f),None) for f in down]
     periods=[b-a for a,b in zip(up,up[1:])]
-    window=data[-4001:]
+    window=data[-int(8000/args.sample_ns)-1:]
     header='time_s local_V rail_V HO_minus_SW_V LO_minus_LS_V FB_V COMP_V SS_V PG_V BST_minus_SW_V winding_A'
     raw=(header.replace(' ',',')+'\n'+''.join(','.join(f'{v:.9g}' for v in row)+'\n' for row in window)).encode()
     (args.out/f'closed-{line}V.csv.gz').write_bytes(gzip.compress(raw,mtime=0))
@@ -61,7 +61,7 @@ quit
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('warm',type=Path);p.add_argument('out',type=Path)
-    p.add_argument('--spice',default='ngspice');p.add_argument('--duration',type=int,default=200)
+    p.add_argument('--spice',default='ngspice');p.add_argument('--sample-ns',type=float,default=2);p.add_argument('--max-ns',type=float,default=4);p.add_argument('--duration',type=int,default=200)
     p.add_argument('--timeout',type=int,default=600);p.add_argument('--window',type=int,default=24)
     args=p.parse_args()
     with ThreadPoolExecutor(2) as pool:

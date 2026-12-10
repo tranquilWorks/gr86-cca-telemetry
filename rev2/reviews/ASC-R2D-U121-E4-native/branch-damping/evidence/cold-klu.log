@@ -1,0 +1,21 @@
+stderr Warning: can't find the initialization file spinit.
+stdout ******
+stdout ** ngspice-45.2 shared library
+stdout ** Creation Date: Sat Feb 28 04:13:30 UTC 2026
+stdout ******
+stdout Note: Compatibility modes selected: ps
+stdout Circuit: e4.8 engineering schematic: unforced closed-loop restart, discharged hard-connected reservoir
+stdout Reducing trtol to 1 for xspice 'A' devices
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using KLU as Direct Linear Solver
+stdout Operating point simulation skipped by 'uic',
+stdout now using transient initial conditions.
+stdout No. of Data Rows : 175117
+stderr doAnalyses: TRAN:  Timestep too small; time = 1.75699e-05, timestep = 2.5e-20: trouble with node "e.xmain.e_u1_e3#branch"
+stderr run simulation(s) aborted
+Traceback (most recent call last):
+  File "/srv/llm/gr86-rev2/codex-work/replay-final/u121-replay/separate/klu.py", line 89, in <module>
+    replay(args.deck.resolve(), library, modules)
+  File "/srv/llm/gr86-rev2/codex-work/replay-final/u121-replay/separate/klu.py", line 76, in replay
+    raise RuntimeError(f"Incomplete KLU transient. Measurements {sorted(values)}, errors {errors}")
+RuntimeError: Incomplete KLU transient. Measurements [], errors ['stderr doAnalyses: TRAN:  Timestep too small; time = 1.75699e-05, timestep = 2.5e-20: trouble with node "e.xmain.e_u1_e3#branch"', 'stderr run simulation(s) aborted']
