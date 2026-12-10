@@ -1,0 +1,9 @@
+{
+  "outside_power_sheet_verified": 368,
+  "power_sheet_references_verified": 86,
+  "rejected_mutations": {
+    "R121": "component mismatch: R121",
+    "L121": "component mismatch: L121",
+    "U125": "U125: {'5': '5V_CLK3V3', '3': '5V_COMP_MON', '4': 'GND', '1': '5V_SS_LIMIT_REF', '2': 'GND'} != {'1': '5V_SS_LIMIT_REF', '2': 'GND', '3': '5V_COMP_MON', '4': '5V_SS_LIMIT', '5': '5V_CLK3V3'}"
+  }
+}

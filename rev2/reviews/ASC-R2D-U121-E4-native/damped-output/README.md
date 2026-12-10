@@ -1,0 +1,7 @@
+# E4.7 common damping resistor
+
+This engineering revision added a shared 22 mΩ resistor to the polymer bank, two 22 µF ceramic capacitors and a precision feedback network. It passed the 319,488 loop cases with at least 10 mΩ ESR in each polymer. Extending the sweep down to zero ESR and varying the damper's own lead inductance produced **16,130 failures in 1,114,112 cases**. The limiting curves had multiple unity crossings. The fine frequency replay found 2.50 dB gain margin at one of them. E4.8 replaced the shared resistor with one per polymer. [E4.8 results](../branch-damping/README.md) · [Restricted-range result](evidence/loop-summary.json) · [Extended result](evidence/extended-loop.json) · [Fine replay](evidence/extended-refined.json)
+
+The modified enable divider, winding-current limiter and feedback network were also exercised in the issued low- and high-line cases. The archived SPICE results and editable CAD are retained as a failing regression. [Schematic PDF](evidence/power-schematic.pdf) · [Editable overlay](schematic-delta.zip) · [Electrical checks](evidence/erc.rpt) · [Earlier startup trials](evidence/enable-before.csv)
+
+For replay, follow the E4.8 commands using this directory's overlay, contract and transient scripts. For the extended loop result use the E4.8 `loop_grid.py` with `--mode 1` and then `refine_loop.py` with `--mode 1`. Mode 2 reproduces the restricted range. [Replay](../branch-damping/REPLAY.md)

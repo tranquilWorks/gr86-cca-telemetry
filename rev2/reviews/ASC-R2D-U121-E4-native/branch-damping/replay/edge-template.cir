@@ -1,0 +1,75 @@
+LM5146-Q1 phase shutdown fixture: forced COMP, precharged rail, typical timing
+.include @MODEL@
+Vline line 0 PWL(0 16 @SAG@u 16 @END@u 6 12u 6)
+R110 line sense @R110@
+Dblock sense vin blocker
+.model blocker D(Is=4.09e-10 N=1.2 Rs=.045 Cjo=140p)
+Rleak sense vin 100Meg
+CIN vin 0 4.5u IC=15.4
+R125 sense en @R125@
+R126 en 0 @R126@
+C132 en 0 @CAP@p IC=2.6
+* The macro-model omits the EN hysteresis source. Sense the modeled 1.2 V state.
+Benh 0 en I={10u*(0.5+0.5*tanh((v(en)-1.2)/0.0005))}
+Vsync sync 0 PULSE(0 3.3 1u 2n 2n 588n 1.17994u)
+Rrt rt 0 @R121@
+Css ss 0 @C137@ IC=.85
+Rcb bst cb 0.15
+Cbst cb sw 100n IC=6.7
+Ccc vcc 0 2.2u
+Xmain 0 bst comp en 0 0 fb ho ilim lo nc1 nc2 0 pg rt ss sw sync syncout vcc vin LM5146-Q1_TRANS
+Rpg pull pg 47k
+Vpu pull 0 3.3
+* Switch-level fixture with gate load, forward and reverse conduction.
+Supper vin sw ho sw SWMOD
+Slower sw ls lo ls SWMOD
+.model SWMOD SW(Ron=0.065 Roff=1e9 Vt=2.4 Vh=.10)
+Dh sw vin body
+Dl ls sw body
+.model body D(Is=1n Rs=.035 N=1.15)
+Cgh ho sw 1n
+Cgl lo ls 1n
+Rsh ls 0 .033
+Rlim ilim ls @R130@
+L121 sw coil @L121@
+Rdcr coil measure .037
+Rmeas measure rail @R142@
+Rdamping rail polyfeed @R174@
+Rpoly polyfeed poly .014
+Cpoly poly 0 @C131@ IC=5
+Rdamp2 rail polyfeed2 @R175@
+Rpoly2 polyfeed2 poly2 .014
+Cpoly2 poly2 0 @C148@ IC=5
+Cmlcc rail 0 @CER@ IC=5
+Rload rail 0 8.33333
+* Piecewise 2.5 V shunt with 275 milliohm dynamic resistance and 22k bypass.
+Bsh rail za I={max(0,(v(rail,za)-2.5)/.275)}
+C130 rail za 10n IC=2.5
+R129 rail za 22k
+R122 za fb 2.49k
+R123 fb 0 2.34k
+Rnew fb 0 2.34k
+Vcommand comp 0 0.63
+Rtrim rail feed @R150@
+Rupper feed fb @R135@
+Rlower fb 0 @R136@
+Rpar rail fb @R171@
+Rlow2 fb 0 @R172@
+Rlow3 fb 0 @R173@
+Rcomp comp integ @R124@
+Ccomp integ fb @C125@
+Chf comp fb @C126@
+Cff rail fast @C138@
+Rff fast fb @R133@
+.options method=gear reltol=.002 abstol=1n itl4=300 gmin=1e-9
+.tran @STEP@n 12u 0 @TMAX@n uic
+.save v(vin) v(rail) v(en) v(pg) v(ho) v(sw) v(lo) v(bst) v(fb) v(comp) i(l121) v(vcc) v(sync) v(ss) v(syncout)
+.control
+set wr_vecnames
+set wr_singlescale
+run
+linearize
+wrdata @OUT@ v(vin) v(rail) v(en) v(pg) v(ho,sw) v(lo) v(bst,sw) v(fb) v(comp) i(l121) v(vcc) v(sync) v(ss) v(syncout)
+quit
+.endc
+.end

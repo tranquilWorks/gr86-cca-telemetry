@@ -1,5 +1,7 @@
 # Rev 2 main 5 V regulator
 
+**Current engineering revision.** [E4.8 schematic, tests and order hold](../branch-damping/README.md)
+
 **Hold both 25-board orders.** E4.6 passes the issued voltage simulations. The output filter still misses the 45° phase-margin requirement when both polymer capacitors have low effective series resistance (ESR). The PCB and factory files on this branch still contain the earlier PWR-E3 converter. [Order review and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Editable E4.6 schematic delta](schematic-delta.zip) · [Power schematic PDF](evidence/power-schematic.pdf)
 
 ## Changes and test evidence
@@ -18,3 +20,5 @@
 The E4.4 single 220 µF reservoir passed the 132 local cases, then failed 400 operating and 42 timing voltage rows. E4.5 used two 220 µF capacitors and cleared those issued voltage screens, but fell to 4.567 V in a recovery case. E4.6 uses the smaller pair to improve recovery. Replaying the issued predecessor also reproduced 128 of 256 timing cases above 1 MHz. [E4.4 operating sweep](evidence/e4-4-issued.csv.gz) · [E4.5 operating sweep](evidence/e4-5-issued.csv.gz) · [E4.5 recovery](evidence/e4-5-hiccup.csv) · [Original frequency replay](evidence/e2-replayed-frequency.csv) · [Replay instructions](REPLAY.md)
 
 A damping trial combined a shared 22 mΩ resistor with two additional 22 µF ceramics, two 220 µF polymers and a precision feedback divider. It reached 49.12° minimum phase margin and 11.62 dB minimum gain margin across all 159,744 loop cases. The 523 Ω current-limit setting still exceeded the protection-duration screen in 37 of 375 sampled operating and timing cases. The longest interval was 564 clock-equivalents. [Loop extrema](evidence/proposed-loop.json) · [Sampled cases with DC tolerance extremes](evidence/proposed-stride.csv) · [Divider trials](evidence/matched.csv)
+
+The 256-row forced-COMP timing fixture completed 230 rows. The completed rows measured 830.46–904.13 kHz, with a 1,105.42 ns shortest period and at least 240.61 ns off-time. Twenty-six vendor solves stopped early. Seven of eight limiting rows completed at 0.5 ns sampling. The forced-command rail reached 4.815 V and bootstrap voltage reached 6.047 V. The fixture does not establish settled closed-loop regulation. [Gate edges](evidence/clock.csv) · [Fine replay](evidence/clock-fine.csv)
