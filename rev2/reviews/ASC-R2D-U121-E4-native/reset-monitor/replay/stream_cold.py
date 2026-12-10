@@ -39,6 +39,10 @@ def run(job,a):
     if a.xml:
         parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()))
         assert parts['U121'][2]['7']=='5V_SYNC_OUT'
+        # The preserved rows 14 and 130 both use the cold comparator-divider profile.
+        old = 'Rtriphi clock level 35820.0'
+        if s.count(old) != 1:raise ValueError('unexpected original R138 corner')
+        s=s.replace(old, f"Rtriphi clock level {value(parts, 'R138')*.995}")
         for ref,node1,node2 in [('R184','syncout','ripple_ramp'),('C183','ripple_ramp','0'),('C184','ripple_ramp','ripple_ac'),('R185','ripple_ac','fb')]:
             s=s.replace('.options',f'{ref} {node1} {node2} {value(parts,ref)}\n.options')
     (dest/'cold.cir').write_text(s)

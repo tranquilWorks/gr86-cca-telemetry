@@ -1,8 +1,6 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.12 passed all 4,768 issued averaged voltage tests and all 18 powered clock and ripple tests. Three hot brownout recovery tests missed 4.90 V. The worst reached 4.8502 V. The native board has 51 open connections. Discharged switching and factory allocation are also open. [E4.12 schematic, board and evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/syncout-candidate/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
-
-E4.11 passed all 4,768 issued averaged voltage cases, with a 4.90088 V minimum at the finer timestep. Its compact engineering board has 54 open connections and zero schematic-parity findings. The fitted MOSFET ordering code was corrected to BUK9M60-100LX. [E4.11 test results](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [PCB evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/evidence/layout/README.md)
+**Hold both 25-board orders.** E4.13 fixes the three simulated hot brownout failures with one resistor change. The worst fine-step recovery was 4.9515 V. All 132 local cases and 4,768 issued positive voltage cases passed, with only 0.76 mV of margin in the lowest issued case. All 18 powered clock cases passed the ripple and pulse-width checks. The engineering board has 49 open connections. Discharged switching, layout, factory allocation and a serial-linked first article remain open. [E4.13 design, plots and test results](reviews/ASC-R2D-U121-E4-native/reset-monitor/recovery-clamp/README.md) · [Human review and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

@@ -69,8 +69,9 @@ def component_types():
       '74VHC393FT':[(1,'1CK','input'),(2,'1CLR','input'),(3,'1QA','output'),(4,'1QB','output'),(5,'1QC','output'),(6,'1QD','output'),(7,'GND','power_in'),(8,'2QD','output'),(9,'2QC','output'),(10,'2QB','output'),(11,'2QA','output'),(12,'2CLR','input'),(13,'2CK','input'),(14,'VCC','power_in')]
     }
 
-def build(cad, xml, review, footprints, *, sync_ripple=False):
-    revision="E4.12" if sync_ripple else "E4.11"
+def build(cad, xml, review, footprints, *, sync_ripple=False, recovery_clamp=False):
+    sync_ripple = sync_ripple or recovery_clamp
+    revision="E4.13" if recovery_clamp else "E4.12" if sync_ripple else "E4.11"
     root=cad/'GR86_Rev1.kicad_sch'
     root.write_text(root.read_text().replace('2026-12-08','2026-12-09').replace('R2D PWR-E3','R2D PWR-'+revision+' engineering schematic'))
     sheet=cad/'Power_5V.kicad_sch'
@@ -175,7 +176,7 @@ def build(cad, xml, review, footprints, *, sync_ripple=False):
     clamp_ref='5V_SS_LIMIT_REF'; sense='5V_COMP_MON'; pull='5V_SS_LIMIT'
     add('U125','E4:TLV9020QDBVRQ1',(474.98,55.88),nn(clamp_ref,g,sense,pull,clk),special('CLAMP','TLV9020QDBVRQ1','SOT-23-5','TLV9020QDBVRQ1','Texas Instruments','https://www.ti.com/lit/ds/symlink/tlv9020-q1.pdf'))
     for ref,val,mpn,pos,a,b in [
-        ('R138','36k','TNPW060336K0BEEA',(434.34,101.6),clk,clamp_ref),
+        ('R138','30.1k' if recovery_clamp else '36k','TNPW060330K1BEEA' if recovery_clamp else 'TNPW060336K0BEEA',(434.34,101.6),clk,clamp_ref),
         ('R139','10k','TNPW060310K0BEEA',(485.14,101.6),clamp_ref,g),
         ('R140','2.2k','CRCW06032K20FKEA',(534.67,101.6),pull,ss),
         ('R141','10k','CRCW060310K0FKEA',(434.34,139.7),comp,sense)]:
@@ -286,4 +287,4 @@ def build(cad, xml, review, footprints, *, sync_ripple=False):
 
 if __name__=='__main__':
     args=sys.argv[1:];flag='--sync-ripple' in args
-    build(*(Path(x) for x in args if x!='--sync-ripple'),sync_ripple=flag)
+    build(*(Path(x) for x in args if x not in ('--sync-ripple','--recovery-clamp')),sync_ripple=flag,recovery_clamp='--recovery-clamp' in args)

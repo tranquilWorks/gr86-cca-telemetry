@@ -1,5 +1,6 @@
 """Test an AC-coupled switch-node integrator against the issued FB-ripple criterion."""
 import argparse,csv,gzip,json,re,shutil,subprocess
+from native import read, verify, value
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from switch_retry import physical
@@ -12,6 +13,11 @@ def run(job,a):
     (out/'vendor.lib').write_bytes(raw.replace(old,b'IF(V(U3_N16802890)>0.5, MAX(0,MIN(7.5,V(VIN_INT)-0.72)),0)'))
     shutil.copyfile(src/'.spiceinit',out/'.spiceinit')
     s=physical((src/'closed.cir').read_text()).replace('linearize\n','')
+    if a.xml:
+        parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()))
+        if s.count('Rset clk thresh 36000.0')!=1:raise ValueError('unexpected original comparator divider')
+        s=s.replace('Rset clk thresh 36000.0',f"Rset clk thresh {value(parts,'R138')}")
+        if a.excitation=='syncout' and (parts['U121'][2]['7']!='5V_SYNC_OUT' or abs(value(parts,'C184')-2.2e-9)>1e-15 or value(parts,'R185')!=220):raise ValueError('unexpected clock network')
     if r:
         # Initial capacitor voltages match a 5 V precharged rail without a startup kick.
         bias=5 if a.excitation=='sw' else 1.5
@@ -71,7 +77,8 @@ def run(job,a):
     (out/'result.json').write_text(json.dumps(ans,indent=2)+'\n');return ans
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('input',type=Path);p.add_argument('output',type=Path);p.add_argument('--stress',action='store_true');p.add_argument('--max-ns',type=float,default=8);p.add_argument('--direct-loss',action='store_true');p.add_argument('--only-failed',type=Path);p.add_argument('--excitation',choices=['sw','syncout'],default='sw');p.add_argument('--clock-state',choices=['locked','lost-low','lost-high'],default='locked');p.add_argument('--r-kohm',type=float,default=10);p.add_argument('--c-nf',type=float,default=3.3);p.add_argument('--spice',default='ngspice');p.add_argument('--timeout',type=int,default=300);p.add_argument('--jobs',type=int,default=6);a=p.parse_args()
+    p.add_argument('input',type=Path);p.add_argument('output',type=Path);p.add_argument('--xml',type=Path);p.add_argument('--contract',type=Path);p.add_argument('--stress',action='store_true');p.add_argument('--max-ns',type=float,default=8);p.add_argument('--direct-loss',action='store_true');p.add_argument('--only-failed',type=Path);p.add_argument('--excitation',choices=['sw','syncout'],default='sw');p.add_argument('--clock-state',choices=['locked','lost-low','lost-high'],default='locked');p.add_argument('--r-kohm',type=float,default=10);p.add_argument('--c-nf',type=float,default=3.3);p.add_argument('--spice',default='ngspice');p.add_argument('--timeout',type=int,default=300);p.add_argument('--jobs',type=int,default=6);a=p.parse_args()
+    if bool(a.xml)!=bool(a.contract):p.error('supply both candidate XML and contract')
     cases=[(v,r,c) for v in (8,16) for r,c in [(0,0),(10,3.3),(4.7,3.3),(10,1)]]
     if a.stress:
         # Resistor and capacitor tolerances load the SW integrator in opposite directions.
