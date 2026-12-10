@@ -32,7 +32,8 @@ def main(o,data=None):
     ranks={'5V_HO':0,'5V_LO':0,'5V_BST':0,'5V_ILIM':0,'5V_LS_SENSE':1,'5V_SW':1,'5V_VCC':1,'5V_VIN_BLOCKED':1,'5V_COIL_RETURN':2,'5V_I_KPLUS':3,'5V_I_KMINUS':3,'5V_FB':3}
     def priority(item):n,a,b=item;return ranks.get(n,4),math.dist(a[:2],b[:2])
     def sep(n):
-        return .6 if classes.get(n)=='HV100' else .25 if classes.get(n)=='PROTECTED' or n=='5V_HO' else .15
+        default=.6 if classes.get(n)=='HV100' else .25 if classes.get(n)=='PROTECTED' or n=='5V_HO' else .15
+        return max(default,d.get('net_clearance_mm',{}).get(n,0))
     def raster(n,a,b,width,border):
         p=o.pitch; x0=round((min(a[0],b[0])-border)/p)*p;y0=round((min(a[1],b[1])-border)/p)*p
         xs=np.arange(x0,max(a[0],b[0])+border+p,p);ys=np.arange(y0,max(a[1],b[1])+border+p,p);nx,ny=len(xs),len(ys)

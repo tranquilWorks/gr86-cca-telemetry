@@ -1,0 +1,73 @@
+{
+  "preserved_existing_placements": 469,
+  "placed": {
+    "R184": {
+      "center_mm": [
+        71.75,
+        22.0
+      ],
+      "degrees": -90,
+      "pads": {
+        "5V_SYNC_OUT": [
+          71.75,
+          21.175
+        ],
+        "5V_RIPPLE_RAMP": [
+          71.75,
+          22.825
+        ]
+      }
+    },
+    "R185": {
+      "center_mm": [
+        73.5,
+        22.5
+      ],
+      "degrees": 90,
+      "pads": {
+        "5V_RIPPLE_AC": [
+          73.5,
+          23.325
+        ],
+        "5V_FB": [
+          73.5,
+          21.675
+        ]
+      }
+    },
+    "C184": {
+      "center_mm": [
+        73.5,
+        19.25
+      ],
+      "degrees": 90,
+      "pads": {
+        "5V_RIPPLE_RAMP": [
+          73.5,
+          20.025
+        ],
+        "5V_RIPPLE_AC": [
+          73.5,
+          18.475
+        ]
+      }
+    },
+    "C183": {
+      "center_mm": [
+        76.75,
+        24.25
+      ],
+      "degrees": 180,
+      "pads": {
+        "5V_RIPPLE_RAMP": [
+          77.525,
+          24.25
+        ],
+        "GND": [
+          75.975,
+          24.25
+        ]
+      }
+    }
+  }
+}

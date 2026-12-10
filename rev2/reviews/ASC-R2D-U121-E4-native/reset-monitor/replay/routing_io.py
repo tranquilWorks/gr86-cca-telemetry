@@ -10,6 +10,13 @@ def geometry(a):
     b=p.LoadBoard(str(a.board));report=json.loads(a.drc.read_text())
     shape=p.SHAPE_POLY_SET();assert b.GetBoardPolygonOutlines(shape)
     d={'outline':polys(shape),'metal':[],'rules':[],'holes':[],'links':[],'classes':{}}
+    rules=a.board.with_suffix('.kicad_dru').read_text()
+    clear={}
+    for rule in re.split(r'(?m)^\(rule ',rules)[1:]:
+        minimum=re.search(r'\(constraint clearance \(min ([.0-9]+)mm',rule)
+        if minimum:
+            for net in re.findall(r"NetName == '([^']+)'",rule):clear[net]=max(clear.get(net,0),float(minimum[1]))
+    d['net_clearance_mm']=clear
     uid={};membership={}
     for t in b.GetTracks():
         id=t.m_Uuid.AsString();via=isinstance(t,p.PCB_VIA);layers=list(range(4)) if via else [LAYERS.index(t.GetLayer())]

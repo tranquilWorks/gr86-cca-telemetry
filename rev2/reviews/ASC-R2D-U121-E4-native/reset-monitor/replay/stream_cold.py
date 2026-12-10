@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from array import array
 from issued_switch import measure
+from native import read,verify,value
 
 def raw_records(path):
     with path.open('rb') as f:
@@ -35,6 +36,11 @@ def run(job,a):
     dest=a.out/job;dest.mkdir(parents=True,exist_ok=True);orig=a.source/job
     for name in ('.spiceinit','controller.lib'):shutil.copyfile(orig/name,dest/name)
     s=(orig/'retry.cir').read_text();s=s[:s.index('.control')]+'.control\nset filetype=binary\nrun stream.raw\nquit\n.endc\n.end\n'
+    if a.xml:
+        parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()))
+        assert parts['U121'][2]['7']=='5V_SYNC_OUT'
+        for ref,node1,node2 in [('R184','syncout','ripple_ramp'),('C183','ripple_ramp','0'),('C184','ripple_ramp','ripple_ac'),('R185','ripple_ac','fb')]:
+            s=s.replace('.options',f'{ref} {node1} {node2} {value(parts,ref)}\n.options')
     (dest/'cold.cir').write_text(s)
     with (dest/'log.txt').open('wb') as f:
         result=subprocess.run([a.spice,'-b','cold.cir'],cwd=dest,stdout=f,stderr=subprocess.STDOUT)
@@ -61,6 +67,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('source','out'):p.add_argument(k,type=Path)
     p.add_argument('--rows',nargs='+',default=['14','130']);p.add_argument('--spice',default='ngspice')
+    p.add_argument('--xml',type=Path);p.add_argument('--contract',type=Path)
     a=p.parse_args()
+    if bool(a.xml)!=bool(a.contract):p.error('supply the candidate XML and contract together')
     with ThreadPoolExecutor(len(a.rows)) as ex:records=list(ex.map(lambda r:run(r,a),a.rows))
     (a.out/'results.json').write_text(json.dumps(records,indent=2)+'\n')

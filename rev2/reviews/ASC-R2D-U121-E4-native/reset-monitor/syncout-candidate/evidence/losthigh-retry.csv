@@ -1,0 +1,3 @@
+line_V,R_kohm,C_nF,solve,excitation,clock,max_step_ns,loss_source,source_R_including_R110_ohm,FET_R_ohm,load_A,stop_us,cycles,FB_min_cycle_mVpp,FB_max_cycle_mVpp,TP122_min_V,TP122_max_V,BST_min_V,frequency_Hz,shortest_period_ns,shortest_high_ns,shortest_low_ns,peak_winding_A
+8,3.267,3.135,measured,syncout,lost-high,4.0,direct-PWL,0.503,0.16,0.99,420,19,21.655074999999968,21.658276000000033,4.96798046,4.97018609,6.82257683,839542.7090399484,1189.8573023069628,897.6692038591855,291.9122395147501,1.12237793
+16,3.3,3.3,measured,syncout,lost-high,4.0,direct-PWL,0.503,0.04,0.15,420,19,20.50818500000007,20.511650999999965,4.94624108,4.95006691,7.50600994,839607.039159361,1190.2433348993566,375.3831138794293,813.2898906191665,0.3384995
