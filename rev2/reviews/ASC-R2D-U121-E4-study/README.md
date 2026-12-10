@@ -4,6 +4,8 @@
 
 The [clock and current-limit follow-up](clock-review.md) evaluates the 6.5 V timing failure below and gives the component values for the next trial. The tables on this page preserve the original 900 kHz screen.
 
+The [editable E4 schematic and restart tests](../ASC-R2D-U121-E4-native/README.md) supersede the circuit trial below. The current-limit recovery test still blocks both orders.
+
 ## Original circuit trial
 
 | Circuit | Proposed change | Calculated result |
