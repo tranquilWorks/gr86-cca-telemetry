@@ -17,7 +17,7 @@ CALLBACK = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.
 def replay(deck, library, modules):
     os.chdir(deck.parent)
     if hashlib.sha256(Path("vendor.lib").read_bytes()).hexdigest() != MODEL_SHA256:
-        raise ValueError("vendor.lib differs from the published TI TPS63070 model")
+        raise ValueError("vendor.lib differs from the published TI LM5146-Q1 model")
 
     engine = ctypes.CDLL(str(library))
     values = {}

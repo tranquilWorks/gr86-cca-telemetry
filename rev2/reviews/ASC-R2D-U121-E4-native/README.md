@@ -1,5 +1,7 @@
 # Rev 2 main 5 V regulator engineering review
 
+**Current engineering revision.** [E4.6 schematic, test results and order hold](protected-start/README.md)
+
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)
 
 **Hold both 25-board lots.** The replacement 5 V schematic passes KiCad ERC. Its restart limiter fixes the overshoot in the averaged test. The regulator can still enter current-limit protection long enough to miss the recovery window. The board on the branch still carries the failed PWR-E3 circuit. [Editable E4 schematic delta](schematic-delta.zip) · [Power schematic PDF](evidence/power-schematic.pdf) · [Issued assignment](../ASC-R2D-U121-timing.md)

@@ -1,5 +1,7 @@
 # E4.2 winding-current feedback
 
+**Current engineering revision.** [E4.6 schematic, test results and order hold](../protected-start/README.md)
+
 **Hold both lots.** This engineering schematic corrects the long current-limit interval after a 6 V sag in the reservoir tests. A hard short at the local input drives up to 12.93 A backward through the winding. The complete input circuit also shows repeated enables in the hot parameter profile. The worst positive current in the old report excluded reverse current. The signed audit below supersedes that measurement for E4.2. [Schematic PDF](evidence/power-schematic.pdf) · [Editable delta](schematic-delta.zip) · [Both current directions](evidence/polarity.csv)
 
 ## Circuit and results
