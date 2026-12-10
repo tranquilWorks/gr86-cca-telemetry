@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Current engineering revision.** [E4.13 brownout fix, editable PCB and order hold](reset-monitor/recovery-clamp/README.md) · [E4.14 active parts, voltage tests and rejected compensation trial](reset-monitor/active-fet-trial/README.md)
+**Current engineering revision.** [E4.17 voltage margin, stability, editable PCB and order status](reset-monitor/voltage-margin/README.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

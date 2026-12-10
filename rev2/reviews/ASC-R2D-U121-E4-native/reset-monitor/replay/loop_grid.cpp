@@ -48,7 +48,11 @@ Margin measure(const Spectrum &x, const Spectrum &angle, const Spectrum &frequen
     return m;
 }
 int main(int argc,char **argv) {
-    if(argc!=5) return 2;
+    if(argc!=5 && argc!=8) return 2;
+    double low_sw=argc==8?std::stod(argv[5]):.035;
+    double high_sw=argc==8?std::stod(argv[6]):.20;
+    double gain_scale=argc==8?std::stod(argv[7]):1.;
+    if (low_sw<=0 || high_sw<low_sw || gain_scale<=0) return 2;
     std::ifstream response(argv[1]), val(argv[2]);
     std::ofstream out(argv[3]);
     int mode=std::stoi(argv[4]); // 0 named separate dampers, 1 common damper, 2 common restricted range
@@ -77,7 +81,7 @@ int main(int argc,char **argv) {
     Spectrum mag{},ph{};long long rows=0,fail=0;
     double lowest=999,lowest_gain=999;
     for(size_t l=0;l<branches.size();l++)for(size_t r=l;r<branches.size();r++)
-    for(double lf:{.72,1.2})for(double dcr:{.02775,.05518})for(double sw:{.035,.20})
+    for(double lf:{.72,1.2})for(double dcr:{.02775,.05518})for(double sw:{low_sw,high_sw})
     for(double cf:{.35,1.10})for(int bank:{0,1})for(double load:{0.,.99/4.9})
     for(double common:commonScale)for(double lead:commonLead) {
         for(int i=0;i<bins;i++) {
@@ -85,7 +89,7 @@ int main(int argc,char **argv) {
             if(mode!=0)poly=1./(damper*common+s*lead*1e-9+1./poly);
             Z y=s*ceramic*cf+poly+1./(.1+1./(s*gps*cf))+1./(.1+1./(s*aux*cf));
             if(bank)y+=1./(.15+1./(s*reservoir));
-            Z plant=15./(1.+(s*inductance*lf+dcr+shunt+sw)*(y+load));
+            Z plant=15.*gain_scale/(1.+(s*inductance*lf+dcr+shunt+sw)*(y+load));
             mag[i]=20*std::log10(abs(plant));ph[i]=arg(plant)*180/M_PI;
         }
         double pm=999,gm=999,fc=0;int kp=0,kg=0,bad=0;

@@ -1,0 +1,19 @@
+{
+  "revision": "E4.17",
+  "order_release": false,
+  "open_connections": 35,
+  "other_DRC": 0,
+  "schematic_parity": 0,
+  "ERC": 0,
+  "ground_pads_connected": 302,
+  "local_startup_and_restart": 132,
+  "local_worst_recovery_V": 4.9320788,
+  "previous_limiting_fine_rows": 10,
+  "minimum_previous_extremes_V": 4.91004825,
+  "maximum_previous_extremes_V": 5.093292,
+  "loop_cases": 204472320,
+  "loop_failures": 0,
+  "phase_min_deg": 45.657498191354,
+  "gain_min_dB": 8.9702314794262,
+  "issued_matrix_verified": false
+}

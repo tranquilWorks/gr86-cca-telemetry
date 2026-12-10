@@ -40,8 +40,8 @@ def run(a):
         return [rc,cc,rf,ff,worstp,worstg,int(multiple)]
     with a.out.open('w') as f:
         w=csv.writer(f,lineterminator='\n');w.writerow('R124 C125_nF R133 C138_nF phase_deg gain_dB multiple_cross'.split())
-        for cc in (180,150,220):
-            for rc,rf,ff in itertools.product((1800,1500,1600,2000,2210,2490),(470,390,560),(15,18)):
+        for cc in a.cap_nf:
+            for rc,rf,ff in itertools.product(a.r_ohm,a.feed_ohm,a.feed_nf):
                 w.writerow(score(rc,cc,rf,ff));f.flush()
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('xml',type=Path);p.add_argument('out',type=Path);p.add_argument('stage',nargs='+',type=Path);run(p.parse_args())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('xml',type=Path);p.add_argument('out',type=Path);p.add_argument('stage',nargs='+',type=Path);p.add_argument('--cap-nf',type=int,nargs='+',default=[180,150,220]);p.add_argument('--r-ohm',type=int,nargs='+',default=[1800,1500,1600,2000,2210,2490]);p.add_argument('--feed-ohm',type=int,nargs='+',default=[470,390,560]);p.add_argument('--feed-nf',type=int,nargs='+',default=[15,18]);run(p.parse_args())

@@ -35,7 +35,8 @@ def raw_records(path):
             for i in range(0,len(vals),nv):yield dict(zip(names,vals[i:i+nv]))
 
 def fitted_deck(parts,row):
-    circuit=physical(generate(parts,row,None).replace('.include vendor.lib','.include controller.lib'))
+    circuit=generate(parts,row,None).replace('.include vendor.lib','.include controller.lib')
+    if 'Rgh ho gh' not in circuit:circuit=physical(circuit)
     circuit=re.sub(r'(?mi)^\.options .*','.options method=gear maxord=2 reltol=.002 abstol=1n gmin=1e-9 itl4=300',circuit)
     circuit=circuit.replace("* Mean of the controller's 3 V SYNCOUT clock while enabled.\n","")
     for original,ref in [('Rsyncfilter','R184'),('Csyncfilter','C183'),('Csyncfeed','C184'),('Rsyncfeed','R185')]:

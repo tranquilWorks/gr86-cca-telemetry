@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 from native import read, value, verify
 from issued import fixture, HASHES
+from channel_loss import ACTIVE, CHANNELS, resistance
 from vendor import SHA
 
 
@@ -22,7 +23,30 @@ def generate(parts, row, library_variant):
     css=next(s for s in deck[a:b].splitlines() if s.startswith('Css ss 0'))
     deck=deck[:a]+css+'\n'+deck[b:]
     a=deck.index('* Duty uses');b=deck.index('Dfree 0 sw',a)
-    ron=float(re.search(r'(?m)^Rloss drive sw (\S+)',deck[a:b])[1])
+    active=tuple(parts[k][1] for k in ('Q121','Q122'))==ACTIVE
+    axis=float(row['switch_ohm'])
+    if active:
+        hi,lo=CHANNELS[axis]
+        gates=f'''Supper vin sw gh sw upper_channel
+Slower sw ls gl ls lower_channel
+.model upper_channel SW(Ron={hi} Roff=1e10 Vt=2.4 Vh=.1)
+.model lower_channel SW(Ron={lo} Roff=1e10 Vt=2.4 Vh=.1)
+Rgh ho gh 1.7
+Cgh gh sw 2214p
+Cgdhi gh vin 95p
+Cdshi vin sw 38p
+Rgl lo gl 1.7
+Cgl gl ls 834p
+Cgdlo gl sw 48p
+Cdslo sw ls 15p'''
+    else:
+        ron=resistance(parts,axis)
+        if deck[a:b].splitlines().count(f'Rloss drive sw {ron}')!=1:raise ValueError('unexpected channel resistance')
+        gates=f'''Supper vin sw ho sw gates
+Slower sw ls lo ls gates
+.model gates SW(Ron={ron} Roff=1e10 Vt=2.4 Vh=.1)
+Cgatehigh ho sw 1n
+Cgatelow lo ls 1n'''
     hz=value(parts,'R121')
     deck=deck[:a]+f"""Vsync sync 0 PULSE(0 3.3 1u 2n 2n {.5/clock-2e-9:g} {1/clock:g})
 Rrt rt 0 {hz}
@@ -32,11 +56,7 @@ Rilim ilimpin ls {value(parts,'R130')}
 Rshunt ls 0 {value(parts,'R131')}
 Rpg clock pg 47k
 Xmain 0 bst comp en 0 0 fb ho ilimpin lo nc1 nc2 0 pg rt ss sw sync syncout vcc vin LM5146-Q1_TRANS
-Supper vin sw ho sw gates
-Slower sw ls lo ls gates
-.model gates SW(Ron={ron} Roff=1e10 Vt=2.4 Vh=.1)
-Cgatehigh ho sw 1n
-Cgatelow lo ls 1n
+{gates}
 """+deck[b:]
     # In the switching circuit the real controller drives its SYNCOUT pin.
     deck=re.sub(r'(?m)^Bsyncavg .*\n','',deck)

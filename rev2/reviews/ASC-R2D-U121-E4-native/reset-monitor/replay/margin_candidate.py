@@ -12,11 +12,18 @@ FITS = {
     'R171': ('69.8k', 'TNPW060369K8BEEA', '', 'https://www.vishay.com/docs/28758/tnpwe3.pdf'),
 }
 
-def run(source, contract, out, compensated=False):
+def run(source, contract, out, compensated=False, feedforward=False, balanced=False):
     fits = dict(FITS)
     revision = "E4.16" if compensated else "E4.15"
     if compensated:
         fits["R124"] = ("1.5k", "CRCW06031K50FKEA", "", FITS["R124"][3])
+    if feedforward or balanced:
+        revision="E4.17"
+        fits["R124"]=("1.69k","CRCW06031K69FKEA","",FITS["R124"][3])
+        fits["R133"]=("330R","CRCW0603330RFKEA","C844926",FITS["R124"][3])
+    if balanced:
+        revision="E4.18"
+        fits["R171"]=("66.5k","TNPW060366K5BEEA","",FITS["R171"][3])
     cad = out/'cad'
     shutil.copytree(source, cad, dirs_exist_ok=True)
     expected = json.loads(contract.read_text())
@@ -44,6 +51,6 @@ def run(source, contract, out, compensated=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ('source','contract','out'): p.add_argument(arg,type=Path)
-    p.add_argument("--compensated",action="store_true")
+    p.add_argument("--compensated",action="store_true");p.add_argument("--feedforward",action="store_true");p.add_argument("--balanced",action="store_true")
     a=p.parse_args()
-    run(a.source,a.contract,a.out,a.compensated)
+    run(a.source,a.contract,a.out,a.compensated,a.feedforward,a.balanced)

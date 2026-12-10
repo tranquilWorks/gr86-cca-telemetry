@@ -7,6 +7,12 @@ from stability import F,S,A
 
 def run(a):
     parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()));v=lambda n:value(parts,n)
+    switches = tuple(parts[r][1] for r in ('Q121','Q122'))
+    if switches == ('BUK9M43-100EX','BUK9M120-100EX'):
+        # Full channel-resistance envelope and duty-to-voltage gain sensitivity.
+        corner_args = ['.035','.340',str(a.modulator_scale)]
+    elif switches == ('BUK9M60-100LX',)*2 and a.modulator_scale==1: corner_args = []
+    else: raise ValueError('uncharacterized channel or modulator gain')
     for ref,pair in {'R184':('5V_SYNC_OUT','5V_RIPPLE_RAMP'),'C183':('5V_RIPPLE_RAMP','GND'),'C184':('5V_RIPPLE_RAMP','5V_RIPPLE_AC'),'R185':('5V_RIPPLE_AC','5V_FB')}.items():
         assert tuple(parts[ref][2][i] for i in ('1','2'))==pair
     assert parts['U121'][2]['7']=='5V_SYNC_OUT'
@@ -30,15 +36,16 @@ def run(a):
                     g=1/r;yc=s*c;gi=1/(rs+1/(s*cap));beta=gi*(g+yc)/(g+yc+gi)
                     h=ea*yi/(yi+gd+(1+ea)*yf+beta)*cmath.exp(-s*(.5/830507.8+150e-9))
                     print(f,h.real,h.imag,file=out)
-        result=subprocess.check_output([str(exe),str(ctrl),str(valuefile),str(stage),'0'],text=True).split()
+        result=subprocess.check_output([str(exe),str(ctrl),str(valuefile),str(stage),'0',*corner_args],text=True).split()
         answer=dict(index=index,passive_scales=scales,rows=int(result[0]),failures=int(result[1]),phase_deg=float(result[2]),gain_dB=float(result[3]),stage_table_sha256=hashlib.sha256(stage.read_bytes()).hexdigest())
         (folder/'summary.json').write_text(json.dumps(answer,indent=2)+'\n')
         return answer
     scales=list(itertools.product((.99,1.01),(.95,1.05),(.95,1.05),(.99,1.01)))
     with ThreadPoolExecutor(a.jobs) as pool:allrows=list(pool.map(test,enumerate(scales)))
-    (a.out/'summary.json').write_text(json.dumps({'total':sum(x['rows'] for x in allrows),'failures':sum(x['failures'] for x in allrows),'minimum_phase_deg':min(x['phase_deg'] for x in allrows),'minimum_gain_dB':min(x['gain_dB'] for x in allrows),'corners':allrows},indent=2)+'\n')
+    (a.out/'summary.json').write_text(json.dumps({'total':sum(x['rows'] for x in allrows),'failures':sum(x['failures'] for x in allrows),'minimum_phase_deg':min(x['phase_deg'] for x in allrows),'minimum_gain_dB':min(x['gain_dB'] for x in allrows),'channel_and_gain_arguments':corner_args,'corners':allrows},indent=2)+'\n')
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('xml','contract','out'):p.add_argument(n,type=Path)
     p.add_argument('--jobs',type=int,default=6)
+    p.add_argument("--modulator-scale",type=float,choices=[.87,1.,1.13],default=1.)
     run(p.parse_args())
