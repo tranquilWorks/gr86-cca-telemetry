@@ -108,7 +108,7 @@ if __name__=='__main__':
             for i,row in enumerate(csv.DictReader(handle),1):
                 src,stop,clk,vz=fixture(parts,row);key=hashlib.sha256(src.encode()).hexdigest();cases[key]=(src,stop,clk,vz)
                 idx.append([name,i,row['bank_start'],key])
-    print(f'{len(idx)} issued rows; {len(cases)} distinct E4.11 averaged decks',flush=True)
+    print(f'{len(idx)} issued rows; {len(cases)} distinct fitted averaged decks',flush=True)
     with ThreadPoolExecutor(args.jobs) as pool:results=dict(pool.map(lambda v:simulate(v,args),cases.items()))
     with (args.work/'issued.csv').open('w') as handle:
         w=csv.writer(handle,lineterminator='\n');w.writerow(['source','source_row','bank','deck_sha256','solve',*FIELDS,'averaged_screen'])

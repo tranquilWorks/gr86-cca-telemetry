@@ -29,6 +29,10 @@ def main(o,data=None):
         kernel=ctypes.CDLL(str(o.multi.resolve())).connect_islands
         kernel.argtypes=[ctypes.c_int,ctypes.c_int,arr,arr,resptr,ctypes.c_int,resptr,ctypes.c_int,ctypes.c_float,resptr]
         kernel.restype=ctypes.c_int
+    soft=d.get('displaceable',[])
+    if soft:
+        weighted=ctypes.CDLL(str(o.multi.resolve())).connect_with_obstructions
+        weighted.argtypes=kernel.argtypes+[arr,arr];weighted.restype=ctypes.c_int
     ranks={'5V_HO':0,'5V_LO':0,'5V_BST':0,'5V_ILIM':0,'5V_LS_SENSE':1,'5V_SW':1,'5V_VCC':1,'5V_VIN_BLOCKED':1,'5V_COIL_RETURN':2,'5V_I_KPLUS':3,'5V_I_KMINUS':3,'5V_FB':3}
     def priority(item):n,a,b=item;return ranks.get(n,4),math.dist(a[:2],b[:2])
     def sep(n):
@@ -40,7 +44,7 @@ def main(o,data=None):
         sx,sy=round((a[0]-x0)/p),round((a[1]-y0)/p);ex,ey=round((b[0]-x0)/p),round((b[1]-y0)/p)
         bbox=box(xs.min()-2,ys.min()-2,xs.max()+2,ys.max()+2)
         here=[allitems[i] for i in tree.query(bbox)]+[it for it in added if it[2].intersects(bbox)]
-        windows=[[] for _ in range(4)];via=[];padwidth=width/2;outside=.025
+        windows=[[] for _ in range(4)];via=[];padwidth=width/2;outside=getattr(o,'guard',.025)
         for other,kind,geom,rule,ls in here:
             if kind=='via_keepout':via.append(geom.buffer(.31));continue
             if kind=='keepout':
@@ -62,6 +66,21 @@ def main(o,data=None):
         # Boundary cells near dense IC pads can be blocked by rounding. Try up to four neighbours
         # that can be joined to the exact native pad/track anchor with the selected trace width.
         zones=[union_all(w) for w in windows]
+        moving=[[] for _ in range(4)]
+        if soft:
+            track_cost=np.zeros_like(ok)
+            drill_cost=np.zeros_like(via_ok)
+            for other,layers,shape in soft:
+                if not bbox.intersects(shape):continue
+                gap=max(sep(other),sep(n))+.027
+                for layer in layers:moving[layer].append(shape.buffer(gap+padwidth))
+                drill=intersects_xy(shape.buffer(gap+.31),X,Y)
+                drill_cost[drill]=np.minimum(drill_cost[drill].astype(np.uint16)+80,240)
+            for layer,objects in enumerate(moving):
+                for obj in objects:
+                    mask=intersects_xy(obj,X,Y)
+                    track_cost[layer,mask]=np.minimum(track_cost[layer,mask].astype(np.uint16)+22,240)
+            soft_zones=[union_all(objects) for objects in moving]
         def anchors(end,ix,iy):
             variants=[]
             for i,j in [(ix,iy),(ix-1,iy),(ix+1,iy),(ix,iy-1),(ix,iy+1),(ix-1,iy-1),(ix+1,iy+1),(ix+1,iy-1),(ix-1,iy+1)]:
@@ -86,7 +105,8 @@ def main(o,data=None):
             st,go=reachable(a),reachable(b)
             if not(st and go):return None
             ss=np.array(list(st),dtype=np.int32);gg=np.array(list(go),dtype=np.int32)
-            count=kernel(nx,ny,ok,via_ok,ss,len(ss),gg,len(gg),cost,ret)
+            inputs=(nx,ny,ok,via_ok,ss,len(ss),gg,len(gg),cost,ret)
+            count=weighted(*inputs,track_cost,drill_cost) if soft else kernel(*inputs)
             if count<=0:return None
             a=st[ret[0]];b=go[ret[count-1]]
         else:
@@ -103,7 +123,10 @@ def main(o,data=None):
                 out.append([-1,u,u,.6]);i+=1;continue
             while j+1<len(nodes) and nodes[j+1][0]==l:j+=1
             # Compress only when the complete straight segment clears the same native geometry.
-            while j>i+1 and LineString([u,nodes[j][1]]).intersects(zones[l]):j-=1
+            while j>i+1:
+                segment=LineString([u,nodes[j][1]])
+                if not segment.intersects(zones[l]) and (not soft or not segment.intersects(soft_zones[l])):break
+                j-=1
             v=nodes[j][1]
             if v!=u:out.append([l,v,u,width])
             i=j
@@ -142,6 +165,8 @@ def main(o,data=None):
                 if result is not None:break
         if result is None and multi and n in ('5V_HO','5V_LO','5V_BST','5V_EN','5V_FB','5V_COMP','5V_SS','5V_SYNC','5V_RT'):
             result=raster(n,a,b,.17,o.margin)
+        if result is None and getattr(o,'narrow',False) and (w<=.3 or sense_branch):
+            result=raster(n,a,b,.15,o.margin)
         if result is None:unrouted.append([n,a[:5],b[:5]]);continue
         routed.append([n,result])
         for l,end,start,width in result:

@@ -1,0 +1,36 @@
+{
+  "verified_values_only": [
+    "C1003",
+    "C1005",
+    "C1006",
+    "C1105",
+    "C1203",
+    "C1212",
+    "C124",
+    "C1301",
+    "C1302",
+    "C135",
+    "C136",
+    "C141",
+    "C143",
+    "C144",
+    "C145",
+    "C147",
+    "C160",
+    "C182",
+    "C804",
+    "C901",
+    "C903",
+    "C905",
+    "C906"
+  ],
+  "same_part_numbers_and_pins": true,
+  "current_xml_sha256": "7c167d56ea6ee42c2a95410f60da1f489b3050bec76e0cc9382b1dd4f88762c2",
+  "prior_xml_sha256": "3c9e82fa930fece6fa8d3367f8ea166b8354f54fd6a13ec34c142f74ac6e1a85",
+  "current_contract_sha256": "8287430600b798073d96ad23a2873668ee45ee0ead29189d59a152f7a5cbd5e6",
+  "previously_measured_decks_matched": {
+    "main": 4528,
+    "timing": 256,
+    "local": 132
+  }
+}

@@ -9,14 +9,9 @@ import shutil
 import subprocess
 
 
-def trial(line, args):
-    src = args.warm / str(line)
-    dest = args.out / str(line)
-    dest.mkdir(parents=True, exist_ok=True)
-    for name in ('.spiceinit', 'vendor.lib'):
-        shutil.copyfile(src / name, dest / name)
-    circuit = (src / 'warm.cir').read_text().split('.save')[0]
-    circuit = circuit.replace('2n 100u 0 4n', f'{args.sample_ns:g}n {args.duration}u 0 {args.max_ns:g}n')
+def closed_circuit(warm,sample_ns,duration,max_ns):
+    circuit = warm.split('.save')[0]
+    circuit = circuit.replace('2n 100u 0 4n', f'{sample_ns:g}n {duration}u 0 {max_ns:g}n')
     circuit += """.save v(vin) v(rail) v(ho) v(sw) v(lo) v(ls) v(fb) v(comp) v(ss) v(pg) v(bst) i(Lcoil)
 .control
 set wr_singlescale
@@ -28,6 +23,15 @@ quit
 .endc
 .end
 """
+    return circuit
+
+def trial(line, args):
+    src = args.warm / str(line)
+    dest = args.out / str(line)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ('.spiceinit', 'vendor.lib'):
+        shutil.copyfile(src / name, dest / name)
+    circuit=closed_circuit((src/'warm.cir').read_text(),args.sample_ns,args.duration,args.max_ns)
     (dest/'closed.cir').write_text(circuit)
     try:
         r=subprocess.run([args.spice, '-b', 'closed.cir'], cwd=dest, capture_output=True, timeout=args.timeout)

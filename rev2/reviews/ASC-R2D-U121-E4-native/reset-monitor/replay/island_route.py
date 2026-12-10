@@ -50,4 +50,5 @@ if __name__=='__main__':
     for arg in ('geometry','kernel','out'):app.add_argument(arg,type=Path)
     app.add_argument('--pitch',type=float,default=.10);app.add_argument('--margin',type=float,default=6);app.add_argument('--limit',type=int);app.add_argument('--attempts',type=int,default=6)
     app.add_argument('--multi',type=Path,help='multi-source island search kernel')
+    app.add_argument('--narrow',action='store_true');app.add_argument('--guard',type=float,default=.025)
     opt=app.parse_args();grid_route.main(opt,endpoints(json.loads(opt.geometry.read_text())))

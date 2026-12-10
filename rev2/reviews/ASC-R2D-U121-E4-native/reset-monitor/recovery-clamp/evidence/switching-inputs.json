@@ -1,0 +1,223 @@
+{
+  "candidate_xml_sha256": "7c167d56ea6ee42c2a95410f60da1f489b3050bec76e0cc9382b1dd4f88762c2",
+  "contract_sha256": "8287430600b798073d96ad23a2873668ee45ee0ead29189d59a152f7a5cbd5e6",
+  "issued_timing_sha256": "8423ca1b07047907bb653e4ef5ed9786f132ae7582f714172313dec89991e299",
+  "identical_decks": [
+    {
+      "case": "cold row 14",
+      "sha256": "c2fc0e20a1a8e7d8d4c67f216b8e20eb836a6478fbefd365287d9b20c65dc27a",
+      "identical": true
+    },
+    {
+      "case": "cold row 130",
+      "sha256": "e3561956525735f00494096738bd6c00e4fb104a5033e3df37ee1db079925763",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/16-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "3530c17467bc94eb22480d58949efe15ea6d0ab76454520da26f7179924a7ae9",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/16-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "3770c138acf8b751eff93259d79fca08d53cf3339c09f67addec901490474417",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/16-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "c66779149b96702394917b2795633056590bd9be9dd6c9bb4ff55c072e269ce5",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "5823ead8c0afc9f2f85a3f17faa9d7beec1b22aaaf28d33293bd0845d9f7427a",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "8c81aa1592d9c5d493f7d64f8abf028c02bba727ef621d33bc3a2dad71aa54b7",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/locked/8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "f3ed0b17e5956c9f72ad397a72063394242d6c46d898ceae50036c8d37b342fe",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/16-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "7c7d1b0e84ab2c90cce291ff604cb1556003060522a7bd7c86b6e8959d0beede",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/16-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "ebd56d2c81c3cefde075913cc07113a67891083c7cb83178fec3ed6dac8b5cd5",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/16-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "bc374e32f73b9a88988fd0007292569fa7a08a99cfd51cabf3d28bc651c0611e",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "f89b4b536f966536e97999ed4ffea1a1298bcef285d5b4d6e5d34abbbdc29afc",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "2fa4fc214d5a7b80f6c3f91372849ab712adbadbd507c6e019d6bb0ba2651dba",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-low/8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "3e08dc5d4c1cde9c926f87b70ebfe8f047cda99cfdb906738d40430bcf268d35",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/16-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "3423bc33446deea819f75cb44c9ecde0d09dd3f12b6250f3f5c86af4a47b2509",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/16-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "339e6007aee4fe90cf08301de5c08d89ff34c07047b3e25f4acbde49663cc9bd",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/16-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "a828137d273559c0ad35115fd63f26ad79c16b65b80122ab93fe6a7eeb45ea67",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "74bcafd62f370a9ed6a77072e94cf7772a9d5484c504694f671680937109e3bc",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "50ac697cec2010b16758dfa8cadcf2bb20b2cf54b8e34cf5f001a5ee2661acdc",
+      "identical": true
+    },
+    {
+      "case": "recovery-powered/lost-high/8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "8b0ebd4568ea1c437cc0731a7c5dcb96c9e5d21d0ae836396069662c5d6b38d9",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "2e044088695b05444b26ae13eb6d52c61348c8efb80534f153fe2ba419407b2f",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "20d0262a699d6907c335d572d21c1a4bcd109c6ae2d437589c1f6320bc23aa71",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "a9e9d72969438a616a75089568631468a1f14aab0043d388d7b6a31c87f1d3f1",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.9-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "240c740a10e7688d578d9c92f579ab13adba6b5283bf3b776128069eedf9b4d7",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.9-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "d6e87fbc62e9a37b8a8545918107ccee4f044bc4fc713c1fb3563dc0630cd6dd",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/locked/7.9-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "e81733087734afc9e5b6a4b705308f5cb580d226edf6a850b869846f4130bf7f",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-low/7.8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "aebee6ba42e35f414debe74be9e34bf95090851ec25bcd1e438308ed18f6178c",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-low/7.8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "cf7a6837a4bad79c10ab874fa751488660ccdddf7d814086ea4ba702ad8ffc64",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-low/7.8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "f74e7b058c64c4e33efc71e5abf656e76bbb07ff875cae4cae05162d77ae18a1",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-high/7.8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "125f437a21c1433f6fa50a69472fd9a91bbc67a492a48695be747685ddb4a9c1",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-high/7.8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "247b6d519d4e7bc3c5e308ffd73b15eecd5904bc21fa770ee6428d691bf45fd8",
+      "identical": true
+    },
+    {
+      "case": "recovery-lowline/lost-high/7.8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "adb28343a903ff297aa3797cabd788c77b99fd403057a8424bc42ceb64347a82",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/16.0-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "3d3eab82f898be5c07e3d63b2f99be1bc15e15d7140041d8e3215aa50872ba40",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/16.0-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "4082d776bd14e7f0c75a7eb35d00c6c1a6d4d3b78531b90688ac7ac93ab05e10",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/16.0-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "732419d30f0cd5671c0df603b334c6d453ffcc7c9b316051a6ef3837c315942f",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/7.8-3.267-3.135-0.503-0.16-0.99-420",
+      "sha256": "37d928e01fb6a5666a2f390dc5ea2c778a364ec4f1c8b4a3e7d7451aac667aad",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/7.8-3.3-3.3-0.503-0.04-0.15-420",
+      "sha256": "80648c51747aa9e7e5d0a7c49cb2492c573fe953e7308fd96aed10d2bc89e073",
+      "identical": true
+    },
+    {
+      "case": "work/recovery-pin-bound/7.8-3.333-3.465-0.503-0.16-0.99-420",
+      "sha256": "7fa8afd92e38dd370ddcbe7a2bb5c768429243ee0d9186668198480ea571654f",
+      "identical": true
+    }
+  ],
+  "changed_input_checks": {
+    "R121": {
+      "value": "14.7k",
+      "before": "Rrt rt 0 11800.0",
+      "after": "Rrt rt 0 14700.0"
+    },
+    "R124": {
+      "value": "2k",
+      "before": "Rcomp comp z 1800.0",
+      "after": "Rcomp comp z 2000.0"
+    },
+    "C125": {
+      "value": "180n",
+      "before": "Ccomp z fb 2.2e-07 IC=-0.16",
+      "after": "Ccomp z fb 1.8000000000000002e-07 IC=-0.16"
+    },
+    "C126": {
+      "value": "120p",
+      "before": "Chf comp fb 1e-10 IC=-0.16",
+      "after": "Chf comp fb 1.2e-10 IC=-0.16"
+    },
+    "L121": {
+      "value": "47u",
+      "explicit_rejection": "unsupported L121 DCR and saturation profile"
+    }
+  }
+}

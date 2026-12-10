@@ -6,16 +6,20 @@ from vendor import generate
 from native import read,value
 import csv
 
+def warm_circuit(circuit,line):
+    s=circuit.replace('unforced closed-loop restart, discharged hard-connected reservoir','unforced precharged loaded run')
+    s=re.sub(r'(?m)^Vline .*',f'Vline in 0 {line}',s).replace('IC=5.5',f'IC={line-.65}')
+    for el,v in [('Cpoly',5),('Cpoly2',5),('Co',5),('Caux',5),('Cbank',5),('Csh',2.5),('Css',.85),('Cbst',min(6.7,line-1.3)),('Ccc',min(7.5,line-1.3)),('Lcoil',.99),('Ccomp',-.16),('Chf',-.16)]:
+        s,c=re.subn(r'(?m)^('+el+r' \S+ \S+ [^\n]+)$',lambda m:m[1]+' IC='+str(v),s);assert c==1
+    s=s.replace('10n 6m 0 20n','2n 100u 0 4n').replace('AT=6m','AT=100u')
+    return s
+
 def replay(line,a):
     d=a.out/str(line);generate(a.xml,a.contract,a.model,d,running=True,line=line)
     cfg=['set ngbehavior=ps']
     if a.modules:cfg+=['codemodel '+str((a.modules/(k+'.cm')).resolve()) for k in ('analog','spice2poly','digital','xtradev','xtraevt','table')]
     (d/'.spiceinit').write_text('\n'.join(cfg)+'\n')
-    s=(d/'vendor.cir').read_text().replace('unforced closed-loop restart, discharged hard-connected reservoir','unforced precharged loaded run')
-    s=re.sub(r'(?m)^Vline .*',f'Vline in 0 {line}',s).replace('IC=5.5',f'IC={line-.65}')
-    for el,v in [('Cpoly',5),('Cpoly2',5),('Co',5),('Caux',5),('Cbank',5),('Csh',2.5),('Css',.85),('Cbst',min(6.7,line-1.3)),('Ccc',min(7.5,line-1.3)),('Lcoil',.99),('Ccomp',-.16),('Chf',-.16)]:
-        s,c=re.subn(r'(?m)^('+el+r' \S+ \S+ [^\n]+)$',lambda m:m[1]+' IC='+str(v),s);assert c==1
-    s=s.replace('10n 6m 0 20n','2n 100u 0 4n').replace('AT=6m','AT=100u')
+    s=warm_circuit((d/'vendor.cir').read_text(),line)
     (d/'warm.cir').write_text(s)
     try:r=subprocess.run([a.spice,'-b','warm.cir'],cwd=d,capture_output=True,timeout=a.timeout);log=(r.stdout+r.stderr).decode(errors='replace');code=r.returncode
     except subprocess.TimeoutExpired as e:log=((e.stdout or b'')+(e.stderr or b'')).decode(errors='replace');code=-1

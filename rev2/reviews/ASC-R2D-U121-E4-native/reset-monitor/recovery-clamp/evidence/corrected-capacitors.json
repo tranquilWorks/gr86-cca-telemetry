@@ -1,0 +1,45 @@
+{
+  "MPN": "GCM188R71H104KA57D",
+  "before": "100n /16V X7R",
+  "after": "100n /50V X7R",
+  "source": "https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_muRata_GCM188R71H104KA57D_100nF-104-10-50V-Car-level_C85864.html",
+  "sheets": {
+    "Analog_Acquisition.kicad_sch": [
+      "C901",
+      "C903",
+      "C905",
+      "C906"
+    ],
+    "Display_Interface.kicad_sch": [
+      "C1105"
+    ],
+    "Expansion_CAN.kicad_sch": [
+      "C1003",
+      "C1005",
+      "C1006"
+    ],
+    "Host_and_Flex.kicad_sch": [
+      "C1203",
+      "C1212"
+    ],
+    "Motion.kicad_sch": [
+      "C1301",
+      "C1302"
+    ],
+    "Power_5V.kicad_sch": [
+      "C124",
+      "C135",
+      "C136",
+      "C141",
+      "C143",
+      "C144",
+      "C145",
+      "C182",
+      "C160",
+      "C147"
+    ],
+    "Storage.kicad_sch": [
+      "C804"
+    ]
+  }
+}

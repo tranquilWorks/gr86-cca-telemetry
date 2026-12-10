@@ -5,8 +5,8 @@
 #include <limits>
 #include <queue>
 #include <vector>
-extern "C" int connect_islands(int nx,int ny,const uint8_t* open,const uint8_t* via,
-        const int32_t* start,int ns,const int32_t* goal,int ng,float via_cost,int32_t* out){
+static int search_islands(int nx,int ny,const uint8_t* open,const uint8_t* via,
+        const int32_t* start,int ns,const int32_t* goal,int ng,float via_cost,int32_t* out,const uint8_t* track_cost,const uint8_t* drill_cost){
     if(!ns||!ng)return 0;
     const int cells=nx*ny,total=4*cells;
     std::vector<int> parent(total,-1);std::vector<float> dist(total,std::numeric_limits<float>::infinity());
@@ -21,13 +21,23 @@ extern "C" int connect_islands(int nx,int ny,const uint8_t* open,const uint8_t* 
         auto t=q.top();q.pop();int v=t.v;if(t.g>dist[v])continue;
         if(end[v]){int n=0;for(int i=v;i!=-1;i=parent[i])out[n++]=i;std::reverse(out,out+n);return n;}
         int x=v%nx,y=v/nx%ny,l=v/cells;
-        auto visit=[&](int j,float g){g+=t.g;if(open[j]&&g<dist[j]){parent[j]=v;dist[j]=g;q.push({g+heuristic(j),g,j});}};
+        auto visit=[&](int j,float g){g+=t.g;if(track_cost)g+=track_cost[j];if(open[j]&&g<dist[j]){parent[j]=v;dist[j]=g;q.push({g+heuristic(j),g,j});}};
         for(int dx=-1;dx<=1;dx++)for(int dy=-1;dy<=1;dy++){
             if((!dx&&!dy)||x+dx<0||x+dx>=nx||y+dy<0||y+dy>=ny)continue;
             if(dx&&dy&&(!open[v+dx]||!open[v+dy*nx]))continue;
             visit(v+dx+dy*nx,(dx&&dy?1.414214f:1.f)*(l==1?1.15f:1.f));
         }
-        if(via[v%cells])for(int k=0;k<4;k++)if(k!=l)visit(v%cells+k*cells,via_cost);
+        if(via[v%cells])for(int k=0;k<4;k++)if(k!=l)visit(v%cells+k*cells,via_cost+(drill_cost?drill_cost[v%cells]:0));
     }
     return 0;
+}
+
+extern "C" int connect_islands(int nx,int ny,const uint8_t* open,const uint8_t* via,
+        const int32_t* start,int ns,const int32_t* goal,int ng,float via_cost,int32_t* out){
+    return search_islands(nx,ny,open,via,start,ns,goal,ng,via_cost,out,nullptr,nullptr);
+}
+extern "C" int connect_with_obstructions(int nx,int ny,const uint8_t* open,const uint8_t* via,
+        const int32_t* start,int ns,const int32_t* goal,int ng,float via_cost,int32_t* out,
+        const uint8_t* track_cost,const uint8_t* drill_cost){
+    return search_islands(nx,ny,open,via,start,ns,goal,ng,via_cost,out,track_cost,drill_cost);
 }

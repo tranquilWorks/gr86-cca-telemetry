@@ -6,14 +6,27 @@ from native import read,verify
 
 def rows(xml):
     return {c.get('ref'):c for c in parse(xml).findall('components/comp')}
-def test(oldxml,xml,contract,cad,out):
+def test(oldxml,xml,contract,cad,out,rating_corrections=None):
     out.mkdir(parents=True,exist_ok=True)
     parts=read(xml);expected=json.loads(contract.read_text());verify(parts,expected)
     changed=rows(xml);old=rows(oldxml);orig=read(oldxml)
     untouched={r for r,c in old.items() if c.find('sheetpath').get('names')!='/Power_5V/'}
     if untouched!={r for r,c in changed.items() if c.find('sheetpath').get('names')!='/Power_5V/'}:raise ValueError('Outside-sheet reference change')
+    corrected=set()
+    if rating_corrections:
+        from cap_ratings import MPN,OLD,NEW
+        report=json.loads(rating_corrections.read_text())
+        if (report['MPN'],report['before'],report['after'])!=(MPN,OLD,NEW):raise ValueError('rating identity')
+        for sheet,refs in report['sheets'].items():
+            for ref in refs:
+                if ref in corrected:raise ValueError('duplicate rating correction '+ref)
+                item=changed[ref]
+                if item.find('sheetpath').get('names')!='/'+Path(sheet).stem+'/':raise ValueError('rating correction sheet '+ref)
+                if parts[ref][:2]!=(NEW,MPN) or item.findtext('fields/field[@name="SupplierMPN"]')!=MPN:raise ValueError('rating identity '+ref)
+                if ref in untouched and orig[ref]!=(OLD,MPN,parts[ref][2]):raise ValueError('outside rating or pin change '+ref)
+                corrected.add(ref)
     for r in untouched:
-        if orig[r]!=parts[r] or old[r].findtext('footprint')!=changed[r].findtext('footprint'):raise ValueError(r+' outside-sheet change')
+        if (orig[r]!=parts[r] and r not in corrected) or old[r].findtext('footprint')!=changed[r].findtext('footprint'):raise ValueError(r+' outside-sheet change')
     power={r for r in changed if r not in untouched}
     if power!={r for r in expected if not r.startswith('#')}:raise ValueError('incomplete power contract')
     with (out/'power-parts.csv').open('w') as f:
@@ -61,9 +74,10 @@ def test(oldxml,xml,contract,cad,out):
         try:verify(mutated,expected)
         except ValueError as e:regressions[ref]=str(e)
         else:raise ValueError('mutation accepted '+ref)
-    (out/'native-check.json').write_text(json.dumps(dict(outside_power_sheet_verified=len(untouched),power_sheet_references_verified=len(power),rejected_mutations=regressions),indent=2)+'\n')
+    (out/'native-check.json').write_text(json.dumps(dict(outside_power_sheet_verified=len(untouched),power_sheet_references_verified=len(power),rejected_mutations=regressions,verified_printed_rating_corrections=sorted(corrected)),indent=2)+'\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ['oldxml','xml','contract','cad','out']:p.add_argument(k,type=Path)
-    a=p.parse_args();test(a.oldxml,a.xml,a.contract,a.cad,a.out)
+    p.add_argument('--rating-corrections',type=Path)
+    a=p.parse_args();test(a.oldxml,a.xml,a.contract,a.cad,a.out,a.rating_corrections)
