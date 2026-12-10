@@ -1,4 +1,5 @@
 """Test an AC-coupled switch-node integrator against the issued FB-ripple criterion."""
+from wave_header import header
 import argparse,csv,gzip,json,re,shutil,subprocess
 from native import read, verify, value
 from pathlib import Path
@@ -105,7 +106,7 @@ def run(job,a):
                               shortest_low_ns=min(min(y-x for y in high if y>x) for x in low if x<high[-1])*1e9,
                               peak_winding_A=max(abs(x[10]) for x in data))
                 rr=[v for v in data if v[0]>=(stop-3)*1e-6]
-                (out/'final-cycles.csv.gz').write_bytes(gzip.compress((','.join(h.split())+'\n'+''.join(','.join(map(str,row))+'\n' for row in rr)).encode(),mtime=0))
+                (out/'final-cycles.csv.gz').write_bytes(gzip.compress((header(h)+''.join(','.join(map(str,row))+'\n' for row in rr)).encode(),mtime=0))
     (out/'result.json').write_text(json.dumps(ans,indent=2)+'\n');return ans
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

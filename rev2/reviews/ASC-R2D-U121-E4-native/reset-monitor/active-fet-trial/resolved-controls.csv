@@ -1,0 +1,13 @@
+source,source_row,bank,variant,solve,startup_peak_V,reg_min_V,reg_max_V,whole_peak_V,winding_min_A,winding_max_A,min_shunt_mA,min_local_V,starts,stops,limited_clock_equivalents
+main,738,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,738,hard_connected,trap-fine,complete,5.00491862e+00,3.17934223e+00,5.01924955e+00,5.01924955e+00,-3.24915413e-05,1.87686769e+00,0,1.47518257e+01,1,0,1611.15
+main,738,hard_connected,gear-loose,complete,5.00492645e+00,3.17933148e+00,5.01983523e+00,5.01983523e+00,-3.24915475e-05,1.87686808e+00,0,1.47542570e+01,1,0,1611.15
+main,1870,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,1870,hard_connected,trap-fine,complete,5.08469020e+00,3.34810152e+00,5.05126754e+00,5.08469020e+00,-3.04106166e-05,2.81870753e+00,0,1.46121510e+01,1,0,341.119
+main,1870,hard_connected,gear-loose,complete,5.08469300e+00,3.34807883e+00,5.05126765e+00,5.08469300e+00,-3.04099471e-05,2.81870838e+00,0,1.46145557e+01,1,0,347.051
+main,3001,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,3001,hard_connected,trap-fine,complete,5.00585834e+00,2.66021903e+00,5.04465886e+00,5.04465886e+00,-6.19034476e-05,1.64528260e+00,-0.000513056,6.53860959e+00,1,0,1714.55
+main,3001,hard_connected,gear-loose,complete,5.00585867e+00,2.66021920e+00,5.04570014e+00,5.04570014e+00,-6.19040256e-05,1.64528259e+00,0,6.53890461e+00,1,0,1718.89
+main,3996,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,3996,hard_connected,trap-fine,complete,5.08361718e+00,3.33255090e+00,5.06019734e+00,5.08361718e+00,-4.22882226e-05,2.55597194e+00,0,6.40529993e+00,1,0,318.289
+main,3996,hard_connected,gear-loose,complete,5.08363400e+00,3.33255541e+00,5.06020414e+00,5.08363400e+00,-4.22887777e-05,2.55597171e+00,0,6.40687640e+00,1,0,318.766

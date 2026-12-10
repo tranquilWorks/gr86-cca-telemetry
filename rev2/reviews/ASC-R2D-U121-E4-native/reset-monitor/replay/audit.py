@@ -1,4 +1,5 @@
 """Audit both directions of winding current from completed local-input transient files."""
+from wave_header import header
 import argparse
 import csv
 import gzip
@@ -27,7 +28,7 @@ def run(row, work):
 
 def trace(src, dest, centers):
     with src.open() as raw, dest.open('wb') as output, gzip.GzipFile(fileobj=output,mode='wb',mtime=0,filename='') as compressed:
-        compressed.write((','.join(next(raw).split())+'\n').encode())
+        compressed.write((header(next(raw))).encode())
         for i,line in enumerate(raw):
             t=float(line.split(None,1)[0])
             if i%400==0 or any(abs(t-center)<120e-6 for center in centers):

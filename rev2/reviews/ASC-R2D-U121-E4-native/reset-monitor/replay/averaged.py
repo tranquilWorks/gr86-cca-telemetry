@@ -1,6 +1,7 @@
 """Generate the closed-loop averaged startup and sag fixture from an exported E4 XML."""
 import argparse, json, os, re, subprocess, math
 from pathlib import Path
+from channel_loss import resistance
 from supervisor import elements
 from native import read, value, verify
 
@@ -104,7 +105,7 @@ Bsw pwm 0 V={{v(act)*v(vin)}}
 Bin vin 0 I={{v(enabled)*v(act)*i(Lpower)+.010*v(vin)/(1+v(vin))}}
 Sdrive pwm drive enabled 0 run_sw
 .model run_sw SW(Ron=.001 Roff=1e10 Vt=.5 Vh=.05)
-Rloss drive sw {(.04 if cold else .16 if hot else .07)}
+Rloss drive sw {resistance(parts,.15 if cold else .4 if hot else .25)}
 Dfree 0 sw dbody
 Dreturn sw vin dbody
 .model dbody D(Is=100p N=1.2 Rs=.04)

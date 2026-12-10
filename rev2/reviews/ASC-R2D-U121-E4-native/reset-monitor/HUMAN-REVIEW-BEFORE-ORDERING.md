@@ -1,5 +1,7 @@
 # Before either Rev 2 order
 
+The current PCB has 38 open connections and no other KiCad findings. Four U121 ground pads reach the common plane. Review the three isolated returns, remaining routes and thermal paths. The active replacement MOSFET pair passed every issued voltage case. A 2.49 kΩ compensation trial failed stability and was rejected. [Editable PCB and ground report](recovery-clamp/README.md) · [Active parts and test evidence](active-fet-trial/README.md)
+
 **Hold the order.** The engineering layout and rail simulations are available for independent review. The two production lots still require completed switching evidence, a qualified layout and a serial-linked first article. [Design and results](README.md) · [Issued acceptance criteria](../../ASC-R2D-U121-timing.md)
 
 | Open item | Proposed fix or closeout |

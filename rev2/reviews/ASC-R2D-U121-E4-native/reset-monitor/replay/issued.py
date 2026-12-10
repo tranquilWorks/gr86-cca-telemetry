@@ -8,6 +8,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from channel_loss import resistance
 from averaged import deck
 from native import read, verify, value
 
@@ -34,7 +35,7 @@ def fixture(parts,r):
     elem('Caux',sum(v(k) for k in ('C1401','C1402','C1408'))*cf);elem('Cgps',v('C401')*cf)
     for suffix in ('','2'):
         elem('Cpoly'+suffix,n('poly_uF')*1e-6*v('C148' if suffix else 'C131')/220e-6);elem('Rpoly'+suffix,n('poly_ESR'));elem('Lpoly'+suffix,n('loop_nH')*1e-9)
-    elem('Rloss',{.15:.040,.25:.070,.4:.160}[n('switch_ohm')])
+    elem('Rloss',resistance(parts,n('switch_ohm')))
     elem('Rcomp',v('R124')*(1+.0225*n('RA_sign')))
     elem('Ccomp',v('C125')*{-1:.65,0:1,1:1.25}[n('CA_sign')])
     elem('Chf',v('C126')*(1+.05*n('CB_sign')));elem('Cshunt',n('shunt_cap_nF')*1e-9)

@@ -1,4 +1,5 @@
 """Screen the native circuit across local input, load, bank and three correlated component profiles."""
+from wave_header import header
 import argparse,csv,gzip,hashlib,itertools,json,os,re,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,7 +41,7 @@ def main(args):
         # Keep every sample near the voltage peak and minima, plus a 10 us overview.
         peaks=same[10]/1000
         with f.open() as source, (args.work/(name+'.csv.gz')).open('wb') as dest, gzip.GzipFile(fileobj=dest,mode='wb',mtime=0,filename='') as raw:
-            raw.write((','.join(source.readline().split())+'\n').encode())
+            raw.write((header(source.readline())).encode())
             for i,line in enumerate(source):
                 t=float(line.split(None,1)[0])
                 if i%160==0 or abs(t-peaks)<50e-6 or abs(t-.006)<30e-6:raw.write((','.join(line.split())+'\n').encode())
