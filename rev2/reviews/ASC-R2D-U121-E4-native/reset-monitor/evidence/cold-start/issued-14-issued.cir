@@ -1,0 +1,153 @@
+TI LM5146-Q1 cold switching replay of an issued operating point.
+.include vendor.lib
+Vsrc ext 0 PWL(0 0 1m 8.0)
+Rsource ext src .47
+Rfeed src sensed 0.033
+Dblock sensed vin stblock
+.model stblock D(Is=1.1860221927131208e-11 N=1.2 Rs=.045 Cjo=140p)
+Rblockleak sensed vin 100000000.0
+
+Cin vin 0 2.345e-06
+Cen en 0 3e-11 IC=0
+Rtop sensed uv_sense 51100.0
+Rbot uv_sense 0 10000.0
+Rhys en uv_sense 133000.0
+Ibias uv_sense 0 1e-07
+Rpu clock en 10000.0
+Rpd en 0 8200.0
+Cuv uv_sense 0 15p IC=0
+Vuvlogic uvlogic 0 1
+Suv uvlogic uv_raw uv_sense 0 uvcomp
+Ruvok uv_raw 0 10k
+.model uvcomp SW(Ron=.01 Roff=1e10 Vt=1.165035 Vh=0.003535000000000066)
+Buvtime 0 uv_monitor_ok I={(v(uv_raw)-v(uv_monitor_ok))*(v(uv_raw)>.5 ? 0.0138629436 : 0.0173286795)}
+Cuvtime uv_monitor_ok 0 1u IC=0
+* Re-arm whenever the auxiliary rail drops below operating voltage.
+Bauxready aux_ready 0 V={v(clock)>=1.5}
+Rpor aux_ready uv_por 1k
+Cpor uv_por 0 9.377517773353704e-07 IC=0
+Spor uv_por 0 0 aux_ready porreset
+.model porreset SW(Ron=.1 Roff=1e12 Vt=-.5 Vh=.01)
+Bbad bad 0 V={v(clock)>=.8 && (v(clock)<1.5 || v(uv_por)<.5 || v(uv_monitor_ok)<.5)}
+Ioff en 0 2.5e-07
+* Fast cutoff compares the same input with a separate lower threshold.
+* The buffered delay is a sensitivity to overdrive and propagation, not a guaranteed TI timing bound.
+Rfastref uv_ref25 uv_fastref 13300.0
+Rfastg uv_fastref 0 10000.0
+Sfastlogic uvlogic uv_fast_raw uv_fastref uv_sense fastsense
+Rfastlogic uv_fast_raw 0 10k
+.model fastsense SW(Ron=.01 Roff=1e10 Vt=0.002 Vh=.0005)
+Efastbuf uv_fast_buf 0 uv_fast_raw 0 1
+Rfastprop uv_fast_buf uv_fastd 1k
+Cfastprop uv_fastd 0 1.0098865294380914e-09 IC=0
+Bfastpowered uv_fast_on 0 V={v(uv_fastd)>.5 && v(clock)>=1.8}
+Sfast en 0 uv_fast_on 0 fastcut
+.model fastcut SW(Ron=75 Roff=1e10 Vt=.5 Vh=.01)
+Sclamp en 0 bad 0 uvout
+.model uvout SW(Ron=125 Roff=1e10 Vt=.5 Vh=.01)
+
+* Hysteresis current is driven by the comparator state. Switch thresholds differ by 1 mV for numerical state retention.
+Vlogic logic 0 1
+Slogic logic enabled en 0 en_sw
+Rdlogic enabled 0 10k
+.model en_sw SW(Ron=.01 Roff=1e12 Vt=1.236 Vh=.0005)
+Bhy 0 en I={v(enabled)*9e-06}
+* Sensitivity assumes the upstream oscillator supply has started when local EN rises.
+Vrefguard uv_ref25 0 2.487
+Vclock clock 0 3.366
+* U125 open-drain sink holds SS when the compensation demand exceeds its divider.
+Rtriphi clock level 35820.0
+Rtriplo level 0 10049.999999999998
+Rmon comp mon 10000.0
+Cmon mon 0 1.25e-10
+Ediff diff 0 VALUE={v(mon)-v(level)+-0.002}
+Rprop diff cmpd 1k
+Cprop cmpd 0 5e-10
+Ssslimit ss 0 cmpd 0 limiter
+.model limiter SW(Ron=2250.0 Roff=1e10 Vt=0 Vh=.002)
+Rassist clock ss 88256.5
+Css ss 0 2.079e-07
+Rcomp comp integ 1840.5
+Ccomp integ fb 1.4300000000000002e-07
+Chf comp fb 1.0500000000000001e-10
+Cff rail ff 1.5000000000000002e-08
+Rff ff fb 470.0
+Ioffset fb 0 -2e-07
+Rupper za fb 2488.506
+Rbottom fb 0 2341.404
+Rauxupper rail fb 4354.609830235836
+Rauxlower fb 0 830.4979999999998
+Rbottom2 fb 0 2341.404
+Rbypass rail za 21505.0
+Cshunt rail za 1.02e-08
+Czt zt 0 1u
+Bzt 0 zt I={(v(rail,za)>2.49 || v(zt)>.0001) ? max(0,1-v(zt)/1.001)*1u/2.89487767866614e-05 : 0}
+Bshunt rail za I={(v(zt)>.999999)*max(0,(v(rail,za)-2.49)/.275)}
+Bmonitor zcurrent 0 V={(v(zt)>.999999)*max(0,(v(rail,za)-2.49)/.275)}
+Vsync sync 0 PULSE(0 3.3 1u 2n 2n 5.51097e-07 1.10619e-06)
+Vfboffset fbpin fb 0.008000000000000007
+Rrt rt 0 11800.0
+Cbootstrap bst sw 1.0000000000000001e-07
+Cbias vcc 0 2.2e-06
+Rilim ilimpin ls 620.0
+Rshunt ls 0 0.033
+Rpg clock pg 47k
+Xmain 0 bst comp en 0 0 fbpin ho ilimpin lo nc1 nc2 0 pg rt ss sw sync syncout vcc vin LM5146-Q1_TRANS
+Supper vin sw ho sw gates
+Slower sw ls lo ls gates
+.model gates SW(Ron=0.16 Roff=1e10 Vt=2.4 Vh=.1)
+Cgatehigh ho sw 1n
+Cgatelow lo ls 1n
+Dfree ls sw dbody
+Dreturn sw vin dbody
+.model dbody D(Is=9.275909304538237e-13 N=1.2 Rs=.04)
+Lpower sw wind 2.6399999999999998e-05
+Rdcr wind senseplus 0.051541
+Rmeasurement senseplus rail 0.005
+* Effective threshold offset combines shunt, reference, amplifier and comparator errors.
+Bcurrent amp 0 V={min(v(clock)-.05,max(.01,200*v(senseplus,rail)))}
+Ramp amp amp2 1k
+Camp amp2 0 5e-09
+Rfilter amp2 filt 1000.0
+Cfilter filt 0 1e-09
+* Push-pull comparator supplies current to FB through D123 and R146.
+Blevel trip 0 V={1.295}
+Ssource clock cout filt trip csw
+Bsink cout 0 I={v(cout)*(.5+.5*tanh((v(trip)-v(filt))/.002))/75}
+.model csw SW(Ron=75 Roff=1e10 Vt=0 Vh=.002)
+Dfeedback cout inj dsignal
+.model dsignal D(Is=2.53826888591735e-14 N=1.4 Rs=5 Cjo=3p)
+Rinject inj fb 4300.0
+* U129 limits charge on compensation while SS is at ground or below the startup threshold.
+Vstartref vstart 0 0.12137810945273632
+Sstart clock startbias vstart ss csw
+Sstartlo startbias 0 ss vstart csw
+Rstart0 startbias 0 1Meg
+Dbias startbias startinj dsignal
+Rstart startinj fb 47000.0
+Ccer rail 0 3.0799999999999996e-05
+Rdamping rail polyfeed 0.056
+Rpoly polyfeed n1 0.12
+Lpoly n1 n2 1.0000000000000001e-07
+Cpoly n2 0 0.00015999999999999996
+Rdamping2 rail polyfeed2 0.056
+Rpoly2 polyfeed2 n1b 0.12
+Lpoly2 n1b n2b 1.0000000000000001e-07
+Cpoly2 n2b 0 0.00015999999999999996
+Raux rail aux .10
+Caux aux 0 1.0499999999999998e-05
+Rgps rail gps .10
+Cgps gps 0 7.699999999999999e-06
+Vtarget target 0 PWL(0 0.15 .006 0.15 0.0060000010000000005 0.99 .008 0.99 0.008000001 0.15)
+Bload rail 0 I={v(target)*(time<.0058 ? max(0,v(rail)/5) : 1)}
+.options method=trap maxord=2 reltol=.003 abstol=1n gmin=1e-9 itl4=300
+.tran 20n 8.001m 0 20n uic
+.save v(rail) v(vin) v(en) v(fb) v(ho) v(sw) v(bst) v(pg) i(Lpower) v(xmain.hiccuptimeout)
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata wave.dat v(rail) v(vin) v(en) v(fb) v(ho,sw) v(bst,sw) v(pg) i(Lpower) v(xmain.hiccuptimeout)
+quit
+.endc
+.end

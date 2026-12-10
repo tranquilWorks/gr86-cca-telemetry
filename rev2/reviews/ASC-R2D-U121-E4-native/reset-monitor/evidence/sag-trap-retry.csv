@@ -1,0 +1,13 @@
+profile,phase,bias_variant,step_ns,sag_us,requested_end_us,solve,last_simulated_us,new_pulses,existing_pulses,last_fall_after_sag_ns,max_width_ns,min_post_VCC,min_post_BST_minus_SW
+cold,0,1,2,8.0,13,incomplete,9.87304,,,,,,
+cold,1,1,2,8.1474925,13,incomplete,10.464300000000001,,,,,,
+cold,2,1,2,8.294985,13,incomplete,9.86018,,,,,,
+cold,3,1,2,8.4424775,13,incomplete,9.88138,,,,,,
+cold,4,1,2,8.58997,13,incomplete,11.6474,,,,,,
+cold,5,1,2,8.7374625,13,incomplete,11.0625,,,,,,
+cold,6,1,2,8.884955,13,incomplete,11.6516,,,,,,
+cold,7,1,2,9.0324475,13,incomplete,12.806000000000001,,,,,,
+hot,0,1,2,8.0,13,incomplete,9.28794,,,,,,
+hot,1,1,2,8.1474925,13,incomplete,10.4709,,,,,,
+hot,2,1,2,8.294985,13,incomplete,10.4672,,,,,,
+hot,3,1,2,8.4424775,13,incomplete,9.87932,,,,,,

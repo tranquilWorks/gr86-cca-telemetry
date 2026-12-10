@@ -1,6 +1,10 @@
 {
-  "status": "incomplete",
+  "status": "complete",
   "abort_time_s": null,
   "reported_node": null,
-  "measurements": {}
+  "measurements": {
+    "finalv": 3.248484,
+    "maxv": 3.254743,
+    "hiccup": 0.0
+  }
 }

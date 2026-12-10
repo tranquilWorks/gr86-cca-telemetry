@@ -1,6 +1,6 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.11 passed all eight loaded slow brownouts and all 36 repeated auxiliary power interruptions. The lowest enabled rail before shutdown was 4.958 V. Its switching limits, routed layout, factory allocation and first-article measurements remain open. [Current results](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.11 passed all 4,768 issued averaged voltage cases, all 132 local startup and recovery cases, and all 32 protected-input restarts. The worst rail minimum was 4.90088 V at the finer timestep. The closed-loop cold-start switching evidence and PCB qualification are still open. [Results and traces](reviews/ASC-R2D-U121-E4-native/reset-monitor/README.md) · [Open checks and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 
