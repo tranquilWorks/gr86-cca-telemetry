@@ -1,0 +1,50 @@
+"""Check KiCad's native component, pin and footprint output against independent release inputs."""
+import argparse,csv,gzip,hashlib,json,re
+from pathlib import Path
+from xml.etree.ElementTree import parse
+from native import read,verify
+
+def rows(xml):
+    return {c.get('ref'):c for c in parse(xml).findall('components/comp')}
+def test(oldxml,xml,contract,cad,out):
+    out.mkdir(parents=True,exist_ok=True)
+    parts=read(xml);expected=json.loads(contract.read_text());verify(parts,expected)
+    changed=rows(xml);old=rows(oldxml);orig=read(oldxml)
+    untouched={r for r,c in old.items() if c.find('sheetpath').get('names')!='/Power_5V/'}
+    if untouched!={r for r,c in changed.items() if c.find('sheetpath').get('names')!='/Power_5V/'}:raise ValueError('Outside-sheet reference change')
+    for r in untouched:
+        if orig[r]!=parts[r] or old[r].findtext('footprint')!=changed[r].findtext('footprint'):raise ValueError(r+' outside-sheet change')
+    power={r for r in changed if r not in untouched}
+    if power!={r for r in expected if not r.startswith('#')}:raise ValueError('incomplete power contract')
+    with (out/'power-parts.csv').open('w') as f:
+        w=csv.writer(f,lineterminator='\n');w.writerow(['Reference','Value','Manufacturer','MPN','Footprint','LCSC_from_source'])
+        for r in sorted(power):
+            c=changed[r];mpn=c.findtext('fields/field[@name="SupplierMPN"]')
+            if (c.findtext('footprint') or '')!=expected[r]['footprint'] or mpn!=expected[r]['mpn']:raise ValueError('population '+r)
+            if not r.startswith('TP'):w.writerow([r,parts[r][0],c.findtext('fields/field[@name="Manufacturer"]'),mpn,c.findtext('footprint'),c.findtext('fields/field[@name="LCSC"]')])
+            fp=c.findtext('footprint') or ''
+            if fp.startswith('E4:'):
+                land=(cad/'libraries/E4.pretty'/(fp[3:]+'.kicad_mod')).read_text()
+                pads=set(re.findall(r'\(pad "([^"]+)"',land))
+                if set(parts[r][2])!=pads:raise ValueError(f'{r}: {pads} vs {set(parts[r][2])}')
+    force_sense={'1':'5V_COIL_RETURN','2':'5V_SOURCE','3':'5V_I_KPLUS','4':'5V_I_KMINUS'}
+    if parts['R142'][2]!=force_sense or changed['R142'].findtext('footprint'):raise ValueError('unreviewed force/sense land')
+    if [parts['U126'][2][k] for k in ('2','3')]!=[force_sense['3'],force_sense['4']]:raise ValueError('sense polarity')
+    qfn=(cad/'libraries/E4.pretty/TI_RGY0020B_E_EP1.7x2.7mm.kicad_mod').read_text()
+    for token,n in [('(size 0.6 0.25)',20),('(size 1.7 2.7)',1),('(size 0.75 1.21)',4)]:
+        if qfn.count(token)!=n:raise ValueError('RGY0020B/E land '+token)
+    regressions={}
+    for ref in ('R121','L121','U125'):
+        val,mpn,net=parts[ref];mutated=dict(parts)
+        if ref=='U125':net=dict(net);net['4']='GND'
+        else:val={'R121':'14.7k','L121':'47u'}[ref]
+        mutated[ref]=(val,mpn,net)
+        try:verify(mutated,expected)
+        except ValueError as e:regressions[ref]=str(e)
+        else:raise ValueError('mutation accepted '+ref)
+    (out/'native-check.json').write_text(json.dumps(dict(outside_power_sheet_verified=len(untouched),power_sheet_references_verified=len(power),rejected_mutations=regressions),indent=2)+'\n')
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for k in ['oldxml','xml','contract','cad','out']:p.add_argument(k,type=Path)
+    a=p.parse_args();test(a.oldxml,a.xml,a.contract,a.cad,a.out)
