@@ -1,5 +1,7 @@
 # Rev 2 main 5 V regulator engineering review
 
+[Updated gate-drive tests, PCB routing and downstream voltage drop](reset-monitor/gate-review/README.md)
+
 **Current engineering revision.** [E4.18 divider, voltage tests, editable project and order status](reset-monitor/balanced-divider/README.md)
 
 

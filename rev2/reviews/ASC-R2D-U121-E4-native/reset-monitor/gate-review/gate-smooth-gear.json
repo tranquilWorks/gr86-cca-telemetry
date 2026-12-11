@@ -1,0 +1,194 @@
+[
+  {
+    "group": "22ohm",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "low_side_plateau_axis_V": 2.7,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.035,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.01531242374328489
+      },
+      "lower": {
+        "R_ohm": 0.1,
+        "VGS_at_5A": 2.7,
+        "Vt": 1.7,
+        "KP": 9.999999999999996,
+        "series_R_ohm": 0.06896740774065552
+      }
+    },
+    "deck_sha256": "abb39813a0d5d64bf07aa677a7858c82f3f372e1d0bb2a5b98bfde6606444ed5",
+    "min_on_ns": 382.9314890168851,
+    "max_on_ns": 389.88364400166506,
+    "min_off_ns": 790.1069579892566,
+    "min_rail_V": 4.95105366,
+    "max_rail_V": 4.95196553,
+    "min_FB_mVpp": 18.9025599999999,
+    "min_BST_V": 7.36400873,
+    "frequency_Hz": 847499.0949078831,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "22ohm",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "low_side_plateau_axis_V": 3.1,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.035,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.01531242374328489
+      },
+      "lower": {
+        "R_ohm": 0.1,
+        "VGS_at_5A": 3.1,
+        "Vt": 1.7,
+        "KP": 5.10204081632653,
+        "series_R_ohm": 0.03766211189935734
+      }
+    },
+    "deck_sha256": "4609c55360e733a460c6e8db725249563a71cb718623a8af530f2c0b17c23886",
+    "min_on_ns": 382.6423973200149,
+    "max_on_ns": 390.50515638624574,
+    "min_off_ns": 788.9905872730092,
+    "min_rail_V": 4.95102584,
+    "max_rail_V": 4.95196855,
+    "min_FB_mVpp": 18.903927999999958,
+    "min_BST_V": 7.38243372,
+    "frequency_Hz": 847504.4640640011,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "direct",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "low_side_plateau_axis_V": 2.7,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.035,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.01531242374328489
+      },
+      "lower": {
+        "R_ohm": 0.1,
+        "VGS_at_5A": 2.7,
+        "Vt": 1.7,
+        "KP": 9.999999999999996,
+        "series_R_ohm": 0.06896740774065552
+      }
+    },
+    "deck_sha256": "e59fb772240854d234ea2c7f655bfd9c875f5464729a7ec9a9dd0dbaf99da67e",
+    "min_on_ns": 364.17132129350824,
+    "max_on_ns": 388.62627835012677,
+    "min_off_ns": 791.1254682582193,
+    "min_rail_V": 4.95352953,
+    "max_rail_V": 4.9542774,
+    "min_FB_mVpp": 18.89387899999995,
+    "min_BST_V": 7.35420241,
+    "frequency_Hz": 847372.8208147555,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "direct",
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "low_side_plateau_axis_V": 2.7,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.121,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.10131242374328489
+      },
+      "lower": {
+        "R_ohm": 0.34,
+        "VGS_at_5A": 2.7,
+        "Vt": 1.7,
+        "KP": 9.999999999999996,
+        "series_R_ohm": 0.3089674077406555
+      }
+    },
+    "deck_sha256": "88814ec14733cf38d0c2d13416d60a49087f63c213ba839e2ea65ff3245bcaa5",
+    "min_on_ns": 892.804351818174,
+    "max_on_ns": 893.5063612437538,
+    "min_off_ns": 286.30773202210565,
+    "min_rail_V": 4.97502565,
+    "max_rail_V": 4.97813743,
+    "min_FB_mVpp": 19.995545999999976,
+    "min_BST_V": 6.69083913,
+    "frequency_Hz": 847497.1376831054,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "direct",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "low_side_plateau_axis_V": 3.1,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.035,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.01531242374328489
+      },
+      "lower": {
+        "R_ohm": 0.1,
+        "VGS_at_5A": 3.1,
+        "Vt": 1.7,
+        "KP": 5.10204081632653,
+        "series_R_ohm": 0.03766211189935734
+      }
+    },
+    "deck_sha256": "af612f65808d4e13c81ab4fb75011619bf7a18e9f440215a802e7bf7816cfc95",
+    "min_on_ns": 357.78877726814824,
+    "max_on_ns": 387.69032150473384,
+    "min_off_ns": 792.2560288404915,
+    "min_rail_V": 4.95341176,
+    "max_rail_V": 4.95440852,
+    "min_FB_mVpp": 18.892664999999976,
+    "min_BST_V": 7.35436479,
+    "frequency_Hz": 846884.811905672,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "direct",
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "low_side_plateau_axis_V": 3.1,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.121,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.10131242374328489
+      },
+      "lower": {
+        "R_ohm": 0.34,
+        "VGS_at_5A": 3.1,
+        "Vt": 1.7,
+        "KP": 5.10204081632653,
+        "series_R_ohm": 0.27766211189935736
+      }
+    },
+    "deck_sha256": "43630a1bba60284da4a76ed087ad37816f4e1b79451d8b547bc8b83fe7b63442",
+    "min_on_ns": 892.3419284905714,
+    "max_on_ns": 893.2953223419593,
+    "min_off_ns": 286.7362309522917,
+    "min_rail_V": 4.97511388,
+    "max_rail_V": 4.97822855,
+    "min_FB_mVpp": 19.99521599999998,
+    "min_BST_V": 6.69132232,
+    "frequency_Hz": 847488.3674282533,
+    "voltage_timing_screen": true
+  }
+]

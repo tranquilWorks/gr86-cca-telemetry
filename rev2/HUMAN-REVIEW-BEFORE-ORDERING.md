@@ -1,6 +1,10 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** The E4.18 divider passed all 4,768 issued voltage cases, all 16 negative controls behaved as expected, and all 132 startup and restart simulations passed. Fine-step regulation was 4.905424–5.093839 V. All 204,472,320 loop cases passed. All 30 powered gate windows met their numerical timing and ripple screens. The two discharged runs stopped at 5.3736 and 4.5985 ms before the required 7–8 ms observation. All 302 ground pads connect. KiCad reports 32 other open connections and zero other DRC, schematic-parity or ERC findings. Low-bootstrap timing, possible simultaneous MOSFET conduction in the gate model, layout, thermal qualification, factory allocation and serial-linked first-article evidence remain open. An auxiliary-bias trial violated regulation and timing at low line. [Editable project, schematic and test evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/balanced-divider/README.md) · [Human review and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.18 passed all 4,768 issued averaged voltage cases. Fine-step repeats at TP122 gave 4.905424–5.093839 V. All 16 negative controls behaved as expected. The reopened editable PCB has 28 open connections, down from 32. All 302 ground pads connect. ERC, schematic parity and all other board checks returned zero findings.
+
+The 22 Ω turn-on trial reduced overlap at 16 V but failed the 4.90 V lower limit at 7.8 V and heavy load. The editable board retains direct gate drive. A 154 mm branch between the 5 V distribution and the sensor converter adds an estimated 95 mΩ at room temperature with nominal copper. Check the voltage at U1401 as well as TP122. Cold-start switching, low-bootstrap timing, final loss and temperature, and factory allocation still require closure.
+
+[Review items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md) · [Gate waveforms, routing changes and copper resistance](reviews/ASC-R2D-U121-E4-native/reset-monitor/gate-review/README.md) · [Editable project and voltage evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/balanced-divider/README.md)
 
 ## Earlier revisions
 

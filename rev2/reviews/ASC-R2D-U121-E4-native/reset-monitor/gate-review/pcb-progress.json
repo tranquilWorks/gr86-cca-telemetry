@@ -1,0 +1,50 @@
+[
+  {
+    "opens": 32,
+    "improved": {},
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 31,
+    "improved": {
+      "5V_START_INJ": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 30,
+    "improved": {
+      "+5V": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 29,
+    "improved": {
+      "+5V": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 28,
+    "improved": {
+      "5V_SOURCE": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  }
+]

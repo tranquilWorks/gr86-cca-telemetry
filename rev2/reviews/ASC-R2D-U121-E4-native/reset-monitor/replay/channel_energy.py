@@ -10,7 +10,8 @@ def measure(folder):
     r=float(re.search(r'(?m)^Rdcr winding senseplus (\S+)',deck)[1])
     with (folder/'closed.dat').open() as f:
         keys=f.readline().split()
-        ids=[keys.index(k) for k in ('time','v(vin,sw)','@supper[i]','v(sw,ls)','@slower[i]','i(Lcoil)')]
+        switches=('@supper[i]','@slower[i]') if '@supper[i]' in keys else ('@mupper[id]','@mlower[id]')
+        ids=[keys.index(k) for k in ('time','v(vin,sw)',switches[0],'v(sw,ls)',switches[1],'i(Lcoil)')]
         samples=[[float(p[i]) for i in ids] for line in f if (p:=line.split())]
     times=[p[0] for p in samples]
     with (folder/'cycles.csv').open() as f:cycles=list(csv.DictReader(f))

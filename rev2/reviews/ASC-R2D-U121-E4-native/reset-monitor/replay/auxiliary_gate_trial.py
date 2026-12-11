@@ -30,6 +30,17 @@ Bconsume rail 0 I={{max(0,i(Vauxmon))*v(auxreg)/(.75*max(2,v(rail)))}}
 Iactive vcc 0 2.3m
 """
     s=s.replace('.options',network+'\n.options',1)
+    if getattr(a,'converter_input',None):
+        # The auxiliary converter supplies the reserve capacitor. Its input sees
+        # the converter's delivered energy, including capacitor recharge.
+        node=a.converter_input
+        s=s.replace('Baux 0 auxreg I=', 'Vconverter 0 returnaux 0\nBaux returnaux auxreg I=')
+        s=s.replace('Bconsume rail 0 I={max(0,i(Vauxmon))*v(auxreg)/(.75*max(2,v(rail)))}',
+                    f'Bconsume {node} 0 I={{max(0,i(Vconverter))*v(auxreg)/(.75*max(2,v({node})))}}')
+        if s.count('i(Vconverter)')!=1:raise ValueError('converter input load missing')
+    if getattr(a,'method',None):
+        s,n=re.subn(r'(?m)^(\.options )method=\w+',r'\g<1>method='+a.method,s);assert n==1
+        s,n=re.subn(r'(?m)^\.tran \S+ 420u 380u \S+ uic','.tran 1n 420u 380u 2n uic',s);assert n==1
     s=re.sub(r'(?m)^(\.save .*)$',r'\1 v(ctlvin) v(vcc) v(auxreg) i(Vauxmon) @dauxin[id]',s)
     s=re.sub(r'(?m)^(wrdata closed.dat .*)$',r'\1 v(ctlvin) v(vcc) v(auxreg) i(Vauxmon) @dauxin[id]',s)
     lib=(case/'vendor.lib').read_bytes()
@@ -42,7 +53,7 @@ Iactive vcc 0 2.3m
     lib=lib.replace(low,b'V_U4_LO_FEED VCC U4_N16855274 0\r\nB_U3_LDO 0 VCC I={min(.040,max(0,(v(VCC_LDO_TARGET)-v(VCC))/.5))}')
     (out/'trial.cir').write_text(s);(out/'vendor.lib').write_bytes(lib);shutil.copyfile(case/'.spiceinit',out/'.spiceinit')
     with (out/'solve.log').open('wb') as f:rc=subprocess.run([a.spice,'-b','trial.cir'],cwd=out,stdout=f,stderr=subprocess.STDOUT,timeout=1800).returncode
-    log=(out/'solve.log').read_bytes();ans={'case':case.name,'aux_target_V':voltage,'solve':'incomplete','deck_sha256':hashlib.sha256(s.encode()).hexdigest(),'macro_sha256':hashlib.sha256(lib).hexdigest()}
+    log=(out/'solve.log').read_bytes();ans={'case':case.name,'aux_target_V':voltage,'converter_input_node':getattr(a,'converter_input',None),'solve':'incomplete','deck_sha256':hashlib.sha256(s.encode()).hexdigest(),'macro_sha256':hashlib.sha256(lib).hexdigest()}
     if rc or re.search(rb'aborted|timestep too small|^Error:',log,re.M|re.I):return ans
     with (out/'closed.dat').open() as f:
         keys=f.readline().split();rows=[dict(zip(keys,map(float,r.split()))) for r in f if r.strip()]
@@ -53,9 +64,9 @@ Iactive vcc 0 2.3m
     ans.update(solve='measured',cycles=len(cycles),frequency_Hz=1e9*len(cycles)/sum(r[1] for r in cycles),min_on_ns=min(r[2] for r in cycles),max_on_ns=max(r[2] for r in cycles),min_off_ns=min(r[3] for r in cycles),min_FB_mVpp=min(r[7] for r in cycles),min_regulated_V=extremes('v(rail)')[0],max_regulated_V=extremes('v(rail)')[1],min_VCC_V=extremes('v(vcc)')[0],min_BST_V=extremes('v(bst,sw)')[0],peak_abs_VGS=max(max(abs(r[k]) for k in ('v(gh,sw)','v(gl,ls)')) for r in z),mean_aux_mA=1000*mean('i(Vauxmon)'),max_reverse_input_uA=max(0,-extremes('@dauxin[id]')[0])*1e6)
     return ans
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--spice',default='ngspice');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--spice',default='ngspice');p.add_argument('--converter-input',choices=['rail','vin']);p.add_argument('--method',choices=['trap','gear']);p.add_argument('--targets',nargs='+',type=float,default=[8.55,9.05]);a=p.parse_args()
     cases=[f.parent for f in a.inputs.glob('*/trial.cir') if '3.267-' in f.parent.name]
     if len(cases)!=2:raise ValueError('expected 7.8 and 16 V heavy-load windows')
-    with ThreadPoolExecutor(2) as pool:r=list(pool.map(lambda x:simulate(x,a),[(c,v) for c in sorted(cases) for v in (8.55,9.05)]))
+    with ThreadPoolExecutor(2) as pool:r=list(pool.map(lambda x:simulate(x,a),[(c,v) for c in sorted(cases,reverse=True) for v in a.targets]))
     with (a.out/'auxiliary-windows.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for row in r for k in row)),lineterminator='\n');w.writeheader();w.writerows(r)

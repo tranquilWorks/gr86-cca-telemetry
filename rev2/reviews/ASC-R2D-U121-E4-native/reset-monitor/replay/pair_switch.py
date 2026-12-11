@@ -34,6 +34,13 @@ def run(a):
             once('^('+name+r' \S+ \S+) \S+$',r'\g<1> '+f'{val:g}p')
         once(r'^(.save .*)$',r'\1 v(gh) v(gl)')
         once(r'^(wrdata closed.dat .*)$',r'\1 v(gh,sw) v(gl,ls)')
+        if a.gate_on is not None:
+            # Keep the 1.7 Ω internal gate assumption. Parallel discharge
+            # diodes let each driver's sink bypass the added turn-on resistor.
+            for pin,drive,gate in (('h','ho','gh'),('l','lo','gl')):
+                outpin='bufgate'+pin
+                once('^R'+gate+' '+drive+' '+gate+' 1.7$',f'R{gate} {outpin} {gate} 1.7\nRturn{pin} {drive} {outpin} {a.gate_on:g}\nDoff{pin} {outpin} {drive} gate_discharge')
+            deck=deck.replace('.options','.model gate_discharge D(Is=5n N=1.08 Rs=.5 Cjo=12p)\n.options',1)
         if a.observe_loss:
             once(r'^(.save .*)$',r'\1 @supper[i] @slower[i] v(sw) v(ls)')
             once(r'^(wrdata closed.dat .*) v\(gh,sw\) v\(gl,ls\)$',r'\1 v(vin,sw) @supper[i] v(sw,ls) @slower[i] v(gh,sw) v(gl,ls)')
@@ -67,4 +74,4 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('xml','contract','input','cases','out'):p.add_argument(k,type=Path)
-    p.add_argument('--prepare-only',action='store_true');p.add_argument('--observe-loss',action='store_true');p.add_argument('--names',nargs='*');p.add_argument('--method',choices=['gear','trap'],default='gear');p.add_argument('--max-ns',type=float);p.add_argument('--max-caps',action='store_true');p.add_argument('--jobs',type=int,default=3);p.add_argument('--spice',default='ngspice');run(p.parse_args())
+    p.add_argument('--gate-on',type=float,help='extra turn-on ohms with a parallel fast-discharge diode');p.add_argument('--prepare-only',action='store_true');p.add_argument('--observe-loss',action='store_true');p.add_argument('--names',nargs='*');p.add_argument('--method',choices=['gear','trap'],default='gear');p.add_argument('--max-ns',type=float);p.add_argument('--max-caps',action='store_true');p.add_argument('--jobs',type=int,default=3);p.add_argument('--spice',default='ngspice');run(p.parse_args())
