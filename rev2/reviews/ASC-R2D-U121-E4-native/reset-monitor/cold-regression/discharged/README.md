@@ -7,6 +7,7 @@ The revised board removes R137 and uses 47 nF at C137. The matched 12 ns circuit
 | 8 V, E4.18 at 6 ns | 4.685004–4.842328 V | 831.92 kHz | 248.98–982.23 ns | 134.69 ns | 17.50 mVpp | Fail |
 | 8 V, E4.19 at 12 ns | 4.913476–4.985408 V | 904.00 kHz | 841.07–847.24 ns | 257.39 ns | 18.24 mVpp | Pass |
 | 16 V, E4.18 at 6 ns | 4.692766–4.916257 V | 784.87 kHz | 13.98–736.34 ns | 369.33 ns | 18.19 mVpp | Fail |
+| 16 V, E4.19 at 12 ns | 4.936813–4.982319 V | 904.00 kHz | 381.14–386.23 ns | 718.72 ns | 18.18 mVpp | Pass |
 
 The revised 8 V run had 903 complete cycles, 1 enable and 0 shutdowns. Peak absolute winding current was 1.473 A, regulated shunt current stayed above 0.536 mA and startup peaked at 4.9907 V. Bootstrap bias reached 6.890 V, below TI’s 7 V timing test condition. [Full numerical results](cycle-and-rail-results.json) · [TI timing conditions](https://www.ti.com/lit/ds/symlink/lm5146-q1.pdf#page=9)
 

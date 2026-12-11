@@ -30,4 +30,4 @@ All 4,768 issued averaged cases passed and all 16 negative controls failed as ex
 
 ## Retest after removing the pull-up
 
-The revised 8 V discharged switching test passed at 12 ns. The 16 V result is reported when its full window is available. The 8 V minimum improved from 4.684686 to 4.913476 V. The separate distributed-copper model still shows undervoltage with C131 open. [Matched before-and-after waveforms, timing and replay](discharged/README.md) · [Actual output copper and outstanding branch](fitted-checks/power-distribution.md)
+Both discharged switching cases met the numerical acceptance limits in the 12 ns runs. The 8 V minimum improved from 4.684686 to 4.913476 V. The separate distributed-copper model still shows undervoltage with C131 open. [Matched before-and-after waveforms, timing and replay](discharged/README.md) · [Actual output copper and outstanding branch](fitted-checks/power-distribution.md)
