@@ -37,6 +37,9 @@ def main(a):
             # A connected terminal must reach its original island again after moving.
             padids={v[1] for ff in pads.values() for v in ff['pads']}
             keep=(own if (own-omitted)&padids else set().union(*(g for g in groups if uid not in g))) if groups else {u for nn,_,_,_,_,u,_ in geo if nn==n}
+            if ref in ('C122','C129') and n=='5V_VIN_BLOCKED' and groups:
+                source=next(q[1] for q in pads['Q121']['pads'] if q[0]=='5')
+                keep=set(next(g for g in groups if source in g))
             keep-=omitted
             width=.8 if ref in ('R128','C122','C127','C131','C148','R174','R175') else .30 if n=='5V_VIN_BLOCKED' else .22 if n=='5V_BST' else .17
             obstacles=[[] for _ in range(4)];drills=[];target=[[] for _ in range(4)]
@@ -102,7 +105,7 @@ def main(a):
         for layer,angle,court,pp in axes[ref]:
             parts=[box(*ff['box']).buffer(.06,join_style='mitre') for other,ff in pads.items() if other!=ref and (ff['layer']==layer or ff['hole'])]
             parts.extend(g for ls,nt,nv,g in rules if nt and layer in ls)
-            x=X[::3,::3].ravel();y=Y[::3,::3].ravel()
+            stride=a.site_stride;x=X[::stride,::stride].ravel();y=Y[::stride,::stride].ravel()
             courts=sh.box(x+court[0],y+court[1],x+court[2],y+court[3])
             ok=sh.contains(outline,courts);ok[STRtree(parts).query(courts,predicate='intersects')[0]]=False
             x,y=x[ok],y[ok];cost=np.zeros(len(x));data=[]
@@ -112,8 +115,16 @@ def main(a):
                 inside=(ix>=0)&(ix<nx)&(iy>=0)&(iy<ny);ix=np.clip(ix,0,nx-1);iy=np.clip(iy,0,ny-1)
                 padboxes=sh.box(xp-size[0]/2,yp-size[1]/2,xp+size[0]/2,yp+size[1]/2)
                 inside[ptree[layer].query(padboxes,predicate='intersects')[0]]=False
+                if a.diagnostics:
+                    near_ref={'C122':'Q121','C129':'Q121','C127':'R142','U130':'U121','U128':'U126'}.get(ref,'U121')
+                    near_xy=pads[near_ref]['xy'];sep=np.hypot(x-near_xy[0],y-near_xy[1]);valid=inside & np.isfinite(dist[layer,iy,ix])
+                    print(ref,layer,angle,num,n,'clear',int(inside.sum()),'reachable',int(valid.sum()),'closest mm',round(float(sep[valid].min()),1) if valid.any() else None,flush=True)
                 cost+=np.where(inside,dist[layer,iy,ix]*pitch,np.inf)
                 data.append((n,layer*cells+iy*nx+ix,xp,yp,padboxes))
+            if a.near:
+                anchor,radius=a.near;limit=float(radius)
+                dist_anchor=np.hypot(x-pads[anchor]['xy'][0],y-pads[anchor]['xy'][1])
+                cost+=.4*dist_anchor;cost[dist_anchor>limit]=np.inf
             if ref in ('R121','C124','R124','C137','R135','R184'):
                 sep=np.hypot(x-pads['U121']['xy'][0],y-pads['U121']['xy'][1])
                 cost+=.35*sep;cost[sep>(12 if ref in ('R121','C124') else 25)]=np.inf
@@ -133,9 +144,13 @@ def main(a):
                     target_xy=pads['U125']['xy'];dmon=np.hypot(x-target_xy[0],y-target_xy[1])
                     cost[dmon>10]=np.inf;cost+=.45*dmon
                 if ref=='C147':cost[moved>8]=np.inf
-            for j in np.argsort(cost)[:240]:
+            if a.diagnostics:print(ref,layer,angle,'legal courts',len(x),'reachable',int(np.isfinite(cost).sum()),'min cost',float(cost.min()) if len(cost) else None,flush=True)
+            for j in np.argsort(cost)[:a.site_limit]:
                 if not np.isfinite(cost[j]):break
                 if any(o['layer']==layer and math.dist(o['xy'],(x[j],y[j]))<.9 and o['score']<=cost[j] for o in options):continue
+                if a.sites_only:
+                    options.append(dict(ref=ref,xy=[round(x[j],6),round(y[j],6)],angle=angle,layer=layer,routed=[],score=round(float(cost[j]),5)))
+                    continue
                 routes=[];shapes=[];valid=True
                 for k,(net,idx,xp,yp,padboxes) in enumerate(data):
                     path=[] if net.startswith("unconnected-(") else branch(net,layer,[round(xp[j],6),round(yp[j],6)],int(idx[j]))
@@ -161,5 +176,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('base','lib','out'):p.add_argument(n,type=Path)
     p.add_argument('refs',nargs='+');p.add_argument('--pitch',type=float,default=.14);p.add_argument('--count',type=int,default=5);p.add_argument('--vacate',type=float,default=0)
+    p.add_argument('--diagnostics',action='store_true');p.add_argument('--near',nargs=2,metavar=('REFERENCE','RADIUS_MM'));p.add_argument('--site-limit',type=int,default=240);p.add_argument('--site-stride',type=int,default=3)
+    p.add_argument('--sites-only',action='store_true',help='Export candidate placements for a fresh native refill and pad-aware routing')
     p.add_argument('--input-cap-radius-mm',type=float,default=11.5,help='Maximum C129 centre distance from the input MOSFET')
     main(p.parse_args())

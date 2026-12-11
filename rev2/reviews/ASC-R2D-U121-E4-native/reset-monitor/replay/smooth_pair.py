@@ -11,12 +11,26 @@ def run(job,a):
     # full-on channel immediately above threshold. The plateau is a sensitivity.
     fits={}
     for label,driver,term,plateau in [('upper','gh','vin gh sw sw',2.5),('lower','gl','sw gl ls ls',plow)]:
+        calibration=getattr(a,'channel_fits',{}).get(label)
+        if calibration:plateau=calibration['plateau']
         m=re.search(r'(?mi)^\.model '+label+r'_channel SW\(Ron=(\S+).*$',deck);ron=float(m[1]);vt=1.7;kp=10/(plateau-vt)**2;vch=3.3-math.sqrt(3.3**2-10/kp);rd=ron-vch/5
         if rd<=0:raise ValueError('fit implies negative series resistance')
         deck=deck.replace(m[0],f'.model {label}_channel NMOS(Level=1 VTO={vt} KP={kp:.12g} RD={rd:.12g} IS=1e-30 CBD=0 CBS=0 CGSO=0 CGDO=0 LAMBDA=0)')
         deck,n=re.subn(r'(?m)^S'+label+r' .*$',f'M{label} {term} {label}_channel W=10u L=10u',deck);assert n==1
         deck=deck.replace('@s'+label+'[i]','@m'+label+'[id]')
         fits[label]=dict(R_ohm=ron,VGS_at_5A=plateau,Vt=vt,KP=kp,series_R_ohm=rd)
+        if calibration:
+            from gate_benchmark import replacement,source_charge,PARTS
+            suffix='hi' if label=='upper' else 'lo'
+            short='h' if label=='upper' else 'l'
+            drain,gate,source,_=term.split()
+            d=dict(PARTS[calibration['part']],plateau=plateau)
+            roll=calibration['roll'];rg=calibration['rg']
+            for pat,new in [(r'^Cgd'+suffix+r' .*$',replacement(gate,drain,source,suffix,d,roll)),(r'^Cds'+suffix+r' .*$',f'Cds{suffix} {drain} {source} {d["coss"]-d["crss"]}p'),(r'^Cg'+short+r' .*$',source_charge(gate,source,suffix,d,roll))]:
+                deck,n=re.subn(pat,lambda m:new,deck,flags=re.M);assert n==1
+            deck,n=re.subn(r'(?m)^(Rg'+short+r' \S+ \S+) 1.7$',lambda m:m[1]+' '+str(rg),deck)
+            assert n==1
+            fits[label]['charge_fit']=calibration
     deck,n=re.subn(r'(?m)^\.tran \S+ 420u 380u \S+ uic',f'.tran {a.max_ns/2:g}n 420u 380u {a.max_ns:g}n uic',deck)
     assert n==1
     deck,n=re.subn(r'(?m)^(\.options )method=\w+',r'\g<1>method='+a.method,deck);assert n==1

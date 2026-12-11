@@ -1,0 +1,23 @@
+[
+  {
+    "form": "scaled",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "drive": "direct-2.75",
+    "solve": "incomplete",
+    "deck_sha256": "12a64fdbf1d4fc868b8e9eee4b9761cd719f4505e019b072b0ea86948b8e94eb"
+  },
+  {
+    "form": "native",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "drive": "direct-2.75",
+    "solve": "incomplete",
+    "deck_sha256": "ed2e60ccda95cccfb9c8f6464cd8e99a34d9fd7a52f4e6f6deb1bee297f2678a"
+  },
+  {
+    "form": "finite5ps",
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "drive": "direct-2.75",
+    "solve": "incomplete",
+    "deck_sha256": "2b57c65da014e032b07668cb6b6bf53cf31f2df5f8fb1fcc316d6203aef74a82"
+  }
+]

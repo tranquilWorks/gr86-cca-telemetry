@@ -11,6 +11,16 @@ def run(a):
     d=json.loads(a.geometry.read_text());d=d if a.ground else endpoints(d);metal=d['metal'];gs=[];ids=[]
     for n,l,k,r,raw,u in metal:
         gs.append(area(raw) if k=='pad' else Point(raw[0]).buffer(r) if k=='via' else LineString(raw).buffer(r));ids.append(u)
+    if getattr(a,'sense_source',None):
+        from itertools import product
+        pads=json.loads(a.sense_source.read_text())
+        tap=next(q for q in pads['TP122']['pads'] if q[0]=='1')
+        output=next(q for q in pads['R142']['pads'] if q[0]=='4')
+        surfaces=[v[5] for n,left,right in d['links'] if n=='5V_SOURCE' for v in (left,right)]
+        groups=[next(g for g in surfaces if any(x[4]==p[1] for x in g)) for p in (tap,output)]
+        if a.sense_radius:groups[1]=[x for x in groups[1] if math.dist(x[:2],output[3])<=a.sense_radius]
+        start,end=min(product(*groups),key=lambda xy:math.dist(xy[0][:2],xy[1][:2]))
+        d['links']=[['5V_SOURCE',start[:5]+[groups[0]],end[:5]+[groups[1]]]]
     tree=STRtree(gs);a.out.mkdir(parents=True,exist_ok=True);results=[]
     for pos,(net,start,end) in enumerate(d['links']):
         if a.start>pos or pos>=a.stop or (net in ('GND','+3V3','+5V') and not a.ground):continue
@@ -39,7 +49,7 @@ def run(a):
               'holes':[h for h in d['holes'] if (h[0],*h[1]) not in vias]}
         if a.weighted:view['displaceable']=[(metal[i][0],metal[i][1],gs[i]) for i in displace]
         file=a.out/f'{pos:02}.json'
-        opt=SimpleNamespace(out=file,kernel=a.kernel,multi=a.multi,pitch=a.pitch,margin=a.margin,limit=None,narrow=a.narrow,guard=a.guard)
+        opt=SimpleNamespace(out=file,kernel=a.kernel,multi=a.multi,pitch=a.pitch,margin=a.margin,limit=None,narrow=a.narrow,guard=a.guard,trace_width=a.sense_width if a.sense_source else getattr(a,'width',None))
         router(opt,view);paths=json.loads(file.read_text())['routed']
         if not paths:continue
         crossed=set()
@@ -85,4 +95,5 @@ def run(a):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ('geometry','kernel','multi','out'):ap.add_argument(k,type=Path)
-    ap.add_argument('--input-branch',action='store_true',help='Permit displacement of the 0.30 mm controller input branch only');ap.add_argument('--power-pins',nargs='+');ap.add_argument('--movable',nargs='+');ap.add_argument('--corridor',type=float,default=0);ap.add_argument('--pitch',type=float,default=.09);ap.add_argument('--margin',type=float,default=8);ap.add_argument('--guard',type=float,default=.025);ap.add_argument('--narrow',action='store_true');ap.add_argument('--ground',action='store_true');ap.add_argument('--local-cuts',action='store_true');ap.add_argument('--weighted',action='store_true');ap.add_argument('--halo',type=float,default=2.2);ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int,default=1000);run(ap.parse_args())
+    ap.add_argument('--width',type=float,help='Required finished design width for the proposed branch in millimetres')
+    ap.add_argument('--sense-source',type=Path,help='Route only the 22 kohm / 10 nF test-point sense branch to the shunt output');ap.add_argument('--sense-radius',type=float,default=0);ap.add_argument('--sense-width',type=float,default=.22);ap.add_argument('--input-branch',action='store_true',help='Permit displacement of the 0.30 mm controller input branch only');ap.add_argument('--power-pins',nargs='+');ap.add_argument('--movable',nargs='+');ap.add_argument('--corridor',type=float,default=0);ap.add_argument('--pitch',type=float,default=.09);ap.add_argument('--margin',type=float,default=8);ap.add_argument('--guard',type=float,default=.025);ap.add_argument('--narrow',action='store_true');ap.add_argument('--ground',action='store_true');ap.add_argument('--local-cuts',action='store_true');ap.add_argument('--weighted',action='store_true');ap.add_argument('--halo',type=float,default=2.2);ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int,default=1000);run(ap.parse_args())

@@ -28,7 +28,13 @@ def solve(geometry, metadata, net, supply):
     for ref,fp in metadata.items():
         for number,uid,name,_ in fp['pads']:
             if name == net:
-                pins[ref+'.'+number] = root((objects[uid][0],0.))
+                label = ref + '.' + number
+                # Exposed-pad primitives can share a schematic pin number.
+                # Keep a physically separate contact visible in the report.
+                node = root((objects[uid][0],0.))
+                if label in pins and pins[label] != node:
+                    label += '@' + uid
+                pins[label] = node
     reference = pins[supply]
     connected = {reference}
     queue = [reference]
@@ -71,7 +77,7 @@ if __name__=='__main__':
     for k in ('geometry','pads','output'):p.add_argument(k,type=Path)
     a=p.parse_args();g=json.loads(a.geometry.read_text());pads=json.loads(a.pads.read_text())
     rows=[];opens={}
-    for net,src in [('+5V','R128.2'),('5V_SOURCE','TP122.1')]:
+    for net,src in [('+5V','R128.2'),('5V_SOURCE','R142.4')]:
         result,opens[net]=solve(g,pads,net,src);rows.extend(result)
     a.output.mkdir(parents=True,exist_ok=True)
     with (a.output/'dc-transfer.csv').open('w') as f:

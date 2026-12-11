@@ -1,0 +1,13 @@
+# Discharged switching after the soft-start change
+
+The revised board removes R137 and uses 47 nF at C137. The matched 12 ns circuits differ only at those two elements. Both start with the main output discharged. At 6 ms the load rises from 0.15 to 0.99 A. The regulation window is 6–8 ms. Switching cycles are counted from 7–8 ms. [Circuits, every accepted-sample summary and every measured cycle](fixtures-and-measurements.zip) · [Voltage comparison](cold-load-step.pdf) · [10 µs means and full-resolution extrema](voltage-bands.csv.gz)
+
+| Source and circuit | Regulated TP122 | Frequency | On-time | Minimum off-time | Minimum FB ripple | Outcome |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| 8 V, E4.18 at 6 ns | 4.685004–4.842328 V | 831.92 kHz | 248.98–982.23 ns | 134.69 ns | 17.50 mVpp | Fail |
+| 8 V, E4.19 at 12 ns | 4.913476–4.985408 V | 904.00 kHz | 841.07–847.24 ns | 257.39 ns | 18.24 mVpp | Pass |
+| 16 V, E4.18 at 6 ns | 4.692766–4.916257 V | 784.87 kHz | 13.98–736.34 ns | 369.33 ns | 18.19 mVpp | Fail |
+
+The revised 8 V run had 903 complete cycles, 1 enable and 0 shutdowns. Peak absolute winding current was 1.473 A, regulated shunt current stayed above 0.536 mA and startup peaked at 4.9907 V. Bootstrap bias reached 6.890 V, below TI’s 7 V timing test condition. [Full numerical results](cycle-and-rail-results.json) · [TI timing conditions](https://www.ti.com/lit/ds/symlink/lm5146-q1.pdf#page=9)
+
+The switching fixtures assume the control and capacitor connections are complete. The distributed-copper tests reproduce the outstanding output-capacitor fault on the editable PCB. Both orders remain on hold. [Board-level regression](../fitted-checks/power-distribution.md)

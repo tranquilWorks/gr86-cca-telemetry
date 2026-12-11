@@ -26,4 +26,8 @@ C137 is KEMET C1210C473JAGACAUTO, 47 nF ±5%, C0G, 250 V, AEC-Q200. LCSC lists i
 
 ## Fitted E4.19 results
 
-All 4,768 issued averaged cases passed and all 16 negative controls failed as expected. The finer repeats gave 2.662382–5.093817 V. The PCB has 22 open connections. [Per-case evidence, waveforms and replay](fitted-checks/README.md) · [Order review](../HUMAN-REVIEW-BEFORE-ORDERING.md)
+All 4,768 issued averaged cases passed and all 16 negative controls failed as expected. The finer repeats gave 2.662382–5.093817 V. The PCB has 18 open connections. [Per-case evidence, waveforms and replay](fitted-checks/README.md) · [Order review](../HUMAN-REVIEW-BEFORE-ORDERING.md)
+
+## Retest after removing the pull-up
+
+The revised 8 V discharged switching test passed at 12 ns. The 16 V result is reported when its full window is available. The 8 V minimum improved from 4.684686 to 4.913476 V. The separate distributed-copper model still shows undervoltage with C131 open. [Matched before-and-after waveforms, timing and replay](discharged/README.md) · [Actual output copper and outstanding branch](fitted-checks/power-distribution.md)

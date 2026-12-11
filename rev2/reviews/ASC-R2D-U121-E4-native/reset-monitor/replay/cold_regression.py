@@ -16,7 +16,8 @@ def read(folder):
         if not sep:raise ValueError('invalid raw header')
     names=[n.decode() for n in re.findall(rb'^\s*\d+\s+(\S+)\s+\w+',head.split(b'Variables:\n')[-1],re.M)]
     offset=len(head)+len(sep);count=(f.stat().st_size-offset)//(8*len(names))
-    x=np.memmap(f,offset=offset,dtype='float64',shape=(count,len(names))); t=x[:,0]
+    x=np.memmap(f,mode='r',offset=offset,dtype='float64',shape=(count,len(names)))
+    t=np.ascontiguousarray(x[:,0])
     status=json.loads((folder/'solve.json').read_text())
     if status['deck_sha256']!=hashlib.sha256((folder/'cold.cir').read_bytes()).hexdigest():raise ValueError('deck hash mismatch')
     return names,x,t,status
