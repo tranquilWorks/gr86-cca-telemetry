@@ -1,0 +1,3 @@
+trial,sense_before_feed,extra_effective_uF,initial_source_V,fall_shift_ns,step_ns,RON_ohm,diode_V,fall_mV,rise_mV,delay_ns,pulldown_ohm,C132_nominal_nF,source_floor_V,ramp_ms,load_A,profile_csv_line,starts,resets,hold_pulses,hold_Hz,hold_ton_ns,falling_in_band_pulses,falling_in_band_ton_ns,restore_Hz,restore_ton_ns,restored_min_V,restored_max_V
+original,False,0,16,0,2.5,17200.0,0.85,0,0,0,40,10.0,6.5,0,0.99,2033,2,1,0,0.0,0.0,436,1224.96908505,713247.490124,496.591167266,5.05590872764,5.05960259436
+original,False,0,16,0,1.25,17200.0,0.85,0,0,0,40,10.0,6.5,0,0.99,2033,2,1,0,0.0,0.0,436,1225.03984338,713219.760839,496.586127728,5.05596142306,5.05943547275

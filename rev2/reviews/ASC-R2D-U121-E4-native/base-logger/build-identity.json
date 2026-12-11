@@ -1,0 +1,21 @@
+{
+  "board": "ASC-R2D base logger",
+  "pcb_profile": 6,
+  "harness_contract": 2,
+  "source_id": "3d02c0d7e162fd683819c2cadf481bf220e8fad26c536de4d2d98c94487bba36",
+  "image_sha256": {
+    "cca_telemetry.ino.bin": "0132a162411eebb55b1eb49449f261c63b057dc201970b07d5a7a9a3d47e2631",
+    "cca_telemetry.ino.merged.bin": "20df26f19e4d6b4fbd3ec89ab3964e8452669fea297736992bb6f9fc3db87fa8",
+    "cca_telemetry.ino.partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+    "cca_telemetry.ino.bootloader.bin": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd"
+  },
+  "native_parent_pcb": "c7510a00403abb40cda2514e58c97c524bad62eefb4fb9445fff269fdd4d6c0b",
+  "base_pcb": "3f86f4a9dfc7af0ce6375a56c96516199a52cb0151cfdd4c8b4a2b60d0131df9",
+  "source_archive_sha256": "1004177e0197d72c94e0cff85880c66f5ae346b485f9677136957d0ff4e133fe",
+  "original_source_archive_sha256": "2239496e6c94118c04312256703d6e1163726a8c971261fe17893dd54a4f8516",
+  "KiCad": "9.0.9",
+  "Arduino_CLI": "1.3.1",
+  "ESP32_Arduino": "3.3.6",
+  "NimBLE": "2.3.6",
+  "FQBN": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200"
+}

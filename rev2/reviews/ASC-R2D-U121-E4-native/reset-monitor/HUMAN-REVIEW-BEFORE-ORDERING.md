@@ -1,6 +1,10 @@
 # Before either Rev 2 order
 
-## Current order blockers
+## Current base logger
+
+BASE-1 has a clean routed PCB and a matching display-free firmware image. Its fitted E3 stage produces a 1.225 µs brownout pulse against the 1 µs limit. The input-filter proposal passes the sampled timer and rail tests, but its pulse resistor must handle a roughly 96 A simulated short transient and its 100 ns IC response assumption still needs verification. Keep the production lots on hold. [Base logger](../base-logger/README.md) · [Proposed circuit and measurements](../base-logger/power.md)
+
+## Previous E4.30 order blockers
 
 Cold auxiliary startup reached 71.18 V on a 60 V switch. The snubber exceeded 3.6 A at high input and the diode clamp still reached 64.91 V at low input. The 26-open PCB and a separate 24-open reroute both fail native DRC. The lower-cost E3 circuit continues to miss its 1 µs timing limit at some brownout phases. Priced components, GNSS and selected assembly fees total $189.76 per full E4.30 board or $147.97 per E3 board at 25, before the bare PCB and enclosure. The project H2 housing and MAIN sockets alone add $2.57 if included in the kit. Keep fabrication and both production lots on hold. [Tests and remedies](../product-cost/voltage-trials.md) · [Pilot cost and kit assumptions](../product-cost/README.md)
 

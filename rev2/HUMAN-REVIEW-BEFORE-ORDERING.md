@@ -1,5 +1,9 @@
 # Rev 2 order status
 
+**BASE-1 is the current minimum-function logger.** The wired display and its connector are optional. The editable base board has 306 factory placements, zero ERC/DRC findings and zero open connections. The ESP32-S3 base firmware builds and passes the recording, ASC and GJP host tests. The 25-unit estimate is $130.83 per logger before the bare PCB, enclosure, loom and remaining costs. The fitted E3 power stage still gives a 1.225 µs pulse during a brownout against a 1.000 µs limit. The alternate input filter is under test and is not fitted in this CAD. Hold fabrication and both production lots. [Base CAD and firmware](reviews/ASC-R2D-U121-E4-native/base-logger/README.md) · [Brownout measurements and proposed circuit](reviews/ASC-R2D-U121-E4-native/base-logger/power.md)
+
+## Earlier E4.30 order review
+
 **Hold the prototype and both 25-board lots.** E4.30 hit 71.18 V on its 60 V auxiliary switch during cold startup and has 26 open connections. Additional clamps either exceeded switch voltage or the 3.6 A current limit. At 25 units, the full-feature E4.30 subtotal is $189.76 and the simpler E3 subtotal is $147.97 before bare PCBs, enclosure or loom. With the project loom, just its ASC housing and six MAIN sockets put E3 at $150.53. The E3 timing problem is reproducible at specific brownout phases. The optional-display calculation is a product decision and has not been applied to CAD. Production order files are on hold pending a passing design. [Voltage tests, fixes and replay](reviews/ASC-R2D-U121-E4-native/product-cost/voltage-trials.md) · [Pilot costs and Hachi/GJP compatibility](reviews/ASC-R2D-U121-E4-native/product-cost/README.md) · [Review before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions

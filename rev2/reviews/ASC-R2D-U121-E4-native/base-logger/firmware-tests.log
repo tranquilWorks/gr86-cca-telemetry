@@ -1,0 +1,47 @@
+3d02c0d7e162fd683819c2cadf481bf220e8fad26c536de4d2d98c94487bba36
+28 firmware GPIO bindings match the SD-B board contract
+test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
+test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
+test_marker_state_and_text_validation (__main__.CommandTests.test_marker_state_and_text_validation) ... ok
+test_no_unrecognized_commands_or_arbitrary_config (__main__.CommandTests.test_no_unrecognized_commands_or_arbitrary_config) ... ok
+test_poll_requires_logger_and_sufficient_wire_time (__main__.CommandTests.test_poll_requires_logger_and_sufficient_wire_time) ... ok
+test_stopped_file_access_policy (__main__.CommandTests.test_stopped_file_access_policy) ... ok
+test_subscription_spans_batches_but_remains_bounded (__main__.CommandTests.test_subscription_spans_batches_but_remains_bounded) ... ok
+test_catalog_invalid_count_name_and_encoding (__main__.PayloadTests.test_catalog_invalid_count_name_and_encoding) ... ok
+test_catalog_pages_and_units (__main__.PayloadTests.test_catalog_pages_and_units) ... ok
+test_expanded_channels_and_diagnostic_validity (__main__.PayloadTests.test_expanded_channels_and_diagnostic_validity) ... ok
+test_file_listing_roundtrip (__main__.PayloadTests.test_file_listing_roundtrip) ... ok
+test_original_channel_contract_is_unchanged (__main__.PayloadTests.test_original_channel_contract_is_unchanged) ... ok
+test_sample_batch_exact_cap (__main__.PayloadTests.test_sample_batch_exact_cap) ... ok
+test_sample_states_and_signed_extremes (__main__.PayloadTests.test_sample_states_and_signed_extremes) ... ok
+test_samples_reject_stale_disguised_as_fresh_and_duplicates (__main__.PayloadTests.test_samples_reject_stale_disguised_as_fresh_and_duplicates) ... ok
+test_status_monitor_and_ack_roundtrips (__main__.PayloadTests.test_status_monitor_and_ack_roundtrips) ... ok
+test_typed_decoding_rejects_length_errors (__main__.PayloadTests.test_typed_decoding_rejects_length_errors) ... ok
+test_bad_cobs_and_missing_delimiter (__main__.TransportTests.test_bad_cobs_and_missing_delimiter) ... ok
+test_crc_error_and_resynchronization (__main__.TransportTests.test_crc_error_and_resynchronization) ... ok
+test_deterministic_payload_boundary_roundtrips (__main__.TransportTests.test_deterministic_payload_boundary_roundtrips) ... ok
+test_fragmented_at_every_boundary (__main__.TransportTests.test_fragmented_at_every_boundary) ... ok
+test_golden_vectors (__main__.TransportTests.test_golden_vectors) ... ok
+test_known_cobs_vectors (__main__.TransportTests.test_known_cobs_vectors) ... ok
+test_malformed_header_fields (__main__.TransportTests.test_malformed_header_fields) ... ok
+test_maximum_payload_and_sequence_timestamp_bounds (__main__.TransportTests.test_maximum_payload_and_sequence_timestamp_bounds) ... ok
+test_one_byte_chunks_and_concatenation (__main__.TransportTests.test_one_byte_chunks_and_concatenation) ... ok
+test_oversized_stream_is_bounded_and_recovers (__main__.TransportTests.test_oversized_stream_is_bounded_and_recovers) ... ok
+test_payload_cap_in_encode_and_declared_length (__main__.TransportTests.test_payload_cap_in_encode_and_declared_length) ... ok
+test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_partial_frame) ... ok
+test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.083s
+
+OK
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 11.063s
+
+OK
+40 Rev1 ADC and oil checks passed
+analog checks passed
+edge_queue checks passed
+RaceChrono Monitor state machine checks passed
+Gen2 ASC profile, published frame examples and OEM sample age checks passed
