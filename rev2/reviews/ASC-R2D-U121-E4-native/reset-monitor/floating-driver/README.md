@@ -1,5 +1,7 @@
 # Loaded 5 V rail and high-side drive
 
+**E4.28 remains on hold.** The 16 V bootstrap test now clears 7 V and the revised supply starts once in all eight paired tests. High-input switch current and unfinished routing still block fabrication. [Revised CAD, voltage and current tests, and open work](refit/README.md)
+
 Keeping the LM5146-Q1 VIN pin on the protected power input raised the simulated low-input rail above 4.90 V. The auxiliary source supplies the controller bootstrap and a separate UCC27517A-Q1 upper gate driver. The controller draws VCC through its internal regulator. E4.27 now includes the driver, its enable interlock and the LT8364 auxiliary supply in the native schematic. KiCad 9.0.9 reopened the archive with zero ERC findings. The netlist check verified 141 power-sheet parts and 368 parts elsewhere. The PCB with verified connectivity is E4.26B. The E4.27 layout is in progress. [Editable E4.27 schematic and frozen lands](native-schematic.zip) · [Power sheet](power-sheet.pdf) · [Reopened ERC](reopened-erc.rpt) · [Pin and part checks](native-check.json) · [E4.26B PCB](../routing-closure/README.md)
 
 | Powered test | Lowest TP122 | Lowest BST–SW | Shortest off-time |

@@ -1,8 +1,6 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.27 now has an editable power schematic. It reopened with zero ERC findings. All 44 switched auxiliary-supply cases passed. The 7.8 V rail fix repeated at 4.935 V. At 16 V the expanded tests found a 6.874 V bootstrap dip and a 26 ns upper command. Cold startup and the E4.27 board remain under test. [Native schematic and test evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/README.md) · [Before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
-
-All five E4.26B PCB opens were fixed and verified by individual fault controls. [Board and tests](reviews/ASC-R2D-U121-E4-native/reset-monitor/routing-closure/README.md)
+**Hold both 25-board orders.** E4.28 clears the reproduced 16 V gate-supply dip and the revised auxiliary circuit starts once in all eight paired tests. High-input switch current reached 4.056 A and the PCB has open connections. The first-article package is pending. [Editable schematic, engineering board and test evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/refit/README.md) · [Open checks and proposed corrections](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

@@ -1,5 +1,7 @@
 # Before either Rev 2 order
 
+**E4.28 remains on hold.** The 16 V bootstrap test now clears 7 V and the revised supply starts once in all eight paired tests. High-input switch current and unfinished routing still block fabrication. [Revised CAD, voltage and current tests, and open work](floating-driver/refit/README.md)
+
 **Hold both orders.** The fitted E4.27 schematic reopens with zero ERC findings. All 44 auxiliary power-stage cases passed. At 16 V, one gate-drive case dipped to 6.874 V bootstrap and a clock-loss trial produced a 26 ns pulse. Cold startup and final PCB qualification are still open. [Schematic and measured results](floating-driver/README.md)
 
 **Hold both 25-board lots.** All five E4.26 board opens are fixed. The reopened engineering archive passed DRC, ERC and schematic parity. Five deliberate cuts each reopened the intended connection. Gate supply, cold startup and analog pickup still need electrical qualification. [Routed board and fault controls](routing-closure/README.md) · [Populated gate tests](local-bootstrap/README.md)

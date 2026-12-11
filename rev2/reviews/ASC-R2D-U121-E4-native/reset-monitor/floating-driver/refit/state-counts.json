@@ -1,0 +1,35 @@
+{
+  "feedback-full28": {
+    "completed": 8,
+    "single_enable": 4,
+    "within_early_two_percent": 3,
+    "largest_switch_current_A": 3.94257594
+  },
+  "feedback-native28": {
+    "completed": 4,
+    "single_enable": 4,
+    "within_early_two_percent": 2,
+    "largest_switch_current_A": 4.05570601
+  },
+  "feedback-refit28": {
+    "completed": 8,
+    "single_enable": 8,
+    "within_early_two_percent": 3,
+    "largest_switch_current_A": 4.06325039
+  },
+  "rectifier-recovery28": {
+    "completed": 10,
+    "all_stage_checks": 9,
+    "max_peak_A": 3.647717
+  },
+  "sepic-fitted28": {
+    "completed": 44,
+    "all_stage_checks": 44,
+    "max_peak_A": 3.585427
+  },
+  "stage-native28": {
+    "completed": 44,
+    "all_stage_checks": 42,
+    "max_peak_A": 3.767192
+  }
+}
