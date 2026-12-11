@@ -1,8 +1,6 @@
 # Rev 2 order status
 
-**Hold both 25-board lots.** E4.24 fixes the reference-current dip in the reproduced hot unload case. Changing C130 from 10 nF to 100 pF raised the simulated minimum from zero to 0.502 mA against a 0.120 mA requirement. The board reopened with zero DRC, ERC or parity findings. The E4.22 receiver voltage fix is retained. The complete raw-step regression, routed gate drive and cold-start bootstrap qualification remain open. Production files are on hold.
-
-[Revised CAD and before-and-after traces](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md) · [Full E4.22 voltage sweep](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/full-hot-matrix/README.md) · [Gate and thermal trials](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/gate-transitions/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.24 uses the 100 pF reference capacitor. It passed 72 receiver tests, 132 brownout tests and all 204,472,320 regulator stability checks. The reference-current sweep, gate-pad stress, gate bias and complete cold-start qualification remain open. [Editable E4.24 and reference fix](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md) · [Test evidence and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/tests/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

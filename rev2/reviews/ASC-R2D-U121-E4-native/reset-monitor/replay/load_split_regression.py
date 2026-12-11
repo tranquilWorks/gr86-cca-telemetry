@@ -27,6 +27,9 @@ def run(a):
         source=(a.issued/key/'board.cir').read_bytes();assert hashlib.sha256(source).hexdigest()==key
         d=fixture(source.decode(),native,pos,lines,'joined-cap-branches','R151.1',rb)
         d=connect_input(apply_ground(d,native,g,gl,fraction,True),inputs,'hot')
+        if getattr(a,'accepted',False):
+            assert d.count('\nlinearize\n')==1
+            d=d.replace('\nlinearize\n','\n')
         return job,solve_job((key,d),a)
     jobs=dict.fromkeys((r['deck_sha256'],f) for r in selected for f in (0,1))
     with ThreadPoolExecutor(a.jobs) as pool:measure=dict(pool.map(solve,jobs))
@@ -42,4 +45,5 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('cad','rail','ground','issued','previous','limiting','out'):p.add_argument(k,type=Path)
+    p.add_argument('--accepted',action='store_true')
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--spice',default='ngspice');run(p.parse_args())

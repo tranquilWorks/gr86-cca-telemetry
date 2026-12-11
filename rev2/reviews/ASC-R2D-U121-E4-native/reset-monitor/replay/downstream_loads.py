@@ -59,6 +59,7 @@ def run(a):
       if name=='.save':
        names=set(re.findall(r'[a-zA-Z][a-zA-Z0-9_]*',' '.join(vectors)))-{'v','i','Lpower'}
        l='.save '+' '.join('v('+n+')' for n in sorted(names))+' i(Lpower)'
+      if name=='linearize' and getattr(a,'accepted',False):continue
       if name=='wrdata':l='wrdata wave.dat '+' '.join(vectors)
       new.append(l)
      jobs.append((row,corner,gps_mA,fraction,'\n'.join(new)+'\n'))
@@ -86,4 +87,5 @@ def run(a):
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__)
  for arg in ('cad','rail','bank','ground','downstream','issued','out'):parser.add_argument(arg,type=Path)
+ parser.add_argument('--accepted',action='store_true',help='Evaluate all accepted transient steps')
  parser.add_argument('--input-cap',choices=('C122-open','complete'),default='C122-open');parser.add_argument('--input-matrix',type=Path);parser.add_argument('--spice',default='ngspice');parser.add_argument('--jobs',type=int,default=4);run(parser.parse_args())

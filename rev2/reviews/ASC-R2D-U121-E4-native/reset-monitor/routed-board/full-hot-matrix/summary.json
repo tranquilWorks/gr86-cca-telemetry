@@ -1,0 +1,26 @@
+{
+  "board_sha256": "169393c781baec35796fb449fa30fe366faa34fa6adc6789b849ede759ee0ffd",
+  "copper": "hot, 80% fabricated trace width and 18 um via plating",
+  "main_load_fraction": 0.5,
+  "input_branch": "fitted",
+  "issued_rows": 4784,
+  "unique_issued_decks": 4592,
+  "measured": 4784,
+  "positive_passes": 4768,
+  "positive_failures": 0,
+  "expected_negative_controls": 16,
+  "lowest_regulated": {
+    "source": "timing",
+    "row": 10,
+    "volts": 4.90289509,
+    "original": "12a282167dc9fcbd6f5c510bca93f5f51f6d6c16be0ec614c55a1ea12e6ce700",
+    "copper_deck": "c6d77e7839aadf393ea99463decc5f8051e76f29c0e51ed4a0642e54c1d0a67b"
+  },
+  "highest_whole_run": {
+    "source": "main",
+    "row": 1459,
+    "volts": 5.08838497,
+    "original": "fb130721deea46a9d0b0dc479d7b22f9f549d5957e512efc12c04e220fabbdf3",
+    "copper_deck": "0e34d9a5e7ef81712df665e6034a8115f13b73be0524a21db69b27a877291eb7"
+  }
+}
