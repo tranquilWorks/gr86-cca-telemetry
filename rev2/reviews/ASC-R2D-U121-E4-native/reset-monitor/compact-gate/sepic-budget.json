@@ -1,0 +1,17 @@
+{
+  "top_ohm": 422000,
+  "bottom_ohm": 101000,
+  "tolerance_plus_drift_per_resistor": 0.002,
+  "regulator": "LT8330HDDB#WTRPBF",
+  "inductors": [
+    "XGL4030-103MEC",
+    "XGL4030-103MEC"
+  ],
+  "rows": 2688,
+  "target_low_V": 8.064557834356634,
+  "target_high_V": 8.508098881321455,
+  "max_switch_peak_A": 0.6373919846678857,
+  "current_limit_margin_failures": 0,
+  "ccm_timing_flags": 0,
+  "notes": "CCM estimate with independent inductors. Soft-start and loop dynamics require separate tests. Light load may enter burst operation."
+}

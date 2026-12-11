@@ -2,6 +2,8 @@
 
 **Hold both 25-board lots.** E4.24 fixes the reference-current drop in the reproduced unload test. E4.22 fixes the hot receiver undervoltage. The direct gate drive still produces cross-conduction in simulation. Gate timing, temperature, factory reservations and first-article measurements remain open. [Latest E4.24 board](reference-capacitor/README.md) · [Restart, receiver, heat and bootstrap evidence](reference-capacitor/tests/README.md)
 
+E4.25 connects the three proposed gate parts. Its five control-trace and two ground opens still need repair. In the 100 pF feedback model with wiring and auxiliary input power included, all three settled 5 V cases passed, but all three missed the 7 V bootstrap timing condition. [Latest schematic, layout and tests](compact-gate/README.md)
+
 | Open item | Proposed fix and evidence needed |
 | --- | --- |
 | Reference current at unload | The original export skipped a roughly 10 ns dip below 0.120 mA. The 100 pF C130 held at least 0.499 mA in the reproduced case. All 4,768 operating cases passed the accepted-step sweep and its six refined limiting repeats. Confirm the unload on the fitted reference. [All results](reference-capacitor/full-hot-matrix/README.md) [Native E4.24 and raw traces](reference-capacitor/README.md) |

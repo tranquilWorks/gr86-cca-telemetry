@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.24 passed all 4,768 operating and timing cases at every accepted solver step on the hot, thinner copper. The regulated rail minimum was 4.907469 V, the full-run peak was 5.093181 V and minimum regulated reference current was 0.499180 mA. All 16 fault controls failed as expected and six finer repeats passed. [Full matrix, inputs and waveforms](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/full-hot-matrix/README.md) · [Editable E4.24](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md)
+**Hold both 25-board orders.** E4.24 passed all 4,768 modeled operating and timing cases on the hot, thinner copper. TP122 stayed between 4.907469 V in regulation and a 5.093181 V whole-run maximum. Regulated reference current stayed above 0.499 mA. All 16 fault controls failed as expected. [Voltage evidence and waveforms](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/full-hot-matrix/README.md)
 
-The remaining electrical blockers are gate stress and bias, complete cold startup and the final routed design. An auxiliary bias supply with the TPS55160-Q1 ignition delay cannot support the first cold switching event. [Test evidence and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/tests/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+E4.25 connects the proposed gate network. The 47 Ω trial passed the pulse-width and rail checks in all 30 paired cases. With the modeled auxiliary supply and bootstrap wiring, the three detailed settled trials still dropped below the 7 V timing condition. Gate stress, startup and seven open PCB connections remain under review. [Editable board, tests and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-gate/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

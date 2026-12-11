@@ -1,5 +1,7 @@
 # E4.11 main 5 V regulator
 
+[E4.25 gate trial, layout and remaining failures](compact-gate/README.md)
+
 **Current CAD.** E4.24 corrects a short reference-current drop and retains the E4.22 receiver correction. The reopened board has zero opens, DRC, ERC or schematic-parity findings. [Latest project and measurements](reference-capacitor/README.md) · [Open checks](HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 **Hold both 25-board orders.** E4.11 addresses the missed 6 ms startup target and the repeated brownout restart. It replaces the earlier enable-bias capacitors with a TPS389001-Q1 reset supervisor. A second comparator cuts enable independently on a fast input drop. The board in this directory is an engineering layout. [Open checks and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Power schematic](evidence/power-schematic.pdf) · [Previous trial and failures](../fast-cutoff/README.md)
