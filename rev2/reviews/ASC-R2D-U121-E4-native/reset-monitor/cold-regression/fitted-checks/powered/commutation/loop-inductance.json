@@ -11,6 +11,17 @@
     "deck_sha256": "d3e62544a4fb36577d73b912080960465dacf23d04e93cdbd257eeea66c64b9d"
   },
   {
+    "series": "0.5nH-0ohm",
+    "step_ns": 0.5,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.30447e-05, timestep = 6.25e-22: trouble with node \"cqshi_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "f0f7af5e43b9eaef051dd156d00b14b91922499ea686e421f30313ae0b9ae196"
+  },
+  {
     "series": "0.5nH-4.7ohm",
     "step_ns": 0.5,
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
@@ -20,6 +31,17 @@
       "stderr run simulation(s) aborted"
     ],
     "deck_sha256": "029c0ae5fcc853134454a39698763ebbc340ff32b4a9dec3175853d47ec749dd"
+  },
+  {
+    "series": "0.5nH-4.7ohm",
+    "step_ns": 0.5,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 4.5677e-05, timestep = 6.25e-22: trouble with node \"ia\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "cab0c3fcd4496d98cd9e27e6402cac804221aa8190803699dd29a712638f95cd"
   },
   {
     "series": "2nH-0ohm",
@@ -55,6 +77,17 @@
     "deck_sha256": "e7b6d89876bcd7435cc896b2ea1e2e45c81b7da2d78930ba92aa72fa0ad20446"
   },
   {
+    "series": "2nH-4.7ohm",
+    "step_ns": 0.5,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.292e-05, timestep = 6.25e-22: trouble with node \"cqshi_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "6488ae9b56c380412bc9b19123bdaf73a39e2e75ded964795219fa3619871e58"
+  },
+  {
     "series": "5nH-0ohm",
     "step_ns": 0.5,
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
@@ -64,6 +97,17 @@
       "stderr run simulation(s) aborted"
     ],
     "deck_sha256": "900ecb715cb8bfb162b1d8a231756349bbce054370ed4843913bbb22ef377314"
+  },
+  {
+    "series": "5nH-0ohm",
+    "step_ns": 0.5,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.27516e-05, timestep = 6.25e-22: trouble with node \"cqslo_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "13472862b53dc180c3f6a43d72f47d2bd5649742e067bc9e39dc92a8fc553676"
   },
   {
     "series": "5nH-4.7ohm",
@@ -77,6 +121,17 @@
     "deck_sha256": "fe65fc9da9459523f9b7ed7acda14861a0290edddc95364859793eb28bd9e025"
   },
   {
+    "series": "5nH-4.7ohm",
+    "step_ns": 0.5,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.39015e-05, timestep = 6.25e-22: trouble with node \"cqslo_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "72cf369faf34712f0407fd965352a1ef6f1e4c766e61daaca97c281e78a7d798"
+  },
+  {
     "series": "0.5nH-0ohm",
     "step_ns": 1.0,
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
@@ -86,6 +141,17 @@
       "stderr run simulation(s) aborted"
     ],
     "deck_sha256": "e64656f5384a2ac85dc5a8207df3f7c2b4180b4065bcc229b465a09a4565f7e6"
+  },
+  {
+    "series": "0.5nH-0ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.2942e-05, timestep = 1.25e-21: trouble with node \"gl\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "56f890c7b6fcb3c4ff7114559326c9df4a4733d1d305fd69312bce02e2778195"
   },
   {
     "series": "0.5nH-4.7ohm",
@@ -99,6 +165,17 @@
     "deck_sha256": "328ce89c69b8c83708fa04dcb0be156b71b01fe707686815148ad25f8e5a55e7"
   },
   {
+    "series": "0.5nH-4.7ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.17245e-05, timestep = 1.25e-21: trouble with node \"cqshi_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "a1eef8b09f847a7e840e22929d9cad44f50869fd9ca53dde4bc2caa3803617d1"
+  },
+  {
     "series": "2nH-0ohm",
     "step_ns": 1.0,
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
@@ -108,6 +185,17 @@
       "stderr run simulation(s) aborted"
     ],
     "deck_sha256": "39f4a4832153dd1b6fd58a279599b520396fa0c34ab9d3bb284eae8caa2914e8"
+  },
+  {
+    "series": "2nH-0ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 8.37942e-05, timestep = 1.25e-21: trouble with node \"cqhi_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "fabf2dd7e382b9c8c97b00ca825e5bd30bdff8067615e8e25c9d8de0f131263f"
   },
   {
     "series": "2nH-4.7ohm",
@@ -121,6 +209,17 @@
     "deck_sha256": "a43bde3221ff570909561af685ff8134371fb3239c553e88090fe021a0764ec7"
   },
   {
+    "series": "2nH-4.7ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.27787e-05, timestep = 1.25e-21: trouble with node \"v.xmain.x_u4_u42.v2#branch\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "ce097dafe0581fe96c672f51008f64b283ba628b6560497cb1beabb9ed31cbad"
+  },
+  {
     "series": "5nH-0ohm",
     "step_ns": 1.0,
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
@@ -130,5 +229,38 @@
       "stderr run simulation(s) aborted"
     ],
     "deck_sha256": "a9f9860ca00bd4754bc3855805baeb0050b4c34286a5d040ada691cdff239d12"
+  },
+  {
+    "series": "5nH-0ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.3045e-05, timestep = 1.25e-21: trouble with node \"gl\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "84f7b3635e8c40baebf8e91a383328c631dad31a3cc07c406f78baec985c1b40"
+  },
+  {
+    "series": "5nH-4.7ohm",
+    "step_ns": 1.0,
+    "case": "16-3.3-3.3-0.503-0.04-0.15-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.56916e-05, timestep = 1.25e-21: trouble with node \"ia\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "789f5080618b30ed1a4432cdae2e70572fd719d9b6224ae4e3db195b321a1081"
+  },
+  {
+    "series": "5nH-4.7ohm",
+    "step_ns": 1.0,
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "solve": "incomplete",
+    "errors": [
+      "stderr doAnalyses: TRAN:  Timestep too small; time = 5.40075e-05, timestep = 1.25e-21: trouble with node \"cqslo_int1\"",
+      "stderr run simulation(s) aborted"
+    ],
+    "deck_sha256": "8862c6cef756682e762b049fbc4244c72d97d28180be850024cc986bdfab3b50"
   }
 ]

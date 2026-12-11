@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.20 has five open connections. The input capacitors now connect to the controller and high-side MOSFET. Both copper constructions passed 120 operating cases, 36 receiver cases and 768 sensor cases apiece. All 60 hard-bank controls per construction failed as expected. The remote sensor stayed above 4.808 V with the 95 mV cable allowance. A 0.20 Ω hot cable/contact limit meets the proposed ±3 psi pressure budget in the model. At 16 V the gate model still predicts both MOSFETs conducting at once. Physical qualification and lot allocation remain open.
+**Hold both 25-board orders.** The latest E4.20 board has three open connections: bootstrap, clock sync and the negative shunt-sense lead. The timing resistor and current amplifier now connect. KiCad verified all 467 schematic components and 302 ground pads. Both copper constructions passed 120 shared-load, 36 receiver and 768 sensor simulations apiece. The thinner construction reached 4.809 V at the remote sensor with the full loom allowance. High-line gate overlap, cold-start confirmation and lot allocation remain open. The review includes the exact pad drills that need filling and capping.
 
-[Editable board, schematics and model results](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-inputs/README.md) · [Gate-current evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/README.md) · [Open items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+[Editable board, schematics and results](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-inputs/README.md) · [MOSFET loss](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/README.md) · [Open items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

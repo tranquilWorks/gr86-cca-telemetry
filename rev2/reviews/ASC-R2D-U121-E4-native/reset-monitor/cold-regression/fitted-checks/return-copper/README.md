@@ -22,3 +22,7 @@ python3 "$replay/return_mesh.py" geometry.json zones.json pads.json mesh --pitch
 python3 "$replay/return_sheet.py" mesh solved
 python3 "$replay/return_replay.py" candidate.xml E4.19-contract.json dc-transfer.csv bank-transfer.csv solved/ground-transfer.csv "$issued" limiting-rows.csv results --fractions 0 .5 1
 ```
+
+## Full issued matrix
+
+The historical E4.19 16-open board completed all 4,784 issued rows with its extracted hot supply and return copper, C122 open, and an equal main/sensor split. All 4,768 operating rows passed and all 16 hard-connected-bank controls failed as expected. TP122 spanned 4.912138–5.090917 V across operating rows. The table includes the issued and reconstructed circuit hashes and the solver outcome for each case. The PCB and the input-capacitor population are specific to this test. [All rows](full-hot-shared.csv.gz) · [Board identity](native-inputs.json) · [Matrix replay](../../../replay/ground_issued.py)

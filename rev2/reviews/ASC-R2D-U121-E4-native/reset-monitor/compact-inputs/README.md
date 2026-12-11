@@ -1,15 +1,19 @@
 # E4.20 input capacitors and control routing
 
-**Hold both 25-board lots.** Five connections are open on this four-layer engineering board. KiCad 9.0.9 reopened the archived source and found zero other DRC, schematic parity or ERC findings. All 302 ground pads connect. The netlist check covers 99 power-sheet and 368 other components. Independently reverting either changed capacitor to its previous part failed the component check. [Editable KiCad project](editable-KiCad.zip) · [Schematics](schematics.pdf) · [Native checks and open pins](native-check.json) · [ERC](erc.rpt) · [DRC](drc.json) · [Netlist](schematic-netlist.xml.gz)
+**Hold both 25-board lots.** Three connections are open on this four-layer engineering board. KiCad 9.0.9 reopened the archived source and found zero other DRC, schematic parity or ERC findings. All 302 ground pads connect. The netlist check covers 99 power-sheet and 368 other components. Independently reverting either changed capacitor to its previous part failed the component check. [Editable KiCad project](editable-KiCad.zip) · [Schematics](schematics.pdf) · [Native checks and open pins](native-check.json) · [ERC](erc.rpt) · [DRC](drc.json) · [Netlist](schematic-netlist.xml.gz)
 
 C122 and C129 moved to 0805 lands on the front. Their fitted TDK CGA4J1X7R2A225K125AC parts retain 2.2 µF, 100 V, X7R and ±10% tolerance. The controller input pin now reaches C129 in 2.44 mm with one via, down from 19.62 mm. The previously open high-side MOSFET drain now reaches C122 in 6.03 mm with two vias. Enable, feedback, compensation and soft start also connect. The compensation path from U121.4 to R124.1 still measures 78.95 mm with nine vias. Its susceptibility to switching noise needs checking. [Actual signal paths](signal-paths.csv) · [Native parts](power-parts.csv) · [Power contract](contract.json)
 
+R121 now connects to the controller timing pin over 21.08 mm and two vias. The amplifier output reaches R145 over 41.58 mm and six vias. R147 and Q152 moved slightly to clear the amplifier route. C141 moved to restore its ground connection. Its supply path to U126 measures 40.71 mm with eight vias. Measure local bypass performance and coupled noise before releasing this layout. The existing shunt positive sense route is 8.72 mm with one via. [Control paths](signal-paths.csv)
+
+The timing via at U121 pin 2 has a 0.50 mm land and 0.20 mm drill. The native audit lists 31 drill intersections with surface-mount lands. Specify filled, planarized and copper-capped holes at these contacts, including the timing pin. Obtain the four-layer factory quote and stencil review. [Drill locations and pad names](solder-land-drills.csv) · [Factory covering options](https://jlcpcb.com/help/article/pcb-via-covering)
+
 | Voltage under load | Standard copper model | Thinner copper sensitivity |
 | --- | ---: | ---: |
-| TP122 to TP123 across operating and receiver cases | 4.910519–5.097750 V | 4.910519–5.098647 V |
-| Minimum main converter input, U151 | 4.750305 V | 4.732559 V |
-| Minimum sensor converter input, U1401 | 4.831933 V | 4.825496 V |
-| Minimum GPS regulator input, U403 | 4.815398 V | 4.800483 V |
+| TP122 to TP123 across operating and receiver cases | 4.910525–5.097698 V | 4.910525–5.098594 V |
+| Minimum main converter input, U151 | 4.750317 V | 4.732571 V |
+| Minimum sensor converter input, U1401 | 4.831808 V | 4.825500 V |
+| Minimum GPS regulator input, U403 | 4.815409 V | 4.800495 V |
 | Worst connector, J701, under a 75 mA load or release | 4.906518–5.091575 V | 4.903664–5.091151 V |
 | Conservative remote sensor range including 95 mV loom allowance | 4.811518–5.091575 V | 4.808664–5.091151 V |
 
@@ -23,7 +27,7 @@ The previous **0.24 Ω hot loom/contact limit** gives a combined pressure-error 
 
 The capacitor model sweeps effective capacitance down to 35% of nominal. TDK publishes typical DC-bias curves. A guaranteed lot minimum across bias and temperature still needs supplier confirmation or measurement. The checked JLC listing showed zero stock and a 441-piece preorder minimum. Each 25-board lot needs 50 of this part plus loading allowance. Obtain allocation against the exact MPN or qualify a stocked substitute on the same land and rerun the tests. [TDK specifications](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA4J1X7R2A225K125AC) · [TDK characterization](https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/cga4j1x7r2a225k125ac.pdf) · [JLC listing](https://jlcpcb.com/partdetail/TDK-CGA4J1X7R2A225K125AC/C22420683)
 
-Route bootstrap, timing resistor, clock sync, shunt Kelvin negative and current-amplifier output. Repeat the extraction on the finished board and check high-line switching loss, cold start, Kelvin pickup and compensation-path coupling before issuing manufacturing files. [Open items and proposed fixes](../HUMAN-REVIEW-BEFORE-ORDERING.md)
+Route bootstrap, clock sync and shunt Kelvin negative. Repeat the extraction on the finished board and check high-line switching loss, cold start, Kelvin pickup and compensation-path coupling before issuing manufacturing files. [Open items and proposed fixes](../HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Replay
 
