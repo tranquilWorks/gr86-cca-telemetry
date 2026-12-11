@@ -5,3 +5,5 @@ The firmware and serial station are ready for independent review. Both productio
 - [Rebuilt firmware, flash station and host tests](BASE-2-firmware-and-station.zip)
 - [First-article checks and proposed fixes](HUMAN-REVIEW.md) and [serial traveler](first-article.csv)
 - [Supplier instructions](supplier-instructions.md)
+
+The 22 µF C128 trial passed all 13,632 normal cases and all 2,048 brownout cases. One crossed-silicon load release rose to 5.102782 V against 5.100 V. The evidence includes the exact CAD, all case results and four timestep replays. A 47 µF C128 is under test against that load release and its timing relative to the switching cycle. [22 µF trial and captured regressions](trials/22uF-brownout-and-unload.zip)
