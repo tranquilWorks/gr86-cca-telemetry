@@ -1,0 +1,22 @@
+{
+  "hot_width_fraction": 0.8,
+  "hot_plating_mm": 0.018,
+  "pitch_mm": 0.5,
+  "source": "R131.2",
+  "verified_pad_contacts": 302,
+  "via_and_through_pad_count": 303,
+  "unknowns": 253580,
+  "triangles": 400901,
+  "checks": [
+    {
+      "corner": "nominal",
+      "max_KCL_error_A": 4.815703391614079e-09,
+      "max_reciprocity_error_ohm": 3.2612801348363973e-16
+    },
+    {
+      "corner": "hot",
+      "max_KCL_error_A": 5.126949531586433e-09,
+      "max_reciprocity_error_ohm": 1.2004286453759505e-15
+    }
+  ]
+}

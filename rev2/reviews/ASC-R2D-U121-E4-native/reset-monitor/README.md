@@ -1,5 +1,7 @@
 # E4.11 main 5 V regulator
 
+**Current CAD and measurements.** The E4.19 layout has ten opens. The editable board, simulations and open checks are in the [current layout review](layout-review/README.md).
+
 **Hold both 25-board orders.** E4.11 addresses the missed 6 ms startup target and the repeated brownout restart. It replaces the earlier enable-bias capacitors with a TPS389001-Q1 reset supervisor. A second comparator cuts enable independently on a fast input drop. The board in this directory is an engineering layout. [Open checks and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Power schematic](evidence/power-schematic.pdf) · [Previous trial and failures](../fast-cutoff/README.md)
 
 | Check | Measured in simulation or CAD |

@@ -66,17 +66,23 @@ def run(a):
     keep=np.flatnonzero((labels==component)&(np.arange(len(labels))!=reference));lookup=np.full(len(labels),-1);lookup[keep]=np.arange(len(keep))
     pidx=lookup[[byname[p] for p in ports]]
     results=[];checks=[]
-    for corner,temp,thickness,etch,board_h in [('nominal',20,[.070,.035,.035,.070],1,1.60),('hot',125,[.060,.030,.030,.060],.90,1.67)]:
+    for corner,temp,thickness,etch,board_h in [('nominal',20,[.070,.035,.035,.070],1,1.60),('hot',125,[.060,.030,.030,.060],a.hot_width_fraction,1.67)]:
         rho=RESISTIVITY*(1+.00393*(temp-20));gb=g*(RESISTIVITY/rho)*1.6/board_h
+        if corner=='hot':gb=gb*(a.hot_plating_mm/.020)
         vals=np.concatenate([q[2]*(t*etch/rho) for q,t in zip(layers,thickness)]+[gb,gb,-gb,-gb])
         whole=coo_matrix((vals,(it,jt)),shape=shape).tocsr()
         mat=whole[keep,:][:,keep].tocsc();lu=splu(mat,permc_spec='MMD_AT_PLUS_A')
         response=[];worst=0
-        for k in pidx:
+        for label,k in zip(ports,pidx):
             rhs=np.zeros(len(keep));rhs[k]=1.;y=lu.solve(rhs)
             residual=rhs-mat@y
             if np.max(abs(residual))>1e-7:y+=lu.solve(residual)
             worst=max(worst,np.max(abs(rhs-mat@y)))
+            if corner=='hot' and label in getattr(a,'fields',[]):
+                a.out.mkdir(exist_ok=True,parents=True);volts=np.full(shape[0],np.nan);volts[reference]=0;volts[keep]=y;allv=volts[idx];lo=0;data={}
+                for layer in range(4):
+                    n=len(m['xy'+str(layer)]);data['v'+str(layer)]=allv[lo:lo+n];lo+=n
+                np.savez_compressed(a.out/('potential-'+label+'.npz'),**data)
             response.append(y[pidx])
         z=np.array(response).T;rec=np.max(abs(z-z.T))
         if worst>1e-5 or rec>1e-7 or min(np.diag(z))<=0:raise ValueError(('sheet residual',corner,worst,rec))
@@ -88,6 +94,6 @@ def run(a):
         w=csv.writer(f,lineterminator='\n');w.writerow(['source','observation','load','nominal_mohm','hot_mohm'])
         for i,p in enumerate(ports):
             for k,q in enumerate(ports):w.writerow([a.reference,p,q,1000*results[0][i,k],1000*results[1][i,k]])
-    (a.out/'ground-check.json').write_text(json.dumps(dict(pitch_mm=j['pitch_mm'],source=a.reference,verified_pad_contacts=len(j['pads']),via_and_through_pad_count=len(j['barrel_diameter_mm']),unknowns=len(keep),triangles=sum(len(m['tri'+str(l)]) for l in range(4)),checks=checks),indent=2)+'\n')
+    (a.out/'ground-check.json').write_text(json.dumps(dict(hot_width_fraction=a.hot_width_fraction,hot_plating_mm=a.hot_plating_mm,pitch_mm=j['pitch_mm'],source=a.reference,verified_pad_contacts=len(j['pads']),via_and_through_pad_count=len(j['barrel_diameter_mm']),unknowns=len(keep),triangles=sum(len(m['tri'+str(l)]) for l in range(4)),checks=checks),indent=2)+'\n')
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('mesh',type=Path);p.add_argument('out',type=Path);p.add_argument('--reference',default='R131.2');p.add_argument('--ports',nargs='+',default=PORTS);run(p.parse_args())
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('mesh',type=Path);p.add_argument('out',type=Path);p.add_argument('--reference',default='R131.2');p.add_argument('--ports',nargs='+',default=PORTS);p.add_argument('--fields',nargs='+',default=[],help='Save solved hot sheet voltages for these one-ampere injections');p.add_argument('--hot-width-fraction',type=float,default=.90);p.add_argument('--hot-plating-mm',type=float,default=.020);run(p.parse_args())

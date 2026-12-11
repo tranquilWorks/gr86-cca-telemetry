@@ -11,3 +11,7 @@ To replay the powered fixtures, unzip the circuits, copy the shared vendor.lib i
 ## Characterized gate charge with ngspice 45 KLU
 
 Six of 16 runs reached the entire 380–420 µs observation window and produced 19 complete measured cycles each. At 16 V and 0.15 A, direct drive gave 0.241 W in Q121 and 1.268 W in Q122 at a 2 ns maximum step. The 4.7 Ω turn-on trial gave 7.008 W combined at 2 ns and 2.043 W at 0.5 ns. Its 1 ns run stopped early. At 8 V and 0.99 A, the same resistor trial gave 0.2823, 0.2834 and 0.2813 W at 2, 1 and 0.5 ns. Direct-drive low-line runs stopped before the observation window. E4.19 retains direct drive. High-line dissipation is sensitive to the numerical step and model. Obtain high-line gate/current waveforms and package temperature before selecting a gate network or releasing either lot. [All 16 results, including early stops](calibrated-gate-results.csv) · [Fixtures, model, logs and per-cycle integrals](calibrated-gate-circuits.zip) · [KLU replay](../../../replay/gate_klu.py) · [Integrate the completed windows](../../../replay/gate_fit_results.py)
+
+## Simultaneous channel current
+
+The 16 V model predicts forward current in both MOSFETs during the same transition. Alternative charge models and loop-inductance trials retain the heat and gate-timing finding. [Gate-edge evidence and quantified losses](commutation/README.md)

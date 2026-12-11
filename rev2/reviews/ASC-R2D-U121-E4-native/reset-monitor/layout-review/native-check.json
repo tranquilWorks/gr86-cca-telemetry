@@ -1,8 +1,8 @@
 {
-  "pcb_sha256": "13b0fbf438c3c54d6984cd2a6c62d5e0b376534fcd1c0b86117ea6c51a75d405",
-  "zip_sha256": "2929e565bf39a18dd50204ef0bae4863de18ae1d5f6a0b562a139016b42c7130",
+  "pcb_sha256": "dccd97abb2a752afbff9cc596f9db298baf15e4ea3ba68b5e570b35a01f2f4ad",
+  "zip_sha256": "d78b1e5b26b64daad4760fb22e92209faa6fce785a2a10d7071a8dbaa85d8639",
   "reopened_editable_archive": true,
-  "opens": 13,
+  "opens": 10,
   "unconnected": [
     [
       {
@@ -50,12 +50,12 @@
         "uuid": "2a8cdeb9-92df-4ae5-896f-a9756423451a"
       },
       {
-        "description": "Track [5V_FB] on F.Cu, length 0.5637 mm",
+        "description": "Track [5V_FB] on In2.Cu, length 2.5103 mm",
         "pos": {
-          "x": 56.675,
-          "y": 37.2
+          "x": 61.38,
+          "y": 21.6
         },
-        "uuid": "8689f596-c893-4dea-b212-7ea16e46ef9b"
+        "uuid": "e2309220-47ae-48ba-aea9-5ea1fa053d03"
       }
     ],
     [
@@ -78,67 +78,23 @@
     ],
     [
       {
+        "description": "Pad 4 [5V_COMP] of U121 on B.Cu",
+        "pos": {
+          "x": 56.84,
+          "y": 28.43
+        },
+        "uuid": "b9842302-8548-490f-90c0-faaf2f6f3db7"
+      },
+      {
         "description": "Track [5V_COMP] on F.Cu, length 0.4025 mm",
         "pos": {
           "x": 56.7,
           "y": 42.03
         },
         "uuid": "b1d13b45-e4d2-48ea-b4d0-e302d8172ed9"
-      },
-      {
-        "description": "Pad 4 [5V_COMP] of U121 on B.Cu",
-        "pos": {
-          "x": 56.84,
-          "y": 28.43
-        },
-        "uuid": "b9842302-8548-490f-90c0-faaf2f6f3db7"
       }
     ],
     [
-      {
-        "description": "Pad 4 [5V_COMP] of U121 on B.Cu",
-        "pos": {
-          "x": 56.84,
-          "y": 28.43
-        },
-        "uuid": "b9842302-8548-490f-90c0-faaf2f6f3db7"
-      },
-      {
-        "description": "Pad 1 [5V_COMP] of R124 on F.Cu",
-        "pos": {
-          "x": 49.375,
-          "y": 26.0
-        },
-        "uuid": "90bbabe7-2139-42fe-80fe-e9238b26fff7"
-      }
-    ],
-    [
-      {
-        "description": "Pad 1 [5V_SS] of C137 on F.Cu",
-        "pos": {
-          "x": 41.925,
-          "y": 61.3
-        },
-        "uuid": "ac463c98-b37e-4ad2-9de2-a65aca03f57e"
-      },
-      {
-        "description": "Pad 2 [5V_SS] of R137 on B.Cu",
-        "pos": {
-          "x": 52.625,
-          "y": 39.6
-        },
-        "uuid": "0947986a-9752-48da-beaa-79f06606adf7"
-      }
-    ],
-    [
-      {
-        "description": "Track [5V_SS] on F.Cu, length 3.4927 mm",
-        "pos": {
-          "x": 49.3625,
-          "y": 33.85
-        },
-        "uuid": "46cfad33-2019-4ad0-92a8-a8d58793cb9b"
-      },
       {
         "description": "Pad 3 [5V_SS] of U121 on B.Cu",
         "pos": {
@@ -146,6 +102,14 @@
           "y": 27.93
         },
         "uuid": "44f48097-02c8-4a3c-b79e-a697f7edd0e8"
+      },
+      {
+        "description": "Track [5V_SS] on F.Cu, length 3.4927 mm",
+        "pos": {
+          "x": 49.3625,
+          "y": 33.85
+        },
+        "uuid": "46cfad33-2019-4ad0-92a8-a8d58793cb9b"
       }
     ],
     [
@@ -219,24 +183,6 @@
         },
         "uuid": "39b71beb-6a92-4fc1-91e2-54999aced2bb"
       }
-    ],
-    [
-      {
-        "description": "Pad 7 [5V_SYNC_OUT] of U121 on B.Cu",
-        "pos": {
-          "x": 56.84,
-          "y": 29.93
-        },
-        "uuid": "0586903a-b779-4245-a5b9-9ac1f1644c30"
-      },
-      {
-        "description": "Pad 1 [5V_SYNC_OUT] of R184 on B.Cu",
-        "pos": {
-          "x": 71.75,
-          "y": 21.175
-        },
-        "uuid": "14082de5-705b-4aaf-9f3b-61cb46a3ea99"
-      }
     ]
   ],
   "other_DRC": 0,
@@ -251,22 +197,24 @@
     3
   ],
   "mesh": {
+    "hot_width_fraction": 0.9,
+    "hot_plating_mm": 0.02,
     "pitch_mm": 0.5,
     "source": "R131.2",
     "verified_pad_contacts": 302,
-    "via_and_through_pad_count": 296,
-    "unknowns": 252592,
-    "triangles": 398990,
+    "via_and_through_pad_count": 303,
+    "unknowns": 253580,
+    "triangles": 400901,
     "checks": [
       {
         "corner": "nominal",
-        "max_KCL_error_A": 4.773156092596764e-09,
-        "max_reciprocity_error_ohm": 4.649058915617843e-16
+        "max_KCL_error_A": 4.815703391614079e-09,
+        "max_reciprocity_error_ohm": 3.2612801348363973e-16
       },
       {
         "corner": "hot",
-        "max_KCL_error_A": 4.7939412439745865e-09,
-        "max_reciprocity_error_ohm": 2.1510571102112408e-16
+        "max_KCL_error_A": 4.758144100946993e-09,
+        "max_reciprocity_error_ohm": 5.551115123125783e-16
       }
     ]
   },

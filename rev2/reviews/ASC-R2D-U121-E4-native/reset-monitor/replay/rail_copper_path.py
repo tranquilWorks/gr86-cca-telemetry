@@ -11,7 +11,8 @@ from shapely import Point,LineString,STRtree
 from shapely.ops import nearest_points
 from grid_route import area
 
-def components(data,net):
+def components(data,net,hot_width_fraction=.90,hot_plating_mm=.020):
+    if not (0 < hot_width_fraction <= 1 and hot_plating_mm > 0):raise ValueError("invalid hot copper dimensions")
     objs=[];sources=collections.defaultdict(list);surface=[[] for _ in range(4)]
     for n,ls,k,r,raw,u in data['metal']:
         if n!=net:continue
@@ -45,7 +46,7 @@ def components(data,net):
         for lo,hi in zip(ss,ss[1:]):
             length=hi-lo
             r20=.01724*length/(1000*width*t)
-            rhot=.01724*(1+.00393*105)*length/(1000*.90*width*tmin)
+            rhot=.01724*(1+.00393*105)*length/(1000*hot_width_fraction*width*tmin)
             edges.append(((i,lo),(i,hi),r20,rhot,length,('F.Cu','In1.Cu','In2.Cu','B.Cu')[layer],u))
     holes={tuple(pt):(2*r,pth) for n,pt,r,pth in data['holes'] if n==net}
     for uid,ids in sources.items():
@@ -59,7 +60,7 @@ def components(data,net):
         for i,j in zip(ids,ids[1:]):
             dl=z[objs[j][1]]-z[objs[i][1]]
             r=.01724*dl/(1000*math.pi*diam*plating)
-            edges.append(((i,0.),(j,0.),r,r*(1+.00393*105)*1.67/1.6,dl,'barrel',uid))
+            edges.append(((i,0.),(j,0.),r,r*(1+.00393*105)*1.67/1.6*plating/hot_plating_mm,dl,'barrel',uid))
     graph=collections.defaultdict(list)
     for k,(s,t,*_) in enumerate(edges):
         graph[s].append((t,k));graph[t].append((s,k))

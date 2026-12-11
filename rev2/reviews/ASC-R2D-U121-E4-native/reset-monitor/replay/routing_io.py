@@ -49,7 +49,7 @@ def apply(a):
         net=b.FindNet(n);assert net is not None
         for layer,end,start,w in items:
             if layer==-1:
-                t=p.PCB_VIA(b);t.SetViaType(p.VIATYPE_THROUGH);t.SetPosition(point(*start));t.SetWidth(600000);t.SetDrill(300000)
+                t=p.PCB_VIA(b);t.SetViaType(p.VIATYPE_THROUGH);t.SetPosition(point(*start));t.SetWidth(round(w*1e6));t.SetDrill({600000:300000,500000:200000,450000:200000}[round(w*1e6)])
             else:
                 if end==start:continue
                 t=p.PCB_TRACK(b);t.SetStart(point(*start));t.SetEnd(point(*end));t.SetLayer(LAYERS[layer]);t.SetWidth(round(w*1e6))

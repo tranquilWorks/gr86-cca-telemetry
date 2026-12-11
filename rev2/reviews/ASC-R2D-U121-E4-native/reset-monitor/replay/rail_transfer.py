@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 from rail_copper_path import components
 
-def solve(geometry, metadata, net, supply):
-    objects, edges, _ = components(geometry, net)
+def solve(geometry, metadata, net, supply, hot_width_fraction=.90, hot_plating_mm=.020):
+    objects, edges, _ = components(geometry, net, hot_width_fraction, hot_plating_mm)
     parent = {}
     def root(x):
         parent.setdefault(x,x)

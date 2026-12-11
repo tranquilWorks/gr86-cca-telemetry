@@ -9,7 +9,9 @@ from shapely import LineString, Point, box, intersects_xy, union_all
 from grid_route import area
 from island_route import endpoints
 
-def solve(d,link,pitch,width,margin,library,terminal_faces=None):
+def solve(d,link,pitch,width,margin,library,terminal_faces=None,via_land=.60,via_hole=.30):
+    if via_hole<=0 or via_land<via_hole+.20:raise ValueError('invalid via annulus')
+    vr=via_land/2;hr=via_hole/2
     net,a,b=link
     rect=box(min(a[0],b[0])-margin,min(a[1],b[1])-margin,max(a[0],b[0])+margin,max(a[1],b[1])+margin)
     x,y,X,Y=rect.bounds;xs=np.arange(x,X+pitch,pitch);ys=np.arange(y,Y+pitch,pitch)
@@ -20,15 +22,15 @@ def solve(d,link,pitch,width,margin,library,terminal_faces=None):
         sh=area(raw) if k=='pad' else Point(raw[0]).buffer(r) if k=='via' else LineString(raw).buffer(r)
         if not sh.intersects(rect.buffer(1)):continue
         if n==net:
-            if k=='pad':drill.append(sh.buffer(.345))
-            if k=='via':drill.append(sh.buffer(.305))
+            if k=='pad' and uid not in d.get('allow_capped_vias_on',()):drill.append(sh.buffer(vr+.045))
+            if k=='via':drill.append(sh.buffer(vr+.005))
             for i,group in enumerate(ids):
                 if uid in group:
                     if net=='5V_SW' and (k=='line' and r<.22 or k=='pad' and uid in ('c6ee7ee3-b6c5-40d2-9c2c-16011e6038e2','42c4396b-b415-4534-973e-29439a203601')):continue
                     for layer in ls:surfaces[i][layer].append(sh.buffer(-min(.06,r*.3 if k!='pad' else .06)))
         else:
             sep=max(.15,clear.get(n,0),clear.get(net,0),r if k=='pad' else 0)+.004
-            dr=sh.buffer(.30+sep)
+            dr=sh.buffer(vr+sep)
             for layer in ls:material[layer].append(sh.buffer(width/2+sep))
             drill.append(dr)
     if terminal_faces is not None:
@@ -39,14 +41,14 @@ def solve(d,link,pitch,width,margin,library,terminal_faces=None):
     for n,pt,r,pth in d['holes']:
         sh=Point(pt)
         if not rect.buffer(1).covers(sh):continue
-        drill.append(sh.buffer(r+.15+(.30 if pth else .25)+.008))
+        drill.append(sh.buffer(r+hr+(.30 if pth else .25)+.008))
         if n!=net:
             for v in material:v.append(sh.buffer(r+width/2+(.30 if pth else .25)+.004))
     for ls,nt,nv,polys in d['rules']:
         sh=area(polys)
         if nt:
             for layer in ls:material[layer].append(sh.buffer(width/2+.004))
-        if nt or nv:drill.append(sh.buffer(.305))
+        if nt or nv:drill.append(sh.buffer(vr+.005))
     board=area(d['outline']).buffer(-.55-width/2)
     allowed=intersects_xy(board,xx,yy)
     zones=[union_all(v) for v in material]
@@ -70,7 +72,7 @@ def solve(d,link,pitch,width,margin,library,terminal_faces=None):
     while i<len(nodes)-1:
         l,p=nodes[i];j=i+1
         if nodes[j][0]!=l:
-            out.append([-1,p,p,.6]);i+=1;continue
+            out.append([-1,p,p,via_land]);i+=1;continue
         while j+1<len(nodes) and nodes[j+1][0]==l:j+=1
         while j>i+1 and zones[l].intersects(LineString([p,nodes[j][1]])):j-=1
         if zones[l].intersects(LineString([p,nodes[j][1]])):return []
