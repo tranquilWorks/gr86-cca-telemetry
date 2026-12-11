@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** The latest E4.20 board has three open connections: bootstrap, clock sync and the negative shunt-sense lead. The timing resistor and current amplifier now connect. KiCad verified all 467 schematic components and 302 ground pads. Both copper constructions passed 120 shared-load, 36 receiver and 768 sensor simulations apiece. The thinner construction reached 4.809 V at the remote sensor with the full loom allowance. High-line gate overlap, cold-start confirmation and lot allocation remain open. The review includes the exact pad drills that need filling and capping.
+**Hold both 25-board orders.** All three remaining connections are routed. KiCad reopened the E4.21 archive with zero DRC, ERC or schematic-parity findings and all 302 ground pads connected. Cutting the bootstrap, clock sync and negative sense traces one at a time reproduced each open. The 8 V and 16 V fine-step startup simulations passed. The previous board exceeded 5.100 V in 144 hot, thin-copper startup cases. The full sweep on E4.21 and gate heating remain under investigation.
 
-[Editable board, schematics and results](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-inputs/README.md) · [MOSFET loss](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/README.md) · [Open items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+[Routed board, schematics and fault controls](reviews/ASC-R2D-U121-E4-native/reset-monitor/routed-board/README.md) · [Gate fixes tested](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/low-side/README.md) · [Review before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

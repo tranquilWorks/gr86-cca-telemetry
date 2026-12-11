@@ -13,6 +13,7 @@ def test(oldxml,xml,contract,cad,out,rating_corrections=None):
     untouched={r for r,c in old.items() if c.find('sheetpath').get('names')!='/Power_5V/'}
     if untouched!={r for r,c in changed.items() if c.find('sheetpath').get('names')!='/Power_5V/'}:raise ValueError('Outside-sheet reference change')
     corrected=set()
+    replaced=set()
     if rating_corrections:
         from cap_ratings import MPN,OLD,NEW
         report=json.loads(rating_corrections.read_text())
@@ -22,6 +23,14 @@ def test(oldxml,xml,contract,cad,out,rating_corrections=None):
                 if ref in corrected:raise ValueError('duplicate rating correction '+ref)
                 item=changed[ref]
                 if item.find('sheetpath').get('names')!='/'+Path(sheet).stem+'/':raise ValueError('rating correction sheet '+ref)
+                if ref=='C124' and expected[ref]['mpn']=='GCM155R71H104KE02D':
+                    if (parts[ref][:2]!=(NEW,'GCM155R71H104KE02D')
+                            or item.findtext('footprint')!='RevB:C_0402_1005Metric'
+                            or item.findtext('fields/field[@name="SupplierMPN"]')!=parts[ref][1]
+                            or item.findtext('fields/field[@name="LCSC"]')!='C85858'):
+                        raise ValueError('bootstrap capacitor substitution '+ref)
+                    replaced.add(ref)
+                    continue
                 if parts[ref][:2]!=(NEW,MPN) or item.findtext('fields/field[@name="SupplierMPN"]')!=MPN:raise ValueError('rating identity '+ref)
                 if ref in untouched and orig[ref]!=(OLD,MPN,parts[ref][2]):raise ValueError('outside rating or pin change '+ref)
                 corrected.add(ref)
@@ -76,7 +85,7 @@ def test(oldxml,xml,contract,cad,out,rating_corrections=None):
         try:verify(mutated,expected)
         except ValueError as e:regressions[ref]=str(e)
         else:raise ValueError('mutation accepted '+ref)
-    (out/'native-check.json').write_text(json.dumps(dict(outside_power_sheet_verified=len(untouched),power_sheet_references_verified=len(power),rejected_mutations=regressions,verified_printed_rating_corrections=sorted(corrected)),indent=2)+'\n')
+    (out/'native-check.json').write_text(json.dumps(dict(outside_power_sheet_verified=len(untouched),power_sheet_references_verified=len(power),rejected_mutations=regressions,verified_printed_rating_corrections=sorted(corrected),replaced_rating_correction_parts=sorted(replaced)),indent=2)+'\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

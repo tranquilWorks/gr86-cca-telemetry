@@ -20,7 +20,11 @@ def make(work,out):
             ('E4.18-12ns',work/'balanced-cold/reference',work/'balanced-cold/reference-captures'),
             ('E4.18-6ns',work/'balanced-cold/reference-fine',work/'balanced-cold/fine-captures'),
             ('E4.19-12ns',work/'ss-internal/47-30.1/runs',work/'ss-internal/47-30.1/captures'),
-            ('E4.19-6ns',work/'ss-internal/47-30.1/fine',work/'ss-internal/47-30.1/fine-captures')]:
+            ('E4.19-6ns',work/'ss-internal/47-30.1/fine',work/'ss-internal/47-30.1/fine-captures'),
+            ('E4.19-8ns',work/'ss-internal/47-30.1/eight-ns',work/'ss-internal/47-30.1/eight-ns-captures')]:
+            if name=='E4.19-6ns' and row=='130' and (work/'ss-internal/47-30.1/fine-retry-captures'/row/'accepted-summary.json').is_file():
+                folder=work/'ss-internal/47-30.1/fine-retry'
+                cap=work/'ss-internal/47-30.1/fine-retry-captures'
             folder=folder/row;cap=cap/row
             if not (cap/'accepted-summary.json').exists():continue
             stats=json.loads((cap/'accepted-summary.json').read_text())
@@ -30,6 +34,10 @@ def make(work,out):
                 if f.is_file():archive.append((row+'/'+name+'/'+f.name,f))
             for fn in ('cold.cir','solver.log','solve.json'):archive.append((row+'/'+name+'/'+fn,folder/fn))
             cases.append(dict(row=row,version=name,**stats))
+    interrupted=work/'ss-internal/47-30.1/fine/130'
+    if interrupted.exists() and not (interrupted/'solve.json').exists():
+        for filename in ('cold.cir','solver.log'):
+            archive.append(('130/E4.19-6ns-first-attempt/'+filename,interrupted/filename))
     model=work/'ss-internal/47-30.1/runs/14/controller.lib';assert all(v['macro_sha256']==digest(model) for v in cases);archive.append(('controller.lib',model))
     for row in ('14','130'):
         a=(work/'balanced-cold/reference'/row/'cold.cir').read_text().splitlines()
@@ -57,14 +65,14 @@ def make(work,out):
         for ms in (5.5,6,6.5,7,7.5,8):can.drawCentredString(x(ms),y-12,f'{ms:g} ms')
         can.setDash(3,2);can.line(x(6),y,x(6),y+h);can.setDash()
         can.saveState();clip=can.beginPath();clip.rect(left,y,width,h);can.clipPath(clip,stroke=0)
-        for name,color in [('E4.18-6ns',(.72,.29,.13)),('E4.19-12ns',(.04,.32,.57))]:
+        for name,color in [('E4.18-6ns',(.72,.29,.13)),('E4.19-6ns',(.04,.32,.57))]:
             if (row,name) not in bands:continue
             points=[(x((a+b)/2),v(avg)) for a,b,avg,*_ in bands[row,name] if b>=5.5]
             path=can.beginPath();path.moveTo(*points[0])
             for pt in points[1:]:path.lineTo(*pt)
             can.setStrokeColorRGB(*color);can.setLineWidth(1.8);can.drawPath(path)
         can.restoreState()
-    can.setFillColorRGB(.16,.17,.19);can.setFont('Helvetica',9);can.drawString(54,46,'Orange shows E4.18 (6 ns). Blue shows completed E4.19 runs (12 ns). Lines show 10 us means.')
+    can.setFillColorRGB(.16,.17,.19);can.setFont('Helvetica',9);can.drawString(54,46,'Orange shows E4.18 (6 ns). Blue shows E4.19 (6 ns). Lines show 10 us means.')
     can.drawString(54,31,'Shading shows the allowed voltage. The companion CSV gives extrema from every accepted step.');can.save()
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('work',type=Path);p.add_argument('output',type=Path);a=p.parse_args();make(a.work,a.output)

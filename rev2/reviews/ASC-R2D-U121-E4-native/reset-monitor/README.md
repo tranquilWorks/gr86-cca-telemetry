@@ -1,6 +1,6 @@
 # E4.11 main 5 V regulator
 
-**Current CAD and measurements.** E4.20 has three open connections. The timing resistor, current-amplifier output, input capacitors, enable, feedback, compensation and soft start now connect. [Editable board and test evidence](compact-inputs/README.md)
+**Current CAD.** E4.21 closes the last three connections. The reopened four-layer board passed DRC, ERC and schematic parity with all 302 ground pads connected. [Routed project and fault controls](routed-board/README.md)
 
 **Hold both 25-board orders.** E4.11 addresses the missed 6 ms startup target and the repeated brownout restart. It replaces the earlier enable-bias capacitors with a TPS389001-Q1 reset supervisor. A second comparator cuts enable independently on a fast input drop. The board in this directory is an engineering layout. [Open checks and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Power schematic](evidence/power-schematic.pdf) · [Previous trial and failures](../fast-cutoff/README.md)
 

@@ -30,4 +30,4 @@ All 4,768 issued averaged cases passed and all 16 negative controls failed as ex
 
 ## Retest after removing the pull-up
 
-Both discharged switching cases met the numerical acceptance limits in the 12 ns runs. The 8 V minimum improved from 4.684686 to 4.913476 V. With both output branches routed, the separate copper model passes the initial 12 TP122 checks. Reopening C131 reproduces undervoltage. [Matched before-and-after waveforms, timing and replay](discharged/README.md) · [Output copper and branch-open controls](fitted-checks/power-distribution.md)
+The 8 V and 16 V discharged starts passed at 12 ns and 6 ns. A separate 16 V run also passed at 8 ns. The 8 V minimum improved from 4.684686 to 4.913476 V. With both output branches routed, the separate copper model passes the initial 12 TP122 checks. Reopening C131 reproduces undervoltage. [Matched before-and-after waveforms, timing and replay](discharged/README.md) · [Output copper and branch-open controls](fitted-checks/power-distribution.md)
