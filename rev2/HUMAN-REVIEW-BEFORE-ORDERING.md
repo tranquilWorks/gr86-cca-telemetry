@@ -1,6 +1,6 @@
 # Rev 2 order status
 
-**BASE-1 is the current minimum-function logger.** The wired display and its connector are optional. The editable base board has 306 factory placements, zero ERC/DRC findings and zero open connections. The ESP32-S3 base firmware builds and passes the recording, ASC and GJP host tests. The 25-unit estimate is $130.83 per logger before the bare PCB, enclosure, loom and remaining costs. The fitted E3 power stage still gives a 1.225 µs pulse during a brownout against a 1.000 µs limit. The alternate input filter is under test and is not fitted in this CAD. Hold fabrication and both production lots. [Base CAD and firmware](reviews/ASC-R2D-U121-E4-native/base-logger/README.md) · [Brownout measurements and proposed circuit](reviews/ASC-R2D-U121-E4-native/base-logger/power.md)
+**BASE-2 is ready for independent review and an instrumented first article.** The display-free H2 logger passed all 13,632 operating cases and all 2,048 brownout cases. The smallest modeled 5 V margin was 1.93 mV. Production still requires physical measurements and supplier acceptance. [Current engineering package](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/README.md) · [Human review and proposed fixes](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/HUMAN-REVIEW.md) · [35 physical checks](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/first-article.csv)
 
 ## Earlier E4.30 order review
 
@@ -20,3 +20,4 @@
 The PWR-E2 films, BOM and CPL identify the historical quote configuration. Match the hashes in that packet before accepting a DFM response. [Current supplier packet](reviews/ASC-R2D-power-eco/RFQ/README.md) · [Editable design and test evidence](reviews/ASC-R2D-power-eco/README.md)
 
 The earlier main regulator restarted in 96 of 128 worst-threshold starts at 8 V. PWR-E2 started once in all 2,048 cases. All 768 sensor load-step cases and all eight powered TI switching runs passed. All four sensor switching simulations from zero passed at a maximum 20 ns time step. They entered 4.90–5.10 V by 4.15 ms and held through the end of each 8 ms run. All four passed again at 5 ns, with settled voltage from 4.95638 to 5.07966 V. The assembled-board test also covers the downstream eFuse, loom and actual sensors. [Cold-start plots](reviews/ASC-R2D-power-eco/voltage-evidence.pdf) · [5 ns check](reviews/ASC-R2D-power-eco/vendor-cold.csv) · [8 V startup results](reviews/ASC-R2D-power-eco/uvlo.csv) · [Sensor load steps](reviews/ASC-R2D-power-eco/sensor.csv) · [Powered TI runs](reviews/ASC-R2D-power-eco/vendor-warm.csv)
+

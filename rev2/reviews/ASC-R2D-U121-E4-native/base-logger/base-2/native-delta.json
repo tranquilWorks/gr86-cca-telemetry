@@ -1,0 +1,78 @@
+{
+  "changed_parts": [
+    "C126",
+    "C127",
+    "C128",
+    "C131",
+    "C132",
+    "R121",
+    "R122",
+    "R123",
+    "R124",
+    "R125",
+    "R126",
+    "R131",
+    "U121",
+    "U123"
+  ],
+  "pin_changes": [
+    {
+      "ref": "C131",
+      "pin": "2",
+      "old": "GND",
+      "new": "C131_RETURN"
+    },
+    {
+      "ref": "R125",
+      "pin": "1",
+      "old": "5V_VIN",
+      "new": "5V_EN_REFERENCE"
+    },
+    {
+      "ref": "R131",
+      "pin": "1",
+      "old": null,
+      "new": "C131_RETURN"
+    },
+    {
+      "ref": "R131",
+      "pin": "2",
+      "old": null,
+      "new": "GND"
+    },
+    {
+      "ref": "U123",
+      "pin": "1",
+      "old": null,
+      "new": "5V_VIN"
+    },
+    {
+      "ref": "U123",
+      "pin": "2",
+      "old": null,
+      "new": "5V_EN_REFERENCE"
+    },
+    {
+      "ref": "U123",
+      "pin": "3",
+      "old": null,
+      "new": "5V_EN_REFERENCE"
+    }
+  ],
+  "factory_count": 308,
+  "top": 122,
+  "bottom": 186,
+  "owner": [
+    "U401"
+  ],
+  "injected_errors": {
+    "legacy_controller": "Unsupported or mismatched fitted value, MPN, footprint or pins: U121",
+    "incorrect_damper": "Unsupported or mismatched fitted value, MPN, footprint or pins: R131",
+    "incorrect_cap": "Unsupported or mismatched fitted value, MPN, footprint or pins: C127",
+    "incorrect_timing": "Unsupported or mismatched fitted value, MPN, footprint or pins: R121",
+    "incorrect_winding": "Unsupported or mismatched fitted value, MPN, footprint or pins: L121",
+    "swapped_enable_pin": "Unsupported or mismatched fitted value, MPN, footprint or pins: U121",
+    "wrong_enable_reference": "Unsupported or mismatched fitted value, MPN, footprint or pins: U123",
+    "bridged_reference_pins": "Unsupported or mismatched fitted value, MPN, footprint or pins: U123"
+  }
+}

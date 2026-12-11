@@ -1,6 +1,8 @@
 # Rev 2 main 5 V regulator engineering review
 
-**The current minimum-function design is BASE-1.** It omits the wired display, keeps Hachi/GJP and standalone logging, and passes native ERC, DRC and schematic parity. Its 5 V brownout is reproducible. [Base KiCad project, firmware and unit cost](base-logger/README.md) · [Tested input-filter proposal](base-logger/power.md)
+**BASE-2 is ready for independent review and an instrumented first article.** The display-free H2 logger passed all 13,632 operating cases and all 2,048 brownout cases. The smallest modeled 5 V margin was 1.93 mV. Production still requires physical measurements and supplier acceptance. [Current review, CAD, factory package and evidence](base-logger/base-2/README.md)
+
+**Historical BASE-1.** It omits the wired display, keeps Hachi/GJP and standalone logging, and passes native ERC, DRC and schematic parity. Its 5 V brownout is reproducible. [Base KiCad project, firmware and unit cost](base-logger/README.md) · [Tested input-filter proposal](base-logger/power.md)
 
 **Hold E4.30.** Cold startup reached 71.18 V on the 60 V auxiliary switch. Both a snubber and a diode-clamp redesign failed at another operating point. The issued PCB has 26 open connections. At 25 units the best priced E4.30 subtotal is $189.76 per logger before the bare PCB and enclosure. The cheaper E3 circuit still fails at specific brownout phases. [Electrical tests and candidate fixes](product-cost/voltage-trials.md) · [Full-feature and optional-display pilot costs](product-cost/README.md)
 

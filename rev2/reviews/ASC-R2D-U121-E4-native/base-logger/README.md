@@ -1,6 +1,8 @@
 # GR86 Rev 2 base logger
 
-**BASE-1 is the editable, display-free engineering build for the GR86 H2 loom.** It keeps standalone SD recording, GPS, the pressure and motion inputs, listen-only ASC CAN, independent CAN2 with the optional GJP Gen2 3.3.4 decoder, and USB. The physical board is marked `GR86 R2D BASE-1`. Its fitted 5 V circuit still exceeds the programmed pulse limit during a brownout. Keep fabrication on hold. [Editable KiCad project](base-logger-KiCad.zip) · [Power test results](power.md)
+**BASE-2 is ready for independent review and an instrumented first article.** The display-free H2 logger passed all 13,632 operating cases and all 2,048 brownout cases. The smallest modeled 5 V margin was 1.93 mV. Production still requires physical measurements and supplier acceptance. [Current review, CAD, factory package and evidence](base-2/README.md)
+
+**BASE-1 is the earlier display-free engineering build for the GR86 H2 loom.** It keeps standalone SD recording, GPS, the pressure and motion inputs, listen-only ASC CAN, independent CAN2 with the optional GJP Gen2 3.3.4 decoder, and USB. The physical board is marked `GR86 R2D BASE-1`. Its fitted 5 V circuit still exceeds the programmed pulse limit during a brownout. Keep fabrication on hold. [Editable KiCad project](base-logger-KiCad.zip) · [Power test results](power.md)
 
 ## What changed on the board
 

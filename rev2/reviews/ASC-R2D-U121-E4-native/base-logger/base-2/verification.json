@@ -1,0 +1,291 @@
+{
+  "board": "GR86 R2D BASE-2",
+  "native_pcb_sha256": "d5ccec2dcd54dbdaa21404c656389904172dddd133b3a161637193b46ca5fb2f",
+  "xml_sha256": "81a384deabcb3d3dcaf71abca9179bcac175cd0966597384f17d0ba1925264c9",
+  "scope": "Offline engineering verification. Physical correlation and supplier release pending.",
+  "operating": {
+    "passed": 13632,
+    "forced_fault_controls_rejected": 32,
+    "minimum_V": 4.90297288943,
+    "maximum_V": 5.09397706226,
+    "cold_peak_V": 5.07852350671,
+    "max_settled_Hz": 995850.622407,
+    "maximum_peak_A": 2.0704179186,
+    "minimum_shunt_mA": 0.35524217725400004,
+    "shortest_programmed_ns": 490.967872453,
+    "longest_programmed_ns": 1345.9017894
+  },
+  "switching_details": {
+    "legacy_1us_exceedances": 6688,
+    "shortest_regulated_period_ns": 640.0,
+    "minimum_off_slack_ns": 0.023378631501,
+    "largest_loaded_rms_A": 1.23052270148,
+    "peak_current_case": {
+      "suite": "main",
+      "line": "107",
+      "corner": "fast",
+      "whole_peak_A": "2.0704179186"
+    }
+  },
+  "brownout": {
+    "cases": 2048,
+    "standard": 1536,
+    "dense": 512,
+    "outcomes": {
+      "shutdown": 1856,
+      "regulated": 192
+    },
+    "max_programmed_ns": 1657.18876202,
+    "restart_peak_V": 5.06435009813,
+    "minimum_cycle_CCM_ripple_mV": 13.7757533003,
+    "minimum_live_VIN_V": 7.86649344817,
+    "minimum_ripple_case": {
+      "uvlo_line": "2033",
+      "start_V": "8",
+      "floor_V": "7.9",
+      "ramp_ms": "0",
+      "load_A": "0.99",
+      "corner": "fast",
+      "min_cycle_ripple_mV": "13.7757533003"
+    }
+  },
+  "low_line_retest": {
+    "passed": 16,
+    "lowest_regulated_CCM_ripple_mV": 12.4674872967
+  },
+  "low_line_sweep": {
+    "passed": 86,
+    "source_step_mV": 25,
+    "lowest_regulated_CCM_ripple_mV": 12.4674872967
+  },
+  "fine_brownout": {
+    "passed": 12,
+    "dt_ns": 0.625,
+    "minimum_live_VIN_V": 7.86721792014,
+    "minimum_CCM_mV": 13.8369560165
+  },
+  "static_enable": {
+    "rising": {
+      "minimum_V": 7.690091419748094,
+      "maximum_V": 7.973741917254057
+    },
+    "falling": {
+      "minimum_V": 7.501430036439604,
+      "maximum_V": 7.765931155252317
+    }
+  },
+  "fine": {
+    "passed": 153,
+    "minimum_V": 4.90428061166,
+    "maximum_V": 5.09619532236,
+    "max_settled_Hz": 927537.393229
+  },
+  "high_line": {
+    "passed": 512,
+    "minimum_V": 4.91859159224,
+    "maximum_V": 5.089161453,
+    "max_settled_Hz": 889382.99055
+  },
+  "crossed": {
+    "passed": 102,
+    "minimum_V": 4.90463079431,
+    "maximum_V": 5.09438420337,
+    "max_settled_Hz": 928768.55598
+  },
+  "silicon": {
+    "passed": 252,
+    "minimum_V": 4.90327795087,
+    "maximum_V": 5.09557324921,
+    "max_settled_Hz": 927537.393229
+  },
+  "branch_outside_issued_range": {
+    "rows": 116,
+    "failures": 1,
+    "minimum_V": 4.89966772859,
+    "maximum_V": 5.09201632198
+  },
+  "branch": {
+    "passed": 145,
+    "minimum_V": 4.90556530724,
+    "maximum_V": 5.09115923513,
+    "max_settled_Hz": 928379.804484
+  },
+  "wake": {
+    "passed": 105,
+    "minimum_V": 4.90561825228,
+    "maximum_V": 5.09115923513,
+    "max_settled_Hz": 927537.393229
+  },
+  "load_release_phase": {
+    "passed": 192,
+    "minimum_V": 5.02036327356,
+    "maximum_V": 5.09806573112,
+    "max_settled_Hz": 581136.485039
+  },
+  "forced_CCM": {
+    "total": 1090,
+    "above_cutoff": 625,
+    "test_floor_V": 6.9,
+    "minimum_mV": 12.14794,
+    "minimum_at_12_through_16_V_mV": 34.22174,
+    "below_floor_diagnostic_rows": 465,
+    "lowest_subthreshold_diagnostic_mV": 5.191912,
+    "minimum_case": {
+      "VIN_V": "6.9",
+      "forced_Vout_V": "5.1",
+      "switch_loss_V": "1.2",
+      "diode_V": "0",
+      "timing_scale": "0.85",
+      "RON_ohm": "23104.3",
+      "divider_sign": "1",
+      "RA_sign": "1",
+      "CA_sign": "1",
+      "CB_sign": "-1",
+      "steps_per_period": "240",
+      "FB_pp_mV": "12.14794",
+      "mode": "prescribed CCM"
+    },
+    "maximum_mV": 70.41901,
+    "operating_8V_minimum_mV": 20.25312
+  },
+  "damping_resistor": {
+    "rows": 69,
+    "peak_W": 0.0888097961363348,
+    "maximum_average_W": 0.013007760300598421,
+    "maximum_rms_A": 0.621838065403
+  },
+  "limiting_operating_headroom_mV": 1.93427,
+  "electrical_test_nets": 274,
+  "numbered_physical_pads": 1127,
+  "plated_barrels": 782,
+  "fabrication": {
+    "drills": {
+      "NPTH_hits": 21,
+      "PTH_hits": 778,
+      "PTH_slots": 4
+    },
+    "width_mm": 120.8,
+    "height_mm": 99.0,
+    "mechanical_envelopes": [
+      "C131",
+      "C507",
+      "D121",
+      "L121",
+      "L151",
+      "U122"
+    ]
+  },
+  "sensor_rail": {
+    "cases": 768,
+    "passed": 768,
+    "min_V": 4.907705,
+    "max_V": 5.09161,
+    "min_phase_margin_deg": 31.976
+  },
+  "downstream_3V3": {
+    "passed": 72,
+    "minimum_V": 3.132242,
+    "maximum_V": 3.451221,
+    "maximum_normal_reset_low_s": 0.0
+  },
+  "input_protection": {
+    "recovered": 12,
+    "max_feed_V": 20.3904
+  },
+  "pressure_0p24ohm_bound_psi": 2.965101373102897,
+  "firmware_identical_images": 4,
+  "factory_components": 308,
+  "firmware_host_tests": {
+    "protocol": 30,
+    "integrated": 43,
+    "ADC_and_oil": 40
+  },
+  "previous_tolerance_failures": [
+    {
+      "timing_line": "231",
+      "corner": "fast",
+      "total_branch_ohm": "0.08",
+      "peak_limit_A": "",
+      "valley_limit_A": "",
+      "dt_ns": "1.25",
+      "previous_max_V": 5.10110117747,
+      "revised_max_V": 5.08586085957
+    },
+    {
+      "timing_line": "231",
+      "corner": "fast",
+      "total_branch_ohm": "0.1",
+      "peak_limit_A": "",
+      "valley_limit_A": "",
+      "dt_ns": "1.25",
+      "previous_max_V": 5.10096529671,
+      "revised_max_V": 5.07787011294
+    },
+    {
+      "timing_line": "230",
+      "corner": "room",
+      "total_branch_ohm": "",
+      "peak_limit_A": "1.5",
+      "valley_limit_A": "1.2",
+      "dt_ns": "1.25",
+      "previous_max_V": 5.10065694804,
+      "revised_max_V": 5.07907620766
+    },
+    {
+      "timing_line": "254",
+      "corner": "hot",
+      "total_branch_ohm": "",
+      "peak_limit_A": "1.5",
+      "valley_limit_A": "1.2",
+      "dt_ns": "1.25",
+      "previous_max_V": 5.10054785785,
+      "revised_max_V": 5.0848059109
+    }
+  ],
+  "previous_frequency_failure": {
+    "passed": 4,
+    "previous_worst_Hz": 1133746.67848,
+    "revised_worst_Hz": 677082.06177
+  },
+  "branch_geometry": {
+    "single_traced_positive_mohm_at_100C": 26.482,
+    "ground_mesh_mohm_at_100C": 6.3685334640822635,
+    "return_land_mohm_at_100C": 2.49,
+    "nominal_damper_mohm": 33,
+    "estimated_total_before_capacitor_and_joints_mohm": 68.34053346408226
+  },
+  "series_reference": {
+    "minimum_CCM_ripple_mV": 12.3266499365,
+    "hot_reference_route_drop_at_maximum_feed_mV": 0.17772668785246304,
+    "part": "LM4050AEM3-5.0/NOPB",
+    "passed": 1536,
+    "refined": 14,
+    "minimum_trip_current_uA": 239.9394944981614,
+    "static_accuracy_mV": 45,
+    "outcomes": {
+      "shutdown": 570,
+      "regulated": 966
+    },
+    "refined_outcomes": {
+      "shutdown": 8,
+      "regulated": 6
+    }
+  },
+  "all_window_headroom": {
+    "margin_mV": 1.934268879999479,
+    "test": "phase.csv",
+    "metric": "max_V",
+    "suite": "timing",
+    "line": "238",
+    "corner": "hot",
+    "case": {
+      "timing_line": "238",
+      "peak_limit_A": "1.75",
+      "valley_limit_A": "1.4",
+      "shift_ns": "2800",
+      "dt_ns": "0.625"
+    },
+    "value_V": 5.09806573112
+  },
+  "offline_result": "PASS"
+}
