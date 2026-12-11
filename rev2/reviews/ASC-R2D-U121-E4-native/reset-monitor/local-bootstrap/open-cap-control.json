@@ -1,0 +1,94 @@
+{
+  "original_opens": 5,
+  "mutated_opens": 7,
+  "removed": [
+    [
+      "5V_SW",
+      "line",
+      "06b92bac-51f9-44d2-9015-8bf056150aa2"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "0b9890a7-ad09-4b1e-8be0-a040d1856bfc"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "0d5d861b-4095-432b-87bf-ce7c62fa51a1"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "1aec0f7f-0be6-4b4a-8082-6cda0cdb522a"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "1e8b0881-f224-4d79-a1f7-04f8ddd0128f"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "24d7f078-f422-42ae-88c2-f4f7287f7e06"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "2eb9957f-b71f-4ab4-86d1-b372ec97a59e"
+    ],
+    [
+      "5V_SW",
+      "line",
+      "b74e1e2c-937e-4d87-b864-f3015b83f89b"
+    ]
+  ],
+  "new_switch_opens": [
+    {
+      "description": "Missing connection between items",
+      "items": [
+        {
+          "description": "Pad 2 [5V_SW] of C186 on B.Cu",
+          "pos": {
+            "x": 52.2,
+            "y": 26.82
+          },
+          "uuid": "ec7d01bc-3468-42a2-a5b3-2e269151b3ea"
+        },
+        {
+          "description": "Track [5V_SW] on B.Cu, length 0.7447 mm",
+          "pos": {
+            "x": 51.325,
+            "y": 26.005
+          },
+          "uuid": "b9c6b032-edaa-4042-a2c8-10e4718a7e07"
+        }
+      ],
+      "severity": "error",
+      "type": "unconnected_items"
+    },
+    {
+      "description": "Missing connection between items",
+      "items": [
+        {
+          "description": "Pad 19 [5V_SW] of U121 on B.Cu",
+          "pos": {
+            "x": 53.54,
+            "y": 27.43
+          },
+          "uuid": "c6ee7ee3-b6c5-40d2-9c2c-16011e6038e2"
+        },
+        {
+          "description": "Track [5V_SW] on In1.Cu, length 4.4735 mm",
+          "pos": {
+            "x": 49.5,
+            "y": 28.95
+          },
+          "uuid": "55b755da-c835-42c9-9b10-f0a4a4cd59f7"
+        }
+      ],
+      "severity": "error",
+      "type": "unconnected_items"
+    }
+  ]
+}

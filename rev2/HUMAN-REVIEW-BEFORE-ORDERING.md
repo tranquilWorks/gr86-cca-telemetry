@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.24 passed all 4,768 modeled operating and timing cases on the hot, thinner copper. TP122 stayed between 4.907469 V in regulation and a 5.093181 V whole-run maximum. Regulated reference current stayed above 0.499 mA. All 16 fault controls failed as expected. [Voltage evidence and waveforms](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/full-hot-matrix/README.md)
+**Hold both 25-board orders.** E4.24 passed all 4,768 modeled operating and timing cases on hot, thinner copper. TP122 stayed within the 4.90–5.10 V regulation window. Its 16 fault controls failed as expected. [Full voltage sweep](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/full-hot-matrix/README.md)
 
-E4.25 connects the proposed gate network. The 47 Ω trial passed the pulse-width and rail checks in all 30 paired cases. With the modeled auxiliary supply and bootstrap wiring, the three detailed settled trials still dropped below the 7 V timing condition. Gate stress, startup and seven open PCB connections remain under review. [Editable board, tests and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-gate/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+E4.26 connects both ground islands and places a via-free 4.7 nF capacitor at the controller. All six populated switching cases kept the 5 V output in range. The gate supply still fell to 3.028 V against the 7 V timing condition. Five control connections and startup qualification remain open on the archived board. [Editable board and measured results](reviews/ASC-R2D-U121-E4-native/reset-monitor/local-bootstrap/README.md) · [Review before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

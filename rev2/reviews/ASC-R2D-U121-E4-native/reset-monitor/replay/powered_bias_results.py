@@ -20,7 +20,11 @@ def collect(root,out):
             overlap=np.maximum(0,np.minimum(get('@mupper[id]'),get('@mlower[id]')))
             vdiode='v(padgate,die_cathode)' if 'v(padgate,die_cathode)' in names else 'v(padgate,lo)'
             p=lambda z:np.trapezoid(z,times)/(b-a)
-            row.update(cycles=n,min_on_ns=min(x[2] for x in cy),max_on_ns=max(x[2] for x in cy),min_off_ns=min(x[3] for x in cy),Hz=n/(b-a),TP122_min_V=get('v(rail)').min(),TP122_max_V=get('v(rail)').max(),min_FB_mVpp=min(x[7] for x in cy),BST_min_V=get('v(bst,sw)').min(),BST_max_V=get('v(bst,sw)').max(),VCC_min_V=get('v(vcc)').min(),aux_min_V=get('v(auxreg)').min(),protected_bias_avg_A=p(get('i(vboostload)')),aux_output_avg_A=p(get('i(vconverter)')),winding_abs_peak_A=max(x[9] for x in cy),overlap_peak_A=overlap.max(),Q121_W=p(get('v(vin,sw)')*get('@mupper[id]')),Q122_W=p(get('v(sw,ls)')*get('@mlower[id]')),lower_pad_min_V=get('v(padgate,ls)').min(),lower_pad_max_V=get('v(padgate,ls)').max(),diode_peak_A=get('i(vsense_diode)').max(),diode_PIV_V=-get(vdiode).min())
+            row.update(cycles=n,min_on_ns=min(x[2] for x in cy),max_on_ns=max(x[2] for x in cy),min_off_ns=min(x[3] for x in cy),Hz=n/(b-a),TP122_min_V=get('v(rail)').min(),TP122_max_V=get('v(rail)').max(),min_FB_mVpp=min(x[7] for x in cy),BST_min_V=get('v(bst,sw)').min(),BST_max_V=get('v(bst,sw)').max(),VCC_min_V=get('v(vcc)').min(),winding_abs_peak_A=max(x[9] for x in cy),overlap_peak_A=overlap.max(),Q121_W=p(get('v(vin,sw)')*get('@mupper[id]')),Q122_W=p(get('v(sw,ls)')*get('@mlower[id]')),lower_pad_min_V=get('v(padgate,ls)').min(),lower_pad_max_V=get('v(padgate,ls)').max(),diode_peak_A=get('i(vsense_diode)').max(),diode_PIV_V=-get(vdiode).min())
+            if 'v(auxreg)' in names:
+                row.update(aux_min_V=get('v(auxreg)').min(),protected_bias_avg_A=p(get('i(vboostload)')),aux_output_avg_A=p(get('i(vconverter)')))
+            if 'v(highgatepad,sw)' in names:
+                row.update(upper_pad_min_V=get('v(highgatepad,sw)').min(),upper_pad_max_V=get('v(highgatepad,sw)').max())
             row['passes_regulated_timing_rail']=bool(row['min_on_ns']>50 and row['max_on_ns']<=1000 and row['min_off_ns']>=200 and row['Hz']<=1e6 and row['TP122_min_V']>=4.9 and row['TP122_max_V']<=5.1 and row['min_FB_mVpp']>=12 and row['winding_abs_peak_A']<3.7 and row['BST_min_V']>=7)
         rows.append(row)
     if not rows:raise ValueError('No completed or failed run')
