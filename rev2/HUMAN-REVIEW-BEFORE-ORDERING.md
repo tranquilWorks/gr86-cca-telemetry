@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** The revised gate supply held 4.935 V with 7.8 V input and 0.99 A load, and 4.971 V at 16 V input and 0.15 A load in precharged simulations. The discharged trials stopped before regulation. The current engineering PCB still uses the earlier drive circuit. [Voltage results, circuits and startup logs](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/README.md) · [Before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.27 now has an editable power schematic. It reopened with zero ERC findings. All 44 switched auxiliary-supply cases passed. The 7.8 V rail fix repeated at 4.935 V. At 16 V the expanded tests found a 6.874 V bootstrap dip and a 26 ns upper command. Cold startup and the E4.27 board remain under test. [Native schematic and test evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/README.md) · [Before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
-All five E4.26 PCB opens have been fixed and verified by individual fault controls. [Editable board and native checks](reviews/ASC-R2D-U121-E4-native/reset-monitor/routing-closure/README.md)
+All five E4.26B PCB opens were fixed and verified by individual fault controls. [Board and tests](reviews/ASC-R2D-U121-E4-native/reset-monitor/routing-closure/README.md)
 
 ## Earlier revisions
 

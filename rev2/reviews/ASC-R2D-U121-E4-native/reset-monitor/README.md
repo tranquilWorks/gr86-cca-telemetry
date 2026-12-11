@@ -1,6 +1,6 @@
 # E4.11 main 5 V regulator
 
-**Hold both orders.** The revised gate circuit held 4.935 V at 7.8 V input and 4.971 V at 16 V in two precharged simulations. Cold startup and qualification on the final PCB remain open. [Loaded results and startup records](floating-driver/README.md)
+**Hold both orders.** The fitted E4.27 schematic reopens with zero ERC findings. All 44 auxiliary power-stage cases passed. At 16 V, one gate-drive case dipped to 6.874 V bootstrap and a clock-loss trial produced a 26 ns pulse. Cold startup and final PCB qualification are still open. [Schematic and measured results](floating-driver/README.md)
 
 **Latest engineering PCB.** All five E4.26 open connections are fixed. The reopened archived board has zero DRC, ERC and schematic parity findings. Gate qualification still holds both orders. [Editable PCB and tested fault controls](routing-closure/README.md) · [Order review](HUMAN-REVIEW-BEFORE-ORDERING.md)
 

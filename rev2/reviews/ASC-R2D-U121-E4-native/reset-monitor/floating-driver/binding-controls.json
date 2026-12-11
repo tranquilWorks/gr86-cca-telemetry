@@ -1,0 +1,11 @@
+{
+  "U121.20": "U121 VIN/VCC",
+  "U132.4": "U132 pins ['5V_DRV_RES', '5V_SW', '5V_HI_CMD', 'GND', '5V_DRV_OUT'], expected ['5V_DRV_RES', '5V_SW', '5V_HI_CMD', '5V_SW', '5V_DRV_OUT']",
+  "D128.1": "D128 pins ['5V_HI_GATE', '5V_HI_GATE'], expected ['5V_HI_OFF', '5V_HI_GATE']",
+  "D130.2": "D130 pins ['5V_CTRL_DK', '5V_VCC'], expected ['5V_CTRL_DK', '5V_AUX_GATE']",
+  "C187.2": "C187 pins ['5V_DRV_RES', 'GND'], expected ['5V_DRV_RES', '5V_SW']",
+  "U133.4": "U133 pins ['5V_AUX_OK', 'GND', '5V_IREF25', '5V_HI_CMD', '5V_CLK3V3'], expected ['5V_AUX_OK', 'GND', '5V_IREF25', '5V_EN', '5V_CLK3V3']",
+  "D131.1": "D131 pins ['5V_SEPIC_RECT', '5V_SEPIC_RECT'], expected ['5V_SEPIC_DK', '5V_SEPIC_RECT']",
+  "R197.1": "R197 pins ['5V_SEPIC_SW', '5V_AUX_GATE'], expected ['5V_SEPIC_DK', '5V_AUX_GATE']",
+  "R191.value": "1.0 ohm propagated into the switch-level fixture"
+}
