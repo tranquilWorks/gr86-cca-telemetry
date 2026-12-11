@@ -1,0 +1,7 @@
+# Issued voltage sweep on the hot, thinner four-layer stack
+
+This sweep used the fully routed E4.22 PCB, with both input capacitors connected, 80% etched trace width, 18 µm via plating and half the current on each load branch. The regulator fixture assumes functional control connections. TP122 met its voltage screen in all 4,768 operating and timing cases on the uniform 0.25 µs export. All 16 hard-connected-bank controls failed the operating screen as expected. [All 4,784 rows](issued.csv.gz) · [Board hash and totals](summary.json)
+
+The minimum regulated TP122 voltage was 4.907477 V (timing row 10). The maximum across the whole waveform was 5.093180 V (main row 1459). Acceptance is 4.90–5.10 V. [Both limiting input decks, outputs and logs](limiting-decks.zip) · [Full sweep replay](../../replay/ground_issued.py)
+
+The two limiting rail cases were rerun using all accepted time steps. TP122 stayed within its limits, while U122 reverse current reached zero at unload on timing row 10. The uniform-export current screen missed that event. A separate branch-placement regression passed all 390 operating rows and detected all ten negative controls on the uniform export, including both placements of the 144 earlier overshoot cases. [Four fine-step extrema](accepted-extrema.csv) · [Raw-voltage summaries, decks and logs](accepted-extrema.zip) · [Branch splits](branch-splits.csv.gz) · [Reference-current correction](../../reference-capacitor/README.md)

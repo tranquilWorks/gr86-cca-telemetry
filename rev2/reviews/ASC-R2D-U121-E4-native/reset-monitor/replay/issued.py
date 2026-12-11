@@ -38,7 +38,7 @@ def fixture(parts,r):
     elem('Rloss',resistance(parts,n('switch_ohm')))
     elem('Rcomp',v('R124')*(1+.0225*n('RA_sign')))
     elem('Ccomp',v('C125')*{-1:.65,0:1,1:1.25}[n('CA_sign')])
-    elem('Chf',v('C126')*(1+.05*n('CB_sign')));elem('Cshunt',n('shunt_cap_nF')*1e-9)
+    elem('Chf',v('C126')*(1+.05*n('CB_sign')));elem('Cshunt',n('shunt_cap_nF')*1e-9*(v('C130')/1e-8))
     # The old catch-diode axis becomes a sweep of body-diode V_F at 1 A.
     sat=1/__import__('math').expm1((n('diode_V')-.04)/.03104)
     src=src.replace('D(Is=100p N=1.2 Rs=.04)',f'D(Is={sat} N=1.2 Rs=.04)')

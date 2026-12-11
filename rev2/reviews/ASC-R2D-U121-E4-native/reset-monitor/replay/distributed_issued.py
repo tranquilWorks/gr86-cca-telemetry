@@ -41,7 +41,7 @@ def solve_job(task,args):
             except subprocess.TimeoutExpired:continue
         log=(dest/(method+'.log')).read_bytes()
         if rc or b'Data Rows' not in log or re.search(rb'aborted|timestep too small|^Error:',log,re.I|re.M):continue
-        values=subprocess.run(['awk','-v',f'end={stop}','-v',f'clk={clock}',AWK,'wave.dat'],cwd=dest,capture_output=True,text=True)
+        values=subprocess.run(['awk','-v','OFMT=%.15g','-v',f'end={stop}','-v',f'clk={clock}',AWK,'wave.dat'],cwd=dest,capture_output=True,text=True)
         if values.returncode:continue
         m=[float(x) for x in values.stdout.split()];assert len(m)==len(FIELDS)
         record.update(zip(FIELDS,m));initial,lo,hi,whole,ineg,ipos,sh,vin,ns,ne,lim=m

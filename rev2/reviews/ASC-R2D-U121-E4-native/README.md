@@ -1,6 +1,8 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Current engineering revision.** E4.22 fixes the hot receiver undervoltage and all three PCB opens. Gate heating and bootstrap timing still block both 25-board lots. [Current CAD and test results](reset-monitor/voltage-trim/README.md) · [Checks before ordering](reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**E4.24 engineering trial.** A 100 pF C130 held 0.502 mA in the case where E4.22 briefly lost reference current. Both production lots remain on hold. [Revised native board and paired tests](reset-monitor/reference-capacitor/README.md)
+
+**E4.22 receiver correction.** E4.22 fixes the hot receiver undervoltage and all three PCB opens. Gate heating and bootstrap timing still block both 25-board lots. [Current CAD and test results](reset-monitor/voltage-trim/README.md) · [Checks before ordering](reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

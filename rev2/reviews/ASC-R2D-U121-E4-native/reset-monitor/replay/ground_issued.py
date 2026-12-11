@@ -20,6 +20,9 @@ def run(a):
         d=fixture(raw.decode(),parts,p,l,'joined-cap-branches','R151.1',rb)
         d=apply_ground(d,parts,ports,gl,a.fraction,a.input_case=='complete')
         if inputs:d=connect_input(d,inputs,a.corner)
+        if a.accepted:
+            assert d.count("\nlinearize\n")==1
+            d=d.replace("\nlinearize\n","\n")
         return key,solve_job((key,d),a)
     with ThreadPoolExecutor(a.jobs) as pool:results=dict(pool.map(one,dict.fromkeys(v['deck_sha256'] for v in issued)))
     allrows=[]
@@ -34,4 +37,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('xml','contract','matrix','bank','ground','issued','out'):p.add_argument(k,type=Path)
     p.add_argument('--input-matrix',type=Path)
+    p.add_argument('--accepted',action='store_true',help='Screen every accepted solver step')
     p.add_argument('--jobs',type=int,default=6);p.add_argument('--spice',default='ngspice');p.add_argument('--corner',choices=['hot','nominal'],default='hot');p.add_argument('--fraction',type=float,default=.5);p.add_argument('--input-case',choices=['complete','C122-open'],default='C122-open');run(p.parse_args())

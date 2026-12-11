@@ -1,5 +1,9 @@
 # E4.22 voltage correction
 
+## Reference-current follow-up
+
+The 4,768 operating voltages passed the full uniform sweep. A finer test found that U122 current drops to zero for about 10 ns at unload on timing row 10. E4.24 changes C130 to 100 pF and holds at least 0.499 mA at both finer resolutions. The E4.22 schematic title blocks have also been corrected. All 224 archive members were compared, with changes only in the root and power-sheet title blocks. [Complete sweep](full-hot-matrix/README.md) · [E4.24 before and after](../reference-capacitor/README.md) · [Revision comparison](revision-check.json)
+
 Changing R171 from 66.5 kΩ to **69.8 kΩ** raised the worst hot receiver test from **4.899619 V to 4.904177 V**. The specification at TP122 is 4.900–5.100 V. This case uses timing row 14, a 64 mA GPS load and the full switched load on the sensor branch. Both copper constructions now pass that previously failing case. [Paired results](receiver-regression.csv) · [Four exact circuits and logs](receiver-regression.zip)
 
 | Hot copper in receiver test | E4.21 minimum | E4.22 minimum |

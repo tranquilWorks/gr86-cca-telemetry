@@ -6,6 +6,7 @@ import pcbnew as p
 from place_board import xy,point
 
 def run(a):
+    a.cad=a.cad.resolve()
     b=p.LoadBoard(str(a.cad/'GR86_Rev1.kicad_pcb'));x=ET.parse(a.xml)
     fs={f.GetReference():f for f in b.GetFootprints()};existing={k:(xy(f.GetPosition()),f.GetLayer(),f.GetOrientationDegrees()) for k,f in fs.items()}
     selection=json.loads(a.selection.read_text())
@@ -15,11 +16,21 @@ def run(a):
         net=b.FindNet(n)
         if not net:net=p.NETINFO_ITEM(b,n);b.Add(net)
         pad.SetNet(net);pad.SetPinFunction(fn);pad.SetPinType(tp)
-    u=fs['U121'];newnet=next(pd for pd in u.Pads() if pd.GetNumber()=='7');pin(u,newnet)
+    if getattr(a,'gate',False):
+        changed,number='Q122','4'
+        old_drive=[tr for tr in b.GetTracks() if tr.GetNetname()=='5V_LO']
+        assert len(old_drive)==3 and nodes[changed,number][0]=='5V_LO_GATE'
+        for tr in old_drive:b.Remove(tr)
+        newparts=('C185','R186','D127')
+    else:
+        changed,number='U121','7'
+        newparts=('R184','R185','C184','C183')
+    u=fs[changed];pin(u,next(pd for pd in u.Pads() if pd.GetNumber()==number))
     libs={name:Path(path.replace('${KIPRJMOD}',str(a.cad))) for name,path in re.findall(r'\(name "([^"]+)"\) \(type "KiCad"\) \(uri "([^"]+)"\)',(a.cad/'fp-lib-table').read_text())}
     parts={c.get('ref'):c for c in x.findall('components/comp')};positions={}
-    for ref in ('R184','R185','C184','C183'):
+    for ref in newparts:
         c=parts[ref];lib,land=c.findtext('footprint').split(':');f=p.FootprintLoad(str(libs[lib]),land)
+        if not f:raise ValueError(f'Cannot load {ref} from {libs[lib]}/{land}')
         f.SetFPIDAsString(c.findtext('footprint'));f.SetReference(ref);f.SetValue(c.findtext('value'))
         f.SetPath(p.KIID_PATH(c.find('sheetpath').get('tstamps')+c.findtext('tstamps')))
         f.SetSheetname('Power_5V');f.SetSheetfile('Power_5V.kicad_sch')
@@ -42,4 +53,4 @@ def run(a):
 if __name__=='__main__':
     app=argparse.ArgumentParser(description=__doc__)
     for name in ('cad','xml','selection','stats'):app.add_argument(name,type=Path)
-    run(app.parse_args())
+    app.add_argument('--gate',action='store_true');run(app.parse_args())

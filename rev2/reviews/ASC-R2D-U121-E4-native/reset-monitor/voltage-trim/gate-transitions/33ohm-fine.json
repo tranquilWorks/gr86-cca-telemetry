@@ -1,0 +1,29 @@
+[
+  {
+    "case": "7.8-3.333-3.465-0.503-0.16-0.99-420",
+    "group": "33ohm-2200pF",
+    "resistor_ohm": 0.0,
+    "lower_resistor_ohm": 0.0,
+    "lower_external_cap_pF": 0.0,
+    "solver": "gear",
+    "max_step_ns": 1.0,
+    "source_sha256": "e1eaf6974ebc151ad36cb6dd63a30d1f22814c73a09e11113de62507308ad83e",
+    "trial_sha256": "6fdb01f84c34a6d08f1252a1339a9d339554ad783e0c7aac7b058fccb7beb9d2",
+    "solve": "measured",
+    "cycles": 19,
+    "Hz": 840928.663565737,
+    "on_min_ns": 1013.5907469213364,
+    "on_max_ns": 1059.1121206212501,
+    "off_min_ns": 138.78825301380994,
+    "rail_min_V": 4.87966856,
+    "rail_max_V": 4.89998516,
+    "FB_min_mVpp": 14.96299599999995,
+    "BST_min_V": 6.48599662,
+    "peak_winding_A": 1.16256053,
+    "max_abs_VGS": 6.7948895,
+    "passed": false,
+    "option": "33ohm-2200pF",
+    "fixture": "weak-high",
+    "source_sha256_before_edits": "289e2e0e065042b9b80b65e54211fac9046252574768facc3ede001e33d98beb"
+  }
+]

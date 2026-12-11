@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.22 fixes the hot receiver undervoltage. All 72 receiver simulations passed, and the thinner-copper regression improved from 4.899721 V to 4.904290 V at the finest step. All 132 restart profiles passed. The reopened board has zero DRC, ERC or schematic-parity findings. The active driver with identified diodes reached 62.6 A at 16 V. Direct gate drive remains fitted while alternatives and bootstrap startup are tested.
+**Hold both 25-board lots.** E4.24 fixes the reference-current dip in the reproduced hot unload case. Changing C130 from 10 nF to 100 pF raised the simulated minimum from zero to 0.502 mA against a 0.120 mA requirement. The board reopened with zero DRC, ERC or parity findings. The E4.22 receiver voltage fix is retained. The complete raw-step regression, routed gate drive and cold-start bootstrap qualification remain open. Production files are on hold.
 
-[Current design and electrical evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/README.md) · [Before-and-after voltage plot](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/receiver-load-step.pdf) · [Gate-current measurements](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/gate-transitions/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+[Revised CAD and before-and-after traces](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md) · [Full E4.22 voltage sweep](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/full-hot-matrix/README.md) · [Gate and thermal trials](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/gate-transitions/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 
