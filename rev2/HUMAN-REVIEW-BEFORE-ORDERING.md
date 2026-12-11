@@ -1,10 +1,12 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.18 passed all 4,768 issued averaged voltage cases. Fine-step repeats at TP122 gave 4.905424–5.093839 V. All 16 negative controls behaved as expected. The reopened editable PCB has 28 open connections, down from 32. All 302 ground pads connect. ERC, schematic parity and all other board checks returned zero findings.
+**Hold both 25-board orders.** The 8 V discharged switching test failed. E4.18 reached 4.684686 V at TP122 and a 134.61 ns minimum off-time. The limits are 4.90 V and 200 ns. At 16 V the model also recorded undervoltage before the solver stopped. [Waveforms and measured cycles](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/README.md)
 
-The 22 Ω turn-on trial reduced overlap at 16 V but failed the 4.90 V lower limit at 7.8 V and heavy load. The editable board retains direct gate drive. A 154 mm branch between the 5 V distribution and the sensor converter adds an estimated 95 mΩ at room temperature with nominal copper. Check the voltage at U1401 as well as TP122. Cold-start switching, low-bootstrap timing, final loss and temperature, and factory allocation still require closure.
+The 4,768 passing averaged cases omitted a soft-start current path into feedback. Adding that path reproduced the 8 V voltage minimum within 1.3 mV. E4.19 leaves R137 unpopulated and fits a 47 nF C137. It passed six targeted averaged tests. Full switching and startup qualification remain open. [Editable proposed fix and fitted BOM](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/README.md)
 
-[Review items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md) · [Gate waveforms, routing changes and copper resistance](reviews/ASC-R2D-U121-E4-native/reset-monitor/gate-review/README.md) · [Editable project and voltage evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/balanced-divider/README.md)
+The board has 23 open connections. All 302 ground pads connect and the reopened E4.18 project passed ERC, schematic parity and all other native DRC checks. Two copper paths lowered the modeled hot resistance to the 3.3 V converter input from 200.65 to 99.21 mΩ. TP122 still needs a connection to R128. [Per-pin resistance and native board checks](reviews/ASC-R2D-U121-E4-native/reset-monitor/gate-review/README.md)
+
+The engineer and factory still need to confirm the low-bootstrap timing, MOSFET losses, component allocation, stack and first-article measurements. Regenerate production files from the design that passes. [Outstanding work and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

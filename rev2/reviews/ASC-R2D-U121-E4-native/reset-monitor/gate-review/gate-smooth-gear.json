@@ -33,6 +33,38 @@
   },
   {
     "group": "22ohm",
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "low_side_plateau_axis_V": 2.7,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.121,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.10131242374328489
+      },
+      "lower": {
+        "R_ohm": 0.34,
+        "VGS_at_5A": 2.7,
+        "Vt": 1.7,
+        "KP": 9.999999999999996,
+        "series_R_ohm": 0.3089674077406555
+      }
+    },
+    "deck_sha256": "595a7c85f3d866e817f4736060f5cc838a85f1b345c7725531a84d2dc6ad1d1e",
+    "min_on_ns": 912.6657799975874,
+    "max_on_ns": 913.7869284351848,
+    "min_off_ns": 266.36816370450646,
+    "min_rail_V": 4.97056829,
+    "max_rail_V": 4.97409706,
+    "min_FB_mVpp": 19.994493000000002,
+    "min_BST_V": 6.70411531,
+    "frequency_Hz": 847503.6060260166,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "22ohm",
     "case": "16-3.3-3.3-0.503-0.04-0.15-420",
     "low_side_plateau_axis_V": 3.1,
     "solve": "measured",
@@ -61,6 +93,38 @@
     "min_FB_mVpp": 18.903927999999958,
     "min_BST_V": 7.38243372,
     "frequency_Hz": 847504.4640640011,
+    "voltage_timing_screen": true
+  },
+  {
+    "group": "22ohm",
+    "case": "8-3.267-3.135-0.503-0.16-0.99-420",
+    "low_side_plateau_axis_V": 3.1,
+    "solve": "measured",
+    "fits": {
+      "upper": {
+        "R_ohm": 0.121,
+        "VGS_at_5A": 2.5,
+        "Vt": 1.7,
+        "KP": 15.624999999999996,
+        "series_R_ohm": 0.10131242374328489
+      },
+      "lower": {
+        "R_ohm": 0.34,
+        "VGS_at_5A": 3.1,
+        "Vt": 1.7,
+        "KP": 5.10204081632653,
+        "series_R_ohm": 0.27766211189935736
+      }
+    },
+    "deck_sha256": "c255992796e2733bee416c0a67276b079bea84ab35a6542f3714a0d94ca96769",
+    "min_on_ns": 912.3660354441363,
+    "max_on_ns": 913.3118164942928,
+    "min_off_ns": 266.54534023706634,
+    "min_rail_V": 4.9706412,
+    "max_rail_V": 4.97414124,
+    "min_FB_mVpp": 19.995615999999995,
+    "min_BST_V": 6.70439767,
+    "frequency_Hz": 847500.4024401709,
     "voltage_timing_screen": true
   },
   {

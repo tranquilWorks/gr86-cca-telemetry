@@ -15,14 +15,14 @@ def fit(parts,row):
     line='Rloss drive sw '+resistance(parts,float(row['switch_ohm']))
     if src.splitlines().count(line)!=1:raise ValueError('channel loss mismatch')
     return src,stop,hz,vz
-def run(a):
+def run(a,fit_case=fit):
     parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()));check(parts);a.work.mkdir(parents=True,exist_ok=True);idx=[];cases={}
     for suite,sha in HASHES.items():
         p=a.issued/(suite+'.csv')
         if hashlib.sha256(p.read_bytes()).hexdigest()!=sha:raise ValueError(suite)
         with p.open() as f:
             for i,row in enumerate(csv.DictReader(f),1):
-                data=fit(parts,row);key=hashlib.sha256(data[0].encode()).hexdigest()
+                data=fit_case(parts,row);key=hashlib.sha256(data[0].encode()).hexdigest()
                 idx.append((suite,i,row['bank_start'],key));cases[key]=data
     with ThreadPoolExecutor(a.jobs) as pool:measured=dict(pool.map(lambda item:simulate(item,a),cases.items()))
     with (a.work/'issued.csv').open('w') as f:

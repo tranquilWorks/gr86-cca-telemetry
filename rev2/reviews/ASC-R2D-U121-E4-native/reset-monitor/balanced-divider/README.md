@@ -2,7 +2,9 @@
 
 [Updated gate-drive tests, PCB routing and downstream voltage drop](../gate-review/README.md)
 
-**Hold both 25-board orders.** R171 is now 66.5 kΩ, Vishay TNPW060366K5BEEA, 0603, 0.1%, ±25 ppm/°C. It shares the previous land and pin connections. The complete issued simulation gave 4.905386–5.094041 V. Fine-step repeats gave 4.905424–5.093839 V. E4.17 reached 5.098657 V on the same unload. [Load and unload traces](evidence/voltage-comparison.pdf) · [Plotted samples](evidence/voltage-comparison.csv.gz) · [Fitted change](evidence/change-from-E4.17.json) · [Divider listing](https://www.digikey.com/en/products/detail/vishay-dale/TNPW060366K5BEEA/7355061)
+**Hold both 25-board orders.** The discharged switching test failed at 8 V. TP122 reached 4.684686 V and minimum off-time was 134.61 ns. [Cold regression, waveform and proposed fix](../cold-regression/README.md)
+
+ R171 is now 66.5 kΩ, Vishay TNPW060366K5BEEA, 0603, 0.1%, ±25 ppm/°C. It shares the previous land and pin connections. The complete issued simulation gave 4.905386–5.094041 V. Fine-step repeats gave 4.905424–5.093839 V. E4.17 reached 5.098657 V on the same unload. [Load and unload traces](evidence/voltage-comparison.pdf) · [Plotted samples](evidence/voltage-comparison.csv.gz) · [Fitted change](evidence/change-from-E4.17.json) · [Divider listing](https://www.digikey.com/en/products/detail/vishay-dale/TNPW060366K5BEEA/7355061)
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -11,7 +13,7 @@
 | Settled-loop stability | All 204,472,320 modeled combinations passed. Minimum phase margin 45.64°, minimum gain margin 8.97 dB. | [0.87×](evidence/loop-.87.json) · [1.00×](evidence/loop-1.json) · [1.13×](evidence/loop-1.13.json) |
 | Powered switching | 30 of 30 windows completed and met the numerical gates. Minimum FB ripple 15.34 mVpp. Bootstrap fell to 6.319 V. TI specifies its on/off-time tests at 7 V. | [Case results](evidence/powered-windows.json) · [Every complete cycle](evidence/switching-cycles.zip) · [Waveform samples](evidence/switching-traces.zip) · [Positive gate current](evidence/gate-current.csv) · [Simulated channel and winding loss](evidence/channel-energy.csv) · [TI timing conditions](https://www.ti.com/lit/ds/symlink/lm5146-q1.pdf#page=9) |
 | Cold switching | The original discharged KLU fixtures for rows 14 and 130 stopped at 5.3736 and 4.5985 ms, before the required 7–8 ms counter window. | [Row 14 capture](evidence/cold-14-accepted-overview.csv.gz) · [Row 130 capture](evidence/cold-130-accepted-overview.csv.gz) · [Row 14 solver diagnosis](evidence/cold-14-accepted-summary.json) · [Row 130 solver diagnosis](evidence/cold-130-accepted-summary.json) |
-| PCB | All 302 GND pads form one continuous network across four layers. 28 connections remain open. ERC, other native DRC and schematic parity each returned zero findings. | [Editable project](editable-project.zip) · [Schematic PDF](evidence/schematic.pdf) · [Open connections by net](evidence/open-connections.json) · [DRC](evidence/board-drc.json.gz) · [ERC](evidence/ERC.rpt) · [Ground by pin](evidence/ground.json) |
+| PCB | All 302 GND pads form one continuous network across four layers. 23 connections remain open. ERC, other native DRC and schematic parity each returned zero findings. | [Editable project](editable-project.zip) · [Schematic PDF](evidence/schematic.pdf) · [Open connections by net](evidence/open-connections.json) · [DRC](evidence/board-drc.json.gz) · [ERC](evidence/ERC.rpt) · [Ground by pin](evidence/ground.json) |
 
 ## External bias trial
 

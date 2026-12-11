@@ -38,7 +38,7 @@ def main(a):
             padids={v[1] for ff in pads.values() for v in ff['pads']}
             keep=(own if (own-omitted)&padids else set().union(*(g for g in groups if uid not in g))) if groups else {u for nn,_,_,_,_,u,_ in geo if nn==n}
             keep-=omitted
-            width=.8 if ref in ('R128','C131','C148','R174','R175') else .22 if n=='5V_BST' else .17
+            width=.8 if ref in ('R128','C131','C148','R174','R175') else .30 if n=='5V_VIN_BLOCKED' else .22 if n=='5V_BST' else .17
             obstacles=[[] for _ in range(4)];drills=[];target=[[] for _ in range(4)]
             metalpad={l:[] for l in (0,3)}
             for other,ls,k,r,raw,u,g in geo:
@@ -114,6 +114,8 @@ def main(a):
             if ref in ('R121','C124','R124','C137','R135','R184'):
                 sep=np.hypot(x-pads['U121']['xy'][0],y-pads['U121']['xy'][1])
                 cost+=.35*sep;cost[sep>(12 if ref in ('R121','C124') else 25)]=np.inf
+            if ref=='C129':
+                sep=np.hypot(x-pads['Q121']['xy'][0],y-pads['Q121']['xy'][1]);cost[sep>a.input_cap_radius_mm]=np.inf;cost+=.40*sep
             cost+=.04*np.hypot(x-f['xy'][0],y-f['xy'][1])
             if a.vacate:
                 moved=np.hypot(x-f['xy'][0],y-f['xy'][1]);cost[moved<a.vacate]=np.inf
@@ -150,4 +152,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('base','lib','out'):p.add_argument(n,type=Path)
     p.add_argument('refs',nargs='+');p.add_argument('--pitch',type=float,default=.14);p.add_argument('--count',type=int,default=5);p.add_argument('--vacate',type=float,default=0)
+    p.add_argument('--input-cap-radius-mm',type=float,default=11.5,help='Maximum C129 centre distance from the input MOSFET')
     main(p.parse_args())

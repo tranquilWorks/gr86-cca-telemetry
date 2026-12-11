@@ -1,7 +1,7 @@
 {
   "revision": "E4.18",
   "order_release": false,
-  "open_connections": 28,
+  "open_connections": 23,
   "other_DRC": 0,
   "ERC": 0,
   "parity": 0,
@@ -25,5 +25,15 @@
   "cold_window_complete": [
     false,
     false
-  ]
+  ],
+  "cold_original_window_complete": [
+    false,
+    false
+  ],
+  "cold_reference_window_complete": [
+    true,
+    false
+  ],
+  "cold_reference_row14_limits_pass": false,
+  "cold_reference_row14_min_V": 4.684686459557834
 }

@@ -1,0 +1,57 @@
+{
+  "14": {
+    "original": {
+      "end_ms": 5.37358692765354,
+      "solver_errors": [
+        "stderr doAnalyses: TRAN:  Timestep too small; time = 0.00537359, timestep = 1e-20: trouble with node \"xmain.u1_n16811554\"",
+        "stderr run simulation(s) aborted"
+      ],
+      "observed_6_to_8ms_min_V": null,
+      "observed_6_to_8ms_max_V": null,
+      "complete": false,
+      "accepted": 6626370
+    },
+    "converted": {
+      "end_ms": 8.001,
+      "solver_errors": [],
+      "observed_6_to_8ms_min_V": 4.684686459557834,
+      "observed_6_to_8ms_max_V": 4.842005471510658,
+      "complete": true,
+      "accepted": 10248977
+    },
+    "shared_prefix": {
+      "end_ms": 5.37,
+      "mean_rail_RMS_difference_mV": 0.391041992203711,
+      "largest_10us_mean_rail_difference_mV": 2.2706292963532437
+    }
+  },
+  "130": {
+    "original": {
+      "end_ms": 4.598521433299099,
+      "solver_errors": [
+        "stderr doAnalyses: TRAN:  Timestep too small; time = 0.00459852, timestep = 1e-20: trouble with node \"xmain.u1_n16811554\"",
+        "stderr run simulation(s) aborted"
+      ],
+      "observed_6_to_8ms_min_V": null,
+      "observed_6_to_8ms_max_V": null,
+      "complete": false,
+      "accepted": 6108719
+    },
+    "converted": {
+      "end_ms": 6.085241683464256,
+      "solver_errors": [
+        "stderr doAnalyses: TRAN:  Timestep too small; time = 0.00608524, timestep = 1.5e-20: trouble with node \"b.xmain.b_u3_abm3#branch\"",
+        "stderr run simulation(s) aborted"
+      ],
+      "observed_6_to_8ms_min_V": 4.691532205156506,
+      "observed_6_to_8ms_max_V": 4.7960732304482905,
+      "complete": false,
+      "accepted": 8377712
+    },
+    "shared_prefix": {
+      "end_ms": 4.59,
+      "mean_rail_RMS_difference_mV": 0.17601678593294595,
+      "largest_10us_mean_rail_difference_mV": 1.720501062348334
+    }
+  }
+}

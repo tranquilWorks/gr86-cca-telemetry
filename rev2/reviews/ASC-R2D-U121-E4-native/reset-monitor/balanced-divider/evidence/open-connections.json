@@ -1,8 +1,5 @@
 {
-  "+3V3": 1,
-  "+5V": 1,
   "5V_BANK_A": 1,
-  "5V_BANK_B": 1,
   "5V_BST": 1,
   "5V_COMP": 2,
   "5V_EN": 1,
@@ -13,12 +10,12 @@
   "5V_I_KMINUS": 1,
   "5V_RT": 1,
   "5V_SHUNT_ANODE": 1,
-  "5V_SOURCE": 3,
+  "5V_SOURCE": 2,
   "5V_SS": 2,
   "5V_SS_LIMIT": 1,
   "5V_SW": 1,
   "5V_SYNC": 1,
   "5V_SYNC_OUT": 1,
   "5V_UV_SENSE": 1,
-  "5V_VIN_BLOCKED": 2
+  "5V_VIN_BLOCKED": 1
 }

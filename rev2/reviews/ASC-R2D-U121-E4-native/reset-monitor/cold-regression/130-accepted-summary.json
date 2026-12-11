@@ -1,0 +1,11 @@
+{
+  "accepted_steps": 8377712,
+  "last_accepted_s": 0.006085241683464256,
+  "last_rail_V": 4.715728723501609,
+  "full_7_to_8_ms_window": false,
+  "diagnostics": [
+    "Timestep too small; time = 0.00608524, timestep = 1.5e-20: trouble with node \"b.xmain.b_u3_abm3#branch\""
+  ],
+  "input_sha256": "89388eb3f885d59367092a4cb4147469941ebc99f8b284745d0e773dd2349df5",
+  "macro_sha256": "f4233504285c6535388c9660711ea836165eef57e3ae6483e1f8fcca2c3ae6e9"
+}

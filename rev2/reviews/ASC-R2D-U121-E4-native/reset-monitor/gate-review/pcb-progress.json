@@ -46,5 +46,63 @@
     "DRC_except_opens": 0,
     "parity": 0,
     "ground_pads": 302
+  },
+  {
+    "opens": 27,
+    "improved": {
+      "5V_BANK_B": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 26,
+    "improved": {
+      "+3V3": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 25,
+    "improved": {
+      "+5V": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 25,
+    "improved": {},
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 24,
+    "improved": {
+      "5V_VIN_BLOCKED": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
+  },
+  {
+    "opens": 23,
+    "improved": {
+      "5V_SOURCE": 1
+    },
+    "new": {},
+    "DRC_except_opens": 0,
+    "parity": 0,
+    "ground_pads": 302
   }
 ]

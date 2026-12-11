@@ -2,7 +2,8 @@
 
 [Updated gate-drive tests, PCB routing and downstream voltage drop](reset-monitor/gate-review/README.md)
 
-**Current engineering revision.** [E4.18 divider, voltage tests, editable project and order status](reset-monitor/balanced-divider/README.md)
+
+**Current engineering revision.** [E4.18 editable board and tests](reset-monitor/balanced-divider/README.md). The 8 V discharged switching test failed. [Waveform and proposed correction](reset-monitor/cold-regression/README.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

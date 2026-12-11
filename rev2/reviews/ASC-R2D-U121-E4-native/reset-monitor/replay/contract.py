@@ -34,7 +34,9 @@ def test(oldxml,xml,contract,cad,out,rating_corrections=None):
         for r in sorted(power):
             c=changed[r];mpn=c.findtext('fields/field[@name="SupplierMPN"]')
             if (c.findtext('footprint') or '')!=expected[r]['footprint'] or mpn!=expected[r]['mpn']:raise ValueError('population '+r)
-            if not r.startswith('TP'):w.writerow([r,parts[r][0],c.findtext('fields/field[@name="Manufacturer"]'),mpn,c.findtext('footprint'),c.findtext('fields/field[@name="LCSC"]')])
+            dnp=c.find("property[@name='dnp']") is not None
+            if dnp!=expected[r].get('dnp',False):raise ValueError('DNP population mismatch at '+r)
+            if not r.startswith('TP') and not dnp:w.writerow([r,parts[r][0],c.findtext('fields/field[@name="Manufacturer"]'),mpn,c.findtext('footprint'),c.findtext('fields/field[@name="LCSC"]')])
             fp=c.findtext('footprint') or ''
             if fp.startswith('E4:'):
                 land=(cad/'libraries/E4.pretty'/(fp[3:]+'.kicad_mod')).read_text()

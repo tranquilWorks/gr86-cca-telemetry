@@ -72,7 +72,7 @@ def main(a):
                 jobs.append((cir.parent,a.out/(family+'-'+group.name)/cir.parent.name))
     if len(jobs)!=(2 if a.focus else 30):raise ValueError('unexpected fixture count')
     with ThreadPoolExecutor(a.jobs) as workers:
-        rows=list(workers.map(lambda job:solve(*job,a.ohms,a.step,a.method,a.spice),jobs))
+        rows=list(workers.map(lambda job:solve(*job,a.ohms,a.step,a.method,a.spice,a.low_ohms),jobs))
     with (a.out/'windows.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rows for k in r)),lineterminator='\n')
         w.writeheader();w.writerows(rows)
@@ -80,5 +80,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('work',type=Path);p.add_argument('out',type=Path);p.add_argument('--spice',default='ngspice')
     p.add_argument('--method',choices=['trap','gear'],default='trap');p.add_argument('--ohms',type=float,default=22)
+    p.add_argument('--low-ohms',type=float,help='Override the low-side turn-on resistor')
     p.add_argument('--step',type=float,default=2);p.add_argument('--jobs',type=int,default=4);p.add_argument('--focus',action='store_true')
     main(p.parse_args())
