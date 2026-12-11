@@ -1,0 +1,9 @@
+test_register_trace_and_fault_recovery (test_can2.ControllerTest.test_register_trace_and_fault_recovery) ... ok
+test_invalid_chunks_with_valid_crc (test_can2_session.Can2StorageTest.test_invalid_chunks_with_valid_crc) ... ok
+test_last_full_payload_every_torn_byte (test_can2_session.Can2StorageTest.test_last_full_payload_every_torn_byte) ... ok
+test_real_frames (test_can2_session.Can2StorageTest.test_real_frames) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.942s
+
+OK

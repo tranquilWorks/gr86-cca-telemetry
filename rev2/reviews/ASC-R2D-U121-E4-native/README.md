@@ -1,5 +1,7 @@
 # Rev 2 main 5 V regulator engineering review
 
+**Hold E4.30.** Cold auxiliary startup reached 71.18 V on the 60 V switch. The 25-board pilot also exceeds $150 retail in priced parts alone. [Voltage tests and possible fixes](product-cost/voltage-trials.md) · [Cost comparison and matched parts](product-cost/README.md)
+
 **E4.28 remains on hold.** The 16 V bootstrap test now clears 7 V and the revised supply starts once in all eight paired tests. High-input switch current and unfinished routing still block fabrication. [Revised CAD, voltage and current tests, and open work](reset-monitor/floating-driver/refit/README.md)
 
 **Hold both orders.** The fitted E4.27 schematic reopens with zero ERC findings. All 44 auxiliary power-stage cases passed. At 16 V, one gate-drive case dipped to 6.874 V bootstrap and a clock-loss trial produced a 26 ns pulse. Cold startup and final PCB qualification are still open. [Schematic and measured results](reset-monitor/floating-driver/README.md)

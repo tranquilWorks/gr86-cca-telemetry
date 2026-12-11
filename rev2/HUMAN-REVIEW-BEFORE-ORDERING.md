@@ -1,6 +1,6 @@
 # Rev 2 order status
 
-**Hold the prototype and both 25-board lots.** E4.30 passed all 44 forced auxiliary tests and both high-input startup simulations. The cold peak was 59.05 V on a 60 V switch. The revised low-side gate resistor reduced modeled switch loss from 1.706 W to 0.548 W in the same test. Full-board startup, temperature and the remaining 26 PCB connections are still open. [E4.30 engineering design and evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/e4-30/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold the prototype and both 25-board lots.** E4.30 reached 71.18 V on a 60 V switch during cold startup at 3.8 V protected input. The native board has 26 open connections. At 25 boards the subtotal is $195.18 per logger with the priced components, GNSS and selected assembly fees. The $100–$150 retail target also needs to cover fabrication and the remaining parts. A cheaper E3 circuit still misses its pulse limit at some switching phases. [Voltage trials and replay](reviews/ASC-R2D-U121-E4-native/product-cost/voltage-trials.md) · [25-board cost and product interfaces](reviews/ASC-R2D-U121-E4-native/product-cost/README.md) · [Order review](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

@@ -1,6 +1,10 @@
 # Before either Rev 2 order
 
-## E4.30 engineering review
+## Current order blockers
+
+Cold auxiliary startup reached 71.18 V on a 60 V switch. A cheaper power-stage trial still missed the pulse limit at some switching phases. At the 25-board pilot size, the priced parts, GNSS and selected assembly fees total $195.18 per E4.30 board. Keep the prototype and production lots on hold. [Failed tests and proposed changes](../product-cost/voltage-trials.md) · [Pilot cost and replay](../product-cost/README.md)
+
+## Earlier E4.30 engineering review
 
 **Hold the prototype and both 25-board lots.** The revised auxiliary stage passed all 44 forced tests and both high-input startup simulations. Its cold peak was 59.05 V on a 60 V switch. Full-board cold startup, heating and 26 open connections still need work. [E4.30 measurements, editable design and next checks](floating-driver/e4-30/README.md)
 
