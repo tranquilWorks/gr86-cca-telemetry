@@ -1,10 +1,10 @@
 {
-  "open_connections": 35,
+  "open_connections": 28,
   "violations": {
-    "track_dangling": 11
+    "track_dangling": 15
   },
   "schematic_parity_findings": 0,
-  "board_sha256": "2a55ac793e0cd880cbaaa701d9485fda869d487ffe38e7b945be644cc8a7082d",
-  "verified_archive_sha256": "529862bfe9899d5ab960706f8e0e92cb6c8758328628b9b34129e6a7e974bfdb",
+  "board_sha256": "bf8bd7540cfb2d1147350b1afc33826c0b58d02a48c4252055cd7cc909ad6760",
+  "verified_archive_sha256": "eb9b6a4114d73e890e6faec47b5d6b4a9e328336d8670caca709d86aac6a5e7e",
   "status": "Engineering layout; manufacturing hold."
 }

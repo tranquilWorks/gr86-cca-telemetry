@@ -1,6 +1,6 @@
 # Before either Rev 2 order
 
-**E4.28 remains on hold.** The 16 V bootstrap test now clears 7 V and the revised supply starts once in all eight paired tests. High-input switch current and unfinished routing still block fabrication. [Revised CAD, voltage and current tests, and open work](floating-driver/refit/README.md)
+**Hold the first article and both lots.** All ten simulations of the fitted auxiliary supply started without a dropout. The 20.173 V hot start exceeded the 3.6 A guard, and a 150 Ω damping trial exceeded the switch voltage rating. Slower low-side turn-on is under test for MOSFET heating. The latest native PCB has 28 open connections. [Current design, test evidence and proposed corrections](floating-driver/refit/README.md)
 
 **Hold both orders.** The fitted E4.27 schematic reopens with zero ERC findings. All 44 auxiliary power-stage cases passed. At 16 V, one gate-drive case dipped to 6.874 V bootstrap and a clock-loss trial produced a 26 ns pulse. Cold startup and final PCB qualification are still open. [Schematic and measured results](floating-driver/README.md)
 

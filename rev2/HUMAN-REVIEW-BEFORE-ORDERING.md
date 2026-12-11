@@ -1,6 +1,6 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.28 clears the reproduced 16 V gate-supply dip and the revised auxiliary circuit starts once in all eight paired tests. High-input switch current reached 4.056 A and the PCB has open connections. The first-article package is pending. [Editable schematic, engineering board and test evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/refit/README.md) · [Open checks and proposed corrections](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold the first article and both 25-board lots.** The revised auxiliary supply stayed enabled in ten cold-start simulations. The original 20.173 V hot-start case exceeded the current guard. The first damping change then exceeded the switch voltage rating. Twenty warm main-rail cases passed the voltage and pulse-timing checks, with low-side MOSFET heating still open. The reopened PCB has 28 missing connections. [Design, measurements and trial fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/refit/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 
