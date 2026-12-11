@@ -1,0 +1,29 @@
+{
+  "revision": "E4.18",
+  "order_release": false,
+  "open_connections": 32,
+  "other_DRC": 0,
+  "ERC": 0,
+  "parity": 0,
+  "ground_pads": 302,
+  "issued_positive": 4768,
+  "negative_controls": 16,
+  "averaged_min_V": 4.90538602,
+  "averaged_max_V": 5.09404138,
+  "fine_min_V": 4.90542417,
+  "fine_max_V": 5.09383864,
+  "startup_restarts": 132,
+  "overload": 16,
+  "main": 32,
+  "loop_cases": 204472320,
+  "minimum_phase_deg": 45.643612231098,
+  "minimum_gain_dB": 8.9678450201282,
+  "powered_windows": 30,
+  "powered_measured": 30,
+  "min_bootstrap_V": 6.3187538,
+  "minimum_powered_feedback_mVpp": 15.341500000000007,
+  "cold_window_complete": [
+    false,
+    false
+  ]
+}

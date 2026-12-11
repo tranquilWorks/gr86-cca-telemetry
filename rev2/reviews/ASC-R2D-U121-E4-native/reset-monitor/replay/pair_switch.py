@@ -34,10 +34,14 @@ def run(a):
             once('^('+name+r' \S+ \S+) \S+$',r'\g<1> '+f'{val:g}p')
         once(r'^(.save .*)$',r'\1 v(gh) v(gl)')
         once(r'^(wrdata closed.dat .*)$',r'\1 v(gh,sw) v(gl,ls)')
+        if a.observe_loss:
+            once(r'^(.save .*)$',r'\1 @supper[i] @slower[i] v(sw) v(ls)')
+            once(r'^(wrdata closed.dat .*) v\(gh,sw\) v\(gl,ls\)$',r'\1 v(vin,sw) @supper[i] v(sw,ls) @slower[i] v(gh,sw) v(gl,ls)')
         if a.method!='gear':deck=deck.replace('method=gear',f'method={a.method}')
         if a.max_ns is not None:
             deck,n=re.subn(r'^.tran [^ ]+ 420u 380u [^ ]+ uic',f'.tran {a.max_ns/2:g}n 420u 380u {a.max_ns:g}n uic',deck,flags=re.M);assert n==1
         (out/'trial.cir').write_text(deck)
+        if a.prepare_only:return dict(case=source.name,solve='prepared',deck_sha256=hashlib.sha256(deck.encode()).hexdigest())
         with (out/'solve.log').open('wb') as f:rc=subprocess.run([a.spice,'-b','trial.cir'],cwd=out,stdout=f,stderr=subprocess.STDOUT,timeout=1800).returncode
         log=(out/'solve.log').read_bytes();report=dict(case=source.name,high_R_ohm=rh,low_R_ohm=rl,capacitance_axis='maximum' if a.max_caps else 'typical',gate_R_sensitivity_ohm=1.7,solver_rc=rc,deck_sha256=hashlib.sha256(deck.encode()).hexdigest(),solve='incomplete')
         if not rc and not re.search(rb'timestep too small|aborted|^Error:',log,flags=re.M|re.I):
@@ -63,4 +67,4 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('xml','contract','input','cases','out'):p.add_argument(k,type=Path)
-    p.add_argument('--names',nargs='*');p.add_argument('--method',choices=['gear','trap'],default='gear');p.add_argument('--max-ns',type=float);p.add_argument('--max-caps',action='store_true');p.add_argument('--jobs',type=int,default=3);p.add_argument('--spice',default='ngspice');run(p.parse_args())
+    p.add_argument('--prepare-only',action='store_true');p.add_argument('--observe-loss',action='store_true');p.add_argument('--names',nargs='*');p.add_argument('--method',choices=['gear','trap'],default='gear');p.add_argument('--max-ns',type=float);p.add_argument('--max-caps',action='store_true');p.add_argument('--jobs',type=int,default=3);p.add_argument('--spice',default='ngspice');run(p.parse_args())

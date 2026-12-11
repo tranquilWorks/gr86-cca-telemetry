@@ -1,0 +1,7 @@
+source,source_row,bank,variant,solve,startup_peak_V,reg_min_V,reg_max_V,whole_peak_V,winding_min_A,winding_max_A,min_shunt_mA,min_local_V,starts,stops,limited_clock_equivalents
+main,599,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,599,hard_connected,trap-fine,complete,4.99537411e+00,2.74764366e+00,4.96263990e+00,4.99537411e+00,-4.06871305e-05,1.89264323e+00,0,1.47482676e+01,1,0,1127.6
+main,599,hard_connected,gear-loose,complete,4.99537415e+00,2.74762986e+00,4.96263990e+00,4.99537415e+00,-4.06866816e-05,1.89264374e+00,-0.000602646,1.47497713e+01,1,0,1130.72
+main,600,hard_connected,backward-euler,incomplete,,,,,,,,,,,
+main,600,hard_connected,trap-fine,complete,4.99342400e+00,3.20393109e+00,4.96512626e+00,4.99342400e+00,-2.89502584e-05,1.87596949e+00,0,1.47500497e+01,1,0,1381.53
+main,600,hard_connected,gear-loose,complete,4.99355407e+00,3.20391928e+00,4.96463452e+00,4.99355407e+00,-2.89499299e-05,1.87596992e+00,0,1.47516695e+01,1,0,1381.48

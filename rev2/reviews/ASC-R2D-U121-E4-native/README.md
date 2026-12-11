@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Current engineering revision.** [E4.17 voltage margin, stability, editable PCB and order status](reset-monitor/voltage-margin/README.md)
+**Current engineering revision.** [E4.18 divider, voltage tests, editable project and order status](reset-monitor/balanced-divider/README.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

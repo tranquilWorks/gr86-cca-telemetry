@@ -1,0 +1,34 @@
+{
+  "positive_as_expected": 4768,
+  "control_as_expected": 16,
+  "reg_min_V": [
+    4.90538602,
+    "timing",
+    14
+  ],
+  "whole_peak_V": [
+    5.09404138,
+    "main",
+    1654
+  ],
+  "winding_min_A": [
+    -0.748081601,
+    "timing",
+    3
+  ],
+  "winding_max_A": [
+    1.77581139,
+    "main",
+    672
+  ],
+  "min_shunt_mA": [
+    0.536388,
+    "timing",
+    14
+  ],
+  "limited_clock_equivalents": [
+    3.17812,
+    "main",
+    2530
+  ]
+}

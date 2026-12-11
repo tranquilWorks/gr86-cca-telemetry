@@ -15,5 +15,41 @@
   "loop_failures": 0,
   "phase_min_deg": 45.657498191354,
   "gain_min_dB": 8.9702314794262,
-  "issued_matrix_verified": false
+  "issued_matrix_verified": true,
+  "issued_results": {
+    "positive_as_expected": 4768,
+    "control_as_expected": 16,
+    "reg_min_V": [
+      4.91000773,
+      "timing",
+      14
+    ],
+    "whole_peak_V": [
+      5.09884875,
+      "main",
+      1642
+    ],
+    "winding_min_A": [
+      -0.75767252,
+      "timing",
+      35
+    ],
+    "winding_max_A": [
+      1.77587979,
+      "main",
+      106
+    ],
+    "min_shunt_mA": [
+      0.538248,
+      "timing",
+      14
+    ],
+    "limited_clock_equivalents": [
+      3.17813,
+      "main",
+      2369
+    ]
+  },
+  "fine_issued_min_V": 4.91004825,
+  "fine_issued_max_V": 5.09865673
 }
