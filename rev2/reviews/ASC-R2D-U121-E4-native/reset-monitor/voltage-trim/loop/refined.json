@@ -1,0 +1,96 @@
+{
+  "phase": {
+    "gain_scale": 0.87,
+    "coarse_value": 45.65749819,
+    "compensation_scales": [
+      0.9775,
+      0.65,
+      1.25,
+      0.945,
+      1.0225
+    ],
+    "injection_scales": [
+      1.01,
+      0.95,
+      1.05,
+      1.01
+    ],
+    "output_stage": {
+      "C1_F": "0.00016",
+      "ESR1_ohm": "0",
+      "ESL1_nH": "15",
+      "R1_scale": "0.980625",
+      "lead1_nH": "0.5",
+      "C2_F": "0.00016",
+      "ESR2_ohm": "0",
+      "ESL2_nH": "15",
+      "R2_scale": "0.980625",
+      "lead2_nH": "0.5",
+      "L_scale": "1.2",
+      "DCR_ohm": "0.02775",
+      "Rsw_ohm": "0.035",
+      "ceramic_scale": "1.1",
+      "bank": "0",
+      "load_S": "0",
+      "common_R_scale": "1",
+      "common_L_nH": "0",
+      "failed_profiles": "0",
+      "min_phase_deg": "45.65749819",
+      "phase_profile": "5",
+      "unity_Hz": "6776.119284",
+      "min_gain_dB": "26.04499464",
+      "gain_profile": "22"
+    },
+    "crossings": 1,
+    "unity_Hz": 6775.849381980438,
+    "phase_deg": 45.65701657572003,
+    "gain_dB": 27.052042880424946
+  },
+  "gain": {
+    "gain_scale": 1.13,
+    "coarse_value": 8.970231479,
+    "compensation_scales": [
+      1.0225,
+      0.65,
+      1.25,
+      1.055,
+      0.9775
+    ],
+    "injection_scales": [
+      0.99,
+      1.05,
+      1.05,
+      1.01
+    ],
+    "output_stage": {
+      "C1_F": "0.000264",
+      "ESR1_ohm": "0.12",
+      "ESL1_nH": "100",
+      "R1_scale": "1.019375",
+      "lead1_nH": "5",
+      "C2_F": "0.000264",
+      "ESR2_ohm": "0.12",
+      "ESL2_nH": "100",
+      "R2_scale": "1.019375",
+      "lead2_nH": "5",
+      "L_scale": "0.72",
+      "DCR_ohm": "0.02775",
+      "Rsw_ohm": "0.035",
+      "ceramic_scale": "0.35",
+      "bank": "0",
+      "load_S": "0",
+      "common_R_scale": "1",
+      "common_L_nH": "0",
+      "failed_profiles": "0",
+      "min_phase_deg": "45.86064531",
+      "phase_profile": "22",
+      "unity_Hz": "51047.88188",
+      "min_gain_dB": "8.970231479",
+      "gain_profile": "22"
+    },
+    "crossings": 1,
+    "unity_Hz": 51049.07637181578,
+    "phase_deg": 45.859674442580754,
+    "gain_dB": 8.97052611195368
+  }
+}

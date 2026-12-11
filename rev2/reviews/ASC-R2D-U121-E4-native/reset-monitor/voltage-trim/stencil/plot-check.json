@@ -1,0 +1,19 @@
+{
+  "F": {
+    "mask_contours": 599,
+    "paste_flashes": 542,
+    "mask_sha256": "27fe8143255063b98bac6d6ee8c0715160bf1fa78bb9e2e8cc57b439ee5dd8e7",
+    "paste_sha256": "0e241998159832e831fce5843292e1373eebe2a509f3f14223c7b0a21c531fd7"
+  },
+  "B": {
+    "mask_contours": 798,
+    "paste_flashes": 735,
+    "mask_sha256": "c66a93c06e376f9f80d07043816a7b33b26651b569e19ca9cb38a003ab932ba2",
+    "paste_sha256": "d63a3c55e52ed077003224c33758284866effece52adcdb2392bf09ebbec6c49"
+  },
+  "plated_file": "GR86_Rev1-PTH.drl",
+  "drill_sha256": "0746d1b79c6d46da95119160cf3ae82b32755111fadf59f5e6b1f3bce22d80ea",
+  "land_contacts": 34,
+  "direct_stencil_contacts": 9,
+  "distinct_bores": 34
+}

@@ -5,7 +5,7 @@ from native import read,verify,value
 import stability
 
 
-def trial(parts,row,scales,mode,out,label,injection=None):
+def trial(parts,row,scales,mode,out,label,injection=None,modulator_scale=1.):
     v=lambda k:value(parts,k)
     n=lambda k:float(row[k])
     rc,cc,ch,cf,rf=[v(key)*s for key,s in zip(('R124','C125','C126','C138','R133'),scales)]
@@ -25,7 +25,7 @@ def trial(parts,row,scales,mode,out,label,injection=None):
         y=s*sum(v(k) for k in ('C127','C128','C149','C150'))*ceramic+polymer
         y+=1/(.10+1/(s*v('C401')*ceramic))+1/(.10+1/(s*sum(v(k) for k in ('C1401','C1402','C1408'))*ceramic))
         if n('bank'):y+=1/(.15+1/(s*(v('C162')*.8+11e-6)))
-        plant=15/(1+(s*v('L121')*n('L_scale')+n('DCR_ohm')+v('R142')+n('Rsw_ohm'))*(y+n('load_S')))
+        plant=15*modulator_scale/(1+(s*v('L121')*n('L_scale')+n('DCR_ohm')+v('R142')+n('Rsw_ohm'))*(y+n('load_S')))
         yi=1/(v('R122')+1/(1/.275+1/v('R129')+s*v('C130')))+1/(v('R135')+v('R150'))+1/v('R171')+1/(rf+1/(s*cf))
         yf=1/(rc+1/(s*cc))+s*ch
         gd=sum(1/v(k) for k in ('R123','R132','R136','R172','R173'))
