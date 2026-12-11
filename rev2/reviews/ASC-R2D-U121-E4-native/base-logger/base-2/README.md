@@ -1,5 +1,9 @@
 # GR86 H2 logger · BASE-2
 
+**Order hold, December 11.** Independent replay reproduced repeated regulator restarts on BASE-2 and a load-release peak above 5.100 V. The previous first-article recommendation is withdrawn. [Current remediation and evidence](../base-3/README.md).
+
+## Historical assessment before independent replay
+
 **Offline checks passed. Ready for independent design review and an instrumented first article.** The display-free board retains standalone SD recording, GNSS, four pressure inputs, motion sensing, listen-only ASC CAN, optional GJP on independent CAN2, BLE and USB. The review applies to board SHA-256 `d5ccec2dcd54dbdaa21404c656389904172dddd133b3a161637193b46ca5fb2f` and firmware profile 6. Both production lots await physical and supplier sign-off. [Human review and proposed fixes](HUMAN-REVIEW.md) · [35 first-article checks](first-article.csv) · [459 issued findings and dispositions](discrepancies.csv)
 
 ## What fixed the voltage failure

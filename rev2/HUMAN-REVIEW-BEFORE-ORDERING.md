@@ -1,5 +1,9 @@
 # Rev 2 order status
 
+**Order hold, December 11.** Independent replay reproduced repeated regulator restarts on BASE-2 and a load-release peak above 5.100 V. The previous first-article recommendation is withdrawn. [Current remediation and evidence](reviews/ASC-R2D-U121-E4-native/base-logger/base-3/README.md).
+
+## Historical assessment before independent replay
+
 **BASE-2 is ready for independent review and an instrumented first article.** The display-free H2 logger passed all 13,632 operating cases and all 2,048 brownout cases. The smallest modeled 5 V margin was 1.93 mV. Production still requires physical measurements and supplier acceptance. [Current engineering package](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/README.md) · [Human review and proposed fixes](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/HUMAN-REVIEW.md) · [35 physical checks](reviews/ASC-R2D-U121-E4-native/base-logger/base-2/first-article.csv)
 
 ## Earlier E4.30 order review

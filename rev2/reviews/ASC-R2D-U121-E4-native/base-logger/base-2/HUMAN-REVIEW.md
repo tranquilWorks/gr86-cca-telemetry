@@ -1,5 +1,9 @@
 # BASE-2 first-article review
 
+**Order hold, December 11.** Independent replay reproduced repeated regulator restarts on BASE-2 and a load-release peak above 5.100 V. The previous first-article recommendation is withdrawn. [Current remediation and evidence](../base-3/README.md).
+
+## Historical assessment before independent replay
+
 Use the board marked **GR86 R2D BASE-2**, the H2 loom and base firmware profile 6. The logger records to SD with the phone absent, reads ASC on CAN1 and supports the optional matched GJP decoder on independent CAN2. Identify this revision by U123 and the released PCB hash in verification.json. Earlier engineering trials share the BASE-2 silkscreen. Record the lot, serial, firmware digest, ambient and instrument uncertainty on each capture. All 35 physical checks start as UNTESTED. [Traveler](first-article.csv) · [Design and evidence](README.md)
 
 | Check | What to measure | Response to a failure |
