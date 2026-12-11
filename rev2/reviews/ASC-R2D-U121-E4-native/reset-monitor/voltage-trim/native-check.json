@@ -1,0 +1,64 @@
+{
+  "pcb_sha256": "1b2ac3de1d553c5d095b395457f08879ceb7c09e0bd12ffed7bba7d1f8f41278",
+  "archive_sha256": "115728da8cfce558e38dc131e7f6558c3f9fb943376bc32dc135314ca422475c",
+  "components": 467,
+  "all_ground_pads": 302,
+  "open_connections": [],
+  "other_DRC": 0,
+  "ERC": 0,
+  "schematic_parity": 0,
+  "contract_check": {
+    "outside_power_sheet_verified": 368,
+    "power_sheet_references_verified": 99,
+    "rejected_mutations": {
+      "R121": "component mismatch: R121",
+      "L121": "component mismatch: L121",
+      "U125": "U125: {'5': '5V_CLK3V3', '3': '5V_COMP_MON', '4': 'GND', '1': '5V_SS_LIMIT_REF', '2': 'GND'} != {'1': '5V_SS_LIMIT_REF', '2': 'GND', '3': '5V_COMP_MON', '4': '5V_SS_LIMIT', '5': '5V_CLK3V3'}"
+    },
+    "verified_printed_rating_corrections": [
+      "C1003",
+      "C1005",
+      "C1006",
+      "C1105",
+      "C1203",
+      "C1212",
+      "C1301",
+      "C1302",
+      "C135",
+      "C136",
+      "C141",
+      "C143",
+      "C144",
+      "C145",
+      "C147",
+      "C160",
+      "C182",
+      "C804",
+      "C901",
+      "C903",
+      "C905",
+      "C906"
+    ],
+    "replaced_rating_correction_parts": [
+      "C124"
+    ]
+  },
+  "changed_parts_vs_E419": [
+    "C122",
+    "C124",
+    "C129",
+    "R171"
+  ],
+  "changed_footprints_vs_E419": [
+    "C122",
+    "C124",
+    "C129"
+  ],
+  "reverted_MPN_controls": {
+    "C122": "component mismatch: C122",
+    "C124": "component mismatch: C124",
+    "C129": "component mismatch: C129",
+    "R171": "component mismatch: R171"
+  },
+  "fabrication_release": false
+}

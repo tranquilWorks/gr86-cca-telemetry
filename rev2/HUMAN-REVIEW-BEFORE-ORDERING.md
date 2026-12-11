@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** All three remaining connections are routed. KiCad reopened the E4.21 archive with zero DRC, ERC or schematic-parity findings and all 302 ground pads connected. Cutting the bootstrap, clock sync and negative sense traces one at a time reproduced each open. The 8 V and 16 V fine-step startup simulations passed. The previous board exceeded 5.100 V in 144 hot, thin-copper startup cases. The full sweep on E4.21 and gate heating remain under investigation.
+**Hold both 25-board orders.** E4.22 changes R171 from 66.5 to 69.8 kΩ. On identical routed copper, the worst receiver test improved from 4.899619 V to 4.904177 V against the 4.900 V minimum. The editable project reopened with zero DRC, ERC or schematic-parity findings. The operating sweep, gate-drive heating, bootstrap timing and first-article qualification still determine release. The board retains direct gate drive.
 
-[Routed board, schematics and fault controls](reviews/ASC-R2D-U121-E4-native/reset-monitor/routed-board/README.md) · [Gate fixes tested](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/low-side/README.md) · [Review before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+[Current design and voltage evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/README.md) · [Gate-current investigation](reviews/ASC-R2D-U121-E4-native/reset-monitor/voltage-trim/gate-transitions/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

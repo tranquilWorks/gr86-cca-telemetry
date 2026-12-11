@@ -1,6 +1,6 @@
 # E4.11 main 5 V regulator
 
-**Current CAD.** E4.21 closes the last three connections. The reopened four-layer board passed DRC, ERC and schematic parity with all 302 ground pads connected. [Routed project and fault controls](routed-board/README.md)
+**Current CAD.** E4.22 corrects the failing hot receiver test with a same-footprint resistor change. The reopened board has zero opens, DRC, ERC or schematic-parity findings. [Latest project, measurements and remaining checks](voltage-trim/README.md)
 
 **Hold both 25-board orders.** E4.11 addresses the missed 6 ms startup target and the repeated brownout restart. It replaces the earlier enable-bias capacitors with a TPS389001-Q1 reset supervisor. A second comparator cuts enable independently on a fast input drop. The board in this directory is an engineering layout. [Open checks and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Power schematic](evidence/power-schematic.pdf) · [Previous trial and failures](../fast-cutoff/README.md)
 

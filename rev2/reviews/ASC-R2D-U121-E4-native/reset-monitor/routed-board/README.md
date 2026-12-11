@@ -15,3 +15,7 @@ C124 moves to the front of the board and uses the Murata GCM155R71H104KE02D, 100
 The board has 34 surface-mount land contacts with 34 distinct through-drills. Specify filled, planarized, copper-capped holes and have the assembler confirm the stencil at the converter and bootstrap capacitor. For the two lots, C122/C129 require 100 of the same TDK part before loading allowance, and C124 requires 50. Confirm actual allocation with the assembler. [Exact affected lands](solder-land-drills.csv) · [Via covering](https://jlcpcb.com/help/article/pcb-via-covering) · [TDK authorized distribution](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA4J1X7R2A225K125AC)
 
 The 8 V and 16 V fine-step startup baselines passed. The 10 Ω gate experiment still predicts a 32.3 A shared-current pulse, and increasing to 15 Ω introduces a pulse at low line. The as-routed PCB retains direct gate drive. [Cold-start waveforms](../cold-regression/discharged/README.md) · [Gate results](../cold-regression/fitted-checks/powered/commutation/low-side/README.md) · [Preorder review](../HUMAN-REVIEW-BEFORE-ORDERING.md)
+
+## Subsequent voltage tests
+
+The later receiver sweep found one undervoltage per copper construction. E4.22 alters R171 on identical copper and repeats the failing case. [36 standard-construction receiver cases](standard/receivers.csv) · [36 thinner-copper receiver cases](wider/receivers.csv) · [E4.22 correction](../voltage-trim/README.md)

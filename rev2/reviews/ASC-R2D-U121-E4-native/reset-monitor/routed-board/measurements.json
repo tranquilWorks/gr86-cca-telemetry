@@ -1,0 +1,48 @@
+{
+  "standard": {
+    "shared_TP122_min_V": 4.90200108,
+    "shared_TP122_peak_V": 5.08755008,
+    "TP122_min_V": 4.89999849,
+    "U151_VIN1_min_V": 4.75116439,
+    "U151_VIN2_min_V": 4.75143591,
+    "U1401_VIN_min_V": 4.83231135,
+    "U403_VIN_min_V": 4.81627304,
+    "receiver_TP122_peak_V": 5.08186103,
+    "connector_low_V": 4.906517,
+    "connector_high_V": 5.091575,
+    "remote_low_V": 4.811517,
+    "remote_high_V": 5.091575,
+    "phase_margin_deg": 31.961,
+    "worst_sensor_port": "J701",
+    "shared_passed": 120,
+    "hard_bank_failed": 60,
+    "receiver_passed": 35,
+    "receiver_failed": [
+      "timing-14-hot-64-0"
+    ],
+    "sensor_passed": 768
+  },
+  "wider": {
+    "shared_TP122_min_V": 4.90168609,
+    "shared_TP122_peak_V": 5.08755008,
+    "TP122_min_V": 4.89961902,
+    "U151_VIN1_min_V": 4.73347,
+    "U151_VIN2_min_V": 4.73377546,
+    "U1401_VIN_min_V": 4.82603223,
+    "U403_VIN_min_V": 4.80140536,
+    "receiver_TP122_peak_V": 5.08186103,
+    "connector_low_V": 4.903663,
+    "connector_high_V": 5.091151,
+    "remote_low_V": 4.808663,
+    "remote_high_V": 5.091151,
+    "phase_margin_deg": 31.913,
+    "worst_sensor_port": "J701",
+    "shared_passed": 120,
+    "hard_bank_failed": 60,
+    "receiver_passed": 35,
+    "receiver_failed": [
+      "timing-14-hot-64-0"
+    ],
+    "sensor_passed": 768
+  }
+}

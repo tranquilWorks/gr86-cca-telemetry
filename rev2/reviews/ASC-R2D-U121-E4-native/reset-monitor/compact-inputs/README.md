@@ -41,3 +41,7 @@ python3 "$replay/downstream_loads.py" board dc-transfer.csv bank-transfer.csv gr
 python3 "$replay/sensor_ports.py" board ground-transfer.csv sensor --hot-width-fraction .9 --hot-plating-mm .020
 python3 "$replay/pressure_ports.py" sensor/copper.csv sensor/sensor.csv pressure.csv
 ```
+
+## Subsequent voltage tests
+
+The full sweep on the five-open E4.20 board identified 144 startup overshoots outside 5.10 V. [Every row](full-hot-matrix/README.md) · [Latest board and voltage correction](../voltage-trim/README.md)
