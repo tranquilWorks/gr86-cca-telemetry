@@ -44,6 +44,9 @@ def run(a):
     for g,items in sorted(sets.items(),key=lambda t:-sum(geoms[i].area for i in t[1])):
         q=union_all([geoms[i] for i in items])
         records.append({'id':int(g),'area_mm2':sum(geoms[i].area for i in items),'layers':sorted({layer[i] for i in items}),'bounds':q.bounds,'pads':sorted(set(tagged[g]))})
+    if getattr(a,'surfaces',None):
+        faces=[{'pads':r['pads'],'bounds':r['bounds'],'faces':[[layer[i],geoms[i].wkb_hex] for i in sets[r['id']]]} for r in records]
+        a.surfaces.write_text(json.dumps(faces,separators=(',',':')))
     if a.routes:
         import math
         from types import SimpleNamespace
@@ -75,5 +78,5 @@ def run(a):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ('geometry','zones','output'):ap.add_argument(k,type=Path)
-    ap.add_argument('--link-geometry',type=Path);ap.add_argument('--routes',type=Path);ap.add_argument('--kernel',type=Path);ap.add_argument('--multi',type=Path)
+    ap.add_argument('--surfaces',type=Path);ap.add_argument('--link-geometry',type=Path);ap.add_argument('--routes',type=Path);ap.add_argument('--kernel',type=Path);ap.add_argument('--multi',type=Path)
     run(ap.parse_args())

@@ -5,7 +5,7 @@ from channel_loss import resistance
 from supervisor import elements
 from native import read, value, verify
 
-def deck(parts,source,floor,load,initial,bank,corner,css=None,divider_corner=0):
+def _deck(parts,source,floor,load,initial,bank,corner,css=None,divider_corner=0):
     v=lambda ref:value(parts,ref)
     cold,hot=corner=='cold',corner=='hot'
     frac=.35 if cold else (1.1 if hot else .7)
@@ -167,6 +167,24 @@ quit
 .endc
 .end
 """
+def tracking_clamp(src, reference):
+    """Account for soft-start clamp current entering the macro's 1 kΩ feedback input."""
+    original = next(row for row in src.splitlines() if row.startswith('Bdis ss 0 '))
+    external = f"""Bdis ss 0 I={{(1-v(enabled))*v(ss)/11+max(0,v(ss)-{reference})/10000}}
+Btrack ss fbea I={{max(0,v(ss)-v(fbea)-.135)/2}}
+Rinput fbea fb 1k"""
+    if src.count('40840704*(v(ref)-v(fb))') != 1:
+        raise ValueError('feedback input model changed')
+    return src.replace(original,external,1).replace('40840704*(v(ref)-v(fb))','40840704*(v(ref)-v(fbea))',1)
+
+def deck(parts,source,floor,load,initial,bank,corner,css=None,divider_corner=0):
+    result=_deck(parts,source,floor,load,initial,bank,corner,css,divider_corner)
+    if 'R137' in getattr(parts,'unfitted',()):
+        result,count=re.subn(r'^Rassist clock ss [^\n]+\n','',result,flags=re.M)
+        if count!=1:raise ValueError('missing startup resistor location')
+        return tracking_clamp(result,.792 if corner=='cold' else .808 if corner=='hot' else .8)
+    return result
+
 def run(args):
     args.out.mkdir(parents=True,exist_ok=True)
     parts=read(args.xml);verify(parts,json.loads(args.contract.read_text()))

@@ -7,11 +7,12 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
+from averaged import tracking_clamp
 from issued import FIELDS,HASHES,fixture,simulate
 from native import read,verify,value
 
 def trial(parts,row,cap,divider,assist,clamp):
-    s,stop,clock,vz=fixture(parts,row)
+    s,stop,clock,vz=fixture(dict(parts),row)
     def replace(pattern,new):
         nonlocal s
         s,n=re.subn(pattern,new,s,flags=re.M)
@@ -21,13 +22,7 @@ def trial(parts,row,cap,divider,assist,clamp):
     replace(r'^Rtriphi clock level (\S+)$',lambda m:'Rtriphi clock level '+str(float(m[1])*divider/(value(parts,'R138')/1000)))
     if clamp:
         ref=.792 if float(row['reference_V'])<1.2 else .808
-        # At the macro's tracking clamp current, its near-ideal D_D2 adds <1 mV.
-        # Use the same 1 kΩ feedback input and 135 mV internal offset.
-        # Preserve the external FB terminal current and the separate 10 kΩ SS-reference load.
-        replace(r'^Bdis ss 0 .*$',f'''Bdis ss 0 I={{(1-v(enabled))*v(ss)/11+max(0,v(ss)-{ref})/10000}}
-Btrack ss fbea I={{max(0,v(ss)-v(fbea)-.135)/2}}
-Rinput fbea fb 1k''')
-        replace(r'40840704\*\(v\(ref\)-v\(fb\)\)','40840704*(v(ref)-v(fbea))')
+        s=tracking_clamp(s,ref)
     return s,stop,clock,vz
 
 if __name__=='__main__':

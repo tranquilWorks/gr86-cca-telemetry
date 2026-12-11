@@ -5,10 +5,33 @@
     "C137": "C1210C473JAGACAUTO",
     "R137": "DNP"
   },
-  "opens": 23,
+  "opens": 22,
   "other_DRC": 0,
   "ERC": 0,
   "parity": 0,
-  "PCB_sha256": "9eab1d31b5a15fd6789efae96228bccd39505659230fb50632461dcb47a49d77",
-  "order_release": false
+  "PCB_sha256": "4a8285b66704e2aa20720f08227167bf1f0ada742bfba74748572594b49f9fe1",
+  "order_release": false,
+  "archive_reopened": true,
+  "ZIP_sha256": "4582cc45d237f1fd66d317a7e5b497a41b7a38e78bd3d8177ff4a54ff9ba620a",
+  "ground_pads": 302,
+  "open_nets": {
+    "5V_BST": 1,
+    "5V_EN": 1,
+    "5V_FB": 2,
+    "5V_SOURCE": 2,
+    "5V_SHUNT_ANODE": 1,
+    "5V_VIN_BLOCKED": 1,
+    "5V_COMP": 2,
+    "5V_BANK_A": 1,
+    "5V_SS": 2,
+    "5V_IREF25": 1,
+    "5V_RT": 1,
+    "5V_UV_SENSE": 1,
+    "5V_FB_FEED": 1,
+    "5V_SS_LIMIT": 1,
+    "5V_I_KMINUS": 1,
+    "5V_IAMP": 1,
+    "5V_SYNC": 1,
+    "5V_SYNC_OUT": 1
+  }
 }

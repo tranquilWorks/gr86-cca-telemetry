@@ -1,4 +1,4 @@
-"""Place a two-terminal power component against the copper islands it must actually join."""
+"""Place a power component against the copper islands it must actually join."""
 import argparse
 import ctypes
 import json
@@ -38,7 +38,7 @@ def main(a):
             padids={v[1] for ff in pads.values() for v in ff['pads']}
             keep=(own if (own-omitted)&padids else set().union(*(g for g in groups if uid not in g))) if groups else {u for nn,_,_,_,_,u,_ in geo if nn==n}
             keep-=omitted
-            width=.8 if ref in ('R128','C131','C148','R174','R175') else .30 if n=='5V_VIN_BLOCKED' else .22 if n=='5V_BST' else .17
+            width=.8 if ref in ('R128','C122','C127','C131','C148','R174','R175') else .30 if n=='5V_VIN_BLOCKED' else .22 if n=='5V_BST' else .17
             obstacles=[[] for _ in range(4)];drills=[];target=[[] for _ in range(4)]
             metalpad={l:[] for l in (0,3)}
             for other,ls,k,r,raw,u,g in geo:
@@ -74,7 +74,10 @@ def main(a):
             vo=np.ascontiguousarray(board&~sh.intersects_xy(via_clear,X,Y),dtype=np.uint8)
             tar=np.ascontiguousarray([sh.intersects_xy(union_all(v),X,Y) for v in target],dtype=np.uint8)
             dist=np.empty((4,ny,nx),dtype=np.float32);prev=np.empty((4,ny,nx),dtype=np.int32)
-            lib(nx,ny,ok,vo,tar,2.5/pitch,dist,prev)
+            if n.startswith("unconnected-("):
+                dist.fill(0);prev[:]=np.arange(4*cells,dtype=np.int32).reshape((4,ny,nx))
+            else:
+                lib(nx,ny,ok,vo,tar,2.5/pitch,dist,prev)
             fields[n]=(width,dist,prev.ravel(),blocked,{l:STRtree(v) for l,v in metalpad.items()})
         def branch(net,l,pt,index):
             w,dist,prev,blocked,tree=fields[net]
@@ -114,6 +117,12 @@ def main(a):
             if ref in ('R121','C124','R124','C137','R135','R184'):
                 sep=np.hypot(x-pads['U121']['xy'][0],y-pads['U121']['xy'][1])
                 cost+=.35*sep;cost[sep>(12 if ref in ('R121','C124') else 25)]=np.inf
+            if ref in ('C122','C127'):
+                center=pads['Q121' if ref=='C122' else 'R142']['xy']
+                spacing=np.hypot(x-center[0],y-center[1]);cost+=.70*spacing
+                cost[spacing>19]=np.inf
+            if ref=='U126':
+                sense=np.hypot(x-pads['R142']['xy'][0],y-pads['R142']['xy'][1]);cost[sense>15]=np.inf;cost+=.6*sense
             if ref=='C129':
                 sep=np.hypot(x-pads['Q121']['xy'][0],y-pads['Q121']['xy'][1]);cost[sep>a.input_cap_radius_mm]=np.inf;cost+=.40*sep
             cost+=.04*np.hypot(x-f['xy'][0],y-f['xy'][1])
@@ -129,13 +138,13 @@ def main(a):
                 if any(o['layer']==layer and math.dist(o['xy'],(x[j],y[j]))<.9 and o['score']<=cost[j] for o in options):continue
                 routes=[];shapes=[];valid=True
                 for k,(net,idx,xp,yp,padboxes) in enumerate(data):
-                    path=branch(net,layer,[round(xp[j],6),round(yp[j],6)],int(idx[j]))
+                    path=[] if net.startswith("unconnected-(") else branch(net,layer,[round(xp[j],6),round(yp[j],6)],int(idx[j]))
                     if path is None:valid=False;break
-                    other=data[1-k][4][j]
+                    neighbors=[(v[0],v[4][j]) for v in data if v[0]!=net]
                     for ll,p,q,w in path:
                         sh1=Point(p).buffer(.30) if ll==-1 else LineString([p,q]).buffer(w/2)
                         if ll==-1 and any(sh1.distance(o[4][j])<.055 for o in data):valid=False;break
-                        if ll in (-1,layer) and sh1.distance(other)<max(.15,cs.get(net,0),cs.get(data[1-k][0],0))+.004:valid=False;break
+                        if ll in (-1,layer) and any(sh1.distance(other)<max(.15,cs.get(net,0),cs.get(othernet,0))+.004 for othernet,other in neighbors):valid=False;break
                         if any(key!=net and (L==ll or L==-1 or ll==-1) and sh1.distance(s)<max(.15,cs.get(net,0),cs.get(key,0))+.004 for key,L,s in shapes):valid=False;break
                         shapes.append((net,ll,sh1))
                     if not valid:break

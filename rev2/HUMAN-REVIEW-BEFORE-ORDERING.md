@@ -1,12 +1,10 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** The 8 V discharged switching test failed. E4.18 reached 4.684686 V at TP122 and a 134.61 ns minimum off-time. The limits are 4.90 V and 200 ns. At 16 V the model also recorded undervoltage before the solver stopped. [Waveforms and measured cycles](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/README.md)
+**Hold both 25-board orders.** E4.19 removes the external soft-start pull-up and fits a 47 nF C137. All 4,768 issued averaged voltage cases passed with the corrected feedback model. All 16 adverse controls failed as expected. The limiting fine repeats gave 4.905420–5.093817 V. E4.18 previously fell to 4.684686 V in the discharged switching test at 8 V. E4.19 still needs the full switching result at both input limits. [Failed waveform and correction](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/README.md) · [E4.19 case results and replay](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/README.md)
 
-The 4,768 passing averaged cases omitted a soft-start current path into feedback. Adding that path reproduced the 8 V voltage minimum within 1.3 mV. E4.19 leaves R137 unpopulated and fits a 47 nF C137. It passed six targeted averaged tests. Full switching and startup qualification remain open. [Editable proposed fix and fitted BOM](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/README.md)
+The E4.19 board has 22 open connections. The half-bridge now connects to L121, with 0.80 mm copper from the switching via to the winding. Reopening the editable project reproduced zero other DRC findings, zero ERC messages and matching schematic parity. All 302 grounded pads remain connected. [Editable project](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/E4.19-editable-trial.zip) · [Copper extraction](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/switch-copper.csv) · [Native checks](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/E4.19-native-check.json)
 
-The board has 23 open connections. All 302 ground pads connect and the reopened E4.18 project passed ERC, schematic parity and all other native DRC checks. Two copper paths lowered the modeled hot resistance to the 3.3 V converter input from 200.65 to 99.21 mΩ. TP122 still needs a connection to R128. [Per-pin resistance and native board checks](reviews/ASC-R2D-U121-E4-native/reset-monitor/gate-review/README.md)
-
-The engineer and factory still need to confirm the low-bootstrap timing, MOSFET losses, component allocation, stack and first-article measurements. Regenerate production files from the design that passes. [Outstanding work and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+Complete the remaining copper, qualify the switching and thermal limits, confirm factory allocation and construction, and capture the first article. Production files for the two lots are on hold. [Human review and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

@@ -14,6 +14,12 @@ def run(a):
     tree=STRtree(gs);a.out.mkdir(parents=True,exist_ok=True);results=[]
     for pos,(net,start,end) in enumerate(d['links']):
         if a.start>pos or pos>=a.stop or (net in ('GND','+3V3','+5V') and not a.ground):continue
+        if a.power_pins and net=='5V_SW':
+            pinset={m[-1] for m in metal if m[0]==net and (m[2]=='via' or (m[2]=='line' and m[3]>=.22))}
+            pinset.update(a.power_pins)
+            start=[*start[:5],[v for v in start[5] if v[4] in pinset]]
+            end=[*end[:5],[v for v in end[5] if v[4] in pinset]]
+            if not start[5] or not end[5]:raise ValueError('missing switch power terminal')
         links=[(net,start,end)];displace=set()
         probes=[(Point(pt[:2]),a.halo) for pt in (start,end)]
         if a.corridor:
@@ -21,7 +27,12 @@ def run(a):
         for shape,span in probes:
             for i in tree.query(shape,predicate='dwithin',distance=span):
                 other,layers,kind,_,_,uid=metal[i]
-                if other!=net and kind in ('line','via') and other not in ('5V_HO','5V_LO','5V_SW','5V_VIN_BLOCKED') and d['classes'].get(other)!='HV100':displace.add(i)
+                if a.movable and other not in a.movable:continue
+                if other==net or kind not in ('line','via'):continue
+                if a.input_branch and other=='5V_VIN_BLOCKED' and kind=='line' and metal[i][3]<=.155:
+                    displace.add(i)
+                elif other not in ('5V_HO','5V_LO','5V_SW','5V_VIN_BLOCKED') and d['classes'].get(other)!='HV100':
+                    displace.add(i)
         if not displace:continue
         vias={(metal[i][0],*metal[i][4][0]) for i in displace if metal[i][2]=='via'}
         view={**d,'links':links,'metal':[m for i,m in enumerate(metal) if i not in displace],
@@ -74,4 +85,4 @@ def run(a):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ('geometry','kernel','multi','out'):ap.add_argument(k,type=Path)
-    ap.add_argument('--corridor',type=float,default=0);ap.add_argument('--pitch',type=float,default=.09);ap.add_argument('--margin',type=float,default=8);ap.add_argument('--guard',type=float,default=.025);ap.add_argument('--narrow',action='store_true');ap.add_argument('--ground',action='store_true');ap.add_argument('--local-cuts',action='store_true');ap.add_argument('--weighted',action='store_true');ap.add_argument('--halo',type=float,default=2.2);ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int,default=1000);run(ap.parse_args())
+    ap.add_argument('--input-branch',action='store_true',help='Permit displacement of the 0.30 mm controller input branch only');ap.add_argument('--power-pins',nargs='+');ap.add_argument('--movable',nargs='+');ap.add_argument('--corridor',type=float,default=0);ap.add_argument('--pitch',type=float,default=.09);ap.add_argument('--margin',type=float,default=8);ap.add_argument('--guard',type=float,default=.025);ap.add_argument('--narrow',action='store_true');ap.add_argument('--ground',action='store_true');ap.add_argument('--local-cuts',action='store_true');ap.add_argument('--weighted',action='store_true');ap.add_argument('--halo',type=float,default=2.2);ap.add_argument('--start',type=int,default=0);ap.add_argument('--stop',type=int,default=1000);run(ap.parse_args())

@@ -1,14 +1,20 @@
 import re
 from xml.etree.ElementTree import parse
 
+class NativeParts(dict):
+    def __init__(self, values, unfitted):
+        super().__init__(values)
+        self.unfitted = frozenset(unfitted)
+
 def read(xml):
     doc = parse(xml)
     pins = {}
     for net in doc.findall("nets/net"):
         for node in net.findall("node"):
             pins.setdefault(node.get("ref"), {})[node.get("pin")] = net.get("name")
-    return {c.get("ref"): (c.findtext("value"), c.findtext('fields/field[@name="MPN"]'),pins.get(c.get("ref"),{}))
+    parts = {c.get("ref"): (c.findtext("value"), c.findtext('fields/field[@name="MPN"]'),pins.get(c.get("ref"),{}))
             for c in doc.findall("components/comp")}
+    return NativeParts(parts, (c.get("ref") for c in doc.findall("components/comp") if c.find("property[@name='dnp']") is not None))
 
 def value(parts, ref):
     match = re.fullmatch(r'([0-9.]+)([Rkmunp]?)', parts[ref][0].split()[0])

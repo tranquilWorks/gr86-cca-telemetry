@@ -1,0 +1,152 @@
+[
+  {
+    "case": "balanced-clock/locked/16-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "9777c43900b8e5ea861fcfab63d03ba503b57c76b57d8bdd3dce4ad7864ee315",
+    "deck_sha256": "5f38a742d9334ca55a17e23217980542f4d10d54604da098c46115fd1a9eff7f"
+  },
+  {
+    "case": "balanced-clock/locked/16-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "ea376e399c487c14a91e03f3e06cd310db9d55e4c7d7784c1d1bc01ea75c1593",
+    "deck_sha256": "4739dad722e3d64111dc9d399ecd5e8b15f1227a399daaf5da68fd62221a93f5"
+  },
+  {
+    "case": "balanced-clock/locked/16-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "9c485408305da038456063b9a17d4a57a69c10279b444b44cdee042c98699b54",
+    "deck_sha256": "c8081dde4bdc9ef69362959b0145cf730e67fd952d63a823084d489b9782dc75"
+  },
+  {
+    "case": "balanced-clock/locked/8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "751d3724065c99942fd0e879162dd6a474dfb6114659caf0d31428a2e3cb8800",
+    "deck_sha256": "67e0d0986fd10d138b9c0928e27bbf3de7551162819fc24c349027f883ca9ce7"
+  },
+  {
+    "case": "balanced-clock/locked/8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "611092e50cdf0f99c5b671a59c456a5e6d6e1daf41e69401f4859a49f38c4709",
+    "deck_sha256": "e8ab79bf689bc76463aa23b42c920a8499455d2419ea92cf47d3c5573d33f325"
+  },
+  {
+    "case": "balanced-clock/locked/8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "e679dcd7d29dc822fd546bbe5e0ff520142e980d4ba847a4f7cabd3f12fb2c3b",
+    "deck_sha256": "8245f4b0b5744bc51befe84b511f4bfe96165aef49ac57a947d98757d95987c4"
+  },
+  {
+    "case": "balanced-clock/lost-high/16-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "d6af9470f1c02953fdcb95a84ae88d2120543317e16bc3fd773d2723c5440def",
+    "deck_sha256": "0f6288799d1b5317472d4a20a24c847b6785a60b42d4d0505bcd7ac8e349e2a3"
+  },
+  {
+    "case": "balanced-clock/lost-high/16-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "5b5aa2918b04d973b99cd5660ffb6404e2c26dcc250861df904fcfcfef4442e6",
+    "deck_sha256": "664624c387b24afacb778ba5cfe9cbcb69c618cab328d8b5109335710b13014a"
+  },
+  {
+    "case": "balanced-clock/lost-high/16-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "054ce14d61a482582022febb7cefb18d355f337a31701fd9c3adde9b3c066087",
+    "deck_sha256": "76e1d563567a4be37352281eb4921fe43fd38bd8a8c2f550b43768415f187a4e"
+  },
+  {
+    "case": "balanced-clock/lost-high/8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "125750dee37b2ff919225ff429b836bd80c83985d30193babecbb35f5fd2ed53",
+    "deck_sha256": "03a793cebf7aede64e0af0dda38116b78e1685a2a36b39b508a72efcfad1f155"
+  },
+  {
+    "case": "balanced-clock/lost-high/8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "7a515b6ed7f7b618ce07a0fa63b56de0095f5eed4a6978fd34487f7883a0d66b",
+    "deck_sha256": "874e0a7ea78049873f95bb186b362b9c30745ac7c9bb07c927ca093463f9d16a"
+  },
+  {
+    "case": "balanced-clock/lost-high/8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "2160a6f7ff7ef211bf1d7899de8af146fa13b1845187973725ef0579aa3674c4",
+    "deck_sha256": "16ac1a15eea1ed79f582d74ac6257e42846601cd7497fcc3563c957656c4003d"
+  },
+  {
+    "case": "balanced-clock/lost-low/16-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "92955c2bb9e188af06c1ca1b83b23cb0a5f8535505980feaa8b414923036b952",
+    "deck_sha256": "3d769cbc2a0cc49c710806b875c93ea8aaaf4a59a1de4ae556bfe50f81d7f022"
+  },
+  {
+    "case": "balanced-clock/lost-low/16-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "ac24f88d42fe4532f2529fa4d650c03a16e8899dcc2aef9772236cb279463f8e",
+    "deck_sha256": "27657a0d3e93e70fb49a20887c4b672e155f367f11a0780231b4ded89517be4f"
+  },
+  {
+    "case": "balanced-clock/lost-low/16-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "1321c55b39e17701616977cbc1034213645e25b2ebc969dd81740e1c68c9c2a0",
+    "deck_sha256": "60fec1811fdc3f82699da01219ac75138b1ed900fa25c1e90717617a94209bec"
+  },
+  {
+    "case": "balanced-clock/lost-low/8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "8d635f52ea5fbde06bf13b6a072e1559b63941e7151cc7d4c173127917b61517",
+    "deck_sha256": "d356640733197db743828bdb7d418f45d218c7026b4e47d8582568bb6d6b0a84"
+  },
+  {
+    "case": "balanced-clock/lost-low/8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "b1404c71b0de792332e6500a1aa16c21ab4f38788a7ab0bca8a55717a6712a69",
+    "deck_sha256": "a8ae5d02b840aea1f428a8a60aa810cf4d3e2209b54ebc54f65f3879a85877ff"
+  },
+  {
+    "case": "balanced-clock/lost-low/8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "b08c7a86238003d4d45cd2661570b955b417fd4a5a55f0b9c8f9d5b7a115c1e0",
+    "deck_sha256": "809ea54281090e2f4fbf226f0b68904a3d6709611b66296850eecd8de1e139bd"
+  },
+  {
+    "case": "balanced-powered/lost-high/7.8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "9a9e03ee9221084da57fa25c701cdd0b8e160bcb056643c56d68b17521fc1b7b",
+    "deck_sha256": "e0d195f74d0337ea216c78b3a0edde5e2c856fd5f54bafea8100b56b67c1b1e4"
+  },
+  {
+    "case": "balanced-powered/lost-high/7.8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "bb8f10703a78dd6e55ea5d3699be723a63af0b521ee777c7365dedc4b98df8fa",
+    "deck_sha256": "99c0abb65cb18845f305919f008f03a61b89793d6669a59b88041537bec1239a"
+  },
+  {
+    "case": "balanced-powered/lost-high/7.8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "c1c11aedde9181b69bfd90f32f70fda7341717bf579f90a6a77064715ee956b3",
+    "deck_sha256": "7ead8ed4e1076dec044150ea5c58b62c65ac1e71a26ee62dbb0db5065e8edc1a"
+  },
+  {
+    "case": "balanced-powered/lost-low/7.8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "01d7a7d565e1bfd8ee03f413132719d2af38053737ee2d614d6cb2614911b635",
+    "deck_sha256": "f7ecf4528d9a142c1a402820cb9867c88cd83883ad6c666764e6da7d7caa6c8b"
+  },
+  {
+    "case": "balanced-powered/lost-low/7.8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "bdac2691949738bbe6c0a801fd61673c2e0a6454550ad088764f0c540fefd24c",
+    "deck_sha256": "7f7f8ced01872f37fbe9490d54dae6b9bc4eadc22de7ae2e02bc219e83696249"
+  },
+  {
+    "case": "balanced-powered/lost-low/7.8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "c09eace194762c636c8b3059d51b79fde3d5f3baae0510138786a7fdb3baf195",
+    "deck_sha256": "03926efeb9996356bc5bde049ab2fe7ad506b76e4129d6464477384195e93a12"
+  },
+  {
+    "case": "balanced-powered/pin/16.0-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "8096c91fe2a5613efa2652a230d4dfecbb7a27b1f4922a057a9e74e333eccdf0",
+    "deck_sha256": "eeb36d2bf87f73746f9e94dc9ed1f63a1a18a00c5e00bff9e8ccd9b8e6498b00"
+  },
+  {
+    "case": "balanced-powered/pin/16.0-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "b04d6bb33f54a1dba6270ca7e36fca9648d7dcfcf36be6f5a2ae31d34d98729f",
+    "deck_sha256": "c98c6a7c43308547e6d45c46bfe697ab21b295e4a317b8b165e50cc1c29a7dd6"
+  },
+  {
+    "case": "balanced-powered/pin/16.0-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "b8d0a1cf785564b2d8fa99c28cfe5b44586263cc5ef4da9f6180d11bc200dd2a",
+    "deck_sha256": "cfb21ea5b008331a02ff9827c3c2fad2892cdcd797dd90aed70edafbc019f811"
+  },
+  {
+    "case": "balanced-powered/pin/7.8-3.267-3.135-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "eccc44d854e9ccb2357a37b8c8ec868853d6e90a4c9fb96cd7436c23cc79af1b",
+    "deck_sha256": "d59dc9368bbdcea6c2077fc7b62e77aab88edd15e90062f18024b2e908b9688c"
+  },
+  {
+    "case": "balanced-powered/pin/7.8-3.3-3.3-0.503-0.04-0.15-420/trial.cir",
+    "original_sha256": "508c646282f296f7f16d2e2ae7b30797d2e1d8bf25588cc56f04ff78abf46909",
+    "deck_sha256": "ec92537fc1c2f84ca7d71008ed2cd7ddb6288bcb03670bf0d34f026f9eb9c617"
+  },
+  {
+    "case": "balanced-powered/pin/7.8-3.333-3.465-0.503-0.16-0.99-420/trial.cir",
+    "original_sha256": "0143f589e84a737eea2a829bfa39ac5af58e6c66a12e16f61ab1373902653c48",
+    "deck_sha256": "b8c4c1ea0880a76de2d041184c33fda52d9cc81546134a56210042cfc2ac9a08"
+  }
+]

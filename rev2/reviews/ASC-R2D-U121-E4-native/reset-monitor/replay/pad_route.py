@@ -9,7 +9,7 @@ from shapely import LineString, Point, box, intersects_xy, union_all
 from grid_route import area
 from island_route import endpoints
 
-def solve(d,link,pitch,width,margin,library):
+def solve(d,link,pitch,width,margin,library,terminal_faces=None):
     net,a,b=link
     rect=box(min(a[0],b[0])-margin,min(a[1],b[1])-margin,max(a[0],b[0])+margin,max(a[1],b[1])+margin)
     x,y,X,Y=rect.bounds;xs=np.arange(x,X+pitch,pitch);ys=np.arange(y,Y+pitch,pitch)
@@ -31,6 +31,11 @@ def solve(d,link,pitch,width,margin,library):
             dr=sh.buffer(.30+sep)
             for layer in ls:material[layer].append(sh.buffer(width/2+sep))
             drill.append(dr)
+    if terminal_faces is not None:
+        for i,faces in enumerate(terminal_faces):
+            for layer,surface in faces:
+                clipped=surface.intersection(rect).buffer(-.02)
+                if not clipped.is_empty:surfaces[i][layer].append(clipped)
     for n,pt,r,pth in d['holes']:
         sh=Point(pt)
         if not rect.buffer(1).covers(sh):continue
