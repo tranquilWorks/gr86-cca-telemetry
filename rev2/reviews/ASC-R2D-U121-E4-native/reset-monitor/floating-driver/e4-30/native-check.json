@@ -1,0 +1,36 @@
+{
+  "outside_power_sheet_verified": 368,
+  "power_sheet_references_verified": 141,
+  "rejected_mutations": {
+    "R121": "component mismatch: R121",
+    "L121": "component mismatch: L121",
+    "U125": "U125: {'5': '5V_CLK3V3', '3': '5V_COMP_MON', '4': 'GND', '1': '5V_SS_LIMIT_REF', '2': 'GND'} != {'1': '5V_SS_LIMIT_REF', '2': 'GND', '3': '5V_COMP_MON', '4': '5V_SS_LIMIT', '5': '5V_CLK3V3'}"
+  },
+  "verified_printed_rating_corrections": [
+    "C1003",
+    "C1005",
+    "C1006",
+    "C1105",
+    "C1203",
+    "C1212",
+    "C1301",
+    "C1302",
+    "C135",
+    "C136",
+    "C141",
+    "C143",
+    "C144",
+    "C145",
+    "C147",
+    "C160",
+    "C182",
+    "C804",
+    "C901",
+    "C903",
+    "C905",
+    "C906"
+  ],
+  "replaced_rating_correction_parts": [
+    "C124"
+  ]
+}

@@ -1,6 +1,6 @@
 # Rev 2 order status
 
-**Hold the first article and both 25-board lots.** The revised auxiliary supply stayed enabled in ten cold-start simulations. The original 20.173 V hot-start case exceeded the current guard. The first damping change then exceeded the switch voltage rating. Twenty warm main-rail cases passed the voltage and pulse-timing checks, with low-side MOSFET heating still open. The reopened PCB has 28 missing connections. [Design, measurements and trial fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/refit/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold the prototype and both 25-board lots.** E4.30 passed all 44 forced auxiliary tests and both high-input startup simulations. The cold peak was 59.05 V on a 60 V switch. The revised low-side gate resistor reduced modeled switch loss from 1.706 W to 0.548 W in the same test. Full-board startup, temperature and the remaining 26 PCB connections are still open. [E4.30 engineering design and evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/e4-30/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

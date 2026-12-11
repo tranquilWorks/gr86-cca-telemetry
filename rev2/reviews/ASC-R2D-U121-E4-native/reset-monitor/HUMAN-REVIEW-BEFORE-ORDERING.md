@@ -1,5 +1,11 @@
 # Before either Rev 2 order
 
+## E4.30 engineering review
+
+**Hold the prototype and both 25-board lots.** The revised auxiliary stage passed all 44 forced tests and both high-input startup simulations. Its cold peak was 59.05 V on a 60 V switch. Full-board cold startup, heating and 26 open connections still need work. [E4.30 measurements, editable design and next checks](floating-driver/e4-30/README.md)
+
+## Earlier checks
+
 **Hold the first article and both lots.** All ten simulations of the fitted auxiliary supply started without a dropout. The 20.173 V hot start exceeded the 3.6 A guard, and a 150 Ω damping trial exceeded the switch voltage rating. Slower low-side turn-on is under test for MOSFET heating. The latest native PCB has 28 open connections. [Current design, test evidence and proposed corrections](floating-driver/refit/README.md)
 
 **Hold both orders.** The fitted E4.27 schematic reopens with zero ERC findings. All 44 auxiliary power-stage cases passed. At 16 V, one gate-drive case dipped to 6.874 V bootstrap and a clock-loss trial produced a 26 ns pulse. Cold startup and final PCB qualification are still open. [Schematic and measured results](floating-driver/README.md)
