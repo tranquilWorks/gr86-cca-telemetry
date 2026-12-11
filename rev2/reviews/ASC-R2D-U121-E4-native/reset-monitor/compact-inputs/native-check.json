@@ -1,0 +1,148 @@
+{
+  "pcb_sha256": "edcfe70b5fcb63cc605e1ab9f11ee93e90c220ec7b1c9d781aa6cd846dfc8d47",
+  "archive_sha256": "6c668aa3edd42eec697066168f922a45f918bbb9e6b8239d61c63cac6f07b4f2",
+  "components": 467,
+  "all_ground_pads": 302,
+  "open_connections": [
+    [
+      {
+        "description": "Pad 17 [5V_BST] of U121 on B.Cu",
+        "pos": {
+          "x": 53.54,
+          "y": 28.43
+        },
+        "uuid": "fa30fd5c-f7a9-4165-89e7-98bfd1b97cec"
+      },
+      {
+        "description": "Pad 1 [5V_BST] of C124 on B.Cu",
+        "pos": {
+          "x": 55.765,
+          "y": 25.38
+        },
+        "uuid": "087045e9-2109-45aa-b96a-d1008fc1f26f"
+      }
+    ],
+    [
+      {
+        "description": "Pad 1 [5V_RT] of R121 on B.Cu",
+        "pos": {
+          "x": 41.9,
+          "y": 31.05
+        },
+        "uuid": "41f417df-494c-4715-8de3-a3bdff7ddc16"
+      },
+      {
+        "description": "Pad 2 [5V_RT] of U121 on B.Cu",
+        "pos": {
+          "x": 56.84,
+          "y": 27.43
+        },
+        "uuid": "84276686-aaeb-4e55-a568-83256b284956"
+      }
+    ],
+    [
+      {
+        "description": "Pad 3 [5V_I_KMINUS] of U126 on F.Cu",
+        "pos": {
+          "x": 45.6375,
+          "y": 53.525
+        },
+        "uuid": "4e999ffb-098b-4a44-ad53-934c0aae1659"
+      },
+      {
+        "description": "Pad 3 [5V_I_KMINUS] of R142 on B.Cu",
+        "pos": {
+          "x": 61.73,
+          "y": 52.37
+        },
+        "uuid": "90ac2bd9-249b-4bfc-b2a9-4f697a7185c2"
+      }
+    ],
+    [
+      {
+        "description": "Pad 8 [5V_IAMP] of U126 on F.Cu",
+        "pos": {
+          "x": 51.3625,
+          "y": 52.225
+        },
+        "uuid": "d8d86c6c-15ac-4f02-b8b9-898402396b95"
+      },
+      {
+        "description": "Pad 1 [5V_IAMP] of R145 on B.Cu",
+        "pos": {
+          "x": 64.475,
+          "y": 26.6
+        },
+        "uuid": "a105eb8b-0613-4c12-b7c9-226fb99d1fe2"
+      }
+    ],
+    [
+      {
+        "description": "Pad 6 [5V_SYNC] of U124 on F.Cu",
+        "pos": {
+          "x": 38.9,
+          "y": 53.4625
+        },
+        "uuid": "6d3bbe00-0916-43bd-8be8-9f93b87f44aa"
+      },
+      {
+        "description": "Pad 8 [5V_SYNC] of U121 on B.Cu",
+        "pos": {
+          "x": 56.84,
+          "y": 30.43
+        },
+        "uuid": "39b71beb-6a92-4fc1-91e2-54999aced2bb"
+      }
+    ]
+  ],
+  "other_DRC": 0,
+  "ERC": 0,
+  "schematic_parity": 0,
+  "contract_check": {
+    "outside_power_sheet_verified": 368,
+    "power_sheet_references_verified": 99,
+    "rejected_mutations": {
+      "R121": "component mismatch: R121",
+      "L121": "component mismatch: L121",
+      "U125": "U125: {'5': '5V_CLK3V3', '3': '5V_COMP_MON', '4': 'GND', '1': '5V_SS_LIMIT_REF', '2': 'GND'} != {'1': '5V_SS_LIMIT_REF', '2': 'GND', '3': '5V_COMP_MON', '4': '5V_SS_LIMIT', '5': '5V_CLK3V3'}"
+    },
+    "verified_printed_rating_corrections": [
+      "C1003",
+      "C1005",
+      "C1006",
+      "C1105",
+      "C1203",
+      "C1212",
+      "C124",
+      "C1301",
+      "C1302",
+      "C135",
+      "C136",
+      "C141",
+      "C143",
+      "C144",
+      "C145",
+      "C147",
+      "C160",
+      "C182",
+      "C804",
+      "C901",
+      "C903",
+      "C905",
+      "C906"
+    ]
+  },
+  "changed_parts_vs_E419": [
+    "C122",
+    "C129"
+  ],
+  "changed_footprints_vs_E419": [
+    "C122",
+    "C129"
+  ],
+  "reverted_MPN_controls": {
+    "C122": "component mismatch: C122",
+    "C129": "component mismatch: C129"
+  },
+  "fabrication_release": false
+}

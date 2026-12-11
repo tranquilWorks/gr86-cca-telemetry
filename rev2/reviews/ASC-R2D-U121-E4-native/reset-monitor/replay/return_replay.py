@@ -70,6 +70,7 @@ def rows(p):
 
 def run(a):
     parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()));tables=rows(a.matrix);bank=rows(a.bank);ground=rows(a.ground)
+    input_rows=rows(a.input_matrix) if getattr(a,'input_matrix',None) else None
     issued=rows(a.issued/'issued.csv');ids={(r['source'],r['source_row']) for r in rows(a.limiting)}
     jobs=[];a.out.mkdir(exist_ok=True,parents=True)
     for corner in ('hot','nominal'):
@@ -82,6 +83,9 @@ def run(a):
             for fraction in a.fractions:
                 for fitted in a.input_cases:
                     deck=apply_ground(d,parts,g,gnet,fraction,fitted=='complete')
+                    if input_rows:
+                        from input_ports import connect
+                        deck=connect(deck,input_rows,corner)
                     tag=f'{row["source"]}-{row["source_row"]}-{corner}-{fraction:g}-{fitted}'
                     jobs.append((tag,row,corner,fraction,fitted,deck))
     def solve(job):
@@ -109,5 +113,5 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('xml','contract','matrix','bank','ground','issued','limiting','out'):p.add_argument(key,type=Path)
-    p.add_argument('--input-cases',nargs='+',default=['complete','C122-open'],choices=['complete','C122-open']);p.add_argument('--fractions',type=float,nargs='+',default=[0,.25,.5,.75,1])
+    p.add_argument('--input-matrix',type=Path);p.add_argument('--input-cases',nargs='+',default=['complete','C122-open'],choices=['complete','C122-open']);p.add_argument('--fractions',type=float,nargs='+',default=[0,.25,.5,.75,1])
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--spice',default='ngspice');run(p.parse_args())

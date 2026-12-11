@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** The E4.19 engineering board has ten open connections. On its extracted copper all 120 operating simulations and 36 receiver-input cases passed. The 60 hard-bank controls failed as expected. A second set with thinner copper also passed its stated input screens. At 16 V the switching model still predicts significant loss from both MOSFETs conducting at once.
+**Hold both 25-board orders.** E4.20 has five open connections. The input capacitors now connect to the controller and high-side MOSFET. Both copper constructions passed 120 operating cases, 36 receiver cases and 768 sensor cases apiece. All 60 hard-bank controls per construction failed as expected. The remote sensor stayed above 4.808 V with the 95 mV cable allowance. A 0.20 Ω hot cable/contact limit meets the proposed ±3 psi pressure budget in the model. At 16 V the gate model still predicts both MOSFETs conducting at once. Physical qualification and lot allocation remain open.
 
-[Editable board and voltage measurements](reviews/ASC-R2D-U121-E4-native/reset-monitor/layout-review/README.md) · [Gate-current evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/README.md) · [Open items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+[Editable board, schematics and model results](reviews/ASC-R2D-U121-E4-native/reset-monitor/compact-inputs/README.md) · [Gate-current evidence](reviews/ASC-R2D-U121-E4-native/reset-monitor/cold-regression/fitted-checks/powered/commutation/README.md) · [Open items and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

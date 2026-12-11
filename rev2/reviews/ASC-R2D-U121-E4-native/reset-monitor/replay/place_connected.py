@@ -11,6 +11,7 @@ from grid_route import area
 from island_route import endpoints
 
 def main(a):
+    vr=a.via_land/2;hr=a.via_hole/2
     src=a.base;d=endpoints(json.load((src/'geometry.json').open()))
     pads=json.load((src/'pads.json').open());axes=json.load((src/'axes.json').open())
     outline=area(d['outline']).buffer(-.50)
@@ -42,6 +43,8 @@ def main(a):
                 keep=set(next(g for g in groups if source in g))
             keep-=omitted
             width=.8 if ref in ('R128','C122','C127','C131','C148','R174','R175') else .30 if n=='5V_VIN_BLOCKED' else .22 if n=='5V_BST' else .17
+            if a.cap_width is not None and ref in ('C122','C129'):
+                width=a.cap_width
             obstacles=[[] for _ in range(4)];drills=[];target=[[] for _ in range(4)]
             metalpad={l:[] for l in (0,3)}
             for other,ls,k,r,raw,u,g in geo:
@@ -50,25 +53,25 @@ def main(a):
                     if u in keep:
                         inner=g.buffer(-.025)
                         for l in ls:target[l].append(inner)
-                    if k in ('via','pad'):drills.append(g.buffer(.34))
+                    if k in ('via','pad'):drills.append(g.buffer(vr+.04))
                     if k=='via':
                         for l in (0,3):metalpad[l].append(g.buffer(.07))
                     continue
                 sep=max(.15,cs.get(n,0),cs.get(other,0),r if k=='pad' else 0)+.008
-                mask=g.buffer(width/2+sep,quad_segs=6);drills.append(g.buffer(.30+sep,quad_segs=6))
+                mask=g.buffer(width/2+sep,quad_segs=6);drills.append(g.buffer(vr+sep,quad_segs=6))
                 for l in ls:
                     obstacles[l].append(mask)
                     if l in (0,3):metalpad[l].append(g.buffer(sep,quad_segs=6))
             for other,pt,r,pth in holes:
                 clearance=.30 if pth else .25
-                drills.append(pt.buffer(r+.15+clearance+.008))
+                drills.append(pt.buffer(r+hr+clearance+.008))
                 if other!=n:
                     mask=pt.buffer(r+width/2+clearance+.008)
                     for l in range(4):obstacles[l].append(mask)
             for ls,nt,nv,g in rules:
                 if nt:
                     for l in ls:obstacles[l].append(g.buffer(width/2+.008))
-                if nt or nv:drills.append(g.buffer(.305))
+                if nt or nv:drills.append(g.buffer(vr+.005))
             if n=='GND':
                 for l in (0,3):target[l].append(filled[l].buffer(-.22))
             blocked=[union_all(v) for v in obstacles]
@@ -93,7 +96,7 @@ def main(a):
             nodes.insert(0,(l,pt));out=[];i=0
             while i+1<len(nodes):
                 ll,start=nodes[i];j=i+1
-                if nodes[j][0]!=ll:out.append([-1,start,start,.6]);i=j;continue
+                if nodes[j][0]!=ll:out.append([-1,start,start,a.via_land]);i=j;continue
                 while j+1<len(nodes) and nodes[j+1][0]==ll:j+=1
                 while j>i+1 and blocked[ll].intersects(LineString([start,nodes[j][1]])):j-=1
                 end=nodes[j][1]
@@ -127,7 +130,7 @@ def main(a):
                 cost+=.4*dist_anchor;cost[dist_anchor>limit]=np.inf
             if ref in ('R121','C124','R124','C137','R135','R184'):
                 sep=np.hypot(x-pads['U121']['xy'][0],y-pads['U121']['xy'][1])
-                cost+=.35*sep;cost[sep>(12 if ref in ('R121','C124') else 25)]=np.inf
+                cost+=.35*sep;cost[sep>(a.control_radius_mm if ref in ('R121','C124') else 25)]=np.inf
             if ref in ('C122','C127'):
                 center=pads['Q121' if ref=='C122' else 'R142']['xy']
                 spacing=np.hypot(x-center[0],y-center[1]);cost+=.70*spacing
@@ -157,7 +160,7 @@ def main(a):
                     if path is None:valid=False;break
                     neighbors=[(v[0],v[4][j]) for v in data if v[0]!=net]
                     for ll,p,q,w in path:
-                        sh1=Point(p).buffer(.30) if ll==-1 else LineString([p,q]).buffer(w/2)
+                        sh1=Point(p).buffer(vr) if ll==-1 else LineString([p,q]).buffer(w/2)
                         if ll==-1 and any(sh1.distance(o[4][j])<.055 for o in data):valid=False;break
                         if ll in (-1,layer) and any(sh1.distance(other)<max(.15,cs.get(net,0),cs.get(othernet,0))+.004 for othernet,other in neighbors):valid=False;break
                         if any(key!=net and (L==ll or L==-1 or ll==-1) and sh1.distance(s)<max(.15,cs.get(net,0),cs.get(key,0))+.004 for key,L,s in shapes):valid=False;break
@@ -179,5 +182,7 @@ if __name__=='__main__':
     p.add_argument('--diagnostics',action='store_true');p.add_argument('--near',nargs=2,metavar=('REFERENCE','RADIUS_MM'));p.add_argument('--site-limit',type=int,default=240);p.add_argument('--site-stride',type=int,default=3)
     p.add_argument('--sites-only',action='store_true',help='Export candidate placements for a fresh native refill and pad-aware routing')
     p.add_argument('--defer-net',action='append',default=[],help='Retain native clearances for this terminal and route it after the placement is checked')
+    p.add_argument('--cap-width',type=float,help='Trial route width for the input bypass capacitor, including its ground connection')
     p.add_argument('--input-cap-radius-mm',type=float,default=11.5,help='Maximum C129 centre distance from the input MOSFET')
+    p.add_argument('--control-radius-mm',type=float,default=12.,help='Maximum distance from controller center to the timing resistor or bootstrap capacitor center');p.add_argument('--via-land',type=float,default=.6);p.add_argument('--via-hole',type=float,default=.3)
     main(p.parse_args())

@@ -1,5 +1,7 @@
 # E4.19 controller layout
 
+Historical E4.19 layout. [Current E4.20 engineering board](../compact-inputs/README.md)
+
 **Hold both 25-board orders.** The reopened four-layer PCB has 10 open connections, zero other KiCad DRC or ERC findings and one ground network containing all 302 pads. R150 and R135 are together on the front at the feedback network. R122 now reaches the shunt anode. The soft-start limiter connects U125 to R140. Its displaced clock and GPS routes are reconnected. R122's routed path to U122 measures 51.9 mm. Keep that trace in the feedback and coupling review. [Editable KiCad board and schematics](editable-KiCad.zip) · [Archive identity and outstanding pins](native-check.json) · [Native signal lengths and path resistance](signal-paths.csv)
 
 R124 and C125 now sit together with a 0.72 mm connection. The SYNCOUT path from U121.7 to R184.1 measures 32.4 mm. The C137-to-R137 soft-start branch measures 48.8 mm with nine vias. U121.3 remains open. Verify coupling and reset behavior on the finished route. Selected low-current signal vias use 0.50 mm lands and 0.20 mm drills. A single return stitch at U126.4 uses the same dimensions. All have 0.15 mm nominal annular rings. The two adjacent 5V_SOURCE segments measure 0.70 mm wide. [Native route measurements](signal-paths.csv) · [Thinner copper and 18 µm plating](copper-tolerance/README.md)

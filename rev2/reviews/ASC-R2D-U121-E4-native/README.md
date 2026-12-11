@@ -3,7 +3,7 @@
 [Updated gate-drive tests, PCB routing and downstream voltage drop](reset-monitor/gate-review/README.md)
 
 
-**Current engineering revision.** E4.19 has 10 open PCB connections. The current copper and receiver-input tests, editable CAD and human review are available. [Current layout and waveforms](reset-monitor/layout-review/README.md) · [Ordering review](reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Current engineering revision.** E4.20 has five open PCB connections. Both 25-board lots remain on hold. [Editable board and test evidence](reset-monitor/compact-inputs/README.md) · [Open items and proposed fixes](reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

@@ -10,6 +10,7 @@ from return_replay import rows,FIXED,CAPS,REFERENCE,apply_ground
 EXTRA=['C151.2','C152.2','C161.2','U152.5','U403.2','U401.3','U151.15','U151.16']
 def run(a):
  p=read(a.cad/'candidate.xml');verify(p,json.loads((a.cad/'contract.json').read_text()));rail,bank,ground,down=map(rows,[a.rail,a.bank,a.ground,a.downstream]);a.out.mkdir(exist_ok=True,parents=True)
+ input_rows=rows(a.input_matrix) if getattr(a,'input_matrix',None) else None
  jobs=[]
  for row in rows(a.issued/'issued.csv'):
   if (row['source'],row['source_row']) not in {('timing','14'),('timing','130'),('main','1636')}:continue
@@ -17,7 +18,10 @@ def run(a):
   for corner in ['hot','nominal']:
    mapped,e,rb=copper_model(rail,bank,corner);ports,gl=network(ground,sorted(set(FIXED+EXTRA+[k+'.2' for k in CAPS])),REFERENCE,corner)
    zero=ports['U121.6'];g={k:'0' if v==zero else v for k,v in ports.items()};gl=[' '.join('0' if t==zero else t for t in l.split()) for l in gl]
-   d=apply_ground(fixture(original.decode(),p,mapped,e,'joined-cap-branches','R151.1',rb),p,g,gl,.5,False)
+   d=apply_ground(fixture(original.decode(),p,mapped,e,'joined-cap-branches','R151.1',rb),p,g,gl,.5,a.input_cap=='complete')
+   if input_rows:
+    from input_ports import connect
+    d=connect(d,input_rows,corner)
    if re.search(r'(?m)^Cbank ',d):raise ValueError('This physical bank test requires source rows with the optional bank disabled.')
    pm={};branches=[]
    for src,labels in [('R151.2','C161.1 U152.1 U152.2'),('U152.9','C151.1 C152.1 C162.1 U151.12 U151.13 U152.10'),('R401.2','C401.1 U403.1')]:
@@ -62,7 +66,7 @@ def run(a):
   row,corner,ma,frac,deck=item;tag=f'{row["source"]}-{row["source_row"]}-{corner}-{ma}-{frac:g}';path=a.out/tag;path.mkdir(exist_ok=True)
   key=hashlib.sha256(deck.encode()).hexdigest();dest=path/'result.json'
   if dest.exists() and json.loads(dest.read_text())['deck_sha256']==key:return json.loads(dest.read_text())
-  record=dict(case=tag,issued_deck=row['deck_sha256'],deck_sha256=key,solve='incomplete',GPS_mA=ma,main_fraction=frac,copper=corner)
+  record=dict(case=tag,issued_deck=row['deck_sha256'],deck_sha256=key,solve='incomplete',GPS_mA=ma,input_branch=a.input_cap,main_fraction=frac,copper=corner)
   for method in ('gear','trap'):
    f=path/(method+'.cir');f.write_text(deck if method=='gear' else deck.replace('method=gear','method=trap'));log=path/(method+'.log')
    with log.open('wb') as out:
@@ -82,4 +86,4 @@ def run(a):
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__)
  for arg in ('cad','rail','bank','ground','downstream','issued','out'):parser.add_argument(arg,type=Path)
- parser.add_argument('--spice',default='ngspice');parser.add_argument('--jobs',type=int,default=4);run(parser.parse_args())
+ parser.add_argument('--input-cap',choices=('C122-open','complete'),default='C122-open');parser.add_argument('--input-matrix',type=Path);parser.add_argument('--spice',default='ngspice');parser.add_argument('--jobs',type=int,default=4);run(parser.parse_args())
