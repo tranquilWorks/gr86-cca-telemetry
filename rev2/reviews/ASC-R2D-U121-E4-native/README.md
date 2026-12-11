@@ -1,5 +1,7 @@
 # Rev 2 main 5 V regulator engineering review
 
+**Hold both orders.** The revised gate circuit held 4.935 V at 7.8 V input and 4.971 V at 16 V in two precharged simulations. Cold startup and qualification on the final PCB remain open. [Loaded results and startup records](reset-monitor/floating-driver/README.md)
+
 **Latest engineering PCB.** All five E4.26 routing opens are fixed and the reopened archive passes native checks. Gate voltage and startup still hold both production lots. [Editable PCB and tests](reset-monitor/routing-closure/README.md)
 
 **E4.24 engineering trial.** A 100 pF C130 held at least 0.499 mA across all 4,768 operating cases. TP122 passed and all 16 fault controls failed as expected. Both production lots remain on hold. [Revised native board and paired tests](reset-monitor/reference-capacitor/README.md)

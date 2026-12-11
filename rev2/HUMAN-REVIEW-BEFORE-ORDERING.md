@@ -1,8 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** All five E4.26 PCB opens are fixed. The reopened engineering project passed DRC, ERC and schematic parity. KiCad detected all five deliberate pad cuts. [Editable PCB and fault controls](reviews/ASC-R2D-U121-E4-native/reset-monitor/routing-closure/README.md)
+**Hold both 25-board orders.** The revised gate supply held 4.935 V with 7.8 V input and 0.99 A load, and 4.971 V at 16 V input and 0.15 A load in precharged simulations. The discharged trials stopped before regulation. The current engineering PCB still uses the earlier drive circuit. [Voltage results, circuits and startup logs](reviews/ASC-R2D-U121-E4-native/reset-monitor/floating-driver/README.md) · [Before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
-The six populated E4.26 gate simulations held the 5 V rail but dropped below the 7 V bootstrap timing condition. A separate drive circuit still needs to pass loaded low-line and cold-start tests before release. [Populated and cold results](reviews/ASC-R2D-U121-E4-native/reset-monitor/local-bootstrap/README.md) · [Review before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+All five E4.26 PCB opens have been fixed and verified by individual fault controls. [Editable board and native checks](reviews/ASC-R2D-U121-E4-native/reset-monitor/routing-closure/README.md)
 
 ## Earlier revisions
 

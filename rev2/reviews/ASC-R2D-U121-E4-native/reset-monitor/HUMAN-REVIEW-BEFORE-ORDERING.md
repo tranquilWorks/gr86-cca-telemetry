@@ -1,5 +1,7 @@
 # Before either Rev 2 order
 
+**Hold both orders.** The revised gate circuit held 4.935 V at 7.8 V input and 4.971 V at 16 V in two precharged simulations. Cold startup and qualification on the final PCB remain open. [Loaded results and startup records](floating-driver/README.md)
+
 **Hold both 25-board lots.** All five E4.26 board opens are fixed. The reopened engineering archive passed DRC, ERC and schematic parity. Five deliberate cuts each reopened the intended connection. Gate supply, cold startup and analog pickup still need electrical qualification. [Routed board and fault controls](routing-closure/README.md) · [Populated gate tests](local-bootstrap/README.md)
 
 | Open item | Proposed fix and evidence needed |

@@ -1,5 +1,7 @@
 # E4.11 main 5 V regulator
 
+**Hold both orders.** The revised gate circuit held 4.935 V at 7.8 V input and 4.971 V at 16 V in two precharged simulations. Cold startup and qualification on the final PCB remain open. [Loaded results and startup records](floating-driver/README.md)
+
 **Latest engineering PCB.** All five E4.26 open connections are fixed. The reopened archived board has zero DRC, ERC and schematic parity findings. Gate qualification still holds both orders. [Editable PCB and tested fault controls](routing-closure/README.md) · [Order review](HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 **Hold both 25-board orders.** E4.11 addresses the missed 6 ms startup target and the repeated brownout restart. It replaces the earlier enable-bias capacitors with a TPS389001-Q1 reset supervisor. A second comparator cuts enable independently on a fast input drop. The board in this directory is an engineering layout. [Open checks and proposed fixes](HUMAN-REVIEW-BEFORE-ORDERING.md) · [Power schematic](evidence/power-schematic.pdf) · [Previous trial and failures](../fast-cutoff/README.md)
