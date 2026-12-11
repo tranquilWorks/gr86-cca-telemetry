@@ -15,7 +15,8 @@ def run(a):
     original=(src/'trial.cir').read_text();lines=original.splitlines()
     write,=[v for v in lines if v.startswith('wrdata ')]
     deck=original[:original.index('.control')] + '.end\n'
-    deck,count=re.subn(r'(?m)^\.options method=\w+',f'.options klu method={a.method}',deck)
+    method='trap xmu=.49' if a.method=='damped' else a.method
+    deck,count=re.subn(r'(?m)^\.options method=\w+',f'.options klu method={method}',deck)
     if count!=1:raise ValueError('missing integrator option')
     deck,count=re.subn(r'(?m)^(\.tran \S+ 420u 380u) \S+( uic)$',lambda m:m[1]+f' {a.step:g}n'+m[2],deck)
     if count!=1:raise ValueError('unexpected simulation window')
@@ -55,4 +56,4 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source','out','library','modules'):p.add_argument(name,type=Path)
-    p.add_argument('--method',choices=['gear','trap'],default='trap');p.add_argument('--step',type=float,default=1.);run(p.parse_args())
+    p.add_argument('--method',choices=['gear','trap','damped'],default='trap');p.add_argument('--step',type=float,default=1.);run(p.parse_args())

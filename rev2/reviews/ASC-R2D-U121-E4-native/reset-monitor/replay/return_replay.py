@@ -86,6 +86,9 @@ def run(a):
                     if input_rows:
                         from input_ports import connect
                         deck=connect(deck,input_rows,corner)
+                    if getattr(a,'accepted',False):
+                        assert deck.count('\nlinearize\n')==1
+                        deck=deck.replace('\nlinearize\n','\n')
                     tag=f'{row["source"]}-{row["source_row"]}-{corner}-{fraction:g}-{fitted}'
                     jobs.append((tag,row,corner,fraction,fitted,deck))
     def solve(job):
@@ -113,5 +116,5 @@ def run(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('xml','contract','matrix','bank','ground','issued','limiting','out'):p.add_argument(key,type=Path)
-    p.add_argument('--input-matrix',type=Path);p.add_argument('--input-cases',nargs='+',default=['complete','C122-open'],choices=['complete','C122-open']);p.add_argument('--fractions',type=float,nargs='+',default=[0,.25,.5,.75,1])
+    p.add_argument('--accepted',action='store_true');p.add_argument('--input-matrix',type=Path);p.add_argument('--input-cases',nargs='+',default=['complete','C122-open'],choices=['complete','C122-open']);p.add_argument('--fractions',type=float,nargs='+',default=[0,.25,.5,.75,1])
     p.add_argument('--jobs',type=int,default=4);p.add_argument('--spice',default='ngspice');run(p.parse_args())

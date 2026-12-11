@@ -1,6 +1,8 @@
 # Rev 2 order status
 
-**Hold both 25-board orders.** E4.24 uses the 100 pF reference capacitor. It passed 72 receiver tests, 132 brownout tests and all 204,472,320 regulator stability checks. The reference-current sweep, gate-pad stress, gate bias and complete cold-start qualification remain open. [Editable E4.24 and reference fix](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md) · [Test evidence and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/tests/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
+**Hold both 25-board orders.** E4.24 passed all 4,768 operating and timing cases at every accepted solver step on the hot, thinner copper. The regulated rail minimum was 4.907469 V, the full-run peak was 5.093181 V and minimum regulated reference current was 0.499180 mA. All 16 fault controls failed as expected and six finer repeats passed. [Full matrix, inputs and waveforms](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/full-hot-matrix/README.md) · [Editable E4.24](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/README.md)
+
+The remaining electrical blockers are gate stress and bias, complete cold startup and the final routed design. An auxiliary bias supply with the TPS55160-Q1 ignition delay cannot support the first cold switching event. [Test evidence and proposed fixes](reviews/ASC-R2D-U121-E4-native/reset-monitor/reference-capacitor/tests/README.md) · [Checks before ordering](reviews/ASC-R2D-U121-E4-native/reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 ## Earlier revisions
 

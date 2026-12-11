@@ -1,0 +1,22 @@
+{
+  "deck_sha256": "d9a7ffbfe16ce4140ffdd1de18ae00e22da63d9f90f29f286f7ff96180f434ee",
+  "waveform_sha256": "699b01b87518d38bdabfe5b3583717b04783dc802abcf095a2db6233d0a368b5",
+  "method": "damped",
+  "cycles": 19,
+  "first_s": 0.00039701071358561377,
+  "last_s": 0.0004196419043424077,
+  "max_driver_V": 5.94105392,
+  "min_driver_V": -0.5217104,
+  "max_intrinsic_V": 4.92898749,
+  "min_intrinsic_V": -0.709317331,
+  "max_pad_V": 4.98256325,
+  "min_pad_V": -0.988728294,
+  "max_diode_A": 2.68241681,
+  "max_diode_reverse_V": 6.55470493,
+  "pad_above_10V_samples": 0,
+  "pad_above_10V_sum_s_left_rectangle": 0.0,
+  "pad_below_minus10V_samples": 0,
+  "pad_below_minus10V_sum_s_left_rectangle": 0.0,
+  "diode_above_40V_samples": 0,
+  "diode_above_40V_sum_s_left_rectangle": 0.0
+}
