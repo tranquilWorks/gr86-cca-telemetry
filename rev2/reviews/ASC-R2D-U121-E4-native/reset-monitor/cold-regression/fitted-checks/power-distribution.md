@@ -1,6 +1,6 @@
 # Voltage at TP122 and the load pads
 
-The editable board now connects both C127 and the damped C131 bank. With both connected, all 12 limiting load-step simulations held TP122 between **4.908401 and 5.087960 V**. Reopening only C131 on the same layout dropped the 8 V heavy-step minimum to **4.877181 V**. The simulations include the positive-rail copper and damper branches. They assume a common ideal ground and working control connections. KiCad reports 17 opens elsewhere on this board. [Editable board](../E4.19-editable-trial.zip) · [Reopened CAD checks](../E4.19-native-check.json)
+The editable board now connects both C127 and the damped C131 bank. With both connected, all 12 limiting load-step simulations held TP122 between **4.908401 and 5.087960 V**. Reopening only C131 on the same layout dropped the 8 V heavy-step minimum to **4.877181 V**. The simulations include the positive-rail copper and damper branches. They assume a common ideal ground and working control connections. KiCad reports 16 opens elsewhere on this board. [Editable board](../E4.19-editable-trial.zip) · [Reopened CAD checks](../E4.19-native-check.json)
 
 | Branches on the same copper | Lowest regulated TP122 | Highest TP122 over the run |
 | --- | ---: | ---: |
@@ -23,3 +23,11 @@ Export the native board geometry, use the port matrices above or regenerate them
 ```sh
 python3 distributed_issued.py candidate.xml E4.19-contract.json dc-transfer.csv bank-transfer.csv issued distributed --limiting limiting-rows.csv --jobs 8
 ```
+
+## Measured return copper and shared loads
+
+All 120 operating cases passed at TP122 with both supply and return copper modeled. Repeating 36 operating cases on the fine mesh also passed. [Results at TP122, R151 and U1401](return-copper/README.md)
+
+## All issued rows
+
+With nominal and hot positive-rail copper, all 19,072 operating cases passed and all 64 fault controls failed as expected. [Four full matrices and measured extrema](distributed-matrix/README.md) · [Simultaneous loads and actual returns](return-copper/README.md)

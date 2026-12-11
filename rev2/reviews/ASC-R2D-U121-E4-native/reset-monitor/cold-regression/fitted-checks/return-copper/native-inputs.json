@@ -1,0 +1,15 @@
+{
+  "PCB_sha256": "2a38d4f64b77a94e4eca00bd310ffbe3b550ee1f575b68191850399a4eac94fd",
+  "editable_ZIP_sha256": "ca474a13016fe2fdb869425a9e036c3952c6930e601b15576c6ca8b665b334d6",
+  "canonicalization": "Sorted compact JSON, UTF-8, sorted keys. Sort each top-level geometry list by its canonical element string. Preserve array order within pad metadata and filled zones.",
+  "extraction_sha256": {
+    "outline": "a7ce34bb63b9182b6adf5d522e226a7f44daf48ddbc13b46f072f0cc046b5324",
+    "metal": "1b39783193d0281b3351a3c429cb3de0124d9440998bd33f6ac08c4be77158fa",
+    "rules": "c366501363fa99665029dab47fa07e747c9e2b5688301c209f74c980446b72fd",
+    "holes": "bcfc1224986da53c0c7ad50ebabd8b7cddc5835972f8342f61bee85f0adcc307",
+    "net_clearance_mm": "9c51a345092bbebd9d690781ade41d94699dbfe0b4a2fd56d17b5ff9eb2ff0e0",
+    "classes": "07b28e247886a686d8d723091b39ad0233caeced1890cdd85c6224816ade7694",
+    "zones": "d0bf99e8b5d309ca56cae7044d5d888c01a915807aaf2e6215c8f3e83ce117a4",
+    "pads": "fc15aa00b55f13107e87298131ba2706a42dfc7a29672de389dce64eeaee6bf7"
+  }
+}
