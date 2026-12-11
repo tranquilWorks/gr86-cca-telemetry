@@ -2,7 +2,7 @@
 
 ## Current order blockers
 
-Cold auxiliary startup reached 71.18 V on a 60 V switch. A cheaper power-stage trial still missed the pulse limit at some switching phases. At the 25-board pilot size, the priced parts, GNSS and selected assembly fees total $195.18 per E4.30 board. Keep the prototype and production lots on hold. [Failed tests and proposed changes](../product-cost/voltage-trials.md) · [Pilot cost and replay](../product-cost/README.md)
+Cold auxiliary startup reached 71.18 V on a 60 V switch. The snubber exceeded 3.6 A at high input and the diode clamp still reached 64.91 V at low input. The 26-open PCB and a separate 24-open reroute both fail native DRC. The lower-cost E3 circuit continues to miss its 1 µs timing limit at some brownout phases. Priced components, GNSS and selected assembly fees total $189.76 per full E4.30 board or $147.97 per E3 board at 25, before the bare PCB and enclosure. The project H2 housing and MAIN sockets alone add $2.57 if included in the kit. Keep fabrication and both production lots on hold. [Tests and remedies](../product-cost/voltage-trials.md) · [Pilot cost and kit assumptions](../product-cost/README.md)
 
 ## Earlier E4.30 engineering review
 

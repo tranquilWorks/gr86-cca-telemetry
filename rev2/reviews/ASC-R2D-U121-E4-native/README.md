@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**Hold E4.30.** Cold auxiliary startup reached 71.18 V on the 60 V switch. The 25-board pilot also exceeds $150 retail in priced parts alone. [Voltage tests and possible fixes](product-cost/voltage-trials.md) · [Cost comparison and matched parts](product-cost/README.md)
+**Hold E4.30.** Cold startup reached 71.18 V on the 60 V auxiliary switch. Both a snubber and a diode-clamp redesign failed at another operating point. The issued PCB has 26 open connections. At 25 units the best priced E4.30 subtotal is $189.76 per logger before the bare PCB and enclosure. The cheaper E3 circuit still fails at specific brownout phases. [Electrical tests and candidate fixes](product-cost/voltage-trials.md) · [Full-feature and optional-display pilot costs](product-cost/README.md)
 
 **E4.28 remains on hold.** The 16 V bootstrap test now clears 7 V and the revised supply starts once in all eight paired tests. High-input switch current and unfinished routing still block fabrication. [Revised CAD, voltage and current tests, and open work](reset-monitor/floating-driver/refit/README.md)
 
