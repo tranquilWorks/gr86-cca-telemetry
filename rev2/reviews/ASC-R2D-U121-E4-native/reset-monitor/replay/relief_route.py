@@ -37,6 +37,7 @@ def run(a):
         for shape,span in probes:
             for i in tree.query(shape,predicate='dwithin',distance=span):
                 other,layers,kind,_,_,uid=metal[i]
+                if uid.startswith('virtual-'):continue
                 if a.movable and other not in a.movable:continue
                 if other==net or kind not in ('line','via'):continue
                 if a.input_branch and other=='5V_VIN_BLOCKED' and kind=='line' and metal[i][3]<=.155:

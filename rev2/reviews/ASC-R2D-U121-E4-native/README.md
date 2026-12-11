@@ -3,7 +3,7 @@
 [Updated gate-drive tests, PCB routing and downstream voltage drop](reset-monitor/gate-review/README.md)
 
 
-**Current engineering revision.** E4.19 passed the 4,768 issued averaged voltage cases. The discharged switching and PCB checks still block both orders. [Fitted E4.19 results](reset-monitor/cold-regression/fitted-checks/README.md) · [Cold waveform and review](reset-monitor/cold-regression/README.md)
+**Current engineering revision.** E4.19 passed the 8 V and 16 V discharged-start switching tests. Both output capacitor branches are routed, and 17 PCB connections remain open. [Copper and voltage checks](reset-monitor/cold-regression/fitted-checks/power-distribution.md) · [Ordering review](reset-monitor/HUMAN-REVIEW-BEFORE-ORDERING.md)
 
 
 **Later schematic and signed-current tests.** [E4.2, current sensing and remaining faults](current-sense/README.md)

@@ -2,7 +2,7 @@
   "issued_positives": 4768,
   "expected_negative_controls": 16,
   "fine_rows": 15,
-  "fine_reg_min_V": 2.66238175,
+  "fine_reg_min_V": 4.90542015,
   "fine_whole_peak_V": 5.09381706,
   "local_startup_restart": 132,
   "local_refined": 4,
@@ -11,6 +11,6 @@
   "loop_cases": 204472320,
   "min_phase_deg": 45.643612231098,
   "min_gain_dB": 8.9678450201282,
-  "pcb_opens": 18,
+  "pcb_opens": 17,
   "ground_pads": 302
 }

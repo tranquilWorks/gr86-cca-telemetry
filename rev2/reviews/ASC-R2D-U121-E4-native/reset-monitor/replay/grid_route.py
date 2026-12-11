@@ -62,7 +62,9 @@ def main(o,data=None):
             for l in ls:windows[l].append(z)
         X,Y=np.meshgrid(xs,ys);allowed=contains_xy(board.buffer(-.5-padwidth),X,Y)
         ok=np.array([allowed&~intersects_xy(union_all(v),X,Y) for v in windows],dtype=np.uint8)
-        via_ok=(allowed & ~intersects_xy(union_all(via),X,Y) & ok.all(axis=0)).astype(np.uint8)
+        # Through-via clearance uses the 0.60 mm land on each intervening layer.
+        # The path search checks trace-width clearance on the two routing layers.
+        via_ok=(allowed & ~intersects_xy(union_all(via),X,Y)).astype(np.uint8)
         # Boundary cells near dense IC pads can be blocked by rounding. Try up to four neighbours
         # that can be joined to the exact native pad/track anchor with the selected trace width.
         zones=[union_all(w) for w in windows]
@@ -146,6 +148,8 @@ def main(o,data=None):
         # A signal-only branch feeding the IC or a sense divider carries no winding/load current.
         sense_branch=any((' of U121 ' in e[3] or ' of R125 ' in e[3]) for e in (a,b))
         if w>.3 and sense_branch:w=.30
+        fixed_width=getattr(o,'trace_width',None)
+        if fixed_width is not None:w=fixed_width
         if len(a)>5 and a[5] is b[5]:continue
         if len(a)>5 and not multi:
             attempts=[(a,b)]
@@ -159,13 +163,13 @@ def main(o,data=None):
         for x,y in attempts:
             result=raster(n,x,y,w,o.margin)
             if result is not None:break
-        if result is None and sense_branch:
+        if result is None and fixed_width is None and sense_branch:
             for x,y in attempts[:3]:
                 result=raster(n,x,y,.17,o.margin)
                 if result is not None:break
-        if result is None and multi and n in ('5V_HO','5V_LO','5V_BST','5V_EN','5V_FB','5V_COMP','5V_SS','5V_SYNC','5V_RT'):
+        if result is None and fixed_width is None and multi and n in ('5V_HO','5V_LO','5V_BST','5V_EN','5V_FB','5V_COMP','5V_SS','5V_SYNC','5V_RT'):
             result=raster(n,a,b,.17,o.margin)
-        if result is None and getattr(o,'narrow',False) and (w<=.3 or sense_branch):
+        if result is None and fixed_width is None and getattr(o,'narrow',False) and (w<=.3 or sense_branch):
             result=raster(n,a,b,.15,o.margin)
         if result is None:unrouted.append([n,a[:5],b[:5]]);continue
         routed.append([n,result])

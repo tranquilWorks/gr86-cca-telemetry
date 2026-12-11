@@ -11,4 +11,4 @@ The revised board removes R137 and uses 47 nF at C137. The matched 12 ns circuit
 
 The revised 8 V run had 903 complete cycles, 1 enable and 0 shutdowns. Peak absolute winding current was 1.473 A, regulated shunt current stayed above 0.536 mA and startup peaked at 4.9907 V. Bootstrap bias reached 6.890 V, below TI’s 7 V timing test condition. [Full numerical results](cycle-and-rail-results.json) · [TI timing conditions](https://www.ti.com/lit/ds/symlink/lm5146-q1.pdf#page=9)
 
-The switching fixtures assume the control and capacitor connections are complete. The distributed-copper tests reproduce the outstanding output-capacitor fault on the editable PCB. Both orders remain on hold. [Board-level regression](../fitted-checks/power-distribution.md)
+The switching fixtures assume the control and capacitor connections are complete. The editable PCB now connects both output capacitors. Reopening the C131 branch in the copper model reproduces the fault. Both orders remain on hold. [Board-level regression](../fitted-checks/power-distribution.md)

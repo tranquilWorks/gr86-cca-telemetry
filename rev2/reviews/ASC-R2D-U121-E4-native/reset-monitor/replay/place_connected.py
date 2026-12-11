@@ -77,7 +77,7 @@ def main(a):
             vo=np.ascontiguousarray(board&~sh.intersects_xy(via_clear,X,Y),dtype=np.uint8)
             tar=np.ascontiguousarray([sh.intersects_xy(union_all(v),X,Y) for v in target],dtype=np.uint8)
             dist=np.empty((4,ny,nx),dtype=np.float32);prev=np.empty((4,ny,nx),dtype=np.int32)
-            if n.startswith("unconnected-("):
+            if n.startswith("unconnected-(") or n in a.defer_net:
                 dist.fill(0);prev[:]=np.arange(4*cells,dtype=np.int32).reshape((4,ny,nx))
             else:
                 lib(nx,ny,ok,vo,tar,2.5/pitch,dist,prev)
@@ -153,7 +153,7 @@ def main(a):
                     continue
                 routes=[];shapes=[];valid=True
                 for k,(net,idx,xp,yp,padboxes) in enumerate(data):
-                    path=[] if net.startswith("unconnected-(") else branch(net,layer,[round(xp[j],6),round(yp[j],6)],int(idx[j]))
+                    path=[] if net.startswith("unconnected-(") or net in a.defer_net else branch(net,layer,[round(xp[j],6),round(yp[j],6)],int(idx[j]))
                     if path is None:valid=False;break
                     neighbors=[(v[0],v[4][j]) for v in data if v[0]!=net]
                     for ll,p,q,w in path:
@@ -178,5 +178,6 @@ if __name__=='__main__':
     p.add_argument('refs',nargs='+');p.add_argument('--pitch',type=float,default=.14);p.add_argument('--count',type=int,default=5);p.add_argument('--vacate',type=float,default=0)
     p.add_argument('--diagnostics',action='store_true');p.add_argument('--near',nargs=2,metavar=('REFERENCE','RADIUS_MM'));p.add_argument('--site-limit',type=int,default=240);p.add_argument('--site-stride',type=int,default=3)
     p.add_argument('--sites-only',action='store_true',help='Export candidate placements for a fresh native refill and pad-aware routing')
+    p.add_argument('--defer-net',action='append',default=[],help='Retain native clearances for this terminal and route it after the placement is checked')
     p.add_argument('--input-cap-radius-mm',type=float,default=11.5,help='Maximum C129 centre distance from the input MOSFET')
     main(p.parse_args())

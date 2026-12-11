@@ -36,7 +36,7 @@ def network(rows, names, reference, corner):
     maps[reference]=ref
     return maps,lines
 
-def fixture(original,parts,p,lines,assembly,load):
+def fixture(original,parts,p,lines,assembly,load,bank_resistance=None):
     out=[];ceramics=('C127','C128','C149','C150');aux=('C1401','C1402','C1408')
     for line in original.splitlines():
         name=line.split(' ',1)[0]
@@ -58,6 +58,10 @@ def fixture(original,parts,p,lines,assembly,load):
             if assembly in ('open-cap-branches','C131-open') and name=='Rdamping':
                 out.append('Rfloatbank polyfeed 0 1e12');continue
             line=line.replace('rail',p['R174.1' if name=='Rdamping' else 'R175.1'])
+            if bank_resistance:
+                fields=line.split()
+                fields[3]=str(float(fields[3])+bank_resistance[name])
+                line=' '.join(fields)
         if name in ('Bcurrent','Rmeasurement','Bim'):line=re.sub(r'\brail\b',p['R142.4'],line)
         if name in ('Rbypass','Cshunt','Cff'):line=line.replace('rail',p[{'Rbypass':'R129.1','Cshunt':'C130.1','Cff':'C138.1'}[name]])
         if name in ('Bshunt','Bmonitor','Bzt'):line=line.replace('rail',p['U122.4'])
@@ -95,6 +99,7 @@ def trial(job):
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)
     for n in ('xml','contract','matrix','issued','out'):a.add_argument(n,type=Path)
+    a.add_argument('--bank-copper',type=Path,help='Extracted two-terminal series resistance for each damper-to-capacitor trace')
     a.add_argument('--spice',default='ngspice');a.add_argument('--jobs',type=int,default=4);a=a.parse_args();a.out.mkdir(exist_ok=True,parents=True)
     parts=read(a.xml);verify(parts,json.loads(a.contract.read_text()))
     with a.matrix.open() as f:rows=list(csv.DictReader(f))
@@ -103,6 +108,13 @@ if __name__=='__main__':
     jobs=[]
     for corner in ('nominal','hot'):
         p={};lines=[]
+        bank_resistance={}
+        if a.bank_copper:
+            with a.bank_copper.open() as f:bank_rows={r['source']:r for r in csv.DictReader(f)}
+            for item,source,target in [('Rdamping','R174.2','C131.1'),('Rdamping2','R175.2','C148.1')]:
+                v=bank_rows[source]
+                if v['observation']!=target or v['load']!=target:raise ValueError('incorrect damper-to-capacitor port')
+                bank_resistance[item]=float(v[corner+'_mohm'])*.001
         for source,labels in [('R142.4',['C128.1','C130.1','C138.1','C149.1','C150.1','R128.1','R129.1','R150.1','R171.1','R174.1','R175.1','TP122.1','U122.4']),('R128.2',['C1401.1','C1402.1','C1408.1','U1401.12','R151.1','R401.1'])]:
             if source=='R142.4' and any(r['source']==source and r['observation']=='C127.1' for r in rows):labels.append('C127.1')
             ports,net=network(rows,labels,source,corner);p.update(ports);lines.extend(net)
@@ -112,7 +124,7 @@ if __name__=='__main__':
             if 'C127.1' in p:assemblies.append('C131-open')
             for assembly in assemblies:
                 for load in ('R151.1','U1401.12'):
-                    deck=fixture(orig,parts,p,lines,assembly,load)
+                    deck=fixture(orig,parts,p,lines,assembly,load,bank_resistance)
                     jobs.append((r['source']+'-'+r['source_row'],corner,assembly,load,deck,a.out,a.spice))
     with ThreadPoolExecutor(a.jobs) as pool:res=list(pool.map(trial,jobs))
     with (a.out/'response.csv').open('w') as f:

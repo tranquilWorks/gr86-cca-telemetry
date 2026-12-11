@@ -26,6 +26,7 @@ def components(data,net):
         distance=round(objs[i][4].project(p),7)
         segments[i].add(distance);return (i,distance)
     for layer,ids in enumerate(surface):
+        if not ids:continue
         shapes=[objs[i][5] for i in ids];indices=STRtree(shapes)
         for ii,jj in zip(*indices.query(shapes,predicate='dwithin',distance=.0001)):
             if ii>=jj:continue
