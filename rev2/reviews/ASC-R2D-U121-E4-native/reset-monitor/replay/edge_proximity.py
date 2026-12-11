@@ -8,9 +8,9 @@ from shapely import LineString,Point,STRtree,union_all
 from grid_route import area
 
 
-def evaluate(geometry, output):
+def evaluate(geometry, output, extra_victims=()):
     data=json.loads(geometry.read_text())
-    victims={'5V_COMP','5V_FB','5V_I_KPLUS','5V_I_KMINUS'}
+    victims={'5V_COMP','5V_FB','5V_I_KPLUS','5V_I_KMINUS'} | set(extra_victims)
     aggressors={'5V_BST','5V_SW','5V_HO','5V_LO','5V_SYNC','5V_SYNC_OUT','CAN2_SCK','CAN2_MOSI'}
     groups={}
     for n,ls,kind,r,raw,uid in data['metal']:
@@ -45,4 +45,4 @@ def evaluate(geometry, output):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('geometry','output'):p.add_argument(name,type=Path)
-    a=p.parse_args();evaluate(a.geometry,a.output)
+    p.add_argument('--extra-victims',nargs='*',default=[]);a=p.parse_args();evaluate(a.geometry,a.output,a.extra_victims)

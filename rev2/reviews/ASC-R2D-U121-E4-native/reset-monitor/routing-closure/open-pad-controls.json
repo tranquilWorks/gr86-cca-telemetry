@@ -1,0 +1,225 @@
+[
+  {
+    "pad": "C186.1",
+    "net": "5V_BST",
+    "cuts": [
+      [
+        "5V_BST",
+        "line",
+        "63628e55-2feb-4032-94c7-4e4ae4048827"
+      ],
+      [
+        "5V_BST",
+        "line",
+        "fe9061f3-c450-4e5f-92a3-b7b54d23e5c9"
+      ]
+    ],
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Track [5V_BST] on B.Cu, length 0.3463 mm",
+            "pos": {
+              "x": 49.737571,
+              "y": 27.956108
+            },
+            "uuid": "65c05ee8-aa48-46d6-9241-d1b5ca91602f"
+          },
+          {
+            "description": "Pad 1 [5V_BST] of C186 on B.Cu",
+            "pos": {
+              "x": 52.2,
+              "y": 28.18
+            },
+            "uuid": "a1368b0f-2b4c-4b83-b4d5-210eb118b89d"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      },
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 17 [5V_BST] of U121 on B.Cu",
+            "pos": {
+              "x": 53.54,
+              "y": 28.43
+            },
+            "uuid": "fa30fd5c-f7a9-4165-89e7-98bfd1b97cec"
+          },
+          {
+            "description": "Pad 1 [5V_BST] of C186 on B.Cu",
+            "pos": {
+              "x": 52.2,
+              "y": 28.18
+            },
+            "uuid": "a1368b0f-2b4c-4b83-b4d5-210eb118b89d"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "schematic_parity": []
+  },
+  {
+    "pad": "U125.3",
+    "net": "5V_COMP_MON",
+    "cuts": [
+      [
+        "5V_COMP_MON",
+        "line",
+        "66a3f198-1232-4e9e-92b1-bd80a8a6a7dd"
+      ]
+    ],
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Track [5V_COMP_MON] on In1.Cu, length 4.4553 mm",
+            "pos": {
+              "x": 56.8,
+              "y": 23.6
+            },
+            "uuid": "49892d41-bbd6-4699-a849-4d561f7d7faa"
+          },
+          {
+            "description": "Pad 3 [5V_COMP_MON] of U125 on B.Cu",
+            "pos": {
+              "x": 52.95,
+              "y": 21.8375
+            },
+            "uuid": "6fdf5982-61f8-4dac-b884-66627a1d497b"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "schematic_parity": []
+  },
+  {
+    "pad": "U126.8",
+    "net": "5V_IAMP",
+    "cuts": [
+      [
+        "5V_IAMP",
+        "line",
+        "ef623eb3-d163-4344-a7b1-e5e0043c702d"
+      ]
+    ],
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Track [5V_IAMP] on In1.Cu, length 1.3586 mm",
+            "pos": {
+              "x": 49.3745,
+              "y": 51.045
+            },
+            "uuid": "c3b222b4-9bc7-492e-961e-32fe463ef5ae"
+          },
+          {
+            "description": "Pad 8 [5V_IAMP] of U126 on F.Cu",
+            "pos": {
+              "x": 51.3625,
+              "y": 52.225
+            },
+            "uuid": "d8d86c6c-15ac-4f02-b8b9-898402396b95"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "schematic_parity": []
+  },
+  {
+    "pad": "U129.1",
+    "net": "5V_START_REF",
+    "cuts": [
+      [
+        "5V_START_REF",
+        "line",
+        "5642adee-c48f-4986-9484-1e2437701d76"
+      ]
+    ],
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 1 [5V_START_REF] of U129 on F.Cu",
+            "pos": {
+              "x": 49.3625,
+              "y": 31.95
+            },
+            "uuid": "2ff16ca9-2c36-48e3-a052-9dc64bdc7095"
+          },
+          {
+            "description": "Track [5V_START_REF] on F.Cu, length 0.0707 mm",
+            "pos": {
+              "x": 48.284698,
+              "y": 32.7
+            },
+            "uuid": "09428de0-6309-4ed3-be07-703b9dc8f731"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "schematic_parity": []
+  },
+  {
+    "pad": "U129.4",
+    "net": "5V_START_ALERT",
+    "cuts": [
+      [
+        "5V_START_ALERT",
+        "line",
+        "608ab236-b019-4328-9068-31ae632b8722"
+      ],
+      [
+        "5V_START_ALERT",
+        "line",
+        "9f82093d-bcf3-4372-8fdb-49bd548d50e8"
+      ],
+      [
+        "5V_START_ALERT",
+        "line",
+        "ee8ae104-8dec-49c6-a053-45c191d18f21"
+      ]
+    ],
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 4 [5V_START_ALERT] of U129 on F.Cu",
+            "pos": {
+              "x": 51.6375,
+              "y": 33.85
+            },
+            "uuid": "1c17a829-00e5-4b44-a1d1-d3165bd6024c"
+          },
+          {
+            "description": "Track [5V_START_ALERT] on F.Cu, length 3.2422 mm",
+            "pos": {
+              "x": 54.3,
+              "y": 37.2
+            },
+            "uuid": "323bbeb1-2f1f-49a0-af54-26aafd1bc8ff"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ],
+    "schematic_parity": []
+  }
+]

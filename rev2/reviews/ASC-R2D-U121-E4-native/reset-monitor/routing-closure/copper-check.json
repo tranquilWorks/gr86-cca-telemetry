@@ -1,0 +1,42 @@
+{
+  "checked_against": "E4.26 local-bootstrap editable archive",
+  "nets": {
+    "5V_SOURCE": {
+      "unchanged_tracks_and_vias": 189
+    },
+    "5V_LS_SENSE": {
+      "unchanged_tracks_and_vias": 28
+    },
+    "5V_VIN_BLOCKED": {
+      "unchanged_tracks_and_vias": 47
+    },
+    "5V_SW": {
+      "unchanged_tracks_and_vias": 44
+    },
+    "5V_HO": {
+      "unchanged_tracks_and_vias": 5
+    },
+    "5V_BST": {
+      "unchanged_tracks_and_vias": 9
+    },
+    "+5V": {
+      "unchanged_tracks_and_vias": 170
+    },
+    "+3V3": {
+      "unchanged_tracks_and_vias": 610
+    },
+    "5V_I_KPLUS": {
+      "unchanged_tracks_and_vias": 6
+    },
+    "5V_I_KMINUS": {
+      "unchanged_tracks_and_vias": 15
+    },
+    "5V_LO": {
+      "unchanged_tracks_and_vias": 22
+    },
+    "5V_LO_GATE": {
+      "unchanged_tracks_and_vias": 41
+    }
+  },
+  "connected_ground_pads": 302
+}
