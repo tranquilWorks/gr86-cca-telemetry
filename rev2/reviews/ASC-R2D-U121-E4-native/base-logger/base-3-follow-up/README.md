@@ -1,0 +1,6 @@
+# H2 BASE-3 follow-up
+
+Hold the production order. We reproduced all 58 full-input stimuli. Twenty-two violated the held-voltage or transition criterion, even though all recovered after the battery returned to 13.5 V. We also reproduced all 153 phase-shifted load-application cases. The 27 misses at a 5 ns integration step cleared at 1.25 and 0.625 ns. The model’s enable signal cannot identify lost SD records or processor resets. [Reproduced full input](as-issued-front.csv) · [Load application](as-issued-step.csv) · [Independent report](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/82f13d14156bea52717437f0b83bf643f3232a8c/rev2/reviews/ASC-R2D-BASE-3-peer-review)
+
+The new station records erased flash, ROM MAC, serial, lot, fixture and image identity before the first write. An interrupted job can resume through its original receipt. It skips programming after successful verification, preserves calibration storage, rejects inconsistent memory, and marks the unit commissioned. The host tests exercise erased, partial, completed and stale jobs. The J201 fixture still needs physical validation. [Factory recovery source](station/tools/factory_job.py) · [Station entry point](station/tools/service.py) · [Regression tests](station/tools/test_factory_recovery.py) · [Test results](factory-recovery.log)
+

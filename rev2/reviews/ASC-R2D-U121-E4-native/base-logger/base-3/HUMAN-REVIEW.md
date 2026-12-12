@@ -1,5 +1,9 @@
 # BASE-3 human review before ordering
 
+**Superseded order status.** The independent review found repeatable full-input cycling and an interrupted blank-install recovery failure on this PCB. Hold the order. [Current remediation and evidence](../base-3-follow-up/README.md)
+
+## Original review snapshot
+
 **Ready for human design review. Hold the 25-board order pending supplier acceptance and measured first-article results.** Verify PCB `31bde83be17873fe3df5fd52ee9348cc1b7fb8160c1aee6e4f499adfe215991e` and the [package checksums](SHA256SUMS). Use [the 35-check traveler](first-article.csv) to record the article serial, firmware digest, instruments, uncertainty, fixtures and actual component lot. Every recorded electrical replay with a pass criterion met its expected result, including the intentionally failing controls.
 
 | Reviewer concern | Change and result | Remaining evidence for release |

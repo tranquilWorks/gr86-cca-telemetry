@@ -1,5 +1,9 @@
 # GR86 H2 BASE-3 review and build files
 
+**Superseded order status.** The independent review found repeatable full-input cycling and an interrupted blank-install recovery failure on this PCB. Hold the order. [Current remediation and evidence](../base-3-follow-up/README.md)
+
+## Original review snapshot
+
 **Ready for human design review. Hold the 25-board order pending supplier acceptance and measured first-article results.** This is the display-free GR86 logger for standalone SD recording, Hachi on CAN1 and optional GJP on CAN2. Match the native PCB SHA-256 `31bde83be17873fe3df5fd52ee9348cc1b7fb8160c1aee6e4f499adfe215991e` across CAD, fabrication, BOM and test results. Several engineering candidates carry the same BASE-3 marking. [Board identity](release-identity.json) · [Human review](HUMAN-REVIEW.md) · [Earlier trial results](engineering-history.md)
 
 The independent BASE-2 replay reproduced repeated restarts in 27 of 55 marginal voltage dips. Its load-release peak reached 5.100075 V, and its service timeout was too short for an 8 MiB read. BASE-3 coordinates the upstream protection divider with a TPS3701 supervisor at U123. A 15 µH L121, 30.1 kΩ R121, 5.36 kΩ R124, 150 pF C126, two 100 µF output ceramics and a 330 µF polymer set the converter response. C103 and all three local input capacitors are 10 µF. The X7R bootstrap and the 25 V C0G feedback parts are fitted on the editable schematic and PCB. [Independent review](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/7c9f632395ac3f46636656c110ebf322f51f4055) · [Parts changed from BASE-2](parts-changed.csv)

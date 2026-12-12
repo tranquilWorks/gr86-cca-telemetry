@@ -1,3 +1,4 @@
-# Rev 2 order status
+# GR86 Rev 2 order status
 
-**Ready for human design review. Hold the 25-board order pending supplier acceptance and measured first-article results.** The H2 display-free logger uses BASE-3 PCB SHA-256 `31bde83be17873fe3df5fd52ee9348cc1b7fb8160c1aee6e4f499adfe215991e`. Every recorded electrical replay with a pass criterion met its expected result, including the intentionally failing controls. All 35 first-article checks await a serialized board. The supplier still needs to confirm material, finished copper and the landed quote. [Review and proposed fixes](reviews/ASC-R2D-U121-E4-native/base-logger/base-3/HUMAN-REVIEW.md) · [CAD, factory files and evidence](reviews/ASC-R2D-U121-E4-native/base-logger/base-3/README.md)
+**Hold the 25-board order.** Independent review found repeatable enable cycling on the published BASE-3 circuit with a 0.99 A load and the specified 0.25 Ω H2 loom. Previously passing nominal tests missed the shifted trip point. The interrupted blank-programming recovery and the electrical status are tracked in the [current remediation](reviews/ASC-R2D-U121-E4-native/base-logger/base-3-follow-up/README.md). [Independent review and stimuli](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/82f13d14156bea52717437f0b83bf643f3232a8c/rev2/reviews/ASC-R2D-BASE-3-peer-review)
+
