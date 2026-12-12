@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**BASE-2 is ready for independent review and an instrumented first article.** The display-free H2 logger passed all 13,632 operating cases and all 2,048 brownout cases. The smallest modeled 5 V margin was 1.93 mV. Production still requires physical measurements and supplier acceptance. [Current review, CAD, factory package and evidence](base-logger/base-2/README.md)
+**BASE-3 supersedes BASE-2 for the display-free H2 logger.** Use the current board, test results, manufacturing files and order status together. [Current BASE-3 release](base-logger/base-3/README.md)
 
 **Historical BASE-1.** It omits the wired display, keeps Hachi/GJP and standalone logging, and passes native ERC, DRC and schematic parity. Its 5 V brownout is reproducible. [Base KiCad project, firmware and unit cost](base-logger/README.md) · [Tested input-filter proposal](base-logger/power.md)
 

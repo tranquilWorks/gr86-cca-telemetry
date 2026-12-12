@@ -1,0 +1,55 @@
+{
+  "pcb_sha256": "9c62a61ac8b1119a9c050b46baf411080c95e2f90c94968801269fdd4d4207e5",
+  "results": {
+    "results/silicon-preview.csv": {
+      "recorded": 216,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
+    "results/tolerance.csv": {
+      "recorded": 4,
+      "discrepancies": 0,
+      "expected_rows": 4
+    },
+    "results/coupled.csv": {
+      "recorded": 5,
+      "discrepancies": 0,
+      "expected_rows": 5
+    },
+    "results/low-line.csv": {
+      "recorded": 86,
+      "discrepancies": 0,
+      "expected_rows": 86
+    },
+    "results/native-reviewer-unload.csv": {
+      "recorded": 132,
+      "discrepancies": 0,
+      "expected_rows": 132
+    },
+    "results/dense.csv": {
+      "recorded": 385,
+      "discrepancies": 0,
+      "expected_rows": 512
+    },
+    "results/frequency-retest.csv": {
+      "recorded": 4,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
+    "results/reviewer-cutoff.csv": {
+      "recorded": 429,
+      "discrepancies": 12,
+      "expected_rows": 429
+    },
+    "results/branch-preview.csv": {
+      "recorded": 261,
+      "discrepancies": 2,
+      "expected_rows": null
+    },
+    "results/brownout.csv": {
+      "recorded": 385,
+      "discrepancies": 12,
+      "expected_rows": 1536
+    }
+  }
+}
