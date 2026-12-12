@@ -1,55 +1,113 @@
 {
-  "pcb_sha256": "9c62a61ac8b1119a9c050b46baf411080c95e2f90c94968801269fdd4d4207e5",
+  "pcb_sha256": "31bde83be17873fe3df5fd52ee9348cc1b7fb8160c1aee6e4f499adfe215991e",
   "results": {
-    "results/silicon-preview.csv": {
-      "recorded": 216,
+    "results/wake.csv": {
+      "recorded": 99,
+      "with_verdict": 99,
       "discrepancies": 0,
       "expected_rows": null
     },
+    "results/cutoff-1mV.csv": {
+      "recorded": 880,
+      "with_verdict": 880,
+      "discrepancies": 0,
+      "expected_rows": 880
+    },
     "results/tolerance.csv": {
       "recorded": 4,
+      "with_verdict": 4,
       "discrepancies": 0,
       "expected_rows": 4
     },
+    "results/operating.csv": {
+      "recorded": 13664,
+      "with_verdict": 13664,
+      "discrepancies": 0,
+      "expected_rows": 13664
+    },
+    "results/cutoff-coarse.csv": {
+      "recorded": 528,
+      "with_verdict": 528,
+      "discrepancies": 0,
+      "expected_rows": 528
+    },
+    "results/branch.csv": {
+      "recorded": 270,
+      "with_verdict": 270,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
+    "results/silicon.csv": {
+      "recorded": 270,
+      "with_verdict": 270,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
     "results/coupled.csv": {
       "recorded": 5,
+      "with_verdict": 5,
       "discrepancies": 0,
       "expected_rows": 5
     },
     "results/low-line.csv": {
       "recorded": 86,
+      "with_verdict": 86,
       "discrepancies": 0,
       "expected_rows": 86
     },
     "results/native-reviewer-unload.csv": {
       "recorded": 132,
+      "with_verdict": 132,
       "discrepancies": 0,
       "expected_rows": 132
     },
     "results/dense.csv": {
-      "recorded": 385,
+      "recorded": 512,
+      "with_verdict": 512,
       "discrepancies": 0,
       "expected_rows": 512
     },
     "results/frequency-retest.csv": {
       "recorded": 4,
+      "with_verdict": 4,
       "discrepancies": 0,
       "expected_rows": null
     },
     "results/reviewer-cutoff.csv": {
       "recorded": 429,
-      "discrepancies": 12,
+      "with_verdict": 429,
+      "discrepancies": 0,
       "expected_rows": 429
     },
-    "results/branch-preview.csv": {
-      "recorded": 261,
-      "discrepancies": 2,
+    "results/brownout.csv": {
+      "recorded": 1536,
+      "with_verdict": 1536,
+      "discrepancies": 0,
+      "expected_rows": 1536
+    },
+    "results/branch-current.csv": {
+      "recorded": 72,
+      "with_verdict": 0,
+      "discrepancies": 0,
       "expected_rows": null
     },
-    "results/brownout.csv": {
-      "recorded": 385,
-      "discrepancies": 12,
-      "expected_rows": 1536
+    "results/extrema/high-line.csv": {
+      "recorded": 512,
+      "with_verdict": 512,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
+    "results/extrema/fine.csv": {
+      "recorded": 150,
+      "with_verdict": 150,
+      "discrepancies": 0,
+      "expected_rows": null
+    },
+    "results/extrema/crossed.csv": {
+      "recorded": 100,
+      "with_verdict": 100,
+      "discrepancies": 0,
+      "expected_rows": null
     }
   }
 }

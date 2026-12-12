@@ -1,0 +1,221 @@
+{
+  "R101": {
+    "mpn": "CRCW251212K1FKEG",
+    "value": "12.1k /1W CTRL SURGE FEED",
+    "pins": {
+      "2": "PROTECT_CTRL_VIN",
+      "1": "REV_BLOCKED_12V"
+    }
+  },
+  "R102": {
+    "mpn": "RT1206BRD07536KL",
+    "value": "536k /0.1%",
+    "pins": {
+      "2": "INPUT_UV",
+      "1": "REV_BLOCKED_12V"
+    }
+  },
+  "R103": {
+    "mpn": "RT0603BRD0736K5L",
+    "value": "36.5k /0.1%",
+    "pins": {
+      "2": "INPUT_OV",
+      "1": "INPUT_UV"
+    }
+  },
+  "R104": {
+    "mpn": "RT0603BRD0714K7L",
+    "value": "14.7k /0.1%",
+    "pins": {
+      "2": "GND",
+      "1": "INPUT_OV"
+    }
+  },
+  "D101": {
+    "mpn": "S5JHE3_A/H",
+    "value": "S5J /600V REVERSE BLOCK",
+    "pins": {
+      "2": "FUSED_12V",
+      "1": "REV_BLOCKED_12V"
+    }
+  },
+  "Q101": {
+    "mpn": "STD25NF20",
+    "value": "STD25NF20 /200V",
+    "pins": {
+      "1": "INPUT_GATE",
+      "3": "PROTECTED_12V",
+      "2": "REV_BLOCKED_12V"
+    }
+  },
+  "F101": {
+    "mpn": "0885001.DR",
+    "value": "1A /500VDC",
+    "pins": {
+      "2": "FUSED_12V",
+      "1": "RAW_12V"
+    }
+  },
+  "U101": {
+    "mpn": "LTC4367HMS8#TRPBF",
+    "value": "LTC4367HMS8#TRPBF",
+    "pins": {
+      "4": "GND",
+      "6": "INPUT_FAULT_N",
+      "8": "INPUT_GATE_DRIVE",
+      "3": "INPUT_OV",
+      "5": "INPUT_SHDN",
+      "2": "INPUT_UV",
+      "7": "PROTECTED_12V",
+      "1": "PROTECT_CTRL_VIN"
+    }
+  },
+  "C103": {
+    "mpn": "GRM32EC72A106KE05L",
+    "value": "10u /100V X7S 10%",
+    "pins": {
+      "2": "GND",
+      "1": "PROTECTED_12V"
+    }
+  },
+  "R109": {
+    "mpn": "CRCW12060000Z0EA",
+    "value": "0R INPUT ISOLATION",
+    "pins": {
+      "2": "BUCK_FEED",
+      "1": "PROTECTED_12V"
+    }
+  },
+  "R110": {
+    "mpn": "WSL2512R0330FEA18",
+    "value": "0.033R /1%",
+    "pins": {
+      "2": "5V_VIN",
+      "1": "BUCK_FEED"
+    }
+  },
+  "C121": {
+    "mpn": "GRM32EC72A106KE05L",
+    "value": "10u /100V X7S 10%",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "GND"
+    }
+  },
+  "C122": {
+    "mpn": "GRM32EC72A106KE05L",
+    "value": "10u /100V X7S 10%",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "GND"
+    }
+  },
+  "C123": {
+    "mpn": "CGA4J2X7R2A104KT0Y0U",
+    "value": "100n /100V X7R",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "GND"
+    }
+  },
+  "C129": {
+    "mpn": "GRM32EC72A106KE05L",
+    "value": "10u /100V X7S 10%",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "GND"
+    }
+  },
+  "R125": {
+    "mpn": "RT1206BRD0710KL",
+    "value": "10k /0.1%",
+    "pins": {
+      "2": "5V_EN",
+      "1": "5V_UV_RELEASE"
+    }
+  },
+  "R126": {
+    "mpn": "RT0603BRD0710KL",
+    "value": "10k /0.1%",
+    "pins": {
+      "1": "5V_EN",
+      "2": "GND"
+    }
+  },
+  "R132": {
+    "mpn": "RT0603BRD072K2L",
+    "value": "2.2k /0.1%",
+    "pins": {
+      "2": "5V_UV_RELEASE",
+      "1": "5V_VIN"
+    }
+  },
+  "R133": {
+    "mpn": "RT0603BRD07180KL",
+    "value": "180k /0.1%",
+    "pins": {
+      "2": "5V_UV_SENSE",
+      "1": "5V_VIN"
+    }
+  },
+  "R134": {
+    "mpn": "RT0603BRD0710KL",
+    "value": "10k /0.1%",
+    "pins": {
+      "1": "5V_UV_SENSE",
+      "2": "GND"
+    }
+  },
+  "R135": {
+    "mpn": "CRCW06031M50FKEA",
+    "value": "1.5M /1%",
+    "pins": {
+      "1": "5V_UV_RELEASE",
+      "2": "5V_UV_SENSE"
+    }
+  },
+  "C132": {
+    "mpn": "GRM1885C1H472JA01D",
+    "value": "4.7n /50V C0G",
+    "pins": {
+      "1": "5V_EN",
+      "2": "GND"
+    }
+  },
+  "C133": {
+    "mpn": "GCM188R71H104KA57D",
+    "value": "100n /50V X7R",
+    "pins": {
+      "1": "5V_VIN",
+      "2": "GND"
+    }
+  },
+  "C134": {
+    "mpn": "C0603C103F3GACTU",
+    "value": "10n /25V C0G 1%",
+    "pins": {
+      "1": "5V_UV_SENSE",
+      "2": "GND"
+    }
+  },
+  "C135": {
+    "mpn": "C0603C471J5GACTU",
+    "value": "470p /50V C0G 5%",
+    "pins": {
+      "1": "5V_UV_RELEASE",
+      "2": "5V_UV_SENSE"
+    }
+  },
+  "U123": {
+    "mpn": "TPS3701DDCR",
+    "value": "TPS3701",
+    "pins": {
+      "1": "5V_UV_RELEASE",
+      "3": "5V_UV_SENSE",
+      "5": "5V_VIN",
+      "2": "GND",
+      "4": "GND",
+      "6": "unconnected-(U123-OUTB-Pad6)"
+    }
+  }
+}

@@ -5,7 +5,7 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 25,F101,0885001.DR,1,4.5218,4.5218,https://jlcpcb.com/partdetail/C2879865,archived exact MPN
 25,C507,10SVPE220M,1,2.27,2.27,https://www.newark.com/panasonic/10svpe220m/cap-pol-alu-elec-220uf-10v-radial/dp/86Y4956,archived exact MPN
 25,J202 J203,61300211121,2,0.114504,0.229008,https://jlcpcb.com/partdetail/C2915055,archived exact MPN
-25,C131,6SVPE390M,1,1.071,1.071,https://www.digikey.com/en/products/detail/panasonic-industry/6SVPE390M/16902302,archived exact MPN
+25,C131,6SVPC330M,1,1.146,1.146,https://www.digikey.com/en/products/detail/panasonic-electronic-components/6SVPC330M/4204943,published price tier
 25,C206,6TPE680MI,1,1.9403,1.9403,https://jlcpcb.com/partdetail/C79115,archived exact MPN
 25,Y1001,ABM8AIG-20.000MHZ-2Z-T,1,0.7231,0.7231,https://jlcpcb.com/partdetail/C1987105,archived exact MPN
 25,C1001 C1002,AC0603JRNPO9BN300,2,0.00952,0.01904,https://jlcpcb.com/partdetail/C2191217,archived exact MPN
@@ -15,23 +15,22 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 25,D104,BZT52H-B15-QX,1,0.054752,0.054752,https://jlcpcb.com/partdetail/C7507926,archived exact MPN
 25,C125 C130 C134,C0603C103F3GACTU,3,1.04,3.12,https://www.newark.com/kemet/c0603c103f3gactu/cap-mlcc-smd-0-01uf-25v-c0g-np0/dp/07X0750,published price tier
 25,C126,C0603C151F5GACTU,1,0.5594,0.5594,https://www.lcsc.com/product-detail/C28356099.html,published price tier
-25,C135,C0603C331J5GACTU,1,0.07,0.07,https://www.digikey.com/en/products/detail/kemet/C0603C331J5GACTU/411343,published price tier
+25,C135,C0603C471J5GACTU,1,0.072,0.072,https://www.digikey.com/en/products/detail/kemet/C0603C471J5GACTU/2200803,published price tier
 25,C1407 C1408 C801,C0805C106J8RACAUTO,3,0.1795,0.5385,https://jlcpcb.com/partdetail/C599861,archived exact MPN
 25,C166,C3216C0G2A683JT000E,1,0.3282,0.3282,https://jlcpcb.com/partdetail/C2991821,archived exact MPN
-25,C127,C3225X6S1A107M250AC,1,1.31,1.31,https://www.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/mlccs-multilayer-ceramic-capacitors/multilayer-ceramic-capacitors-mlcc-smd-smt/?capacitance=100+uF&case+code+-+in=1210&dielectric=X6S&voltage+rating+dc=10+VDC,archived exact MPN
+25,C127 C128,C3225X6S1A107M250AC,2,1.31,2.62,https://www.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/mlccs-multilayer-ceramic-capacitors/multilayer-ceramic-capacitors-mlcc-smd-smt/?capacitance=100+uF&case+code+-+in=1210&dielectric=X6S&voltage+rating+dc=10+VDC,archived exact MPN
 25,C1211,CGA3E2C0G1H101JT0Y0N,1,0.02128,0.02128,https://jlcpcb.com/partdetail/C76709,archived exact MPN
 25,C124,CGA3E2X7R1H222K080AA,1,0.035,0.035,https://www.mouser.com/en/ProductDetail/TDK/CGA3E2X7R1H222K080AA,published price tier
 25,C102,CGA3E2X7R2A103KT0Y0N,1,0.021252,0.021252,https://jlcpcb.com/partdetail/C338047,archived exact MPN
 25,C159,CGA4J1C0G2A333JT0Y0E,1,0.2893,0.2893,https://jlcpcb.com/partdetail/C5139491,archived exact MPN
 25,C101 C123,CGA4J2X7R2A104KT0Y0U,2,0.050112,0.100224,https://jlcpcb.com/partdetail/C342919,archived exact MPN
-25,C121 C122 C129,CGA6N3X7R2A225KT0Y0U,3,0.1954,0.5862,https://jlcpcb.com/partdetail/C342652,archived exact MPN
 25,R180 R401,CRCW06030000Z0EA,2,0.00392,0.00784,https://jlcpcb.com/partdetail/C844915,archived exact MPN
 25,R108 R1127 R1218 R204 R407 R408 R409 R411 R808,CRCW0603100KFKEA,9,0.003811111111111111111111111111,0.03430000000000000000000000000,https://jlcpcb.com/partdetail/C844916,archived exact MPN
 25,R515 R525 R915 R925 R935,CRCW0603100RFKEA,5,0.003888,0.019440,https://jlcpcb.com/partdetail/C844917,archived exact MPN
 25,R1001 R1003 R1004 R1005 R1108 R1129 R157 R201 R202 R303 R307 R410 R506 R801 R802 R803 R804 R805 R806 R903 R905,CRCW060310K0FKEA,21,0.004048571428571428571428571429,0.08502000000000000000000000001,https://jlcpcb.com/partdetail/C844918,archived exact MPN
 25,R106,CRCW060310R0FKEA,1,0.0056,0.0056,https://jlcpcb.com/partdetail/C844919,archived exact MPN
 25,R1002 R1207 R1216 R1301 R154 R168 R203 R302 R405 R510 R601 R605 R606 R607 R608 R609 R610 R809 R904,CRCW06031K00FKEA,19,0.00396,0.07524,https://jlcpcb.com/partdetail/C844920,archived exact MPN
-25,R135,CRCW06031M10FKEA,1,0.024,0.024,https://www.digikey.com/en/products/detail/vishay-dale/CRCW06031M10FKEA/1180156,published price tier
+25,R135,CRCW06031M50FKEA,1,0.024,0.024,https://www.digikey.com/en/products/detail/vishay-dale/CRCW06031M50FKEA/1175028,published price tier
 25,R906,CRCW06031R00FKEA,1,0.0315,0.0315,https://jlcpcb.com/partdetail/C844752,archived exact MPN
 25,R402 R403 R404,CRCW0603220RFKEA,3,0.004986666666666666666666666667,0.01496000000000000000000000000,https://jlcpcb.com/partdetail/C844757,archived exact MPN
 25,R129 R509,CRCW060322K0FKEA,2,0.00432,0.00864,https://jlcpcb.com/partdetail/C844758,archived exact MPN
@@ -58,13 +57,12 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 25,C1004 C1303 C153 C167 C302 C902 C904,GCM188R71C105KA64D,7,0.03732685714285714285714285714,0.2612880000000000000000000000,https://jlcpcb.com/partdetail/C161212,archived exact MPN
 25,C1003 C1005 C1006 C1203 C1212 C1301 C1302 C133 C1403 C158 C161 C202 C205 C301 C403 C404 C405 C502 C531 C601 C804 C901 C903 C905 C906,GCM188R71H104KA57D,25,0.01074666666666666666666666667,0.2686666666666666666666666668,https://jlcpcb.com/partdetail/C85864,archived exact MPN
 25,C152 C154 C165 C511 C521 C911 C921 C931,GCM188R71H224KA64D,8,0.030132,0.241056,https://jlcpcb.com/partdetail/C97857,archived exact MPN
-25,C128,GCM32EC71A476KE02L,1,1.138,1.138,https://www.digikey.com/en/products/detail/murata-electronics/GCM32EC71A476KE02L/16033371,archived exact MPN
 25,C1201 C1202 C802,GRM1885C1H102JA01D,3,0.01858666666666666666666666667,0.05576000000000000000000000001,https://jlcpcb.com/partdetail/C77026,archived exact MPN
 25,C532,GRM1885C1H103JA01D,1,0.04858,0.04858,https://jlcpcb.com/partdetail/C85973,archived exact MPN
 25,C132 C513 C523 C913 C923 C933,GRM1885C1H472JA01D,6,0.02244,0.13464,https://jlcpcb.com/partdetail/C85980,archived exact MPN
 25,C1409,GRM188R71E224KA88D,1,0.0256,0.0256,https://jlcpcb.com/partdetail/C77051,archived exact MPN
 25,C503,GRM21BZ71A226ME15L,1,0.372,0.372,https://jlcpcb.com/partdetail/C907991,archived exact MPN
-25,C103,GRM32EC72A106KE05L,1,0.741,0.741,https://www.datasheets.com/murata/grm32ec72a106ke05l,published price tier
+25,C103 C121 C122 C129,GRM32EC72A106KE05L,4,0.741,2.964,https://www.datasheets.com/murata/grm32ec72a106ke05l,published price tier
 25,C501,GRM32ER71A476KE15L,1,0.3803,0.3803,https://jlcpcb.com/partdetail/C84494,archived exact MPN
 25,C504 C505 C506,GRM32ER71E226KE15L,3,0.3279,0.9837,https://jlcpcb.com/partdetail/C21397,archived exact MPN
 25,C1401 C1402,GRM32ER71H106KA12L,2,0.2418,0.4836,https://jlcpcb.com/partdetail/C77102,archived exact MPN
@@ -96,14 +94,14 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 25,R1404,RT0603BRB0714R3L,1,0.1454,0.1454,https://www.lcsc.com/product-detail/C860123.html,archived exact MPN
 25,R126 R134,RT0603BRD0710KL,2,0.0233,0.0466,https://www.unikeyic.com/products/surface-mount-resistors/rt0603brd0710kl/27436072.html,published price tier
 25,R104,RT0603BRD0714K7L,1,0.057684,0.057684,https://jlcpcb.com/partdetail/C705725,archived exact MPN
-25,R133,RT0603BRD07180KL,1,,,,written quote required
+25,R133,RT0603BRD07180KL,1,0.07,0.07,https://www.digikey.com/en/products/detail/yageo/RT0603BRD07180KL/1072293,published price tier
 25,R1205,RT0603BRD07267KL,1,0.03696,0.03696,https://jlcpcb.com/partdetail/C705753,archived exact MPN
-25,R132,RT0603BRD072K2L,1,,,,written quote required
+25,R132,RT0603BRD072K2L,1,0.07,0.07,https://www.digikey.com/en/products/detail/yageo/RT0603BRD072K2L/5139064,published price tier
 25,R121,RT0603BRD0730K1L,1,0.11,0.11,https://www.mymectronic.com/part-detail/YAGEO/RT0603BRD0730K1L,published price tier
 25,R103 R503,RT0603BRD0736K5L,2,0.03762,0.07524,https://jlcpcb.com/partdetail/C861352,archived exact MPN
-25,R124,RT0603BRD075K62L,1,0.083,0.083,https://www.digikey.com/en/products/detail/yageo/RT0603BRD075K62L/1072596,published price tier
-25,R125,RT1206BRD0710KL,1,,,,written quote required
-25,R102,RT1206BRD07536KL,1,,,,written quote required
+25,R124,RT0603BRD075K36L,1,0.074,0.074,https://www.digikey.com/en/products/detail/yageo/RT0603BRD075K36L/1072594,published price tier
+25,R125,RT1206BRD0710KL,1,0.175,0.175,https://www.digikey.com/en/products/detail/yageo/RT1206BRD0710KL/5252443,published price tier
+25,R102,RT1206BRD07536KL,1,0.081,0.081,https://www.digipart.com/part/RT1206BRD07536KL,published price tier
 25,D101,S5JHE3_A/H,1,0.3668,0.3668,https://jlcpcb.com/partdetail/C511410,archived exact MPN
 25,D102,SMAJ30A-E3/61,1,0.116964,0.116964,https://jlcpcb.com/partdetail/C435841,archived exact MPN
 25,D105,SMCJ110A-E3/57T,1,0.3474,0.3474,https://jlcpcb.com/partdetail/C1975286,archived exact MPN
@@ -142,7 +140,7 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 50,F101,0885001.DR,1,4.0539,4.0539,https://jlcpcb.com/partdetail/C2879865,archived exact MPN
 50,C507,10SVPE220M,1,1.41,1.41,https://www.mouser.com/en/ProductDetail/Panasonic-Industry/10SVPE220M?qs=OE1iw1LrrPEyMwxr0%2FGICw%3D%3D,archived exact MPN
 50,J202 J203,61300211121,2,0.114504,0.229008,https://jlcpcb.com/partdetail/C2915055,archived exact MPN
-50,C131,6SVPE390M,1,0.827,0.827,https://www.digikey.com/en/products/detail/panasonic-industry/6SVPE390M/16902302,archived exact MPN
+50,C131,6SVPC330M,1,1.146,1.146,https://www.digikey.com/en/products/detail/panasonic-electronic-components/6SVPC330M/4204943,published price tier
 50,C206,6TPE680MI,1,1.7554,1.7554,https://jlcpcb.com/partdetail/C79115,archived exact MPN
 50,Y1001,ABM8AIG-20.000MHZ-2Z-T,1,0.6381,0.6381,https://jlcpcb.com/partdetail/C1987105,archived exact MPN
 50,C1001 C1002,AC0603JRNPO9BN300,2,0.00952,0.01904,https://jlcpcb.com/partdetail/C2191217,archived exact MPN
@@ -152,23 +150,22 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 50,D104,BZT52H-B15-QX,1,0.054752,0.054752,https://jlcpcb.com/partdetail/C7507926,archived exact MPN
 50,C125 C130 C134,C0603C103F3GACTU,3,0.842,2.526,https://www.newark.com/kemet/c0603c103f3gactu/cap-mlcc-smd-0-01uf-25v-c0g-np0/dp/07X0750,published price tier
 50,C126,C0603C151F5GACTU,1,0.5594,0.5594,https://www.lcsc.com/product-detail/C28356099.html,published price tier
-50,C135,C0603C331J5GACTU,1,0.0478,0.0478,https://www.digikey.com/en/products/detail/kemet/C0603C331J5GACTU/411343,published price tier
+50,C135,C0603C471J5GACTU,1,0.072,0.072,https://www.digikey.com/en/products/detail/kemet/C0603C471J5GACTU/2200803,published price tier
 50,C1407 C1408 C801,C0805C106J8RACAUTO,3,0.1591,0.4773,https://jlcpcb.com/partdetail/C599861,archived exact MPN
 50,C166,C3216C0G2A683JT000E,1,0.2593,0.2593,https://jlcpcb.com/partdetail/C2991821,archived exact MPN
-50,C127,C3225X6S1A107M250AC,1,1.05,1.05,https://www.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/mlccs-multilayer-ceramic-capacitors/multilayer-ceramic-capacitors-mlcc-smd-smt/?capacitance=100+uF&case+code+-+in=1210&dielectric=X6S&voltage+rating+dc=10+VDC,archived exact MPN
+50,C127 C128,C3225X6S1A107M250AC,2,1.05,2.10,https://www.mouser.com/en/c/passive-components/capacitors/ceramic-capacitors/mlccs-multilayer-ceramic-capacitors/multilayer-ceramic-capacitors-mlcc-smd-smt/?capacitance=100+uF&case+code+-+in=1210&dielectric=X6S&voltage+rating+dc=10+VDC,archived exact MPN
 50,C1211,CGA3E2C0G1H101JT0Y0N,1,0.02128,0.02128,https://jlcpcb.com/partdetail/C76709,archived exact MPN
 50,C124,CGA3E2X7R1H222K080AA,1,0.035,0.035,https://www.mouser.com/en/ProductDetail/TDK/CGA3E2X7R1H222K080AA,published price tier
 50,C102,CGA3E2X7R2A103KT0Y0N,1,0.021252,0.021252,https://jlcpcb.com/partdetail/C338047,archived exact MPN
 50,C159,CGA4J1C0G2A333JT0Y0E,1,0.2294,0.2294,https://jlcpcb.com/partdetail/C5139491,archived exact MPN
 50,C101 C123,CGA4J2X7R2A104KT0Y0U,2,0.039904,0.079808,https://jlcpcb.com/partdetail/C342919,archived exact MPN
-50,C121 C122 C129,CGA6N3X7R2A225KT0Y0U,3,0.1733,0.5199,https://jlcpcb.com/partdetail/C342652,archived exact MPN
 50,R180 R401,CRCW06030000Z0EA,2,0.00392,0.00784,https://jlcpcb.com/partdetail/C844915,archived exact MPN
 50,R108 R1127 R1218 R204 R407 R408 R409 R411 R808,CRCW0603100KFKEA,9,0.003811111111111111111111111111,0.03430000000000000000000000000,https://jlcpcb.com/partdetail/C844916,archived exact MPN
 50,R515 R525 R915 R925 R935,CRCW0603100RFKEA,5,0.003888,0.019440,https://jlcpcb.com/partdetail/C844917,archived exact MPN
 50,R1001 R1003 R1004 R1005 R1108 R1129 R157 R201 R202 R303 R307 R410 R506 R801 R802 R803 R804 R805 R806 R903 R905,CRCW060310K0FKEA,21,0.003114285714285714285714285714,0.06539999999999999999999999999,https://jlcpcb.com/partdetail/C844918,archived exact MPN
 50,R106,CRCW060310R0FKEA,1,0.0056,0.0056,https://jlcpcb.com/partdetail/C844919,archived exact MPN
 50,R1002 R1207 R1216 R1301 R154 R168 R203 R302 R405 R510 R601 R605 R606 R607 R608 R609 R610 R809 R904,CRCW06031K00FKEA,19,0.00396,0.07524,https://jlcpcb.com/partdetail/C844920,archived exact MPN
-50,R135,CRCW06031M10FKEA,1,0.0194,0.0194,https://www.digikey.com/en/products/detail/vishay-dale/CRCW06031M10FKEA/1180156,published price tier
+50,R135,CRCW06031M50FKEA,1,0.024,0.024,https://www.digikey.com/en/products/detail/vishay-dale/CRCW06031M50FKEA/1175028,published price tier
 50,R906,CRCW06031R00FKEA,1,0.0315,0.0315,https://jlcpcb.com/partdetail/C844752,archived exact MPN
 50,R402 R403 R404,CRCW0603220RFKEA,3,0.004986666666666666666666666667,0.01496000000000000000000000000,https://jlcpcb.com/partdetail/C844757,archived exact MPN
 50,R129 R509,CRCW060322K0FKEA,2,0.00432,0.00864,https://jlcpcb.com/partdetail/C844758,archived exact MPN
@@ -195,13 +192,12 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 50,C1004 C1303 C153 C167 C302 C902 C904,GCM188R71C105KA64D,7,0.03001428571428571428571428571,0.2101000000000000000000000000,https://jlcpcb.com/partdetail/C161212,archived exact MPN
 50,C1003 C1005 C1006 C1203 C1212 C1301 C1302 C133 C1403 C158 C161 C202 C205 C301 C403 C404 C405 C502 C531 C601 C804 C901 C903 C905 C906,GCM188R71H104KA57D,25,0.01074666666666666666666666667,0.2686666666666666666666666668,https://jlcpcb.com/partdetail/C85864,archived exact MPN
 50,C152 C154 C165 C511 C521 C911 C921 C931,GCM188R71H224KA64D,8,0.030132,0.241056,https://jlcpcb.com/partdetail/C97857,archived exact MPN
-50,C128,GCM32EC71A476KE02L,1,0.9084,0.9084,https://www.digikey.com/en/products/detail/murata-electronics/GCM32EC71A476KE02L/16033371,archived exact MPN
 50,C1201 C1202 C802,GRM1885C1H102JA01D,3,0.01858666666666666666666666667,0.05576000000000000000000000001,https://jlcpcb.com/partdetail/C77026,archived exact MPN
 50,C532,GRM1885C1H103JA01D,1,0.04858,0.04858,https://jlcpcb.com/partdetail/C85973,archived exact MPN
 50,C132 C513 C523 C913 C923 C933,GRM1885C1H472JA01D,6,0.02244,0.13464,https://jlcpcb.com/partdetail/C85980,archived exact MPN
 50,C1409,GRM188R71E224KA88D,1,0.0256,0.0256,https://jlcpcb.com/partdetail/C77051,archived exact MPN
 50,C503,GRM21BZ71A226ME15L,1,0.3039,0.3039,https://jlcpcb.com/partdetail/C907991,archived exact MPN
-50,C103,GRM32EC72A106KE05L,1,0.741,0.741,https://www.datasheets.com/murata/grm32ec72a106ke05l,published price tier
+50,C103 C121 C122 C129,GRM32EC72A106KE05L,4,0.741,2.964,https://www.datasheets.com/murata/grm32ec72a106ke05l,published price tier
 50,C501,GRM32ER71A476KE15L,1,0.3279,0.3279,https://jlcpcb.com/partdetail/C84494,archived exact MPN
 50,C504 C505 C506,GRM32ER71E226KE15L,3,0.2885,0.8655,https://jlcpcb.com/partdetail/C21397,archived exact MPN
 50,C1401 C1402,GRM32ER71H106KA12L,2,0.2418,0.4836,https://jlcpcb.com/partdetail/C77102,archived exact MPN
@@ -233,14 +229,14 @@ lot,refs,mpn,per_board,unit_USD,extended_USD,source,basis
 50,R1404,RT0603BRB0714R3L,1,0.1454,0.1454,https://www.lcsc.com/product-detail/C860123.html,archived exact MPN
 50,R126 R134,RT0603BRD0710KL,2,0.0233,0.0466,https://www.unikeyic.com/products/surface-mount-resistors/rt0603brd0710kl/27436072.html,published price tier
 50,R104,RT0603BRD0714K7L,1,0.057684,0.057684,https://jlcpcb.com/partdetail/C705725,archived exact MPN
-50,R133,RT0603BRD07180KL,1,,,,written quote required
+50,R133,RT0603BRD07180KL,1,0.07,0.07,https://www.digikey.com/en/products/detail/yageo/RT0603BRD07180KL/1072293,published price tier
 50,R1205,RT0603BRD07267KL,1,0.03696,0.03696,https://jlcpcb.com/partdetail/C705753,archived exact MPN
-50,R132,RT0603BRD072K2L,1,,,,written quote required
+50,R132,RT0603BRD072K2L,1,0.07,0.07,https://www.digikey.com/en/products/detail/yageo/RT0603BRD072K2L/5139064,published price tier
 50,R121,RT0603BRD0730K1L,1,0.11,0.11,https://www.mymectronic.com/part-detail/YAGEO/RT0603BRD0730K1L,published price tier
 50,R103 R503,RT0603BRD0736K5L,2,0.03762,0.07524,https://jlcpcb.com/partdetail/C861352,archived exact MPN
-50,R124,RT0603BRD075K62L,1,0.073,0.073,https://www.digikey.com/en/products/detail/yageo/RT0603BRD075K62L/1072596,published price tier
-50,R125,RT1206BRD0710KL,1,,,,written quote required
-50,R102,RT1206BRD07536KL,1,,,,written quote required
+50,R124,RT0603BRD075K36L,1,0.0652,0.0652,https://www.digikey.com/en/products/detail/yageo/RT0603BRD075K36L/1072594,published price tier
+50,R125,RT1206BRD0710KL,1,0.175,0.175,https://www.digikey.com/en/products/detail/yageo/RT1206BRD0710KL/5252443,published price tier
+50,R102,RT1206BRD07536KL,1,0.081,0.081,https://www.digipart.com/part/RT1206BRD07536KL,published price tier
 50,D101,S5JHE3_A/H,1,0.2875,0.2875,https://jlcpcb.com/partdetail/C511410,archived exact MPN
 50,D102,SMAJ30A-E3/61,1,0.091908,0.091908,https://jlcpcb.com/partdetail/C435841,archived exact MPN
 50,D105,SMCJ110A-E3/57T,1,0.27,0.27,https://jlcpcb.com/partdetail/C1975286,archived exact MPN
