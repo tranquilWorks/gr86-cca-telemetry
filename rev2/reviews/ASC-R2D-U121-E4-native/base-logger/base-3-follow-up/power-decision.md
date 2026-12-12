@@ -14,3 +14,12 @@ For the combined proposal at 0.99 A, 0.25 Ω, a 1 ms ramp and the stress corner,
 
 The 5 ns UVLO 736 load-application result fell below 4.90 V on 27 of 51 offsets. All 102 repeats at 1.25 and 0.625 ns passed, at minima near 4.921 V. Keep both step sizes and the FA26 phase and probe uncertainty requirement. The separate switched-regulator suite and full-input averaged-current suite answer different questions. Use actual aligned VIN, EN, SW/FB, coil current, TP122, PG, ESP_EN and SD records to qualify the assembled logger. [Timestep replay](as-issued-step.csv) · [Full simulation and CAD evidence](verification.zip)
 
+## Complete input sweeps
+
+The PCB control failed 295 of 3,234 battery-boundary cases. In the continuous 8.200–8.270 V band at 1 mV increments it failed 268 of 426. There were two approach directions and three component corners at 0.99 A and 0.25 Ω in that band.
+
+The independent restart-memory proposal failed 2 of 3,265 boundary tests. The upstream monitor alone failed 9 of 3,408. A run can fail on a single late transition inside the steady-state window as well as on repeated attempts. The raw data records both counts.
+
+The combined behavioral proposal passed 3,408 of 3,408 boundary cases, 426 of 426 fine-band cases, 72 of 72 extended-dwell comparator delay/bias/sink/divider cases and 12 of 12 key, crank, reverse and overvoltage events. At the shifted transitions the combined proposal passed 144 of 144 additional cases. These independently re-bracketed 36 hot/high/low composite, comparator, approach and ramp combinations at 0.99 A / 0.25 Ω. To reproduce, copy pvt_boundaries.py from the trial archive beside pvt.py and pass the full combined boundary CSV and a new output filename. All four baseline/architecture sweeps cover 144 distinct composite corner, load, loom, direction and ramp combinations apiece. 144 of the combined proposal's 144 groups resolved opposite final hold states within 1 mV. The numerical grid assumes the logger current model, two rated output loads and the listed component corners. Its higher battery restart threshold and actual components, transients, startup, power and SD behavior need physical qualification before changing the board.
+
+[All trial results](trial-summary.csv) · [Per-corner brackets](transition-brackets.csv) · [Raw trials and failure logs](power-trials.zip) · [Modeled path drops](modeled-drops.csv)

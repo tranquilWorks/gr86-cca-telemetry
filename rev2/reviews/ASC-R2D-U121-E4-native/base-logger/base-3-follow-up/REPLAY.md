@@ -2,6 +2,12 @@
 
 Verify the outer SHA256SUMS before extraction. Every ZIP has its own manifest. Extract control-KiCad.zip and control-factory.zip into separate directories. Extract the full-input directory from waveforms.zip beside tools in the verification directory before running the coupled replay. Raw trial CSVs are in power-trials.zip. Use the PCB digest in control-identity.json to identify this instrumented control. Extract H2-service-station.zip separately and run its six tools/test_*.py programs from the package root. For FA26 capture reduction use bench/fa26.py in verification.zip. Lab reports and host/synthetic tests have separate directories.
 
+To regenerate CAM from the shipped native board, run the following from the verification directory. Pass executable paths for KiCad 9, KiCad 10, Python with KiCad 9 PCBNEW, and Python with Gerbonara and Shapely. The first argument is the extracted CAD directory containing the project. The destination must be new. The script re-exports the schematic, plots native copper, removes owner-fit and omitted paste for the factory stencil, checks IPC connectivity, and recreates the BOM, CPL, drawings, drills and STEP.
+
+```sh
+sh rebuild/control.sh board/cad replay-factory "$KICAD9_CLI" "$KICAD10_CLI" "$PCBNEW_PYTHON" "$CAM_PYTHON"
+```
+
 The numerical tools use Python 3, NumPy and ngspice 39. From the root of verification.zip set NGSPICE to the ngspice executable and TMPDIR to a large writable directory, then run these commands. Output paths are disposable. Full-input sweeps can take time. The complete bare regulator tests also require a C++17 compiler.
 
 ```sh
