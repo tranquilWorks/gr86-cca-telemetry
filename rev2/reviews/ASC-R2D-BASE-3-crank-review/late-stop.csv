@@ -1,0 +1,13 @@
+circuit,corner,load_A,harness_ohm,ramp_ms,direction,battery_V,step_us,integration,extra_dwell_s,u121_edges,hold_edges,u101_edges,hold_on,VIN_min,VIN_max,max_input_A,approach_edges,recovery_edges,recovered,pass_case,solved
+restart_memory,high,0.99,0.25,1,falling,8.317,5,gear,0.04,1,1,0,False,6.96852158,7.93273765,0.893685375,0,1,True,False,True
+restart_memory,high,0.99,0.25,1,falling,8.317,5,gear,0.16,1,0,0,False,7.80414646,7.8041469,0.893685375,0,1,True,True,True
+restart_memory,high,0.99,0.25,1,falling,8.317,2.5,gear,0.04,1,1,0,False,6.96852156,7.93288106,0.893571289,0,1,True,False,True
+restart_memory,high,0.99,0.25,1,falling,8.317,2.5,gear,0.16,1,0,0,False,7.80414646,7.8041469,0.893571289,0,1,True,True,True
+restart_memory,high,0.99,0.25,1,falling,8.317,1.25,gear,0.04,1,1,0,False,6.96852156,7.93276765,0.893528454,0,1,True,False,True
+restart_memory,high,0.99,0.25,1,falling,8.317,1.25,gear,0.16,1,0,0,False,7.80414646,7.8041469,0.893528454,0,1,True,True,True
+restart_memory,high,0.99,0.25,10,falling,8.317,5,gear,0.04,1,1,0,False,6.96852157,7.93273764,0.890252543,0,1,True,False,True
+restart_memory,high,0.99,0.25,10,falling,8.317,5,gear,0.16,1,0,0,False,7.80414647,7.80414691,0.890252543,0,1,True,True,True
+restart_memory,high,0.99,0.25,10,falling,8.317,2.5,gear,0.04,1,1,0,False,6.96852157,7.93288106,0.890240859,0,1,True,False,True
+restart_memory,high,0.99,0.25,10,falling,8.317,2.5,gear,0.16,1,0,0,False,7.80414647,7.80414691,0.890240859,0,1,True,True,True
+restart_memory,high,0.99,0.25,10,falling,8.317,1.25,gear,0.04,1,1,0,False,6.96852156,7.93276766,0.890236701,0,1,True,False,True
+restart_memory,high,0.99,0.25,10,falling,8.317,1.25,gear,0.16,1,0,0,False,7.80414647,7.80414691,0.890236701,0,1,True,True,True

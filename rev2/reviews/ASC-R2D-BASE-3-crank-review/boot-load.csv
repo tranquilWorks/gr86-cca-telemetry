@@ -1,0 +1,17 @@
+recovery_demand_A,profile,model,corner,load_A,loop_ohm,max_step_us,initial_regulation,off_at_bottom,edges_into_dip,edges_on_return,shelf_last30ms,final_regulation,single_stop_and_start
+0.15,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.3,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.5,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.75,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.85,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.9,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.95,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.99,shelf8,issued,stress,0.99,0.25,2.5,True,True,1,117,cycling,True,False
+0.15,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.3,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.5,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.75,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.85,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.9,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.95,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,1,on,True,True
+0.99,shelf8,issued,R135+1,0.99,0.25,2.5,True,True,1,63,cycling,True,False
