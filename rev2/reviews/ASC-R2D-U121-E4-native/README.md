@@ -1,6 +1,6 @@
 # Rev 2 main 5 V regulator engineering review
 
-**BASE-3 supersedes BASE-2 for the display-free H2 logger.** Use the current board, test results, manufacturing files and order status together. [Current BASE-3 release](base-logger/base-3/README.md)
+**Hold the 25-board order.** Use the instrumented control and updated first-article procedure for the current H2 logger. [Board, factory files and current status](base-logger/base-3-follow-up/README.md)
 
 **Historical BASE-1.** It omits the wired display, keeps Hachi/GJP and standalone logging, and passes native ERC, DRC and schematic parity. Its 5 V brownout is reproducible. [Base KiCad project, firmware and unit cost](base-logger/README.md) · [Tested input-filter proposal](base-logger/power.md)
 
@@ -70,3 +70,4 @@ sha256sum -c SHA256SUMS
 ```
 
 The packaged XML replaces the build directory with `cad` and retains the full connectivity. The selectable 33 µH windings in the current-limit experiment are unfitted alternatives. The thermal labels on the transient runs denote correlated parameter assumptions. Small-signal corners are independently crossed. Margin calculations use a locally stiff rail and an averaged CCM plant. The pulse experiment takes TI model version 1.20 with SHA-256 `45a489679bc53513f5b6066ca6ea99a08bcaa2127892e5fee68e5cbd478d0287`. The replay derives its VCC variant locally and preserves the original. KiCad footprint templates are from the KiCad Libraries project. The reviewed RGY land is derived from the KiCad template and TI drawings. [KiCad library license](https://www.kicad.org/libraries/license/) · [TI controller data and model](https://www.ti.com/product/LM5146-Q1)
+

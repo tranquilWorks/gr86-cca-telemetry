@@ -5,12 +5,12 @@ import json
 import unittest
 import factory_job
 import service
-from test_interrupted_service import FlashFixture as Fixture
+import test_interrupted_service as fixtures
 
 
 class FactoryRecovery(unittest.TestCase):
     def setUp(self):
-        self.board=Fixture()
+        self.board=fixtures.FlashFixture()
         self.board.setUp()
         self.addCleanup(self.board.doCleanups)
         self.board.args.mode="blank"
@@ -55,6 +55,33 @@ class FactoryRecovery(unittest.TestCase):
         b.run_service({})
         self.assertEqual(before,self.writes())
         self.assertEqual(b.flash[nvs:nvs+32],b"Z"*32)
+
+    def test_cut_during_calibration(self):
+        b=self.board;travel={}
+        nvs=b.parts["nvs"][0]
+        def cut(port):
+            b.flash[nvs:nvs+17]=b"C"*17
+            raise OSError("cut while storing calibration")
+        b.calibrate_effect=cut
+        with self.assertRaisesRegex(OSError,"storing calibration"):b.run_service(travel)
+        b.args.resume_from=Path(travel["recovery_receipt"])
+        b.calibrate_effect=None
+        before=self.writes()
+        b.flash[-1]^=1
+        with self.assertRaisesRegex(ValueError,"outside calibration"):b.run_service({})
+        b.flash[-1]^=1
+        b.run_service({})
+        self.assertEqual(self.writes(),before)
+        self.assertEqual(b.flash[nvs:nvs+17],b"C"*17)
+
+    def test_truncated_flash_read(self):
+        receipt=self.interrupt(16387)
+        b=self.board
+        self.assertTrue(receipt.exists())
+        del b.flash[-512:]
+        before=self.writes()
+        with self.assertRaises(ValueError):b.run_service({})
+        self.assertEqual(before,self.writes())
 
     def test_calibrated_io_retry_does_not_recalibrate_or_write(self):
         b=self.board;travel={};original=factory_job.FactoryJob.move

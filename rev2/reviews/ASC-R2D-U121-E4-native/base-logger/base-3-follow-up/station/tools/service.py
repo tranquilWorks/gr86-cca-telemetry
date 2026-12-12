@@ -19,6 +19,7 @@ import termios
 import time
 import tty
 import factory_job
+import cal_fixture
 
 ROOT=Path(__file__).resolve().parents[1]
 TOOLS=ROOT/"tools"
@@ -295,12 +296,16 @@ def run_locked(a,travel):
         if job and job.state["phase"]=="program":
             require(after==merged,"Merged image verification failed")
             job.move("calibration")
-        travel.update(write_offset=start,written_bytes=len(data),readback_sha256=sha256(after[start:end]).hexdigest(),
+        travel.update(write_offset=start,written_bytes=0 if travel.get("skipped_verified_programming") else len(data),readback_sha256=sha256(after[start:end]).hexdigest(),
                       nvs_offset=nvs,nvs_length=nvlen,nvs_before_sha256=sha256(flash[nvs:nvs+nvlen]).hexdigest(),
                       nvs_after_sha256=sha256(after[nvs:nvs+nvlen]).hexdigest())
     input("Power-cycle the board into normal operation. Wait for acquisition, then press Enter. ")
     if a.mode=="blank" and job.state["phase"]=="calibration":
-        calibrate(a.port)
+        if station.get("cal_fixture"):
+            cal_fixture.calibrate(station["cal_fixture"],a.port,uart,travel)
+            input("Disarm and remove the injection lead, reconnect the enrolled sensor, then press Enter. ")
+        else:
+            calibrate(a.port)
         if device.get("pressure_calibration"):
             travel["pressure_endpoints"]=pressure_endpoints(a.port,device["pressure_calibration"])
         input("Power-cycle again to verify NVS persistence. Press Enter when UART0 is ready. ")
@@ -311,8 +316,10 @@ def run_locked(a,travel):
     if job:
         if job.state["phase"]=="calibrated":
             require(job.state["calibration"]==travel["cal_after"],"Previously verified calibration changed")
+            if job.state.get("cal_fixture"):
+                travel["cal_fixture"]=job.state["cal_fixture"]
         else:
-            job.move("calibrated",calibration=travel["cal_after"])
+            job.move("calibrated",calibration=travel["cal_after"],cal_fixture=travel.get("cal_fixture"))
     travel["core_5V"]=measured("TP122 to TP123 in V",4.90,5.10)
     travel["board_excitation_V"]=measured("Active sensor port pin 1 to pin 2 in V",4.90,5.10)
     travel["remote_excitation_V"]=measured("Sensor B to A in V",4.75,5.25)

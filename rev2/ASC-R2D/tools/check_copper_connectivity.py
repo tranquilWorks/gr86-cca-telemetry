@@ -71,7 +71,7 @@ def compare(films, test):
             parents[root(island)] = root(near[0])
 
     lines = test.read_text().splitlines()
-    if "P  UNITS CUST 0" not in lines or lines[-1] != "999":
+    if not lines or lines[-1].rstrip(" ") != "999" or not any(row.rstrip(" ") == "P  UNITS CUST 0" for row in lines):
         raise ValueError("Expected tenth-mil IPC units and a complete file")
     nets, labels = defaultdict(set), defaultdict(set)
     counts, unmatched = Counter(), []

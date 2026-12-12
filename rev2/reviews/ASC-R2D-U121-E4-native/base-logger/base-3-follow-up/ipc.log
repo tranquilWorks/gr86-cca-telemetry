@@ -1,0 +1,10 @@
+19:52:04: Error: schema file '/usr/share/kicad/schemas/api.v1.schema.json' not found
+Successfully created IPC-D-356 file
+native {'317': 799, '327': 1094, '367': 21} 276 799 opens/shorts = 0 byte-identical export
+80-column-CRLF {'317': 799, '327': 1094, '367': 21} 276 799 opens/shorts = 0 byte-identical export
+unpadded-headers {'317': 799, '327': 1094, '367': 21} 276 799 opens/shorts = 0 byte-identical export
+missing-units rejected by exporter and connectivity checker
+extra-units-token rejected by exporter and connectivity checker
+terminal-prefix rejected by exporter and connectivity checker
+missing-end rejected by exporter and connectivity checker
+empty rejected by exporter and connectivity checker

@@ -80,6 +80,7 @@ class FactoryJob:
         self.check(flash)
 
     def check(self, flash):
+        need(len(flash) == len(self.image), "Incomplete physical flash readback")
         start, length = self.nvs
         stage = self.state["phase"]
         if stage == "program":

@@ -1,6 +1,6 @@
 # GR86 Rev 2 base logger
 
-**BASE-3 supersedes BASE-2 for the display-free H2 logger.** Use the current board, test results, manufacturing files and order status together. [Current BASE-3 release](base-3/README.md)
+**Hold the 25-board order.** Use the instrumented control and updated first-article procedure for the current H2 logger. [Board, factory files and current status](base-3-follow-up/README.md)
 
 **BASE-1 is the earlier display-free engineering build for the GR86 H2 loom.** It keeps standalone SD recording, GPS, the pressure and motion inputs, listen-only ASC CAN, independent CAN2 with the optional GJP Gen2 3.3.4 decoder, and USB. The physical board is marked `GR86 R2D BASE-1`. Its fitted 5 V circuit still exceeds the programmed pulse limit during a brownout. Keep fabrication on hold. [Editable KiCad project](base-logger-KiCad.zip) · [Power test results](power.md)
 
@@ -31,3 +31,4 @@ To reproduce the population check and price, extract the population and cost rep
 python3 tools/check_population.py . parent.xml
 python3 cost/base_cost.py cost evidence/native.xml
 ```
+

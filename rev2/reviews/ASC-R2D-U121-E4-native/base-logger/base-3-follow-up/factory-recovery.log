@@ -1,14 +1,13 @@
 test_calibrated_io_retry_does_not_recalibrate_or_write (__main__.FactoryRecovery.test_calibrated_io_retry_does_not_recalibrate_or_write) ... ok
+test_cut_during_calibration (__main__.FactoryRecovery.test_cut_during_calibration) ... ok
 test_partial_and_completed_programs (__main__.FactoryRecovery.test_partial_and_completed_programs) ... ok
 test_protect_commissioned_from_old_state (__main__.FactoryRecovery.test_protect_commissioned_from_old_state) ... ok
 test_reject_conflicting_state (__main__.FactoryRecovery.test_reject_conflicting_state) ... ok
 test_retry_bound_and_concurrent_access (__main__.FactoryRecovery.test_retry_bound_and_concurrent_access) ... ok
+test_truncated_flash_read (__main__.FactoryRecovery.test_truncated_flash_read) ... ok
 test_verified_program_and_partial_calibration (__main__.FactoryRecovery.test_verified_program_and_partial_calibration) ... ok
-test_blank_and_field_transfer_deadlines (test_interrupted_service.FlashFixture.test_blank_and_field_transfer_deadlines) ... ok
-test_field_interruption (test_interrupted_service.FlashFixture.test_field_interruption) ... ok
-test_reject_changed_identity_and_memory (test_interrupted_service.FlashFixture.test_reject_changed_identity_and_memory) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 8.973s
+Ran 8 tests in 5.068s
 
 OK

@@ -81,7 +81,7 @@ class FlashFixture(unittest.TestCase):
         fake_record = {'calibration': {'signal':dataset,'excitation':dataset}}
         with ExitStack() as stack:
             for target,kw in [('command',dict(side_effect=self.command)),('calibration',dict(return_value=self.cal)),
-                              ('calibrate',{}),('measured',dict(return_value=5.)),('send_challenge',{}),
+                              ('calibrate',dict(side_effect=getattr(self,'calibrate_effect',None))),('measured',dict(return_value=5.)),('send_challenge',{}),
                               ('verify_record',dict(return_value=fake_record))]:
                 stack.enter_context(patch.object(s,target,**kw))
             stack.enter_context(patch('builtins.input',side_effect=lambda msg: self.serial if 'Scan' in msg else 'test.GR1'))

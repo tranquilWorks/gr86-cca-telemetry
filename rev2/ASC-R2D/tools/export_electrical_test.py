@@ -25,7 +25,7 @@ def export(board, output, kicad_cli):
         subprocess.run([kicad_cli, "pcb", "export", "ipcd356", "-o", candidate, derived], check=True)
         result = candidate.read_bytes()
         records = result.splitlines()
-        if b"P  UNITS CUST 0" not in records or not records or records[-1] != b"999":
+        if not records or records[-1].rstrip(b" ") != b"999" or not any(row.rstrip(b" ") == b"P  UNITS CUST 0" for row in records):
             raise ValueError("Incomplete or unsupported KiCad IPC-D-356 export")
         if not any(row.startswith((b"317", b"327")) for row in records):
             raise ValueError("No electrical test points in the export")
