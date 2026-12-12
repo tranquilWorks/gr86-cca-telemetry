@@ -20,7 +20,8 @@ class Calibration(unittest.TestCase):
         self.volts={1:0.,2:.8}
         self.relay=False
         self.stuck=False
-        self.identity_error=False
+        self.instrument_error=False
+        self.outputs={1:False,2:False}
 
     def uart(self,port,cmd,marker):
         self.commands.append(cmd)
@@ -41,6 +42,8 @@ class Calibration(unittest.TestCase):
             identity=spec['idn']
             def put(self,cmd):
                 (board.meter if self.identity=='DMM' else board.source).append(cmd)
+                if cmd=='OUTP1 OFF;:OUTP2 OFF':board.outputs={1:False,2:False}
+                if cmd.startswith('OUTP') and cmd.endswith(' ON'):board.outputs[int(cmd[4])]=True
                 if cmd.startswith('ROUT:CLOS '):board.relay=True
                 if cmd.startswith('ROUT:OPEN '):board.relay=False
                 if ':APPL:DC ' in cmd:board.volts[int(cmd[4])]=float(cmd.split(',')[-1])
@@ -48,7 +51,8 @@ class Calibration(unittest.TestCase):
                 self.put(cmd)
                 if cmd=='*OPC?':return '1'
                 if cmd.startswith('ROUT:CLOS?'):return str(int(board.relay))
-                if cmd=='SYST:ERR?':return '+0,"No error"'
+                if cmd in ('OUTP1?','OUTP2?'):return str(int(board.outputs[int(cmd[4])]))
+                if cmd=='SYST:ERR?':return '-113,"Undefined header"' if board.instrument_error else '+0,"No error"'
                 if cmd.endswith('(@101)'):return str(board.volts[1])
                 if cmd.endswith('(@102)'):return str(5.02 if board.stuck or not board.relay else 5.02-(board.volts[2]-.8)*5.35/20)
                 raise ValueError(cmd)
@@ -85,6 +89,15 @@ class Calibration(unittest.TestCase):
         self.stuck=True
         with self.assertRaisesRegex(ValueError,'limit|settle'):self.run_cal()
         self.assertFalse(self.relay)
+
+    def test_readback_and_instrument_errors(self):
+        self.spec['channels']['EXC']=101
+        with self.assertRaisesRegex(ValueError,'different'):self.run_cal()
+        self.spec['channels']['EXC']=102
+        self.instrument_error=True
+        with self.assertRaisesRegex(ValueError,'Undefined header'):self.run_cal()
+        self.assertFalse(self.relay)
+        self.assertFalse(any(self.outputs.values()))
 
     def test_wrong_instrument(self):
         from unittest.mock import MagicMock

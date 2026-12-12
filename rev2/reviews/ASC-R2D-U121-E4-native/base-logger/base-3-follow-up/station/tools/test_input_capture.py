@@ -1,6 +1,6 @@
-import hashlib
+import struct
+from read_can_log import record_checksum
 import unittest
-from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import input_capture as c
@@ -31,14 +31,25 @@ class InputCapture(unittest.TestCase):
     def test_record_digests_and_challenge(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);a=p/'before';b=p/'after';a.mkdir();b.mkdir()
-            x=a/'F.GR1';y=b/'F.GR1';z=b/'R.GR1'
-            for f in (x,y,z):f.write_bytes(b'synthetic')
-            r=[dict(kind='header',board_profile=6,harness_contract=2,source_id='1'*16),dict(kind='can1',can_id='0x5a5',data_hex='55'*8,mono_us=123)]
-            with patch.object(c,'decode',return_value=r):
-                self.assertEqual(c.records(x,y,z,self.spec)['marker_log_us'],123)
-                self.spec['can_sync_payload']='02'*8
-                with self.assertRaisesRegex(ValueError,'marker'):c.records(x,y,z,self.spec)
-                y.write_bytes(b'changed')
-                with self.assertRaisesRegex(ValueError,'changed'):c.records(x,y,z,self.spec)
+            x=a/'00000001.GR1';y=b/'00000001.GR1';z=b/'00000002.GR1'
+            def frame(payload,previous=None):
+                return payload+struct.pack('<I',record_checksum(payload,previous))
+            seed=19
+            header=frame(struct.pack('<3sBIQIII',b'GH2',1,seed,0,0x11111111,0x11111111,(2<<16)|6))
+            def can(data):
+                return frame(struct.pack('<3sBIQI8s',b'GC1',8,0,123,0x5a5,bytes.fromhex(data)),seed)
+            x.write_bytes(header+can('12'*8));y.write_bytes(x.read_bytes());z.write_bytes(header+can('55'*8))
+            self.assertEqual(c.records(x,y,z,self.spec)['marker_log_us'],123)
+            self.spec['can_sync_payload']='02'*8
+            with self.assertRaisesRegex(ValueError,'marker'):c.records(x,y,z,self.spec)
+            self.spec['can_sync_payload']='12'*8
+            with self.assertRaisesRegex(ValueError,'already'):c.records(x,y,z,self.spec)
+            self.spec['can_sync_payload']='55'*8
+            z.write_bytes(z.read_bytes()[:-1]+bytes([z.read_bytes()[-1]^1]))
+            with self.assertRaisesRegex(ValueError,'CRC'):c.records(x,y,z,self.spec)
+            z.write_bytes(header+can('55'*8));x.write_bytes(header);y.write_bytes(header)
+            with self.assertRaisesRegex(ValueError,'no prior data'):c.records(x,y,z,self.spec)
+            y.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'changed'):c.records(x,y,z,self.spec)
 if __name__=='__main__':unittest.main(verbosity=2)
 

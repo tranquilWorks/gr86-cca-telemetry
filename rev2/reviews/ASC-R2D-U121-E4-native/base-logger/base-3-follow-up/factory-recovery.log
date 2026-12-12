@@ -1,3 +1,4 @@
+test_automated_dock_receipt_survives_later_cut (__main__.FactoryRecovery.test_automated_dock_receipt_survives_later_cut) ... ok
 test_calibrated_io_retry_does_not_recalibrate_or_write (__main__.FactoryRecovery.test_calibrated_io_retry_does_not_recalibrate_or_write) ... ok
 test_cut_during_calibration (__main__.FactoryRecovery.test_cut_during_calibration) ... ok
 test_partial_and_completed_programs (__main__.FactoryRecovery.test_partial_and_completed_programs) ... ok
@@ -8,6 +9,6 @@ test_truncated_flash_read (__main__.FactoryRecovery.test_truncated_flash_read) .
 test_verified_program_and_partial_calibration (__main__.FactoryRecovery.test_verified_program_and_partial_calibration) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 5.068s
+Ran 9 tests in 4.720s
 
 OK

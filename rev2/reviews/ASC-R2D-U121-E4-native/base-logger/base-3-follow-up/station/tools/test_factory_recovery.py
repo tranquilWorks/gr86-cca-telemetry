@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 import json
 import unittest
+import test_cal_fixture as calibration_tests
 import factory_job
 import service
 import test_interrupted_service as fixtures
@@ -119,6 +120,34 @@ class FactoryRecovery(unittest.TestCase):
             with self.assertRaises(OSError):b.run_service({})
         with self.assertRaisesRegex(ValueError,"limit"):b.run_service({})
         self.assertEqual(self.writes(),3)
+
+    def test_automated_dock_receipt_survives_later_cut(self):
+        hardware=calibration_tests.Calibration()
+        hardware.setUp()
+        board=self.board
+        board.station["cal_fixture"]=hardware.spec
+        board.args.station.write_text(json.dumps(board.station))
+        travel={}
+        finish=factory_job.FactoryJob.move
+
+        def cut(job,stage,**values):
+            finish(job,stage,**values)
+            if stage=="calibrated":
+                raise OSError("cut after dock verification")
+
+        with patch.object(service.cal_fixture,"Instrument",side_effect=hardware.instrument), \
+             patch.object(service.cal_fixture.time,"sleep"),patch.object(service,"uart",hardware.uart), \
+             patch.object(factory_job.FactoryJob,"move",cut),self.assertRaisesRegex(OSError,"dock verification"):
+            board.run_service(travel)
+        self.assertGreater(travel["cal_fixture"]["channels"]["EXC"]["measured_span_V"],.100)
+        board.args.resume_from=Path(travel["recovery_receipt"])
+        resumed={}
+        before=self.writes()
+        with patch.object(service.cal_fixture,"calibrate",side_effect=AssertionError("unexpected re-calibration")):
+            board.run_service(resumed)
+        self.assertEqual(resumed["cal_fixture"],travel["cal_fixture"])
+        self.assertEqual(resumed["written_bytes"],0)
+        self.assertEqual(self.writes(),before)
 
     def test_protect_commissioned_from_old_state(self):
         b=self.board;self.interrupt(16387)

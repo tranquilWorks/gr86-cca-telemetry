@@ -51,27 +51,73 @@ def reduce_trace(rows,s):
     return dict(hold_on=on,edges=metrics,hold_tp122_V=rail(g),ready_tp122_V=rail(groups['ready']),hold_input_A=med(lambda r:r['input_A']),hold_drop_V=volts,
                 hold_battery_V=med(lambda r:r['battery_plus_V']-r['battery_return_V']),max_gap_s=dt)
 
+def file_digest(path):
+    with path.open("rb") as data:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: data.read(1024 * 1024), b""):
+            digest.update(chunk)
+        return digest.hexdigest()
+
+
 def family(path):
-    require(path.suffix.upper()=='.GR1','Select first GR1 segment')
-    return {x.suffix.upper():hashlib.sha256(x.read_bytes()).hexdigest() for x in path.parent.iterdir() if x.stem.upper()==path.stem.upper() and (x.suffix.upper()=='.GR1' or re.fullmatch(r'\.[a-fA-F0-9]{3}',x.suffix))}
+    require(re.fullmatch(r"[0-9a-f]{8}\.gr1", path.name, re.I), "Select an eight-hex-digit GR1 family")
+    result = {}
+    for item in path.parent.iterdir():
+        extension = item.suffix.upper()
+        if item.stem.upper() == path.stem.upper() and (extension == ".GR1" or re.fullmatch(r"\.[A-F0-9]{3}", extension)):
+            require(extension not in result, "Duplicate SD segment")
+            result[extension] = file_digest(item)
+    return result
 
-def decode(path):
-    p=subprocess.run([sys.executable,str(Path(__file__).with_name('read_session.py')),'--family',str(path)],capture_output=True,text=True,check=True)
-    return [json.loads(line) for line in p.stdout.splitlines()]
 
-def records(before,after,recovered,s):
-    require(before.resolve()!=after.resolve() and before.parent.resolve()!=after.parent.resolve(),'Use a retained pre-test copy and an independent card readback')
-    require(before.name.upper()==after.name.upper() and family(before)==family(after),'Pre-existing SD family changed')
-    prior=decode(after);current=decode(recovered)
-    require(prior and current and after.resolve()!=recovered.resolve(),'Select a different recovered recording')
-    header=next((r for r in current if r['kind']=='header'),{})
-    require((header.get('board_profile'),header.get('harness_contract'),header.get('source_id'))==(6,2,s['source_id'][:16]),'Recovery build or harness mismatch')
-    token=s['can_sync_payload'].lower()
-    require(re.fullmatch(r'[0-9a-f]{16}',token),'Invalid recovery marker')
-    match=[r for r in current if r['kind']=='can1' and int(str(r['can_id']),0)==0x5a5 and r['data_hex'].lower()==token]
-    require(len(match)==1,'Recovery CAN synchronization marker missing or ambiguous')
-    require(s['ready_s']<=s['scope_marker_s']<=s['capture_end_s'],'Scope marker outside recovered state')
-    return dict(prior_verified_records=len(prior),prior_family=family(after),recovered_family=family(recovered),marker_log_us=match[0]['mono_us'],marker_scope_s=s['scope_marker_s'])
+def scan(path, expected_source, token):
+    # A complete session may span several large segments. Keep only receipt data in memory.
+    from tempfile import TemporaryFile
+    decoder = [sys.executable, str(Path(__file__).with_name("read_session.py")), "--family", str(path)]
+    count = 0
+    headers = 0
+    marker_count = 0
+    marker_stamp = None
+    with TemporaryFile(mode="w+") as errors:
+        with subprocess.Popen(decoder, stdout=subprocess.PIPE, stderr=errors, text=True) as child:
+            try:
+                for line in child.stdout:
+                    row = json.loads(line)
+                    if row["kind"] == "header":
+                        headers += 1
+                        require((row.get("board_profile"), row.get("harness_contract"), row.get("source_id"))
+                                == (6, 2, expected_source[:16]), "Recording build or harness mismatch")
+                    else:
+                        count += 1
+                    if row["kind"] == "can1" and int(str(row["can_id"]), 0) == 0x5a5 and row["data_hex"].lower() == token:
+                        marker_count += 1
+                        marker_stamp = row["mono_us"]
+            finally:
+                child.stdout.close()
+            result = child.wait()
+        if result:
+            errors.seek(0)
+            raise ValueError(f"Invalid GR1 family {path.name}: {errors.read(2048).strip()}")
+    require(headers == 1 and count > 0, "Recording has no prior data samples or header")
+    return count, marker_count, marker_stamp
+
+
+def records(before, after, recovered, settings):
+    require(before.parent.resolve() != after.parent.resolve(), "Use a saved pre-test copy and an independent card readback")
+    saved = family(before)
+    require(before.name.upper() == after.name.upper() and saved == family(after), "Pre-existing SD family changed")
+    require(after.resolve() != recovered.resolve(), "Select a different recovered recording")
+    token = settings["can_sync_payload"].lower()
+    require(re.fullmatch(r"[0-9a-f]{16}", token), "Invalid recovery marker")
+    count, prior_matches, _ = scan(after, settings["source_id"], token)
+    require(prior_matches == 0, "Recovery marker already appears in the prior family")
+    _, hits, stamp = scan(recovered, settings["source_id"], token)
+    require(hits == 1, "Recovery CAN synchronization marker missing or ambiguous")
+    scope_stamp = settings["scope_marker_s"]
+    require(settings["ready_s"] <= scope_stamp <= settings["capture_end_s"], "Scope marker outside recovered state")
+    return dict(prior_verified_data_records=count, prior_family=saved, recovered_family=family(recovered),
+                marker_log_us=stamp, marker_scope_s=scope_stamp)
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
