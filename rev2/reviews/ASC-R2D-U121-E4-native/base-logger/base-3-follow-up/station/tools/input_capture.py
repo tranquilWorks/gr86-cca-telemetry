@@ -10,10 +10,26 @@ import statistics
 import subprocess
 import sys
 
-CHANNELS='time_s battery_plus_V battery_return_V fuse_in_V fuse_out_V diode_out_V q101_out_V u101_uv_V u101_gate_V u123_sense_V u123_out_V u121_vin_V u121_en_V input_A tp122_V pg_V esp_en_V rail3v3_V'.split()
+CHANNELS='time_s battery_plus_V battery_return_V fuse_in_V fuse_out_V diode_out_V q101_out_V u101_uv_V u101_gate_V u123_sense_V u123_out_V u121_vin_V u121_en_V input_A tp122_V pg_V esp_en_V rail3v3_V load_A'.split()
 
 def require(ok,msg):
     if not ok:raise ValueError(msg)
+
+def check_stimulus(group, spec, expected_battery, check_load):
+    # Battery posts are measured relative to board return. load_A is at the 5 V output.
+    for key in ('battery','load'):
+        tolerance=float(spec[key+'_tolerance'])
+        uncertainty=float(spec[key+'_uncertainty'])
+        require(math.isfinite(tolerance) and 0 < uncertainty < tolerance, 'Invalid '+key+' measurement budget')
+    for r in group:
+        battery=r['battery_plus_V']-r['battery_return_V']
+        require(abs(battery-expected_battery)+spec['battery_uncertainty'] <= spec['battery_tolerance'],
+                'Measured battery outside commanded plateau')
+        if check_load and spec['fixture_load_A'] != 'logger' and r['tp122_V'] >= 4.90:
+            target=spec['fixture_load_A']
+            require(math.isfinite(target) and target>0 and abs(r['load_A']-target)+spec['load_uncertainty'] <=spec['load_tolerance'],
+                    'Measured output load outside commanded plateau')
+
 
 def reduce_trace(rows,s):
     for key in ('serial','scope','probes','temperature_C','load','approach','capture_id','pcb_sha256'):
@@ -26,10 +42,15 @@ def reduce_trace(rows,s):
     require(t[0]<start<=hold<end<ready<t[-1] and all(b>a for a,b in zip(t,t[1:])),'Incomplete capture or time ordering')
     require(0<dt<=float(s['max_gap_s'])*(1+1e-8) and end-hold>=.030 and t[-1]-ready>=.010,'Sample gap or dwell outside capture plan')
     unc=float(s['rail_uncertainty_V']);require(0<unc<.1,'Invalid 5 V expanded uncertainty')
+    unc3=float(s.get('rail3v3_uncertainty_V',0))
+    require(math.isfinite(unc3) and 0<unc3<.3,'Missing or invalid 3V3 expanded uncertainty')
     threshold=float(s['en_decision_V']);require(1.2<=threshold<=1.6,'Invalid EN decision level')
     groups={key:[r for r in rows if a<=r['time_s']<b] for key,a,b in
             (('approach',start,end),('hold',hold,end),('recovery',end-float(s['max_gap_s']),t[-1]+dt),('ready',ready,t[-1]+dt))}
     require(all(len(g)>2 for g in groups.values()),'Missing required window')
+    for name, group in [('pre',[r for r in rows if r['time_s']<start]),('hold',groups['hold']),('ready',groups['ready'])]:
+        require(len(group)>2,'Missing stimulus plateau')
+        check_stimulus(group,s,s[name+'_battery_V'],True)
     def logic(group,key,v):
         x=[r[key]>v for r in group];return x[-1],sum(a!=b for a,b in zip(x,x[1:]))
     on=logic(groups['hold'],'u121_en_V',threshold)[0]
@@ -39,16 +60,20 @@ def reduce_trace(rows,s):
         e={n:logic(g,key,v) for n,g in groups.items()}
         require(e['approach'][1]<=1 and e['hold'][1]==0 and e['hold'][0]==on and e['ready']==(True,0) and e['recovery'][1]==int(not on),'Repeated, missing or unstable transition on '+key)
         metrics[key]=e
-    def rail(group):
-        return min(r['tp122_V'] for r in group),max(r['tp122_V'] for r in group)
+    def rail(group,channel='tp122_V'):
+        return min(r[channel] for r in group),max(r[channel] for r in group)
     for group in ['ready']+(['hold'] if on else []):
         a,b=rail(groups[group]);require(a-unc>=4.90 and b+unc<=5.10,'Measured rail including uncertainty outside limits')
+        # Use the project's downstream operating limits only where the supply is required on.
+        a,b=rail(groups[group],'rail3v3_V')
+        require(a-unc3>=3.0 and b+unc3<=3.6,'Measured 3V3 outside limits including uncertainty')
     g=groups['hold']
     def med(fn):return statistics.median(fn(r) for r in g)
     volts={name:med(lambda r:r[a]-r[b]) for name,a,b in
            [('positive_harness','battery_plus_V','fuse_in_V'),('F101','fuse_in_V','fuse_out_V'),('D101','fuse_out_V','diode_out_V'),('Q101','diode_out_V','q101_out_V'),('post_Q101','q101_out_V','u121_vin_V')]}
     volts['return']=med(lambda r:-r['battery_return_V'])
     return dict(hold_on=on,edges=metrics,hold_tp122_V=rail(g),ready_tp122_V=rail(groups['ready']),hold_input_A=med(lambda r:r['input_A']),hold_drop_V=volts,
+                hold_3v3_V=rail(g,'rail3v3_V'),ready_3v3_V=rail(groups['ready'],'rail3v3_V'),
                 hold_battery_V=med(lambda r:r['battery_plus_V']-r['battery_return_V']),max_gap_s=dt)
 
 def file_digest(path):

@@ -44,5 +44,39 @@
   "reset_cases": 72,
   "fixture_dc_cases": 128,
   "min_modeled_ADC_span_V": 0.1357009683322632,
-  "max_modeled_ADC_span_V": 0.13787953862847635
+  "max_modeled_ADC_span_V": 0.13787953862847635,
+  "crank_review": {
+    "review_commit": "a85c5769c449f42e0f0c2dfecbc8e32caca3cf9a",
+    "replay": {
+      "exact_csv_rows": {
+        "dynamic": 48,
+        "returns": 72,
+        "boot": 16,
+        "late": 12
+      },
+      "all_return_cases_regulated": 72,
+      "clean_returns_by_model": {
+        "issued": 20,
+        "restart_memory": 24,
+        "window_and_memory": 24
+      },
+      "control_refined_return_edges": {
+        "stress": 115,
+        "R135+1": 61
+      },
+      "combined_full_H2_battery_bounds_V": {
+        "rising": [
+          10.832,
+          11.217
+        ],
+        "falling": [
+          9.994,
+          10.508
+        ]
+      }
+    },
+    "station_host_suites_passed": 7,
+    "article_order": "hold for material exceptions",
+    "production_release": false
+  }
 }

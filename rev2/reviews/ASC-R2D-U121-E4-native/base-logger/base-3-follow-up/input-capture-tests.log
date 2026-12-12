@@ -1,10 +1,15 @@
+test_3v3_uncertainty_bounds (__main__.InputCapture.test_3v3_uncertainty_bounds) ... ok
+test_3v3_uncertainty_required (__main__.InputCapture.test_3v3_uncertainty_required) ... ok
+test_achieved_load_and_battery (__main__.InputCapture.test_achieved_load_and_battery) ... ok
 test_chatter (__main__.InputCapture.test_chatter) ... ok
 test_clean (__main__.InputCapture.test_clean) ... ok
+test_on_hold_checks_3v3 (__main__.InputCapture.test_on_hold_checks_3v3) ... ok
+test_ready_3v3_dip (__main__.InputCapture.test_ready_3v3_dip) ... ok
 test_record_digests_and_challenge (__main__.InputCapture.test_record_digests_and_challenge) ... ok
 test_scope_gap (__main__.InputCapture.test_scope_gap) ... ok
 test_uncertain_rail (__main__.InputCapture.test_uncertain_rail) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.560s
+Ran 10 tests in 0.199s
 
 OK

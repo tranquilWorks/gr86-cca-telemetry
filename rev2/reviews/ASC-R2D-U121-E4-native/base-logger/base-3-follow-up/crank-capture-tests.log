@@ -1,0 +1,15 @@
+test_changed_prior_or_wrong_interrupted_family (__main__.Crank.test_changed_prior_or_wrong_interrupted_family) ... ok
+test_clean_boot_and_torn_tail (__main__.Crank.test_clean_boot_and_torn_tail) ... ok
+test_continuing_recording_and_rollover (__main__.Crank.test_continuing_recording_and_rollover) ... ok
+test_cycling_while_processor_held (__main__.Crank.test_cycling_while_processor_held) ... ok
+test_interior_corruption (__main__.Crank.test_interior_corruption) ... ok
+test_no_new_session_or_no_seated_recovery (__main__.Crank.test_no_new_session_or_no_seated_recovery) ... ok
+test_sequence_gap_duplicate_scope_frame_and_early_header (__main__.Crank.test_sequence_gap_duplicate_scope_frame_and_early_header) ... ok
+test_supervisor_too_early (__main__.Crank.test_supervisor_too_early) ... ok
+test_witness_only_one_followup_or_long_gap (__main__.Crank.test_witness_only_one_followup_or_long_gap) ... ok
+test_wrong_stimulus_and_raw_rails (__main__.Crank.test_wrong_stimulus_and_raw_rails) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.359s
+
+OK

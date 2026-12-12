@@ -9,17 +9,50 @@ class InputCapture(unittest.TestCase):
     def setUp(self):
         self.spec=dict(serial='test',scope='simulated',probes='synthetic',temperature_C=25,load=.99,approach='falling',
                        capture_id='unit-test',pcb_sha256='0'*64,approach_s=.01,hold_s=.03,restore_s=.09,ready_s=.12,max_gap_s=.001,
-                       rail_uncertainty_V=.005,en_decision_V=1.45,hold_state='off',source_id='1'*64,scope_marker_s=.123,capture_end_s=.14,can_sync_payload='55'*8)
+                       rail_uncertainty_V=.005,rail3v3_uncertainty_V=.005,en_decision_V=1.45,hold_state='off',source_id='1'*64,scope_marker_s=.123,capture_end_s=.14,can_sync_payload='55'*8)
+        self.spec.update(pre_battery_V=13.5, hold_battery_V=7.84, ready_battery_V=13.5,
+                         fixture_load_A=.99, battery_uncertainty=.005, battery_tolerance=.05,
+                         load_uncertainty=.002, load_tolerance=.02)
         self.rows=[]
         for i in range(146):
             r=dict.fromkeys(c.CHANNELS,0.0); r['time_s']=i/1000
             on=i<16 or i>=97
             for key in ('pg_V','esp_en_V','u121_en_V'):r[key]=3.3*on
+            r['battery_plus_V']=7.84 if .011 <= i/1000 < .091 else 13.5
+            r['load_A']=.99*on
+            r['rail3v3_V']=3.3*on
             r['tp122_V']=5.*on;r['fuse_in_V']=8.1;r['fuse_out_V']=8.05
             self.rows.append(r)
     def test_clean(self):
         r=c.reduce_trace(self.rows,self.spec)
         self.assertAlmostEqual(r['hold_drop_V']['F101'],.05)
+        self.assertEqual(r['hold_3v3_V'],(0.,0.))
+        self.assertEqual(r['ready_3v3_V'],(3.3,3.3))
+    def test_ready_3v3_dip(self):
+        for row in self.rows[122:135]:
+            row['rail3v3_V']=1.90
+        with self.assertRaisesRegex(ValueError,'3V3'):c.reduce_trace(self.rows,self.spec)
+    def test_3v3_uncertainty_bounds(self):
+        for value in (3.004,3.596):
+            with self.subTest(value=value):
+                self.rows[128]['rail3v3_V']=value
+                with self.assertRaisesRegex(ValueError,'3V3'):c.reduce_trace(self.rows,self.spec)
+    def test_3v3_uncertainty_required(self):
+        self.spec.pop('rail3v3_uncertainty_V')
+        with self.assertRaisesRegex(ValueError,'3V3'):c.reduce_trace(self.rows,self.spec)
+    def test_on_hold_checks_3v3(self):
+        self.spec['hold_state']='on'
+        for row in self.rows:
+            row.update(load_A=.99,pg_V=3.3,esp_en_V=3.3,u121_en_V=3.3,tp122_V=5.,rail3v3_V=3.3)
+        self.assertTrue(c.reduce_trace(self.rows,self.spec)['hold_on'])
+        self.rows[47]['rail3v3_V']=1.90
+        with self.assertRaisesRegex(ValueError,'3V3'):c.reduce_trace(self.rows,self.spec)
+    def test_achieved_load_and_battery(self):
+        self.rows[132]['load_A']=.85
+        with self.assertRaisesRegex(ValueError,'output load'):c.reduce_trace(self.rows,self.spec)
+        self.rows[132]['load_A']=.99
+        self.rows[42]['battery_plus_V']+=.1
+        with self.assertRaisesRegex(ValueError,'battery'):c.reduce_trace(self.rows,self.spec)
     def test_chatter(self):
         self.rows[48]['u121_en_V']=3.
         with self.assertRaisesRegex(ValueError,'transition'):c.reduce_trace(self.rows,self.spec)

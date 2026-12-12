@@ -1,0 +1,78 @@
+{
+  "serial": "REPLACE",
+  "scope": "REPLACE",
+  "probes": "REPLACE",
+  "card_id": "REPLACE",
+  "loom_id": "REPLACE",
+  "temperature_C": 25,
+  "capture_id": "REPLACE",
+  "pcb_sha256": "0d8e5f676846cfb9301099ec459a6f382ae98212f143487818d11fd61c585e8d",
+  "source_id": "3d02c0d7e162fd683819c2cadf481bf220e8fad26c536de4d2d98c94487bba36",
+  "fixture_load_A": 0.99,
+  "load_uncertainty": 0.005,
+  "load_tolerance": 0.02,
+  "battery_uncertainty": 0.01,
+  "battery_tolerance": 0.1,
+  "ignition_uncertainty": 0.01,
+  "ignition_tolerance": 0.1,
+  "loop_ohm": 0.25,
+  "loop_tolerance_ohm": 0.015,
+  "loop_uncertainty_ohm": 0.005,
+  "loop_min_input_A": 0.1,
+  "rail_uncertainty_V": 0.005,
+  "rail3v3_uncertainty_V": 0.005,
+  "sd_uncertainty_V": 0.01,
+  "en_decision_V": 1.45,
+  "max_gap_s": 1e-06,
+  "profile_s_battery_ignition": [
+    [
+      0,
+      12,
+      12
+    ],
+    [
+      0.1,
+      12,
+      12
+    ],
+    [
+      0.11,
+      6.5,
+      12
+    ],
+    [
+      0.4,
+      6.5,
+      12
+    ],
+    [
+      0.41,
+      12,
+      12
+    ],
+    [
+      1.2,
+      12,
+      12
+    ]
+  ],
+  "event_start_s": 0.1,
+  "return_start_s": 0.4,
+  "holds_s": [
+    [
+      0.14,
+      0.38
+    ]
+  ],
+  "ready_s": 0.8,
+  "pre_payload": "REPLACE_WITH_UNIQUE_16_HEX",
+  "post_payload": "REPLACE_WITH_ANOTHER_16_HEX",
+  "clock_uncertainty_s": 0.002,
+  "sustained_observation_s": 0.15,
+  "max_record_gap_s": 0.09,
+  "sense_rising_bounds_V": [
+    3.07,
+    3.14
+  ],
+  "edge_time_uncertainty_s": 1e-06
+}
