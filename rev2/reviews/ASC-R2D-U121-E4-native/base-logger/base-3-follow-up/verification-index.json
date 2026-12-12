@@ -1,0 +1,48 @@
+{
+  "pcb_sha256": "0d8e5f676846cfb9301099ec459a6f382ae98212f143487818d11fd61c585e8d",
+  "physical_rows_passed": 0,
+  "physical_rows_open": 35,
+  "issued_H2": {
+    "cases": 58,
+    "failures": 22,
+    "recovered": 58
+  },
+  "load_application_by_step_ns": {
+    "5": {
+      "cases": 51,
+      "pass": 24,
+      "min_V": 4.8988161442
+    },
+    "1.25": {
+      "cases": 51,
+      "pass": 51,
+      "min_V": 4.92122464586
+    },
+    "0.625": {
+      "cases": 51,
+      "pass": 51,
+      "min_V": 4.92117659657
+    }
+  },
+  "switched": {
+    "cases": 13664,
+    "operating_pass": 13632,
+    "intentional_failures": 32,
+    "min_V": 4.90052164644,
+    "max_V": 5.09431323853,
+    "max_settled_Hz": 892857.142857,
+    "stored_verdict_mismatches": 0,
+    "all_previously_saved_fields_identical": true,
+    "additional_column": "LM5013_legacy_ton_le_1000 (informational for prior design)"
+  },
+  "local_cutoff_rows": 429,
+  "unload_rows": 132,
+  "protected_feed_replays": 5,
+  "sensor_cases": 768,
+  "sensor_min_V": 4.907705,
+  "sensor_max_V": 5.09161,
+  "reset_cases": 72,
+  "fixture_dc_cases": 128,
+  "min_modeled_ADC_span_V": 0.1357009683322632,
+  "max_modeled_ADC_span_V": 0.13787953862847635
+}
