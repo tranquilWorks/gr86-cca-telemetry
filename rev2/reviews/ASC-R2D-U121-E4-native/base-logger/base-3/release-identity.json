@@ -1,0 +1,49 @@
+{
+  "pcb_sha256": "9c62a61ac8b1119a9c050b46baf411080c95e2f90c94968801269fdd4d4207e5",
+  "schematic_sha256": {
+    "Analog_Acquisition.kicad_sch": "3488f29bf29ba19235c9ef84204739cc8da699a2365b353374543857d7cee914",
+    "CAN.kicad_sch": "20c529ebdeb80c85500562c13d12b94d93241b1562eaba9a78b31dea3be9789f",
+    "Display_Cutoff.kicad_sch": "f0bf66698f82636819a66f0f6e4be08e64ea4bbd983ec1bdde2f999f2d72934a",
+    "Display_Interface.kicad_sch": "f3662115891b9fe2d04c8b1eec3aa4e09d385b30a25b6c9236610a155575666b",
+    "ESP32.kicad_sch": "1cefa0803654692eda61f527af949423b699e73694448c6523db20d63aa78ff8",
+    "Expansion_CAN.kicad_sch": "e35590ba3c5472e3398b695f0abf1579e180b9e72c0229b813511a2152061855",
+    "GPS.kicad_sch": "4f482ffa09931fe6340c880b3f8224492715eb03f5e4f1a946b62ee856ff80af",
+    "GR86_Rev1.kicad_sch": "5cb7fd048140b31f742774812015cab0c443675ce3c4e68d091bc94f080b4b7a",
+    "Host_and_Flex.kicad_sch": "cde5459d167575bedfc6fe8b67f9d8128be191e6b5333c7455b2f38f7be925d3",
+    "Input_Protection.kicad_sch": "0397106ed22e4c301f1d8238d5e53d875f6e7c6007efabdcdb02e392ce547840",
+    "LEDs_Status.kicad_sch": "a7df7e89f8f84629989cdc311ad7c263cd79ad386cdc9709a202f3d573ba4238",
+    "Motion.kicad_sch": "444163687947e9082d08d063c8b755f3d64d940e9904b9d9ae047eef4c77306f",
+    "Oil_Pressure.kicad_sch": "2f3c7e2c9fa676fca084da4cce523170c65c92533dc730515540a5679f701f4b",
+    "Power_3V3.kicad_sch": "a8e011d3821d6e7b02525d037074a24c5be6f0b2c4f8d17eefc619fcea2d5f5b",
+    "Power_5V.kicad_sch": "f4f225b74f5fae84497110f7ddd3627384ef15bbefe8220d552efcbe8063c2e8",
+    "Programming_Debug.kicad_sch": "ae8874a5b6eed5c5dc853056a32053f4d83c764727f0da0e1ce82b6ac2c26f89",
+    "Sensor_Supply.kicad_sch": "6572222797340ebf645eefb448bf0480cd2dbb62bfb803fae68541f323221e69",
+    "Status_IO.kicad_sch": "c3265fd5021b0461f1c438e12ecd1c686936ccdf43f3fdf4d41e173adc2e5fa4",
+    "Storage.kicad_sch": "2ca1da6519a2e33adb08d055610426ae3a52049e65b7b6905427906ab9168148",
+    "Test_Points.kicad_sch": "65ebf529cd22e0e9d8bebcca75bd2b14e59e5bac3528e02f40ff36c7b82a8914",
+    "Vehicle_Interconnect.kicad_sch": "d8ce6ea88a014d83b1041b78d3669d3c841e82c50535a07a6b46c1cbfb287340"
+  },
+  "netlist_sha256": "4b35794369ce8c05e8098efe4eb7f0c9a47a7d172686e9c99bbd51ee1a4fbb0e",
+  "BOM_sha256": "35618497620d92b8fd58714fc90339cbd2c03e1110f1ae702a2f9b8bf79c511c",
+  "CPL_sha256": "9526aed04102636bba01d784af887525657b9954584c55f964c4266cc26404d5",
+  "gerber_job": {
+    "Name": "GR86_Rev1",
+    "GUID": "47523836-5f52-4657-9631-2e6b69636164",
+    "Revision": "BASE-3"
+  },
+  "electrical_test_sha256": "3ef6d548295b8dc824ec1f92a03c77a2ccdfcec36bb9e4bb46612e9c08c154fa",
+  "copper_and_drill_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "983be7ca9a069d5bcffbc68c288d153401b536d2f5c2f54e3d64926cda12e598",
+    "GR86_Rev1-In1_Cu.g1": "f3398331009ed0d8629716ca9001ac5c418a55a928c01623f736e4996a12b605",
+    "GR86_Rev1-In2_Cu.g2": "a074d93d5e30799874adfeaca571caaed43b05f6f35a4e243c16fde4f37faaf4",
+    "GR86_Rev1-B_Cu.gbl": "104090d74c945add709d77aa80055397f411eeda95a2466003ebee8f5d2c9a12",
+    "GR86_Rev1-PTH.drl": "eb859e32975d4770ed2927340b68761fea7997e6b90e785ba4f9c2fa86ad6cd4",
+    "GR86_Rev1-NPTH.drl": "73a27e80905101b121641a70038ad5f57143b96977f3bc0c8530c2a6f674d116"
+  },
+  "net_count": 276,
+  "plated_barrels": 799,
+  "factory_placements": 315,
+  "owner_fit": [
+    "U401"
+  ]
+}
