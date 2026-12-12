@@ -1,0 +1,213 @@
+diff --git a/protocol/crank-settings.example.json b/protocol/crank-settings.example.json
+--- a/protocol/crank-settings.example.json
++++ b/protocol/crank-settings.example.json
+@@ -27,5 +27,5 @@
+   "profile_s_battery_ignition": [
+     [
+-      0,
++      -2,
+       12,
+       12
+@@ -52,5 +52,5 @@
+     ],
+     [
+-      1.2,
++      1.6,
+       12,
+       12
+@@ -65,5 +65,5 @@
+     ]
+   ],
+-  "ready_s": 0.8,
++  "ready_s": 1.2,
+   "pre_payload": "REPLACE_WITH_UNIQUE_16_HEX",
+   "post_payload": "REPLACE_WITH_ANOTHER_16_HEX",
+diff --git a/protocol/crank.md b/protocol/crank.md
+--- a/protocol/crank.md
++++ b/protocol/crank.md
+@@ -11,4 +11,10 @@
+ 5. Set separate expanded uncertainties for TP122, downstream 3V3 and socket VDD. Supply characterized rising SENSE threshold bounds for the U202 grade, threshold hysteresis, temperature and probe budget. Use the actual timebase and edge uncertainty. Inspect the raw analog traces through supply collapse, SENSE recovery, reset release and ESP_EN. U202 CT is pulled high through R204. A qualifying SENSE recovery has a 180–420 ms release delay, nominally 300 ms. Measure at least 50 µs valid EN low in the directed FA23 test. Preserve FA23's separate controlled slow-ramp, overdrive and programmer tests. An EN edge count alone cannot establish the number of firmware boots. [TI timing table](https://www.ti.com/lit/ds/symlink/tps3808e-q1.pdf#page=7)
+ 6. Send one unique pre-dip CAN1 witness and one different post-recovery witness (standard data frame ID 0x5A5, DLC 8). Record the isolated bus decode on the scope clock. Use the measured receive/timestamp uncertainty including bus latency and clock drift across the run. Keep producing identifiable sensor or CAN traffic after recovery. Set a test observation duration and maximum permitted gap between advancing samples appropriate to that source cadence. Keep the entire raw trace, independent bus acquisition, card readback and operator notes. Confirm the card remained seated even while the contact pull-up was unpowered.
++
++### Choose recording windows for the issued firmware
++
++Place the first unique CAN witness early enough for a normal write and sync to finish before the dip. The recorder can buffer partial batches for 100 ms and normally schedules dirty sync at 1 s intervals. Start with more than 2 s of lead and verify the storage margin on the actual card. Continue sending identifiable frames across the dip to measure the true gap, including any buffered tail. Preserve power through a confirmed sync after the observation window before reading the card.
++
++Allow time for reset release, boot, 150 ms of socket discharge, 30 ms of seated contact, 20 ms after power enable, mounting and any seated retry. Choose the endpoint and post marker using measured startup time. The example windows only exercise the data format. The host screens grossly early headers after hardware reset using the discharge interval alone. Inspect the entire sequence, raw reset levels and the card inventory independently.
+ 
+ ## Reduce the capture
+diff --git a/tools/test_crank_capture.py b/tools/test_crank_capture.py
+--- a/tools/test_crank_capture.py
++++ b/tools/test_crank_capture.py
+@@ -42,11 +42,13 @@
+         self.closed.write_bytes(self.saved.read_bytes())
+         self.frame(self.active,1000,[(50000,self.pre)])
+-        self.motion=[(10000,'00'*8),(145000,self.post),(195000,'12'*8),(240000,'23'*8),
+-                     (300000,'34'*8),(350000,'45'*8),(420000,'56'*8),(480000,'67'*8)]
+-        self.frame(self.new,5000,self.motion)
+-        self.markers=[dict(time_s=.05,can_id='0x5a5',payload_hex=self.pre),
+-                      dict(time_s=.85,can_id='0x5a5',payload_hex=self.post)]
++        # Scope clock minus new MCU clock = 805 ms. Header at 1.110 s.
++        self.motion=[(310000,'00'*8),(445000,self.post),(495000,'12'*8),(540000,'23'*8),
++                     (600000,'34'*8),(650000,'45'*8),(720000,'56'*8),(780000,'67'*8)]
++        self.header=305000
++        self.frame(self.new,self.header,self.motion)
++        self.markers=[dict(time_s=-1.95,can_id='0x5a5',payload_hex=self.pre),
++                      dict(time_s=1.25,can_id='0x5a5',payload_hex=self.post)]
+         self.rows=[]
+-        for i in range(1201):
++        for i in range(1601):
+             t=i/1000
+             if i<100 or i>=410:
+@@ -64,5 +66,5 @@
+             row.update(time_s=t,battery_plus_V=battery-.1*amps,battery_return_V=-.1*amps,
+                        fuse_in_V=battery-.25*amps,ignition_V=12,u121_en_V=3.3*on,pg_V=3.3*on,
+-                       rail3v3_V=3.3*on,sd_power_V=3.3*on,tp122_V=5.*on,u202_reset_V=3.3*cpu,
++                       rail3v3_V=3.3*on,sd_power_V=3.3*(i<105 or i>=990),tp122_V=5.*on,u202_reset_V=3.3*cpu,
+                        esp_en_V=3.3*cpu,input_A=amps,load_A=.99*on,u121_vin_V=battery-1)
+             self.rows.append(row)
+@@ -89,5 +91,6 @@
+     def analyze(self, same=False):
+         self.config.write_text(json.dumps(self.s))
+-        csv_file(self.trace,self.rows)
++        pre=[dict(self.rows[0],time_s=i/1000) for i in range(-2000,0)]
++        csv_file(self.trace,pre+self.rows)
+         csv_file(self.bus,self.markers)
+         return crank.analyze(self.config,self.trace,self.bus,self.saved,self.closed,self.active,self.active if same else self.new)
+@@ -99,6 +102,6 @@
+         self.assertEqual(report['interrupted']['observed_torn_tail_bytes'],4)
+         self.assertEqual(len(report['electrical']['edges_s']['esp_en_V']),2)
+-        self.assertAlmostEqual(report['first_valid_after_stable_s'],.305)
+-        self.assertAlmostEqual(report['sustained_after_stable_s'],.595)
++        self.assertAlmostEqual(report['first_valid_after_stable_s'],.705)
++        self.assertAlmostEqual(report['sustained_after_stable_s'],.995)
+         self.assertEqual(report['electrical']['measured_ranges']['reset_input_A'],[.004,.5])
+         self.assertGreater(report['recording_current_ranges']['sustained_logging_input_A'][0],0)
+@@ -108,13 +111,13 @@
+             row.update(pg_V=3.3,u121_en_V=3.3,u202_reset_V=3.3,esp_en_V=3.3,rail3v3_V=3.3,
+                        sd_power_V=3.3,tp122_V=5,load_A=.99)
+-        self.frame(self.active,1000,[(50000,self.pre),(415000,'00'*8),(850000,self.post),
+-                                   (900000,'12'*8),(955000,'23'*8),(1010000,'34'*8),(1080000,'45'*8),(1150000,'56'*8)],segment=3)
++        self.frame(self.active,1000,[(50000,self.pre),(2415000,'00'*8),(3250000,self.post),
++                                   (3300000,'12'*8),(3355000,'23'*8),(3410000,'34'*8),(3480000,'45'*8),(3550000,'56'*8)],segment=3)
+         self.assertTrue(self.analyze(same=True)['continued'])
+ 
+     def test_wrong_stimulus_and_raw_rails(self):
+         for key,index,value,msg in [('battery_return_V',200,-1,'battery'),('ignition_V',200,0,'ignition'),
+-                                    ('load_A',800,.85,'output load'),('fuse_in_V',800,11,'harness'),
+-                                    ('rail3v3_V',910,1.9,'rail3v3'),('sd_power_V',910,2.9,'sd_power'),
+-                                    ('u202_reset_V',910,0,'reset'),('sd_cd_n_V',700,3.3,'contact')]:
++                                    ('load_A',800,.85,'output load'),('fuse_in_V',1200,11,'harness'),
++                                    ('rail3v3_V',1310,1.9,'rail3v3'),('sd_power_V',1310,2.9,'sd_power'),
++                                    ('u202_reset_V',1310,0,'reset'),('sd_cd_n_V',700,3.3,'contact')]:
+             with self.subTest(key=key):
+                 old=self.rows[index][key]
+@@ -145,4 +148,32 @@
+             self.analyze()
+ 
++    def test_esp_en_escapes_reset(self):
++        for row in self.rows[605:705]:
++            row['esp_en_V']=3.3
++        with self.assertRaisesRegex(ValueError,'through supervisor release'):
++            self.analyze()
++
++    def test_no_reset_at_sustained_undervoltage(self):
++        for row in self.rows[105:705]:
++            voltage = 2.8 if row['time_s'] < .408 else 3.3
++            row.update(rail3v3_V=voltage,u202_reset_V=voltage,esp_en_V=voltage)
++        with self.assertRaisesRegex(ValueError,'sustained brownout'):
++            self.analyze()
++
++    def test_delayed_en_and_powered_reset(self):
++        for row in self.rows[105:408]:
++            row['rail3v3_V']=2.8
++        for row in self.rows[705:707]:
++            row['esp_en_V']=0
++        self.assertFalse(self.analyze()['continued'])
++
++    def test_impossible_mount_after_reset(self):
++        # Keep a valid recording and move just the boot clock and SD power.
++        for row in self.rows[408:990]:
++            row['sd_power_V']=3.3
++        self.frame(self.new,5000,[(stamp+100000,data) for stamp,data in self.motion])
++        with self.assertRaisesRegex(ValueError,'header outside'):
++            self.analyze()
++
+     def test_supervisor_too_early(self):
+         for row in self.rows[600:705]:
+@@ -163,20 +194,20 @@
+     def test_witness_only_one_followup_or_long_gap(self):
+         for after,msg in [(self.motion[:2],'sustained'),(self.motion[:3],'sustained'),(self.motion[:5],'stopped before'),
+-                          (self.motion[:2]+[(380000,'33'*8),(450000,'44'*8)],'Gap')]:
++                          (self.motion[:2]+[(680000,'33'*8),(750000,'44'*8)],'Gap')]:
+             with self.subTest(msg=msg):
+-                self.frame(self.new,5000,after)
++                self.frame(self.new,self.header,after)
+                 with self.assertRaisesRegex(ValueError,msg):
+                     self.analyze()
+ 
+     def test_sequence_gap_duplicate_scope_frame_and_early_header(self):
+-        self.frame(self.new,5000,self.motion,gap=1)
++        self.frame(self.new,self.header,self.motion,gap=1)
+         with self.assertRaisesRegex(ValueError,'sequence gap'):
+             self.analyze()
+-        self.frame(self.new,5000,self.motion)
++        self.frame(self.new,self.header,self.motion)
+         self.markers.append(self.markers[-1])
+         with self.assertRaisesRegex(ValueError,'scope witness'):
+             self.analyze()
+         self.markers.pop()
+-        self.frame(self.new,0,[(210000,self.post),(280000,'33'*8)])
++        self.frame(self.new,0,[(610000,self.post),(680000,'33'*8)])
+         with self.assertRaisesRegex(ValueError,'header outside'):
+             self.analyze()
+diff --git a/tools/crank_capture.py b/tools/crank_capture.py
+--- a/tools/crank_capture.py
++++ b/tools/crank_capture.py
+@@ -66,4 +66,5 @@
+     release_crossing = None
+     power_lost = False
++    brownout_since = None
+     scope_end = times[-1]
+     ranges = {}
+@@ -100,4 +101,15 @@
+                 next_above[k]=t
+         state = {pin:r[pin] > (en if pin=='u121_en_V' else 1.5) for pin in PINS}
++        # U202.5 and .6 share 3V3 on H2. Screen a sustained, definite
++        # >=5% undervoltage with the supervisor still powered. Allow the
++        # startup and propagation budgets. FA23 still needs analog review.
++        rail, err = r['rail3v3_V'], s['rail3v3_uncertainty_V']
++        if rail-err >= 1.7 and rail+err <= 3.07 * (1-.015) * .95:
++            if brownout_since is None:
++                brownout_since = t
++            if t-brownout_since >= .000350 + s['edge_time_uncertainty_s']:
++                require(not state['u202_reset_V'], 'Missing U202 assertion during sustained brownout')
++        else:
++            brownout_since = None
+         if previous:
+             for pin in PINS:
+@@ -150,4 +162,12 @@
+     if ranges['rail3v3_V'][0]+s['rail3v3_uncertainty_V'] < 1.0:
+         require(edges['u202_reset_V'] and edges['esp_en_V'],'Missing reset on full 3V3 loss')
++    # The R203 path may delay EN release. Do not accept an earlier
++    # release resolved beyond the sample bin and calibrated timing error.
++    if edges['u202_reset_V']:
++        raw_release = edges['u202_reset_V'][1][0]
++        en_edges = edges['esp_en_V']
++        require(en_edges and en_edges[0][0] < raw_release and
++                en_edges[1][0]+s['max_gap_s']+s['edge_time_uncertainty_s'] >= raw_release,
++                'ESP_EN did not stay low through supervisor release')
+     reset_delay = None
+     if release_crossing is not None and release_crossing[0] is not None:
+@@ -292,5 +312,10 @@
+     else:
+         low=e['edges_s']['esp_en_V']
+-        earliest=low[-1][0] if low else s['event_start_s']
++        earliest=s['event_start_s']
++        if low:
++            # For this image, worker() waits 150 + 30 + 20 ms before
++            # SD_MMC.begin. Use just the first 150 ms as a deliberately
++            # conservative impossibility screen, never a startup deadline.
++            earliest=low[-1][0]+.150-s['max_gap_s']-s['edge_time_uncertainty_s']
+         require(earliest-s['clock_uncertainty_s'] <= header_time <= post,'New header outside measured startup')
+     timed=DecodedRows(s['source_id'],tokens,post,offset,e['stable_s'],s['sustained_observation_s'],s['max_record_gap_s'],e['end_s'])
