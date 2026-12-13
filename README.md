@@ -2,7 +2,7 @@
 
 CCA Telemetry is a RaceChrono-compatible telemetry stack for the Toyota GR86 / Subaru BRZ (ZN8/ZD8) platform. An ESP32-S3 collects CAN, GPS, and auxiliary analog data, then streams it over Bluetooth Low Energy using RaceChrono's DIY device profile. The codebase is designed for track reliability: aggressive BLE reconnects, TWAI burst handling, persistent configuration, and configurable CAN filtering are all built in.
 
-Hardware bring-up (CAN transceiver wiring, GPS, OLEDs, etc.) is intentionally out of scope here—assume those pieces are already handled. This repository focuses on the firmware, documentation, and validation artifacts you need to build, modify, and deploy the project.
+For the **Rev 2 H2 / BASE-3 hardware**, open the [21-sheet electrical drawings](rev2/ASC-R2D-BASE-3/drawings/GR86_BASE3_Schematics.pdf) or [editable KiCad project and verification guide](rev2/ASC-R2D-BASE-3/README.md). This engineering control uses PCB profile 6. Its production hold remains in effect. The firmware guide below covers several hardware configurations.
 
 ## What this guide covers
 

@@ -1,5 +1,7 @@
 # GR86 logger · ASC-R2B
 
+> **ASC-R2D / H2 BASE-3.** Open the [current control schematics](ASC-R2D-BASE-3/drawings/GR86_BASE3_Schematics.pdf) or [native design and verification guide](ASC-R2D-BASE-3/README.md). Use the matching BASE-3 control package for source and assembly evidence. The ASC-R2B material below belongs to an earlier assembly.
+
 The separately versioned [ASC-R2C engineering issue](ASC-R2C/README.md) contains the updated board, firmware, drawings and disposition. The files at this directory level belong to ASC-R2B.
 
 This is the routed 25-board engineering candidate for the 2025 US LHD GR86 Hakone. The marking on the PCB is **GR86 REV2 ASC-R2B**. JLC fits the ESP32-S3-WROOM-1-N8R2, nine through-hole headers, two 1 A fuses and the rest of the 301-position factory population. The owner fits the PA1616D at U401. The four external analog ports, onboard SD, ASC vehicle interface, expansion CAN, RS485, USB and harness H2 retain their prior assignments.
