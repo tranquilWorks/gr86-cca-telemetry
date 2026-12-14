@@ -1,0 +1,1830 @@
+{
+ "C1001": {
+  "1": "CAN2_OSC1",
+  "2": "GND"
+ },
+ "C1002": {
+  "1": "CAN2_OSC2",
+  "2": "GND"
+ },
+ "C1003": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1004": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1005": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1006": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C101": {
+  "1": "PROTECT_CTRL_VIN",
+  "2": "GND"
+ },
+ "C102": {
+  "1": "INPUT_GATE_SLEW",
+  "2": "GND"
+ },
+ "C103": {
+  "1": "PROTECTED_12V",
+  "2": "GND"
+ },
+ "C1101": {
+  "1": "DISPLAY_SLEW",
+  "2": "DISPLAY_EFUSE_RTN"
+ },
+ "C1102": {
+  "1": "DISPLAY_LIMITED",
+  "2": "GND"
+ },
+ "C1103": {
+  "1": "DISPLAY_LIMITED",
+  "2": "GND"
+ },
+ "C1104": {
+  "1": "DISPLAY_VIN_PROTECTED",
+  "2": "GND"
+ },
+ "C1105": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1106": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1111": {
+  "1": "DISPLAY_CTRL_VIN",
+  "2": "GND"
+ },
+ "C1112": {
+  "1": "DISPLAY_GATE_SLEW",
+  "2": "GND"
+ },
+ "C1201": {
+  "1": "USB_VBUS_DIV",
+  "2": "GND"
+ },
+ "C1202": {
+  "1": "USB_REF",
+  "2": "GND"
+ },
+ "C1203": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C121": {
+  "1": "5V_VIN",
+  "2": "GND"
+ },
+ "C1211": {
+  "1": "ETH_IN_PLUS",
+  "2": "GND"
+ },
+ "C1212": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C122": {
+  "1": "5V_VIN",
+  "2": "GND"
+ },
+ "C123": {
+  "1": "5V_VIN",
+  "2": "GND"
+ },
+ "C124": {
+  "1": "5V_BST",
+  "2": "5V_SW"
+ },
+ "C125": {
+  "1": "5V_RIPPLE",
+  "2": "5V_SOURCE"
+ },
+ "C126": {
+  "1": "5V_RIPPLE",
+  "2": "5V_FB"
+ },
+ "C127": {
+  "1": "5V_SOURCE",
+  "2": "GND"
+ },
+ "C128": {
+  "1": "5V_SOURCE",
+  "2": "GND"
+ },
+ "C129": {
+  "1": "5V_VIN",
+  "2": "GND"
+ },
+ "C130": {
+  "1": "5V_SOURCE",
+  "2": "5V_SHUNT_ANODE"
+ },
+ "C1301": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1302": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C1303": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C131": {
+  "1": "5V_SOURCE",
+  "2": "C131_RETURN"
+ },
+ "C132": {
+  "1": "5V_EN",
+  "2": "GND"
+ },
+ "C133": {
+  "1": "5V_VIN",
+  "2": "GND"
+ },
+ "C134": {
+  "1": "5V_UV_SENSE",
+  "2": "GND"
+ },
+ "C135": {
+  "1": "5V_UV_RELEASE",
+  "2": "5V_UV_SENSE"
+ },
+ "C136": {
+  "1": "5V_SOURCE",
+  "2": "C136_RETURN"
+ },
+ "C1401": {
+  "1": "+5V",
+  "2": "GND"
+ },
+ "C1402": {
+  "1": "+5V",
+  "2": "GND"
+ },
+ "C1403": {
+  "1": "EXC_VAUX",
+  "2": "GND"
+ },
+ "C1404": {
+  "1": "SENSOR_REG",
+  "2": "GND"
+ },
+ "C1405": {
+  "1": "SENSOR_REG",
+  "2": "GND"
+ },
+ "C1406": {
+  "1": "SENSOR_REG",
+  "2": "GND"
+ },
+ "C1407": {
+  "1": "SENSOR_REG",
+  "2": "GND"
+ },
+ "C1408": {
+  "1": "+5V",
+  "2": "GND"
+ },
+ "C1409": {
+  "1": "SENSOR_REG",
+  "2": "EXC_FB"
+ },
+ "C151": {
+  "1": "3V3_VIN",
+  "2": "GND"
+ },
+ "C152": {
+  "1": "3V3_VIN",
+  "2": "GND"
+ },
+ "C153": {
+  "1": "3V3_VCC_INTERNAL",
+  "2": "GND"
+ },
+ "C154": {
+  "1": "3V3_BOOT",
+  "2": "3V3_SW"
+ },
+ "C155": {
+  "1": "3V3_SOURCE",
+  "2": "GND"
+ },
+ "C156": {
+  "1": "3V3_SOURCE",
+  "2": "GND"
+ },
+ "C157": {
+  "1": "3V3_SOURCE",
+  "2": "GND"
+ },
+ "C158": {
+  "1": "3V3_SOURCE",
+  "2": "GND"
+ },
+ "C159": {
+  "1": "3V3_ISO_CT",
+  "2": "GND"
+ },
+ "C161": {
+  "1": "3V3_ISO_IN",
+  "2": "GND"
+ },
+ "C162": {
+  "1": "3V3_VIN",
+  "2": "GND"
+ },
+ "C165": {
+  "1": "3V3_ENABLE",
+  "2": "GND"
+ },
+ "C166": {
+  "1": "3V3_BULK_CT",
+  "2": "GND"
+ },
+ "C167": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C201": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C202": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C204": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C205": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C206": {
+  "1": "3V3_BULK_DAMPED",
+  "2": "GND"
+ },
+ "C301": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C302": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C401": {
+  "1": "GPS_5V_IN",
+  "2": "GND"
+ },
+ "C402": {
+  "1": "GPS_3V3",
+  "2": "GND"
+ },
+ "C403": {
+  "1": "GPS_3V3",
+  "2": "GND"
+ },
+ "C404": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C405": {
+  "1": "GPS_3V3",
+  "2": "GND"
+ },
+ "C406": {
+  "1": "/GPS/VBACKUP",
+  "2": "GND"
+ },
+ "C407": {
+  "1": "/GPS/GPS_STORE",
+  "2": "GND"
+ },
+ "C501": {
+  "1": "OIL_DVDT",
+  "2": "OIL_EFUSE_RTN"
+ },
+ "C502": {
+  "1": "SENSOR_REG",
+  "2": "GND"
+ },
+ "C503": {
+  "1": "OIL_5V",
+  "2": "GND"
+ },
+ "C504": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "GND"
+ },
+ "C505": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "GND"
+ },
+ "C506": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "GND"
+ },
+ "C507": {
+  "1": "OIL_5V",
+  "2": "GND"
+ },
+ "C511": {
+  "1": "OIL_FILTERED",
+  "2": "GND"
+ },
+ "C513": {
+  "1": "ADC_OIL_AIN0",
+  "2": "GND"
+ },
+ "C521": {
+  "1": "OIL_EXC_FILTERED",
+  "2": "GND"
+ },
+ "C523": {
+  "1": "ADC_EXC_REFP",
+  "2": "GND"
+ },
+ "C531": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C532": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "GND"
+ },
+ "C601": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C801": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C802": {
+  "1": "SD_SLEW",
+  "2": "GND"
+ },
+ "C803": {
+  "1": "SD_3V3",
+  "2": "GND"
+ },
+ "C804": {
+  "1": "SD_3V3",
+  "2": "GND"
+ },
+ "C901": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C902": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C903": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C904": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "C905": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C906": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C907": {
+  "1": "5V_ANALOG",
+  "2": "GND"
+ },
+ "C911": {
+  "1": "AUX1_FILTER",
+  "2": "GND"
+ },
+ "C913": {
+  "1": "ADC_AUX1",
+  "2": "GND"
+ },
+ "C921": {
+  "1": "AUX2_FILTER",
+  "2": "GND"
+ },
+ "C923": {
+  "1": "ADC_AUX2",
+  "2": "GND"
+ },
+ "C931": {
+  "1": "AUX3_FILTER",
+  "2": "GND"
+ },
+ "C933": {
+  "1": "ADC_AUX3",
+  "2": "GND"
+ },
+ "D1001": {
+  "1": "CAN2_H",
+  "2": "CAN2_L",
+  "3": "GND"
+ },
+ "D101": {
+  "1": "REV_BLOCKED_12V",
+  "2": "FUSED_12V"
+ },
+ "D102": {
+  "1": "PROTECT_CTRL_VIN",
+  "2": "GND"
+ },
+ "D103": {
+  "1": "PROTECTED_12V",
+  "2": "GND"
+ },
+ "D104": {
+  "1": "INPUT_GATE",
+  "2": "PROTECTED_12V"
+ },
+ "D105": {
+  "1": "REV_BLOCKED_12V",
+  "2": "GND"
+ },
+ "D1101": {
+  "1": "DISPLAY_LIMITED",
+  "2": "GND"
+ },
+ "D1102": {
+  "1": "DISPLAY_VIN_PROTECTED",
+  "2": "GND"
+ },
+ "D1111": {
+  "1": "DISPLAY_RECTIFIED",
+  "2": "DISPLAY_FUSED_RAW"
+ },
+ "D1112": {
+  "1": "DISPLAY_CTRL_VIN",
+  "2": "GND"
+ },
+ "D1114": {
+  "1": "DISPLAY_GATE",
+  "2": "DISPLAY_LIMITED"
+ },
+ "D1115": {
+  "1": "DISPLAY_RECTIFIED",
+  "2": "GND"
+ },
+ "D1201": {
+  "1": "USB_DP",
+  "2": "USB_DM",
+  "3": "GND"
+ },
+ "D1202": {
+  "1": "GND",
+  "2": "unconnected-(D1202-NC-Pad2)",
+  "3": "ETH_CLAMP"
+ },
+ "D121": {
+  "1": "5V_SW",
+  "2": "GND"
+ },
+ "D301": {
+  "1": "CANH",
+  "2": "CANL",
+  "3": "GND"
+ },
+ "D401": {
+  "1": "GND",
+  "2": "GPS_SEARCH_LED_A"
+ },
+ "D402": {
+  "1": "GPS_EXT_ANT",
+  "2": "GND"
+ },
+ "D501": {
+  "1": "OIL_SIG",
+  "2": "OIL_5V",
+  "3": "GND"
+ },
+ "D502": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "GND"
+ },
+ "D601": {
+  "1": "GND",
+  "2": "LED_PWR_A"
+ },
+ "D605": {
+  "1": "GND",
+  "2": "LED_SYS_A"
+ },
+ "D606": {
+  "1": "LED_GPS_K",
+  "2": "LED_GPS_A"
+ },
+ "D607": {
+  "1": "LED_FIX_K",
+  "2": "LED_FIX_A"
+ },
+ "D608": {
+  "1": "LED_CAN_K",
+  "2": "LED_CAN_A"
+ },
+ "D609": {
+  "1": "LED_BLE_K",
+  "2": "LED_BLE_A"
+ },
+ "D610": {
+  "1": "LED_OIL_K",
+  "2": "LED_OIL_A"
+ },
+ "D801": {
+  "1": "SD_CLK",
+  "2": "SD_CMD",
+  "3": "GND",
+  "4": "SD_CD_N",
+  "5": "SD_DAT0",
+  "6": "unconnected-(D801-NC-Pad6)",
+  "7": "unconnected-(D801-NC-Pad7)",
+  "8": "GND",
+  "9": "unconnected-(D801-NC-Pad9)",
+  "10": "unconnected-(D801-NC-Pad10)"
+ },
+ "D901": {
+  "1": "AUX1_SIGNAL_RAW",
+  "2": "AUX2_SIGNAL_RAW",
+  "3": "GND"
+ },
+ "D902": {
+  "1": "AUX3_SIGNAL_RAW",
+  "2": "unconnected-(D902-IO2-Pad2)",
+  "3": "GND"
+ },
+ "F1": {
+  "1": "GND",
+  "2": "GND",
+  "3": "RAW_12V",
+  "4": "VEH_IGN_SENSE",
+  "5": "CANL",
+  "6": "CANH",
+  "7": "unconnected-(F1-Pad7)",
+  "8": "unconnected-(F1-Pad8)",
+  "9": "unconnected-(F1-Pad9)",
+  "10": "unconnected-(F1-Pad10)",
+  "11": "unconnected-(F1-Pad11)",
+  "12": "unconnected-(F1-Pad12)"
+ },
+ "F101": {
+  "1": "RAW_12V",
+  "2": "FUSED_12V"
+ },
+ "F1101": {
+  "1": "RAW_12V",
+  "2": "DISPLAY_FUSED_RAW"
+ },
+ "J1201": {
+  "A1": "GND",
+  "A4": "USB_HOST_VBUS",
+  "A5": "USB_CC1",
+  "A6": "USB_DP",
+  "A7": "USB_DM",
+  "A8": "unconnected-(J1201-SBU1-PadA8)",
+  "A9": "USB_HOST_VBUS",
+  "A12": "GND",
+  "B1": "GND",
+  "B4": "USB_HOST_VBUS",
+  "B5": "USB_CC2",
+  "B6": "USB_DP",
+  "B7": "USB_DM",
+  "B8": "unconnected-(J1201-SBU2-PadB8)",
+  "B9": "USB_HOST_VBUS",
+  "B12": "GND",
+  "S1": "GND"
+ },
+ "J202": {
+  "1": "ESP_EN",
+  "2": "GND"
+ },
+ "J203": {
+  "1": "ESP_GPIO0",
+  "2": "GND"
+ },
+ "J401": {
+  "1": "GPS_EXT_ANT",
+  "2": "GND"
+ },
+ "J701": {
+  "1": "OIL_5V",
+  "2": "GND",
+  "3": "OIL_SIG",
+  "4": "unconnected-(J701-Pad4)"
+ },
+ "J702": {
+  "1": "OIL_5V",
+  "2": "GND",
+  "3": "AUX1_SIGNAL_RAW",
+  "4": "unconnected-(J702-Pad4)"
+ },
+ "J703": {
+  "1": "OIL_5V",
+  "2": "GND",
+  "3": "AUX2_SIGNAL_RAW",
+  "4": "unconnected-(J703-Pad4)"
+ },
+ "J704": {
+  "1": "OIL_5V",
+  "2": "GND",
+  "3": "AUX3_SIGNAL_RAW",
+  "4": "unconnected-(J704-Pad4)"
+ },
+ "J705": {
+  "1": "DISPLAY_VIN_PROTECTED",
+  "2": "GND",
+  "3": "RS485_A",
+  "4": "RS485_B",
+  "5": "unconnected-(J705-Pad5)",
+  "6": "unconnected-(J705-Pad6)"
+ },
+ "J706": {
+  "1": "unconnected-(J706-Pad1)",
+  "2": "GND",
+  "3": "RAW_ETHANOL_FREQUENCY_INPUT",
+  "4": "unconnected-(J706-Pad4)",
+  "5": "CAN2_H",
+  "6": "CAN2_L",
+  "7": "unconnected-(J706-Pad7)",
+  "8": "unconnected-(J706-Pad8)"
+ },
+ "J801": {
+  "1": "SD_DAT2",
+  "2": "SD_DAT3",
+  "3": "SD_CMD",
+  "4": "SD_3V3",
+  "5": "SD_CLK",
+  "6": "GND",
+  "7": "SD_DAT0",
+  "8": "SD_DAT1",
+  "9": "SD_CD_N",
+  "10": "GND",
+  "11": "GND"
+ },
+ "L121": {
+  "1": "5V_SW",
+  "2": "5V_SOURCE"
+ },
+ "L1401": {
+  "1": "EXC_L1",
+  "2": "EXC_L2"
+ },
+ "L151": {
+  "1": "3V3_SW",
+  "2": "3V3_SOURCE"
+ },
+ "L406": {
+  "1": "GPS_ANT_RF_BIASED",
+  "2": "GPS_EXT_ANT"
+ },
+ "Q101": {
+  "1": "INPUT_GATE",
+  "2": "REV_BLOCKED_12V",
+  "3": "PROTECTED_12V"
+ },
+ "Q1101": {
+  "1": "DISPLAY_EN",
+  "2": "DISPLAY_FLT_N",
+  "3": "DISPLAY_FAULT_MCU_N"
+ },
+ "Q1103": {
+  "1": "DISPLAY_GATE",
+  "2": "DISPLAY_RECTIFIED",
+  "3": "DISPLAY_LIMITED"
+ },
+ "Q152": {
+  "1": "3V3_DISCHARGE_GATE",
+  "2": "GND",
+  "3": "3V3_DISCHARGE_DRAIN"
+ },
+ "Q153": {
+  "1": "3V3_ENABLE",
+  "2": "GND",
+  "3": "3V3_DISCHARGE_GATE"
+ },
+ "R1001": {
+  "1": "+3V3",
+  "2": "CAN2_INT_N"
+ },
+ "R1002": {
+  "1": "CAN2_INT_N",
+  "2": "CAN2_INT_MCU"
+ },
+ "R1003": {
+  "1": "+3V3",
+  "2": "CAN2_CS_N"
+ },
+ "R1004": {
+  "1": "+3V3",
+  "2": "CAN2_STB"
+ },
+ "R1005": {
+  "1": "+3V3",
+  "2": "CAN2_TXD"
+ },
+ "R101": {
+  "1": "REV_BLOCKED_12V",
+  "2": "PROTECT_CTRL_VIN"
+ },
+ "R102": {
+  "1": "REV_BLOCKED_12V",
+  "2": "INPUT_UV"
+ },
+ "R103": {
+  "1": "INPUT_UV",
+  "2": "GND"
+ },
+ "R104": {
+  "1": "INPUT_OV",
+  "2": "GND"
+ },
+ "R105": {
+  "1": "GND",
+  "2": "INPUT_SHDN"
+ },
+ "R106": {
+  "1": "INPUT_GATE_DRIVE",
+  "2": "INPUT_GATE"
+ },
+ "R107": {
+  "1": "INPUT_GATE_DRIVE",
+  "2": "INPUT_GATE_SLEW"
+ },
+ "R108": {
+  "1": "+3V3",
+  "2": "INPUT_FAULT_N"
+ },
+ "R109": {
+  "1": "PROTECTED_12V",
+  "2": "BUCK_FEED"
+ },
+ "R110": {
+  "1": "BUCK_FEED",
+  "2": "5V_VIN"
+ },
+ "R1101": {
+  "1": "DISPLAY_LIMITED",
+  "2": "DISPLAY_UV"
+ },
+ "R1102": {
+  "1": "DISPLAY_UV",
+  "2": "DISPLAY_OV"
+ },
+ "R1103": {
+  "1": "DISPLAY_OV",
+  "2": "DISPLAY_EFUSE_RTN"
+ },
+ "R1104": {
+  "1": "DISPLAY_ILIM",
+  "2": "DISPLAY_EFUSE_RTN"
+ },
+ "R1105": {
+  "1": "DISPLAY_MODE",
+  "2": "DISPLAY_EFUSE_RTN"
+ },
+ "R1106": {
+  "1": "DISPLAY_EN",
+  "2": "DISPLAY_SHDN"
+ },
+ "R1107": {
+  "1": "DISPLAY_SHDN",
+  "2": "GND"
+ },
+ "R1108": {
+  "1": "DISPLAY_EN",
+  "2": "GND"
+ },
+ "R1109": {
+  "1": "DISPLAY_DE",
+  "2": "GND"
+ },
+ "R111": {
+  "1": "PROTECTED_12V",
+  "2": "GND"
+ },
+ "R1110": {
+  "1": "DISPLAY_R",
+  "2": "DISPLAY_RX"
+ },
+ "R1111": {
+  "1": "RS485_A",
+  "2": "RS485_B"
+ },
+ "R112": {
+  "1": "VEH_IGN_SENSE",
+  "2": "Net-(R112-Pad2)"
+ },
+ "R1120": {
+  "1": "DISPLAY_RECTIFIED",
+  "2": "DISPLAY_CTRL_VIN"
+ },
+ "R1121": {
+  "1": "DISPLAY_RECTIFIED",
+  "2": "DISPLAY_CTRL_UV"
+ },
+ "R1122": {
+  "1": "DISPLAY_CTRL_UV",
+  "2": "DISPLAY_CTRL_OV"
+ },
+ "R1123": {
+  "1": "DISPLAY_CTRL_OV",
+  "2": "DISPLAY_DIV_RTN"
+ },
+ "R1124": {
+  "1": "GND",
+  "2": "DISPLAY_CTRL_EN"
+ },
+ "R1125": {
+  "1": "DISPLAY_GATE_DRV",
+  "2": "DISPLAY_GATE"
+ },
+ "R1126": {
+  "1": "DISPLAY_GATE_DRV",
+  "2": "DISPLAY_GATE_SLEW"
+ },
+ "R1127": {
+  "1": "+3V3",
+  "2": "DISPLAY_LINE_GOOD"
+ },
+ "R1128": {
+  "1": "VEH_IGN_SENSE",
+  "2": "DISPLAY_KEY_DIV"
+ },
+ "R1129": {
+  "1": "+3V3",
+  "2": "DISPLAY_FAULT_MCU_N"
+ },
+ "R113": {
+  "1": "Net-(R112-Pad2)",
+  "2": "INPUT_SHDN"
+ },
+ "R1130": {
+  "1": "DISPLAY_KEY_DIV",
+  "2": "DISPLAY_CTRL_EN"
+ },
+ "R1131": {
+  "1": "DISPLAY_DIV_RTN",
+  "2": "GND"
+ },
+ "R114": {
+  "1": "REV_BLOCKED_12V",
+  "2": "INPUT_OV"
+ },
+ "R115": {
+  "1": "INPUT_GATE_DRIVE",
+  "2": "Net-(R115-Pad2)"
+ },
+ "R116": {
+  "1": "Net-(R115-Pad2)",
+  "2": "INPUT_UV"
+ },
+ "R1201": {
+  "1": "USB_CC1",
+  "2": "GND"
+ },
+ "R1202": {
+  "1": "USB_CC2",
+  "2": "GND"
+ },
+ "R1203": {
+  "1": "USB_DM_MCU",
+  "2": "USB_DM"
+ },
+ "R1204": {
+  "1": "USB_DP_MCU",
+  "2": "USB_DP"
+ },
+ "R1205": {
+  "1": "USB_HOST_VBUS",
+  "2": "USB_VBUS_DIV"
+ },
+ "R1206": {
+  "1": "USB_VBUS_DIV",
+  "2": "GND"
+ },
+ "R1207": {
+  "1": "USB_VALID_OUT",
+  "2": "USB_VBUS_VALID"
+ },
+ "R121": {
+  "1": "5V_RON",
+  "2": "GND"
+ },
+ "R1211": {
+  "1": "RAW_ETHANOL_FREQUENCY_INPUT",
+  "2": "ETH_CLAMP"
+ },
+ "R1212": {
+  "1": "ETH_CLAMP",
+  "2": "ETH_IN_PLUS"
+ },
+ "R1213": {
+  "1": "ETH_IN_PLUS",
+  "2": "GND"
+ },
+ "R1214": {
+  "1": "ETH_REF",
+  "2": "ETH_IN_MINUS"
+ },
+ "R1215": {
+  "1": "ETH_IN_MINUS",
+  "2": "GND"
+ },
+ "R1216": {
+  "1": "ETH_FREQ_OUT",
+  "2": "ETH_FREQ_MCU"
+ },
+ "R1218": {
+  "1": "OIL_5V",
+  "2": "GND"
+ },
+ "R122": {
+  "1": "5V_SHUNT_ANODE",
+  "2": "5V_FB"
+ },
+ "R123": {
+  "1": "5V_FB",
+  "2": "5V_SOURCE"
+ },
+ "R124": {
+  "1": "5V_SW",
+  "2": "5V_RIPPLE"
+ },
+ "R125": {
+  "1": "5V_UV_RELEASE",
+  "2": "5V_EN"
+ },
+ "R126": {
+  "1": "5V_EN",
+  "2": "GND"
+ },
+ "R128": {
+  "1": "5V_SOURCE",
+  "2": "+5V"
+ },
+ "R129": {
+  "1": "5V_SOURCE",
+  "2": "5V_SHUNT_ANODE"
+ },
+ "R1301": {
+  "1": "IMU_INT1",
+  "2": "IMU_INT_MCU"
+ },
+ "R131": {
+  "1": "C131_RETURN",
+  "2": "GND"
+ },
+ "R132": {
+  "1": "5V_VIN",
+  "2": "5V_UV_RELEASE"
+ },
+ "R133": {
+  "1": "5V_VIN",
+  "2": "5V_UV_SENSE"
+ },
+ "R134": {
+  "1": "5V_UV_SENSE",
+  "2": "GND"
+ },
+ "R135": {
+  "1": "5V_UV_RELEASE",
+  "2": "5V_UV_SENSE"
+ },
+ "R136": {
+  "1": "C136_RETURN",
+  "2": "GND"
+ },
+ "R137": {
+  "1": "5V_SHUNT_ANODE",
+  "2": "GND"
+ },
+ "R1401": {
+  "1": "SENSOR_REG",
+  "2": "EXC_DIV_TOP"
+ },
+ "R1402": {
+  "1": "EXC_DIV_TOP",
+  "2": "EXC_FB"
+ },
+ "R1403": {
+  "1": "EXC_FB",
+  "2": "EXC_DIV_BOT"
+ },
+ "R1404": {
+  "1": "EXC_DIV_BOT",
+  "2": "GND"
+ },
+ "R151": {
+  "1": "+5V",
+  "2": "3V3_ISO_IN"
+ },
+ "R153": {
+  "1": "3V3_SOURCE",
+  "2": "+3V3"
+ },
+ "R154": {
+  "1": "+3V3",
+  "2": "GND"
+ },
+ "R155": {
+  "1": "3V3_SOURCE",
+  "2": "3V3_FB_ADJ"
+ },
+ "R156": {
+  "1": "3V3_FB_ADJ",
+  "2": "/Power_3V3/FB_SERIES_TRIM"
+ },
+ "R157": {
+  "1": "3V3_VSEL_ADJ",
+  "2": "GND"
+ },
+ "R158": {
+  "1": "3V3_BULK_SWITCHED",
+  "2": "3V3_BULK_DAMPED"
+ },
+ "R159": {
+  "1": "+5V",
+  "2": "3V3_ENABLE"
+ },
+ "R160": {
+  "1": "3V3_VIN",
+  "2": "3V3_ISO_SNS"
+ },
+ "R161": {
+  "1": "3V3_ISO_SNS",
+  "2": "GND"
+ },
+ "R162": {
+  "1": "+5V",
+  "2": "3V3_ISO_ENABLE"
+ },
+ "R163": {
+  "1": "3V3_ISO_ENABLE",
+  "2": "GND"
+ },
+ "R164": {
+  "1": "3V3_VIN",
+  "2": "3V3_DISCHARGE_GATE"
+ },
+ "R165": {
+  "1": "3V3_SOURCE",
+  "2": "3V3_DISCHARGE_DRAIN"
+ },
+ "R166": {
+  "1": "3V3_ENABLE",
+  "2": "3V3_BUCK_ENABLE"
+ },
+ "R167": {
+  "1": "3V3_BUCK_ENABLE",
+  "2": "GND"
+ },
+ "R168": {
+  "1": "3V3_BULK_DAMPED",
+  "2": "GND"
+ },
+ "R169": {
+  "1": "+3V3",
+  "2": "3V3_BULK_ENABLE"
+ },
+ "R170": {
+  "1": "3V3_BULK_ENABLE",
+  "2": "GND"
+ },
+ "R180": {
+  "1": "/Power_3V3/FB_SERIES_TRIM",
+  "2": "GND"
+ },
+ "R201": {
+  "1": "+3V3",
+  "2": "ESP_EN"
+ },
+ "R202": {
+  "1": "+3V3",
+  "2": "ESP_GPIO0"
+ },
+ "R203": {
+  "1": "SUP_RESET_RAW",
+  "2": "ESP_EN"
+ },
+ "R204": {
+  "1": "+3V3",
+  "2": "SUP_RESET_DELAY"
+ },
+ "R301": {
+  "1": "CAN_TX_MCU",
+  "2": "CAN_TXD"
+ },
+ "R302": {
+  "1": "CAN_RXD",
+  "2": "CAN_RX_MCU"
+ },
+ "R303": {
+  "1": "+3V3",
+  "2": "CAN_TXD"
+ },
+ "R306": {
+  "1": "CANH",
+  "2": "CAN_TERM_LINK"
+ },
+ "R307": {
+  "1": "+3V3",
+  "2": "CAN1_STB"
+ },
+ "R401": {
+  "1": "+5V",
+  "2": "GPS_5V_IN"
+ },
+ "R402": {
+  "1": "GPS_TX_BUFFER",
+  "2": "GPS_TX_MODULE_BUFFERED"
+ },
+ "R403": {
+  "1": "GPS_PPS_BUFFER",
+  "2": "GPS_PPS_MCU"
+ },
+ "R404": {
+  "1": "GPS_RX_BUFFER",
+  "2": "GPS_RX_MODULE"
+ },
+ "R405": {
+  "1": "GPS_SEARCH_BUFFER",
+  "2": "GPS_SEARCH_LED_A"
+ },
+ "R407": {
+  "1": "GPS_TX_RAW",
+  "2": "GND"
+ },
+ "R408": {
+  "1": "GPS_PPS_RAW",
+  "2": "GND"
+ },
+ "R409": {
+  "1": "GPS_FIX_RAW",
+  "2": "GND"
+ },
+ "R410": {
+  "1": "+3V3",
+  "2": "GPS_TX_MCU"
+ },
+ "R411": {
+  "1": "GPS_TX_MCU",
+  "2": "GND"
+ },
+ "R412": {
+  "1": "/GPS/GPS_STORE",
+  "2": "/GPS/VBACKUP"
+ },
+ "R501": {
+  "1": "SENSOR_REG",
+  "2": "OIL_UVLO"
+ },
+ "R502": {
+  "1": "OIL_UVLO",
+  "2": "OIL_EFUSE_RTN"
+ },
+ "R503": {
+  "1": "SENSOR_REG",
+  "2": "OIL_OVP"
+ },
+ "R504": {
+  "1": "OIL_OVP",
+  "2": "OIL_EFUSE_RTN"
+ },
+ "R505": {
+  "1": "OIL_ILIM",
+  "2": "OIL_EFUSE_RTN"
+ },
+ "R506": {
+  "1": "+3V3",
+  "2": "PORT_FAULT_N"
+ },
+ "R507": {
+  "1": "OIL_EFUSE_OUT",
+  "2": "OIL_5V"
+ },
+ "R508": {
+  "1": "+3V3",
+  "2": "CORE_RAILS_GOOD"
+ },
+ "R509": {
+  "1": "CORE_RAILS_GOOD",
+  "2": "GND"
+ },
+ "R510": {
+  "1": "CORE_RAILS_GOOD",
+  "2": "CORE_GOOD_MCU"
+ },
+ "R511": {
+  "1": "OIL_SIG",
+  "2": "OIL_FILTERED"
+ },
+ "R512": {
+  "1": "OIL_FILTERED",
+  "2": "GND"
+ },
+ "R513": {
+  "1": "OIL_AMP_OUT",
+  "2": "OIL_FB"
+ },
+ "R514": {
+  "1": "OIL_FB",
+  "2": "GND"
+ },
+ "R515": {
+  "1": "OIL_AMP_OUT",
+  "2": "ADC_OIL_AIN0"
+ },
+ "R521": {
+  "1": "OIL_5V",
+  "2": "OIL_EXC_FILTERED"
+ },
+ "R522": {
+  "1": "OIL_EXC_FILTERED",
+  "2": "GND"
+ },
+ "R523": {
+  "1": "OIL_EXC_AMP_OUT",
+  "2": "OIL_EXC_FB"
+ },
+ "R524": {
+  "1": "OIL_EXC_FB",
+  "2": "GND"
+ },
+ "R525": {
+  "1": "OIL_EXC_AMP_OUT",
+  "2": "ADC_EXC_REFP"
+ },
+ "R601": {
+  "1": "+3V3",
+  "2": "LED_PWR_A"
+ },
+ "R605": {
+  "1": "STATUS_LED",
+  "2": "LED_SYS_A"
+ },
+ "R606": {
+  "1": "+3V3",
+  "2": "LED_GPS_A"
+ },
+ "R607": {
+  "1": "+3V3",
+  "2": "LED_FIX_A"
+ },
+ "R608": {
+  "1": "+3V3",
+  "2": "LED_CAN_A"
+ },
+ "R609": {
+  "1": "+3V3",
+  "2": "LED_BLE_A"
+ },
+ "R610": {
+  "1": "+3V3",
+  "2": "LED_OIL_A"
+ },
+ "R801": {
+  "1": "SD_3V3",
+  "2": "SD_CMD"
+ },
+ "R802": {
+  "1": "SD_3V3",
+  "2": "SD_DAT0"
+ },
+ "R803": {
+  "1": "SD_3V3",
+  "2": "SD_DAT1"
+ },
+ "R804": {
+  "1": "SD_3V3",
+  "2": "SD_DAT2"
+ },
+ "R805": {
+  "1": "SD_3V3",
+  "2": "SD_DAT3"
+ },
+ "R806": {
+  "1": "+3V3",
+  "2": "SD_CD_N"
+ },
+ "R807": {
+  "1": "SD_CLK_MCU",
+  "2": "SD_CLK"
+ },
+ "R808": {
+  "1": "SD_POWER_EN",
+  "2": "GND"
+ },
+ "R809": {
+  "1": "SD_QOD",
+  "2": "SD_3V3"
+ },
+ "R901": {
+  "1": "+3V3",
+  "2": "I2C_SDA"
+ },
+ "R902": {
+  "1": "+3V3",
+  "2": "I2C_SCL"
+ },
+ "R903": {
+  "1": "+3V3",
+  "2": "ADC_DRDY_N"
+ },
+ "R904": {
+  "1": "ADC_DRDY_N",
+  "2": "ADC_READY_MCU"
+ },
+ "R905": {
+  "1": "+3V3",
+  "2": "ADC_RESET_N"
+ },
+ "R906": {
+  "1": "+5V",
+  "2": "5V_ANALOG"
+ },
+ "R911": {
+  "1": "AUX1_SIGNAL_RAW",
+  "2": "AUX1_FILTER"
+ },
+ "R912": {
+  "1": "AUX1_FILTER",
+  "2": "GND"
+ },
+ "R913": {
+  "1": "AUX1_AMP",
+  "2": "AUX1_FB"
+ },
+ "R914": {
+  "1": "AUX1_FB",
+  "2": "GND"
+ },
+ "R915": {
+  "1": "AUX1_AMP",
+  "2": "ADC_AUX1"
+ },
+ "R921": {
+  "1": "AUX2_SIGNAL_RAW",
+  "2": "AUX2_FILTER"
+ },
+ "R922": {
+  "1": "AUX2_FILTER",
+  "2": "GND"
+ },
+ "R923": {
+  "1": "AUX2_AMP",
+  "2": "AUX2_FB"
+ },
+ "R924": {
+  "1": "AUX2_FB",
+  "2": "GND"
+ },
+ "R925": {
+  "1": "AUX2_AMP",
+  "2": "ADC_AUX2"
+ },
+ "R931": {
+  "1": "AUX3_SIGNAL_RAW",
+  "2": "AUX3_FILTER"
+ },
+ "R932": {
+  "1": "AUX3_FILTER",
+  "2": "GND"
+ },
+ "R933": {
+  "1": "AUX3_AMP",
+  "2": "AUX3_FB"
+ },
+ "R934": {
+  "1": "AUX3_FB",
+  "2": "GND"
+ },
+ "R935": {
+  "1": "AUX3_AMP",
+  "2": "ADC_AUX3"
+ },
+ "SJ301": {
+  "1": "CAN_TERM_LINK",
+  "2": "CANL"
+ },
+ "U1001": {
+  "1": "CAN2_TXD",
+  "2": "CAN2_RXD",
+  "3": "CAN2_CLKO",
+  "4": "CAN2_INT_N",
+  "5": "CAN2_OSC2",
+  "6": "CAN2_OSC1",
+  "7": "GND",
+  "8": "DISPLAY_EN",
+  "9": "CAN2_STB",
+  "10": "CAN2_SCK",
+  "11": "CAN2_MOSI",
+  "12": "CAN2_MISO",
+  "13": "CAN2_CS_N",
+  "14": "+3V3"
+ },
+ "U1002": {
+  "1": "CAN2_TXD",
+  "2": "GND",
+  "3": "+3V3",
+  "4": "CAN2_RXD",
+  "5": "+3V3",
+  "6": "CAN2_L",
+  "7": "CAN2_H",
+  "8": "CAN2_STB"
+ },
+ "U101": {
+  "1": "PROTECT_CTRL_VIN",
+  "2": "INPUT_UV",
+  "3": "INPUT_OV",
+  "4": "GND",
+  "5": "INPUT_SHDN",
+  "6": "INPUT_FAULT_N",
+  "7": "PROTECTED_12V",
+  "8": "INPUT_GATE_DRIVE"
+ },
+ "U1101": {
+  "1": "DISPLAY_LIMITED",
+  "2": "DISPLAY_LIMITED",
+  "3": "DISPLAY_UV",
+  "4": "unconnected-(U1101-NC1-Pad4)",
+  "5": "DISPLAY_OV",
+  "6": "DISPLAY_MODE",
+  "7": "DISPLAY_SHDN",
+  "8": "DISPLAY_EFUSE_RTN",
+  "9": "GND",
+  "10": "unconnected-(U1101-IMON-Pad10)",
+  "11": "DISPLAY_ILIM",
+  "12": "DISPLAY_SLEW",
+  "13": "unconnected-(U1101-NC2-Pad13)",
+  "14": "DISPLAY_FLT_N",
+  "15": "DISPLAY_VIN_PROTECTED",
+  "16": "DISPLAY_VIN_PROTECTED",
+  "17": "DISPLAY_EFUSE_RTN"
+ },
+ "U1102": {
+  "1": "DISPLAY_R",
+  "2": "DISPLAY_DE",
+  "3": "DISPLAY_DE",
+  "4": "DISPLAY_TX",
+  "5": "GND",
+  "6": "RS485_A",
+  "7": "RS485_B",
+  "8": "+3V3"
+ },
+ "U1103": {
+  "1": "DISPLAY_CTRL_VIN",
+  "2": "DISPLAY_CTRL_UV",
+  "3": "DISPLAY_CTRL_OV",
+  "4": "GND",
+  "5": "DISPLAY_CTRL_EN",
+  "6": "DISPLAY_LINE_GOOD",
+  "7": "DISPLAY_LIMITED",
+  "8": "DISPLAY_GATE_DRV"
+ },
+ "U1201": {
+  "1": "USB_VALID_OUT",
+  "2": "GND",
+  "3": "USB_VBUS_DIV",
+  "4": "USB_REF",
+  "5": "USB_REF",
+  "6": "+3V3"
+ },
+ "U1202": {
+  "1": "ETH_FREQ_OUT",
+  "2": "GND",
+  "3": "ETH_IN_PLUS",
+  "4": "ETH_IN_MINUS",
+  "5": "ETH_REF",
+  "6": "+3V3"
+ },
+ "U121": {
+  "1": "GND",
+  "2": "5V_VIN",
+  "3": "5V_EN",
+  "4": "5V_RON",
+  "5": "5V_FB",
+  "6": "CORE_RAILS_GOOD",
+  "7": "5V_BST",
+  "8": "5V_SW",
+  "9": "GND"
+ },
+ "U122": {
+  "1": "unconnected-(U122-NC1-Pad1)",
+  "2": "unconnected-(U122-NC_OR_ANODE-Pad2)",
+  "3": "unconnected-(U122-NC3-Pad3)",
+  "4": "5V_SOURCE",
+  "5": "5V_SHUNT_ANODE"
+ },
+ "U123": {
+  "1": "5V_UV_RELEASE",
+  "2": "GND",
+  "3": "5V_UV_SENSE",
+  "4": "GND",
+  "5": "5V_VIN",
+  "6": "unconnected-(U123-OUTB-Pad6)"
+ },
+ "U1301": {
+  "1": "GND",
+  "2": "GND",
+  "3": "GND",
+  "4": "IMU_INT1",
+  "5": "+3V3",
+  "6": "GND",
+  "7": "GND",
+  "8": "+3V3",
+  "9": "IMU_INT2",
+  "10": "unconnected-(U1301-OCS_AUX-Pad10)",
+  "11": "unconnected-(U1301-SDO_AUX-Pad11)",
+  "12": "+3V3",
+  "13": "I2C_SCL",
+  "14": "I2C_SDA"
+ },
+ "U1401": {
+  "1": "GND",
+  "2": "unconnected-(U1401-PG-Pad2)",
+  "3": "EXC_VAUX",
+  "4": "GND",
+  "5": "EXC_FB",
+  "6": "unconnected-(U1401-FB2-Pad6)",
+  "7": "SENSOR_REG",
+  "8": "SENSOR_REG",
+  "9": "EXC_L2",
+  "10": "GND",
+  "11": "EXC_L1",
+  "12": "+5V",
+  "13": "+5V",
+  "14": "CORE_RAILS_GOOD",
+  "15": "GND"
+ },
+ "U151": {
+  "1": "3V3_SW",
+  "2": "3V3_SW",
+  "3": "3V3_BOOT",
+  "4": "3V3_VCC_INTERNAL",
+  "5": "3V3_VCC_INTERNAL",
+  "6": "3V3_VSEL_ADJ",
+  "7": "3V3_VCC_INTERNAL",
+  "8": "CORE_RAILS_GOOD",
+  "9": "3V3_FB_ADJ",
+  "10": "GND",
+  "11": "3V3_BUCK_ENABLE",
+  "12": "3V3_VIN",
+  "13": "3V3_VIN",
+  "14": "unconnected-(U151-NC-Pad14)",
+  "15": "GND",
+  "16": "GND",
+  "17": "GND"
+ },
+ "U152": {
+  "1": "3V3_ISO_IN",
+  "2": "3V3_ISO_IN",
+  "3": "3V3_ISO_IN",
+  "4": "3V3_ISO_ENABLE",
+  "5": "GND",
+  "6": "3V3_ISO_CT",
+  "7": "3V3_ENABLE",
+  "8": "3V3_ISO_SNS",
+  "9": "3V3_VIN",
+  "10": "3V3_VIN",
+  "11": "GND"
+ },
+ "U153": {
+  "1": "+3V3",
+  "2": "+3V3",
+  "3": "+3V3",
+  "4": "3V3_BULK_ENABLE",
+  "5": "GND",
+  "6": "3V3_BULK_CT",
+  "7": "unconnected-(U153-PG-Pad7)",
+  "8": "+3V3",
+  "9": "3V3_BULK_SWITCHED",
+  "10": "3V3_BULK_SWITCHED",
+  "11": "GND"
+ },
+ "U201": {
+  "1": "GND",
+  "2": "+3V3",
+  "3": "ESP_EN",
+  "4": "CAN_RX_MCU",
+  "5": "CAN_TX_MCU",
+  "6": "ADC_READY_MCU",
+  "7": "IMU_INT_MCU",
+  "8": "CAN1_STB",
+  "9": "GPS_PPS_MCU",
+  "10": "GPS_TX_MCU",
+  "11": "GPS_TX_MODULE_BUFFERED",
+  "12": "I2C_SDA",
+  "13": "USB_DM_MCU",
+  "14": "USB_DP_MCU",
+  "15": "unconnected-(U201-IO3-Pad15)",
+  "16": "unconnected-(U201-IO46-Pad16)",
+  "17": "I2C_SCL",
+  "18": "SD_CD_N",
+  "19": "CAN2_MOSI",
+  "20": "CAN2_SCK",
+  "21": "CAN2_MISO",
+  "22": "CAN2_INT_MCU",
+  "23": "DISPLAY_DE",
+  "24": "STATUS_LED",
+  "25": "CORE_GOOD_MCU",
+  "26": "unconnected-(U201-IO45-Pad26)",
+  "27": "ESP_GPIO0",
+  "28": "DISPLAY_TX",
+  "29": "DISPLAY_RX",
+  "30": "PORT_FAULT_N",
+  "31": "SD_CMD",
+  "32": "SD_CLK_MCU",
+  "33": "CAN2_CS_N",
+  "34": "SD_DAT0",
+  "35": "SD_POWER_EN",
+  "36": "UART0_RX",
+  "37": "UART0_TX",
+  "38": "USB_VBUS_VALID",
+  "39": "ETH_FREQ_MCU",
+  "40": "GND",
+  "41": "GND"
+ },
+ "U202": {
+  "1": "SUP_RESET_RAW",
+  "2": "GND",
+  "3": "+3V3",
+  "4": "SUP_RESET_DELAY",
+  "5": "+3V3",
+  "6": "+3V3"
+ },
+ "U301": {
+  "1": "CAN_TXD",
+  "2": "GND",
+  "3": "+3V3",
+  "4": "CAN_RXD",
+  "5": "+3V3",
+  "6": "CANL",
+  "7": "CANH",
+  "8": "CAN1_STB"
+ },
+ "U401": {
+  "1": "GPS_3V3",
+  "2": "unconnected-(U401-NRESET-Pad2)",
+  "3": "GND",
+  "4": "/GPS/VBACKUP",
+  "5": "GPS_FIX_RAW",
+  "6": "unconnected-(U401-NC-Pad6)",
+  "7": "unconnected-(U401-NC-Pad7)",
+  "8": "GND",
+  "9": "GPS_TX_RAW",
+  "10": "GPS_RX_MODULE",
+  "11": "GPS_ANT_RF_BIASED",
+  "12": "GND",
+  "13": "GPS_PPS_RAW",
+  "14": "unconnected-(U401-RX1_SCL-Pad14)",
+  "15": "unconnected-(U401-TX1_SDA-Pad15)",
+  "16": "unconnected-(U401-NC-Pad16)",
+  "17": "unconnected-(U401-NC-Pad17)",
+  "18": "unconnected-(U401-NC-Pad18)",
+  "19": "GND",
+  "20": "unconnected-(U401-NC-Pad20)"
+ },
+ "U402": {
+  "1": "GND",
+  "2": "GPS_TX_RAW",
+  "3": "GPS_PPS_BUFFER",
+  "4": "GND",
+  "5": "GPS_PPS_RAW",
+  "6": "GPS_TX_BUFFER",
+  "7": "GND",
+  "8": "+3V3"
+ },
+ "U403": {
+  "1": "GPS_5V_IN",
+  "2": "GND",
+  "3": "GPS_5V_IN",
+  "4": "unconnected-(U403-NC-Pad4)",
+  "5": "GPS_3V3"
+ },
+ "U404": {
+  "1": "GND",
+  "2": "GPS_TX_MCU",
+  "3": "GPS_SEARCH_BUFFER",
+  "4": "GND",
+  "5": "GPS_FIX_RAW",
+  "6": "GPS_RX_BUFFER",
+  "7": "GND",
+  "8": "GPS_3V3"
+ },
+ "U501": {
+  "1": "SENSOR_REG",
+  "2": "SENSOR_REG",
+  "3": "OIL_UVLO",
+  "4": "unconnected-(U501-NC1-Pad4)",
+  "5": "OIL_OVP",
+  "6": "OIL_EFUSE_RTN",
+  "7": "CORE_RAILS_GOOD",
+  "8": "OIL_EFUSE_RTN",
+  "9": "GND",
+  "10": "unconnected-(U501-IMON-Pad10)",
+  "11": "OIL_ILIM",
+  "12": "OIL_DVDT",
+  "13": "unconnected-(U501-NC2-Pad13)",
+  "14": "PORT_FAULT_N",
+  "15": "OIL_EFUSE_OUT",
+  "16": "OIL_EFUSE_OUT",
+  "17": "OIL_EFUSE_RTN"
+ },
+ "U502": {
+  "1": "OIL_AMP_OUT",
+  "2": "OIL_FB",
+  "3": "OIL_FILTERED",
+  "4": "GND",
+  "5": "OIL_EXC_FILTERED",
+  "6": "OIL_EXC_FB",
+  "7": "OIL_EXC_AMP_OUT",
+  "8": "5V_ANALOG"
+ },
+ "U601": {
+  "1": "GND",
+  "2": "GND",
+  "3": "GND",
+  "4": "LED_GPS_K",
+  "5": "LED_FIX_K",
+  "6": "LED_CAN_K",
+  "7": "LED_BLE_K",
+  "8": "GND",
+  "9": "LED_OIL_K",
+  "10": "DISPLAY_LINE_GOOD",
+  "11": "DISPLAY_FAULT_MCU_N",
+  "12": "unconnected-(U601-P7-Pad12)",
+  "13": "unconnected-(U601-INT-Pad13)",
+  "14": "I2C_SCL",
+  "15": "I2C_SDA",
+  "16": "+3V3"
+ },
+ "U801": {
+  "1": "+3V3",
+  "2": "GND",
+  "3": "SD_POWER_EN",
+  "4": "SD_SLEW",
+  "5": "SD_QOD",
+  "6": "SD_3V3"
+ },
+ "U903": {
+  "1": "AUX1_AMP",
+  "2": "AUX1_FB",
+  "3": "AUX1_FILTER",
+  "4": "GND",
+  "5": "AUX2_FILTER",
+  "6": "AUX2_FB",
+  "7": "AUX2_AMP",
+  "8": "5V_ANALOG"
+ },
+ "U904": {
+  "1": "AUX3_AMP",
+  "2": "AUX3_FB",
+  "3": "AUX3_FILTER",
+  "4": "GND",
+  "5": "GND",
+  "6": "SPARE_FOLLOWER",
+  "7": "SPARE_FOLLOWER",
+  "8": "5V_ANALOG"
+ },
+ "U905": {
+  "1": "GND",
+  "2": "GND",
+  "3": "ADC_RESET_N",
+  "4": "GND",
+  "5": "GND",
+  "6": "ADC_AUX3",
+  "7": "ADC_AUX2",
+  "8": "GND",
+  "9": "ADC_EXC_REFP",
+  "10": "ADC_AUX1",
+  "11": "ADC_OIL_AIN0",
+  "12": "5V_ANALOG",
+  "13": "+3V3",
+  "14": "ADC_DRDY_N",
+  "15": "I2C_SDA",
+  "16": "I2C_SCL"
+ },
+ "Y1001": {
+  "1": "CAN2_OSC1",
+  "2": "GND",
+  "3": "CAN2_OSC2",
+  "4": "GND"
+ }
+}
