@@ -1,0 +1,6 @@
+
+# Separate the parallel USB runs from the coplanar ground fill only.
+# Do not change the spacing rules for pins, tracks, reference layers or vias.
+(rule "USB data to same-layer ground pour"
+  (condition "A.Type == 'Zone' && A.NetName == 'GND' && B.Type == 'Track' && (B.NetName == 'USB_DP' || B.NetName == 'USB_DM')")
+  (constraint clearance (min 0.35mm)))
