@@ -2,6 +2,8 @@
 
 **Engineering hold. Do not order.** Start with the [E8 design and verification notes](../qualification/E8/README.md) and [21-sheet schematic preview](../GR86-B3-E8-schematic-preview.pdf). The [KiCad project](../qualification/E8/cad/GR86_Rev1.kicad_pro) and [engineering archive](../GR86-B3-E8-engineering-HOLD.zip) contain the six-layer candidate. The E6 purchase files and station identity apply only to E6.
 
+**Next agent** — [E8 sourcing, stack tolerances, calibration access and via correction](B3-E8-next-agent.md). Includes a proposed calibration station procedure and a separate firmware backlog. The hardware, firmware and engineering archive remain unchanged.
+
 ## Historical B3-E6 · H2 follow-up
 
 **Hold for evidence.** The [follow-up](ASC-R2D-B3-E6-follow-up/Review.md) reviewed all [51 original findings](ASC-R2D-B3-E6-follow-up/assessment.csv). The D05 drawing review is complete. **50 findings remain open** across 28 partial, 14 bench and 8 supplier items. The original fabrication files are unchanged.
