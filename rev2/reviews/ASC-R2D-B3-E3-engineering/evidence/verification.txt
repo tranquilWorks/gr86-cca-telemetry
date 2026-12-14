@@ -1,0 +1,16 @@
+CAD, net delta, fitted model inputs, drill geometry and CAM continuity checked
+320 positions, 933 apertures, 137 exact MPN requests, both assembly sheets checked
+restart47 24 passed
+cross47 84 passed
+fall47 25 passed
+band47 146 passed
+startup 54 passed
+fullFinal 13632 pass, 32 faults rejected, min lower/upper mV, period ns, ripple mV 1.81868 1.7434 1045.0 13.47775
+phaseB 612 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 2.6373 2.24156 1045.0 13.15544
+refineB 108 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 2.13334 3.50397 1043.75 13.15055
+length 478 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 1.82262 3.36238 1045.0 13.47549
+opposite 478 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 3.06397 4.45512 1045.0 14.6156
+minimum 478 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 1.75228 12.53887 1040.0 13.51177
+nominal 478 pass, 0 faults rejected, min lower/upper mV, period ns, ripple mV 2.76167 10.12606 1050.0 14.55211
+Eight independently reduced window tests, 54 station tests and nine rejected mutations checked
+HOLD. No bench evidence or supplier or release approval.

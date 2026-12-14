@@ -1,0 +1,18 @@
+{
+  "phase_checks": 2132,
+  "all_phase_guarded_max_V": 5.09539300338,
+  "all_phase_guarded_min_V": 4.91735545319,
+  "split_branch_checks": 448,
+  "status": "PASS",
+  "required": 13632,
+  "passed": 13632,
+  "failed": 0,
+  "rejected_controls": 32,
+  "breakdown": {},
+  "guarded_low_V": 4.917856001,
+  "guarded_high_V": 5.090124746,
+  "minimum_ripple_mV": 16.6533303738,
+  "minimum_period_ns": 1275.0,
+  "solver_sha256": "0710ac942efb54cec6e02d78056279c73cf26ad23cc8dc5c9726f76797925506",
+  "table_sha256": "e8241713cd5edbfd6b5116b0be9926eae21a4694850558f7cbfc9e341517ad4e"
+}

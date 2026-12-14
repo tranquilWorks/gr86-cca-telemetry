@@ -1,0 +1,9 @@
+trial,suite,line,dt_ns,ccm_runs,short_runs,periods,min_ns,min_on_ns,max_on_ns,min_mV,command_rises,limit_entries,failed_phases,model,bench_bad_runs,bench
+layout,timing,205,5,15,0,561,914.999999999,395.0,640.000000001,41.1760931802,590,525,0 1 2,frequency,14,FA26 guarded limits failed: frequency
+layout,timing,205,0.625,18,0,566,911.249999999,404.375000001,637.500000001,41.0377940216,601,530,0 1 2,frequency,13,FA26 guarded limits failed: frequency
+layout,main,2977,5,7,1,648,1560.0,520.0,1515.0,5.63490669851,664,36,0,ripple,1,"FA26 guarded limits failed: TP122 rail, ripple"
+layout,main,2977,0.625,7,2,648,1558.125,525.625,1510.625,5.57570681303,663,35,0,ripple,1,"FA26 guarded limits failed: TP122 rail, ripple"
+layout,uvlo,1721,5,5,0,469,1940.0,1740.0,1745.0,18.1601404258,479,0,,pass,0,pass
+layout,uvlo,1721,0.625,5,0,467,1938.75,1738.75,1743.125,18.0388898008,477,0,,pass,0,pass
+trial2,timing,205,5,14,0,512,1045.0,465.0,775.000000001,45.2984847968,539,500,,pass,0,pass
+trial2,timing,205,0.625,15,1,522,1042.5,468.75,773.125000001,44.9095936678,554,509,,pass,0,pass

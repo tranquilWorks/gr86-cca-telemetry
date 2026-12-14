@@ -1,0 +1,51 @@
+{
+  "scope": "GR86 R2D B3-E5 power and layout review only. Unapproved. Original control commit IDs identify ancestry.",
+  "base3_source": "b23dde27fbca67c15f71b02d3dac8077167e73a5",
+  "review": "82f13d14156bea52717437f0b83bf643f3232a8c",
+  "pcb_sha256": "7a09fb8577e33a5e738c0f17c799dac3977ceaf713abf6213174594795d0f76e",
+  "prior_pcb_sha256": "28236809c9f142e57b8b316b7847a39f8786b41cc0c3bbbdc78776a1b928a266",
+  "native_xml_sha256": "759e57c204a16eaeabece7b7da8b38587f9046284ac19db6a3049a72a9a14b35",
+  "bom_sha256": "e09520ee1126fd04354eb145dcf502141c104850cbeff66dcba23bcafa31bdde",
+  "cpl_sha256": "b3d717087427d5ca9aad161f8ac1c7cbcefa6285821a8be2fdb8527e1f8a1ce8",
+  "ipc_sha256": "f1e20daa065295977bc3149c7799930e672006df4cd5a3b888dd91447a895769",
+  "films_sha256": {
+    "GR86_Rev1-B_Cu.gbl": "8f6bb9774985bb67082dee9a52e21cdaf037ef8fc73cf1ad40f07506fd2829ac",
+    "GR86_Rev1-B_Mask.gbs": "21ebb7222217367d3d906593f5f55fe9b12cc57a3262eda21d0c818f959ccbf2",
+    "GR86_Rev1-B_Paste.gbp": "6ede6c4f570067c297e7523588fcde9c7c566d43fb68f8fa6dddd3929aeef365",
+    "GR86_Rev1-B_Silkscreen.gbo": "9650999ecf3784adf85773fd1dad14e6108b3653d1d136328542186d71febc2b",
+    "GR86_Rev1-Edge_Cuts.gm1": "8485d8579ee7dc84089cf193a53c4ad07cecf9b3485ea567c2e8a0c000f9fa38",
+    "GR86_Rev1-F_Cu.gtl": "1a8d4fd9cbd6b6189e1df1c7850923ac2e60d326805ca5a3e17a6538896e9c73",
+    "GR86_Rev1-F_Mask.gts": "7ec5d62d225ef4001c442379d1c3e9b533ec3e5bc368e11b9a1012b84d76f8ee",
+    "GR86_Rev1-F_Paste.gtp": "b894cc680dd0e0ff41fff8146f7aff7b3949c6cd0a4374ecb326abd59f0764dd",
+    "GR86_Rev1-F_Silkscreen.gto": "f146b6a4682d4320b98611af162fb1c9bf735dd4746602ad3ab49a037df69cbd",
+    "GR86_Rev1-In1_Cu.g1": "2f1bb6470f1515d99207920f79766eb6cee94fc26967dcb908d0c9ae5f279015",
+    "GR86_Rev1-In2_Cu.g2": "26f527aa0ce41ba745c6838b5fabd8aa3a87251c0d5ca76073b891dfb859baf2",
+    "GR86_Rev1-NPTH.drl": "1e9ba36c1358116aef1b9213459996ba1de4746ae3e99fbd60f4ff996a069088",
+    "GR86_Rev1-PTH.drl": "5d112ca4e84125e1c558adf5f0df182e7fd7a9b7cc1017f9a235d278ecdf1404",
+    "GR86_Rev1-job.gbrjob": "8f3e542d0a51d835c2b5bfa5beda3718047f6a69fc6f3814cbb5d999563b30c8"
+  },
+  "positions": {
+    "top": 129,
+    "bottom": 191,
+    "owner_fit": [
+      "U401"
+    ]
+  },
+  "fw": {
+    "source_id": "3d02c0d7e162fd683819c2cadf481bf220e8fad26c536de4d2d98c94487bba36",
+    "pcb_profile": 6,
+    "harness_contract": 2,
+    "image_sha256": {
+      "cca_telemetry.ino.bin": "0132a162411eebb55b1eb49449f261c63b057dc201970b07d5a7a9a3d47e2631",
+      "cca_telemetry.ino.merged.bin": "20df26f19e4d6b4fbd3ec89ab3964e8452669fea297736992bb6f9fc3db87fa8",
+      "cca_telemetry.ino.partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "cca_telemetry.ino.bootloader.bin": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd"
+    },
+    "FQBN": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200",
+    "Arduino_CLI": "1.3.1",
+    "ESP32_Arduino": "3.3.6",
+    "NimBLE": "2.3.6"
+  },
+  "native_connectivity_and_electrical_values_match_prior": true,
+  "mark": "GR86 R2D B3-E5"
+}

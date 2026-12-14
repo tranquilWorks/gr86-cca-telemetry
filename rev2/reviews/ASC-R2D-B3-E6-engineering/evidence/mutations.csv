@@ -1,0 +1,11 @@
+station,event,start_ms,end_exclusive_ms,result,detail
+candidate,clean,0,0,accepted,
+candidate,early ESP enable,605,705,rejected,ESP_EN did not stay low through supervisor release
+candidate,reset high during forced 2.8V,105,408,rejected,Missing U202 assertion during sustained brownout
+candidate,post-release 1.9V with reset high,735,770,rejected,rail3v3_V invalid after release
+candidate,TP122 4.65V while PG high,735,770,rejected,tp122_V outside guarded band while PG high
+candidate,TP122 5.9V while PG high,735,770,rejected,tp122_V outside guarded band while PG high
+candidate,SD rail at 0V during declared header,705,1199,rejected,sd_power_V missing during mount or logging
+candidate,additional corrupt .GR1 family,0,0,rejected,Unexpected recording family inventory
+candidate,prior extra valid .GR1 family,0,0,rejected,Unexpected recording family inventory
+candidate,control late low 3.3V sample,1230,1240,rejected,rail3v3_V invalid after release

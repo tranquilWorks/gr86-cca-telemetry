@@ -1,0 +1,59 @@
+A05|Supplier|print.csv|Swept 80–130 µm foil on both faces. D1201 improves from 0.663 at 120 µm to 0.795 at 100 µm. Inspect print volume and thermal lands before choosing foil.
+A06|Supplier|process.csv|At a hypothetical 100 µm combined radial loss the smallest via ring is 50 µm and slot ring 160 µm. Require the actual process stack and section coupons.
+A07|Supplier|process.csv|All 1,578 mask and paste face checks have ≥100 µm nominal gap. A 100 µm loss exhausts one face in each screen. Require a positive residual with signed registration limits.
+A08|Partial|tight-courtyards.csv|The 109 directed records match E5. The minimum gap remains 0.03 mm. Confirm nozzle clearance and rework access with the assembler.
+A09|Supplier|footprints.csv|Flagged missing native models. Require mated STEP, retaining force, cable bend, cutouts and mounting interference checks.
+A10|Supplier|placements.csv|Issued the two-face placement register. Approve panel rails, real fiducials, process order and retention of underside parts.
+A11|Fixed|../qualification/displayed-values.csv|Checked native BOM fields and corrected the remaining nine stale voltage labels on the printed sheets. Verified all 266 independent drawing fields.
+A12|Supplier|budget.csv|Modeled cost ceilings for $100–150 selling prices including one lost unit per lot. Need exact landed quotes, yield, availability and channel costs on 137 MPNs.
+P04|Fixed|../service/tools/test_manifest.py|Complete family inventories on both sides of the event, card and trace binding and a pre-marker lead above two seconds. Added five adversarial tests. Physical durability remains in FA16.
+P05|Fixed|../Power.md|The redesigned 5 V stage passes all 13,632 issued cases. The guarded phase, solver and component screens pass. See P06 and P11 for physical correlation.
+P06|Partial|input.csv|Ran 120 nominal and stress combinations across two extra series resistances. Still need measured loss and simultaneous load feedback.
+P07|Partial|monitor.csv|Bounded local static thresholds across resistor and assumed bias, offset and output states. Scope local VIN, INA, OUTA, EN and return together to include lag and noise.
+P08|Bench|load.csv|Modeled fuse and diode dissipation across 36 operating points. Measure inrush, continuous heat and fuse clearing on the H2 loom.
+P09|Bench|connector-pins.csv|Raw exposure at F1.3 remains. Establish the upstream fuse and source impedance before pulse testing the connector and downstream clamps.
+P10|Partial|switch-clearance.csv|SW length is 13.988 mm. Its nearest same-face 5V_RIPPLE edge is 0.290 mm away. Check actual overshoot, loop emission and via heating.
+P11|Bench|dem.csv|The corrected zero-current rule and synchronous-slope update agree at 26.949 mV on main 3534 hot. Correlate FB, SW and branch currents across temperature.
+P12|Partial|branch-E6.csv|Widened reservoir paths. C131 and C136 positive path estimates fell to 16.565 and 20.141 mΩ. Measure the full AC path with both banks active.
+P13|Partial|distribution.csv|Estimated isolated U201 feed drop is 24.75 mV at 500 mA including R153. Measure far-end voltage under simultaneous radio and card bursts.
+P14|Partial|bleed.csv|Swept bleed, capacitance and possible backfeed. A sustained 0.5 mA into 1 kΩ prevents decay below 0.5 V. Test all switch sequences.
+P15|Partial|coupling.csv|Widened the gap to 3V3 from 0.152 to 0.406 mm over 10.619 mm. Drivers still share PG. Provide separate pickups and isolation for independent rail fault tests.
+P16|Bench|../First-article.md|Check powered USB, sensor and data combinations after key-off. Bound settled battery draw and rail decay.
+R01|Partial|Returns.pdf|Checked 597 selected segments against plotted adjacent GND. SD_CLK has 1.352 mm of front and 10.352 mm of inner centerline off the selected projection. Verify actual return paths.
+R02|Partial|transitions.csv|CAN2 SCK returns are 0.820 and 1.151 mm away. MISO worst is 1.45 mm. Check remaining high-distance transitions.
+R03|Fixed|../qualification/parallel-review.csv|Locked class coverage for all 278 nets, intentional pair handling, 104 aggregate parallel screens and 62 switch records with actions. Field performance and stack qualification remain separate.
+R04|Fixed|bends.csv|Removed all seven candidate square connector bends. Checked the full board again after plotting.
+R05|Fixed|Corners.pdf|Inspected the 39 short legs and junctions on nominal copper and compared 1 µm grid unions, drill continuity and USB delay. All 1,706 paths resolve. See A06 and R19 for supplier tolerances.
+R06|Partial|pair.csv|USB paths through the series resistors total 79.799 and 79.795 mm excluding the resistor bodies. Five transitions before the resistors remain. Require actual stack, TDR and eye.
+R07|Partial|Changes.pdf|Moved seven parts to the front. VBUS pickup fell from 130.454 to 5.498 mm. Buffered valid grew to 139.016 mm. Check bounce, dead-board injection, ESD and reset with traffic.
+R08|Partial|parallel.csv|SCK to INT longest segment is 14.987 mm at 0.290 mm. MOSI to INT narrowed to 0.283 mm. Measure both aggressors together.
+R09|Partial|parallel.csv|SD clock to DRDY gap increased to 0.435 mm. AIN0 still follows clock on In2. Check conversion noise during writes.
+R10|Partial|paths.csv|New socket feed reduced C803 to contact 4 from 21.36 to 7.711 mm and four changes to two. Move detect protection nearer pin 9.
+R11|Bench|../firmware-source/firmware/rev1/cca_telemetry/src/recording/recorder.cpp|Reviewed retry paths. Preserve closed data and verify seated-card recovery for transient failures separately from permanent media faults.
+R12|Bench|../forms/article.csv|Preserved DNP termination and bias configuration. Prove silent CAN operation through boot, flashing, reset and power loss.
+R13|Partial|paths.csv|Both CAN2 paths retain one transition each. D1001 branches are 4.392 and 3.292 mm. Confirm clamp response and 1.545 mm mismatch on GJP.
+R14|Bench|regions.csv|The 30 pF pair allows about 3 pF stray at CL18. Confirm startup, drive and frequency across temperature.
+R15|Bench|rise.csv|Calculated the 400 kHz capacitance budget. Measure both edges at the far ends and include fixture capacitance.
+R16|Partial|transitions.csv|Added a reset return. Scope EN, raw reset and straps with fixture attached and removed. Do not populate C203 by default.
+R17|Partial|regions.csv|Moved CAN1_STB outside the patch. In1 ground is 98.344 percent. USB, 3V3 and enable still cross In2. Compare acquisition and PPS with active traffic.
+R18|Bench|paths.csv|Resolve the RF stack, matching and cable loss using a calibrated launch before changing L406.
+R19|Supplier|footprints.csv|Preserved ESP overhang and U401 owner-only assembly. Verify enclosure RF clearance, separate install and cold acquisition.
+R20|Bench|capacitors.csv|C1301 and C1302 nearest barrels are 4.471 and 3.709 mm. Compare noise and bias before and after fastening and vibration.
+S01|Partial|Oil-entry.pdf|Moved D501 behind J701. Each contact now has a 3.215 mm clamp branch with no layer changes. Check discharge current, residual voltage on the separate front route and the other ports.
+S02|Bench|efuse.csv|Select leakage and surge limits together. Check adjacent inputs during one-port shorts and open returns.
+S03|Partial|capacitors.csv|Reduced C905 to U903.8 from 28.793 to 3.517 mm. Review C523 and C901 and measure ADC reference noise, channel settling and ground coupling.
+S04|Bench|analog.csv|Computed resistor-only gain extremes and 6.085 ms nominal settling to 0.1 percent. Measure leakage, filter and multiplexing error.
+S05|Partial|distribution.csv|Compared all four excitation paths. The longest drops 7.77 mV at 75 mA alone. Include shared load, differential return and loom in the final test.
+S06|Partial|delta.csv|Routed feedback to the C1406 land away from the load path. C1409 to U1401.8 fell from 29.078 to 11.845 mm. Verify biased capacitance, startup and loop response.
+S07|Partial|port.csv|All 384 distributed RC trials stayed within 4.923475–5.087244 V at J704 under assumed gains. Need measured source interaction and closed-loop response.
+S08|Partial|efuse-charge.csv|144 ramp sensitivities leave at least 5.79 mA to the 85 mA reference point. Verify OV reset below 5.034 V, thermal retry, shorts, backdrive and logged validity.
+S09|Partial|frequency-edges.csv|Rebalanced the reference with 169 kΩ at R1214. All 288 cases now cross, including 36 prior misses. Confirm actual Hachi drive, wiring, temperature and decode.
+S10|Bench|connector-pins.csv|Kept J705 DNP and default pulls intact. Exercise D401 and the seven status indicators under GNSS load before pruning the display option.
+D02|Partial|probes.csv|Indexed 40 test pads and 18 component contacts with nearest returns. Test physical access and correlation with short probe connections.
+D03|Fixed|../README.md|Published one E6 start page with revision, CAD, firmware, CAM, hashes, issue list and order hold. Prior packets remain archived.
+D04|Partial|../Engineering.md|Separated battery, local nodes, allowed interruption and logging recovery. Product restart time and data-gap limits await acceptance.
+D05|Partial|../qualification/Service.pdf|Checked 536 destinations, 411 page references, 266 auxiliary values and 369 locator entries. Added mating and wire views. Verify the physical mating part, print readability and LED orientation.
+D06|Supplier|../Manufacturing.md|Added RFQ and inspection requirements. Obtain signed process tolerances and agreed editions and class.
+D07|Bench|../Engineering.md|Outlined mounting, cold/hot, RF, vibration, power and data tests. Final severity depends on installation.
+D08|Partial|rebuild.json|Rebuilt profile 6 harness 2 from pinned source. All four images matched. Exercise real GPIO, sensor calibration and fixture interlocks.
+D09|Fixed|../evidence/faults.csv|Clean packet check rejected all ten injected faults and re-scored P02. The local regression is repeatable. Hosted CI deployment remains separate.

@@ -1,0 +1,28 @@
+{
+  "probe_ids": "model",
+  "scope": "simulation",
+  "serial": "none",
+  "trigger": "load",
+  "case": "E5 timing 205 hot",
+  "pcb_sha256": "7a09fb8577e33a5e738c0f17c799dac3977ceaf713abf6213174594795d0f76e",
+  "regulated_s": [
+    0.00713812,
+    0.00730743
+  ],
+  "settled_ccm_s": [
+    0.00713812,
+    0.00730743
+  ],
+  "rail_uncertainty_V": 0.0005,
+  "fb_uncertainty_V": 0.0005,
+  "current_uncertainty_A": 0.01,
+  "edge_uncertainty_s": 5e-10,
+  "sw_thresholds_V": [
+    3.0,
+    6.0
+  ],
+  "cycles": 93,
+  "dt_ns": 5,
+  "min_period_ns": 925.0000000005781,
+  "error": "FA26 guarded limits failed: frequency"
+}

@@ -1,0 +1,51 @@
+A05|Supplier|returns/transfers.csv|Measure deposit volumes at the 935 plotted openings. Supply the stencil recipe, void inspection and package-specific acceptance.
+A06|Supplier|returns/sections.csv|Return the compensated drill table, measured section walls, residual rings, slot process and insertion results for the 15 geometry groups.
+A07|Joint|returns/registration.csv|Supply the fabricator mask and hole registration limits and pogo cycle results. The nominal 1,578 face gaps do not include placement error.
+A08|Supplier|returns/tooling.csv|Check the 109 courtyard pairs with maximum bodies, actual tool envelope and pallet clearance. Confirm access for rework.
+A09|Joint|results/Service-insert.pdf|Supply enclosure and hardware tolerances and record the worst stack, connector retention, dry fit and vibration exposure.
+A10|Supplier|returns/transfers.csv|Return the approved panel, both reflow passes, warpage and first-off optical inspection including owner-fit exclusion.
+A12|Contract|Review.md|Provide dated component, assembly and landed quotes, actual yield, warranty target and chosen price. Price scenarios alone do not establish margin.
+D02|Board|returns/probe-plan.csv|94 paired measurement entries exported. Need actual simultaneous probe images, deskew, loading, calibrated uncertainty and repeated lead arrangements.
+D04|Contract|Voltage.md|Node diagram, state definitions, windows and example timing budgets supplied. The product owner still has to set maximum total lost time and restart time.
+D05|Drawing|results/Service-insert.pdf|Document review completed against the printed PDFs, schematic XML, footprint and service grids. Electrical continuity of the actual loom and assembled LED operation remain separate FA checks.
+D06|Supplier|returns/sections.csv|Supply signed stack and build sheets, section and impedance coupons, plating and width results, exceptions, lot trace and electrical test.
+D07|Lab|Review.md|Supply calibrated vehicle-environment, immunity, emissions, climatic, shock and vibration records during live recording and radio activity.
+D08|Board|results/host.log|The host suite passed. Exercise recovery, erased state, serial binding and calibration on the physical unit, then archive raw and decoded records.
+P06|Board|Voltage.md|Synchronize actual hold, startup and restart waveforms to model nodes. Preserve a separate held-out set and report residuals.
+P07|Board|returns/probe-plan.csv|U121 and U123 VIN and local returns are mapped. Measure hysteresis, common-mode offset, slew, threshold delay and leakage over environment.
+P08|Board|Voltage.md|Measure enclosed F101, D101 and switch heating with dwell and pulse load. Confirm fuse selectivity and wire protection using the final harness.
+P09|Lab|returns/probe-plan.csv|Supply qualified isolated transient stress records, residuals, clamp energy, component temperatures and post-stress operation.
+P10|Lab|results/return-review.csv|The field slices address local ground only. Compare the complete hot loop, near-field emissions, SW overshoot, ceramic effective capacitance and thermal path.
+P11|Board|Voltage.md|Capture calibrated FB, SW and winding current at low VIN and temperature extremes. Check every eligible CCM cycle with uncertainty.
+P12|Board|returns/probe-plan.csv|Measure both branches independently across the fitted resistors and record actual cold and hot impedance and precharge states.
+P13|Board|returns/probe-plan.csv|Record loaded rail loss and dynamic impedance to module, socket and analog loads during concurrent writes and radio bursts.
+P14|Board|Voltage.md|Test repeated ignition, partial charge, externally driven and off conditions with CT, PG, both rail sides and reservoir current.
+P15|Board|returns/probe-plan.csv|Observe each source separately while forcing each monitored rail low. Capture combined PG, actual enables and phantom supply current.
+P16|Board|Voltage.md|Measure residual current on every source and signal after discharge, across temperature and with external devices connected.
+R01|Board|results/return-review.csv|Mapped 1,535 tracks and solved 1,049 gap sections. Long gaps remain including CAN2_SCK. Rework or establish acceptable measured performance.
+R02|Board|results/field.csv|Transverse field solutions cannot verify the vertical transition. Confirm each launch, ground-barrel coupling and loaded edge response.
+R06|Joint|results/return-review.csv|Require actual stack dimensions and coupon plus board TDR, full-speed eye and traffic in both orientations. Single-conductor slices are insufficient.
+R07|Board|results/runs.csv|Measure the VBUS threshold, bounce, dead-board leakage and reset and SD behavior with the actual host and cable.
+R08|Board|results/return-review.csv|CAN2_SCK has a 14.01 mm interruption. Measure receiver edges, interrupts and readback during SD traffic before selecting damping.
+R09|Board|results/return-review.csv|Compare card-edge timing, conversion noise and retries at the full and fallback rates with the worst cards.
+R10|Board|returns/probe-plan.csv|Measure the socket supply relative to J801.6 and record actual chatter, discharge, backfeed, mount and restart behavior.
+R11|Board|results/host.log|Host file checks cannot demonstrate media behavior. Use expendable cards to verify interrupted writes, mount errors, failed syncs and preserved namespaces.
+R12|Board|results/host.log|Verify passive CAN1 on an isolated bus using an independent ACK node across reset, update, key-off and no power.
+R13|Board|results/firmware.log|The controller test passed at its mocked SPI boundary. Verify the actual GJP loom and termination, both-end captures and separation from CAN1.
+R14|Board|results/runs.csv|Measure buffered TP1001 without loading the crystal under slow ramps and temperature extremes. Supply vendor gain-margin evidence.
+R15|Board|results/return-review.csv|Capture far-end rise and fall through 30–70 percent, low level and setup during simultaneous conversion, FIFO and LED service.
+R16|Board|Voltage.md|Check raw reset and ESP EN separately at both temperatures and with the fixture present and absent. Include strap states.
+R17|Vehicle|results/runs.csv|Record matched sky trials with each antenna, USB traffic, BLE and storage. Compare PPS, acquisition and carrier-to-noise.
+R18|Lab|results/field.csv|Measure the installed antenna and cable with a bias-safe VNA fixture and compare open, short and sky trials.
+R19|Joint|Review.md|Supply mounted U401 joint inspection, module ripple, cold acquisition and installed BLE range.
+R20|Vehicle|results/host.log|Check zero bias, installed orientation and FIFO timestamps at the intended torque, vibration and harness loading.
+S01|Lab|returns/probe-plan.csv|Capture both polarities of the agreed connector discharge test at the protected load with the populated loom and concurrent logging.
+S02|Board|results/host.log|Measure pin stress and leakage in every power sequence and validate error flags and post-stress accuracy.
+S03|Board|returns/probe-plan.csv|Measure differential ADC reference and conversion settling, grounded noise and interference from the specified traffic combinations.
+S04|Board|results/host.log|Record as-found and calibrated residuals for each channel across the input range, humidity and temperature with traceable input standards.
+S05|Board|returns/probe-plan.csv|Compare TP505, the ADC reference, the four port returns and the specified remote sensor against a traceable pressure source.
+S06|Joint|returns/probe-plan.csv|Obtain exact bias, temperature, aging and parasitic curves. Verify local pin behavior through mode changes and load steps.
+S07|Lab|Review.md|Measure loop gain and steps across operating modes and temperature. Validate the actual control law and document departures from the phase and gain targets.
+S08|Board|returns/probe-plan.csv|Verify isolated RTN, trip, charge, hot plug, short, reverse drive, thermal retry and invalid-data propagation on all ports.
+S09|Board|results/pulses.csv|All 288 fitted RC cases drove the host edge queue. GJP decoding passed separately. Actual Hachi output, mapping and timeout still need the intended source.
+S10|Board|results/Service-insert.pdf|Confirm actual LED polarity, startup, expiry, visibility and parked draw, including display-disabled operation.

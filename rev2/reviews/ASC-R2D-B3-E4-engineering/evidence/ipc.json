@@ -1,0 +1,29 @@
+{
+  "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+  "layers": {
+    "1": 493,
+    "2": 460,
+    "3": 402,
+    "4": 518
+  },
+  "records": {
+    "317": 830,
+    "327": 1104,
+    "367": 21
+  },
+  "nets": 278,
+  "plated_barrels": 830,
+  "unprobed_conductive_groups": 0,
+  "unmatched": [],
+  "shorts": [],
+  "opens": {},
+  "test_sha256": "a52808d48e4396c8424f1dc7c79108163b77eb616912586a9c3602c24fa557e5",
+  "film_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "0f2a769f149c562b1049288152bf283d16a89ee7575884035f202ad93e2ab03d",
+    "GR86_Rev1-In1_Cu.g1": "783dedd72b0ed1c8d270deb293f747d19cb3170b370bceb5a4712e9c7c3d52f1",
+    "GR86_Rev1-In2_Cu.g2": "88e4859305812af4d4b9de2ab36c6f9b7cfa415ad116b5b30f6e1f118e276503",
+    "GR86_Rev1-B_Cu.gbl": "a462d5e6241386b8f33153cb7cac15f53fbebf3161a4664733c7f58750161840",
+    "GR86_Rev1-PTH.drl": "fa3b0cb047a6539296de601179652c06b4e369b5abee279523e4ba0090fd8cb2",
+    "GR86_Rev1-NPTH.drl": "73f780c7e626fc87f52173deb81af08a186276f60845f1121b5b9a99c9ddfd0c"
+  }
+}

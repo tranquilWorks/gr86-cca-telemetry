@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "power/all_windows.py", line 57, in <module>
+    assert total>0 and bool(failed)==bool(reasons),(suite,n,dt,bad,reasons)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('main', 2977, 5, {'FA26 guarded limits failed: TP122 rail'}, [])

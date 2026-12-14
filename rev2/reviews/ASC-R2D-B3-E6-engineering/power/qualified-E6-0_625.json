@@ -1,0 +1,27 @@
+{
+  "probe_ids": "model",
+  "scope": "simulation",
+  "serial": "none",
+  "trigger": "load",
+  "case": "E6 timing 205 hot",
+  "pcb_sha256": "a5a07af8eed671a70717b2f4721c3a69691d8131fd1b8423bd3559b525651daf",
+  "regulated_s": [
+    0.00587009875,
+    0.005905008125
+  ],
+  "settled_ccm_s": [
+    0.00587009875,
+    0.005905008125
+  ],
+  "rail_uncertainty_V": 0.0005,
+  "fb_uncertainty_V": 0.0005,
+  "current_uncertainty_A": 0.01,
+  "edge_uncertainty_s": 5e-10,
+  "sw_thresholds_V": [
+    3.0,
+    6.0
+  ],
+  "cycles": 14,
+  "dt_ns": 0.625,
+  "min_period_ns": 1358.7500000003874
+}

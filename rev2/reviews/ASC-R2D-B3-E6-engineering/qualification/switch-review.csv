@@ -1,0 +1,63 @@
+a,layer,b,nearby_layer,gap_mm,x,y,x2,y2,category,action
+3V3_BOOT,B.Cu,3V3_SW,B.Cu,0.25,32.825,14.175,32.825,14.425,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+3V3_BOOT,B.Cu,3V3_VCC_INTERNAL,B.Cu,0.25,31.45,13.775,31.45,13.525,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+3V3_BOOT,B.Cu,CORE_RAILS_GOOD,B.Cu,0.38219,29.86,14.77,29.535,14.971,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_BOOT,B.Cu,CORE_RAILS_GOOD,In2,0.38219,29.86,14.77,29.535,14.971,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_SW,B.Cu,+3V3,In2,0.0,29.99,16.776,29.99,16.776,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+3V3_SW,B.Cu,3V3_BOOT,B.Cu,0.25,31.45,14.425,31.45,14.175,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+3V3_SW,B.Cu,3V3_SOURCE,B.Cu,0.185,28.235,19.39,28.235,19.575,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+3V3_SW,B.Cu,CAN_RX_MCU,B.Cu,0.21801,26.805,13.89,26.596,13.829,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+3V3_SW,B.Cu,CORE_RAILS_GOOD,B.Cu,0.174,32.398,15.475,32.398,15.649,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_SW,B.Cu,CORE_RAILS_GOOD,B.Cu,0.22,28.235,13.89,28.455,13.89,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_SW,B.Cu,CORE_RAILS_GOOD,In2,0.174,32.398,15.475,32.398,15.649,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_SW,B.Cu,CORE_RAILS_GOOD,In2,0.46852,29.876,15.607,29.51,15.314,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+3V3_SW,B.Cu,GPS_SEARCH_BUFFER,B.Cu,0.16869,30.997,16.022,31.117,16.142,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+3V3_SW,B.Cu,GPS_SEARCH_BUFFER,In2,0.16869,30.997,16.022,31.117,16.142,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+3V3_SW,B.Cu,GPS_SEARCH_BUFFER,In2,0.23,28.235,19.109,28.465,19.109,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+3V3_SW,B.Cu,INPUT_SHDN,In2,0.0,27.538,19.39,27.538,19.39,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+3V3_SW,B.Cu,USB_VBUS_VALID,In2,0.0,28.235,19.329,28.235,19.329,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_BST,F.Cu,+3V3,F.Cu,0.37598,51.974,26.288,52.179,26.603,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_BST,F.Cu,+3V3,In1,0.37598,51.974,26.288,52.179,26.603,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_BST,F.Cu,5V_SW,F.Cu,0.34274,51.244,25.452,51.086,25.147,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+5V_BST,F.Cu,5V_SW,In1,0.34274,51.244,25.452,51.086,25.147,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+5V_BST,F.Cu,CORE_RAILS_GOOD,F.Cu,0.46185,51.259,26.306,51.069,26.727,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_BST,F.Cu,CORE_RAILS_GOOD,In1,0.46185,51.259,26.306,51.069,26.727,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,B.Cu,+3V3,In2,0.0,50.359,25.651,50.359,25.651,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,B.Cu,5V_VIN,In2,0.0,49.188,27.1,49.188,27.1,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,B.Cu,CORE_RAILS_GOOD,B.Cu,0.41902,50.15,27.1,50.446,27.396,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,B.Cu,CORE_RAILS_GOOD,In2,0.4972,50.15,27.001,50.647,27.001,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,B.Cu,ESP_EN,B.Cu,0.28719,51.135,24.643,51.314,24.419,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,+3V3,F.Cu,0.32126,52.29,27.476,52.317,27.155,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,F.Cu,+3V3,In1,0.32126,52.29,27.476,52.317,27.155,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,F.Cu,5V_BST,F.Cu,0.34274,51.086,25.147,51.244,25.452,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+5V_SW,F.Cu,5V_RIPPLE,F.Cu,0.29,53.24,31.405,52.95,31.405,INJECTION,R124 connects SW to ripple. Inspect parasitic feed around R124 and capture FB at load corners.
+5V_SW,F.Cu,5V_UV_RELEASE,F.Cu,0.5708,56.34,29.062,56.911,29.062,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,5V_UV_RELEASE,In1,0.5708,56.34,29.062,56.911,29.062,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,5V_VIN,F.Cu,0.31,56.34,27.423,56.65,27.423,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,F.Cu,5V_VIN,In1,0.31,56.34,27.423,56.65,27.423,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+5V_SW,F.Cu,CORE_RAILS_GOOD,F.Cu,0.52927,51.574,27.544,51.174,27.197,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,CORE_RAILS_GOOD,In1,0.52927,51.574,27.544,51.174,27.197,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,ESP_EN,F.Cu,0.345,49.8,24.245,49.8,23.9,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,ESP_EN,In1,0.345,49.8,24.245,49.8,23.9,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,ESP_GPIO0,F.Cu,0.37,54.1,31.73,54.1,32.1,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,F.Cu,ESP_GPIO0,In1,0.37,54.1,31.73,54.1,32.1,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+5V_SW,In1,5V_BST,F.Cu,0.34274,51.086,25.147,51.244,25.452,BOOT,Keep bootstrap loop compact. Measure undershoot and peak bootstrap voltage.
+5V_SW,In2,ESP_EN,B.Cu,0.28719,51.135,24.643,51.314,24.419,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+EXC_L1,F.Cu,+3V3,In1,0.0,51.737,66.125,51.737,66.125,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L1,F.Cu,+5V,F.Cu,0.375,47.042,67.125,47.042,66.75,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L1,F.Cu,CORE_RAILS_GOOD,F.Cu,0.47884,46.474,67.129,46.271,66.695,CONTROL,Prefer separation or grounded shielding. Check reset and input thresholds during switching.
+EXC_L1,F.Cu,I2C_SCL,F.Cu,0.395,52.371,67.105,52.371,67.5,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L1,F.Cu,I2C_SCL,In1,0.16959,52.72,67.105,52.84,67.225,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L1,F.Cu,I2C_SDA,In1,0.0,51.352,66.125,51.352,66.125,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L2,F.Cu,+3V3,F.Cu,0.58285,52.72,69.475,52.98,69.997,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,+3V3,In1,0.0,51.737,68.495,51.737,68.495,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,DISPLAY_FAULT_MCU_N,F.Cu,0.3255,52.72,68.495,52.939,68.255,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,DISPLAY_FAULT_MCU_N,In1,0.3255,52.72,68.495,52.939,68.255,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,I2C_SCL,F.Cu,0.395,52.371,68.495,52.371,68.1,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L2,F.Cu,I2C_SCL,In1,0.395,52.371,68.495,52.371,68.1,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L2,F.Cu,I2C_SDA,F.Cu,0.5904,52.061,69.475,52.061,70.065,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L2,F.Cu,I2C_SDA,In1,0.0,51.352,68.495,51.352,68.495,EDGE,"Move signal out of switch corridor if possible. Check timing, retries and noise at the receiver."
+EXC_L2,F.Cu,LED_CAN_K,F.Cu,0.38,50.656,69.475,50.656,69.855,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,LED_CAN_K,In1,0.38,50.656,69.475,50.656,69.855,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,SENSOR_REG,F.Cu,0.175,47.175,68.475,47.175,68.65,SW,Verify the bypass loop and coupled ripple at the adjacent node during release and full load.
+EXC_L2,F.Cu,unconnected-(U1401-FB2-Pad6),F.Cu,0.47884,46.474,68.471,46.271,68.905,NC,Retain pad isolation. Inspect solder and fringe coupling.

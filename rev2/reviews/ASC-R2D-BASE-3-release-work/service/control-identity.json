@@ -1,0 +1,42 @@
+{
+  "scope": "Layout review only. Unapproved. Original control commit IDs identify ancestry.",
+  "base3_source": "b23dde27fbca67c15f71b02d3dac8077167e73a5",
+  "review": "82f13d14156bea52717437f0b83bf643f3232a8c",
+  "pcb_sha256": "c0e5a642e8527b3f0056b8131650be6db397007b44517dee3f27afeeb771423f",
+  "prior_pcb_sha256": "0d8e5f676846cfb9301099ec459a6f382ae98212f143487818d11fd61c585e8d",
+  "native_xml_sha256": "e8b4ec1398b7a96a4bb68a2a9256e0fdcb7d2f750374bf51985e43ef8e5e3b20",
+  "bom_sha256": "84e538e5cb738ece1aadcb8a31b2153296524d7f8edbfd3fd01e0fa8f4f8724b",
+  "cpl_sha256": "9526aed04102636bba01d784af887525657b9954584c55f964c4266cc26404d5",
+  "ipc_sha256": "56d00fdf7ca8ee296e0b50b972e6fb76d49fd7b55f2507b1ea8cc645f5ac9a98",
+  "films_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "8c18c1fda4d036dc95ce412219ed073976304c6ef58f221eaa7f93a5825231d0",
+    "GR86_Rev1-In1_Cu.g1": "5a054700a539119f19b3c4cd445c4b4860dde3eb6ce62cc3725f2f44046703e8",
+    "GR86_Rev1-In2_Cu.g2": "d817de40d4fd1256e9efb56d72582dfe77c22d3a0461f88cd0113e9fae3ca8f2",
+    "GR86_Rev1-B_Cu.gbl": "90327a154f82938c827deb524fecf5b1db7ef1bb78726e20a20144ec76a2f346",
+    "GR86_Rev1-PTH.drl": "407d2f3d1a545389a84dd9d16c0873eb220366325f2e381a61108a7932170d21",
+    "GR86_Rev1-NPTH.drl": "e62e7a96807c75d37a099c519b2c5d5c68d74356e7baf243fa3d130251cce2b4"
+  },
+  "positions": {
+    "top": 130,
+    "bottom": 185,
+    "owner_fit": [
+      "U401"
+    ]
+  },
+  "fw": {
+    "source_id": "3d02c0d7e162fd683819c2cadf481bf220e8fad26c536de4d2d98c94487bba36",
+    "pcb_profile": 6,
+    "harness_contract": 2,
+    "image_sha256": {
+      "cca_telemetry.ino.bin": "0132a162411eebb55b1eb49449f261c63b057dc201970b07d5a7a9a3d47e2631",
+      "cca_telemetry.ino.merged.bin": "20df26f19e4d6b4fbd3ec89ab3964e8452669fea297736992bb6f9fc3db87fa8",
+      "cca_telemetry.ino.partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "cca_telemetry.ino.bootloader.bin": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd"
+    },
+    "FQBN": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,MSCOnBoot=default,DFUOnBoot=default,UploadMode=default,CPUFreq=160,FlashMode=qio,FlashSize=8M,PartitionScheme=default_8MB,DebugLevel=none,PSRAM=enabled,LoopCore=1,EventsCore=1,EraseFlash=none,UploadSpeed=115200",
+    "Arduino_CLI": "1.3.1",
+    "ESP32_Arduino": "3.3.6",
+    "NimBLE": "2.3.6"
+  },
+  "native_connectivity_and_electrical_values_match_prior": true
+}

@@ -1,0 +1,14 @@
+* Independent upstream monitor supply and sense from reverse-blocked input.
+* The current and leakage are development assumptions. The board control is unmodified.
+Rmon_input REV_BLOCKED_12V mon_supply 3.3k
+Cmon_input mon_supply 0 1n
+Bmon_tvs mon_supply 0 I={max((v(mon_supply)-40.5)/1.54,0)}
+Bmon_i mon_supply 0 I={20u*clip(v(mon_supply)/3.5,0,1)}
+Rmon_delay mon_supply mon_sense 1k
+Cmon_delay mon_sense 0 MON_CAP
+Smonitor mon_out 0 0 mon_sense mon_switch
+.model mon_switch SW(Ron=35 Roff=1e12 Vt=MON_CENTER Vh=MON_HYS)
+Rmonitor_pull mon_supply mon_out 1Meg
+Dmon_gate INPUT_SHDN mon_out mon_diode
+Dmon_enable EN mon_out mon_diode
+.model mon_diode D(Is=2n N=1.35 Rs=3 Cjo=6p)

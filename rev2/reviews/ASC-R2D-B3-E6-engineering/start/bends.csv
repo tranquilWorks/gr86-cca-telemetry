@@ -1,0 +1,40 @@
+net,layer,x_mm,y_mm,angle,context,kind,leg1_mm,leg2_mm,connector_near,arms,review
++3V3,In2,75.0,9.0,0.0,bend,acute,4.3,0.009,,2,overlap/tee
+AUX2_AMP,B.Cu,61.5,62.0,0.0,bend,acute,0.014,0.125,,2,overlap/tee
+I2C_SCL,In2,54.4,58.0,0.0,bend,acute,0.015,0.141,,2,overlap/tee
+PROTECTED_12V,B.Cu,38.0,29.75,17.72,bend,acute,1.308,0.011,,2,overlap/tee
+CAN_TX_MCU,In1,26.95,7.05,20.59,bend,acute,0.566,0.025,,2,overlap/tee
++3V3,B.Cu,75.2,18.4,45.0,bend,acute,0.424,0.025,,2,short leg
++3V3,In2,21.346,62.116,45.0,bend,acute,0.212,4.663,,2,short leg
+3V3_BUCK_ENABLE,In2,26.97,-5.894,45.0,bend,acute,0.072,0.013,,2,overlap/tee
+3V3_BUCK_ENABLE,In2,26.985,-5.885,45.0,bend,acute,0.005,1.958,,2,overlap/tee
+3V3_SOURCE,B.Cu,35.45,23.9,45.0,bend,acute,0.05,0.141,,2,short leg
+AUX1_AMP,In2,67.798,43.117,45.0,bend,acute,0.042,10.248,,2,overlap/tee
+DISPLAY_ILIM,F.Cu,32.6,67.0,45.0,bend,acute,0.025,3.111,,2,short leg
+DISPLAY_LIMITED,F.Cu,28.775,52.1,45.0,bend,acute,0.672,0.525,,2,short leg
+DISPLAY_TX,In2,24.93,47.14,45.0,bend,acute,0.0,13.605,,3,overlap/tee
+CAN_TX_MCU,B.Cu,26.8,7.2,56.71,bend,acute,0.222,0.026,,2,overlap/tee
+ESP_EN,B.Cu,70.3,3.6,60.93,bend,acute,1.273,0.048,,2,short leg
+3V3_VSEL_ADJ,F.Cu,33.99,13.105,71.57,bend,acute,0.071,0.101,,2,short leg
+3V3_VSEL_ADJ,F.Cu,33.9,13.15,71.57,bend,acute,0.071,0.101,,2,short leg
+CAN_RX_MCU,B.Cu,82.7,15.5,83.44,bend,acute,0.045,2.263,,2,overlap/tee
++3V3,B.Cu,75.0,9.0,90.0,bend,square,0.1,0.009,,2,overlap/tee
++5V,F.Cu,34.795,17.836,90.0,bend,square,0.146,0.55,,2,short leg
+3V3_VIN,B.Cu,38.8,13.325,90.0,bend,square,0.938,0.125,,2,short leg
+5V_VIN,F.Cu,37.3,17.0,90.0,bend,square,0.99,0.141,,2,short leg
+DISPLAY_EN,F.Cu,36.872,58.675,90.0,bend,square,0.062,1.122,,2,short leg
+ETH_FREQ_MCU,F.Cu,85.495,30.748,90.0,bend,square,0.071,1.002,,2,short leg
+GND,B.Cu,38.8,14.625,90.0,bend,square,0.938,0.125,,2,short leg
+GND,B.Cu,58.525,59.639,90.0,bend,square,0.0,1.256,,3,overlap/tee
+GND,B.Cu,85.7,18.4,90.0,bend,square,1.6,0.02,,2,short leg
+GPS_TX_RAW,F.Cu,48.495,19.969,90.0,bend,square,0.0,2.951,,3,overlap/tee
+I2C_SCL,B.Cu,69.303,50.947,90.0,bend,square,0.858,0.039,,2,short leg
+IMU_INT_MCU,F.Cu,73.18,44.08,90.0,bend,square,3.564,0.001,,2,overlap/tee
+IMU_INT_MCU,B.Cu,78.261,39.8,90.0,bend,square,0.027,0.228,,2,overlap/tee
+INPUT_UV,B.Cu,32.403,27.845,90.0,bend,square,0.517,0.687,,4,overlap/tee
+OIL_DVDT,B.Cu,23.177,27.836,90.0,bend,square,0.0,0.416,,3,overlap/tee
+PROTECTED_12V,B.Cu,36.358,30.726,90.0,bend,square,1.146,0.004,,2,short leg
+SD_3V3,B.Cu,80.735,66.605,90.0,bend,square,0.033,1.358,,2,short leg
+SD_CMD,In2,78.388,34.272,90.0,bend,square,1.084,0.004,,2,short leg
+SD_DAT0,F.Cu,78.212,69.14,90.0,bend,square,0.39,0.013,,4,overlap/tee
+USB_DM,F.Cu,20.1,-3.025,90.0,bend,square,1.1,0.025,,2,short leg

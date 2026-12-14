@@ -1,0 +1,105 @@
+a,b,layer,gap_mm,segment_mm,summed_mm,x1,y1,x2,y2,measured_on,category,action
++3V3,+5V,In2,0.327,5.116,7.277,70.423,39.134,70.423,44.25,+3V3,OTHER,Review shared impedance and receiver noise during simultaneous operation.
++3V3,+5V,In2,0.356,2.161,7.277,68.894,37.605,70.423,39.134,+3V3,OTHER,Review shared impedance and receiver noise during simultaneous operation.
++3V3,CAN2_CS_N,B.Cu,0.426,5.014,5.014,55.896,53.829,52.351,57.374,+3V3,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
++3V3,CAN2_STB,B.Cu,0.335,9.111,9.111,21.646,62.266,30.758,62.266,+3V3,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
++3V3,CORE_RAILS_GOOD,B.Cu,0.406,10.619,13.94,7.021,30.611,7.021,19.992,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,CORE_RAILS_GOOD,B.Cu,0.316,2.652,13.94,17.062,37.387,15.186,35.511,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,CORE_RAILS_GOOD,B.Cu,0.515,0.669,13.94,17.675,38.0,17.202,37.527,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,CORE_RAILS_GOOD,F.Cu,0.225,3.916,5.274,21.775,12.7,17.859,12.7,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,CORE_RAILS_GOOD,F.Cu,0.302,1.358,5.274,17.783,12.7,16.425,12.7,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,ESP_GPIO0,B.Cu,0.418,9.151,9.913,75.225,9.234,75.225,18.385,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,ESP_GPIO0,B.Cu,0.184,0.762,9.913,74.991,9.0,74.991,8.238,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,I2C_SDA,In1,0.236,5.128,5.128,51.812,68.963,51.812,63.835,+3V3,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
++3V3,SD_3V3,F.Cu,0.182,4.974,7.189,72.685,63.228,76.203,59.71,+3V3,OTHER,Review shared impedance and receiver noise during simultaneous operation.
++3V3,SD_3V3,F.Cu,0.482,1.371,7.189,72.273,65.01,72.273,63.639,+3V3,OTHER,Review shared impedance and receiver noise during simultaneous operation.
++3V3,SD_3V3,F.Cu,0.528,0.844,7.189,76.661,59.252,77.505,59.252,+3V3,OTHER,Review shared impedance and receiver noise during simultaneous operation.
++3V3,SUP_RESET_DELAY,B.Cu,0.425,2.55,6.574,75.6,12.45,75.6,15.0,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,SUP_RESET_DELAY,B.Cu,0.6,2.55,6.574,75.225,12.45,75.225,15.0,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,SUP_RESET_DELAY,B.Cu,0.425,1.05,6.574,75.6,12.45,75.6,13.5,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++3V3,SUP_RESET_DELAY,B.Cu,0.423,0.424,6.574,75.864,7.364,76.164,7.064,+3V3,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
++5V,CAN1_STB,F.Cu,0.516,3.969,5.019,36.237,1.6,39.044,-1.206,+5V,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
++5V,CAN1_STB,F.Cu,0.6,1.05,5.019,39.55,-1.5,40.6,-1.5,+5V,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
++5V,SD_CLK,In2,0.213,5.5,5.5,71.25,38.75,71.25,44.25,+5V,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+3V3_ENABLE,3V3_ISO_SNS,In2,0.416,7.778,7.778,39.3,1.0,44.8,6.5,3V3_ENABLE,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+3V3_ISO_ENABLE,3V3_ISO_SNS,In2,0.592,13.188,17.488,33.425,-6.725,42.75,2.6,3V3_ISO_ENABLE,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+3V3_ISO_ENABLE,3V3_ISO_SNS,In2,0.425,4.3,17.488,28.6,-6.8,32.9,-6.8,3V3_ISO_ENABLE,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+3V3_VIN,INPUT_SHDN,In2,0.336,3.96,7.06,21.25,11.05,18.45,8.25,3V3_VIN,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+3V3_VIN,INPUT_SHDN,In2,0.375,3.1,7.06,23.8,16.7,23.8,13.6,3V3_VIN,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+ADC_DRDY_N,SD_CLK,F.Cu,0.435,6.213,7.559,80.749,55.926,76.355,51.533,SD_CLK,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ADC_DRDY_N,SD_CLK,F.Cu,0.352,1.346,7.559,76.355,51.533,76.355,50.187,SD_CLK,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ADC_EXC_REFP,CORE_GOOD_MCU,F.Cu,0.433,5.404,5.851,76.996,37.364,73.175,41.185,CORE_GOOD_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ADC_EXC_REFP,CORE_GOOD_MCU,F.Cu,0.419,0.447,5.851,76.996,37.364,76.68,37.68,CORE_GOOD_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ADC_OIL_AIN0,SD_CLK,In2,0.362,6.85,6.85,71.813,44.038,71.813,37.188,SD_CLK,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ADC_READY_MCU,ETH_FREQ_MCU,In2,0.538,7.602,7.602,78.5,44.2,78.5,51.802,ADC_READY_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,IMU_INT_MCU,In2,0.55,8.358,8.358,56.957,59.13,62.867,53.22,AUX1_AMP,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.152,1.92,10.175,67.216,50.87,67.216,52.79,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.152,1.92,10.175,67.216,47.03,67.216,48.95,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.152,1.92,10.175,67.216,48.95,67.216,50.87,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.202,1.92,10.175,67.216,43.19,67.216,45.11,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.152,1.92,10.175,67.216,45.11,67.216,47.03,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_AMP,OIL_5V,In2,0.152,0.575,10.175,67.216,52.79,67.216,53.365,OIL_5V,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_FB,LED_OIL_K,B.Cu,0.435,2.678,5.202,58.525,63.435,55.847,63.435,AUX1_FB,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_FB,LED_OIL_K,B.Cu,0.435,1.332,5.202,59.857,63.435,58.525,63.435,AUX1_FB,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX1_FB,LED_OIL_K,B.Cu,0.604,1.192,5.202,61.269,64.344,60.426,63.501,AUX1_FB,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX3_AMP,SD_CMD,In2,0.378,6.158,9.744,80.978,55.158,80.978,49.0,SD_CMD,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+AUX3_AMP,SD_CMD,In2,0.575,3.586,9.744,82.444,61.455,82.444,57.868,SD_CMD,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN1_STB,GPS_3V3,F.Cu,0.242,3.17,6.114,43.66,19.7,41.418,17.459,GPS_3V3,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,GPS_3V3,F.Cu,0.24,2.944,6.114,41.418,17.459,41.418,14.515,GPS_3V3,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,GPS_TX_RAW,F.Cu,0.283,2.562,6.6,48.106,19.969,45.544,19.969,GPS_TX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,GPS_TX_RAW,F.Cu,0.416,2.444,6.6,50.27,21.744,48.542,20.016,GPS_TX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,GPS_TX_RAW,F.Cu,0.606,1.594,6.6,41.784,17.276,41.784,15.681,GPS_TX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,STATUS_LED,F.Cu,0.541,4.213,6.226,47.999,20.452,43.786,20.452,CAN1_STB,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN1_STB,STATUS_LED,F.Cu,0.407,2.013,6.226,49.834,22.18,48.411,20.757,CAN1_STB,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_H,CAN2_L,F.Cu,0.3,4.925,5.95,13.95,61.85,18.875,61.85,CAN2_H,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+CAN2_H,CAN2_L,F.Cu,0.578,1.025,5.95,18.925,61.9,19.65,62.625,CAN2_H,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+CAN2_INT_MCU,CAN2_MOSI,In2,0.283,16.411,23.923,65.485,23.789,53.881,35.394,CAN2_MOSI,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_INT_MCU,CAN2_MOSI,In2,0.521,6.462,23.923,41.146,45.288,41.146,51.75,CAN2_MOSI,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_INT_MCU,CAN2_MOSI,In2,0.521,1.05,23.923,41.146,51.75,41.146,52.8,CAN2_MOSI,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_INT_MCU,CAN2_SCK,In2,0.29,14.987,22.002,54.047,36.604,64.644,26.007,CAN2_SCK,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_INT_MCU,CAN2_SCK,In2,0.262,6.487,22.002,49.439,41.212,54.026,36.624,CAN2_SCK,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_INT_MCU,CAN2_SCK,In2,0.4,0.528,22.002,49.439,41.739,49.439,41.212,CAN2_SCK,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+CAN2_MISO,PORT_FAULT_N,In2,0.557,7.637,7.637,57.6,39.0,52.2,44.4,PORT_FAULT_N,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+CAN_RX_MCU,OIL_5V,F.Cu,0.216,1.827,10.962,59.168,40.7,57.341,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN_RX_MCU,OIL_5V,F.Cu,0.216,1.827,10.962,60.995,40.7,59.168,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN_RX_MCU,OIL_5V,F.Cu,0.236,1.827,10.962,55.515,40.7,53.688,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN_RX_MCU,OIL_5V,F.Cu,0.216,1.827,10.962,57.341,40.7,55.515,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN_RX_MCU,OIL_5V,F.Cu,0.216,1.827,10.962,64.648,40.7,62.822,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CAN_RX_MCU,OIL_5V,F.Cu,0.216,1.827,10.962,62.822,40.7,60.995,40.7,CAN_RX_MCU,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CORE_RAILS_GOOD,OIL_OVP,B.Cu,0.162,3.552,5.902,13.166,25.175,10.654,27.686,OIL_OVP,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+CORE_RAILS_GOOD,OIL_OVP,B.Cu,0.18,2.35,5.902,10.654,27.686,10.654,30.036,OIL_OVP,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+DISPLAY_CTRL_VIN,DISPLAY_GATE,In2,0.252,7.196,7.196,-13.929,45.377,-19.017,40.289,DISPLAY_CTRL_VIN,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+DISPLAY_DE,DISPLAY_RX,In2,0.591,4.774,9.222,65.035,35.243,61.659,38.619,DISPLAY_DE,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+DISPLAY_DE,DISPLAY_RX,In2,0.471,4.448,9.222,61.574,38.704,58.429,41.849,DISPLAY_DE,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+DISPLAY_DE,I2C_SCL,In2,0.441,9.279,9.279,54.5,47.9,54.5,57.179,I2C_SCL,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+DISPLAY_LINE_GOOD,GND,In2,0.346,6.761,6.761,-8.748,41.559,-1.987,41.559,GND,RETURN,Inspect continuity and common impedance at each transition.
+DISPLAY_SHDN,DISPLAY_UV,B.Cu,0.281,2.281,5.018,30.787,68.013,32.4,66.4,DISPLAY_UV,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+DISPLAY_SHDN,DISPLAY_UV,B.Cu,0.563,1.689,5.018,32.8,66.4,33.994,65.206,DISPLAY_UV,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+DISPLAY_SHDN,DISPLAY_UV,B.Cu,0.327,1.048,5.018,29.4,68.2,30.448,68.2,DISPLAY_UV,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+ESP_EN,UART0_RX,B.Cu,0.162,6.773,8.124,77.949,3.587,71.176,3.587,ESP_EN,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+ESP_EN,UART0_RX,B.Cu,0.362,1.351,8.124,82.544,8.062,83.499,9.018,ESP_EN,CONTROL,"Verify PG, strap, reset and shutdown margins with the adjacent line active."
+GPS_FIX_RAW,GPS_RX_MODULE,F.Cu,0.55,5.916,8.066,54.675,18.85,48.759,18.85,GPS_FIX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+GPS_FIX_RAW,GPS_RX_MODULE,F.Cu,0.437,2.15,8.066,48.759,18.85,47.238,17.33,GPS_FIX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+GPS_SEARCH_BUFFER,GPS_TX_RAW,F.Cu,0.162,6.234,7.183,51.557,22.238,57.792,22.238,GPS_SEARCH_BUFFER,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+GPS_SEARCH_BUFFER,GPS_TX_RAW,F.Cu,0.362,0.949,7.183,50.851,21.532,51.522,22.202,GPS_SEARCH_BUFFER,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+GPS_TX_RAW,STATUS_LED,F.Cu,0.258,9.772,9.772,60.897,22.599,51.125,22.599,GPS_TX_RAW,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+IMU_INT_MCU,SD_CMD,In2,0.192,6.02,6.02,78.385,34.27,78.385,28.25,SD_CMD,EDGE,"Check simultaneous edges, readback and false interrupts at the receiver."
+INPUT_SHDN,USB_VBUS_VALID,In2,0.379,7.58,11.553,25.762,17.759,31.129,23.112,INPUT_SHDN,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+INPUT_SHDN,USB_VBUS_VALID,In2,0.49,2.135,11.553,31.209,23.192,32.72,24.7,INPUT_SHDN,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+INPUT_SHDN,USB_VBUS_VALID,In2,0.445,1.838,11.553,23.4,10.6,24.7,11.9,INPUT_SHDN,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+LED_BLE_K,LED_FIX_K,In2,0.434,7.44,7.44,60.364,72.014,52.925,72.014,LED_FIX_K,OTHER,Review shared impedance and receiver noise during simultaneous operation.
+OIL_DVDT,PORT_FAULT_N,F.Cu,0.162,4.92,5.269,23.023,29.116,23.023,34.036,OIL_DVDT,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+OIL_DVDT,PORT_FAULT_N,F.Cu,0.523,0.349,5.269,23.023,28.406,23.023,28.755,OIL_DVDT,ANALOG,Separate analog nodes first. Compare quiet and active conversion or threshold noise.
+USB_DM,USB_DP,B.Cu,0.2,11.379,19.992,44.213,-8.167,32.834,-8.167,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,B.Cu,0.19,4.88,19.992,32.255,-8.546,27.377,-8.409,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,B.Cu,0.182,2.741,19.992,27.079,-8.266,25.219,-6.253,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,B.Cu,0.42,0.63,19.992,19.3,-2.695,19.3,-3.325,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,B.Cu,0.2,0.362,19.992,32.834,-8.167,32.578,-8.423,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.296,2.856,7.05,68.98,8.765,66.96,6.745,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.218,2.404,7.05,66.64,4.58,64.94,2.88,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.233,0.577,7.05,66.242,5.788,66.65,5.38,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.545,0.45,7.05,19.84,-3.555,19.84,-4.005,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.52,0.425,7.05,19.2,-3.725,19.625,-3.725,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,F.Cu,0.388,0.338,7.05,64.82,2.76,64.581,2.521,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,In2,0.2,13.928,21.744,55.647,2.368,45.799,-7.48,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.
+USB_DM,USB_DP,In2,0.2,7.816,21.744,63.463,2.368,55.647,2.368,USB_DP,PAIR,Preserve pair spacing and matched transitions. Validate impedance and skew independently.

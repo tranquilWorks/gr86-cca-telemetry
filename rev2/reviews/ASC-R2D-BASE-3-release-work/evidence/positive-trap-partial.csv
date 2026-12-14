@@ -1,0 +1,13 @@
+profile,model,corner,load_A,loop_ohm,max_step_us,initial_regulation,off_at_bottom,edges_into_dip,edges_on_return,shelf_last30ms,final_regulation,single_stop_and_start
+direct,positive,stress,0.99,0.25,5,True,True,1,1,NA,True,True
+direct,positive,low,0.99,0.25,5,True,True,1,1,NA,True,True
+direct,positive,high,0.99,0.25,5,True,True,1,1,NA,True,True
+direct,positive,R135+1,0.99,0.25,5,True,True,1,1,NA,True,True
+slow,positive,stress,0.99,0.25,5,True,True,1,1,NA,True,True
+slow,positive,low,0.99,0.25,5,True,True,1,1,NA,True,True
+slow,positive,high,0.99,0.25,5,True,True,1,1,NA,True,True
+slow,positive,R135+1,0.99,0.25,5,True,True,1,1,NA,True,True
+shelf8,positive,stress,0.99,0.25,5,True,True,1,1,off,True,True
+shelf8,positive,low,0.99,0.25,5,True,True,1,1,off,True,True
+shelf8,positive,high,0.99,0.25,5,True,True,1,1,off,True,True
+shelf8,positive,R135+1,0.99,0.25,5,True,True,1,1,off,True,True

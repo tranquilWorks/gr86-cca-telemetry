@@ -1,0 +1,23 @@
+Power screens (G = ngspice gear, trap separately marked in CSV)
+divider 262 passed 213 unsolved 0
+positive 262 passed 253 unsolved 4
+gate 112 passed 111 unsolved 1
+refine 127 passed 127 unsolved 0
+scaled 88 passed 86 unsolved 2
+check-scaled 146 passed 146 unsolved 0
+recovery 24 passed 24 unsolved 0
+recovery-positive 24 passed 24 unsolved 0
+recovery-gate 24 passed 24 unsolved 0
+recovery-scaled 24 passed 24 unsolved 0
+full-layout 13632 expected pass, 224 failed {'frequency': 64, 'ripple': 160} , 32 negative controls rejected
+full1 13632 expected pass, 97 failed {'rail': 21, 'ripple': 76} , 32 negative controls rejected
+full2 13632 expected pass, 36 failed {'ripple': 12, 'rail': 24} , 32 negative controls rejected
+full-common 13632 expected pass, 335 failed {'frequency': 64, 'rail': 111, 'rail ripple': 160} , 32 negative controls rejected
+min_V 4.90052164644 uvlo 736 hot
+max_V 5.09431323853 uvlo 2008 fast
+pre_min_V 4.86862874472 main 2989 hot
+pre_max_V 5.06830406643 timing 239 hot
+ripple_mV 5.6348137269 main 4109 hot
+short_ns 914.999999999 timing 141 hot
+full-challenge 13632 expected pass, 11 failed {'rail': 11} , 32 negative controls rejected
+HOLD. Software checks completed. Engineering or supplier evidence is still required.

@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "required": 13632,
+  "passed": 8898,
+  "failed": 4734,
+  "rejected_controls": 32,
+  "breakdown": {
+    "ripple": 4284,
+    "frequency": 72,
+    "inadequate pre-load sampling": 201,
+    "rail + ripple": 145,
+    "rail": 32
+  },
+  "guarded_low_V": 4.891261438,
+  "guarded_high_V": 5.09783892,
+  "minimum_ripple_mV": 5.62366152762,
+  "minimum_period_ns": 925.0,
+  "solver_sha256": "5677d83b3a55276fff853d817dd7f7ce3620233f12372f63fc9fa8013ca26cd7",
+  "table_sha256": "f9d29f65abdeb40c2537bdcabdfda2c78869da97eb7ba8718330ae7a8395d461"
+}

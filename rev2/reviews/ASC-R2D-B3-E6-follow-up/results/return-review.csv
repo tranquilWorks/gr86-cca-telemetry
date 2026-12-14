@@ -1,0 +1,1050 @@
+section,net,layer,x_mm,y_down_mm,length_mm,deeper_plane,classification,C_ratio,grid_factor,proposed_action
+0,CAN2_SCK,In2,59.0389805,31.6118195,14.0134669,deeper reference,Plane interruption,0.5067438969,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+1,3V3_ENABLE,In2,59.9568463,32.4431537,12.7771388,deeper reference,Plane interruption,0.711514767,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+2,GPS_PPS_BUFFER,B.Cu,72.4305119,13.3270881,9.740823,deeper reference,Plane interruption,0.8711519677,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+3,UART0_TX,B.Cu,83.2898,15.8598116,9.3874608,deeper reference,Plane interruption,0.7452785626,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+4,IMU_INT_MCU,In2,83.3094,13.247555,9.3311,deeper reference,Plane interruption,0.8877208022,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+5,CAN2_INT_MCU,In2,56.4745985,33.4832015,9.1973627,deeper reference,Plane interruption,0.5388267956,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+6,IMU_INT_MCU,In2,78.7768,28.6049007,8.7048115,deeper reference,Plane interruption,0.7531385569,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+7,CAN2_MOSI,In2,54.1796534,35.0944466,8.4585068,deeper reference,Plane interruption,0.689453524,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+8,SD_CMD,In2,80.9782,51.6865596,7.3486039,deeper reference,Plane interruption,0.7181150547,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+9,DISPLAY_DE,In2,66.9458273,33.8755727,7.3180623,deeper reference,Plane interruption,0.6944059448,2,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+10,CAN1_STB,In2,67.7360563,17.9439437,7.0710678,deeper reference,Plane interruption,0.8905044421,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+11,CAN_TX_MCU,In1,42.8201143,21.1201143,6.8503091,open on both,Plane interruption,0.702933457,1,Prioritize new corridor with continuous adjacent ground before retuning length
+12,3V3_ENABLE,In2,77.0526513,7.6526513,6.6475108,deeper reference,Plane interruption,0.8507475583,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+13,CAN2_MOSI,In2,51.7631307,35.3935,6.3923602,deeper reference,Plane interruption,0.8233776353,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+14,SD_CD_N,In2,86.325,32.4246875,6.381,deeper reference,Plane interruption,0.8233234551,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+15,USB_VBUS_VALID,In2,26.369525,17.569525,5.9262609,deeper reference,Plane interruption,0.7341138186,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+16,SD_CLK,In2,71.8126,45.5330661,5.535261,deeper reference,Plane interruption,0.8230268491,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+17,CAN2_MISO,In2,68.9760431,28.6950569,5.394537,deeper reference,Plane interruption,0.822930018,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+18,CAN2_INT_MCU,In2,52.3053486,37.6924514,5.2495607,deeper reference,Plane interruption,0.6919150145,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+19,5V_UV_RELEASE,In2,49.5604172,33.4243593,5.2449734,deeper reference,Plane interruption,0.6529115554,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+20,DISPLAY_LINE_GOOD,In2,-8.2485235,42.0549,5.0842,deeper reference,Plane interruption,0.8518112656,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+21,USB_VBUS_VALID,In2,26.16,17.0263673,4.88,deeper reference,Plane interruption,0.7154847122,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+22,UART0_TX,B.Cu,83.118095,12.926795,4.85655,deeper reference,Plane interruption,0.9162235474,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+23,3V3_ENABLE,In2,68.865,28.0,4.7,deeper reference,Plane interruption,0.8498834546,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+24,SD_CD_N,In2,87.8402,37.482497,4.6098876,deeper reference,Plane interruption,0.6515847131,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+25,IMU_INT_MCU,In2,80.24166,9.71326,4.5667784,open on both,Plane interruption,0.952578528,1,Prioritize new corridor with continuous adjacent ground before retuning length
+26,CAN2_MOSI,In2,41.1456,50.6341946,4.5595,deeper reference,Plane interruption,0.8212730954,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+27,USB_VBUS_VALID,B.Cu,66.2640997,5.0159003,4.211989,deeper reference,Plane interruption,0.8497229298,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+28,USB_VBUS_VALID,In2,63.44,10.1298855,4.11,deeper reference,Plane interruption,0.8518503853,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+29,CAN1_STB,F.Cu,43.48765,20.15365,3.9711117,open on both,Plane interruption,0.4766793589,1,Prioritize new corridor with continuous adjacent ground before retuning length
+30,3V3_ENABLE,In2,73.4093369,3.7,3.8132627,deeper reference,Plane interruption,0.8590303396,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+31,DISPLAY_RX,F.Cu,55.3171302,44.0468698,3.7835613,deeper reference,Plane interruption,0.8504702824,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+32,DISPLAY_FLT_N,In2,32.08445,65.16445,3.774536,open on both,Plane interruption,0.6885628686,1,Prioritize new corridor with continuous adjacent ground before retuning length
+33,I2C_SCL,In1,54.4105,60.622628,3.7168,deeper reference,Plane interruption,0.8511151373,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+34,CAN2_STB,B.Cu,28.967586,62.951,3.711,open on both,Plane interruption,0.3647880206,1,Prioritize new corridor with continuous adjacent ground before retuning length
+35,CAN2_TXD,B.Cu,28.522266,64.1009,3.711,open on both,Plane interruption,0.347846907,1,Prioritize new corridor with continuous adjacent ground before retuning length
+36,I2C_SDA,In2,73.775,44.2951532,3.6923,deeper reference,Plane interruption,0.6774879927,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+37,USB_VBUS_VALID,In2,38.1097561,28.8,3.6805,deeper reference,Plane interruption,0.7142473116,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+38,3V3_ENABLE,In2,46.825,0.0823032,3.6460631,open on both,Plane interruption,0.739817726,1,Prioritize new corridor with continuous adjacent ground before retuning length
+39,DISPLAY_DE,In2,57.8276989,42.4501011,3.5673877,deeper reference,Plane interruption,0.823418264,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+40,CAN2_MISO,In2,64.50162,33.16948,3.4341369,deeper reference,Plane interruption,0.8231921901,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+41,GPS_SEARCH_BUFFER,B.Cu,50.3326114,21.5316,3.2597,deeper reference,Plane interruption,0.8183358188,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+42,CAN2_MISO,In2,44.2677629,53.4998371,3.2456155,deeper reference,Plane interruption,0.8233783325,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+43,3V3_ENABLE,B.Cu,46.6,0.73,3.2,deeper reference,Plane interruption,0.9586901783,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+44,IMU_INT_MCU,B.Cu,77.3444286,40.7555714,3.1395541,deeper reference,Plane interruption,0.5020438122,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+45,CAN2_MOSI,In2,46.7301,37.4421981,3.1039035,deeper reference,Plane interruption,0.8223984083,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+46,CAN2_MISO,In2,58.2810701,39.3900299,3.0972474,open on both,Plane interruption,0.6959575374,1,Prioritize new corridor with continuous adjacent ground before retuning length
+47,I2C_SDA,In2,73.5131,32.5344062,3.0710117,deeper reference,Plane interruption,0.8233811454,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+48,I2C_SCL,In2,62.5426493,33.15735,3.0653078,deeper reference,Plane interruption,0.8233330381,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+49,3V3_ENABLE,In2,69.207525,27.892475,3.0412663,deeper reference,Plane interruption,0.75274137,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+50,DISPLAY_EFUSE_RTN,B.Cu,27.0506269,66.8,3.0256176,open on both,Plane interruption,0.4171666595,1,Prioritize new corridor with continuous adjacent ground before retuning length
+51,USB_VBUS_VALID,In2,63.44,15.7308286,3.019261,deeper reference,Plane interruption,0.8517942565,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+52,CAN_TX_MCU,In1,34.9546,13.9046,3.0132541,deeper reference,Plane interruption,0.8265900885,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+53,USB_VBUS_VALID,In2,34.1353429,25.1753429,2.794486,deeper reference,Plane interruption,0.8527300838,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+54,DISPLAY_RX,In2,65.8147966,33.3792026,2.7917311,deeper reference,Plane interruption,0.7187337025,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+55,SD_POWER_EN,In2,82.4443856,65.1554144,2.7024794,deeper reference,Plane interruption,0.8236025615,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+56,CAN_RXD,B.Cu,24.0604167,12.2,2.675,deeper reference,Plane interruption,0.8180718607,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+57,CAN2_INT_MCU,In2,41.5586656,43.6483344,2.6639072,deeper reference,Plane interruption,0.8230656282,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+58,CAN2_SCK,In2,49.4393,45.720385,2.5483,deeper reference,Plane interruption,0.8314959941,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+59,DISPLAY_RX,B.Cu,69.30375,31.4202495,2.5243705,deeper reference,Plane interruption,0.7341243372,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+60,SD_CD_N,In2,86.101582,67.005218,2.4452403,deeper reference,Plane interruption,0.8234358799,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+61,DISPLAY_EFUSE_RTN,F.Cu,28.5851938,65.5101938,2.4096443,open on both,Plane interruption,0.3435117615,1,Prioritize new corridor with continuous adjacent ground before retuning length
+62,CAN1_STB,In2,75.06684,15.21684,2.3962435,deeper reference,Plane interruption,0.8233945441,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+63,SD_POWER_EN,In2,81.3482,66.6842075,2.3868,deeper reference,Plane interruption,0.8233984935,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+64,DISPLAY_FAULT_MCU_N,In2,44.5654711,66.0893,2.3190625,deeper reference,Plane interruption,0.8263544038,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+65,DISPLAY_FAULT_MCU_N,In2,41.0578993,66.0893,2.270653,deeper reference,Plane interruption,0.8345970224,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+66,SD_CMD,In2,77.8706,40.2127402,2.2575,deeper reference,Plane interruption,0.5028475961,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+67,DISPLAY_RX,In2,58.051175,41.312825,2.2394072,open on both,Plane interruption,0.6372261761,1,Prioritize new corridor with continuous adjacent ground before retuning length
+68,CAN2_SCK,In2,52.2432,56.7146689,2.208161,deeper reference,Plane interruption,0.8045519927,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+69,DISPLAY_DE,In2,43.9529658,61.8222,2.1709997,deeper reference,Plane interruption,0.8230958194,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+70,DISPLAY_LINE_GOOD,In2,44.0417792,60.9467,2.1709992,deeper reference,Plane interruption,0.8515031329,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+71,SD_CD_N,In2,86.40076,33.53736,2.1428164,deeper reference,Plane interruption,0.8239221165,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+72,AUX1_FB,B.Cu,61.1897129,64.2647129,2.1384762,deeper reference,Plane interruption,0.6792800655,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+73,DISPLAY_DE,In2,13.4814787,59.1,2.104971,deeper reference,Plane interruption,0.8210794991,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+74,5V_UV_RELEASE,In2,54.6947013,30.4970515,2.1040118,deeper reference,Plane interruption,0.7800404112,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+75,SD_CMD,In2,81.2714,55.4516,2.0732371,deeper reference,Plane interruption,0.8231925744,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+76,DISPLAY_DE,In2,70.9113,29.3210714,2.0616,deeper reference,Plane interruption,0.696583084,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+77,3V3_ENABLE,In2,39.8724538,1.5724538,2.0607286,open on both,Plane interruption,0.7223921956,1,Prioritize new corridor with continuous adjacent ground before retuning length
+78,DISPLAY_DE,In2,11.55,65.2841429,2.0522,deeper reference,Plane interruption,0.8250646033,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+79,DISPLAY_EFUSE_RTN,F.Cu,28.4275,64.5725,2.0506097,open on both,Plane interruption,0.3463655254,1,Prioritize new corridor with continuous adjacent ground before retuning length
+80,DISPLAY_LINE_GOOD,In2,19.901561,54.3053,2.042,deeper reference,Plane interruption,0.8518162593,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+81,I2C_SCL,In2,54.5,54.8045152,2.0180536,open on both,Plane interruption,0.7135948151,1,Prioritize new corridor with continuous adjacent ground before retuning length
+82,DISPLAY_DE,In2,53.8587,55.4458151,2.0180534,open on both,Plane interruption,0.7139185346,1,Prioritize new corridor with continuous adjacent ground before retuning length
+83,I2C_SCL,B.Cu,67.2159,57.3909,1.9813132,deeper reference,Plane interruption,0.818157938,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+84,CAN1_STB,In2,72.1902436,13.4897564,1.9612342,deeper reference,Plane interruption,0.7269540845,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+85,SD_CLK,In2,71.8817998,46.8663998,1.9572666,deeper reference,Plane interruption,0.8233553236,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+86,5V_SHUNT_ANODE,B.Cu,56.4926585,34.3535882,1.9283415,deeper reference,Plane interruption,0.4920678029,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+87,CAN2_INT_MCU,B.Cu,47.9978615,41.3055,1.9256,deeper reference,Plane interruption,0.8180891136,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+88,I2C_SCL,B.Cu,54.5,42.6293276,1.925361,deeper reference,Plane interruption,0.8184294778,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+89,CAN2_TXD,B.Cu,34.6360983,64.1009,1.8785224,deeper reference,Plane interruption,0.697881751,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+90,5V_SHUNT_ANODE,B.Cu,56.6273838,34.189728,1.8478824,deeper reference,Plane interruption,0.4920468289,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+91,DISPLAY_RX,F.Cu,52.617,47.8095366,1.8469097,deeper reference,Plane interruption,0.8501567966,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+92,DISPLAY_LINE_GOOD,In2,13.9386781,48.95,1.8461254,deeper reference,Plane interruption,0.8738335691,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+93,DISPLAY_DE,In2,18.3189399,59.5689399,1.8109005,deeper reference,Plane interruption,0.7156915833,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+94,DISPLAY_EFUSE_RTN,F.Cu,28.43625,64.43625,1.8031223,open on both,Plane interruption,0.3310494249,1,Prioritize new corridor with continuous adjacent ground before retuning length
+95,SD_CD_N,In2,84.244985,25.7476,1.7862,deeper reference,Plane interruption,0.8197615131,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+96,CAN1_STB,B.Cu,39.7813556,0.1186439,1.7811348,deeper reference,Plane interruption,0.8178851947,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+97,CAN2_L,In2,20.4,64.6022328,1.7690185,deeper reference,Plane interruption,0.6981772372,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+98,CAN_RX_MCU,F.Cu,25.1,29.7117876,1.7642477,deeper reference,Plane interruption,0.7220863539,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+99,CAN2_SCK,In2,49.8829333,46.2914333,1.7496993,deeper reference,Plane interruption,0.8234584312,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+100,DISPLAY_LINE_GOOD,B.Cu,-8.910305,42.0549,1.7179,open on both,Plane interruption,0.674212386,1,Prioritize new corridor with continuous adjacent ground before retuning length
+101,3V3_ENABLE,In2,78.4864176,18.6135824,1.6984705,open on both,Plane interruption,0.8533672978,1,Prioritize new corridor with continuous adjacent ground before retuning length
+102,I2C_SDA,In2,73.775,39.2999999,1.6951459,deeper reference,Plane interruption,0.8233947724,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+103,3V3_ENABLE,In2,42.6804059,4.3804059,1.6631151,open on both,Plane interruption,0.7885894984,1,Prioritize new corridor with continuous adjacent ground before retuning length
+104,IMU_INT_MCU,In2,58.7820578,58.3654422,1.6545535,deeper reference,Plane interruption,0.8229986773,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+105,CAN2_CS_N,B.Cu,54.1949268,54.4326732,1.6154562,deeper reference,Plane interruption,0.7128575563,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+106,CAN2_TXD,B.Cu,20.94805,64.1009,1.5971,deeper reference,Plane interruption,0.6802414171,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+107,CAN2_MISO,In2,41.9924,56.5685,1.5866,deeper reference,Plane interruption,0.8233876844,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+108,GPS_SEARCH_BUFFER,B.Cu,30.6335503,17.0905547,1.5812701,deeper reference,Plane interruption,0.6866719273,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+109,DISPLAY_TX,B.Cu,67.36991,33.80179,1.5530893,deeper reference,Plane interruption,0.863165525,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+110,CAN2_INT_N,B.Cu,42.95975,55.11525,1.5485639,deeper reference,Plane interruption,0.9459130844,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+111,5V_UV_RELEASE,In2,48.1282663,34.2235294,1.5098809,deeper reference,Plane interruption,0.7799807242,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+112,GPS_SEARCH_BUFFER,F.Cu,40.8107231,22.0382,1.454461,open on both,Plane interruption,0.6905832984,1,Prioritize new corridor with continuous adjacent ground before retuning length
+113,SD_CD_N,In2,86.1478266,26.9034266,1.4388654,deeper reference,Plane interruption,0.7023675777,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+114,CAN_RX_MCU,F.Cu,24.5133299,30.3866701,1.4364554,deeper reference,Plane interruption,0.7281194214,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+115,SD_CD_N,F.Cu,77.9635,68.25,1.43,deeper reference,Plane interruption,0.8675523979,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+116,DISPLAY_DE,In2,13.6861,70.3505881,1.4289711,deeper reference,Plane interruption,0.8236346297,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+117,USB_VBUS_VALID,In2,26.1096444,12.429725,1.4231316,deeper reference,Plane interruption,0.7057033377,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+118,CAN_RX_MCU,F.Cu,28.8780334,35.0,1.415628,deeper reference,Plane interruption,0.819791321,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+119,3V3_ENABLE,In2,36.8526194,1.0,1.4122265,deeper reference,Plane interruption,0.8634342517,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+120,CAN_RX_MCU,F.Cu,25.6,27.0674637,1.4078178,deeper reference,Plane interruption,0.5544444396,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+121,SD_CLK,In2,71.8126,39.2782603,1.401,deeper reference,Plane interruption,0.5475494325,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+122,I2C_SDA,In1,51.427,69.662055,1.3869,deeper reference,Plane interruption,0.7188880705,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+123,5V_UV_RELEASE,B.Cu,64.1916324,35.5696877,1.3693028,deeper reference,Plane interruption,0.6368867842,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+124,I2C_SCL,B.Cu,69.528345,50.75,1.3629,deeper reference,Plane interruption,0.7037296481,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+125,DISPLAY_DE,In2,63.1012212,37.1765788,1.3618056,deeper reference,Plane interruption,0.7291807335,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+126,DISPLAY_RX,In2,61.884781,37.3092189,1.3597754,deeper reference,Plane interruption,0.788071926,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+127,I2C_SCL,In2,63.7396237,30.3573079,1.3548462,deeper reference,Plane interruption,0.8233806819,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+128,GPS_SEARCH_BUFFER,B.Cu,35.5620437,24.5938,1.3381468,deeper reference,Plane interruption,0.8626337697,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+129,CAN2_INT_MCU,In2,40.425,51.0174,1.332,deeper reference,Plane interruption,0.8212846448,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+130,CAN_TX_MCU,In1,30.6931853,9.6431853,1.3307012,deeper reference,Plane interruption,0.8234050475,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+131,CAN2_H,In2,18.7443733,64.4856267,1.3146529,open on both,Plane interruption,0.8234557075,1,Prioritize new corridor with continuous adjacent ground before retuning length
+132,GPS_EXT_ANT,B.Cu,63.6,10.715,1.3,deeper reference,Plane interruption,0.8697429839,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+133,I2C_SDA,In1,51.427,66.615,1.281,deeper reference,Plane interruption,0.7602065477,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+134,CAN2_OSC2,B.Cu,43.28875,66.025,1.275,deeper reference,Plane interruption,0.8706400155,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+135,USB_VBUS_VALID,In2,60.063713,18.08,1.274259,open on both,Plane interruption,0.7064051668,1,Prioritize new corridor with continuous adjacent ground before retuning length
+136,USB_VBUS_VALID,In2,53.5855105,28.56,1.2742181,deeper reference,Plane interruption,0.7553814975,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+137,USB_VBUS_VALID,In2,58.48,25.0716,1.274206,deeper reference,Plane interruption,0.8531725275,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+138,CAN1_STB,In2,55.5884,22.18,1.274206,deeper reference,Plane interruption,0.825249771,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+139,SD_CD_N,In2,84.1968002,68.9099998,1.2742059,deeper reference,Plane interruption,0.8248557821,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+140,SD_DAT0,F.Cu,83.2803877,66.9475123,1.2733579,deeper reference,Plane interruption,0.8893828156,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+141,SD_POWER_EN,In2,79.3682033,70.6183967,1.2596966,deeper reference,Plane interruption,0.8235063601,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+142,USB_VBUS_VALID,In2,37.0755454,28.7555454,1.257365,deeper reference,Plane interruption,0.8357165037,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+143,CAN2_MOSI,In2,42.0469146,44.4270025,1.2548452,deeper reference,Plane interruption,0.8271794372,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+144,CAN_TX_MCU,In1,37.9135077,16.3635077,1.2546903,deeper reference,Plane interruption,0.7049891868,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+145,DISPLAY_FAULT_MCU_N,In2,37.5866077,66.0893,1.251,deeper reference,Plane interruption,0.8263544572,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+146,CAN1_STB,In2,63.6866077,19.62,1.251,deeper reference,Plane interruption,0.8271610386,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+147,SD_CMD,In2,82.4442,60.2299115,1.251,deeper reference,Plane interruption,0.8270856,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+148,CAN2_L,In2,20.4,62.337525,1.2505,open on both,Plane interruption,0.4995077842,1,Prioritize new corridor with continuous adjacent ground before retuning length
+149,SD_SLEW,In2,81.3180553,70.8180447,1.2382704,deeper reference,Plane interruption,0.7145097542,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+150,SD_CMD,In2,78.384766,28.7938947,1.2194949,deeper reference,Plane interruption,0.7588163529,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+151,CAN_TX_MCU,In1,44.306885,22.606885,1.2194764,open on both,Plane interruption,0.6859514411,1,Prioritize new corridor with continuous adjacent ground before retuning length
+152,CAN2_RXD,B.Cu,35.602635,56.476065,1.2067484,open on both,Plane interruption,0.5875514514,1,Prioritize new corridor with continuous adjacent ground before retuning length
+153,SD_CD_N,In2,73.846655,25.058645,1.2064656,open on both,Plane interruption,0.6889726874,1,Prioritize new corridor with continuous adjacent ground before retuning length
+154,USB_VBUS_VALID,In2,57.4552861,27.8247139,1.2010001,deeper reference,Plane interruption,0.7208167955,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+155,DISPLAY_DE,In2,64.6772546,35.6005454,1.1900869,deeper reference,Plane interruption,0.7287881976,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+156,CAN_RX_MCU,B.Cu,78.3,28.1379554,1.189027,deeper reference,Plane interruption,0.8247670564,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+157,CAN2_MISO,In2,62.2911873,35.3799127,1.185538,deeper reference,Plane interruption,0.824363767,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+158,GPS_SEARCH_BUFFER,F.Cu,31.9102717,23.1203,1.1854339,open on both,Plane interruption,0.8960111265,1,Prioritize new corridor with continuous adjacent ground before retuning length
+159,SD_CMD,In2,82.4442,63.440747,1.17706,open on both,Plane interruption,0.7063426206,1,Prioritize new corridor with continuous adjacent ground before retuning length
+160,SD_DAT1,In2,83.8485,70.6035685,1.1516607,open on both,Plane interruption,0.821633131,1,Prioritize new corridor with continuous adjacent ground before retuning length
+161,CAN_RX_MCU,F.Cu,55.4333334,40.7,1.1515286,open on both,Plane interruption,0.6789101282,1,Prioritize new corridor with continuous adjacent ground before retuning length
+162,CAN_TXD,B.Cu,26.0875,4.8875,1.1510001,deeper reference,Plane interruption,0.8162279969,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+163,CAN1_STB,F.Cu,38.365,0.485,1.1510001,deeper reference,Plane interruption,0.7018807249,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+164,GPS_SEARCH_BUFFER,B.Cu,37.5438885,24.5938,1.142861,open on both,Plane interruption,0.8368838542,1,Prioritize new corridor with continuous adjacent ground before retuning length
+165,I2C_SCL,B.Cu,68.3728837,51.0181163,1.1363206,deeper reference,Plane interruption,0.8178721994,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+166,DISPLAY_DE,In2,31.2239626,61.8222,1.1327848,deeper reference,Plane interruption,0.8262747847,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+167,DISPLAY_SHDN,In2,33.55053,64.60147,1.1180772,open on both,Plane interruption,0.6885736113,1,Prioritize new corridor with continuous adjacent ground before retuning length
+168,DISPLAY_RX,In2,63.6394981,35.5545014,1.110723,deeper reference,Plane interruption,0.7956446979,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+169,SD_POWER_EN,In2,78.892,71.8427984,1.10666,deeper reference,Plane interruption,0.8346539414,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+170,I2C_SCL,In2,59.2252803,36.4747193,1.1044987,open on both,Plane interruption,0.8289343221,1,Prioritize new corridor with continuous adjacent ground before retuning length
+171,CAN_RX_MCU,B.Cu,25.2,16.6546909,1.0938172,deeper reference,Plane interruption,0.5142130866,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+172,GPS_SEARCH_BUFFER,B.Cu,40.699825,22.076375,1.0797521,open on both,Plane interruption,0.6284975084,1,Prioritize new corridor with continuous adjacent ground before retuning length
+173,I2C_SDA,In2,73.42453,45.05477,1.0796106,deeper reference,Plane interruption,0.8232667441,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+174,DISPLAY_TX,B.Cu,59.3993101,32.2991,1.074203,open on both,Plane interruption,0.5092894056,1,Prioritize new corridor with continuous adjacent ground before retuning length
+175,I2C_SDA,In2,73.775,36.0963061,1.0681673,deeper reference,Plane interruption,0.8234756283,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+176,CAN2_TXD,In2,43.264195,63.25,1.0681,open on both,Plane interruption,0.7152829057,1,Prioritize new corridor with continuous adjacent ground before retuning length
+177,IMU_INT_MCU,In2,64.39652,53.75,1.0516,open on both,Plane interruption,0.6888000054,1,Prioritize new corridor with continuous adjacent ground before retuning length
+178,CAN_RX_MCU,F.Cu,23.9,34.8466645,1.050457,open on both,Plane interruption,0.4261481003,1,Prioritize new corridor with continuous adjacent ground before retuning length
+179,DISPLAY_SLEW,F.Cu,31.4525,64.825,1.05,deeper reference,Plane interruption,0.5701771597,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+180,CAN2_INT_MCU,B.Cu,40.425,52.7475,1.05,open on both,Plane interruption,0.6747883347,1,Prioritize new corridor with continuous adjacent ground before retuning length
+181,CAN2_INT_MCU,In2,40.425,51.8025,1.05,deeper reference,Plane interruption,0.8244460997,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+182,CAN2_L,B.Cu,12.737,60.063,1.046518,open on both,Plane interruption,0.5032478537,1,Prioritize new corridor with continuous adjacent ground before retuning length
+183,3V3_ENABLE,In2,44.5934305,6.2934305,1.0340443,open on both,Plane interruption,0.5513285849,1,Prioritize new corridor with continuous adjacent ground before retuning length
+184,CAN_RXD,B.Cu,21.8,11.0094643,1.025,deeper reference,Plane interruption,0.6876109056,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+185,IMU_INT_MCU,B.Cu,76.06,42.091,1.02,deeper reference,Plane interruption,0.5845472877,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+186,USB_VBUS_VALID,In2,64.0314286,7.7285714,1.0182338,open on both,Plane interruption,0.7045471684,1,Prioritize new corridor with continuous adjacent ground before retuning length
+187,3V3_ENABLE,In2,64.2406181,28.1593819,1.0179358,deeper reference,Plane interruption,0.7244234803,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+188,DISPLAY_TX,B.Cu,66.35816,33.8567,1.0072,deeper reference,Plane interruption,0.5311222531,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+189,GPS_SEARCH_BUFFER,B.Cu,46.917285,22.205815,1.0036674,open on both,Plane interruption,0.5851321991,1,Prioritize new corridor with continuous adjacent ground before retuning length
+190,CAN2_CS_N,B.Cu,51.365538,56.825,1.003093,deeper reference,Plane interruption,0.820054294,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+191,USB_VBUS_VALID,B.Cu,23.035,5.265,0.991364,deeper reference,Plane interruption,0.8555523824,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+192,CAN_RXD,B.Cu,21.8665,11.5665,0.9899495,deeper reference,Plane interruption,0.6970868983,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+193,USB_VBUS_VALID,In2,23.5976719,9.9217716,0.9830198,deeper reference,Plane interruption,0.8609723374,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+194,CANL,In1,16.3709799,6.8102914,0.9796974,deeper reference,Plane interruption,0.8230301219,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+195,SD_POWER_EN,In2,81.31373,68.67287,0.9749588,deeper reference,Plane interruption,0.8124377364,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+196,3V3_FB_ADJ,B.Cu,37.9106501,10.725,0.963001,deeper reference,Plane interruption,0.6474847774,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+197,DISPLAY_RX,F.Cu,36.1747,69.5643,0.9610005,deeper reference,Plane interruption,0.7986977628,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+198,I2C_SCL,In2,66.14474,29.3001144,0.9459902,deeper reference,Plane interruption,0.7638457633,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+199,5V_SW,F.Cu,50.9276832,24.595,0.9422369,open on both,Plane interruption,0.6393885387,1,Prioritize new corridor with continuous adjacent ground before retuning length
+200,RS485_A,In2,20.4532833,74.0,0.9343349,deeper reference,Plane interruption,0.8539614154,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+201,DISPLAY_DE,In2,42.26295,61.8222,0.931,deeper reference,Plane interruption,0.8230704777,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+202,I2C_SDA,In2,72.88895,25.97385,0.9291383,open on both,Plane interruption,0.7220492332,1,Prioritize new corridor with continuous adjacent ground before retuning length
+203,CAN2_H,F.Cu,12.7327214,63.0672786,0.9255002,open on both,Plane interruption,0.5421779543,1,Prioritize new corridor with continuous adjacent ground before retuning length
+204,CANH,B.Cu,8.3327214,8.5327214,0.9255002,open on both,Plane interruption,0.5369703869,1,Prioritize new corridor with continuous adjacent ground before retuning length
+205,CANL,B.Cu,8.2672786,11.5327214,0.9255002,open on both,Plane interruption,0.5427456118,1,Prioritize new corridor with continuous adjacent ground before retuning length
+206,CANH,B.Cu,8.2672786,8.4672786,0.9255002,open on both,Plane interruption,0.5369703869,1,Prioritize new corridor with continuous adjacent ground before retuning length
+207,CANL,B.Cu,8.3327214,11.4672786,0.9255002,open on both,Plane interruption,0.5427456118,1,Prioritize new corridor with continuous adjacent ground before retuning length
+208,RS485_A,F.Cu,10.0327214,79.4172786,0.9255002,open on both,Plane interruption,0.5118348537,1,Prioritize new corridor with continuous adjacent ground before retuning length
+209,CAN2_H,B.Cu,12.7327214,63.0672786,0.9255002,open on both,Plane interruption,0.5059389984,1,Prioritize new corridor with continuous adjacent ground before retuning length
+210,CAN2_L,F.Cu,12.7327214,60.1327214,0.9255002,open on both,Plane interruption,0.5360558259,1,Prioritize new corridor with continuous adjacent ground before retuning length
+211,DISPLAY_EFUSE_RTN,F.Cu,28.5,64.54625,0.925,open on both,Plane interruption,0.3929799656,1,Prioritize new corridor with continuous adjacent ground before retuning length
+212,USB_VBUS_VALID,In2,63.4073419,17.0726581,0.9237099,deeper reference,Plane interruption,0.7234489646,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+213,I2C_SCL,In2,57.7925511,37.9074486,0.9236091,deeper reference,Plane interruption,0.6906440596,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+214,DISPLAY_DE,In2,51.2354184,59.8025816,0.920653,deeper reference,Plane interruption,0.8280140959,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+215,DISPLAY_FLT_N,In2,31.98345,64.34855,0.9178253,deeper reference,Plane interruption,0.7035754978,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+216,DISPLAY_TX,B.Cu,66.2450262,33.7939262,0.911749,deeper reference,Plane interruption,0.5215388614,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+217,I2C_SCL,B.Cu,67.59572,51.75,0.9056,deeper reference,Plane interruption,0.7909645621,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+218,DISPLAY_DE,In2,61.5069763,38.7708237,0.9025511,deeper reference,Plane interruption,0.7892077622,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+219,5V_SW,B.Cu,49.9317394,25.6182606,0.9010009,deeper reference,Plane interruption,0.4448903759,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+220,DISPLAY_LINE_GOOD,In2,37.1686604,57.0612,0.9009998,deeper reference,Plane interruption,0.8527554824,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+221,I2C_SCL,In2,64.5692889,31.1307103,0.9009997,deeper reference,Plane interruption,0.8232418445,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+222,3V3_ENABLE,In2,62.9192893,29.4807107,0.9009997,deeper reference,Plane interruption,0.7123090198,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+223,CAN2_MOSI,In2,61.3261607,27.9479393,0.9009997,deeper reference,Plane interruption,0.6901582951,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+224,CAN2_SCK,In2,62.0145107,28.6362893,0.9009997,deeper reference,Plane interruption,0.5230344792,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+225,CAN2_INT_MCU,In2,61.6680107,28.2897893,0.9009997,deeper reference,Plane interruption,0.5519708638,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+226,DISPLAY_DE,In2,40.9786604,61.8222,0.9009997,deeper reference,Plane interruption,0.8237064571,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+227,DISPLAY_DE,In2,39.7086604,61.8222,0.9009997,deeper reference,Plane interruption,0.823375063,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+228,DISPLAY_DE,In2,38.4386604,61.8222,0.9009997,deeper reference,Plane interruption,0.8233869821,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+229,CAN2_H,In2,19.65,62.670025,0.9005,open on both,Plane interruption,0.5969360459,1,Prioritize new corridor with continuous adjacent ground before retuning length
+230,DISPLAY_SLEW,B.Cu,32.285175,64.675,0.8995,open on both,Plane interruption,0.5126714493,1,Prioritize new corridor with continuous adjacent ground before retuning length
+231,I2C_SDA,In1,51.4904,69.7948,0.8966114,deeper reference,Plane interruption,0.726023974,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+232,IMU_INT_MCU,In2,78.453995,39.607105,0.8936416,open on both,Plane interruption,0.4944421867,1,Prioritize new corridor with continuous adjacent ground before retuning length
+233,I2C_SCL,In2,54.5,47.94451,0.8902,open on both,Plane interruption,0.7029566631,1,Prioritize new corridor with continuous adjacent ground before retuning length
+234,UART0_RX,B.Cu,84.2423,24.780465,0.8747,open on both,Plane interruption,0.6934407322,1,Prioritize new corridor with continuous adjacent ground before retuning length
+235,SD_CMD,F.Cu,82.413325,63.530475,0.8732769,open on both,Plane interruption,0.6743051088,1,Prioritize new corridor with continuous adjacent ground before retuning length
+236,SD_CMD,In2,78.123824,41.020524,0.863348,deeper reference,Plane interruption,0.4962087878,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+237,I2C_SCL,B.Cu,68.487425,50.9465,0.8585,deeper reference,Plane interruption,0.7910238616,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+238,USB_VBUS_VALID,In2,23.035,7.162775,0.8555,open on both,Plane interruption,0.7231427503,1,Prioritize new corridor with continuous adjacent ground before retuning length
+239,CAN_RX_MCU,B.Cu,26.825,12.58367,0.8526,deeper reference,Plane interruption,0.5952310612,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+240,CAN1_STB,In2,59.8022735,20.3017265,0.8499424,deeper reference,Plane interruption,0.8491209994,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+241,CAN2_L,B.Cu,20.9382353,65.8617647,0.8485281,deeper reference,Plane interruption,0.6978801661,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+242,DISPLAY_LINE_GOOD,In2,38.3850737,57.5899737,0.8399446,deeper reference,Plane interruption,0.8521264778,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+243,CAN2_MOSI,In2,46.7301,41.834,0.82,open on both,Plane interruption,0.701854161,1,Prioritize new corridor with continuous adjacent ground before retuning length
+244,I2C_SDA,In1,51.3983962,63.8063962,0.8090367,deeper reference,Plane interruption,0.7008223803,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+245,DISPLAY_FLT_N,In2,34.660275,67.7,0.8055,open on both,Plane interruption,0.797667846,1,Prioritize new corridor with continuous adjacent ground before retuning length
+246,CANH,B.Cu,16.4462029,8.55,0.801,deeper reference,Plane interruption,0.8180851848,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+247,CANL,B.Cu,16.4462029,10.45,0.801,deeper reference,Plane interruption,0.8180822451,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+248,CAN_RXD,B.Cu,26.8519971,11.2427,0.801,deeper reference,Plane interruption,0.6840393784,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+249,SD_CD_N,In2,87.8402,53.9787971,0.801,deeper reference,Plane interruption,0.8233937995,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+250,CAN_RX_MCU,F.Cu,25.18,35.9,0.8,deeper reference,Plane interruption,0.4840922311,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+251,DISPLAY_EFUSE_RTN,In2,27.862,66.6499999,0.7858756,open on both,Plane interruption,0.4800302953,1,Prioritize new corridor with continuous adjacent ground before retuning length
+252,3V3_VSEL_ADJ,F.Cu,33.63875,12.85375,0.7778175,deeper reference,Plane interruption,0.9286813825,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+253,I2C_SDA,In1,50.5037,61.7611659,0.7659214,deeper reference,Plane interruption,0.8915473575,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+254,DISPLAY_RX,B.Cu,18.0225308,70.122,0.765001,deeper reference,Plane interruption,0.8529154628,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+255,RS485_A,In2,20.8775,74.25,0.75,deeper reference,Plane interruption,0.8317756528,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+256,DISPLAY_DE,In2,20.361695,61.35,0.7477,deeper reference,Plane interruption,0.5153756727,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+257,DISPLAY_TX,B.Cu,71.71409,34.6125,0.7442,open on both,Plane interruption,0.6721666919,1,Prioritize new corridor with continuous adjacent ground before retuning length
+258,I2C_SDA,B.Cu,76.073725,43.626275,0.743169,deeper reference,Plane interruption,0.5472062491,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+259,I2C_SDA,In2,77.18475,44.8777494,0.7424628,open on both,Plane interruption,0.5178493952,1,Prioritize new corridor with continuous adjacent ground before retuning length
+260,I2C_SDA,B.Cu,53.7507242,70.7915,0.7423328,deeper reference,Plane interruption,0.735140866,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+261,CAN2_SCK,In2,51.1968413,58.589,0.741827,open on both,Plane interruption,0.7079749133,1,Prioritize new corridor with continuous adjacent ground before retuning length
+262,IMU_INT_MCU,F.Cu,57.4654678,59.925,0.7343889,open on both,Plane interruption,0.78695937,1,Prioritize new corridor with continuous adjacent ground before retuning length
+263,CAN2_TXD,B.Cu,32.3067396,64.1009,0.7286471,deeper reference,Plane interruption,0.518511113,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+264,CAN_RXD,B.Cu,25.2005723,12.1744277,0.7232945,deeper reference,Plane interruption,0.5408882391,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+265,RS485_A,In2,17.219755,74.0,0.7227,deeper reference,Plane interruption,0.7256001556,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+266,3V3_SW,B.Cu,29.6107816,16.5,0.713993,deeper reference,Plane interruption,0.5258823745,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+267,CAN2_SCK,In2,42.7083438,58.589,0.708523,deeper reference,Plane interruption,0.831492547,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+268,DISPLAY_TX,B.Cu,63.3796418,32.2991,0.7085224,deeper reference,Plane interruption,0.8037540827,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+269,I2C_SCL,B.Cu,61.4990555,55.6697,0.7085224,deeper reference,Plane interruption,0.8419854061,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+270,CAN2_TXD,B.Cu,19.1078434,64.1009,0.7085222,deeper reference,Plane interruption,0.7877612485,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+271,USB_VBUS_VALID,In2,49.445255,28.56,0.708522,deeper reference,Plane interruption,0.8090295642,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+272,I2C_SCL,B.Cu,54.5,45.7565433,0.708522,open on both,Plane interruption,0.8414673006,1,Prioritize new corridor with continuous adjacent ground before retuning length
+273,DISPLAY_TX,F.Cu,58.0330443,32.9543,0.708522,open on both,Plane interruption,0.8655332445,1,Prioritize new corridor with continuous adjacent ground before retuning length
+274,CAN2_TXD,B.Cu,24.4046443,64.1009,0.708522,deeper reference,Plane interruption,0.6281562997,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+275,DISPLAY_TX,B.Cu,43.7416557,37.4204,0.708522,deeper reference,Plane interruption,0.8675155113,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+276,SD_POWER_EN,B.Cu,80.3430439,73.3612,0.7085219,deeper reference,Plane interruption,0.841804039,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+277,SD_QOD,B.Cu,80.9093,69.0985555,0.7085217,deeper reference,Plane interruption,0.7992162745,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+278,USB_VBUS_VALID,B.Cu,58.48,21.6027442,0.7085217,deeper reference,Plane interruption,0.8675164695,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+279,I2C_SCL,B.Cu,60.4385544,55.6697,0.7085214,deeper reference,Plane interruption,0.8419873136,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+280,CAN2_RXD,B.Cu,18.901256,60.13,0.7085213,deeper reference,Plane interruption,0.7045755334,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+281,DISPLAY_DE,In2,34.256555,61.8222,0.708521,deeper reference,Plane interruption,0.8463011685,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+282,SD_CD_N,In2,79.9944541,23.6268,0.708521,deeper reference,Plane interruption,0.8463018421,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+283,SD_CD_N,In2,80.34927,73.37623,0.708521,deeper reference,Plane interruption,0.8462960779,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+284,SD_POWER_EN,B.Cu,83.86353,70.93967,0.708521,deeper reference,Plane interruption,0.7888956259,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+285,SD_SLEW,B.Cu,78.90703,71.86203,0.708521,deeper reference,Plane interruption,0.8419851128,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+286,CAN2_MISO,In2,54.51503,43.15607,0.708521,deeper reference,Plane interruption,0.7950543512,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+287,DISPLAY_DE,In2,54.51503,45.76277,0.708521,open on both,Plane interruption,0.8458397306,1,Prioritize new corridor with continuous adjacent ground before retuning length
+288,DISPLAY_RX,In2,60.46403,38.89997,0.708521,deeper reference,Plane interruption,0.8092186694,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+289,IMU_INT_MCU,In2,61.46277,55.68473,0.708521,deeper reference,Plane interruption,0.8461477898,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+290,3V3_ENABLE,In2,74.42163,22.67837,0.708521,deeper reference,Plane interruption,0.8690073087,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+291,CAN2_CS_N,B.Cu,52.25823,56.36937,0.708521,deeper reference,Plane interruption,0.7991923823,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+292,CAN2_STB,B.Cu,34.25033,61.80717,0.708521,deeper reference,Plane interruption,0.8419744295,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+293,DISPLAY_LINE_GOOD,B.Cu,48.40877,61.80717,0.708521,deeper reference,Plane interruption,0.8674589323,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+294,CAN_RX_MCU,B.Cu,79.95817,23.64183,0.708521,deeper reference,Plane interruption,0.8420058592,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+295,5V_UV_RELEASE,B.Cu,62.3123543,35.38,0.7085207,deeper reference,Plane interruption,0.8325688546,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+296,DISPLAY_SHDN,B.Cu,27.4515448,67.6728,0.7085205,deeper reference,Plane interruption,0.690486769,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+297,GPS_SEARCH_BUFFER,F.Cu,43.7594555,22.0382,0.7085202,open on both,Plane interruption,0.8413899587,1,Prioritize new corridor with continuous adjacent ground before retuning length
+298,DISPLAY_LINE_GOOD,In2,34.9962433,57.0612,0.7085198,deeper reference,Plane interruption,0.868874538,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+299,CAN_TX_MCU,F.Cu,81.585,14.365,0.7071068,deeper reference,Plane interruption,0.5386640669,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+300,CANL,In1,17.0547625,5.1452375,0.7040528,deeper reference,Plane interruption,0.8246250548,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+301,RS485_B,F.Cu,16.2351924,76.25,0.7038488,open on both,Plane interruption,0.5310807009,1,Prioritize new corridor with continuous adjacent ground before retuning length
+302,I2C_SDA,B.Cu,76.765,43.6,0.7,open on both,Plane interruption,0.4805524978,1,Prioritize new corridor with continuous adjacent ground before retuning length
+303,I2C_SCL,In2,66.2570895,29.4429095,0.6989477,deeper reference,Plane interruption,0.763751803,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+304,IMU_INT_MCU,B.Cu,76.035725,43.084275,0.6866007,deeper reference,Plane interruption,0.5594642293,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+305,IMU_INT_MCU,In2,63.3427457,53.8047543,0.6775497,deeper reference,Plane interruption,0.8124584491,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+306,SD_QOD,B.Cu,81.33695,68.19925,0.6767012,deeper reference,Plane interruption,0.7608815148,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+307,5V_UV_RELEASE,B.Cu,58.24125,31.2,0.675,deeper reference,Plane interruption,0.5462180883,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+308,SD_CD_N,In2,87.8402,57.918104,0.6684734,deeper reference,Plane interruption,0.8225529062,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+309,IMU_INT_MCU,B.Cu,73.69275,44.26,0.6655,deeper reference,Plane interruption,0.5288558237,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+310,I2C_SDA,In2,73.5131,35.7040818,0.6643639,deeper reference,Plane interruption,0.7988200107,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+311,5V_UV_RELEASE,In1,58.0455006,32.9455006,0.6626989,open on both,Plane interruption,0.8512492049,1,Prioritize new corridor with continuous adjacent ground before retuning length
+312,DISPLAY_LINE_GOOD,In2,42.2642533,60.9467,0.658499,deeper reference,Plane interruption,0.852399525,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+313,IMU_INT_MCU,In2,79.0543,38.973935,0.6573,deeper reference,Plane interruption,0.7982995401,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+314,CAN2_STB,B.Cu,20.767475,63.275,0.6505,deeper reference,Plane interruption,0.6248351644,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+315,DISPLAY_FLT_N,In2,31.951,64.9985,0.65,open on both,Plane interruption,0.6986199905,1,Prioritize new corridor with continuous adjacent ground before retuning length
+316,I2C_SDA,B.Cu,76.3925,45.6375,0.65,deeper reference,Plane interruption,0.6847848855,1,"Shift track or restore same-side reference corridor, then replot and check coupled paths"
+317,I2C_SDA,In1,51.427,63.8673131,0.6462619,deeper reference,Local opening,0.7291261985,1,Review local land and antipad clearances
+318,UART0_RX,B.Cu,73.8259844,3.9486,0.6388174,deeper reference,Local opening,0.6308343043,1,Review local land and antipad clearances
+319,I2C_SDA,In2,73.5131,28.1972764,0.6378114,deeper reference,Local opening,0.7016780242,1,Review local land and antipad clearances
+320,3V3_ENABLE,In2,67.5579217,3.7,0.6378105,deeper reference,Local opening,0.8754259475,1,Review local land and antipad clearances
+321,USB_VBUS_VALID,B.Cu,67.5956115,3.6843885,0.6378103,deeper reference,Local opening,0.8733671209,1,Review local land and antipad clearances
+322,GPS_ANT_RF_BIASED,B.Cu,63.4556115,15.6693885,0.6378103,deeper reference,Local opening,0.7225350306,1,Review local land and antipad clearances
+323,CAN1_STB,In2,58.4956115,21.6083885,0.6378103,deeper reference,Local opening,0.8546579524,1,Review local land and antipad clearances
+324,DISPLAY_TX,In2,23.9106115,48.1593885,0.6378103,deeper reference,Local opening,0.8546582765,1,Review local land and antipad clearances
+325,DISPLAY_RX,F.Cu,46.0912115,59.6477885,0.6378103,deeper reference,Local opening,0.8733455197,1,Review local land and antipad clearances
+326,IMU_INT2,F.Cu,54.4261115,60.5282885,0.6378103,deeper reference,Local opening,0.7580698857,1,Review local land and antipad clearances
+327,CAN_TX_MCU,F.Cu,45.976378,22.65,0.63781,open on both,Local opening,0.7574263197,1,Review local land and antipad clearances
+328,GPS_SEARCH_BUFFER,F.Cu,45.320422,22.0382,0.63781,open on both,Local opening,0.813066165,1,Review local land and antipad clearances
+329,DISPLAY_DE,In2,48.401722,61.8222,0.63781,deeper reference,Local opening,0.854658348,1,Review local land and antipad clearances
+330,I2C_SCL,B.Cu,71.0220775,26.1,0.637809,deeper reference,Local opening,0.6920844949,1,Review local land and antipad clearances
+331,OIL_EXC_FB,B.Cu,76.002475,31.157525,0.6371032,deeper reference,Local opening,0.6373695805,1,Review local land and antipad clearances
+332,OIL_EXC_FB,B.Cu,76.0286538,33.4536538,0.6363961,deeper reference,Local opening,0.7113466629,1,Review local land and antipad clearances
+333,I2C_SDA,B.Cu,76.8213462,45.2411538,0.6363961,open on both,Local opening,0.5914258882,1,Review local land and antipad clearances
+334,CAN2_INT_MCU,B.Cu,48.426885,41.327185,0.6133444,deeper reference,Local opening,0.7910938147,1,Review local land and antipad clearances
+335,CAN2_INT_N,B.Cu,42.7362781,58.5823219,0.6023136,deeper reference,Local opening,0.8407894747,1,Review local land and antipad clearances
+336,DISPLAY_DE,In2,20.078725,61.328725,0.6017479,deeper reference,Local opening,0.7113348612,1,Review local land and antipad clearances
+337,IMU_INT1,F.Cu,51.2,63.6207692,0.6,deeper reference,Local opening,0.732118856,1,Review local land and antipad clearances
+338,CAN2_INT_MCU,B.Cu,66.9160201,24.1309,0.594401,open on both,Local opening,0.6929682804,1,Review local land and antipad clearances
+339,AUX2_FB,B.Cu,63.45425,62.14425,0.5868986,deeper reference,Local opening,0.6105324848,1,Review local land and antipad clearances
+340,DISPLAY_DE,In2,52.57525,58.46275,0.5809999,deeper reference,Local opening,0.5181039072,1,Review local land and antipad clearances
+341,CAN_TX_MCU,In1,29.070535,8.220535,0.5808175,deeper reference,Local opening,0.8108084129,1,Review local land and antipad clearances
+342,CAN2_SCK,B.Cu,39.7243,58.023143,0.5711397,open on both,Local opening,0.6882371498,1,Review local land and antipad clearances
+343,DISPLAY_FAULT_MCU_N,In2,51.665365,66.260065,0.568231,open on both,Local opening,0.8525455608,1,Review local land and antipad clearances
+344,RS485_A,F.Cu,16.719925,74.030075,0.5670996,open on both,Local opening,0.8261924214,1,Review local land and antipad clearances
+345,3V3_ENABLE,In2,73.71,3.81,0.5656854,deeper reference,Local opening,0.8522456928,1,Review local land and antipad clearances
+346,CAN2_L,B.Cu,21.22,65.78,0.5656854,deeper reference,Local opening,0.6908414936,1,Review local land and antipad clearances
+347,5V_UV_RELEASE,In1,57.5099872,32.4099872,0.5656197,open on both,Local opening,0.821079476,1,Review local land and antipad clearances
+348,CANL,In1,16.9897363,5.226275,0.5641697,deeper reference,Local opening,0.8247918288,1,Review local land and antipad clearances
+349,AUX2_FB,B.Cu,63.032,61.75,0.56,deeper reference,Local opening,0.5982153799,1,Review local land and antipad clearances
+350,5V_SHUNT_ANODE,B.Cu,54.0199921,30.8817351,0.557201,deeper reference,Local opening,0.6874052068,1,Review local land and antipad clearances
+351,CAN_RX_MCU,F.Cu,25.4805214,27.6194786,0.5509384,deeper reference,Local opening,0.5348171356,1,Review local land and antipad clearances
+352,CANL,In1,20.5190064,4.2784853,0.5459974,deeper reference,Local opening,0.8233958087,1,Review local land and antipad clearances
+353,GPS_EXT_ANT,B.Cu,63.4545614,10.5045614,0.5451793,deeper reference,Local opening,0.7367018206,1,Review local land and antipad clearances
+354,SD_POWER_EN,In2,82.8636,44.1906535,0.54422,deeper reference,Local opening,0.8314916108,1,Review local land and antipad clearances
+355,CAN1_STB,F.Cu,15.5339714,8.8967,0.5378669,deeper reference,Local opening,0.8514234366,1,Review local land and antipad clearances
+356,CAN2_MISO,In2,42.011185,55.756415,0.53132,deeper reference,Local opening,0.7758331648,1,Review local land and antipad clearances
+357,DISPLAY_EFUSE_RTN,F.Cu,27.118625,66.475749,0.5310197,open on both,Local opening,0.5552215728,1,Review local land and antipad clearances
+358,DISPLAY_RX,B.Cu,71.1175253,30.512,0.5306591,deeper reference,Local opening,0.7084835762,1,Review local land and antipad clearances
+359,IMU_INT_MCU,In2,59.7044268,57.4430732,0.5281566,deeper reference,Local opening,0.8218742929,1,Review local land and antipad clearances
+360,CAN2_H,B.Cu,20.648725,65.0,0.5255,deeper reference,Local opening,0.5629782733,1,Review local land and antipad clearances
+361,5V_SHUNT_ANODE,B.Cu,51.4372791,35.4139955,0.5246659,deeper reference,Local opening,0.568250691,1,Review local land and antipad clearances
+362,GPS_SEARCH_BUFFER,F.Cu,31.7414455,23.0107455,0.5243904,open on both,Local opening,0.8442741901,1,Review local land and antipad clearances
+363,DISPLAY_FLT_N,F.Cu,34.626213,67.7,0.524281,open on both,Local opening,0.7229744066,1,Review local land and antipad clearances
+364,I2C_SCL,In2,60.8949288,34.8050706,0.5209994,open on both,Local opening,0.823104292,1,Review local land and antipad clearances
+365,DISPLAY_DE,In2,21.130645,61.6069,0.5209,deeper reference,Local opening,0.6559484808,1,Review local land and antipad clearances
+366,DISPLAY_EFUSE_RTN,F.Cu,27.1355,66.434499,0.5178793,open on both,Local opening,0.5286676192,1,Review local land and antipad clearances
+367,3V3_ENABLE,In2,39.274175,1.0,0.5165,open on both,Local opening,0.8249900423,1,Review local land and antipad clearances
+368,CAN1_STB,In2,77.2861823,16.1,0.5155457,deeper reference,Local opening,0.8292566484,1,Review local land and antipad clearances
+369,I2C_SCL,In1,54.4105,63.9844576,0.5117888,deeper reference,Local opening,0.854991912,1,Review local land and antipad clearances
+370,CAN2_L,B.Cu,13.44,59.0838659,0.5105,deeper reference,Local opening,0.6429937948,1,Review local land and antipad clearances
+371,CAN2_SCK,In2,63.0082135,27.6425865,0.5055546,deeper reference,Local opening,0.5085967202,1,Review local land and antipad clearances
+372,CAN2_INT_MCU,In2,62.7085379,27.2492621,0.5055546,deeper reference,Local opening,0.5069929369,1,Review local land and antipad clearances
+373,CAN2_MOSI,In2,62.4128839,26.8612161,0.5055545,deeper reference,Local opening,0.5184247519,1,Review local land and antipad clearances
+374,AUX2_FB,B.Cu,59.6842573,57.4342573,0.501001,deeper reference,Local opening,0.8151652095,1,Review local land and antipad clearances
+375,DISPLAY_SHDN,B.Cu,32.5056575,65.6146425,0.5010007,open on both,Local opening,0.4743030685,1,Review local land and antipad clearances
+376,CAN2_RXD,B.Cu,33.8038425,58.2748575,0.5010007,deeper reference,Local opening,0.6826116519,1,Review local land and antipad clearances
+377,3V3_ENABLE,In2,72.8868575,24.2131425,0.5010007,deeper reference,Local opening,0.8517031926,1,Review local land and antipad clearances
+378,5V_UV_RELEASE,B.Cu,60.8955062,34.7755062,0.5010006,open on both,Local opening,0.8030477784,1,Review local land and antipad clearances
+379,DISPLAY_LINE_GOOD,In2,41.2024568,60.0871568,0.501,deeper reference,Local opening,0.8518901372,1,Review local land and antipad clearances
+380,AUX1_FB,B.Cu,56.8545045,63.435,0.501,deeper reference,Local opening,0.6850949564,1,Review local land and antipad clearances
+381,CAN2_TXD,In2,39.7295045,63.25,0.501,deeper reference,Local opening,0.8246188999,1,Review local land and antipad clearances
+382,DISPLAY_FAULT_MCU_N,B.Cu,35.175,71.3393955,0.501,deeper reference,Local opening,0.6864141733,1,Review local land and antipad clearances
+383,DISPLAY_FAULT_MCU_N,B.Cu,35.175,67.6795045,0.501,deeper reference,Local opening,0.6994232588,1,Review local land and antipad clearances
+384,DISPLAY_FAULT_MCU_N,B.Cu,32.275,71.3393955,0.501,deeper reference,Local opening,0.8179413233,1,Review local land and antipad clearances
+385,DISPLAY_FAULT_MCU_N,In2,47.8676955,66.0893,0.501,deeper reference,Local opening,0.8237939835,1,Review local land and antipad clearances
+386,UART0_TX,B.Cu,83.2898,25.7680955,0.501,deeper reference,Local opening,0.6871278321,1,Review local land and antipad clearances
+387,UART0_TX,B.Cu,83.2898,24.2204955,0.501,deeper reference,Local opening,0.6964387752,1,Review local land and antipad clearances
+388,CAN2_STB,B.Cu,19.6295045,63.275,0.501,deeper reference,Local opening,0.6970661565,1,Review local land and antipad clearances
+389,CAN2_INT_MCU,B.Cu,45.0795045,41.3055,0.501,deeper reference,Local opening,0.8180864682,1,Review local land and antipad clearances
+390,CAN2_OSC1,B.Cu,38.5,61.8426955,0.501,deeper reference,Local opening,0.6766674423,1,Review local land and antipad clearances
+391,CAN2_OSC2,B.Cu,39.75,61.8426955,0.501,deeper reference,Local opening,0.6839787319,1,Review local land and antipad clearances
+392,DISPLAY_EFUSE_RTN,B.Cu,25.1395045,66.8,0.501,deeper reference,Local opening,0.6416877195,1,Review local land and antipad clearances
+393,DISPLAY_SHDN,B.Cu,25.1395045,67.6728,0.501,deeper reference,Local opening,0.5258946467,1,Review local land and antipad clearances
+394,OIL_EXC_FB,B.Cu,73.5335955,33.4,0.501,deeper reference,Local opening,0.5353797479,1,Review local land and antipad clearances
+395,DISPLAY_TX,B.Cu,65.0755919,32.6244919,0.5009996,deeper reference,Local opening,0.5135969379,1,Review local land and antipad clearances
+396,SD_POWER_EN,In2,83.6691075,63.9306925,0.5009993,deeper reference,Local opening,0.8234423218,1,Review local land and antipad clearances
+397,CAN2_OSC2,B.Cu,39.75,63.270225,0.5005,deeper reference,Local opening,0.8184214808,1,Review local land and antipad clearances
+398,AUX2_FB,B.Cu,59.1728149,56.9228149,0.4887944,deeper reference,Local opening,0.6167838671,1,Review local land and antipad clearances
+399,GPS_SEARCH_BUFFER,F.Cu,33.6255986,23.1203,0.488028,open on both,Local opening,0.6745117399,1,Review local land and antipad clearances
+400,I2C_SCL,In1,54.4105,65.5606103,0.487292,deeper reference,Local opening,0.9172070103,1,Review local land and antipad clearances
+401,CANL,In1,15.5559766,8.8967,0.4841875,deeper reference,Local opening,0.8255275328,1,Review local land and antipad clearances
+402,CAN1_STB,B.Cu,19.017082,8.0705179,0.4831533,deeper reference,Local opening,0.7014364661,1,Review local land and antipad clearances
+403,SD_CMD,In2,80.9782,44.2,0.481,deeper reference,Local opening,0.8233770275,1,Review local land and antipad clearances
+404,DISPLAY_EFUSE_RTN,B.Cu,28.643,66.476999,0.4808333,open on both,Local opening,0.449741064,1,Review local land and antipad clearances
+405,I2C_SCL,B.Cu,54.4275,57.8712,0.4808326,open on both,Local opening,0.7258574734,1,Review local land and antipad clearances
+406,USB_VBUS_VALID,B.Cu,64.16,7.576,0.48,open on both,Local opening,0.6864832327,1,Review local land and antipad clearances
+407,GPS_EXT_ANT,B.Cu,63.44264,8.90736,0.4744687,deeper reference,Local opening,0.7204304273,1,Review local land and antipad clearances
+408,SD_CMD,In2,78.3076548,28.1728888,0.4741377,deeper reference,Local opening,0.7994495736,1,Review local land and antipad clearances
+409,CAN_TX_MCU,In1,26.9667525,7.0667525,0.4738337,open on both,Local opening,0.7337767151,1,Review local land and antipad clearances
+410,CAN2_TXD,In2,36.433531,64.5842689,0.4703974,open on both,Local opening,0.7062777397,1,Review local land and antipad clearances
+411,CAN2_INT_N,B.Cu,43.8345846,53.9095846,0.4678654,deeper reference,Local opening,0.5068094458,1,Review local land and antipad clearances
+412,CANL,In1,21.4773375,4.4948827,0.4646613,open on both,Local opening,0.7231138796,1,Review local land and antipad clearances
+413,CAN_RX_MCU,B.Cu,82.68389,15.51611,0.455661,open on both,Local opening,0.6278468818,1,Review local land and antipad clearances
+414,CAN2_STB,B.Cu,21.31378,62.951,0.4556,deeper reference,Local opening,0.5528965419,1,Review local land and antipad clearances
+415,I2C_SCL,In2,54.5,57.8772219,0.455561,open on both,Local opening,0.7425422747,1,Review local land and antipad clearances
+416,SD_DAT0,F.Cu,82.838356,67.126644,0.4549525,deeper reference,Local opening,0.8483855125,1,Review local land and antipad clearances
+417,UART0_RX,B.Cu,71.0063678,4.5282163,0.4539065,open on both,Local opening,0.712125147,1,Review local land and antipad clearances
+418,CANL,B.Cu,21.4791076,4.4911366,0.4538954,open on both,Local opening,0.7121231108,1,Review local land and antipad clearances
+419,SD_CMD,In2,82.4442,56.6470696,0.453393,deeper reference,Local opening,0.8052122645,1,Review local land and antipad clearances
+420,CANL,In1,14.5082461,11.57889,0.4532692,open on both,Local opening,0.7069388164,1,Review local land and antipad clearances
+421,5V_SW,F.Cu,50.934,24.864,0.4525483,open on both,Local opening,0.5416038316,1,Review local land and antipad clearances
+422,USB_DP,B.Cu,45.2034892,-8.3356959,0.4524519,open on both,Local opening,0.6520208691,1,Review local land and antipad clearances
+423,I2C_SCL,F.Cu,63.8253987,27.7572548,0.4520607,open on both,Local opening,0.6915082821,1,Review local land and antipad clearances
+424,CAN2_MOSI,F.Cu,43.8946493,42.6578942,0.4519477,open on both,Local opening,0.6736450959,1,Review local land and antipad clearances
+425,DISPLAY_RX,B.Cu,70.3158816,30.512,0.451659,deeper reference,Local opening,0.8086247946,1,Review local land and antipad clearances
+426,GPS_SEARCH_BUFFER,F.Cu,28.7606359,19.1311502,0.451521,open on both,Local opening,0.7118588334,1,Review local land and antipad clearances
+427,GPS_TX_MCU,B.Cu,61.667475,21.0014509,0.4514337,open on both,Local opening,0.7120708382,1,Review local land and antipad clearances
+428,USB_DP,In2,45.2383083,-8.3207158,0.4514327,open on both,Local opening,0.6980585525,1,Review local land and antipad clearances
+429,USB_DP,In2,64.4536572,2.1699302,0.4514323,open on both,Local opening,0.7132729159,1,Review local land and antipad clearances
+430,5V_UV_RELEASE,In2,45.2282356,35.1747689,0.4511858,open on both,Local opening,0.6821273419,1,Review local land and antipad clearances
+431,5V_SHUNT_ANODE,F.Cu,56.9135516,34.5869832,0.451132,open on both,Local opening,0.6886558118,1,Review local land and antipad clearances
+432,CANL,B.Cu,14.5151084,11.5832533,0.4510945,open on both,Local opening,0.7120708165,1,Review local land and antipad clearances
+433,SD_CLK,F.Cu,78.0743996,53.2518996,0.4510009,deeper reference,Local opening,0.7047238357,1,Review local land and antipad clearances
+434,CAN_TXD,B.Cu,23.035,7.725,0.451,deeper reference,Local opening,0.6964357696,1,Review local land and antipad clearances
+435,SD_CMD,In2,77.6209,37.3636,0.451,deeper reference,Local opening,0.7031815672,1,Review local land and antipad clearances
+436,I2C_SDA,F.Cu,56.3253,56.0426,0.451,deeper reference,Local opening,0.7099907014,1,Review local land and antipad clearances
+437,DISPLAY_DE,In2,53.8587,48.5647,0.451,deeper reference,Local opening,0.7135296925,1,Review local land and antipad clearances
+438,CAN2_MOSI,In2,41.1456,46.0,0.451,deeper reference,Local opening,0.8212567292,1,Review local land and antipad clearances
+439,CAN2_INT_MCU,In2,40.425,46.0,0.451,deeper reference,Local opening,0.8212567313,1,Review local land and antipad clearances
+440,CAN2_INT_N,B.Cu,41.21695,60.10165,0.4509998,deeper reference,Local opening,0.8179484842,1,Review local land and antipad clearances
+441,CAN2_INT_MCU,In2,65.5715,24.3863,0.4509998,deeper reference,Local opening,0.5511308979,1,Review local land and antipad clearances
+442,CAN2_MOSI,In2,65.22965,24.04445,0.4509998,deeper reference,Local opening,0.6898652623,1,Review local land and antipad clearances
+443,SD_CD_N,B.Cu,72.9013497,24.1986497,0.4509991,deeper reference,Local opening,0.8180860132,1,Review local land and antipad clearances
+444,EXC_FB,B.Cu,44.627475,69.5389703,0.4509705,open on both,Local opening,0.6937931411,1,Review local land and antipad clearances
+445,5V_SHUNT_ANODE,F.Cu,50.0377869,34.138097,0.4506402,open on both,Local opening,0.7119475112,1,Review local land and antipad clearances
+446,USB_DM,In2,44.9202967,-7.5434243,0.4506398,open on both,Local opening,0.6207512995,1,Review local land and antipad clearances
+447,USB_DM,In2,64.1288967,2.9444262,0.4506396,open on both,Local opening,0.6207521645,1,Review local land and antipad clearances
+448,CAN2_MOSI,In2,43.8637118,42.6906669,0.4506146,open on both,Local opening,0.7227791524,1,Review local land and antipad clearances
+449,USB_DM,B.Cu,44.8786599,-7.559689,0.4505554,open on both,Local opening,0.589304039,1,Review local land and antipad clearances
+450,I2C_SCL,B.Cu,63.8618333,27.7344569,0.4505389,open on both,Local opening,0.6132091226,1,Review local land and antipad clearances
+451,EXC_FB,F.Cu,44.627475,69.5402253,0.4505225,open on both,Local opening,0.6949402516,1,Review local land and antipad clearances
+452,GPS_TX_MCU,B.Cu,61.712525,21.00017,0.4505128,open on both,Local opening,0.7120709942,1,Review local land and antipad clearances
+453,5V_UV_RELEASE,In2,57.1912317,29.0736568,0.450507,open on both,Local opening,0.6589269872,1,Review local land and antipad clearances
+454,5V_SHUNT_ANODE,B.Cu,50.0542875,34.165718,0.4505058,open on both,Local opening,0.6733603532,1,Review local land and antipad clearances
+455,CAN_TX_MCU,F.Cu,67.727475,22.75,0.4505,open on both,Local opening,0.6740911117,1,Review local land and antipad clearances
+456,CAN_TX_MCU,B.Cu,47.572525,22.85,0.4505,open on both,Local opening,0.6740589923,1,Review local land and antipad clearances
+457,GPS_PPS_BUFFER,F.Cu,73.415025,10.6309,0.4505,open on both,Local opening,0.6722847271,1,Review local land and antipad clearances
+458,GPS_TX_MCU,F.Cu,71.840425,16.0654,0.4505,open on both,Local opening,0.6936159596,1,Review local land and antipad clearances
+459,RS485_A,F.Cu,21.75,74.477475,0.4505,open on both,Local opening,0.7105336134,1,Review local land and antipad clearances
+460,CAN2_L,In2,20.4,66.377475,0.4505,open on both,Local opening,0.702080588,1,Review local land and antipad clearances
+461,SD_CMD,F.Cu,82.017475,64.15,0.4505,open on both,Local opening,0.6212037015,1,Review local land and antipad clearances
+462,SD_CD_N,F.Cu,82.916875,70.7387,0.4505,open on both,Local opening,0.6929218212,1,Review local land and antipad clearances
+463,SD_CD_N,B.Cu,70.643725,23.6706,0.4505,open on both,Local opening,0.7119921816,1,Review local land and antipad clearances
+464,SD_CD_N,In2,76.0124,70.180025,0.4505,open on both,Local opening,0.7062234306,1,Review local land and antipad clearances
+465,SD_POWER_EN,B.Cu,78.914525,73.3612,0.4505,open on both,Local opening,0.6746881486,1,Review local land and antipad clearances
+466,SD_SLEW,B.Cu,82.2412,69.872375,0.4505,open on both,Local opening,0.7116682975,1,Review local land and antipad clearances
+467,SD_DAT1,F.Cu,81.951075,73.6245,0.4505,open on both,Local opening,0.7120035734,1,Review local land and antipad clearances
+468,I2C_SCL,B.Cu,52.3709,67.822525,0.4505,open on both,Local opening,0.5972028036,1,Review local land and antipad clearances
+469,CAN2_SCK,F.Cu,70.332274,22.365,0.4505,open on both,Local opening,0.6931677034,1,Review local land and antipad clearances
+470,CAN2_SCK,In2,70.332274,22.365,0.4505,open on both,Local opening,0.722704388,1,Review local land and antipad clearances
+471,CAN2_INT_MCU,In2,66.863775,24.1309,0.4505,open on both,Local opening,0.7012162891,1,Review local land and antipad clearances
+472,DISPLAY_TX,F.Cu,47.956525,36.7111,0.4505,open on both,Local opening,0.5924294662,1,Review local land and antipad clearances
+473,DISPLAY_RX,B.Cu,72.314475,30.512,0.4505,open on both,Local opening,0.6161900655,1,Review local land and antipad clearances
+474,DISPLAY_FLT_N,F.Cu,36.177475,67.7,0.4505,open on both,Local opening,0.6935175574,1,Review local land and antipad clearances
+475,DISPLAY_FLT_N,In2,36.177475,67.7,0.4505,open on both,Local opening,0.7230158937,1,Review local land and antipad clearances
+476,IMU_INT_MCU,In2,76.725025,4.9341,0.4505,open on both,Local opening,0.7230092931,1,Review local land and antipad clearances
+477,DISPLAY_LINE_GOOD,In1,-0.3528,43.711425,0.4505,open on both,Local opening,0.7064113073,1,Review local land and antipad clearances
+478,DISPLAY_LINE_GOOD,In1,18.7685,54.282775,0.4505,open on both,Local opening,0.7200303196,1,Review local land and antipad clearances
+479,5V_UV_RELEASE,B.Cu,57.4,30.977475,0.4505,open on both,Local opening,0.610598184,1,Review local land and antipad clearances
+480,5V_UV_RELEASE,In1,57.4,31.022525,0.4505,open on both,Local opening,0.7032964551,1,Review local land and antipad clearances
+481,3V3_VSEL_ADJ,B.Cu,31.022525,12.0,0.4505,open on both,Local opening,0.674488129,1,Review local land and antipad clearances
+482,RS485_A,F.Cu,16.522525,73.75,0.4505,open on both,Local opening,0.6927547798,1,Review local land and antipad clearances
+483,DISPLAY_TX,B.Cu,24.892125,47.08,0.4505,open on both,Local opening,0.7121243502,1,Review local land and antipad clearances
+484,DISPLAY_RX,B.Cu,20.719475,70.037,0.4505,open on both,Local opening,0.7120745111,1,Review local land and antipad clearances
+485,DISPLAY_EFUSE_RTN,B.Cu,23.222525,66.8,0.4505,open on both,Local opening,0.5862903165,1,Review local land and antipad clearances
+486,DISPLAY_SHDN,B.Cu,23.435925,67.6728,0.4505,open on both,Local opening,0.5949680186,1,Review local land and antipad clearances
+487,USB_VBUS_VALID,B.Cu,58.48,23.577475,0.4505,open on both,Local opening,0.7121050356,1,Review local land and antipad clearances
+488,USB_VBUS_VALID,B.Cu,86.88,22.137475,0.4505,open on both,Local opening,0.7119835356,1,Review local land and antipad clearances
+489,UART0_TX,B.Cu,78.4234,8.209575,0.4505,open on both,Local opening,0.6238684057,1,Review local land and antipad clearances
+490,DISPLAY_LINE_GOOD,In1,3.923275,48.95,0.4505,open on both,Local opening,0.7201468166,1,Review local land and antipad clearances
+491,3V3_ENABLE,F.Cu,26.225,0.977475,0.4505,open on both,Local opening,0.6920956973,1,Review local land and antipad clearances
+492,3V3_ENABLE,F.Cu,46.825,-0.122525,0.4505,open on both,Local opening,0.7121389713,1,Review local land and antipad clearances
+493,USB_VBUS_VALID,F.Cu,23.035,0.217475,0.4505,open on both,Local opening,0.7121151298,1,Review local land and antipad clearances
+494,USB_VBUS_VALID,B.Cu,23.035,0.262525,0.4505,open on both,Local opening,0.7121323682,1,Review local land and antipad clearances
+495,DISPLAY_LINE_GOOD,F.Cu,-0.375325,43.6889,0.4505,open on both,Local opening,0.6934326932,1,Review local land and antipad clearances
+496,GPS_PPS_BUFFER,B.Cu,73.3925,10.653425,0.4505,open on both,Local opening,0.617637677,1,Review local land and antipad clearances
+497,GPS_TX_BUFFER,B.Cu,69.3568,12.298625,0.4505,open on both,Local opening,0.7119231836,1,Review local land and antipad clearances
+498,UART0_RX,F.Cu,71.0,4.572525,0.4505,open on both,Local opening,0.7121088263,1,Review local land and antipad clearances
+499,CAN1_STB,B.Cu,40.042,7.757475,0.4505,open on both,Local opening,0.7120369722,1,Review local land and antipad clearances
+500,DISPLAY_DE,F.Cu,15.313575,71.4929,0.4505,open on both,Local opening,0.7113954604,1,Review local land and antipad clearances
+501,DISPLAY_DE,In2,15.313575,71.4929,0.4505,open on both,Local opening,0.7019894695,1,Review local land and antipad clearances
+502,DISPLAY_TX,F.Cu,15.287475,56.76,0.4505,open on both,Local opening,0.6741664283,1,Review local land and antipad clearances
+503,IMU_INT_MCU,F.Cu,76.7025,4.956625,0.4505,open on both,Local opening,0.6929392126,1,Review local land and antipad clearances
+504,USB_DM_MCU,F.Cu,71.644766,12.952525,0.4505,open on both,Local opening,0.6734658717,1,Review local land and antipad clearances
+505,USB_DP_MCU,F.Cu,70.374766,12.952525,0.4505,open on both,Local opening,0.6928739596,1,Review local land and antipad clearances
+506,USB_VBUS_VALID,B.Cu,23.035,7.097475,0.4505,open on both,Local opening,0.712132374,1,Review local land and antipad clearances
+507,DISPLAY_LINE_GOOD,In2,3.968325,48.95,0.4505,open on both,Local opening,0.699820731,1,Review local land and antipad clearances
+508,5V_UV_RELEASE,B.Cu,59.732525,34.61,0.4505,open on both,Local opening,0.6681042579,1,Review local land and antipad clearances
+509,CAN_RX_MCU,F.Cu,25.177475,18.7,0.4505,open on both,Local opening,0.7119208019,1,Review local land and antipad clearances
+510,CAN_RX_MCU,B.Cu,25.2,18.677475,0.4505,open on both,Local opening,0.6729359111,1,Review local land and antipad clearances
+511,CAN_RX_MCU,B.Cu,77.8,33.077475,0.4505,open on both,Local opening,0.6738410817,1,Review local land and antipad clearances
+512,CAN_TX_MCU,F.Cu,44.372525,22.65,0.4505,open on both,Local opening,0.6740862303,1,Review local land and antipad clearances
+513,CAN_TX_MCU,F.Cu,47.527475,22.85,0.4505,open on both,Local opening,0.6929965569,1,Review local land and antipad clearances
+514,CAN_TX_MCU,B.Cu,56.977475,24.75,0.4505,open on both,Local opening,0.6935822341,1,Review local land and antipad clearances
+515,GPS_FIX_RAW,B.Cu,44.814375,8.9561,0.4505,open on both,Local opening,0.7121368162,1,Review local land and antipad clearances
+516,GPS_FIX_RAW,B.Cu,47.2383,17.307175,0.4505,open on both,Local opening,0.7120755019,1,Review local land and antipad clearances
+517,UART0_TX,F.Cu,82.9548,26.848625,0.4505,open on both,Local opening,0.674428147,1,Review local land and antipad clearances
+518,3V3_ENABLE,In2,50.022525,41.9,0.4505,open on both,Local opening,0.7019832849,1,Review local land and antipad clearances
+519,3V3_ENABLE,In2,26.247525,1.0,0.4505,open on both,Local opening,0.7224655768,1,Review local land and antipad clearances
+520,CAN2_H,B.Cu,19.627475,62.625,0.4505,open on both,Local opening,0.6155670006,1,Review local land and antipad clearances
+521,CAN1_STB,F.Cu,40.577475,-0.7,0.4505,open on both,Local opening,0.6938137179,1,Review local land and antipad clearances
+522,CAN1_STB,In2,49.856525,22.18,0.4505,open on both,Local opening,0.6239901467,1,Review local land and antipad clearances
+523,SD_POWER_EN,F.Cu,82.8636,40.253975,0.4505,open on both,Local opening,0.7121099658,1,Review local land and antipad clearances
+524,SD_POWER_EN,F.Cu,84.8709,58.508975,0.4505,open on both,Local opening,0.6935865961,1,Review local land and antipad clearances
+525,SD_POWER_EN,In2,84.8709,58.554025,0.4505,open on both,Local opening,0.7063329822,1,Review local land and antipad clearances
+526,SD_POWER_EN,In2,82.8636,40.299025,0.4505,open on both,Local opening,0.7230862206,1,Review local land and antipad clearances
+527,I2C_SDA,F.Cu,72.8561,25.918475,0.4505,open on both,Local opening,0.6847270567,1,Review local land and antipad clearances
+528,I2C_SDA,F.Cu,50.432425,59.2695,0.4505,open on both,Local opening,0.5859954274,1,Review local land and antipad clearances
+529,I2C_SCL,F.Cu,71.9692,26.541575,0.4505,open on both,Local opening,0.5912156633,1,Review local land and antipad clearances
+530,I2C_SCL,F.Cu,62.959999,30.677475,0.4505,open on both,Local opening,0.7114384547,1,Review local land and antipad clearances
+531,I2C_SCL,B.Cu,54.5,47.877475,0.4505,open on both,Local opening,0.6942200603,1,Review local land and antipad clearances
+532,CAN2_MISO,F.Cu,47.200925,50.5892,0.4505,open on both,Local opening,0.6938787193,1,Review local land and antipad clearances
+533,CAN2_MISO,In2,51.5706,47.052575,0.4505,open on both,Local opening,0.7014647739,1,Review local land and antipad clearances
+534,CAN2_INT_MCU,In2,48.8389,41.716675,0.4505,open on both,Local opening,0.6768337735,1,Review local land and antipad clearances
+535,DISPLAY_TX,F.Cu,48.176875,38.4911,0.4505,open on both,Local opening,0.693240453,1,Review local land and antipad clearances
+536,DISPLAY_TX,F.Cu,71.7513,34.589975,0.4505,open on both,Local opening,0.6729129171,1,Review local land and antipad clearances
+537,DISPLAY_RX,F.Cu,72.337,30.534525,0.4505,open on both,Local opening,0.6935400141,1,Review local land and antipad clearances
+538,DISPLAY_RX,F.Cu,20.764525,70.037,0.4505,open on both,Local opening,0.7071969749,1,Review local land and antipad clearances
+539,CAN2_CS_N,F.Cu,59.062825,49.5873,0.4505,open on both,Local opening,0.712138928,1,Review local land and antipad clearances
+540,CAN2_RXD,F.Cu,35.667825,56.4334,0.4505,open on both,Local opening,0.7108477373,1,Review local land and antipad clearances
+541,DISPLAY_EN,F.Cu,35.75,57.647525,0.4505,open on both,Local opening,0.6936893256,1,Review local land and antipad clearances
+542,DISPLAY_EN,B.Cu,35.75,57.647525,0.4505,open on both,Local opening,0.711983823,1,Review local land and antipad clearances
+543,DISPLAY_FLT_N,F.Cu,32.577475,63.485,0.4505,open on both,Local opening,0.669365219,1,Review local land and antipad clearances
+544,DISPLAY_SHDN,F.Cu,35.331,62.798475,0.4505,open on both,Local opening,0.6742249914,1,Review local land and antipad clearances
+545,IMU_INT_MCU,F.Cu,57.464975,59.66,0.4505,open on both,Local opening,0.7038943697,1,Review local land and antipad clearances
+546,USB_VBUS_VALID,In2,58.48,23.622525,0.4505,open on both,Local opening,0.7231104493,1,Review local land and antipad clearances
+547,DISPLAY_FAULT_MCU_N,In2,36.127625,66.0893,0.4505,open on both,Local opening,0.7228485811,1,Review local land and antipad clearances
+548,DISPLAY_LINE_GOOD,In2,47.666675,60.9467,0.4505,open on both,Local opening,0.7021517279,1,Review local land and antipad clearances
+549,5V_SHUNT_ANODE,B.Cu,52.672475,36.5,0.4505,open on both,Local opening,0.5869082383,1,Review local land and antipad clearances
+550,GPS_TX_BUFFER,F.Cu,69.379325,12.2761,0.4505,open on both,Local opening,0.6935842503,1,Review local land and antipad clearances
+551,SD_CD_N,In2,82.9394,70.716175,0.4505,open on both,Local opening,0.6821300018,1,Review local land and antipad clearances
+552,SD_CD_N,In2,82.272625,25.7476,0.4505,open on both,Local opening,0.7230430212,1,Review local land and antipad clearances
+553,SD_POWER_EN,In2,78.892,73.338675,0.4505,open on both,Local opening,0.6845068383,1,Review local land and antipad clearances
+554,SD_SLEW,B.Cu,80.533875,72.3539,0.4505,open on both,Local opening,0.673320302,1,Review local land and antipad clearances
+555,SD_SLEW,In2,80.5565,72.331375,0.4505,open on both,Local opening,0.6845782844,1,Review local land and antipad clearances
+556,DISPLAY_RX,B.Cu,66.919525,32.296999,0.4505,open on both,Local opening,0.6790175228,1,Review local land and antipad clearances
+557,USB_DP,B.Cu,68.1540724,10.1759275,0.4504991,open on both,Local opening,0.6902302179,1,Review local land and antipad clearances
+558,DISPLAY_RX,B.Cu,16.7629275,69.2879276,0.4504991,open on both,Local opening,0.6934972888,1,Review local land and antipad clearances
+559,CAN1_STB,F.Cu,40.0579276,7.7959275,0.4504991,open on both,Local opening,0.6935354303,1,Review local land and antipad clearances
+560,SD_CMD,B.Cu,82.0240725,64.1659276,0.4504991,open on both,Local opening,0.6925383213,1,Review local land and antipad clearances
+561,SD_DAT1,F.Cu,83.8325725,70.1413725,0.4504991,open on both,Local opening,0.7113311954,1,Review local land and antipad clearances
+562,CAN2_MISO,In2,47.1624725,50.6051275,0.4504991,open on both,Local opening,0.7228590823,1,Review local land and antipad clearances
+563,DISPLAY_TX,B.Cu,47.9499275,36.7270276,0.4504991,open on both,Local opening,0.674150564,1,Review local land and antipad clearances
+564,CAN2_TXD,B.Cu,43.3585275,63.2090725,0.4504991,open on both,Local opening,0.6937177146,1,Review local land and antipad clearances
+565,DISPLAY_SHDN,In2,35.3150725,62.8369275,0.4504991,open on both,Local opening,0.6192792413,1,Review local land and antipad clearances
+566,DISPLAY_FAULT_MCU_N,F.Cu,36.0891724,66.1052275,0.4504991,open on both,Local opening,0.561333692,1,Review local land and antipad clearances
+567,UART0_TX,F.Cu,78.4074725,8.2161725,0.4504991,open on both,Local opening,0.6731053811,1,Review local land and antipad clearances
+568,GPS_PPS_RAW,F.Cu,64.9910725,15.5745276,0.4504991,open on both,Local opening,0.6977672456,1,Review local land and antipad clearances
+569,GPS_PPS_RAW,B.Cu,64.9910725,15.5745276,0.4504991,open on both,Local opening,0.6935778932,1,Review local land and antipad clearances
+570,GPS_SEARCH_BUFFER,B.Cu,33.6659275,23.1362276,0.4504991,open on both,Local opening,0.6933994904,1,Review local land and antipad clearances
+571,UART0_TX,B.Cu,82.9707276,26.8101724,0.4504991,open on both,Local opening,0.693340701,1,Review local land and antipad clearances
+572,SD_CD_N,B.Cu,73.7880725,25.0853724,0.4504991,open on both,Local opening,0.6228575939,1,Review local land and antipad clearances
+573,SD_CD_N,In2,81.6953724,22.6811275,0.4504991,open on both,Local opening,0.6850307148,1,Review local land and antipad clearances
+574,CAN2_MISO,F.Cu,71.1189725,26.7718725,0.4504991,open on both,Local opening,0.6908937146,1,Review local land and antipad clearances
+575,USB_VBUS_VALID,F.Cu,86.8640724,22.1759276,0.4504991,open on both,Local opening,0.7121204599,1,Review local land and antipad clearances
+576,DISPLAY_LINE_GOOD,In1,19.1687724,51.9586276,0.4504991,open on both,Local opening,0.7212986437,1,Review local land and antipad clearances
+577,GPS_TX_RAW,B.Cu,45.2288275,15.4547276,0.4504991,open on both,Local opening,0.6933396599,1,Review local land and antipad clearances
+578,CAN1_STB,F.Cu,78.4588385,15.5340725,0.4504991,open on both,Local opening,0.6733944405,1,Review local land and antipad clearances
+579,CAN1_STB,In2,78.4588385,15.5659276,0.4504991,open on both,Local opening,0.7064233313,1,Review local land and antipad clearances
+580,USB_DM_MCU,B.Cu,71.6288385,12.9140724,0.4504991,open on both,Local opening,0.7120053812,1,Review local land and antipad clearances
+581,USB_DM,F.Cu,21.2640725,-4.7090724,0.4504991,open on both,Local opening,0.6900574923,1,Review local land and antipad clearances
+582,CAN1_STB,F.Cu,20.9887724,6.5164275,0.4504991,open on both,Local opening,0.7114034487,1,Review local land and antipad clearances
+583,USB_DP,B.Cu,19.5409275,-4.3359276,0.4504991,open on both,Local opening,0.6704233225,1,Review local land and antipad clearances
+584,I2C_SCL,In2,54.3159275,41.3840724,0.4504991,open on both,Local opening,0.6702557897,1,Review local land and antipad clearances
+585,5V_UV_RELEASE,F.Cu,45.1908725,35.1977276,0.4504991,open on both,Local opening,0.7119862491,1,Review local land and antipad clearances
+586,5V_UV_RELEASE,In1,59.6940725,34.5940724,0.4504991,open on both,Local opening,0.706221999,1,Review local land and antipad clearances
+587,CAN_RX_MCU,F.Cu,77.7840724,33.1159276,0.4504991,open on both,Local opening,0.6733219986,1,Review local land and antipad clearances
+588,CAN_TX_MCU,B.Cu,73.7840724,16.7159275,0.4504991,open on both,Local opening,0.6935745188,1,Review local land and antipad clearances
+589,CAN_TX_MCU,B.Cu,67.7659276,22.7340724,0.4504991,open on both,Local opening,0.6162812984,1,Review local land and antipad clearances
+590,GPS_ANT_RF_BIASED,F.Cu,62.6604725,16.7094724,0.4504991,open on both,Local opening,0.6351866871,1,Review local land and antipad clearances
+591,GPS_FIX_RAW,F.Cu,44.8528276,8.9401724,0.4504991,open on both,Local opening,0.6158627745,1,Review local land and antipad clearances
+592,GPS_FIX_RAW,F.Cu,47.2542276,17.3456275,0.4504991,open on both,Local opening,0.6940796037,1,Review local land and antipad clearances
+593,GPS_FIX_RAW,B.Cu,44.8528276,8.9720275,0.4504991,open on both,Local opening,0.6927279556,1,Review local land and antipad clearances
+594,GPS_PPS_BUFFER,B.Cu,65.3855276,20.3720725,0.4504991,open on both,Local opening,0.693484861,1,Review local land and antipad clearances
+595,GPS_SEARCH_BUFFER,F.Cu,50.8671275,21.5475276,0.4504991,open on both,Local opening,0.5966128709,1,Review local land and antipad clearances
+596,GPS_SEARCH_BUFFER,F.Cu,31.3129725,16.3379724,0.4504991,open on both,Local opening,0.6729164561,1,Review local land and antipad clearances
+597,GPS_TX_BUFFER,F.Cu,65.2716276,17.0644276,0.4504991,open on both,Local opening,0.693649245,1,Review local land and antipad clearances
+598,GPS_TX_BUFFER,B.Cu,65.2716276,17.0325724,0.4504991,open on both,Local opening,0.7119880772,1,Review local land and antipad clearances
+599,GPS_TX_MCU,B.Cu,71.8019724,16.0813276,0.4504991,open on both,Local opening,0.7120688247,1,Review local land and antipad clearances
+600,UART0_TX,B.Cu,78.4393276,8.2480276,0.4504991,open on both,Local opening,0.6443728134,1,Review local land and antipad clearances
+601,3V3_ENABLE,F.Cu,49.9840724,41.9159275,0.4504991,open on both,Local opening,0.7113686388,1,Review local land and antipad clearances
+602,CAN2_H,F.Cu,19.6340724,62.6090724,0.4504991,open on both,Local opening,0.6144699585,1,Review local land and antipad clearances
+603,CAN2_L,F.Cu,20.3340725,62.2090725,0.4504991,open on both,Local opening,0.5907082638,1,Review local land and antipad clearances
+604,CAN1_STB,F.Cu,18.1734724,15.3515724,0.4504991,open on both,Local opening,0.7120059921,1,Review local land and antipad clearances
+605,CAN1_STB,F.Cu,49.8180725,22.1640724,0.4504991,open on both,Local opening,0.6717930573,1,Review local land and antipad clearances
+606,CAN1_STB,B.Cu,18.2053275,15.3515724,0.4504991,open on both,Local opening,0.6935920725,1,Review local land and antipad clearances
+607,SD_CMD,In2,77.4006935,27.2659276,0.4504991,open on both,Local opening,0.6011685476,1,Review local land and antipad clearances
+608,SD_CD_N,F.Cu,82.2660276,25.7316724,0.4504991,open on both,Local opening,0.6923958494,1,Review local land and antipad clearances
+609,SD_POWER_EN,F.Cu,78.9079275,73.3452724,0.4504991,open on both,Local opening,0.7114326152,1,Review local land and antipad clearances
+610,SD_POWER_EN,F.Cu,83.7631276,49.2579275,0.4504991,open on both,Local opening,0.7121351486,1,Review local land and antipad clearances
+611,SD_POWER_EN,In2,83.7312725,49.2260724,0.4504991,open on both,Local opening,0.7231428718,1,Review local land and antipad clearances
+612,SD_SLEW,In2,82.2252725,69.9108276,0.4504991,open on both,Local opening,0.6972466664,1,Review local land and antipad clearances
+613,SD_CLK,F.Cu,71.5836276,36.9266724,0.4504991,open on both,Local opening,0.6928230291,1,Review local land and antipad clearances
+614,SD_CLK,F.Cu,75.5472276,48.0681275,0.4504991,open on both,Local opening,0.7113011084,1,Review local land and antipad clearances
+615,SD_CLK,In2,75.5153725,48.0681275,0.4504991,open on both,Local opening,0.6258895063,1,Review local land and antipad clearances
+616,SD_DAT1,In2,81.9895276,73.6085724,0.4504991,open on both,Local opening,0.7072203648,1,Review local land and antipad clearances
+617,I2C_SDA,F.Cu,72.9956725,45.4836276,0.4504991,open on both,Local opening,0.6934863059,1,Review local land and antipad clearances
+618,I2C_SDA,B.Cu,52.0769276,70.3813275,0.4504991,open on both,Local opening,0.6722785009,1,Review local land and antipad clearances
+619,I2C_SDA,In2,76.8159275,43.6159276,0.4504991,open on both,Local opening,0.5937947726,1,Review local land and antipad clearances
+620,I2C_SCL,B.Cu,71.9532725,26.5481724,0.4504991,open on both,Local opening,0.6348862626,1,Review local land and antipad clearances
+621,I2C_SCL,In1,52.3868275,67.7840724,0.4504991,open on both,Local opening,0.6084454556,1,Review local land and antipad clearances
+622,CAN2_MOSI,F.Cu,67.2799275,21.9941725,0.4504991,open on both,Local opening,0.6144158957,1,Review local land and antipad clearances
+623,CAN2_MOSI,In2,67.2480724,22.0260276,0.4504991,open on both,Local opening,0.6203503666,1,Review local land and antipad clearances
+624,CAN2_MISO,F.Cu,51.5546724,47.0910275,0.4504991,open on both,Local opening,0.6935264907,1,Review local land and antipad clearances
+625,CAN2_INT_MCU,F.Cu,67.6707286,24.3209276,0.4504991,open on both,Local opening,0.6927367459,1,Review local land and antipad clearances
+626,CAN2_INT_MCU,In2,43.7015725,41.5054276,0.4504991,open on both,Local opening,0.7231177362,1,Review local land and antipad clearances
+627,DISPLAY_DE,F.Cu,70.8953724,27.8325725,0.4504991,open on both,Local opening,0.6740550733,1,Review local land and antipad clearances
+628,DISPLAY_TX,F.Cu,45.1634276,38.0237276,0.4504991,open on both,Local opening,0.6925253376,1,Review local land and antipad clearances
+629,DISPLAY_TX,B.Cu,45.1315725,37.9918725,0.4504991,open on both,Local opening,0.6743135861,1,Review local land and antipad clearances
+630,DISPLAY_TX,In2,15.3259276,56.7440724,0.4504991,open on both,Local opening,0.7230613351,1,Review local land and antipad clearances
+631,DISPLAY_RX,F.Cu,57.9560725,41.4079276,0.4504991,open on both,Local opening,0.7106561442,1,Review local land and antipad clearances
+632,CAN2_CS_N,B.Cu,59.0243725,49.6032275,0.4504991,open on both,Local opening,0.7121317772,1,Review local land and antipad clearances
+633,CAN2_RXD,F.Cu,45.0825725,59.1940725,0.4504991,open on both,Local opening,0.7113336328,1,Review local land and antipad clearances
+634,CAN2_RXD,B.Cu,45.0825725,59.2259276,0.4504991,open on both,Local opening,0.6934515642,1,Review local land and antipad clearances
+635,DISPLAY_EFUSE_RTN,F.Cu,23.1840724,66.8159275,0.4504991,open on both,Local opening,0.6406437042,1,Review local land and antipad clearances
+636,DISPLAY_SHDN,F.Cu,36.1144725,61.2746266,0.4504991,open on both,Local opening,0.6734222772,1,Review local land and antipad clearances
+637,DISPLAY_SHDN,B.Cu,33.4382724,64.6820276,0.4504991,open on both,Local opening,0.6738712576,1,Review local land and antipad clearances
+638,IMU_INT_MCU,F.Cu,64.4650276,53.7340724,0.4504991,open on both,Local opening,0.6935331919,1,Review local land and antipad clearances
+639,IMU_INT_MCU,In2,57.5034275,59.6440724,0.4504991,open on both,Local opening,0.7024563951,1,Review local land and antipad clearances
+640,USB_VBUS_VALID,B.Cu,59.9840724,18.0959275,0.4504991,open on both,Local opening,0.6941479854,1,Review local land and antipad clearances
+641,USB_DM,B.Cu,21.2959276,-4.7409275,0.4504991,open on both,Local opening,0.6704106063,1,Review local land and antipad clearances
+642,DISPLAY_FAULT_MCU_N,B.Cu,36.0891724,66.1052275,0.4504991,open on both,Local opening,0.5831439795,1,Review local land and antipad clearances
+643,DISPLAY_LINE_GOOD,In2,19.1687724,51.9267725,0.4504991,open on both,Local opening,0.7223559783,1,Review local land and antipad clearances
+644,5V_SHUNT_ANODE,F.Cu,52.7109276,36.4840724,0.4504991,open on both,Local opening,0.6722311618,1,Review local land and antipad clearances
+645,DISPLAY_LINE_GOOD,In2,-0.3687275,43.6729724,0.4504991,open on both,Local opening,0.7231434226,1,Review local land and antipad clearances
+646,USB_DP_MCU,B.Cu,70.3588384,12.9459276,0.4504991,open on both,Local opening,0.7118092181,1,Review local land and antipad clearances
+647,USB_DM,F.Cu,68.8640724,9.3790724,0.4504991,open on both,Local opening,0.5534426251,1,Review local land and antipad clearances
+648,DISPLAY_TX,F.Cu,59.3296724,32.3150276,0.4504991,open on both,Local opening,0.7083148758,1,Review local land and antipad clearances
+649,CAN2_MISO,B.Cu,41.8424,57.9393,0.45,open on both,Local opening,0.7121034458,1,Review local land and antipad clearances
+650,CAN2_MISO,In2,41.8424,57.9393,0.45,open on both,Local opening,0.7231122373,1,Review local land and antipad clearances
+651,DISPLAY_SHDN,F.Cu,36.1304,61.2361991,0.449999,open on both,Local opening,0.693645011,1,Review local land and antipad clearances
+652,DISPLAY_SHDN,B.Cu,36.1304,61.2361991,0.449999,open on both,Local opening,0.7120609026,1,Review local land and antipad clearances
+653,IMU_INT_MCU,F.Cu,73.16413,44.0958701,0.4488728,open on both,Local opening,0.6880772461,1,Review local land and antipad clearances
+654,SD_QOD,B.Cu,81.399171,70.9841709,0.4477131,deeper reference,Local opening,0.591125759,1,Review local land and antipad clearances
+655,CAN2_MOSI,In2,41.1456,55.0819665,0.44769,open on both,Local opening,0.8090224035,1,Review local land and antipad clearances
+656,CAN2_TXD,B.Cu,44.731225,61.836375,0.4456187,deeper reference,Local opening,0.7353896934,1,Review local land and antipad clearances
+657,USB_DP,F.Cu,19.54075,-4.3042499,0.445478,open on both,Local opening,0.5809094481,1,Review local land and antipad clearances
+658,CAN2_OSC2,B.Cu,43.1463,66.1037,0.4451944,deeper reference,Local opening,0.842011214,1,Review local land and antipad clearances
+659,DISPLAY_TX,In2,24.9143071,47.1556929,0.4438625,open on both,Local opening,0.7427138413,1,Review local land and antipad clearances
+660,CAN2_SCK,In2,52.165075,48.573575,0.4419417,open on both,Local opening,0.8525170077,1,Review local land and antipad clearances
+661,DISPLAY_SHDN,F.Cu,38.296685,58.783015,0.4416589,open on both,Local opening,0.7120763611,1,Review local land and antipad clearances
+662,SD_CD_N,F.Cu,70.63677,23.65503,0.4403861,open on both,Local opening,0.6936401548,1,Review local land and antipad clearances
+663,IMU_INT1,F.Cu,51.6219,64.3,0.438,deeper reference,Local opening,0.6852542555,1,Review local land and antipad clearances
+664,CAN1_STB,B.Cu,19.0,8.32817,0.4374,deeper reference,Local opening,0.6094324034,1,Review local land and antipad clearances
+665,SD_CLK,In2,74.664795,48.7221,0.4369,deeper reference,Local opening,0.6936324505,1,Review local land and antipad clearances
+666,CAN2_MOSI,F.Cu,46.69342,41.8601,0.4356,open on both,Local opening,0.7210442592,1,Review local land and antipad clearances
+667,CAN1_STB,In2,72.5115811,13.233198,0.4318608,deeper reference,Local opening,0.8352834375,1,Review local land and antipad clearances
+668,I2C_SDA,In2,77.4,44.6409539,0.4309011,deeper reference,Local opening,0.5676891477,1,Review local land and antipad clearances
+669,SD_CMD,In2,77.6209,35.0602651,0.427302,deeper reference,Local opening,0.8989964196,1,Review local land and antipad clearances
+670,GPS_TX_MCU,F.Cu,61.668755,21.001945,0.426677,open on both,Local opening,0.6937837953,1,Review local land and antipad clearances
+671,CAN2_TXD,B.Cu,36.421055,64.5800549,0.4251024,open on both,Local opening,0.6933315701,1,Review local land and antipad clearances
+672,USB_DP,F.Cu,19.22125,-3.725,0.425,open on both,Local opening,0.6151481858,1,Review local land and antipad clearances
+673,USB_DM,F.Cu,18.415,-3.71,0.4242641,open on both,Local opening,0.7119895086,1,Review local land and antipad clearances
+674,USB_DM,B.Cu,18.415,-3.71,0.4242641,open on both,Local opening,0.6934269377,1,Review local land and antipad clearances
+675,DISPLAY_FLT_N,F.Cu,34.4349996,67.535,0.4242634,open on both,Local opening,0.7471797381,1,Review local land and antipad clearances
+676,GPS_SEARCH_BUFFER,B.Cu,28.7795237,19.0547136,0.4231686,open on both,Local opening,0.6753228371,1,Review local land and antipad clearances
+677,CAN_TXD,B.Cu,26.8,2.5047263,0.418905,deeper reference,Local opening,0.7567679613,1,Review local land and antipad clearances
+678,CAN1_STB,B.Cu,20.98382,6.5005,0.4176,open on both,Local opening,0.693817523,1,Review local land and antipad clearances
+679,SD_CD_N,In2,82.9246575,70.8008425,0.4169823,open on both,Local opening,0.6828433392,1,Review local land and antipad clearances
+680,GPS_SEARCH_LED_A,F.Cu,30.6822093,9.6031907,0.4169533,deeper reference,Local opening,0.5967470825,1,Review local land and antipad clearances
+681,I2C_SCL,B.Cu,54.5009457,70.075,0.410362,deeper reference,Local opening,0.7330859895,1,Review local land and antipad clearances
+682,CAN2_OSC2,B.Cu,41.04347,66.09347,0.4098391,deeper reference,Local opening,0.8298936149,1,Review local land and antipad clearances
+683,CAN2_OSC1,B.Cu,38.5,63.9893608,0.404261,deeper reference,Local opening,0.81845311,1,Review local land and antipad clearances
+684,GPS_PPS_BUFFER,F.Cu,65.3553074,20.3083075,0.4042544,open on both,Local opening,0.7018656435,1,Review local land and antipad clearances
+685,CAN2_RXD,B.Cu,43.54,60.950165,0.4037,deeper reference,Local opening,0.5964087682,1,Review local land and antipad clearances
+686,CAN_RX_MCU,F.Cu,44.58117,40.8,0.4026,deeper reference,Local opening,0.8176682764,1,Review local land and antipad clearances
+687,SD_CMD,F.Cu,77.314741,27.2,0.4005,open on both,Local opening,0.7113958642,1,Review local land and antipad clearances
+688,OIL_EXC_FB,B.Cu,75.954975,33.4,0.4005,deeper reference,Local opening,0.5147878695,1,Review local land and antipad clearances
+689,DISPLAY_DE,In2,13.6861,69.1353923,0.399972,deeper reference,Local opening,0.8236567288,1,Review local land and antipad clearances
+690,DISPLAY_EN,B.Cu,37.19,57.0802713,0.3993,deeper reference,Local opening,0.6768133731,1,Review local land and antipad clearances
+691,USB_VBUS_VALID,In2,44.8058525,28.8,0.3978,deeper reference,Local opening,0.8521194852,1,Review local land and antipad clearances
+692,IMU_INT_MCU,In2,83.295895,22.125605,0.3819791,deeper reference,Local opening,0.8271945533,1,Review local land and antipad clearances
+693,I2C_SDA,B.Cu,73.024985,45.454315,0.3785843,open on both,Local opening,0.6740444017,1,Review local land and antipad clearances
+694,USB_DM,F.Cu,20.0133195,-1.6383195,0.3767335,open on both,Local opening,0.7323078515,1,Review local land and antipad clearances
+695,SD_DAT0,F.Cu,84.1046,66.0623454,0.375105,deeper reference,Local opening,0.8383420088,1,Review local land and antipad clearances
+696,I2C_SDA,In2,73.761905,35.986105,0.3703825,deeper reference,Local opening,0.8032589281,1,Review local land and antipad clearances
+697,DISPLAY_TX,B.Cu,48.2764,38.395662,0.3687597,open on both,Local opening,0.6897531558,1,Review local land and antipad clearances
+698,CAN2_CLKO,B.Cu,42.5,61.8061175,0.3677,deeper reference,Local opening,0.717443967,1,Review local land and antipad clearances
+699,GPS_TX_RAW,F.Cu,45.10782,15.4412,0.3636,open on both,Local opening,0.7335153206,1,Review local land and antipad clearances
+700,DISPLAY_DE,In2,21.0050513,61.5073512,0.3633115,deeper reference,Local opening,0.6856703264,1,Review local land and antipad clearances
+701,I2C_SDA,B.Cu,75.325,46.6194502,0.360995,deeper reference,Local opening,0.660484687,1,Review local land and antipad clearances
+702,DISPLAY_RX,B.Cu,18.432125,70.051875,0.3606245,deeper reference,Local opening,0.880527871,1,Review local land and antipad clearances
+703,CAN1_STB,B.Cu,39.034,1.0053056,0.359501,open on both,Local opening,0.6823470156,1,Review local land and antipad clearances
+704,CAN2_MOSI,B.Cu,41.4330138,55.2458862,0.3559921,open on both,Local opening,0.7024158835,1,Review local land and antipad clearances
+705,SD_CD_N,F.Cu,75.925,70.0523214,0.3555729,open on both,Local opening,0.6901714486,1,Review local land and antipad clearances
+706,I2C_SDA,B.Cu,73.297012,45.2,0.3542607,open on both,Local opening,0.6733053045,1,Review local land and antipad clearances
+707,CAN2_TXD,In2,38.512525,63.987475,0.3542605,deeper reference,Local opening,0.8159248806,1,Review local land and antipad clearances
+708,CAN2_CLKO,B.Cu,42.512525,63.262525,0.3542605,deeper reference,Local opening,0.8178533669,1,Review local land and antipad clearances
+709,CAN2_MISO,B.Cu,42.004925,57.349275,0.3542605,deeper reference,Local opening,0.7787334363,1,Review local land and antipad clearances
+710,RS485_A,In2,20.7375,74.2375,0.3535534,deeper reference,Local opening,0.8003366559,1,Review local land and antipad clearances
+711,RS485_A,In2,16.5125,73.7625,0.3535534,open on both,Local opening,0.7016340733,1,Review local land and antipad clearances
+712,RS485_A,In2,21.7375,74.4875,0.3535534,open on both,Local opening,0.7231432825,1,Review local land and antipad clearances
+713,CAN2_L,B.Cu,20.3375,62.2125,0.3535534,open on both,Local opening,0.4988340374,1,Review local land and antipad clearances
+714,UART0_RX,F.Cu,84.1032236,24.8366764,0.3528857,open on both,Local opening,0.7187350188,1,Review local land and antipad clearances
+715,OIL_EXC_FB,B.Cu,76.425,33.8675,0.35,deeper reference,Local opening,0.8705710273,1,Review local land and antipad clearances
+716,DISPLAY_FAULT_MCU_N,B.Cu,53.2510426,68.125,0.3488529,open on both,Local opening,0.6967720336,1,Review local land and antipad clearances
+717,CAN2_L,B.Cu,14.4801996,57.5623003,0.3479064,deeper reference,Local opening,0.577190446,1,Review local land and antipad clearances
+718,I2C_SDA,In1,50.5037,59.3806729,0.3474581,open on both,Local opening,0.6991385217,1,Review local land and antipad clearances
+719,SD_CLK,In2,71.579945,36.954845,0.3463409,open on both,Local opening,0.7229390478,1,Review local land and antipad clearances
+720,DISPLAY_SHDN,F.Cu,23.5603196,67.6605804,0.3456231,open on both,Local opening,0.6338820763,1,Review local land and antipad clearances
+721,GPS_SEARCH_BUFFER,B.Cu,38.194615,24.581585,0.3454924,open on both,Local opening,0.7640251243,1,Review local land and antipad clearances
+722,IMU_INT1,F.Cu,50.5747881,61.7522881,0.3444151,deeper reference,Local opening,0.8779227874,1,Review local land and antipad clearances
+723,DISPLAY_LINE_GOOD,In2,42.049875,60.934575,0.3429468,deeper reference,Local opening,0.8390835697,1,Review local land and antipad clearances
+724,CAN2_MOSI,F.Cu,44.562785,41.8731548,0.3429117,deeper reference,Local opening,0.811927462,1,Review local land and antipad clearances
+725,SD_CD_N,F.Cu,81.8628674,22.6772674,0.3413189,open on both,Local opening,0.7481088597,1,Review local land and antipad clearances
+726,DISPLAY_SHDN,B.Cu,38.1596674,58.7794326,0.3403337,open on both,Local opening,0.7178068452,1,Review local land and antipad clearances
+727,CAN2_SCK,In2,39.7400165,57.74519,0.3402292,open on both,Local opening,0.7343696124,1,Review local land and antipad clearances
+728,DISPLAY_LINE_GOOD,B.Cu,47.7012231,61.0996231,0.3400639,open on both,Local opening,0.7485200531,1,Review local land and antipad clearances
+729,USB_DM,B.Cu,68.88,9.412,0.34,open on both,Local opening,0.6900418741,1,Review local land and antipad clearances
+730,USB_DM,F.Cu,64.1624691,2.9627581,0.3382827,open on both,Local opening,0.6002501769,1,Review local land and antipad clearances
+731,OIL_FB,B.Cu,82.7078411,30.8590911,0.3380053,deeper reference,Local opening,0.8181018634,1,Review local land and antipad clearances
+732,IMU_INT1,F.Cu,54.4032,64.0,0.336,deeper reference,Local opening,0.8180620891,1,Review local land and antipad clearances
+733,CAN_RX_MCU,F.Cu,82.739435,15.524065,0.3206022,open on both,Local opening,0.7044342947,1,Review local land and antipad clearances
+734,DISPLAY_LINE_GOOD,B.Cu,-7.267025,42.066175,0.3189052,deeper reference,Local opening,0.7692000888,1,Review local land and antipad clearances
+735,3V3_ENABLE,B.Cu,46.81375,-0.08875,0.3181981,open on both,Local opening,0.7121389699,1,Review local land and antipad clearances
+736,SD_CMD,In2,77.881735,40.778435,0.3149454,deeper reference,Local opening,0.496606415,1,Review local land and antipad clearances
+737,DISPLAY_RX,F.Cu,16.7358993,69.0908993,0.3139751,open on both,Local opening,0.7417885918,1,Review local land and antipad clearances
+738,5V_SW,B.Cu,50.939,24.891,0.311127,open on both,Local opening,0.5768313355,1,Review local land and antipad clearances
+739,CAN2_H,B.Cu,18.461,64.791,0.311127,open on both,Local opening,0.6209120089,1,Review local land and antipad clearances
+740,I2C_SCL,F.Cu,54.399685,57.994515,0.3058944,open on both,Local opening,0.6742353791,1,Review local land and antipad clearances
+741,3V3_VSEL_ADJ,F.Cu,31.165025,12.05,0.3005,open on both,Local opening,0.7489116925,1,Review local land and antipad clearances
+742,CAN_TX_MCU,F.Cu,81.2,14.765,0.3,deeper reference,Local opening,0.6443141539,1,Review local land and antipad clearances
+743,CAN2_SCK,In2,39.7243,58.0367,0.3,open on both,Local opening,0.6798202391,1,Review local land and antipad clearances
+744,DISPLAY_FAULT_MCU_N,In2,53.1409,68.017465,0.2967,open on both,Local opening,0.6014414417,1,Review local land and antipad clearances
+745,3V3_SW,B.Cu,29.7854698,16.4895302,0.2961314,deeper reference,Local opening,0.3572767946,1,Review local land and antipad clearances
+746,GPS_PPS_RAW,F.Cu,64.99665,15.54825,0.2927422,open on both,Local opening,0.6752035416,1,Review local land and antipad clearances
+747,SD_POWER_EN,B.Cu,84.1788559,68.9513559,0.2924304,deeper reference,Local opening,0.6069690078,1,Review local land and antipad clearances
+748,CAN1_STB,F.Cu,40.978,17.6295397,0.289205,deeper reference,Local opening,0.8019002306,1,Review local land and antipad clearances
+749,CAN1_STB,F.Cu,43.8004603,20.452,0.289205,open on both,Local opening,0.6291590505,1,Review local land and antipad clearances
+750,GPS_SEARCH_BUFFER,F.Cu,46.871645,22.231145,0.2872268,open on both,Local opening,0.689444454,1,Review local land and antipad clearances
+751,IMU_INT_MCU,F.Cu,56.3221602,59.66,0.285801,deeper reference,Local opening,0.7937074969,1,Review local land and antipad clearances
+752,CAN1_STB,F.Cu,21.014725,6.490475,0.2835498,open on both,Local opening,0.7114048505,1,Review local land and antipad clearances
+753,DISPLAY_EFUSE_RTN,In2,27.33,66.6499999,0.2828434,open on both,Local opening,0.3970812815,1,Review local land and antipad clearances
+754,I2C_SCL,B.Cu,54.31,41.41,0.2828427,open on both,Local opening,0.6928649924,1,Review local land and antipad clearances
+755,5V_UV_RELEASE,B.Cu,57.41,31.01,0.2828427,open on both,Local opening,0.6497307928,1,Review local land and antipad clearances
+756,CAN_RX_MCU,F.Cu,24.29,35.69,0.2828427,deeper reference,Local opening,0.7400459533,1,Review local land and antipad clearances
+757,CAN_TX_MCU,F.Cu,57.01,24.74,0.2828427,open on both,Local opening,0.6939056329,1,Review local land and antipad clearances
+758,CAN_TX_MCU,F.Cu,73.81,16.69,0.2828427,open on both,Local opening,0.6935745551,1,Review local land and antipad clearances
+759,RS485_B,F.Cu,16.01,76.44,0.2828427,open on both,Local opening,0.5054902768,1,Review local land and antipad clearances
+760,USB_DP,B.Cu,19.31,-3.715,0.2828427,open on both,Local opening,0.5918067652,1,Review local land and antipad clearances
+761,USB_DM,B.Cu,19.99,-1.535,0.2828427,open on both,Local opening,0.693465405,1,Review local land and antipad clearances
+762,USB_DP,B.Cu,19.43,-3.455,0.2828427,open on both,Local opening,0.8277545038,1,Review local land and antipad clearances
+763,CAN_RX_MCU,F.Cu,24.09,35.39,0.2828427,deeper reference,Local opening,0.6896173648,1,Review local land and antipad clearances
+764,CAN_RX_MCU,F.Cu,24.5,35.8,0.2828427,deeper reference,Local opening,0.6911508588,1,Review local land and antipad clearances
+765,CAN2_STB,B.Cu,20.96,63.115,0.2828427,deeper reference,Local opening,0.5575927759,1,Review local land and antipad clearances
+766,5V_SW,B.Cu,50.716,25.1,0.28,open on both,Local opening,0.6415917317,1,Review local land and antipad clearances
+767,CAN2_SCK,In2,52.2333068,58.2481932,0.2798234,deeper reference,Local opening,0.5301037669,1,Review local land and antipad clearances
+768,CAN_TX_MCU,B.Cu,26.825,7.2219558,0.2791156,open on both,Local opening,0.7494721965,1,Review local land and antipad clearances
+769,USB_DP,F.Cu,68.1798521,10.150148,0.2786581,open on both,Local opening,0.6902689418,1,Review local land and antipad clearances
+770,GPS_ANT_RF_BIASED,B.Cu,62.6764,16.71156,0.2768,open on both,Local opening,0.5422355209,1,Review local land and antipad clearances
+771,CAN1_STB,In2,66.0461669,19.62,0.276662,deeper reference,Local opening,0.8395636751,1,Review local land and antipad clearances
+772,DISPLAY_DE,In2,65.0486911,35.2429,0.2758228,deeper reference,Local opening,0.7867354148,1,Review local land and antipad clearances
+773,5V_UV_RELEASE,B.Cu,57.4,29.2136729,0.2734577,open on both,Local opening,0.7395406251,1,Review local land and antipad clearances
+774,CAN2_STB,B.Cu,38.4213695,57.6361305,0.2731589,deeper reference,Local opening,0.7314790933,1,Review local land and antipad clearances
+775,CAN2_OSC1,B.Cu,37.50931,66.01569,0.2633266,deeper reference,Local opening,0.7507552237,1,Review local land and antipad clearances
+776,SD_DAT0,F.Cu,83.15162,67.0237,0.2629,deeper reference,Local opening,0.843423838,1,Review local land and antipad clearances
+777,SD_CMD,F.Cu,81.8174968,64.1878832,0.260307,open on both,Local opening,0.7122125304,1,Review local land and antipad clearances
+778,CAN2_INT_MCU,B.Cu,43.7267,41.4803,0.2602153,open on both,Local opening,0.7120919881,1,Review local land and antipad clearances
+779,CAN2_MOSI,In2,41.3736,55.2883294,0.259774,open on both,Local opening,0.7386414355,1,Review local land and antipad clearances
+780,GPS_TX_RAW,F.Cu,45.22201,15.34249,0.2576697,open on both,Local opening,0.7102125872,1,Review local land and antipad clearances
+781,DISPLAY_EFUSE_RTN,F.Cu,27.128535,66.465839,0.2573343,open on both,Local opening,0.5382188626,1,Review local land and antipad clearances
+782,DISPLAY_RX,B.Cu,68.4141569,32.296999,0.2568615,deeper reference,Local opening,0.7693423945,1,Review local land and antipad clearances
+783,IMU_INT_MCU,B.Cu,73.18843,44.08843,0.255407,open on both,Local opening,0.6032269961,1,Review local land and antipad clearances
+784,CAN2_MISO,In2,70.89588,26.7878,0.2516,open on both,Local opening,0.5219021512,1,Review local land and antipad clearances
+785,CAN2_STB,B.Cu,38.46,57.5849247,0.251505,deeper reference,Local opening,0.7985636007,1,Review local land and antipad clearances
+786,CAN2_TXD,In2,38.487475,64.0,0.2505,deeper reference,Local opening,0.7976274784,1,Review local land and antipad clearances
+787,CAN2_CLKO,B.Cu,42.5,63.237475,0.2505,deeper reference,Local opening,0.6923667451,1,Review local land and antipad clearances
+788,USB_DP,F.Cu,64.47579,2.1780154,0.250289,open on both,Local opening,0.6894886799,1,Review local land and antipad clearances
+789,DISPLAY_FLT_N,In2,32.6,63.49735,0.246999,open on both,Local opening,0.7062104973,1,Review local land and antipad clearances
+790,CAN2_INT_MCU,B.Cu,67.646096,24.296295,0.2462146,open on both,Local opening,0.6930420302,1,Review local land and antipad clearances
+791,USB_DP,F.Cu,64.4843117,2.4243117,0.2410311,open on both,Local opening,0.5593628063,1,Review local land and antipad clearances
+792,IMU_INT_MCU,F.Cu,78.990697,8.018997,0.2376741,deeper reference,Local opening,0.7020455282,1,Review local land and antipad clearances
+793,5V_UV_RELEASE,B.Cu,57.22026,29.069375,0.2338865,open on both,Local opening,0.6795912943,1,Review local land and antipad clearances
+794,CAN_RX_MCU,F.Cu,25.4082601,35.8917399,0.2336316,deeper reference,Local opening,0.6719012665,1,Review local land and antipad clearances
+795,OIL_FB,B.Cu,82.78125,30.9440255,0.2305101,deeper reference,Local opening,0.8284396896,1,Review local land and antipad clearances
+796,CAN2_INT_MCU,B.Cu,43.912998,41.3055,0.2299605,open on both,Local opening,0.7878057144,1,Review local land and antipad clearances
+797,IMU_INT_MCU,F.Cu,56.232197,59.76176,0.229467,deeper reference,Local opening,0.7810586574,1,Review local land and antipad clearances
+798,CAN2_MOSI,F.Cu,44.585335,41.8601,0.2287,deeper reference,Local opening,0.6841914572,1,Review local land and antipad clearances
+799,CAN_RX_MCU,B.Cu,26.671765,13.205835,0.2281126,deeper reference,Local opening,0.4940092022,1,Review local land and antipad clearances
+800,IMU_INT_MCU,B.Cu,78.269165,39.791935,0.2281126,open on both,Local opening,0.4952593589,1,Review local land and antipad clearances
+801,IMU_INT1,F.Cu,50.5762481,61.7762481,0.2276912,deeper reference,Local opening,0.8366223203,1,Review local land and antipad clearances
+802,IMU_INT_MCU,F.Cu,78.9991,8.0386111,0.2242218,deeper reference,Local opening,0.7008914057,1,Review local land and antipad clearances
+803,DISPLAY_TX,B.Cu,70.99922,34.60462,0.2228801,deeper reference,Local opening,0.8010326338,1,Review local land and antipad clearances
+804,I2C_SCL,B.Cu,69.45234,50.75786,0.2223144,deeper reference,Local opening,0.6842689395,1,Review local land and antipad clearances
+805,CAN_TX_MCU,B.Cu,26.964065,7.067285,0.2221292,open on both,Local opening,0.6928992042,1,Review local land and antipad clearances
+806,CANH,B.Cu,19.0889659,9.175,0.220682,deeper reference,Local opening,0.7025589056,1,Review local land and antipad clearances
+807,CAN2_OSC1,B.Cu,38.5076065,64.0576065,0.215145,deeper reference,Local opening,0.8042674968,1,Review local land and antipad clearances
+808,CAN2_MISO,B.Cu,41.9579,57.3963,0.212132,deeper reference,Local opening,0.7907544183,1,Review local land and antipad clearances
+809,CAN2_MISO,In2,41.8769,57.4773,0.212132,deeper reference,Local opening,0.749944922,1,Review local land and antipad clearances
+810,DISPLAY_SLEW,F.Cu,32.5925,64.6825,0.212132,open on both,Local opening,0.6921172643,1,Review local land and antipad clearances
+811,GPS_ANT_RF_BIASED,B.Cu,62.6838763,16.4411237,0.211462,open on both,Local opening,0.6585256097,1,Review local land and antipad clearances
+812,CAN2_OSC2,B.Cu,41.0,66.03944,0.2112,deeper reference,Local opening,0.6320313059,1,Review local land and antipad clearances
+813,CAN_TX_MCU,B.Cu,26.965315,7.067685,0.2088793,open on both,Local opening,0.6928492499,1,Review local land and antipad clearances
+814,DISPLAY_RX,B.Cu,18.6274146,69.867,0.208291,deeper reference,Local opening,0.8627806302,1,Review local land and antipad clearances
+815,SD_CD_N,F.Cu,76.59773,68.25727,0.2056267,deeper reference,Local opening,0.8516039027,1,Review local land and antipad clearances
+816,USB_DM,B.Cu,19.8,-1.7352361,0.2047228,open on both,Local opening,0.8023156815,1,Review local land and antipad clearances
+817,CAN_TX_MCU,F.Cu,57.2102361,24.55,0.2047228,open on both,Local opening,0.7937280106,1,Review local land and antipad clearances
+818,CAN_TX_MCU,F.Cu,74.0102361,16.5,0.2047228,open on both,Local opening,0.7742450469,1,Review local land and antipad clearances
+819,CAN1_STB,F.Cu,21.2153967,6.3,0.2039341,open on both,Local opening,0.8018719591,1,Review local land and antipad clearances
+820,USB_DP,B.Cu,20.2,-2.705025,0.2005,deeper reference,Local opening,0.5017145644,1,Review local land and antipad clearances
+821,USB_DP,B.Cu,19.3,-2.705025,0.2005,deeper reference,Local opening,0.4973616727,1,Review local land and antipad clearances
+822,USB_DM,B.Cu,18.7,-2.705025,0.2005,deeper reference,Local opening,0.5035397609,1,Review local land and antipad clearances
+823,USB_DM,B.Cu,19.8,-2.584975,0.2005,deeper reference,Local opening,0.4980136111,1,Review local land and antipad clearances
+824,CAN_RX_MCU,B.Cu,26.3,14.29,0.2,deeper reference,Local opening,0.8012111142,1,Review local land and antipad clearances
+825,CAN_RX_MCU,B.Cu,25.8,15.39,0.2,deeper reference,Local opening,0.563298074,1,Review local land and antipad clearances
+826,CAN_RX_MCU,B.Cu,26.7,13.39,0.2,deeper reference,Local opening,0.5686974295,1,Review local land and antipad clearances
+827,CAN_RX_MCU,B.Cu,78.2,29.11,0.2,deeper reference,Local opening,0.9082712532,1,Review local land and antipad clearances
+828,CAN_RX_MCU,B.Cu,25.3,16.31,0.2,deeper reference,Local opening,0.5180905628,1,Review local land and antipad clearances
+829,CAN2_L,B.Cu,21.01,65.8,0.2,deeper reference,Local opening,0.6314789541,1,Review local land and antipad clearances
+830,GPS_SEARCH_BUFFER,F.Cu,46.6687083,22.0382,0.199834,open on both,Local opening,0.7922953918,1,Review local land and antipad clearances
+831,CAN_TX_MCU,F.Cu,81.142975,15.157025,0.198697,deeper reference,Local opening,0.8154732965,1,Review local land and antipad clearances
+832,DISPLAY_SHDN,F.Cu,33.447275,64.659175,0.1958686,open on both,Local opening,0.6914793803,1,Review local land and antipad clearances
+833,DISPLAY_DE,In2,17.840225,59.1,0.1955,deeper reference,Local opening,0.6939819419,1,Review local land and antipad clearances
+834,GPS_PPS_RAW,F.Cu,64.8,15.3419159,0.1936823,open on both,Local opening,0.7922457604,1,Review local land and antipad clearances
+835,USB_DP,F.Cu,68.3765869,9.962959,0.190918,open on both,Local opening,0.774138392,1,Review local land and antipad clearances
+836,DISPLAY_FAULT_MCU_N,In2,53.1342084,67.7289084,0.1892667,open on both,Local opening,0.7951228816,1,Review local land and antipad clearances
+837,CAN2_CLKO,B.Cu,42.493335,61.698335,0.1885147,deeper reference,Local opening,0.7892244511,1,Review local land and antipad clearances
+838,CAN2_TXD,B.Cu,44.81,61.748305,0.1859,deeper reference,Local opening,0.5972145774,1,Review local land and antipad clearances
+839,SD_CMD,In2,77.62738,35.03242,0.1832821,deeper reference,Local opening,0.8630975609,1,Review local land and antipad clearances
+840,I2C_SCL,F.Cu,54.1852494,58.2,0.1790123,open on both,Local opening,0.5584931021,1,Review local land and antipad clearances
+841,3V3_ENABLE,B.Cu,46.6,0.13375,0.175,open on both,Local opening,0.828566658,1,Review local land and antipad clearances
+842,CAN2_H,B.Cu,18.6786587,65.0,0.1731748,open on both,Local opening,0.7958727888,1,Review local land and antipad clearances
+843,DISPLAY_RX,F.Cu,16.747,69.2635,0.17,open on both,Local opening,0.7121198878,1,Review local land and antipad clearances
+844,CAN2_MOSI,In2,46.736042,35.995158,0.1680651,deeper reference,Local opening,0.7887345108,1,Review local land and antipad clearances
+845,I2C_SCL,In2,66.192729,29.2879369,0.1661084,deeper reference,Local opening,0.7164329172,1,Review local land and antipad clearances
+846,DISPLAY_EFUSE_RTN,F.Cu,27.13416,66.465839,0.1651809,open on both,Local opening,0.5542218301,1,Review local land and antipad clearances
+847,IMU_INT1,F.Cu,54.29425,64.00575,0.1626346,deeper reference,Local opening,0.8564119933,1,Review local land and antipad clearances
+848,CAN_RX_MCU,F.Cu,82.9548,15.3005696,0.1626075,open on both,Local opening,0.8186189668,1,Review local land and antipad clearances
+849,DISPLAY_DE,In2,13.68043,69.01973,0.1603718,deeper reference,Local opening,0.7917385007,1,Review local land and antipad clearances
+850,3V3_VSEL_ADJ,F.Cu,31.0075,12.0025,0.1581139,open on both,Local opening,0.7119416571,1,Review local land and antipad clearances
+851,I2C_SCL,In1,54.40495,65.76595,0.1569777,deeper reference,Local opening,0.8932055494,1,Review local land and antipad clearances
+852,5V_UV_RELEASE,In1,57.4,32.2924207,0.1515857,open on both,Local opening,0.7865292386,1,Review local land and antipad clearances
+853,CAN2_MOSI,B.Cu,41.4456,55.090801,0.149999,open on both,Local opening,0.7017897938,1,Review local land and antipad clearances
+854,CAN2_MOSI,In2,41.4456,55.090801,0.149999,open on both,Local opening,0.7117319043,1,Review local land and antipad clearances
+855,CAN2_L,B.Cu,21.60733,65.4,0.1466,deeper reference,Local opening,0.6349080904,1,Review local land and antipad clearances
+856,USB_VBUS_VALID,In2,44.96516,28.79484,0.1459468,deeper reference,Local opening,0.8745284377,1,Review local land and antipad clearances
+857,USB_DM,F.Cu,64.3968553,3.19,0.1428864,open on both,Local opening,0.7603074623,1,Review local land and antipad clearances
+858,IMU_INT1,F.Cu,51.395,64.195,0.1414214,deeper reference,Local opening,0.7356932875,1,Review local land and antipad clearances
+859,CAN_RX_MCU,F.Cu,25.595,27.405,0.1414214,deeper reference,Local opening,0.5257021622,1,Review local land and antipad clearances
+860,CAN_RX_MCU,B.Cu,26.005,14.795,0.1414214,deeper reference,Local opening,0.5776492476,1,Review local land and antipad clearances
+861,CAN_RX_MCU,B.Cu,25.405,16.095,0.1414214,deeper reference,Local opening,0.5050215709,1,Review local land and antipad clearances
+862,CAN_RX_MCU,B.Cu,25.295,16.505,0.1414214,deeper reference,Local opening,0.4931802919,1,Review local land and antipad clearances
+863,I2C_SCL,In2,54.405,57.995,0.1414214,open on both,Local opening,0.7228140883,1,Review local land and antipad clearances
+864,CAN_RX_MCU,B.Cu,25.905,14.995,0.1414214,deeper reference,Local opening,0.552832708,1,Review local land and antipad clearances
+865,CAN_RX_MCU,B.Cu,26.705,13.195,0.1414214,deeper reference,Local opening,0.4940992964,1,Review local land and antipad clearances
+866,CAN_RX_MCU,B.Cu,25.705,15.495,0.1414214,deeper reference,Local opening,0.5223831963,1,Review local land and antipad clearances
+867,CAN_RX_MCU,B.Cu,26.205,14.395,0.1414214,deeper reference,Local opening,0.6786509038,1,Review local land and antipad clearances
+868,CAN_RX_MCU,B.Cu,26.495,13.805,0.1414214,deeper reference,Local opening,0.4919899765,1,Review local land and antipad clearances
+869,CAN_RX_MCU,B.Cu,26.595,13.605,0.1414214,deeper reference,Local opening,0.4934608064,1,Review local land and antipad clearances
+870,CAN_RX_MCU,B.Cu,25.505,15.895,0.1414214,deeper reference,Local opening,0.5089556669,1,Review local land and antipad clearances
+871,CAN_RX_MCU,B.Cu,25.305,16.295,0.1414214,deeper reference,Local opening,0.4931806898,1,Review local land and antipad clearances
+872,CAN_RX_MCU,B.Cu,26.695,13.405,0.1414214,deeper reference,Local opening,0.493573763,1,Review local land and antipad clearances
+873,CAN_RX_MCU,B.Cu,26.305,14.095,0.1414214,deeper reference,Local opening,0.7746452879,1,Review local land and antipad clearances
+874,CAN_RX_MCU,B.Cu,25.605,15.695,0.1414214,deeper reference,Local opening,0.5145440096,1,Review local land and antipad clearances
+875,CAN_RX_MCU,B.Cu,25.805,15.195,0.1414214,deeper reference,Local opening,0.5331836808,1,Review local land and antipad clearances
+876,CAN_RX_MCU,B.Cu,26.105,14.595,0.1414214,deeper reference,Local opening,0.6165912759,1,Review local land and antipad clearances
+877,CAN_RX_MCU,B.Cu,78.295,29.005,0.1414214,deeper reference,Local opening,0.8396243534,1,Review local land and antipad clearances
+878,IMU_INT1,F.Cu,51.295,63.995,0.1414214,deeper reference,Local opening,0.798328155,1,Review local land and antipad clearances
+879,IMU_INT1,F.Cu,51.165,63.265,0.1414214,deeper reference,Local opening,0.9381140102,1,Review local land and antipad clearances
+880,IMU_INT1,F.Cu,51.595,64.295,0.1414214,deeper reference,Local opening,0.7310454519,1,Review local land and antipad clearances
+881,USB_DM,B.Cu,68.8849841,9.7399841,0.1409717,open on both,Local opening,0.7692650914,1,Review local land and antipad clearances
+882,DISPLAY_LINE_GOOD,B.Cu,47.6892,60.953745,0.1409,open on both,Local opening,0.6933243015,1,Review local land and antipad clearances
+883,DISPLAY_SHDN,B.Cu,38.30527,58.7674,0.1406,open on both,Local opening,0.7119600055,1,Review local land and antipad clearances
+884,3V3_ENABLE,In2,74.004955,4.104955,0.1401486,deeper reference,Local opening,0.7110508554,1,Review local land and antipad clearances
+885,SD_CD_N,F.Cu,81.718275,22.6652,0.1395,open on both,Local opening,0.7119943724,1,Review local land and antipad clearances
+886,CAN2_SCK,In2,52.2432,48.658625,0.1385,open on both,Local opening,0.7876424967,1,Review local land and antipad clearances
+887,DISPLAY_SHDN,F.Cu,23.420135,67.6728,0.1347,open on both,Local opening,0.5910438172,1,Review local land and antipad clearances
+888,3V3_VSEL_ADJ,F.Cu,34.95625,13.6525,0.1346291,deeper reference,Local opening,0.8574113784,1,Review local land and antipad clearances
+889,SD_CLK,In2,71.8126,37.1941949,0.1338988,open on both,Local opening,0.8259332033,1,Review local land and antipad clearances
+890,I2C_SDA,In1,50.41459,59.27419,0.1326532,open on both,Local opening,0.7010780537,1,Review local land and antipad clearances
+891,DISPLAY_FAULT_MCU_N,B.Cu,53.145535,68.036935,0.1310976,open on both,Local opening,0.6935177078,1,Review local land and antipad clearances
+892,GPS_TX_RAW,F.Cu,45.3997153,15.1647847,0.1305409,open on both,Local opening,0.8102017936,1,Review local land and antipad clearances
+893,CAN1_STB,B.Cu,39.038575,0.861424,0.1293992,open on both,Local opening,0.7891694762,1,Review local land and antipad clearances
+894,UART0_RX,F.Cu,84.23597,24.8242,0.1266,open on both,Local opening,0.6921177789,1,Review local land and antipad clearances
+895,CAN2_L,B.Cu,20.0937072,61.975,0.1258558,open on both,Local opening,0.7826692616,1,Review local land and antipad clearances
+896,SD_CD_N,F.Cu,76.00803,70.15313,0.1236023,open on both,Local opening,0.6742497779,1,Review local land and antipad clearances
+897,CAN2_CS_N,B.Cu,51.8068223,56.8207777,0.1194247,deeper reference,Local opening,0.6507212523,1,Review local land and antipad clearances
+898,USB_VBUS_VALID,In2,63.44,12.9117134,0.1191812,deeper reference,Local opening,0.8932738708,1,Review local land and antipad clearances
+899,CAN2_TXD,B.Cu,36.421055,64.596745,0.1175219,open on both,Local opening,0.693593545,1,Review local land and antipad clearances
+900,GPS_EXT_ANT,B.Cu,63.555775,8.8,0.1155,deeper reference,Local opening,0.4469952305,1,Review local land and antipad clearances
+901,DISPLAY_RX,B.Cu,17.5930117,70.1180126,0.1127792,deeper reference,Local opening,0.6479696517,1,Review local land and antipad clearances
+902,DISPLAY_TX,B.Cu,48.20325,38.48725,0.1088944,open on both,Local opening,0.6690590045,1,Review local land and antipad clearances
+903,USB_DP,B.Cu,19.5052361,-3.525,0.1047228,open on both,Local opening,0.7797155871,1,Review local land and antipad clearances
+904,DISPLAY_DE,In2,13.6897836,71.0465836,0.1041891,deeper reference,Local opening,0.935664117,1,Review local land and antipad clearances
+905,3V3_VSEL_ADJ,F.Cu,33.9855,13.10725,0.1006231,deeper reference,Local opening,0.6684556869,1,Review local land and antipad clearances
+906,CAN_RX_MCU,F.Cu,24.1,35.405,0.1,deeper reference,Local opening,0.6385955633,1,Review local land and antipad clearances
+907,CAN_RX_MCU,F.Cu,25.5,27.505,0.1,deeper reference,Local opening,0.5300069446,1,Review local land and antipad clearances
+908,CAN_RX_MCU,B.Cu,26.5,13.705,0.1,deeper reference,Local opening,0.5272825416,1,Review local land and antipad clearances
+909,CAN_RX_MCU,B.Cu,25.6,15.795,0.1,deeper reference,Local opening,0.5363166882,1,Review local land and antipad clearances
+910,CAN_TX_MCU,In1,38.145,16.5,0.1,deeper reference,Local opening,0.7148433764,1,Review local land and antipad clearances
+911,CAN_TX_MCU,In1,28.495,7.95,0.1,deeper reference,Local opening,0.8405427553,1,Review local land and antipad clearances
+912,CAN_TX_MCU,In1,29.045,8.2,0.1,deeper reference,Local opening,0.8030245641,1,Review local land and antipad clearances
+913,3V3_VSEL_ADJ,F.Cu,34.245,13.3,0.1,deeper reference,Local opening,0.8426978904,1,Review local land and antipad clearances
+914,USB_DP,B.Cu,19.205,-3.725,0.1,open on both,Local opening,0.6171173488,1,Review local land and antipad clearances
+915,IMU_INT1,F.Cu,51.495,64.2,0.1,deeper reference,Local opening,0.6884804473,1,Review local land and antipad clearances
+916,USB_DM,F.Cu,20.0,-1.53,0.1,open on both,Local opening,0.7120826283,1,Review local land and antipad clearances
+917,CAN_RX_MCU,B.Cu,26.0,14.895,0.1,deeper reference,Local opening,0.6150060896,1,Review local land and antipad clearances
+918,CAN_RX_MCU,B.Cu,25.5,15.995,0.1,deeper reference,Local opening,0.5277919792,1,Review local land and antipad clearances
+919,CAN_RX_MCU,B.Cu,26.1,14.695,0.1,deeper reference,Local opening,0.6584361806,1,Review local land and antipad clearances
+920,CAN_RX_MCU,B.Cu,26.4,13.905,0.1,deeper reference,Local opening,0.5099818771,1,Review local land and antipad clearances
+921,CAN_RX_MCU,B.Cu,25.9,15.095,0.1,deeper reference,Local opening,0.5847454371,1,Review local land and antipad clearances
+922,CAN_RX_MCU,B.Cu,26.6,13.505,0.1,deeper reference,Local opening,0.5517569544,1,Review local land and antipad clearances
+923,CAN_RX_MCU,B.Cu,26.2,14.495,0.1,deeper reference,Local opening,0.7204293688,1,Review local land and antipad clearances
+924,CAN_RX_MCU,B.Cu,25.7,15.595,0.1,deeper reference,Local opening,0.5477605638,1,Review local land and antipad clearances
+925,CAN_RX_MCU,F.Cu,24.395,35.7,0.1,deeper reference,Local opening,0.6561587855,1,Review local land and antipad clearances
+926,CAN_RX_MCU,B.Cu,25.4,16.195,0.1,deeper reference,Local opening,0.5234827277,1,Review local land and antipad clearances
+927,3V3_VSEL_ADJ,F.Cu,34.705,13.55,0.1,deeper reference,Local opening,0.7550880077,1,Review local land and antipad clearances
+928,IMU_INT1,F.Cu,51.3,64.005,0.1,deeper reference,Local opening,0.8366483235,1,Review local land and antipad clearances
+929,3V3_ENABLE,In2,75.1,5.6952159,0.095682,deeper reference,Local opening,0.6878370984,1,Review local land and antipad clearances
+930,I2C_SCL,B.Cu,54.4105,57.978925,0.0955,open on both,Local opening,0.7119865616,1,Review local land and antipad clearances
+931,IMU_INT_MCU,F.Cu,56.3045175,59.925,0.0940909,deeper reference,Local opening,0.8617977337,1,Review local land and antipad clearances
+932,CAN_RX_MCU,B.Cu,78.1967133,29.3032867,0.0929619,deeper reference,Local opening,0.9084407102,1,Review local land and antipad clearances
+933,GPS_EXT_ANT,B.Cu,63.603275,11.953275,0.092631,deeper reference,Local opening,0.8122550349,1,Review local land and antipad clearances
+934,I2C_SDA,In2,73.5131,26.6025779,0.0915584,deeper reference,Local opening,0.8984078226,1,Review local land and antipad clearances
+935,SD_CLK,In2,74.864605,48.718895,0.0906511,deeper reference,Local opening,0.8298047136,1,Review local land and antipad clearances
+936,3V3_VSEL_ADJ,F.Cu,33.235537,12.455,0.089261,deeper reference,Local opening,0.9064315931,1,Review local land and antipad clearances
+937,GPS_TX_RAW,F.Cu,45.2129,15.43444,0.0872,open on both,Local opening,0.6733592925,1,Review local land and antipad clearances
+938,I2C_SCL,B.Cu,75.9780448,46.6405448,0.0861199,deeper reference,Local opening,0.5838708271,1,Review local land and antipad clearances
+939,CAN2_MOSI,In2,41.4426,55.2363,0.0848528,open on both,Local opening,0.7139268231,1,Review local land and antipad clearances
+940,DISPLAY_TX,In2,24.8726,47.083,0.0848528,open on both,Local opening,0.7018984632,1,Review local land and antipad clearances
+941,GPS_TX_RAW,F.Cu,45.206275,15.4412,0.0845,open on both,Local opening,0.7120190561,1,Review local land and antipad clearances
+942,CAN2_INT_N,B.Cu,42.905,58.409845,0.0751,deeper reference,Local opening,0.7799771213,1,Review local land and antipad clearances
+943,IMU_INT_MCU,F.Cu,56.26235,59.66265,0.0749533,deeper reference,Local opening,0.8408841081,1,Review local land and antipad clearances
+944,DISPLAY_DE,In2,11.55261,66.75261,0.0738219,deeper reference,Local opening,0.8977819039,1,Review local land and antipad clearances
+945,DISPLAY_EN,B.Cu,37.187415,57.237585,0.0731148,deeper reference,Local opening,0.849279699,1,Review local land and antipad clearances
+946,I2C_SDA,B.Cu,75.7725,45.64,0.0707107,deeper reference,Local opening,0.7048940544,1,Review local land and antipad clearances
+947,CAN_TX_MCU,In1,38.1525,16.5025,0.0707107,deeper reference,Local opening,0.6770340045,1,Review local land and antipad clearances
+948,3V3_VSEL_ADJ,F.Cu,34.675,13.525,0.0707107,deeper reference,Local opening,0.8513411271,1,Review local land and antipad clearances
+949,3V3_VSEL_ADJ,F.Cu,33.9875,13.1025,0.0707107,deeper reference,Local opening,0.8973875223,1,Review local land and antipad clearances
+950,3V3_VSEL_ADJ,F.Cu,34.5525,13.4525,0.0707107,deeper reference,Local opening,0.8422348495,1,Review local land and antipad clearances
+951,3V3_VSEL_ADJ,F.Cu,34.9025,13.6025,0.0707107,deeper reference,Local opening,0.8672814343,1,Review local land and antipad clearances
+952,3V3_VSEL_ADJ,F.Cu,33.9475,13.1975,0.0707107,deeper reference,Local opening,0.9138048243,1,Review local land and antipad clearances
+953,3V3_VSEL_ADJ,F.Cu,34.8025,13.5525,0.0707107,deeper reference,Local opening,0.8612850629,1,Review local land and antipad clearances
+954,CAN_TX_MCU,In1,28.2975,7.8975,0.0707107,deeper reference,Local opening,0.8450281372,1,Review local land and antipad clearances
+955,CAN_TX_MCU,In1,28.8475,8.1475,0.0707107,deeper reference,Local opening,0.8115338609,1,Review local land and antipad clearances
+956,CAN_TX_MCU,In1,28.5475,7.9975,0.0707107,deeper reference,Local opening,0.8072628214,1,Review local land and antipad clearances
+957,USB_DP,B.Cu,19.2525,-2.6475,0.0707107,deeper reference,Local opening,0.7327010722,1,Review local land and antipad clearances
+958,USB_DP,B.Cu,20.2475,-2.6475,0.0707107,deeper reference,Local opening,0.7331381211,1,Review local land and antipad clearances
+959,USB_DM,B.Cu,19.7525,-2.6425,0.0707107,deeper reference,Local opening,0.7332640817,1,Review local land and antipad clearances
+960,USB_DM,B.Cu,18.7475,-2.6475,0.0707107,deeper reference,Local opening,0.7331651989,1,Review local land and antipad clearances
+961,CAN_TX_MCU,In1,28.7475,8.0975,0.0707107,deeper reference,Local opening,0.812469751,1,Review local land and antipad clearances
+962,CAN_TX_MCU,In1,28.9025,8.1525,0.0707107,deeper reference,Local opening,0.7978952866,1,Review local land and antipad clearances
+963,CAN_TX_MCU,In1,28.6475,8.0475,0.0707107,deeper reference,Local opening,0.8142594403,1,Review local land and antipad clearances
+964,3V3_VSEL_ADJ,F.Cu,34.3525,13.3525,0.0707107,deeper reference,Local opening,0.8581523829,1,Review local land and antipad clearances
+965,3V3_VSEL_ADJ,F.Cu,34.0025,13.2025,0.0707107,deeper reference,Local opening,0.9067680831,1,Review local land and antipad clearances
+966,3V3_VSEL_ADJ,F.Cu,34.1025,13.2525,0.0707107,deeper reference,Local opening,0.8902135078,1,Review local land and antipad clearances
+967,SD_CMD,F.Cu,77.382266,27.2475,0.0707107,open on both,Local opening,0.6112016066,1,Review local land and antipad clearances
+968,CAN_TX_MCU,In1,28.3975,7.9475,0.0707107,deeper reference,Local opening,0.8219905031,1,Review local land and antipad clearances
+969,CAN_TX_MCU,F.Cu,81.1975,15.0525,0.0707107,deeper reference,Local opening,0.723994928,1,Review local land and antipad clearances
+970,3V3_VSEL_ADJ,F.Cu,34.4525,13.4025,0.0707107,deeper reference,Local opening,0.8385539967,1,Review local land and antipad clearances
+971,3V3_VSEL_ADJ,F.Cu,33.865,13.03,0.0707107,deeper reference,Local opening,0.9019790993,1,Review local land and antipad clearances
+972,3V3_VSEL_ADJ,F.Cu,34.275,13.325,0.0707107,deeper reference,Local opening,0.8650194213,1,Review local land and antipad clearances
+973,CAN2_L,In2,20.3525,62.2275,0.0707107,open on both,Local opening,0.4979965517,1,Review local land and antipad clearances
+974,CAN_RX_MCU,F.Cu,44.39758,40.79758,0.0684479,deeper reference,Local opening,0.9110661834,1,Review local land and antipad clearances
+975,DISPLAY_EFUSE_RTN,F.Cu,26.7091,66.775,0.068,open on both,Local opening,0.5965147233,1,Review local land and antipad clearances
+976,CAN2_RXD,B.Cu,43.542365,60.766135,0.0668923,deeper reference,Local opening,0.8697521886,1,Review local land and antipad clearances
+977,GPS_PPS_BUFFER,F.Cu,65.3696,20.38473,0.0654,open on both,Local opening,0.6934027693,1,Review local land and antipad clearances
+978,SD_CMD,F.Cu,81.8267,64.14789,0.06158,open on both,Local opening,0.7352448872,1,Review local land and antipad clearances
+979,CAN_RX_MCU,B.Cu,26.80125,13.09763,0.0535888,deeper reference,Local opening,0.577057075,1,Review local land and antipad clearances
+980,DISPLAY_DE,In2,13.198225,59.098225,0.0502046,deeper reference,Local opening,0.8729785472,1,Review local land and antipad clearances
+981,3V3_VSEL_ADJ,F.Cu,34.3475,13.35,0.05,deeper reference,Local opening,0.8260744112,1,Review local land and antipad clearances
+982,3V3_VSEL_ADJ,F.Cu,34.4475,13.4,0.05,deeper reference,Local opening,0.818261764,1,Review local land and antipad clearances
+983,3V3_VSEL_ADJ,F.Cu,33.8375,13.005,0.05,deeper reference,Local opening,0.8483272949,1,Review local land and antipad clearances
+984,3V3_VSEL_ADJ,F.Cu,34.0975,13.25,0.05,deeper reference,Local opening,0.8415630373,1,Review local land and antipad clearances
+985,CAN_TX_MCU,F.Cu,81.15,15.1025,0.05,deeper reference,Local opening,0.7634418379,1,Review local land and antipad clearances
+986,CAN_TX_MCU,In1,28.7975,8.1,0.05,deeper reference,Local opening,0.8100556862,1,Review local land and antipad clearances
+987,CAN_TX_MCU,In1,28.5975,8.0,0.05,deeper reference,Local opening,0.8241566168,1,Review local land and antipad clearances
+988,CAN_TX_MCU,In1,28.6975,8.05,0.05,deeper reference,Local opening,0.8127168297,1,Review local land and antipad clearances
+989,CAN_TX_MCU,In1,28.3475,7.9,0.05,deeper reference,Local opening,0.8738006295,1,Review local land and antipad clearances
+990,CAN_TX_MCU,In1,28.8975,8.15,0.05,deeper reference,Local opening,0.8097028662,1,Review local land and antipad clearances
+991,CAN_TX_MCU,In1,38.2025,16.55,0.05,deeper reference,Local opening,0.7005149813,1,Review local land and antipad clearances
+992,3V3_VSEL_ADJ,F.Cu,34.8525,13.6,0.05,deeper reference,Local opening,0.7965223727,1,Review local land and antipad clearances
+993,3V3_VSEL_ADJ,F.Cu,34.6025,13.5,0.05,deeper reference,Local opening,0.7675250904,1,Review local land and antipad clearances
+994,3V3_VSEL_ADJ,F.Cu,33.9375,13.055,0.05,deeper reference,Local opening,0.8412011637,1,Review local land and antipad clearances
+995,3V3_VSEL_ADJ,F.Cu,34.5025,13.45,0.05,deeper reference,Local opening,0.8088076429,1,Review local land and antipad clearances
+996,3V3_VSEL_ADJ,F.Cu,33.9975,13.2,0.05,deeper reference,Local opening,0.881008715,1,Review local land and antipad clearances
+997,USB_DP,F.Cu,68.5597099,9.9647099,0.0495243,open on both,Local opening,0.8410122143,1,Review local land and antipad clearances
+998,DISPLAY_FAULT_MCU_N,In2,51.49214,66.0893,0.0492,open on both,Local opening,0.7867662447,1,Review local land and antipad clearances
+999,CAN2_TXD,B.Cu,36.49832,64.1823191,0.0475162,open on both,Local opening,0.6755268923,1,Review local land and antipad clearances
+1000,SD_CD_N,In2,82.9394,70.74107,0.0474,open on both,Local opening,0.6821381012,1,Review local land and antipad clearances
+1001,CAN2_INT_N,B.Cu,42.905,55.1723429,0.0468589,deeper reference,Local opening,0.9260052083,1,Review local land and antipad clearances
+1002,CAN1_STB,B.Cu,20.585455,6.502145,0.0465276,open on both,Local opening,0.8803711932,1,Review local land and antipad clearances
+1003,CAN_RX_MCU,B.Cu,82.726695,15.53363,0.045197,open on both,Local opening,0.6113182131,1,Review local land and antipad clearances
+1004,CAN2_INT_MCU,In2,53.7,36.2598,0.04,deeper reference,Local opening,0.6502718281,1,Review local land and antipad clearances
+1005,USB_DP,B.Cu,19.3,-3.3230202,0.0395968,open on both,Local opening,0.8693256699,1,Review local land and antipad clearances
+1006,CAN_TX_MCU,In1,28.2480348,7.85,0.039303,deeper reference,Local opening,0.9283313013,1,Review local land and antipad clearances
+1007,I2C_SCL,B.Cu,69.303,50.909165,0.0393,deeper reference,Local opening,0.5183563735,1,Review local land and antipad clearances
+1008,GPS_SEARCH_BUFFER,B.Cu,28.765,19.107055,0.0389,open on both,Local opening,0.61305115,1,Review local land and antipad clearances
+1009,USB_DM,F.Cu,18.7,-3.4231449,0.037102,open on both,Local opening,0.8292269609,1,Review local land and antipad clearances
+1010,USB_DM,B.Cu,18.7,-3.4231449,0.037102,open on both,Local opening,0.8260727778,1,Review local land and antipad clearances
+1011,GPS_TX_MCU,F.Cu,61.26382,21.03762,0.0362039,open on both,Local opening,0.888755907,1,Review local land and antipad clearances
+1012,USB_DP,F.Cu,19.626275,-3.723725,0.0360624,open on both,Local opening,0.8629787043,1,Review local land and antipad clearances
+1013,DISPLAY_FLT_N,F.Cu,32.1982211,63.6,0.0355776,open on both,Local opening,0.8819310294,1,Review local land and antipad clearances
+1014,DISPLAY_SHDN,In2,33.455455,64.664845,0.0354968,open on both,Local opening,0.6885411824,1,Review local land and antipad clearances
+1015,CAN2_TXD,In2,43.34135,63.22625,0.0353553,open on both,Local opening,0.7064348644,1,Review local land and antipad clearances
+1016,DISPLAY_SHDN,In2,33.480885,64.641,0.0317,open on both,Local opening,0.6987758282,1,Review local land and antipad clearances
+1017,IMU_INT1,F.Cu,50.70146,61.45,0.0292,deeper reference,Local opening,0.7114994421,1,Review local land and antipad clearances
+1018,IMU_INT_MCU,B.Cu,78.279055,39.817955,0.0267286,open on both,Local opening,0.4945117507,1,Review local land and antipad clearances
+1019,CAN_TX_MCU,B.Cu,26.82375,7.2076,0.0262488,open on both,Local opening,0.7184980203,1,Review local land and antipad clearances
+1020,CAN_TX_MCU,In1,26.971565,7.059785,0.0249275,open on both,Local opening,0.7062403579,1,Review local land and antipad clearances
+1021,SD_CMD,In2,77.8697334,38.5089335,0.0245097,deeper reference,Local opening,0.7426918913,1,Review local land and antipad clearances
+1022,SD_QOD,B.Cu,81.577325,67.96,0.0225,deeper reference,Local opening,0.5392928414,1,Review local land and antipad clearances
+1023,CAN2_MOSI,F.Cu,46.729355,41.874255,0.0210718,open on both,Local opening,0.6058702584,1,Review local land and antipad clearances
+1024,AUX2_FB,B.Cu,59.0,56.7491369,0.017262,deeper reference,Local opening,0.8852366473,1,Review local land and antipad clearances
+1025,IMU_INT_MCU,In2,80.0802,9.550942,0.0171605,open on both,Local opening,0.9505876371,1,Review local land and antipad clearances
+1026,AUX2_FB,B.Cu,62.4994285,61.7494285,0.0161658,deeper reference,Local opening,0.5158167386,1,Review local land and antipad clearances
+1027,CAN_TX_MCU,F.Cu,81.6855277,14.25,0.015234,deeper reference,Local opening,0.5252756503,1,Review local land and antipad clearances
+1028,I2C_SCL,In2,54.409975,57.990025,0.0148492,open on both,Local opening,0.7228140883,1,Review local land and antipad clearances
+1029,SD_CD_N,F.Cu,70.9326,23.3584849,0.014302,open on both,Local opening,0.8974071412,1,Review local land and antipad clearances
+1030,DISPLAY_SHDN,F.Cu,38.0,59.0803251,0.012502,open on both,Local opening,0.9029500924,1,Review local land and antipad clearances
+1031,IMU_INT1,F.Cu,51.1,63.1994547,0.010906,deeper reference,Local opening,0.9434947696,1,Review local land and antipad clearances
+1032,I2C_SDA,B.Cu,75.7244599,45.6875,0.010802,deeper reference,Local opening,0.827898993,1,Review local land and antipad clearances
+1033,5V_SW,B.Cu,50.4497259,25.1002741,0.0077522,open on both,Local opening,0.8783649163,1,Review local land and antipad clearances
+1034,USB_DP,F.Cu,19.84,-4.004644,0.007101,open on both,Local opening,0.8595655576,1,Review local land and antipad clearances
+1035,I2C_SCL,In2,54.4105,57.98399,0.0058,open on both,Local opening,0.7229506761,1,Review local land and antipad clearances
+1036,DISPLAY_TX,B.Cu,68.413398,32.7585,0.0039598,deeper reference,Local opening,0.8868841253,1,Review local land and antipad clearances
+1037,GPS_TX_RAW,F.Cu,45.21278,15.43892,0.0033941,open on both,Local opening,0.6927576193,1,Review local land and antipad clearances
+1038,IMU_INT_MCU,F.Cu,73.1794,44.077215,0.0023,open on both,Local opening,0.6045512914,1,Review local land and antipad clearances
+1039,IMU_INT_MCU,B.Cu,73.1794,44.077215,0.0023,open on both,Local opening,0.5057452345,1,Review local land and antipad clearances
+1040,GPS_SEARCH_LED_A,F.Cu,30.785505,9.5,0.0021,deeper reference,Local opening,0.8203260457,1,Review local land and antipad clearances
+1041,IMU_INT_MCU,B.Cu,78.28,39.819945,0.0011,open on both,Local opening,0.491003527,1,Review local land and antipad clearances
+1042,IMU_INT_MCU,F.Cu,73.17943,44.07943,0.0008485,open on both,Local opening,0.6916352349,1,Review local land and antipad clearances
+1043,DISPLAY_SHDN,F.Cu,36.130375,60.808675,0.0007085,open on both,Local opening,0.8943382084,1,Review local land and antipad clearances
+1044,DISPLAY_SHDN,B.Cu,36.130425,60.808675,0.0007085,open on both,Local opening,0.8943897767,1,Review local land and antipad clearances
+1045,3V3_ENABLE,B.Cu,46.599975,3.500025,0.0007071,deeper reference,Local opening,0.9543881245,1,Review local land and antipad clearances
+1046,CAN2_OSC2,B.Cu,39.750025,63.500025,0.0007071,deeper reference,Local opening,0.9294182622,1,Review local land and antipad clearances
+1047,DISPLAY_TX,In2,24.92962,47.14,0.0004,open on both,Local opening,0.7285863356,1,Review local land and antipad clearances
+1048,SD_SLEW,In2,80.556405,72.3539,0.0001,open on both,Local opening,0.6791709271,1,Review local land and antipad clearances

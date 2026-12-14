@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "NPTH_hits": 21,
+    "PTH_hits": 835,
+    "PTH_slots": 4
+  },
+  "tool_counts": {
+    "NPTH_0.650_mm": 2,
+    "NPTH_0.991_mm": 3,
+    "NPTH_1.200_mm": 1,
+    "NPTH_3.000_mm": 9,
+    "NPTH_4.400_mm": 6,
+    "PTH_0.200_mm": 66,
+    "PTH_0.300_mm": 709,
+    "PTH_0.400_mm": 14,
+    "PTH_0.600_mm": 4,
+    "PTH_1.020_mm": 42,
+    "PTH_1.100_mm": 4
+  },
+  "sha256": {
+    "GR86_Rev1-PTH.drl": "5d112ca4e84125e1c558adf5f0df182e7fd7a9b7cc1017f9a235d278ecdf1404",
+    "GR86_Rev1-NPTH.drl": "1e9ba36c1358116aef1b9213459996ba1de4746ae3e99fbd60f4ff996a069088"
+  },
+  "coordinate_tolerance_mm": 0.000501
+}

@@ -1,0 +1,12 @@
+input,verdict,reason
+export,accepted,baseline
+U123 flipped,rejected,wrong side
+C905 rotated,rejected,placement transform
+U123 pin 1,rejected,shifted contact
+DNP aperture,rejected,paste population
+catalog code swap,rejected,order code
+sheet edge,rejected,clipped print
+clock ground via removed,rejected,missing return
+wet bore,rejected,exposed bore
+switch period,rejected,frequency
+repeated timestamp,rejected,Supply uniform or timestamped samples with at most 10 ns gaps

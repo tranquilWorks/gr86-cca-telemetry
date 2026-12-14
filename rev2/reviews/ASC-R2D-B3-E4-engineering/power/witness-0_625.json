@@ -1,0 +1,32 @@
+{
+  "probe_ids": "synthetic",
+  "scope": "simulated",
+  "serial": "none",
+  "trigger": "clipping",
+  "case": "timing row 205 hot",
+  "pcb_sha256": "0d8e5f676846cfb9301099ec459a6f382ae98212f143487818d11fd61c585e8d",
+  "regulated_s": [
+    0.0072182825,
+    0.007311294375
+  ],
+  "settled_ccm_s": [
+    0.0072182825,
+    0.007311294375
+  ],
+  "rail_uncertainty_V": 0.003,
+  "fb_uncertainty_V": 0.001,
+  "current_uncertainty_A": 0.01,
+  "edge_uncertainty_s": 5e-10,
+  "sw_thresholds_V": [
+    3.0,
+    9.0
+  ],
+  "error": "Settled frequency exceeds 1 MHz with uncertainty",
+  "dt_ns": 0.625,
+  "cycles": 53,
+  "min_period_ns": 911.2500000000093,
+  "mean_period_ns": 1645.8136792452808,
+  "min_IL_A": 0.0100839661365,
+  "rows": 148820,
+  "original_loaded_statistics": "551 550528.162956 911.249999999 13308.75 636.98760942 637.636070548 273.817011163 223.817011163 8"
+}

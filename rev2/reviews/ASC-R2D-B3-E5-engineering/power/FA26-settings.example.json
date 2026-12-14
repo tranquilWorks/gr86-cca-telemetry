@@ -1,0 +1,24 @@
+{
+  "serial": "REPLACE_WITH_ARTICLE_SERIAL",
+  "pcb_sha256": "7a09fb8577e33a5e738c0f17c799dac3977ceaf713abf6213174594795d0f76e",
+  "scope": "REPLACE_WITH_SCOPE_ID",
+  "probe_ids": "REPLACE_WITH_PROBE_IDS_AND_CALIBRATION_DATE",
+  "trigger": "load step and synchronized switching edge",
+  "case": "UVLO 736 hot application",
+  "regulated_s": [
+    0,
+    0.0002
+  ],
+  "settled_ccm_s": [
+    0.00015,
+    0.000195
+  ],
+  "rail_uncertainty_V": 0.003,
+  "fb_uncertainty_V": 0.0005,
+  "current_uncertainty_A": 0.01,
+  "edge_uncertainty_s": 1e-09,
+  "sw_thresholds_V": [
+    3,
+    6
+  ]
+}

@@ -1,0 +1,8 @@
+* Trial macro only. High/low detector observes the clamped upstream U101 supply.
+* It inhibits U101 via its existing ignition SHDN divider. A direct protected-feed
+* test downstream of Q101 still sees the released converter start-up circuit.
+Rmonitor_load PROTECT_CTRL_VIN 0 1Meg
+Rmonitor_sense PROTECT_CTRL_VIN mon_sense 10k
+Cmonitor_sense mon_sense 0 MON_CAP
+Smonitor INPUT_SHDN 0 0 mon_sense mon_switch
+.model mon_switch SW(Ron=35 Roff=1e12 Vt=MON_CENTER Vh=MON_HYS)

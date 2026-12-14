@@ -1,0 +1,14 @@
+test_current (test_fa26.Check.test_current) ... ok
+test_fast (test_fa26.Check.test_fast) ... ok
+test_nominal (test_fa26.Check.test_nominal) ... ok
+test_pulse (test_fa26.Check.test_pulse) ... ok
+test_rail (test_fa26.Check.test_rail) ... ok
+test_ripple (test_fa26.Check.test_ripple) ... ok
+test_margins (test_shared.Shared.test_margins) ... ok
+test_no_coverage (test_shared.Shared.test_no_coverage) ... ok
+test_short_cycle (test_shared.Shared.test_short_cycle) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.144s
+
+OK

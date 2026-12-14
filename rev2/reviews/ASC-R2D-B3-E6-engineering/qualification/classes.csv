@@ -1,0 +1,279 @@
+net,function,clearance_mm,segments
++3V3,power-control,0.15,550
++5V,power-control,0.15,72
+/Power_3V3/FB_SERIES_TRIM,feedback,0.15,1
+3V3_BOOT,switch,0.15,2
+3V3_BUCK_ENABLE,power-control,0.15,21
+3V3_BULK_CT,power-control,0.15,3
+3V3_BULK_DAMPED,power-control,0.15,8
+3V3_BULK_ENABLE,power-control,0.15,15
+3V3_BULK_SWITCHED,power-control,0.15,3
+3V3_DISCHARGE_DRAIN,power-control,0.15,1
+3V3_DISCHARGE_GATE,power-control,0.15,6
+3V3_ENABLE,power-control,0.15,41
+3V3_FB_ADJ,feedback,0.15,3
+3V3_ISO_CT,supply,0.15,4
+3V3_ISO_ENABLE,power-control,0.15,14
+3V3_ISO_IN,power-control,0.15,6
+3V3_ISO_SNS,supply,0.15,12
+3V3_SOURCE,power-control,0.15,95
+3V3_SW,switch,0.15,8
+3V3_VCC_INTERNAL,power-control,0.15,23
+3V3_VIN,power-control,0.15,48
+3V3_VSEL_ADJ,feedback,0.15,44
+5V_ANALOG,supply,0.15,45
+5V_BST,switch,0.25,1
+5V_EN,power-control,0.15,14
+5V_FB,feedback,0.15,4
+5V_RIPPLE,feedback,0.15,9
+5V_RON,power-control,0.15,3
+5V_SHUNT_ANODE,feedback,0.15,8
+5V_SOURCE,power-control,0.15,34
+5V_SW,switch,0.25,13
+5V_UV_RELEASE,sense,0.15,15
+5V_UV_SENSE,sense,0.15,13
+5V_VIN,protected,0.25,73
+ADC_AUX1,sense,0.15,7
+ADC_AUX2,sense,0.15,6
+ADC_AUX3,sense,0.15,24
+ADC_DRDY_N,sense,0.15,10
+ADC_EXC_REFP,sense,0.15,24
+ADC_OIL_AIN0,sense,0.15,23
+ADC_READY_MCU,sense,0.15,26
+ADC_RESET_N,sense,0.15,8
+AUX1_AMP,sense,0.15,17
+AUX1_FB,feedback,0.15,4
+AUX1_FILTER,sense,0.15,8
+AUX1_SIGNAL_RAW,sense,0.15,7
+AUX2_AMP,sense,0.15,12
+AUX2_FB,feedback,0.15,12
+AUX2_FILTER,sense,0.15,6
+AUX2_SIGNAL_RAW,sense,0.15,12
+AUX3_AMP,sense,0.15,21
+AUX3_FB,feedback,0.15,6
+AUX3_FILTER,sense,0.15,17
+AUX3_SIGNAL_RAW,sense,0.15,17
+BUCK_FEED,protected,0.25,1
+C131_RETURN,supply,0.15,1
+C136_RETURN,supply,0.15,2
+CAN1_STB,CAN logic,0.15,46
+CAN2_CLKO,clock,0.15,9
+CAN2_CS_N,SPI,0.15,12
+CAN2_H,CAN,0.15,11
+CAN2_INT_MCU,CAN logic,0.15,16
+CAN2_INT_N,CAN logic,0.15,6
+CAN2_L,CAN,0.15,15
+CAN2_MISO,SPI,0.15,17
+CAN2_MOSI,SPI,0.15,20
+CAN2_OSC1,clock,0.15,5
+CAN2_OSC2,clock,0.15,7
+CAN2_RXD,CAN logic,0.15,7
+CAN2_SCK,SPI,0.15,18
+CAN2_STB,CAN logic,0.15,7
+CAN2_TXD,CAN logic,0.15,13
+CANH,CAN,0.15,11
+CANL,CAN,0.15,14
+CAN_RXD,CAN logic,0.15,6
+CAN_RX_MCU,CAN logic,0.15,110
+CAN_TERM_LINK,CAN,0.15,1
+CAN_TXD,CAN logic,0.15,6
+CAN_TX_MCU,CAN logic,0.15,101
+CORE_GOOD_MCU,supervision,0.15,14
+CORE_RAILS_GOOD,supervision,0.15,82
+DISPLAY_CTRL_EN,protected,0.25,11
+DISPLAY_CTRL_OV,sense,0.15,7
+DISPLAY_CTRL_UV,sense,0.15,12
+DISPLAY_CTRL_VIN,protected,0.25,16
+DISPLAY_DE,display control,0.15,37
+DISPLAY_DIV_RTN,sense,0.15,9
+DISPLAY_EFUSE_RTN,display control,0.15,21
+DISPLAY_EN,display control,0.15,13
+DISPLAY_FAULT_MCU_N,display control,0.15,13
+DISPLAY_FLT_N,display control,0.15,10
+DISPLAY_FUSED_RAW,raw,0.6,18
+DISPLAY_GATE,protected,0.25,12
+DISPLAY_GATE_DRV,protected,0.25,10
+DISPLAY_GATE_SLEW,protected,0.25,8
+DISPLAY_ILIM,sense,0.15,9
+DISPLAY_KEY_DIV,raw,0.6,6
+DISPLAY_LIMITED,protected,0.25,80
+DISPLAY_LINE_GOOD,display control,0.15,30
+DISPLAY_MODE,display control,0.15,6
+DISPLAY_OV,sense,0.15,9
+DISPLAY_R,display control,0.15,2
+DISPLAY_RECTIFIED,raw,0.6,34
+DISPLAY_RX,display control,0.15,29
+DISPLAY_SHDN,display control,0.15,22
+DISPLAY_SLEW,display control,0.15,4
+DISPLAY_TX,display control,0.15,46
+DISPLAY_UV,sense,0.15,28
+DISPLAY_VIN_PROTECTED,protected,0.25,38
+ESP_EN,supervision,0.15,96
+ESP_GPIO0,supervision,0.15,100
+ETH_CLAMP,sense,0.15,13
+ETH_FREQ_MCU,sense,0.15,34
+ETH_FREQ_OUT,sense,0.15,3
+ETH_IN_MINUS,sense,0.15,5
+ETH_IN_PLUS,sense,0.15,6
+ETH_PULL,sense,0.15,14
+ETH_REF,sense,0.15,6
+EXC_DIV_BOT,feedback,0.15,4
+EXC_DIV_TOP,feedback,0.15,2
+EXC_FB,feedback,0.15,7
+EXC_L1,switch,0.15,3
+EXC_L2,switch,0.15,3
+EXC_VAUX,supply,0.15,2
+FUSED_12V,raw,0.6,1
+GND,ground,0.15,623
+GPS_3V3,supply,0.15,29
+GPS_5V_IN,supply,0.15,14
+GPS_ANT_RF_BIASED,RF,0.15,5
+GPS_EXT_ANT,RF,0.15,9
+GPS_FIX_RAW,GNSS logic,0.15,9
+GPS_PPS_BUFFER,GNSS logic,0.15,8
+GPS_PPS_MCU,GNSS logic,0.15,2
+GPS_PPS_RAW,GNSS logic,0.15,13
+GPS_RX_BUFFER,GNSS logic,0.15,2
+GPS_RX_MODULE,GNSS logic,0.15,5
+GPS_SEARCH_BUFFER,GNSS logic,0.15,17
+GPS_SEARCH_LED_A,GNSS logic,0.15,3
+GPS_TX_BUFFER,GNSS logic,0.15,8
+GPS_TX_MCU,GNSS logic,0.15,14
+GPS_TX_MODULE_BUFFERED,GNSS logic,0.15,2
+GPS_TX_RAW,GNSS logic,0.15,26
+I2C_SCL,clock,0.15,44
+I2C_SDA,clock,0.15,52
+IMU_INT1,interrupt,0.15,17
+IMU_INT2,interrupt,0.15,4
+IMU_INT_MCU,interrupt,0.15,44
+INPUT_FAULT_N,sense,0.15,10
+INPUT_GATE,protected,0.25,7
+INPUT_GATE_DRIVE,protected,0.25,7
+INPUT_GATE_SLEW,protected,0.25,2
+INPUT_OV,sense,0.15,10
+INPUT_SHDN,protected,0.25,21
+INPUT_UV,sense,0.15,9
+LED_BLE_A,indicator,0.15,5
+LED_BLE_K,indicator,0.15,17
+LED_CAN_A,indicator,0.15,4
+LED_CAN_K,indicator,0.15,12
+LED_FIX_A,indicator,0.15,4
+LED_FIX_K,indicator,0.15,11
+LED_GPS_A,indicator,0.15,4
+LED_GPS_K,indicator,0.15,11
+LED_OIL_A,indicator,0.15,4
+LED_OIL_K,indicator,0.15,15
+LED_PWR_A,indicator,0.15,2
+LED_SYS_A,indicator,0.15,2
+Net-(R112-Pad2),raw,0.6,4
+Net-(R115-Pad2),sense,0.15,7
+OIL_5V,sense,0.15,156
+OIL_AMP_OUT,sense,0.15,14
+OIL_DVDT,sense,0.15,19
+OIL_EFUSE_OUT,sense,0.15,38
+OIL_EFUSE_RTN,sense,0.15,39
+OIL_EXC_AMP_OUT,sense,0.15,19
+OIL_EXC_FB,feedback,0.15,9
+OIL_EXC_FILTERED,sense,0.15,12
+OIL_FB,feedback,0.15,5
+OIL_FILTERED,sense,0.15,12
+OIL_ILIM,sense,0.15,8
+OIL_OVP,sense,0.15,20
+OIL_SIG,sense,0.15,25
+OIL_UVLO,sense,0.15,14
+PORT_FAULT_N,supervision,0.15,38
+PROTECTED_12V,protected,0.25,244
+PROTECT_CTRL_VIN,protected,0.25,8
+RAW_12V,raw,0.6,8
+RAW_ETHANOL_FREQUENCY_INPUT,sense,0.15,3
+REV_BLOCKED_12V,raw,0.6,23
+RS485_A,RS485,0.15,19
+RS485_B,RS485,0.15,24
+SD_3V3,supply,0.15,37
+SD_CD_N,card control,0.15,32
+SD_CLK,SD,0.15,19
+SD_CLK_MCU,SD,0.15,5
+SD_CMD,SD,0.15,30
+SD_DAT0,SD,0.15,20
+SD_DAT1,SD,0.15,8
+SD_DAT2,SD,0.15,4
+SD_DAT3,SD,0.15,6
+SD_POWER_EN,card control,0.15,19
+SD_QOD,card control,0.15,4
+SD_SLEW,card control,0.15,7
+SENSOR_REG,supply,0.15,92
+SPARE_FOLLOWER,sense,0.15,1
+STATUS_LED,indicator,0.15,18
+SUP_RESET_DELAY,supervision,0.15,8
+SUP_RESET_RAW,supervision,0.15,20
+UART0_RX,serial,0.15,12
+UART0_TX,serial,0.15,12
+USB_CC1,sense,0.15,1
+USB_CC2,sense,0.15,2
+USB_DM,USB,0.15,51
+USB_DM_MCU,USB,0.15,4
+USB_DP,USB,0.15,44
+USB_DP_MCU,USB,0.15,4
+USB_HOST_VBUS,sense,0.15,12
+USB_REF,sense,0.15,3
+USB_VALID_OUT,sense,0.15,2
+USB_VBUS_DIV,sense,0.15,8
+USB_VBUS_VALID,sense,0.15,32
+VEH_IGN_SENSE,raw,0.6,13
+unconnected-(D1202-NC-Pad2),NC,0.15,0
+unconnected-(D1203-NC-Pad2),NC,0.15,0
+unconnected-(D801-NC-Pad10),NC,0.15,0
+unconnected-(D801-NC-Pad6),NC,0.15,0
+unconnected-(D801-NC-Pad7),NC,0.15,0
+unconnected-(D801-NC-Pad9),NC,0.15,0
+unconnected-(D902-IO2-Pad2),NC,0.15,0
+unconnected-(F1-Pad10),NC,0.15,0
+unconnected-(F1-Pad11),NC,0.15,0
+unconnected-(F1-Pad12),NC,0.15,0
+unconnected-(F1-Pad7),NC,0.15,0
+unconnected-(F1-Pad8),NC,0.15,0
+unconnected-(F1-Pad9),NC,0.15,0
+unconnected-(J1201-SBU1-PadA8),NC,0.15,0
+unconnected-(J1201-SBU2-PadB8),NC,0.15,0
+unconnected-(J701-Pad4),NC,0.15,0
+unconnected-(J702-Pad4),NC,0.15,0
+unconnected-(J703-Pad4),NC,0.15,0
+unconnected-(J704-Pad4),NC,0.15,0
+unconnected-(J705-Pad5),NC,0.15,0
+unconnected-(J705-Pad6),NC,0.15,0
+unconnected-(J706-Pad1),NC,0.15,0
+unconnected-(J706-Pad4),NC,0.15,0
+unconnected-(J706-Pad7),NC,0.15,0
+unconnected-(J706-Pad8),NC,0.15,0
+unconnected-(U1101-IMON-Pad10),NC,0.15,0
+unconnected-(U1101-NC1-Pad4),NC,0.15,0
+unconnected-(U1101-NC2-Pad13),NC,0.15,0
+unconnected-(U122-NC1-Pad1),NC,0.15,0
+unconnected-(U122-NC3-Pad3),NC,0.15,0
+unconnected-(U122-NC_OR_ANODE-Pad2),NC,0.15,0
+unconnected-(U123-OUTB-Pad6),NC,0.15,0
+unconnected-(U1301-OCS_AUX-Pad10),NC,0.15,0
+unconnected-(U1301-SDO_AUX-Pad11),NC,0.15,0
+unconnected-(U1401-FB2-Pad6),NC,0.15,0
+unconnected-(U1401-PG-Pad2),NC,0.15,0
+unconnected-(U151-NC-Pad14),NC,0.15,0
+unconnected-(U153-PG-Pad7),NC,0.15,0
+unconnected-(U201-IO3-Pad15),NC,0.15,0
+unconnected-(U201-IO45-Pad26),NC,0.15,0
+unconnected-(U201-IO46-Pad16),NC,0.15,0
+unconnected-(U401-NC-Pad16),NC,0.15,0
+unconnected-(U401-NC-Pad17),NC,0.15,0
+unconnected-(U401-NC-Pad18),NC,0.15,0
+unconnected-(U401-NC-Pad20),NC,0.15,0
+unconnected-(U401-NC-Pad6),NC,0.15,0
+unconnected-(U401-NC-Pad7),NC,0.15,0
+unconnected-(U401-NRESET-Pad2),NC,0.15,0
+unconnected-(U401-RX1_SCL-Pad14),NC,0.15,0
+unconnected-(U401-TX1_SDA-Pad15),NC,0.15,0
+unconnected-(U401-VBACKUP-Pad4),NC,0.15,0
+unconnected-(U403-NC-Pad4),NC,0.15,0
+unconnected-(U501-IMON-Pad10),NC,0.15,0
+unconnected-(U501-NC1-Pad4),NC,0.15,0
+unconnected-(U501-NC2-Pad13),NC,0.15,0
+unconnected-(U601-INT-Pad13),NC,0.15,0
+unconnected-(U601-P7-Pad12),NC,0.15,0

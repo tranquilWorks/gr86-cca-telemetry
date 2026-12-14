@@ -1,0 +1,126 @@
+net,layer,x_mm,y_mm,angle,context,kind,leg1_mm,leg2_mm,connector_near,arms,review
++3V3,In2,75.0,9.0,0.0,bend,acute,4.3,0.009,,2,overlap/tee
+3V3_ENABLE,In2,42.7,13.3,0.0,bend,acute,5.834,12.021,,2,foldback
+AUX2_AMP,B.Cu,61.5,62.0,0.0,bend,acute,0.014,0.125,,2,overlap/tee
+CAN2_INT_MCU,B.Cu,69.005,24.905,0.0,bend,acute,1.095,0.849,,2,foldback
+I2C_SCL,In2,54.4,58.0,0.0,bend,acute,0.015,0.141,,2,overlap/tee
+INPUT_OV,B.Cu,28.625,27.5,0.0,bend,acute,1.582,0.5,,2,foldback
+OIL_DVDT,B.Cu,21.225,35.39,0.0,bend,acute,0.314,0.314,,2,foldback
++3V3,B.Cu,44.14,20.576,2.29,bend,acute,1.001,0.629,,2,inspect
+PROTECTED_12V,B.Cu,38.0,29.75,17.72,bend,acute,1.308,0.011,,2,overlap/tee
+CAN_TX_MCU,In1,26.95,7.05,20.59,bend,acute,0.566,0.025,,2,overlap/tee
+I2C_SCL,In2,66.6,29.1,21.27,bend,acute,17.395,3.976,,2,inspect
++3V3,B.Cu,75.2,18.4,45.0,bend,acute,0.424,0.025,,2,short leg
++3V3,In2,21.346,62.116,45.0,bend,acute,0.212,4.663,,2,short leg
+3V3_BUCK_ENABLE,In2,26.97,-5.894,45.0,bend,acute,0.072,0.013,,2,overlap/tee
+3V3_BUCK_ENABLE,In2,26.985,-5.885,45.0,bend,acute,0.005,1.958,,2,overlap/tee
+3V3_SOURCE,B.Cu,35.45,23.9,45.0,bend,acute,0.05,0.141,,2,short leg
+5V_ANALOG,In2,69.25,48.225,45.0,bend,acute,8.574,1.061,,2,inspect
+ADC_DRDY_N,F.Cu,80.75,56.825,45.0,bend,acute,1.05,6.995,,2,inspect
+AUX1_AMP,In2,67.798,43.117,45.0,bend,acute,0.042,10.248,,2,overlap/tee
+AUX3_FILTER,B.Cu,72.225,65.0,45.0,bend,acute,2.65,0.194,,2,inspect
+CAN2_MOSI,In2,41.146,55.533,45.0,bend,acute,0.424,10.245,,2,inspect
+CAN2_SCK,In2,39.724,57.302,45.0,bend,acute,1.821,0.75,,2,inspect
+DISPLAY_DE,F.Cu,13.686,71.493,45.0,bend,acute,0.196,1.65,,2,inspect
+DISPLAY_EN,B.Cu,35.75,58.675,45.0,bend,acute,2.036,1.05,,2,inspect
+DISPLAY_ILIM,F.Cu,32.6,67.0,45.0,bend,acute,0.025,3.111,,2,short leg
+DISPLAY_LIMITED,F.Cu,28.775,52.1,45.0,bend,acute,0.672,0.525,,2,short leg
+DISPLAY_TX,In2,24.93,47.14,45.0,bend,acute,0.0,13.605,,3,overlap/tee
+ETH_PULL,B.Cu,19.47,74.471,45.0,bend,acute,0.636,0.746,,2,inspect
+GND,B.Cu,26.2,20.9,45.0,bend,acute,3.818,0.35,,2,inspect
+IMU_INT1,F.Cu,50.25,61.45,45.0,bend,acute,1.202,1.087,,2,inspect
+IMU_INT_MCU,F.Cu,56.0,59.925,45.0,bend,acute,0.375,2.45,,2,inspect
+USB_HOST_VBUS,In2,21.9,-2.645,45.0,bend,acute,0.849,4.8,,2,inspect
+CAN_TX_MCU,B.Cu,26.8,7.2,56.71,bend,acute,0.222,0.026,,2,overlap/tee
+ESP_EN,B.Cu,70.3,3.6,60.93,bend,acute,1.273,0.048,,2,short leg
+3V3_SOURCE,B.Cu,36.9,23.5,63.43,bend,acute,0.158,0.141,,2,inspect
+3V3_VSEL_ADJ,F.Cu,33.99,13.105,71.57,bend,acute,0.071,0.101,,2,short leg
+3V3_VSEL_ADJ,F.Cu,33.9,13.15,71.57,bend,acute,0.071,0.101,,2,short leg
+CAN_RX_MCU,B.Cu,82.7,15.5,83.44,bend,acute,0.045,2.263,,2,overlap/tee
+ESP_EN,B.Cu,51.6,25.4,83.66,bend,acute,4.3,0.724,,2,inspect
++3V3,B.Cu,42.725,21.2,90.0,bend,square,0.262,0.275,,2,short leg
++3V3,B.Cu,18.8,12.3,90.0,bend,square,1.8,1.625,,2,inspect
++3V3,B.Cu,75.0,9.0,90.0,bend,square,0.1,0.009,,2,overlap/tee
++3V3,B.Cu,42.45,21.2,90.0,bend,square,1.25,0.275,,2,short leg
++3V3,In2,51.725,58.0,90.0,bend,square,1.05,0.816,,2,inspect
++3V3,In2,68.0,59.825,90.0,bend,square,1.05,4.936,,2,inspect
++5V,F.Cu,34.795,17.836,90.0,bend,square,0.146,0.55,,2,short leg
+3V3_ISO_SNS,B.Cu,45.9,5.5,90.0,bend,square,0.5,0.1,,2,inspect
+3V3_SOURCE,B.Cu,24.525,20.0,90.0,bend,square,10.2,2.0,,2,inspect
+3V3_SOURCE,B.Cu,37.225,19.2,90.0,bend,square,1.2,1.575,,2,inspect
+3V3_SOURCE,B.Cu,24.045,13.688,90.0,bend,square,2.812,0.832,,2,inspect
+3V3_SOURCE,B.Cu,36.9,20.4,90.0,bend,square,0.1,0.1,,2,inspect
+3V3_SW,B.Cu,31.25,14.625,90.0,bend,square,0.65,0.888,,2,inspect
+3V3_VIN,B.Cu,38.8,13.325,90.0,bend,square,0.938,0.125,,2,short leg
+3V3_VIN,B.Cu,38.8,12.675,90.0,bend,square,0.938,0.525,,2,inspect
+5V_SOURCE,F.Cu,56.525,35.7,90.0,bend,square,2.3,8.975,,2,inspect
+5V_VIN,F.Cu,36.6,22.875,90.0,bend,square,5.175,2.4,,2,inspect
+5V_VIN,F.Cu,37.3,17.0,90.0,bend,square,0.99,0.141,,2,short leg
+5V_VIN,B.Cu,43.1,26.675,90.0,bend,square,1.5,1.475,,2,inspect
+ADC_AUX3,B.Cu,80.5,54.0,90.0,bend,square,0.25,0.25,,2,inspect
+ADC_RESET_N,B.Cu,70.112,52.5,90.0,bend,square,0.136,1.787,,2,inspect
+CAN1_STB,In2,72.765,12.915,90.0,bend,square,2.411,4.504,,2,inspect
+CAN2_MISO,F.Cu,70.007,23.635,90.0,bend,square,1.002,2.024,,2,inspect
+CAN2_MOSI,F.Cu,68.003,21.095,90.0,bend,square,0.176,1.002,,2,inspect
+CAN2_SCK,In2,69.005,22.365,90.0,bend,square,1.555,1.35,,2,inspect
+DISPLAY_DE,F.Cu,70.007,26.175,90.0,bend,square,1.002,0.769,,2,inspect
+DISPLAY_DE,In2,13.686,71.493,90.0,bend,square,1.65,2.468,,2,inspect
+DISPLAY_DIV_RTN,F.Cu,-2.998,41.2,90.0,bend,square,0.702,0.263,,2,inspect
+DISPLAY_EN,F.Cu,36.872,58.675,90.0,bend,square,0.062,1.122,,2,short leg
+DISPLAY_RX,F.Cu,15.812,68.167,90.0,bend,square,1.322,0.24,,2,inspect
+ESP_EN,B.Cu,69.5,6.3,90.0,bend,square,0.9,0.1,,2,inspect
+ESP_GPIO0,F.Cu,61.55,25.9,90.0,bend,square,4.738,0.622,,2,inspect
+ESP_GPIO0,F.Cu,70.255,30.738,90.0,bend,square,1.012,1.145,,2,inspect
+ETH_CLAMP,In2,10.439,68.282,90.0,bend,square,3.083,0.3,,2,inspect
+ETH_FREQ_MCU,F.Cu,85.495,30.748,90.0,bend,square,0.071,1.002,,2,short leg
+ETH_FREQ_MCU,In2,78.973,40.998,90.0,bend,square,8.674,0.849,,2,inspect
+ETH_FREQ_MCU,In2,78.088,41.883,90.0,bend,square,0.447,0.849,,2,inspect
+ETH_REF,B.Cu,15.0,69.162,90.0,bend,square,1.738,1.1,,2,inspect
+GND,F.Cu,93.998,71.825,90.0,bend,square,1.627,1.627,J801.11,2,inspect
+GND,F.Cu,63.75,14.25,90.0,bend,square,1.45,2.55,,2,inspect
+GND,F.Cu,50.47,59.95,90.0,bend,square,1.0,0.867,,2,inspect
+GND,F.Cu,92.102,71.825,90.0,bend,square,0.087,0.627,J801.10,2,inspect
+GND,F.Cu,80.975,59.948,90.0,bend,square,0.098,0.727,J801.11,2,inspect
+GND,B.Cu,38.8,14.625,90.0,bend,square,0.938,0.125,,2,short leg
+GND,B.Cu,38.8,15.275,90.0,bend,square,0.525,0.938,,2,inspect
+GND,B.Cu,58.525,59.639,90.0,bend,square,0.0,1.256,,3,overlap/tee
+GND,B.Cu,85.7,18.4,90.0,bend,square,1.6,0.02,,2,short leg
+GND,B.Cu,42.7,64.9,90.0,bend,square,0.758,0.316,,2,inspect
+GPS_TX_MCU,F.Cu,60.888,19.85,90.0,bend,square,0.662,0.812,,2,inspect
+GPS_TX_RAW,F.Cu,48.495,19.969,90.0,bend,square,0.0,2.951,,3,overlap/tee
+GPS_TX_RAW,F.Cu,63.088,19.35,90.0,bend,square,0.662,1.058,,2,inspect
+I2C_SCL,B.Cu,69.303,50.75,90.0,bend,square,5.297,0.197,,2,inspect
+I2C_SCL,B.Cu,69.303,50.947,90.0,bend,square,0.858,0.197,,2,inspect
+I2C_SDA,F.Cu,72.795,15.252,90.0,bend,square,1.002,0.952,,2,inspect
+IMU_INT_MCU,F.Cu,73.18,44.08,90.0,bend,square,3.564,0.001,,2,overlap/tee
+IMU_INT_MCU,B.Cu,78.261,39.8,90.0,bend,square,0.027,0.228,,2,overlap/tee
+INPUT_UV,B.Cu,32.403,27.845,90.0,bend,square,0.517,0.687,,4,overlap/tee
+INPUT_UV,B.Cu,32.403,30.636,90.0,bend,square,1.326,3.095,,2,inspect
+OIL_AMP_OUT,B.Cu,79.75,29.25,90.0,bend,square,0.25,0.57,,2,inspect
+OIL_DVDT,B.Cu,23.177,27.836,90.0,bend,square,0.0,0.416,,3,overlap/tee
+OIL_EFUSE_OUT,B.Cu,22.3,27.125,90.0,bend,square,0.9,0.65,,2,inspect
+OIL_EFUSE_RTN,B.Cu,16.6,24.4,90.0,bend,square,0.1,0.875,,2,inspect
+OIL_EXC_AMP_OUT,B.Cu,81.4,27.45,90.0,bend,square,2.7,1.15,,2,inspect
+OIL_EXC_FB,B.Cu,76.425,33.4,90.0,bend,square,2.225,0.8,,2,inspect
+OIL_EXC_FILTERED,B.Cu,77.15,32.405,90.0,bend,square,1.125,1.095,,2,inspect
+OIL_EXC_FILTERED,B.Cu,74.175,35.6,90.0,bend,square,0.9,3.125,,2,inspect
+OIL_EXC_FILTERED,B.Cu,77.3,35.6,90.0,bend,square,1.8,3.125,,2,inspect
+OIL_FILTERED,B.Cu,81.7,35.5,90.0,bend,square,0.4,1.925,,2,inspect
+OIL_FILTERED,B.Cu,79.6,31.135,90.0,bend,square,1.375,3.365,,2,inspect
+PROTECTED_12V,B.Cu,36.358,30.726,90.0,bend,square,1.146,0.004,,2,short leg
+RAW_12V,F.Cu,6.3,17.5,90.0,bend,square,2.0,10.0,F1.3,2,inspect
+SD_3V3,F.Cu,76.795,66.61,90.0,bend,square,2.182,1.124,,2,inspect
+SD_3V3,B.Cu,80.735,66.605,90.0,bend,square,0.033,1.358,,2,short leg
+SD_CMD,F.Cu,81.827,64.425,90.0,bend,square,0.852,0.308,J801.3,2,inspect
+SD_CMD,In2,78.388,34.272,90.0,bend,square,1.084,0.004,,2,short leg
+SD_CMD,In2,80.978,42.398,90.0,bend,square,12.761,1.477,,2,inspect
+SD_DAT0,F.Cu,78.212,69.14,90.0,bend,square,0.39,0.013,,4,overlap/tee
+SD_DAT0,F.Cu,81.827,68.825,90.0,bend,square,0.852,0.687,J801.7,2,inspect
+SD_DAT2,F.Cu,80.123,62.225,90.0,bend,square,1.277,0.852,J801.1,2,inspect
+STATUS_LED,F.Cu,68.028,27.445,90.0,bend,square,0.977,0.602,,2,inspect
+USB_DM,F.Cu,66.5,7.015,90.0,bend,square,3.366,0.841,,2,inspect
+USB_DM,F.Cu,65.905,7.61,90.0,bend,square,0.841,1.202,,2,inspect
+USB_DM,F.Cu,20.1,-3.025,90.0,bend,square,1.1,0.025,,2,short leg
+USB_DP,F.Cu,68.463,9.867,90.0,bend,square,0.223,0.414,,2,inspect
+USB_DP,F.Cu,66.123,5.907,90.0,bend,square,0.923,4.041,,2,inspect
+USB_HOST_VBUS,In2,17.1,-2.645,90.0,bend,square,1.2,4.8,,2,inspect

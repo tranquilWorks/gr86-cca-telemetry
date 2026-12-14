@@ -1,0 +1,13 @@
+g++ -std=c++17 -O2 -I firmware/rev1/cca_telemetry/src firmware/rev1/tests/test_edge_queue.cpp -o $tmp/queue
+$tmp/queue
+g++ -std=c++17 -O2 -I firmware/rev1/cca_telemetry/src tools/pulses.cpp -o $tmp/queue
+$tmp/queue
+/usr/bin/python3 -B -m unittest -v test_can2 test_gjp_flex
+test_register_trace_and_fault_recovery (test_can2.ControllerTest.test_register_trace_and_fault_recovery) ... ok
+test_cli_profile_and_verified_family (test_gjp_flex.GjpInterpretation.test_cli_profile_and_verified_family) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.500s
+
+OK
+Host only. No physical generator, MCU, harness or CAN traffic.
