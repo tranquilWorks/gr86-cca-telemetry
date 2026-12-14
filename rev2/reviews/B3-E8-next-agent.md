@@ -1,6 +1,14 @@
 # B3-E8 follow-up for the next local build
 
-**Engineering hold.** Work from `design/asc-r2d-e8` at `abdea73bdda5dc18c24e77aa5c36019c2b783d4d` and preserve the issued [six-layer E8 design and evidence](../qualification/E8/README.md). The [board](../qualification/E8/cad/GR86_Rev1.kicad_pcb) SHA-256 is `b6b004772b686401986277c2e2d0d58be6d44b711e5db8b023d2286508630f4e`. Use H2, base profile 6. E6 purchase and station data do not identify this board.
+**Engineering hold.** Branch the successor from the current `design/asc-r2d-e8` tip including these instructions. The hardware baseline is `abdea73bdda5dc18c24e77aa5c36019c2b783d4d` for the issued [six-layer E8 design and evidence](../qualification/E8/README.md). The [board](../qualification/E8/cad/GR86_Rev1.kicad_pcb) SHA-256 is `b6b004772b686401986277c2e2d0d58be6d44b711e5db8b023d2286508630f4e`. H2 and base profile 6 identify the E8 starting point. E6 purchase and station data do not identify this board.
+
+## Approved changes for the successor · 2026-12-14
+
+Build one logger population with powered RS485 fitted, a separately purchasable Waveshare ESP32-S3-Touch-LCD-4.3B screen, capacitor-backed PA1616D VBACKUP and factory-fitted R301. Keep CAN1 listen-only by default. The screen is optional in use. No extra display power connection, battery charging or manual startup command should be necessary.
+
+1. Read [hardware, sourcing and harness instructions](B3-E8-successor-hardware.md) before the schematic freeze. Update every population, protection and power-budget assumption affected by these decisions.
+2. Preserve the four closure items below. Their quantities and test results describe the baseline only.
+3. Implement and verify [logger, screen, calibration and desktop telemetry work](B3-E8-successor-telemetry.md) against the new revision. Use its acceptance table for the return package.
 
 Start sourcing and the stack inquiry in parallel. Resolve the fixture interface before freezing schematic changes. Set the actual fabrication rules before rerouting. Produce a separately identified candidate with reproducible edits. Keep supplier responses, model results, and physical evidence distinct. These four items do not supersede the remaining E8 checks.
 
@@ -56,15 +64,8 @@ KiCad CLI 10.0.8 with the E8 project library reproduced two `track_not_centered_
 
 A temporary copy with just those two endpoint edits passed `kicad-cli pcb drc --refill-zones --severity-all -o trial.rpt GR86_Rev1.kicad_pcb` under 10.0.8 with zero reported violations and zero unconnected pads. This trial did not alter E8. Implement the fix in the successor generation flow, since [the E8 generator](../qualification/build_e8.py) starts from E7. Assert the original net, geometry and edit count. Refill and save, inspect the local copper and drill overlay, compare nets, run the pinned KiCad 9.0.9 checks and KiCad 10 with project libraries, then regenerate plots and hashes. Keep rules enabled.
 
-## Firmware and integration follow-up
+## Return package
 
-These are design intentions for separate work. Keep the hardware and firmware release identity unchanged for this handoff. Start with [recording semantics](../qualification/E8/firmware-source/firmware/rev1/RECORDING.md) and [the actual base profile](../qualification/E8/firmware-source/firmware/rev1/cca_telemetry/src/board.h).
+Publish updated human-readable schematics with wired signal flow, connector cavity and power-domain notes, fitted and omitted parts, and test-point callouts. Export a schematic-only PDF and a visual packet showing copper layers, both soldermask faces, assembly orientation, 3D views and missing or approximate models. Check PDFs against the native candidate and identify the revision on every sheet.
 
-- **USB offload.** Keep the externally powered logger as a USB device. Prefer read-only transfer of closed files over CDC. If using mass storage, stop recording, sync and close, unmount the local filesystem and enforce exclusive read-only host access. Test disconnect, reboot, removal and return to logging. J705 is absent.
-- **One logical session across crank.** Permit one reset and a visible gap. Resume independently of phone and GNSS with a healthy card seated. Preserve prior files, create a fresh GR1 family per remount and link segments in post using unit, session and boot identifiers, reset reason, sequence and UTC anchors. Distinguish a restart from an unrelated later trip. Do not append to a torn file. Show invalid intervals and uncertain duration explicitly. Never repeat the last value across a loss.
-- **Absolute time.** Preserve monotonic acquisition stamps. Verify PA1616D edge phase versus dated RMC on the bench before mapping PPS edges to UTC. Log clock quality, uncertainty, drift and discontinuities. Back-map earlier samples only within the same continuous clock interval. Test startup date corrections, missed pulses, delayed sentences, midnight and reboot without a fix. Where either side lacks a reliable anchor, report an unknown gap.
-- **Storage status.** Add a versioned BLE heartbeat and on-change indication with recording state, last successful sync age, drops, free space, faults and retries. Expire stale status on the client. Verify the actual RaceChrono profile, including disconnects and rate limits. Test power cuts during write, sync and rollover with sacrificial cards. Check previous files, CRC-valid prefix, recovery time, automatic restart and sustained new writes. A full or damaged card must yield a visible fault without automatic formatting.
-- **Timing and estimation.** Preserve raw GA1 start time and service age. Bind each computed oil value to the exact signal and reference samples used at evaluation. Characterize filter delay, ADC skew, FIFO timing, CAN dequeue latency and losses under combined load. Record GNSS quality, IMU alignment and bias, sensor timestamps and vehicle speed sources. Start with offline fusion and compare held-out GNSS intervals against truth before considering real-time estimation.
-- **CAN scope.** Keep R301 open and CAN1 passive on the ASC harness. Oil already has virtual BLE ID 0x710. Consider physical CAN2 output only for an identified accessory consumer with a documented frame contract, bus loading, termination, acknowledgment, timeout and fault tests. Keep the GJP 0x70A receive profile distinct.
-
-Return a disposition per item with the changed files, test commands, limits, observed worst case, remaining evidence owner and any unresolved choice. Keep the other E8 thermal, SPI, mechanical and first-article qualification work visible.
+Return a separately identified candidate and a disposition for every item above and in both linked plans. List the changed files, verification commands, numeric limits, observed worst case, remaining evidence owner and unresolved decisions. Preserve E8 for comparison. Keep the order on hold until required supplier, bench, vehicle and human evidence is available.

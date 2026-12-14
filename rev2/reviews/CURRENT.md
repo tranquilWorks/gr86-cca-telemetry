@@ -2,7 +2,7 @@
 
 **Engineering hold. Do not order.** Start with the [E8 design and verification notes](../qualification/E8/README.md) and [21-sheet schematic preview](../GR86-B3-E8-schematic-preview.pdf). The [KiCad project](../qualification/E8/cad/GR86_Rev1.kicad_pro) and [engineering archive](../GR86-B3-E8-engineering-HOLD.zip) contain the six-layer candidate. The E6 purchase files and station identity apply only to E6.
 
-**Next agent** — [E8 sourcing, stack tolerances, calibration access and via correction](B3-E8-next-agent.md). Includes a proposed calibration station procedure and a separate firmware backlog. The hardware, firmware and engineering archive remain unchanged.
+**Next revision** — Start with [the complete engineering handoff](B3-E8-next-agent.md). Carry forward the four open production items and use the new [powered RS485, GNSS retention and CAN requirements](B3-E8-successor-hardware.md) and [firmware, post-processing and acceptance plan](B3-E8-successor-telemetry.md). These describe the successor. E8 hardware and binaries are unchanged.
 
 ## Historical B3-E6 · H2 follow-up
 
