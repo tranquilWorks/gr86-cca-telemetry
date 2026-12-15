@@ -1,0 +1,124 @@
+{
+ "lower_mV": [
+  18.3560009999999,
+  138.58624126999962
+ ],
+ "upper_mV": [
+  10.375254179999516,
+  132.71875426999992
+ ],
+ "regulated_off_slack_ns": [
+  0.00789098704578,
+  1619.97038755
+ ],
+ "ripple_mV": [
+  16.6533303738,
+  81.8552880848
+ ],
+ "whole_peak_A": [
+  1.28590907061,
+  1.8795694526
+ ],
+ "cold_peak_V": [
+  4.96521616015,
+  5.06595604497
+ ]
+}
+cca_telemetry.ino.bin: OK
+cca_telemetry.ino.partitions.bin: OK
+dash.ino.bin: OK
+dash.ino.partitions.bin: OK
+partitions.csv: OK
+0149cdd1230a0dc46f2a1270f7402e4f221c0847272586f05972116c0deae08d
+28 firmware GPIO bindings match the SD-B board contract
+test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
+test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
+test_marker_state_and_text_validation (__main__.CommandTests.test_marker_state_and_text_validation) ... ok
+test_no_unrecognized_commands_or_arbitrary_config (__main__.CommandTests.test_no_unrecognized_commands_or_arbitrary_config) ... ok
+test_poll_requires_logger_and_sufficient_wire_time (__main__.CommandTests.test_poll_requires_logger_and_sufficient_wire_time) ... ok
+test_stopped_file_access_policy (__main__.CommandTests.test_stopped_file_access_policy) ... ok
+test_subscription_spans_batches_but_remains_bounded (__main__.CommandTests.test_subscription_spans_batches_but_remains_bounded) ... ok
+test_catalog_invalid_count_name_and_encoding (__main__.PayloadTests.test_catalog_invalid_count_name_and_encoding) ... ok
+test_catalog_pages_and_units (__main__.PayloadTests.test_catalog_pages_and_units) ... ok
+test_expanded_channels_and_diagnostic_validity (__main__.PayloadTests.test_expanded_channels_and_diagnostic_validity) ... ok
+test_file_listing_roundtrip (__main__.PayloadTests.test_file_listing_roundtrip) ... ok
+test_original_channel_contract_is_unchanged (__main__.PayloadTests.test_original_channel_contract_is_unchanged) ... ok
+test_sample_batch_exact_cap (__main__.PayloadTests.test_sample_batch_exact_cap) ... ok
+test_sample_states_and_signed_extremes (__main__.PayloadTests.test_sample_states_and_signed_extremes) ... ok
+test_samples_reject_stale_disguised_as_fresh_and_duplicates (__main__.PayloadTests.test_samples_reject_stale_disguised_as_fresh_and_duplicates) ... ok
+test_status_monitor_and_ack_roundtrips (__main__.PayloadTests.test_status_monitor_and_ack_roundtrips) ... ok
+test_typed_decoding_rejects_length_errors (__main__.PayloadTests.test_typed_decoding_rejects_length_errors) ... ok
+test_bad_cobs_and_missing_delimiter (__main__.TransportTests.test_bad_cobs_and_missing_delimiter) ... ok
+test_crc_error_and_resynchronization (__main__.TransportTests.test_crc_error_and_resynchronization) ... ok
+test_deterministic_payload_boundary_roundtrips (__main__.TransportTests.test_deterministic_payload_boundary_roundtrips) ... ok
+test_fragmented_at_every_boundary (__main__.TransportTests.test_fragmented_at_every_boundary) ... ok
+test_golden_vectors (__main__.TransportTests.test_golden_vectors) ... ok
+test_known_cobs_vectors (__main__.TransportTests.test_known_cobs_vectors) ... ok
+test_malformed_header_fields (__main__.TransportTests.test_malformed_header_fields) ... ok
+test_maximum_payload_and_sequence_timestamp_bounds (__main__.TransportTests.test_maximum_payload_and_sequence_timestamp_bounds) ... ok
+test_one_byte_chunks_and_concatenation (__main__.TransportTests.test_one_byte_chunks_and_concatenation) ... ok
+test_oversized_stream_is_bounded_and_recovers (__main__.TransportTests.test_oversized_stream_is_bounded_and_recovers) ... ok
+test_payload_cap_in_encode_and_declared_length (__main__.TransportTests.test_payload_cap_in_encode_and_declared_length) ... ok
+test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_partial_frame) ... ok
+test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.054s
+
+OK
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 13.549s
+
+OK
+40 Rev1 ADC and oil checks passed
+analog checks passed
+edge_queue checks passed
+RaceChrono Monitor state machine checks passed
+Gen2 ASC profile, published frame examples and OEM sample age checks passed
+PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+DC planning sweep 170 baselines, lowest/highest and min raw span 4.952371495113025 5.092780318864533 0.10165609158911906
+room internal staged alternatives meeting both 60 of 60
+room assisted staged alternatives meeting both 60 of 60
+stressed internal staged alternatives meeting both 0 of 60
+stressed assisted staged alternatives meeting both 24 of 60
+PASS simulated two-channel calibration, retention and bounds {'SIG': 0.00294, 'EXC': 0.002701} 0.0011187677125697245
+PASS rejected 50ohm fixture limits
+PASS rejected interlock fixture limits
+PASS rejected expired instrument date
+PASS rejected span insufficient raw span
+PASS rejected disconnect DMM disconnected
+PASS rejected rail DMM or interlock
+PASS rejected invalid invalid ADC
+PASS rejected save save failed
+PASS rejected stale stale ADC
+PASS rejected retention retention
+PASS rejected residual residual guard
+PASS rejected ratio combined ratio
+PASS rejected unconfirmed connection confirmation or unsafe output
+PASS rejected wrong identity
+PASS adaptive trim 4.92 ('bottom', 118000) ('bottom', 25000)
+PASS adaptive trim 5.089 ('top', 142000) ('bottom', 3000000)
+PASS J201 allowlist, framing and refusal
+PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
+Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
+baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
+wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 16.555037479999868 7.913018290000018 0.00404527458406
+RFQ populations validated, no supplier allocation assumed
+E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
+E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
+E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
+E9 300 s on, 1800 s off, 75 uA, passing 24 of 216
+E9 300 s on, 1800 s off, 168 uA, passing 0 of 216
+Seven factory and owner splits reconcile with 367 total positions
+ITP and ATP template contains 16 pending rows
+0 ohm, peak V and 5% settling ns 4.85982657 13.9175
+22 ohm, peak V and 5% settling ns 3.6123271299999997 18.052500000000002
+33 ohm, peak V and 5% settling ns 3.3000691499999997 20.107499999999998
+47 ohm, peak V and 5% settling ns 3.3000045 22.7175
+No evidence means BLOCKED
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 26 limit breaches rejected
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
