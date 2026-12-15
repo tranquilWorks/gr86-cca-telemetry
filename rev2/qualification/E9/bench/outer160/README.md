@@ -1,6 +1,6 @@
 # E9 outer copper trial • engineering hold
 
-The [E9 board](../../cad/) is unchanged. This experiment tests a possible supplier requirement of 0.160 mm for exterior tracks and different-net clearances on 70 µm copper. The [quotation](../procurement/RFQ.md) still describes the original E9 artwork. Do not send trial plots for manufacture.
+The [E9 board](../../cad/) includes H1. The 0.160 mm changes stay in scratch space. This experiment tests a possible supplier requirement of 0.160 mm for exterior tracks and different-net clearances on 70 µm copper. The [quotation](../procurement/RFQ.md) still describes the original E9 artwork. Do not send trial plots for manufacture.
 
 | Scenario | Routing errors | Fixed land errors | Disconnects | Schematic mismatches |
 |---|---:|---:|---:|---:|
@@ -18,8 +18,8 @@ If the fabricator accepts the full original geometry, keep E9. If the fabricator
 ## Changes and evidence
 
 * Widen all [708 exterior segments](../../checks/outer-review.csv) below the proposed minimum. Use the [coordinate edits](route.csv) in native nanometres to preserve shared track endpoints and via connections. The trial changes 80 routed nets, moves 160 vias and adds two segments at the C404 ground via. Between R1216 pads, reduce one OIL_5V segment from 0.542001 to 0.520 mm. Neither USB data pair nor component placement changes.
-* [Six-layer artwork and drill comparison](ipc.json) matched 279 nets and 860 plated barrels with zero opens, shorts or unmatched records. [Return checks](sections.txt) cover 1,535 selected segments. Moved via lands have at least 0.1285 mm front and 0.1487 mm rear clearance to mask openings. This check covers moved vias only. All [51 USB samples](usb-pour.csv) match the original when track IDs are excluded. Ground distance includes nearby pads and vias. Both impedance coupons remain required.
-* [Field results](fields.csv) use [477 projection gaps](gaps.csv) with 10 finer mesh repeats. The section model estimates local electrostatic behavior. It cannot qualify link timing, EMC or signal integrity. [24 single-load path estimates](paths.csv) show a maximum increase of 0.1492 mΩ. The largest modeled additional drop in [64 shared-path cases](drop.csv) is 0.000276 mV. These are comparisons under the existing rail stresses. The [simultaneous peak overload](../../REWORK.md) remains unresolved.
+* [Six-layer artwork and drill comparison](ipc.json) matched 278 nets and 860 plated barrels with zero opens, shorts or unmatched records. [Return checks](sections.txt) cover 1,535 selected segments. Moved via lands have at least 0.1285 mm front and 0.1487 mm rear clearance to mask openings. This check covers moved vias only. All [51 USB samples](usb-pour.csv) match the original when track IDs are excluded. Ground distance includes nearby pads and vias. Both impedance coupons remain required.
+* [Field results](fields.csv) use [477 projection gaps](gaps.csv) with 10 finer mesh repeats. The section model estimates local electrostatic behavior. It cannot qualify link timing, EMC or signal integrity. [25 single-load path estimates](paths.csv) show a maximum increase of 0.1492 mΩ. The largest modeled additional drop in [64 shared-path cases](drop.csv) is 0.000276 mV. These are comparisons under the existing rail stresses. The [simultaneous peak overload](../../REWORK.md) remains unresolved.
 
 ## Reproduce
 

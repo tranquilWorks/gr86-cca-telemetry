@@ -66,7 +66,7 @@ int main(){
    assert(receive(lcd,down,msg));
    if(msg.type==REV1_SAMPLE_BATCH){++count;last=t;}
  }
- assert(count==1200 && last>=60460000);
+ assert(count>=1713 && count<=1715 && last>=60460000);
  assert(jitter.next(70000000,state,down));
  unsigned bursts=0;
  while(jitter.next(70000000,state,down)){

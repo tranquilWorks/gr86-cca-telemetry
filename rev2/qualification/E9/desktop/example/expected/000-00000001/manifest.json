@@ -1,5 +1,5 @@
 {
-  "decoder": "E9.2",
+  "decoder": "E9.3",
   "segments": [
     {
       "name": "00000001.GR1",
@@ -64,6 +64,8 @@
     "segment": 0,
     "start": "initial"
   },
+  "boot_min": 1000000,
+  "boot_max": 26491000,
   "unjoined": [],
   "first_verified": {
     "utc_us": 1797292790000000,

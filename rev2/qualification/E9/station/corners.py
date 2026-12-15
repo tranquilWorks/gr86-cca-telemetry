@@ -13,6 +13,7 @@ class Corner(Simulation):
         self.offset=0
     def reboot(self):
         lib.reset(False)
+        return "simulated-cycle"
     def command(self,s,age=1000,supply=5):
         exc=round((self.exc*self.gain+self.offset)*4000)/4000
         return lib.command(s.encode(),self.signal*GAIN,exc,age,supply).decode().strip()
@@ -94,3 +95,21 @@ with tempfile.TemporaryDirectory() as tmp:
         w.writerow('base_V low_V high_V gate_cases min_span_V adverse_bound_V adverse_ratio revision crc'.split())
         w.writerows(results)
     print('PASS 170 firmware command sweeps through interlock, save, CRC reload and reboot retest, 10880 endpoint pairs, runtime guard unchanged')
+
+    class Nonlinear(Corner):
+        def command(self,s):
+            self.offset=-.005 if self.exc<4.94 else 0
+            return super().command(s)
+    f=Nonlinear()
+    f.base=4.92
+    report={}
+    run(f.device,f,report,True)
+    error=max(abs(v) for r in report['residuals'] if r['setting']=='open' for v in r['errors_V'])
+    assert .005<error<report['bounds']['EXC']<=.025
+    print('PASS injected low-range residual',error,'guarded by',report['bounds']['EXC'])
+    class Stuck(Corner):
+        def reboot(self):return "no-cycle"
+    f=Stuck()
+    try:run(f.device,f,{},True)
+    except ValueError as e:assert str(e)=='unchanged boot' and f.is_off()
+    else:raise AssertionError('stuck reset')

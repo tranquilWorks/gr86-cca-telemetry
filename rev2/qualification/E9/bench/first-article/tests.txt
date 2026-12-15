@@ -1,5 +1,6 @@
 PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
-PASS empty and synthetic evidence blocked and all 45 limit breaches rejected
+PASS empty and synthetic evidence blocked and all 55 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence

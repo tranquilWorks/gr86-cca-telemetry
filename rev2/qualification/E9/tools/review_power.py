@@ -76,34 +76,72 @@ for row,vin,ta,theta,eta in itertools.product(loads,[8,12,16],[60,85],[43.4,70],
     sd_min=digital_min-digital*r['U801.1']-sd*(.15+r['J801.4'])
     remote_min=digital_min-digital*max(r[k] for k in ['U301.3','U1001.14','U1002.3','U1102.8','U905.13','U1301.12','U601.16'])
     gpsmin=3.15-gps*r['U401.1']-.030
-    # 8/12/16 V is LOCAL to U121. Calculate required vehicle terminal voltage.
+    # 8/12/16 V is LOCAL to U121. Resistance sensitivity only. See front.py for startup.
     main=(5.1*i+heat+.1)/vin+.010
     common=main+display
     feed=vin+main*.25+common*.10
     terminal=feed-common*.10-display*(.20+.30)
     checks=dict(current=i<=1 and i5<=.99,thermal=tj<=125,main_fuse=main<=.80,
         endpoints=buckin>=4.55 and sensorin>=4.65 and analog_min>=4.5 and min(cpu_min,remote_min,sd_min,gpsmin)>=3,
-        screen=terminal>=7 and display<=1)
+        screen_current=display<=1)
     proposed=name in ("recording","settled") and ta<=60 and theta<=43.4 and eta>=.80 and i<=.93 and all(checks.values())
-    budget.append(dict(proposed_test=proposed,case=name,local_V=vin,ambient_C=ta,theta=theta,efficiency=eta,
+    budget.append(dict(historical_local_screen=proposed,case=name,local_V=vin,ambient_C=ta,theta=theta,efficiency=eta,
         digital_A=digital,buck_in_A=buck,sensor_in_A=sensor,gps_A=gps,analog_A=analog,house_A=house,
         external_A=i5,total_A=i,loss_W=heat,junction_C=tj,main_A=main,display_A=display,
-        F1_A=common,required_feed_V=feed,display_V=terminal,buck_V=buckin,sensor_V=sensorin,
+        F1_A=common,resistive_only_V=feed,resistive_screen_only_V=terminal,buck_V=buckin,sensor_V=sensorin,
         analog_V=analog_min,gps_in_V=gpsin,gps_V=gpsmin,cpu_V=cpu_min,sd_V=sd_min,other3V3_V=remote_min,
         headroom_mA=(.93-i)*1000,
         excluded=' '.join(k for k,v in checks.items() if not v) or ('over test current' if i>.93 else 'screen only')))
 save('concurrent.csv',budget)
 for x in budget:
     if x['local_V']==8 and x['theta']==43.4 and x['efficiency']==.80 and x['ambient_C']==85:
-        print(x['case'],*[round(x[k],4) for k in ['external_A','total_A','junction_C','main_A','F1_A','required_feed_V','buck_V','other3V3_V']],x['excluded'])
+        print(x['case'],*[round(x[k],4) for k in ['external_A','total_A','junction_C','main_A','F1_A','resistive_only_V','buck_V','other3V3_V']],x['excluded'])
 assert all(x['excluded']!='screen only' for x in budget if x['case']=='all_peaks')
 assert len(budget)==384
 corner={x['case']:x for x in budget if (x['local_V'],x['efficiency'],x['theta'],x['ambient_C'])==(8,.8,43.4,60)}
 assert abs(corner['write_active20']['total_A']-corner['start_write']['total_A']-.020)<1e-10
 assert corner['settled']['total_A']<.93<corner['settled_active20']['total_A']
-assert corner['charge_overlap']['total_A']>.93 and not corner['charge_overlap']['proposed_test']
+assert corner['charge_overlap']['total_A']>.93 and not corner['charge_overlap']['historical_local_screen']
 assert all(not x['overlaps_earliest_reset'] for x in bulk if x['enable_offset_ms']==0)
 assert any(x['overlaps_earliest_sd'] for x in bulk)
-assert all(not x['proposed_test'] for x in budget if x['case'] not in ('recording','settled'))
-assert sum(x['proposed_test'] for x in budget)==18
-assert not any(x['proposed_test'] for x in budget if x['ambient_C']>=85 or x['case']=='all_peaks')
+assert all(not x['historical_local_screen'] for x in budget if x['case'] not in ('recording','settled'))
+assert sum(x['historical_local_screen'] for x in budget)==18
+assert not any(x['historical_local_screen'] for x in budget if x['ambient_C']>=85 or x['case']=='all_peaks')
+# Baseline sensitivities above remain frozen. Envelope below is conditional on
+# qualifying BOTH the card and radio, including retry, reconnect and media flush.
+for k,v in [('recording',684.87),('settled',910.94),('charge_overlap',955.84),('all_peaks',1213.27)]:
+    assert abs(corner[k]['total_A']*1000-v)<.01
+assert corner['all_peaks']['total_A']-.02>1 and max(x['finish_ms'] for x in bulk)+20<600
+assert 3.44-3.4/.99<.006
+# Include 30 mV positive ripple on top of the upper feedback bound in sense.py.
+rail=3.46
+peak_bulk=max(x['charge_mA']+rail/.99 for x in bulk)
+assert max(x['enable_offset_ms']+(x['finish_ms']-x['enable_offset_ms'])*rail/3.4 for x in bulk)+20<600
+phases=[]
+for name,window,cpu,sd,branch,display,antenna in [
+    ('charging','until settled, SD isolated',360,0,peak_bulk+.5,0,0),
+    ('BLE initial','first 600 ms of worker guard',360,0,5,1,0),
+    ('mount','after guard and 30 ms detect',360,180,5,1,0),
+    ('recording','sustained',240,100,5,1,0),
+    ('write and reconnect','continuous worst allocation',360,180,5,1,0),
+    ('retry','every remount after discharge',360,180,5,1,0),
+    ('active antenna excluded','accessory',360,180,5,1,20),
+    ('card outside allocation','fault',360,250,5,1,0),
+    ('radio outside allocation','fault',500,180,5,1,0)]:
+    # Include C407 from empty, both CAN PHYs, MCP, terminated driver,
+    # remaining digital, GNSS acquisition, U403, analog and four sensors.
+    digital=(cpu+sd+branch+40+40+40+65+45)/1000
+    fixed=.045+.002+peak/1000+antenna/1000+.010+.010+.008+sensor
+    for eta,theta,vin in itertools.product([.8,.75],[43.4,70],[8,12,16]):
+        i=fixed+digital*rail/(eta*4.55)
+        loss=(i*i+.65**2/12)*(.6+.6*(5+.60*i)/(vin-.60*i))+.20
+        main=(5.1*i+loss+.1)/vin+.010
+        tj=60+theta*loss
+        limit=i<=.93 and main<=.8 and main+display<=1.8 and tj<=125 and eta>=.80 and theta<=43.4 and not antenna
+        phases.append(dict(phase=name,window=window,rail_V=rail,local_V=vin,esp_mA=cpu,sd_mA=sd,bulk_mA=branch,
+            antenna_mA=antenna,eta=eta,theta=theta,U121_A=i,main_A=main,display_A=display,F1_A=main+display,
+            Tj_C=tj,within_conditional_limits=limit))
+save('46c/phases.csv',phases)
+assert all(r['within_conditional_limits']==(r['esp_mA']<=360 and r['sd_mA']<=180 and not r['antenna_mA'])
+           for r in phases if r['theta']==43.4 and r['eta']==.8)
+print('Conditional write at 8V',next(r for r in phases if r['phase']=='write and reconnect'))

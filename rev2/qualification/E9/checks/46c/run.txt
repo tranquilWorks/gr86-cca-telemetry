@@ -1,0 +1,26 @@
+2026-12-15  B3-E9.3 engineering evaluation
+Reviewed 4add2103da6b975fb8aa2f303ef913f2ef345d9a
+Handoff 46c636bde62f2031ae6f7b6da50f69ce3b3026ca
+Starting branch 967d362c6359524f91ce147e20feaacd0b09a5b9
+Isolated H1 07473bcbd539d96edf302f31bfa46445a3d643f2
+
+Commands and dispositions. See VERIFICATION.md for paths and environment.
+0  sha256sum -c SHA256SUMS for reviewed design and independent handoff
+0  bash replay.sh with pcbnew 10.0.4, all nine outputs identical to reference
+0  tools/native.sh with KiCad 9.0.9 and independent CLI 10.0.6
+0  tools/cam.sh and validation/check_pg.py on the isolated PG tie
+0  tools/pg_test.py including seven deliberately invalid inputs
+2  bench/outer160/replay.sh expected nine fixed-pad violations, no routing failures
+2  tools/cam_replay.sh expected three unclassified groups in each 10.0.6 export
+0  tools/models.sh and tools/power.sh, fullE9.csv matches archived regulator.csv.gz
+0  bench/procurement/alternate.sh, fullEnvelope.csv matches archived wide.csv.gz
+0  tools/refine.py including conditional write, 60 trials
+0  bench/procurement/split.py all seven permitted owner splits
+0  tools/fit46.py, tools/mask46.py, tools/sense.py, tools/coupon.py
+0  tools/render.sh and tools/packet.py, 21 schematic sheets and 19 review pages
+0  Arduino CLI 1.3.1, esp32 3.3.6, NimBLE 2.3.6, logger and display builds
+0  cmp repeated application and partition images after display prefix normalization
+0  tools/test.sh with assertions enabled, see ../host-tests.txt
+The auxiliary pcbnew 10.0.4 environment emitted wx property enum diagnostics on import.
+Build warnings included core TinyUSB initializer diagnostics. No compilation errors.
+Independent 10.0.6 is for DRC and adverse CAM only. No supplier or hardware results.

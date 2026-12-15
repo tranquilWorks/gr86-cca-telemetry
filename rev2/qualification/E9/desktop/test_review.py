@@ -121,3 +121,75 @@ def test_solution(root):
         assert all(not r['boot_us'] and not r['utc_us'] for r in csv.DictReader(f))
     print('PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase')
 with tempfile.TemporaryDirectory() as d:test_solution(Path(d))
+
+def test_discontinuities(root):
+    for case,seconds,boot,offset in [
+        ('control',[10,11,12,13],102,0),('forward',[10,11,15,16],102,0),
+        ('long',[10,11,211,212],102,0),('reverse',[10,11,4,5],102,0),
+        ('reverse_tail',[10,11,4],102,0),('overlap',[10,11],101,0),
+        ('offset',[10,11],101,3),('same_boot',[10,11],101,10),
+        ('power_tail',[10,11],102,0),('interrupted',[10,11],102,0)]:
+        src=root/case
+        src.mkdir()
+        for i,(id_,secs,start) in enumerate([(101,seconds,0),(boot,[20,21],offset)],1):
+            w=Writer(src,i,id_)
+            for j,sec in enumerate(secs,1):
+                t=(j+start)*1000000
+                w.add('GP1',t,1,1000000,1,j+start)
+                w.add('GT1',t+110000,1,20261214,sec*1000,j)
+                if i==1 and j==len(secs) and case=='power_tail':continue
+                w.add('GL1',t+110000,1,332000000,-1120000000,j,fmt='iiI')
+                w.add('GV1',t+110000,1,10000,0,j)
+            if case=='interrupted' and i==1:
+                with w.path.open('ab') as f:f.write(b'GZ1')
+        out=src/'report'
+        result=run(src.iterdir(),out,100)
+        plan=json.loads((out/'trip-template.json').read_text())
+        plan.update(trip='drive',unit='0000000000000005')
+        for item in plan['sessions']:item['trip']='drive'
+        if case in ('control','same_boot'):
+            pair,=coverage(out,plan)
+            assert (pair['duration_us'],pair['uncertainty_us'])==((7 if case=='control' else 9)*1000000,700)
+        else:
+            (out/'coverage.json').write_text('stale')
+            rejects(lambda:coverage(out,plan))
+            assert not (out/'coverage.json').exists()
+            if case in ('forward','reverse','long'):
+                assert result[0]['review']
+                directory=out/result[0]['folder']
+                assert json.loads((directory/'manifest.json').read_text())['clock_conflicts']
+                assert [a['run'] for a in json.loads((directory/'anchors.json').read_text())['0']]==[0,1]
+    print('PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split')
+
+def test_disposition(root):
+    for variant in ('withdraw','confirm','lost','torn','bad_date','void','wrong_id','duplicate'):
+        src=root/variant
+        src.mkdir()
+        w=Writer(src,1)
+        for i in range(1,4):
+            t=i*1000000
+            w.add('GP1',t,1,1000000,1,i)
+            valid=int(i>1 or variant!='void')
+            w.add('GT2',t+100000,valid,20261214,i*1000,i)
+            w.add('GL1',t+100000,valid,332000000 if valid else gr.MISSING,-1120000000 if valid else gr.MISSING,i,fmt='iiI')
+            w.add('GV1',t+100000,valid,10000 if valid else gr.MISSING,0 if valid else gr.MISSING,i,fmt='iiI')
+            if i==1:
+                w.start(1)
+                if variant=='lost':w.seq+=1;continue
+                if variant=='void':continue
+            for _ in range(2 if i==1 and variant=='duplicate' else 1):
+                w.add('GZ1',t+110000,int(variant!='withdraw' or i>1),
+                      20261215 if variant=='bad_date' and i==1 else 20261214,i*1000,7 if i==1 and variant=='wrong_id' else i)
+            if variant=='torn' and i==1:
+                w.path.write_bytes(w.path.read_bytes()[:-1])
+                break
+        out=src/'report'
+        result,=run(src.iterdir(),out,100)
+        with (out/result['folder']/'channels.csv').open() as f:data=list(csv.DictReader(f))
+        assert bool(data[0]['value'])==(variant=='confirm'),variant
+        if variant not in ('confirm','void'):assert result['review']
+        if variant!='torn':assert data[-1]['value'],variant
+    print('PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery')
+with tempfile.TemporaryDirectory() as d:
+    test_discontinuities(Path(d))
+    test_disposition(Path(d))

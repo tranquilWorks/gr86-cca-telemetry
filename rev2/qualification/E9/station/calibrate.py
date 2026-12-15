@@ -1,7 +1,7 @@
 """E9 guarded ADC calibration. Requires a commissioned fixture adapter for physical use."""
-import time,argparse,datetime as dt,hashlib,importlib,json,math,re,sys
+import secrets,time,argparse,datetime as dt,hashlib,importlib,json,math,re,sys
 from pathlib import Path
-from trim import choose,predict
+from trim import choose,predict,OPEN
 
 HERE=Path(__file__).resolve().parent
 IMAGE=hashlib.sha256((HERE.parent/'checks/images/cca_telemetry.ino.bin').read_bytes()).hexdigest()
@@ -21,6 +21,7 @@ def voltage(level):
 class Simulation:
     simulated=True
     def __init__(self,fault=''):
+        self.boot=1
         self.fault=fault
         self.base=voltage("normal")
         self.plan={}
@@ -37,6 +38,7 @@ class Simulation:
         self.disable_stimulus()
     def disable_stimulus(self):
         self.safe=True
+        self.mode="open"
         self.signal=0
         self.exc=self.base
     def stimulus_off(self):return self.safe
@@ -48,6 +50,9 @@ class Simulation:
                     current_limit_mA=1,range_V=6,uncertainty_V=.0006,interlock=self.fault!='interlock',
                     instruments={k:dict(serial='SIM-'+k,cal='2026-10-01',due='2026-11-01' if self.fault=='expired' else '2027-10-01')
                                  for k in ['DMM','DAC','relay','supply']})
+    def contacts(self):
+        return (self.mode!='open' and self.plan[self.mode][0]=='top' or self.fault=='stuck',
+                self.mode!='open' and self.plan[self.mode][0]=='bottom')
     def baseline(self):
         self.safe=False
         return self.base
@@ -55,16 +60,24 @@ class Simulation:
         self.plan=plan
     def set(self,sig,mode):
         self.safe=False
+        self.mode=mode
         self.signal=sig
         self.exc=predict(self.base,.8,4990,1000,*self.plan[mode])
     def observe(self):
         if self.fault=='disconnect':raise IOError('DMM disconnected')
         return self.signal,5.25 if self.fault=='rail' else self.exc, .045,True
     def reboot(self):
+        if self.fault!='noop':self.boot+=1
+        self.t=0
         if self.fault=='retention':self.bounds={}
+        return 'simulated-cycle'
     def command(self,s):
         require(self.powered,'DUT power absent')
         words=s.split()
+        if s.startswith('CAL BOOT '):
+            key='stale' if self.fault=='replay' else words[2]
+            mac=int.from_bytes(bytes.fromhex(self.device.replace(':','')),'little')
+            return f'BOOT {key} {mac:016X} {self.boot:016X}'
         if s=='CAL SHOW':
             ready=len(self.bounds)==2
             result=f'Device base MAC: {self.device}\nOil calibration device binding: matches\nRev1 oil model v5: ready={"yes" if ready else "no"} r0=0.1000000 r150=0.9000000 sensor_points=0 revision={self.revision} crc={self.revision:08X}\n'
@@ -97,15 +110,17 @@ class Simulation:
         raise ValueError(s)
 
 def run(dut,fixture,report,connected=False):
-    report.update(version=1,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
+    report.update(version=2,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
     deadline=time.monotonic()+180
     def guard():
         require(time.monotonic()<deadline and fixture.guarded(),'fixture timeout or trip')
     def cmd(s):
         guard()
+        report['attempted_command']=s
         answer=fixture.command(s)
         guard()
         report['commands'].append([s,answer])
+        del report['attempted_command']
         return answer
     try:
         fixture.off()
@@ -128,10 +143,24 @@ def run(dut,fixture,report,connected=False):
             return answer
         fixture.power_on()
         guard()
+        def contacts(mode):
+            branch=OPEN[0] if mode=='open' else report['passive_shunts'][mode][0]
+            require(tuple(fixture.contacts())==(branch=='top',branch=='bottom'),'relay feedback')
+        def identity():
+            token=secrets.token_hex(8).upper()
+            ans=cmd('CAL BOOT '+token)
+            m=re.fullmatch(r'BOOT '+token+r' ([0-9A-F]{16}) ([0-9A-F]{16})',ans)
+            require(m and int(m[2],16) and int(m[1],16) and
+                    int.from_bytes(bytes.fromhex(dut.replace(':','')),'little')==int(m[1],16),'boot proof')
+            return m[2]
+        original=report['before_boot']=identity()
+        contacts('open')
         base=fixture.baseline()
+        contacts('open')
         require(4.92<=base<=5.089,'untrimmed DC voltage outside planned range')
         report['baseline_V']=base
         report['passive_shunts']={mode:choose(base,voltage(mode)) for mode in SHUNTS}
+        report['passive_shunts']['open']=OPEN
         fixture.configure(report['passive_shunts'])
         initial=show()
         require('sensor_points=0' in initial,'archive measured pressure endpoints before ADC refit')
@@ -144,10 +173,16 @@ def run(dut,fixture,report,connected=False):
         def read(k,setting):
             nonlocal last
             guard()
-            fixture.set(setting if k=='SIG' else 2.5,setting if k=='EXC' else 'normal')
+            mode=setting if k=='EXC' else 'normal'
+            fixture.disable_stimulus()
+            contacts('open')
+            fixture.set(setting if k=='SIG' else 2.5,mode)
+            contacts(mode)
             values=[]
             for _ in range(3):
                 sig,exc,amps,stable=fixture.observe()
+                contacts(mode)
+                if mode=='open':require(abs(exc-base)<=.001 and abs(sig-2.5)<.025,'open baseline')
                 uncertainty=meta['uncertainty_V']
                 require(stable and .3<=sig<=4.7 and 4.90+uncertainty<=exc<=5.10-uncertainty and 0<=amps<=.075,'DMM or interlock')
                 # Single-use metered reference sample, never enables runtime validity.
@@ -168,8 +203,13 @@ def run(dut,fixture,report,connected=False):
                 require(last is None or all(x is None or y is None or 0<((x-y)&0xffffffff)<30000000
                                            for x,y in zip(t,last)),'stale ADC')
                 last=tuple(x if x is not None or last is None else last[i] for i,x in enumerate(t))
-                value=setting if k=='SIG' else voltage(setting)
+                value=setting if k=='SIG' else base if mode=='open' else voltage(setting)
                 require(abs(known-value)<.025 and 0<=raw<=5.25,'stimulus or range')
+                if mode=='open' and verified:
+                    a,b,c,d=fits['SIG']
+                    err=c+(float(match[3])-a)*(d-c)/(b-a)-sig
+                    require(abs(err)+2*uncertainty+.001<=bounds['SIG'],'open signal residual')
+                    report.setdefault('open_signal',[]).append([t,sig,float(match[3]),err,uncertainty])
                 values.append((raw,known))
                 report['readings'].append([k,setting,t,sig,exc,amps,raw])
             require(max(x[1] for x in values)-min(x[1] for x in values)<=.001,'unstable meter')
@@ -181,6 +221,7 @@ def run(dut,fixture,report,connected=False):
             rows=re.findall(r'^  '+k+r' points=3 ADC ([.0-9]+)/([.0-9]+)V -> connector ([.0-9]+)/([.0-9]+)V E=([-0-9.]+)V verified=(yes|no)$',text,re.M)
             require(len(rows)==1,'unique fit row')
             return tuple(map(float,rows[0][:5])),rows[0][5]
+        read('EXC','open')
         for k,points in levels.items():
             for setting in points[::4]:
                 values=read(k,setting)
@@ -193,6 +234,7 @@ def run(dut,fixture,report,connected=False):
                 raw,known=read(k,setting)[-1]
                 ack=re.fullmatch(r'ADC point saved raw=([.0-9]+)',cmd(f'CAL ADC {k} {i} {known:.6f}').strip())
                 require(ack and abs(float(ack[1])-raw)<=.001,'saved sample mismatch')
+                require(identity()==original,'unexpected reboot during fit')
                 raw_points.append(float(ack[1]))
                 known_points.append(round(known,6))
             stored,status=fit(k,show())
@@ -206,8 +248,10 @@ def run(dut,fixture,report,connected=False):
             for k,points in levels.items():
                 a,b,c,d=fits[k]
                 worst=0
-                for setting in points+points[::-1]:
+                for setting in points+points[::-1]+(['open'] if k=='EXC' else []):
                     errors=[c+(raw-a)*(d-c)/(b-a)-v for raw,v in read(k,setting)]
+                    report.setdefault('residuals',[]).append(dict(channel=k,setting=setting,post_cycle=verified,
+                        errors_V=errors,spread_V=max(errors)-min(errors),uncertainty_V=meta['uncertainty_V']))
                     worst=max(worst,max(map(abs,errors))+max(errors)-min(errors))
                 result[k]=math.ceil((worst+2*meta['uncertainty_V']+.001)*1e6)/1e6
                 require(.001<=result[k]<=.025,'residual outside bounds')
@@ -221,6 +265,7 @@ def run(dut,fixture,report,connected=False):
         report.update(fits=fits,bounds=bounds,ratio=ratio)
         for k,v in bounds.items():
             require('ADC measured error bound saved' in cmd(f'CAL VERIFY {k} {v:.6f}'),'verify failed')
+            require(identity()==original,'unexpected reboot during verification')
         def confirm():
             data=show()
             rev,crc=revision(data)
@@ -235,13 +280,21 @@ def run(dut,fixture,report,connected=False):
         fixture.disable_stimulus()
         require(fixture.stimulus_off(),'stimulus stuck on')
         before=confirm()
-        fixture.reboot()
+        require(identity()==original,'unexpected reset')
+        report['pre_cycle']=report['commands'][-2][1]
+        trace=fixture.reboot()
+        after=identity()
+        require(after!=original,'unchanged boot')
+        require(isinstance(trace,str) and trace.strip(),'power trace')
+        require(fixture.metadata()==meta,'changed DUT or profile')
+        report.update(after_boot=after,power_trace=trace)
         last=None
-        require(fixture.stimulus_off() and confirm()==before,'reboot retention')
+        require(fixture.stimulus_off() and confirm()==before and report['commands'][-1][1]==report['pre_cycle'],'reboot retention')
         report.update(revision=before[0],crc=before[1])
         verified=True
         report['retest']=sweep()
         require(all(report['retest'][k]<=v for k,v in bounds.items()),'reboot drift')
+        require(identity()==after and confirm()==before,'post-cycle identity or calibration drift')
         report['verdict']='electrical sweep only'
     finally:
         fixture.off()

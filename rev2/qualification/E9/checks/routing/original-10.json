@@ -6,14 +6,14 @@
     "3": 464,
     "4": 404,
     "5": 499,
-    "6": 520
+    "6": 518
   },
   "records": {
     "317": 860,
     "327": 1110,
     "367": 21
   },
-  "nets": 279,
+  "nets": 278,
   "plated_barrels": 860,
   "unprobed_conductive_groups": 3,
   "unprobed_islands": [
@@ -69,16 +69,16 @@
   "unmatched": [],
   "shorts": [],
   "opens": {},
-  "test_sha256": "f5bc98f5a496069fd3acf5dcb9eed27b9f465d7cf06ec82d5d8ab159c64ec8c2",
+  "test_sha256": "5ee4f9778220e77ec18ce0007d5563da337cb8f699d536a1087ccf2bb8aee38e",
   "film_sha256": {
-    "GR86_Rev1-F_Cu.gtl": "d7f7a60a35a3851bc5145345dae45602149ce0d56ff8158c15b1d8415eaedd2c",
-    "GR86_Rev1-In1_Cu.g1": "972f8653c7d017d434db2e65ff873c8f27e690f547865e634c30cf2f13714963",
-    "GR86_Rev1-In2_Cu.g2": "abe5d604a2f1b1e9b02680238c5b93fb2b05aa8511582cf72120ea3f15d04380",
-    "GR86_Rev1-In3_Cu.g3": "7a1ee75a6b690f96f5278b83c8616eb35f8517ae6f14c9a4b7ef4300b5dcfd86",
-    "GR86_Rev1-In4_Cu.g4": "725d2c6f02bb7c6bfe01f0ef5b6efc7267f1c8a1d633c75d5351fcdaae8bd166",
-    "GR86_Rev1-B_Cu.gbl": "e470e713a8aa856fe22164cd5f761ba5dc0c39780a1488e3acb21d64bf5e8a19",
-    "GR86_Rev1-PTH.drl": "61e18bbbf9d4b78a911f83b283bb76e04c5418a370072ec30918f6572720cdf6",
-    "GR86_Rev1-NPTH.drl": "36a3f53c5a97966154a71c193585926b210109c76497dd2bd10385f11144ca9a"
+    "GR86_Rev1-F_Cu.gtl": "d338c00463236d81e742a063550d82f68c55f0e0ed140b379de17e0b91ec5e69",
+    "GR86_Rev1-In1_Cu.g1": "4cc7676e19e52829f54c8b55fd9350a9d0b24bcda97678ffebabffd06290ca5d",
+    "GR86_Rev1-In2_Cu.g2": "5bd17d3bca1cf6f9aee480bb8dbbb685400413221ed11cabcb89a7e917f5f2dc",
+    "GR86_Rev1-In3_Cu.g3": "1fc7c573a8e317caa23457b2b939527702a0e56052cd2792394efc0c95616682",
+    "GR86_Rev1-In4_Cu.g4": "f89f98e83b6c3cf25153e85106742e15c0fb1279af77594cc2c8a3444effc50e",
+    "GR86_Rev1-B_Cu.gbl": "5bef11b7f62a4a3359b144eaa7f59e81644e8bcbb67d6b749240a5a10cf799da",
+    "GR86_Rev1-PTH.drl": "10b966a8e50496c77c112a9ec89e5850ac58ff7f608b64eb2d46d1c4aa590e34",
+    "GR86_Rev1-NPTH.drl": "954ffd2e1f233c98e56d1151c4e27487e4f2885d93c8a8f8b34b489226812152"
   },
   "C532_2_to_OIL_5V_mm": 0.14979999999999905,
   "USB_DP_L4_over_L2": {

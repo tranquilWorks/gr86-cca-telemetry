@@ -1,4 +1,4 @@
-"""Run after tools/power.sh. Keep the issued starting load for all 45 trials."""
+"""Run after tools/power.sh. Keep the issued starting load for all 60 trials."""
 import sys,os,csv
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -12,8 +12,9 @@ base=bind('evidence/native.xml','evidence/BOM.csv')
 base['C131']+=base['C136']
 levels={'issued':.99}
 for row in read(root/'checks/concurrent.csv'):
-    if row['case']!='all_peaks' and row['efficiency']=='0.8':levels[row['case']]=float(row['external_A'])
+    if row['case'] in ('recording','start_write') and row['efficiency']=='0.8':levels[row['case']]=float(row['external_A'])
 assert len(levels)==3
+levels['conditional_write']=next(float(x['U121_A'])-.008 for x in read(root/'checks/46c/phases.csv') if x['phase']=='write and reconnect' and x['eta']=='0.8')
 with (root/'checks/refinement.csv').open('w') as f:
     w=csv.writer(f)
     w.writerow('profile external_A suite line timestep_ns min_V max_V peak_A current_cutoffs slack_ns passed'.split())

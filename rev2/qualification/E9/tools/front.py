@@ -1,0 +1,72 @@
+"""State-dependent feed sensitivity. Resistance and diode assumptions require captures."""
+from pathlib import Path
+from itertools import product
+import csv,json,math
+home=Path(__file__).resolve().parents[1]
+pins=json.load(open(home/'checks/pins.json'))
+parts=json.load(open(home/'parts.json'))
+for ref,value in {'R102':'3.3M','R103':'169k','R115':'20M','R116':'20M','R1121':'590k',
+        'R1122':'24.3k','R1123':'14.7k','R1131':'3.01k','R133':'180k','R134':'10k','R135':'1.5M'}.items():
+    assert parts[ref]['Value'].startswith(value)
+assert pins['R1131']=={'1':'DISPLAY_DIV_RTN','2':'GND'}
+assert pins['F101']['1']==pins['F1101']['1']=='RAW_12V'
+def diode(i,temp,stress):
+    # S5J Fig.3 inspired log-I sensitivity, with assumed temperature coefficient.
+    # 1.15 V at 5 A / 25 C is a separate stress, no hot/cold guarantee.
+    return 1.15 if stress else .80+.055*math.log(i)-.0017*(temp-25)
+def sweep():
+    for e,temp,stress in product([-1,0,1],[-20,25,85],[0,1]):
+        # aligned high and low threshold stresses. Resistances in kOhm.
+        hi,lo=1+e*.001,1-e*.001
+        rt,rb,rf=3300*hi,169*lo,40000*(1+.01*e)
+        fall=.5+.0075*e
+        rise=fall+{-1:.020,0:.025,1:.032}[e]
+        dt=590*hi
+        db=(24.3+14.7+3.01)*lo
+        gate={-1:13.1,0:11,1:7.2}[e]
+        for mode,retained,run in [('cold',0,False),('running dropout',0,True),('partial',5,False),('recovery',0,False)]:
+            v=fall if run else rise
+            # KCL at UV. In operation VG = Vrect - IQ*RQ + boost.
+            main=.80 if run else .01
+            screen=1 if run else .01
+            main_uv=(v*(1+rt/rb+rt/rf)+rt*e*1e-5-rt/rf*(gate-main*.10 if run else retained))/(1+rt/rf if run else 1)
+            screen_uv=v*(1+dt/db)+e*dt*1e-5
+            main_ov=fall*(1+576*lo/(14.7*hi))
+            screen_ov=fall*(590*lo+24.3*lo+17.71*hi)/(17.71*hi)
+            # U123 / 5V_EN. 2.2k pullup loaded by R125+R126.
+            vt=(.400 if run else .4055)*(1+e*.01)
+            uv5=vt*(1+180*hi/(10*lo)+180*hi/1500)/(1+(180*hi/1500*20/22.2 if run else 0))
+            efuse=1.2*(1+e*.05)*(1+137*hi/(26.9*lo))
+            common=(main+screen)*.10
+            d1=diode(main,temp,stress)
+            d2=diode(screen,temp,stress)
+            # Main fuse .12, MOSFET .10, R110 + filter .05. Screen fuse .12,
+            # pass .10, eFuse .18 and cable .20. All are trial loss allocations.
+            min1=common+main*.12+d1+max(main_uv,uv5+main*.15)
+            min2=common+screen*.12+d2+max(screen_uv,efuse+screen*.10,7+screen*.48)
+            for supply in (8.3594815,10,12,14,16):
+                a=supply-common-d1-main*.12
+                b=supply-common-d2-screen*.12
+                local=a-.15*main
+                remote=b-.48*screen
+                ignition=supply*.33-.015
+                yield dict(mode=mode,corner=e,temp_C=temp,stress=stress,F1_V=supply,common_drop_V=common,
+                    D101_V=d1,D1111_V=d2,post_D101_V=a,post_D1111_V=b,main_uv_V=main_uv,display_uv_V=screen_uv,
+                    main_ov_V=main_ov,display_ov_V=screen_ov,gate_V=a-.10*main+gate if run else retained,
+                    main_transition_F1_V=min1,display_transition_F1_V=min2,U123_V=uv5,U121_if_on_V=local,
+                    efuse_uv_V=efuse,J705_remote_if_on_V=remote,ignition_div_V=ignition,
+                    main_static=ignition>1.2 and supply>=min1 and a<main_ov,
+                    screen_static_if_enabled=ignition>1.2 and supply>=min2 and b<screen_ov,
+                    gate_delay_ms=0 if run else {-1:22,0:32,1:45}[e],display_qualification_ms=500)
+rows=list(sweep())
+with (home/'checks/46c/front.csv').open('w') as f:
+    w=csv.DictWriter(f,list(rows[0]))
+    w.writeheader()
+    for r in rows:w.writerow({k:round(v,7) if type(v)==float else v for k,v in r.items()})
+for mode in ('cold','running dropout','partial','recovery'):
+    r=next(r for r in rows if r['mode']==mode and r['temp_C']==25 and r['corner']==0 and not r['stress'])
+    print(mode,*(round(r[k],4) for k in ('main_uv_V','display_uv_V','main_transition_F1_V','display_transition_F1_V')))
+    if mode=='cold':
+        assert abs(r['main_uv_V']-10.81979)<.0001 and abs(r['display_uv_V']-7.90)<.01
+assert not any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']<9)
+assert any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']==14)

@@ -320,6 +320,9 @@ void worker(void*) {
   // An MCU-only reset can leave the card charged. begin() has released the
   // bus and commanded the switch off. Keep other acquisition unblocked.
   delay(socketDischargeMs);
+  // 400 ms delayed enable + 107 ms ramp + 20 ms dwell in the test
+  // envelope. Start the conservative 600 ms guard anew on each boot.
+  delay(450);
   for (;;) {
     if (digitalRead(board::sdDetectN) == HIGH) {
       clockKHz = normalClockKHz;

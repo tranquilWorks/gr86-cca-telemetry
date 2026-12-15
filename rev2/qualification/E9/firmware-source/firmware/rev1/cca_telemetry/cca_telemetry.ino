@@ -1602,10 +1602,15 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         g_gpsConfigured = false;
         g_ggaEpoch = gps::GgaEpoch{};  // GGA on the previous clock has no date.
       }
+      static recording::PendingFix pendingFix;
+      recording::Record disposition{};
       wired::updateRmc(rmc, epoch, arrivalUs, ggaNoFix);
       if (epoch == gps::EpochResult::Duplicate) {
         diagnostics::saturatingAdd(g_gpsDuplicateRmcEpochs, 1);
-        if (!rmc.valid || ggaNoFix) g_gpsValidFix = false;
+        if (!rmc.valid || ggaNoFix) {
+          g_gpsValidFix = false;
+          if (pendingFix.finish(arrivalUs,false,disposition)) recording::capture(disposition);
+        }
         // A duplicate talker/sentence is not a new solution. In particular it
         // cannot renew the 500 ms age of an otherwise stale position.
       } else if (epoch == gps::EpochResult::Backward || epoch == gps::EpochResult::Missing) {
@@ -1615,8 +1620,13 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         g_gpsConfigured = false;
         g_gps10HzIntervals = 0;
       } else {
+        if (pendingFix.finish(arrivalUs,epoch!=gps::EpochResult::Reacquired,disposition))
+          recording::capture(disposition);
         ++g_gpsRmcSequence;
-        recording::capture(recording::utcRecord(arrivalUs, rmc, g_gpsRmcSequence));
+        const auto provisional=recording::utcRecord(arrivalUs, rmc, g_gpsRmcSequence);
+        pendingFix.begin(provisional);
+        recording::capture(provisional);
+        if (ggaNoFix && pendingFix.finish(arrivalUs,false,disposition)) recording::capture(disposition);
         recording::capture(recording::positionRecord(arrivalUs, rmc, g_gpsRmcSequence));
         recording::capture(recording::velocityRecord(arrivalUs, rmc, g_gpsRmcSequence));
         if (rmc.has_time) {
@@ -2012,6 +2022,12 @@ static void showOilCalibration() {
 static bool oilCalibrationCommand(const char* input) {
   float dmm = NAN;
   int parsed = 0;
+  char token[17]={};
+  if (sscanf(input,"CAL BOOT %16[0-9A-F]%n",token,&parsed)==1 && parsed==25 && !input[parsed]) {
+    g_log.printf("BOOT %s %016llX %016llX\n",token,
+      (unsigned long long)ESP.getEfuseMac(),(unsigned long long)wired::bootIdentity());
+    return true;
+  }
   const bool probe = sscanf(input, "CAL REF %f%n", &dmm, &parsed) == 1 && input[parsed] == 0;
   if (probe || !strcmp(input,"CAL RAW")) {
     serviceAnalog();

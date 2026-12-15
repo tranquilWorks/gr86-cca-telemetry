@@ -137,6 +137,7 @@ class Review:
                     else:self.lateral=None
                 for i,label in enumerate(['longitudinal','lateral'] if self.alignment else ['sensor X','sensor Y']):
                     add(label,None if r['discontinuity'] else a[i],'mg',50000,'transformed' if self.alignment else 'observed')
+        if k=='fix_disposition' and not r['confirmed']:self.track[b].append(None)
         if k=='rmc_velocity':add('GNSS speed',r['speed_m_s'],'m/s',1500000)
         if k=='rmc_position':
             a,c=r['latitude_deg'],r['longitude_deg']

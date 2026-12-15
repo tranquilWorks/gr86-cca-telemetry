@@ -65,7 +65,7 @@ int main() {
   m.values(best,5,++t); const uint64_t done=t;
   m.snapshot(true,++t,lap);
   assert(rev1_get_u16(lap)==7 && rev1_get_u16(lap+2)==0x17);
-  assert(rev1_get_i32(lap+12)==-123 && rev1_get_u32(lap+24)==1);
+  assert(rev1_get_i32(lap+12)==-123 && rev1_get_u32(lap+24)==t-(poll+2));
 #ifdef TEST_DASH
   Dash dash; dash.known=true; dash.lastHello=1000;
   wired::Packet wire{},reply{};
@@ -96,6 +96,32 @@ int main() {
   partial.snapshot(true,refresh+5,lap);deliver(1005);assert(!dash.lapVisible(1005));
   partial.values(best,5,refresh+6);
   partial.snapshot(true,refresh+7,lap);deliver(1006);assert(dash.lap==3 && dash.delta==-123);
+  for(int offset : {-1,0,1}) {
+    auto edge=m;
+    assert(edge.next(refresh,packet)==1);
+    edge.values(nextLap,5,refresh+offset);
+    edge.indication(true,refresh+2);
+    edge.snapshot(true,refresh+3,lap);deliver(1010);
+    assert(offset<0 ? dash.lap==2 && dash.delta==-123 : !dash.lap);
+  }
+  uint8_t rest[]={2,0,0,0,10,3,0,0,0,47,5,0,0,3,0};
+  for(int mode : {0,1,2,3,4}){
+    auto rev=m;
+    assert(rev.next(refresh,packet)==1);
+    rev.values(rest,sizeof(rest),refresh+10);
+    rev.values(rest,sizeof(rest),refresh+20);
+    if(mode==1) rev.values(some+10,5,refresh+30);
+    if(mode==2) {uint8_t nil[]={3,0x7f,255,255,255}; rev.values(nil,5,refresh+30);}
+    rev.indication(mode!=3,refresh+40);
+    rev.values(nextLap,5,refresh+(mode==4?2000000:1450000));
+    rev.snapshot(true,refresh+(mode==4?2000001:1451000),lap);
+    dash.lastHello=0xfffffff0;deliver(0xfffffff1);
+    if(mode==0){
+      assert(dash.lap==3 && dash.delta==47 && rev1_get_u32(lap+24)==1450990);
+      assert(dash.lapVisible(0) && !dash.lapVisible(34));
+    } else assert(!dash.lap);
+  }
+  dash.lastHello=1000;
   auto copy=m;
   uint8_t removed[]={3,0x7f,0xff,0xff,0xff};
   copy.values(removed,5,t+1);copy.snapshot(true,t+2,lap);deliver(1010);
@@ -127,7 +153,7 @@ int main() {
   // An ordinary unsolicited change refreshes only the changed field.
   delayed.values(some, 5, update+2500012);
   delayed.snapshot(true, update+2500013, lap);
-  assert(rev1_get_u16(lap+2)==0x11 && rev1_get_i32(lap+4)==2);
+  assert(rev1_get_u16(lap+2)==0x10 && !rev1_get_i32(lap+4));
   t=done+2500001; m.snapshot(true,t,lap);
   assert(rev1_get_u16(lap)==3 && !rev1_get_u16(lap+2) && rev1_get_u32(lap+24)==2500001);
   m.subscribe(false); m.snapshot(false,++t,lap);

@@ -13,6 +13,9 @@ class Clock:
     """Only interpolate between adjacent, uniquely paired PPS and dated RMC observations."""
     def __init__(self,qualified):
         self.qualified=qualified
+        self.decisions=defaultdict(list)
+        self.conflicts=[]
+        self.breaks=[]
         self.edges=[]
         self.fixes=[]
         self.sentences=defaultdict(list)
@@ -24,6 +27,7 @@ class Clock:
         self.starts=[]
 
     def add(self,r):
+        if r['kind']=='fix_disposition':self.decisions[r['epoch_id']].append(r)
         if r['kind']=='pps':
             self.edges.append(r)
         if r['kind']=='gga' and not r['fix_quality']:
@@ -39,6 +43,7 @@ class Clock:
         epochs=defaultdict(list)
         for f in self.fixes:
             epochs[self.utc(f)].append(f['epoch_id'])
+        has_position=any(x['kind']=='rmc_position' for g in self.sentences.values() for x in g)
         for epoch,group in self.sentences.items():
             utc=[r for r in group if r['kind']=='rmc_utc']
             if len(utc)!=1 or len({r['kind'] for r in group})!=len(group):
@@ -46,12 +51,25 @@ class Clock:
                 continue
             f=utc[0]
             self.by_epoch[epoch]=f
-            if len(epochs[self.utc(f)])!=1:
+            if has_position and len(group)!=3:
+                self.disputed[epoch]='incomplete RMC group'
+            elif len(epochs[self.utc(f)])!=1:
                 self.disputed[epoch]='duplicate solution time'
             elif any(r['mono_us']!=f['mono_us'] or r['fix_valid']!=f['fix_valid'] for r in group):
                 self.disputed[epoch]='inconsistent RMC fragments'
             elif f['fix_valid'] and any(abs(t-f['mono_us'])<=500000 for t in self.retractions[f['utc_ms_of_day']]):
                 self.disputed[epoch]='GGA reports no fix'
+        for epoch in self.decisions.keys() | self.by_epoch.keys():
+            z=self.decisions.get(epoch,[])
+            f=self.by_epoch.get(epoch)
+            if not f or not f.get('provisional') or not f['fix_valid']:
+                if z:self.disputed[epoch]='orphan disposition'
+                continue
+            if (len(z)!=1 or self.utc(f)!=self.utc(z[0]) or z[0]['mono_us']<f['mono_us']
+                or not {'rmc_position','rmc_velocity'}<={x['kind'] for x in self.sentences[epoch]}):
+                self.disputed[epoch]='incomplete or conflicting provisional fix'
+            elif not z[0]['confirmed']:
+                self.disputed[epoch]='withdrawn by GNSS'
         observations=defaultdict(list)
         for f in self.fixes:
             if f['epoch_id'] in self.disputed:
@@ -60,6 +78,7 @@ class Clock:
                 observations[f['mono_us']].append(f)
         times=sorted(observations)
         previous=None
+        anchor=None
         seen=set()
         for edge in self.edges:
             t=edge['mono_us']
@@ -77,6 +96,20 @@ class Clock:
                 previous=None
                 continue
             seen.add(utc)
+            current=dict(boot_us=t,utc_us=utc,count=count,epoch=f['epoch_id'],
+                         uncertainty_us=self.qualified+250 if self.qualified else None)
+            if anchor:
+                dt_boot=t-anchor['boot_us']
+                dt_utc=utc-anchor['utc_us']
+                pulses=(count-anchor['count'])&0xffffffff
+                # Same ±250 ppm bound as the per-second screen, plus endpoint errors.
+                limit=2*((self.qualified or 0)+250)+abs(dt_boot)/4000
+                if (dt_boot<=0 or dt_utc<=0 or abs(dt_boot-dt_utc)>limit or
+                        dt_utc!=pulses*1000000):
+                    self.conflicts.append(dict(left=anchor,right=current,reason='PPS count, boot or UTC discontinuity'))
+                    self.breaks.append(t)
+                    previous=None
+            anchor=current
             if previous:
                 old,base,n,epoch=previous
                 if (utc-base==1000000 and abs(t-old-1000000)<=250 and
@@ -84,7 +117,7 @@ class Clock:
                     not any(not x['fix_valid'] for k in times[bisect.bisect_left(times,old):a] for x in observations[k])):
                     self.starts.append(old)
                     self.utc_starts.append(base)
-                    self.intervals.append(dict(start_us=old,end_us=t,proposed_utc_us=base,
+                    self.intervals.append(dict(run=len(self.breaks),first_count=n,last_count=count,start_us=old,end_us=t,proposed_utc_us=base,
                         drift_ppm=t-old-1000000,phase_us=f['mono_us']-t,qualified=self.qualified))
             previous=(t,utc,count,f['epoch_id'])
 
@@ -103,8 +136,13 @@ class Clock:
         utc=self.utc(f)
         if not self.qualified:
             return dict(unknown,time_quality='phase unverified')
-        i=bisect.bisect_right(self.utc_starts,utc)-1
-        if i>=0 and utc-self.utc_starts[i]<=1000000:
+        # Receipt time is monotonic even when civil time steps backwards.
+        i=bisect.bisect_right(self.starts,r['mono_us'])-1
+        while i>=0 and self.intervals[i]['end_us']>=r['mono_us']-450000:
+            if 0<=utc-self.utc_starts[i]<=1000000:break
+            i-=1
+        if i>=0 and 0<=utc-self.utc_starts[i]<=1000000 and (
+                self.intervals[i]['run']==bisect.bisect_right(self.breaks,r['mono_us'])):
             x=self.intervals[i]
             t=x['start_us']+round((utc-self.utc_starts[i])*(x['end_us']-x['start_us'])/1e6)
             if 0<=r['mono_us']-t<=450000:
@@ -133,7 +171,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.2',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.3',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0
@@ -161,6 +199,9 @@ def decode(parts,root,phase,alignment,windows):
                             block+=1
                             self.last=errors.tell()
                             report['gaps'].append(dict(segment=i,sequence=r['sequence'],reason='sequence gap',duration_us=None))
+                        t=r['mono_us']
+                        report['boot_min']=min(t,report.get('boot_min',t))
+                        report['boot_max']=max(t,report.get('boot_max',t))
                         clocks[block].add(r)
                         raw.write(json.dumps(dict(r,segment=i,block=block,source=p.name))+'\n')
             with p.open('rb') as f,contextlib.redirect_stderr(errors):
@@ -179,6 +220,9 @@ def decode(parts,root,phase,alignment,windows):
     last_pair=None
     for number,c in clocks.items():
         c.finish()
+        if c.conflicts:
+            report['review']='clock discontinuity'
+            report.setdefault('clock_conflicts',[]).extend(dict(block=number,identity=report.get('identity'),**x) for x in c.conflicts)
         if c.disputed:
             report.setdefault('fix_conflicts',[]).extend(dict(block=number,epoch_id=e,reason=v)
                                                          for e,v in c.disputed.items())
@@ -197,13 +241,20 @@ def decode(parts,root,phase,alignment,windows):
         last=None
         for line in raw:
             r=json.loads(line)
+            clock=clocks[r['block']]
+            r['source_block']=r['block']
+            r['block']+=sum(len(c.breaks) for i,c in clocks.items() if i<r['source_block'])+bisect.bisect_right(clock.breaks,r['mono_us'])
             if r['block']!=last and last is not None:
                 print(json.dumps(dict(kind='gap',duration_us=None)),file=rows)
             last=r['block']
-            utc,error,q=clocks[last].map(r['mono_us'])
+            utc,error,q=clock.map(r['mono_us'])
             r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
             if r['kind'].startswith('rmc_'):
-                stamp=clocks[last].solution(r)
+                stamp=clock.solution(r)
+                if r['epoch_id'] in clock.disputed:
+                    r['fix_valid']=False
+                    for key in ('latitude_deg','longitude_deg','speed_m_s','course_deg'):
+                        if key in r:r[key]=None
                 r['timing']=dict(solution=stamp,receipt=dict(boot_us=r['mono_us'],utc_us=utc,
                     uncertainty_us=error,time_quality=q))
                 r['solution_latency_us']=None if stamp['boot_us'] is None else r['mono_us']-stamp['boot_us']
@@ -213,13 +264,15 @@ def decode(parts,root,phase,alignment,windows):
                            calculation=r.get('filter',{}).get('mono_us'),publication=r['mono_us'])
                 r['timing']={}
                 for key,stamp in times.items():
-                    u,e,quality=clocks[last].map(stamp) if stamp is not None else (None,None,'missing')
+                    u,e,quality=clock.map(stamp) if stamp is not None else (None,None,'missing')
+                    if stamp is not None and bisect.bisect_right(clock.breaks,stamp)!=bisect.bisect_right(clock.breaks,r['mono_us']):
+                        u,e,quality=None,None,'clock break'
                     r['timing'][key]=dict(boot_us=stamp,utc_us=u,uncertainty_us=e,time_quality=quality)
                 r['filter_latency_us']=None  # response is frequency dependent
             if utc is not None:
                 entry=dict(utc_us=utc,uncertainty_us=error,block=last,boot_us=r['mono_us'])
-                if utc<=report.setdefault('first_verified',entry)['utc_us']: report['first_verified']=entry
-                if utc>=report.setdefault('last_verified',entry)['utc_us']: report['last_verified']=entry
+                report.setdefault('first_verified',entry)
+                report['last_verified']=entry
             review.observe(r)
             print(json.dumps(r,separators=(',',':')),file=rows)
         for gap in report['gaps']:

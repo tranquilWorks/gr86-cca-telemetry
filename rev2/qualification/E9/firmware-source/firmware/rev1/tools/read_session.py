@@ -38,7 +38,7 @@ def decode(raw, previous=None):
                     board_profile=c & 0xffff, harness_contract=c >> 16)
     if magic == b"GB1":
         segment,reason,reserved=struct.unpack_from("<HBB",raw,24)
-        if reserved or segment>4095 or reason not in (1,2,3) or bool(segment)!=(reason==3):
+        if not stamp or not (a or b) or reserved or segment>4095 or reason not in (1,2,3) or bool(segment)!=(reason==3):
             raise ValueError("invalid recording identity")
         return dict(kind="identity",unit=f"{b:08x}{a:08x}",boot=f"{stamp:016x}",family=f"{seq:08X}",
                     reset=flags,segment=segment,start=("","initial","remount","rollover")[reason])
@@ -146,12 +146,16 @@ def decode(raw, previous=None):
             raise ValueError("empty PPS event")
         return dict(row, kind="pps", interval_us=a, edges_since_service=b, edge_count=c,
                     cadence_plausible=bool(flags))
-    if magic == b"GT1":
+    if magic in (b"GT1", b"GT2", b"GZ1"):
         year, month_day = divmod(a, 10000)
         month, day = divmod(month_day, 100)
-        if not 2000 <= year <= 2099 or b >= 86400000:
+        if flags>1 or not 2000 <= year <= 2099 or b >= 86400000:
             raise ValueError("invalid RMC date or time")
         date = datetime.date(year, month, day)
+        if magic==b"GZ1":
+            return dict(row,kind="fix_disposition",epoch_id=c,confirmed=bool(flags),
+                        date=date.isoformat(),utc_ms_of_day=b)
+        if magic==b"GT2": row["provisional"]=True
         return dict(row, kind="rmc_utc", epoch_id=c, fix_valid=bool(flags),
                     date=date.isoformat(), utc_ms_of_day=b)
     if magic in (b"GL1", b"GV1"):

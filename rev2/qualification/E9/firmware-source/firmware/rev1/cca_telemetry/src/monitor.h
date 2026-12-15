@@ -25,6 +25,11 @@ class Monitor {
   uint8_t enabled_ = 0, received_ = 0, valid_ = 0;
   uint32_t rejected_ = 0;
   uint64_t sent_ = 0, due_ = 0, complete_ = 0;
+  void commit();
+  uint8_t stagedValid_ = 0;
+  bool conflict_ = false;
+  int32_t staged_[5]{};
+  uint64_t receipts_[5]{};
   int32_t fields_[5]{};
   uint64_t fieldReceiptUs_[5]{};
 };

@@ -18,6 +18,8 @@ void discardSignalInputs(){scan.discardSignalInputs();}
 Input service(){return InputCount;}
 }
 namespace wired {
+uint64_t id;
+uint64_t bootIdentity(){return id;}
 void invalidateAnalog(){}
 void update(int,float,uint64_t,int,int){}
 }
@@ -41,6 +43,7 @@ void sampleOil(){assert(false);} // Pressure endpoint commands excluded from sta
 void invalidatePreviousOilCalibration(){g_oilReading={};}
 #include "handlers.inc"
 extern "C" void reset(bool erase){
+  ++wired::id;
   if(erase)Preferences::bytes.clear();
   g_oilCalibration={};analog::scan.clear();now=0;
   loadOilCalibration();

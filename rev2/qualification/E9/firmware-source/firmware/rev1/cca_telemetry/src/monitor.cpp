@@ -73,10 +73,11 @@ size_t Monitor::next(uint64_t nowUs, uint8_t (&packet)[20]) {
     size = 3 + n;
   } else {
     if (refreshing_ && nowUs - sent_ < 2 * refreshPeriod) return 0;
-    if (refreshing_ && received_) valid_ &= ~4u;
+    if (refreshing_) valid_ &= ~5u;
     packet[0] = 4;
     refreshing_ = true;
-    received_ = 0;
+    received_ = stagedValid_ = 0;
+    conflict_ = false;
     due_ = nowUs + refreshPeriod;
   }
   sent_ = nowUs;
@@ -89,12 +90,13 @@ void Monitor::indication(bool delivered, uint64_t nowUs) {
   pending_ = false;
   if (!delivered) {
     if (stage_ == Stage::Run) {
-      if (refreshing_ && received_) valid_ &= ~4u;
+      if (refreshing_) valid_ &= ~5u;
       refreshing_ = false;
     }
     due_ = nowUs + 250000;
     return;
   }
+  if (stage_ == Stage::Run) commit();
   if (stage_ == Stage::Clear) stage_ = Stage::Add;
   else if (stage_ == Stage::Add) {
     if (response_ == 1 || response_ == 2 || (final_ && response_ == 0)) resolve(nowUs);
@@ -111,37 +113,57 @@ void Monitor::result(const uint8_t* data, size_t len, uint64_t nowUs) {
   if (!pending_) resolve(nowUs);
 }
 
+void Monitor::commit() {
+  if (pending_ || !refreshing_ || received_ != enabled_) return;
+  refreshing_ = false;
+  valid_ = stagedValid_;
+  if (conflict_ || (valid_ & 5) != 5) valid_ &= ~5u;
+  complete_ = sent_;
+  for (unsigned i=0; i<5; ++i) if (received_ & (1u<<i)) {
+    fields_[i] = staged_[i];
+    fieldReceiptUs_[i] = receipts_[i];
+    complete_ = std::max(complete_, receipts_[i]);
+  }
+  haveRefresh_ = true;
+}
+
 void Monitor::values(const uint8_t* data, size_t len, uint64_t nowUs) {
-  if (stage_ != Stage::Run || !len || len > 20 || len % 5) return;
-  uint8_t updated = 0;
+  if (stage_ != Stage::Run || !len || len > 20 || len % 5 ||
+      nowUs < sent_ || (!refreshing_ && nowUs < complete_)) return;
+  if (refreshing_ && nowUs-sent_ >= 2*refreshPeriod) {
+    refreshing_ = false;
+    valid_ &= ~5u;
+    return;
+  }
   for (size_t i = 0; i < len; i += 5) {
     if (!data[i] || data[i] > 5) continue;
     const unsigned field = data[i] - 1;
     const uint8_t bit = 1u << field;
     if (!(enabled_ & bit) || nowUs < fieldReceiptUs_[field]) continue;
-    updated |= bit;
-    fieldReceiptUs_[field] = nowUs;
     const uint32_t raw = static_cast<uint32_t>(data[i+1]) << 24 |
                          static_cast<uint32_t>(data[i+2]) << 16 |
                          static_cast<uint32_t>(data[i+3]) << 8 | data[i+4];
     const int32_t value = static_cast<int32_t>(raw);
     const bool valid = value != INT32_MAX && value != INT32_MIN && (field == 2 || value >= 0);
-    if (field == 0 && refreshing_ && (received_ & 1) && fields_[0] != value) {
-      received_ &= ~4u;
-      valid_ &= ~4u;
+    if (!refreshing_) {
+      if (bit & 5) {
+        if (!valid || fields_[field] != value) valid_ &= ~5u;
+        continue; // unsolicited duplicates cannot renew a pair
+      }
+      fields_[field]=value;
+      fieldReceiptUs_[field]=nowUs;
+      if (valid) valid_|=bit; else valid_&=~bit;
+    } else if (received_ & bit) {
+      if (staged_[field] != value) conflict_=true;
+      receipts_[field]=std::min(nowUs,receipts_[field]);
+    } else {
+      staged_[field]=value;
+      receipts_[field]=nowUs;
+      received_|=bit;
+      if (valid) stagedValid_|=bit;
     }
-    fields_[field] = valid ? value : 0;
-    if (valid) valid_ |= bit; else valid_ &= ~bit;
-    if (refreshing_ && nowUs >= sent_) received_ |= bit;
   }
-  // A lap number and delta must come from one write or the same complete
-  // requested refresh. Never borrow a field from the last lap.
-  if (!refreshing_ && (updated & 5) && (updated & 5) != 5) valid_ &= ~4u;
-  if (refreshing_ && received_ == enabled_) {
-    refreshing_ = false;
-    haveRefresh_ = true;
-    complete_ = nowUs;
-  }
+  commit();
 }
 
 void Monitor::snapshot(bool connected, uint64_t nowUs, uint8_t (&payload)[28]) const {
@@ -163,7 +185,11 @@ void Monitor::snapshot(bool connected, uint64_t nowUs, uint8_t (&payload)[28]) c
     rev1_put_i32(payload + 4 + 4*i, fresh ? fields_[i] : 0);
   }
   rev1_put_u16(payload + 2, available);
-  rev1_put_u32(payload + 24, age == UINT64_MAX ? REV1_AGE_UNKNOWN :
-      static_cast<uint32_t>(std::min<uint64_t>(age, UINT32_MAX - 1u)));
+  // Preserve the 28-byte format. Bound the pair by its oldest contributor.
+  uint64_t wireAge = age;
+  if ((available & 5)==5)
+    wireAge = std::max(age, nowUs-std::min(fieldReceiptUs_[0],fieldReceiptUs_[2]));
+  rev1_put_u32(payload + 24, wireAge == UINT64_MAX ? REV1_AGE_UNKNOWN :
+      static_cast<uint32_t>(std::min<uint64_t>(wireAge, UINT32_MAX - 1u)));
 }
 }

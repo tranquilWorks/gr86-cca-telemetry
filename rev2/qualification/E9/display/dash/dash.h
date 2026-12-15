@@ -68,10 +68,12 @@ struct Dash {
     }
     if(m.type==REV1_MONITOR_LAP && !m.flags && m.length==28){
       lap=delta=0;
+      // 250 kbaud, 40 us per byte. Include framing, RX service and round up.
+      const uint64_t ageUs=uint64_t(rev1_get_u32(b+24))+elapsedUs+64*40;
       // No session-running assertion. Display only fresh, connected Monitor values.
       constexpr unsigned required=REV1_MONITOR_CONNECTED|REV1_MONITOR_CONFIGURED|REV1_MONITOR_RESPONSIVE;
-      if((rev1_get_u16(b)&required)==required && (rev1_get_u16(b+2)&5)==5 && rev1_get_u32(b+24)<1500000){
-        lap=rev1_get_i32(b+4);delta=rev1_get_i32(b+12);lapAt=now-rev1_get_u32(b+24)/1000;
+      if((rev1_get_u16(b)&required)==required && (rev1_get_u16(b+2)&5)==5 && ageUs<1500000){
+        lap=rev1_get_i32(b+4);delta=rev1_get_i32(b+12);lapAt=now-uint32_t((ageUs+999)/1000);
       }
     }
     if(m.type==REV1_ACK && m.flags==REV1_FLAG_RESPONSE && m.length==12 &&
@@ -89,7 +91,7 @@ struct Dash {
     }else{
       requested=id;issued=now;
       rev1_put_u16(msg+4,REV1_SUBSCRIBE);rev1_put_u16(msg+6,16);
-      rev1_put_u16(msg+8,50);rev1_put_u16(msg+10,6);
+      rev1_put_u16(msg+8,35);rev1_put_u16(msg+10,6);
       const uint8_t ids[]={2,1,3,4,9,30};
       for(unsigned i=0;i<6;++i)rev1_put_u16(msg+12+i*2,ids[i]);
       wired::encode(reply,{REV1_COMMAND,REV1_FLAG_REQUEST_REPLY,seq++,uint64_t(now)*1000,msg,24});

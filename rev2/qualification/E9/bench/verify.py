@@ -22,10 +22,10 @@ def check_sweep():
               *(low(ok,k) for k in ('lower_mV','upper_mV','regulated_off_slack_ns')))
     assert low(ok,'upper_mV')>5.68 and low(ok,'lower_mV')>9.57
     refine=read(here.parent/'checks/refinement.csv')
-    assert len(refine)==45 and all(r['passed']=='True' for r in refine)
+    assert len(refine)==60 and all(r['passed']=='True' for r in refine)
     assert len(read(here.parent/'checks/outer-review.csv'))==708
     assert sum(r['review']=='missing body' for r in read(here.parent/'checks/fit-review.csv'))==31
-    print('PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried')
+    print('PASS 60 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried')
     assembly=here.parent/'assembly'
     def placements(name):
         rows=read(assembly/name)
@@ -69,7 +69,7 @@ def check_sweep():
         for version in (9,10):
             text=(here.parent/'checks/routing'/f'{variant}-{version}.json').read_text()
             data=json.loads(text)
-            assert data['nets']==279 and data['plated_barrels']==860
+            assert data['nets']==278 and data['plated_barrels']==860
             assert not any(data[k] for k in ('unmatched','opens','shorts'))
             assert data['unprobed_conductive_groups']==len(data['unprobed_islands'])==(3 if version==10 else 0)
             assert abs(data['C532_2_to_OIL_5V_mm']-(.149800 if variant=='original' else .160499))<1e-6

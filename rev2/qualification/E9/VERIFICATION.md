@@ -1,5 +1,7 @@
 # B3-E9 evidence and release gates
 
+**[46c response and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
 Based on the [handoff](../../reviews/B3-E8-next-agent.md), [hardware plan](../../reviews/B3-E8-successor-hardware.md) and [acceptance plan](../../reviews/B3-E8-successor-telemetry.md) at 04755fdb. E8 hardware remains unchanged. [Change inventory](changes.csv) lists E9 paths new or changed from E8 with hashes. E8-only records remain in E8. Model and host results cover the tested cases only.
@@ -67,7 +69,7 @@ python3 tools/sourcing.py
 sh tools/render.sh "$w"
 ```
 
-Regeneration writes assembly and review outputs. The native script rebuilds E8 into a fresh scratch E9, including filled zones, then compares the CAD tree, parts and delta. It repeats ERC, DRC, connectivity and parity and compares an independently exported XML netlist after removing only the date and checkout path. See [ERC](checks/erc), [9 DRC](checks/drc), [10 DRC](checks/drc10) including inherited ignored categories. Both versions report zero violations, unconnected pads and footprint errors. No rules changed for E9. The CAM script makes a separate stencil copy and compares the plotted copper and drills against IPC D-356. The model scripts consume this geometry. The recorded E9 regulator file matches all 13,664 rows including the expected negative controls. Filenames, timestamps and rendering environments can change binary plot hashes. Compare new plots to a fresh electrical export before replacing the frozen set. The candidate SHA256SUMS covers all E9 files except itself and local tool caches.
+Regeneration writes assembly and review outputs. The native script rebuilds E8 into a fresh scratch E9, including filled zones, then compares the CAD tree, parts and delta. It repeats ERC, DRC, connectivity and parity and compares an independently exported XML netlist after removing only the date and checkout path. See [ERC](checks/erc), [9 DRC](checks/drc), [10 DRC](checks/drc10) including inherited ignored categories. Both versions report zero violations, unconnected pads and footprint errors. One ERC exclusion covers the unused open-drain PG on GND. PCB rules are unchanged. The CAM script makes a separate stencil copy and compares the plotted copper and drills against IPC D-356. The model scripts consume this geometry. The recorded E9 regulator file matches all 13,664 rows including the expected negative controls. Filenames, timestamps and rendering environments can change binary plot hashes. Compare new plots to a fresh electrical export before replacing the frozen set. The candidate SHA256SUMS covers all E9 files except itself and local tool caches.
 
 ## December 15 review replay
 
@@ -85,3 +87,27 @@ bash tools/cam_replay.sh "$scratch/audit" "$w" "$scratch/outer"
 ```
 
 Run the last two commands separately. Inspect the reports and the hold message. A missing input, unexpected violation count or failed assertion needs investigation. The comparison uses the same absolute IPC test coordinates for the two plot generators. Compare geometry and counts across runs because Gerber headers carry timestamps. The [unclassified polygon records](checks/routing/original-10.json) use Gerber coordinates, with Y inverted from KiCad. The board manifest covers E9. The shared copper6.py and rails.py are tracked in the parent directory by Git.
+
+## E9.3 reproduction
+
+Use the order above in an isolated checkout. Preserve checks/native.xml from 4add210 as BEFORE_XML. The trial must use the new PCB and project hashes. A clean helper run requires an unmodified copy of the independent review under rev2/reviews/B3-E9/4add210. Run after the native, CAM, models and power steps, with the same shell variables.
+
+```sh
+python3 tools/pg_test.py "$BEFORE_XML"
+"$PY" tools/fit46.py
+"$CAM" tools/mask46.py "$w"
+"$CAM" tools/coupon.py "$w"
+"$CAM" tools/paths.py "$w/geometry.json"
+"$CAM" tools/stack_review.py "$w/geometry.json"
+"$CAM" tools/sense.py "$w/geometry.json"
+python3 tools/review_power.py
+python3 tools/review_power.py --catalog
+python3 tools/refine.py "$w"
+python3 bench/procurement/lots.py
+python3 bench/first-article/test.py --template
+bash tools/test.sh
+python3 tools/inventory.py
+sha256sum -c SHA256SUMS
+```
+
+For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.

@@ -1,0 +1,19 @@
+C407 1 (41.55, -5.36) /GPS/GPS_STORE
+C407 2 (36.55, -5.36) GND
+C406 1 (46.7, 6.775) /GPS/VBACKUP
+C406 2 (46.7, 5.225) GND
+R412 1 (45.85, -3.4) /GPS/GPS_STORE
+R412 2 (47.5, -3.4) /GPS/VBACKUP
+Found 0 violations
+Saved ERC Report to SCRATCH/erc
+Found 1 violations
+Saved ERC Report to SCRATCH/all.json
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to SCRATCH/drc
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to SCRATCH/drc10
+Native CAD, change manifest and normalized electrical export match

@@ -1,4 +1,23 @@
 {
+  "serial": "",
+  "board_sha": "5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd",
+  "lot": "",
+  "run_id": "",
+  "reviewer_id": "",
+  "time_error_us": null,
+  "window_us": [
+    null,
+    null
+  ],
+  "channels": {
+    "branch_currents": "",
+    "loom": "",
+    "display_wire": "",
+    "presentation": "",
+    "first": "",
+    "retained": "",
+    "reset_and_bulk": ""
+  },
   "kind": "physical",
   "display_sku": "28141",
   "logger_board": "B3-E9",
@@ -13,8 +32,8 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "e48adc113329269423502c162adfbc76471d477ee78be3ab3bb56bc297d65625",
-  "display_sha": "f7e3e5ba586edde5dc955aa05532adbf5f326b4b25cdf7b6ce23a513378f06f1",
+  "logger_sha": "0e6137bd2ad94e187968ad62ce4178f94f55b19dfb9765b0bd5904b7699de03c",
+  "display_sha": "acb408bb2f63f0dc67244337c133c0fece8c2a812a1e9e5f7c4b9ce55157ce5c",
   "measured_bounds": {
     "manual_restarts": null,
     "unmarked_reboots": null,
@@ -24,6 +43,16 @@
     "reset_delay_max_ms": null,
     "c206_settle_ms": null,
     "bulk_at_write_mA": null,
+    "bleed_upper_mA": null,
+    "leak_upper_mA": null,
+    "charge_upper_mA": null,
+    "branch_error_mA": null,
+    "dwell_ms": null,
+    "time_uncertainty_ms": null,
+    "sense_release_margin_mV": null,
+    "sense_run_margin_mV": null,
+    "sd_peak_mA": null,
+    "esp_ble_peak_mA": null,
     "F1_combined_peak_A": null,
     "display_recovery_s": null,
     "can_s": null,
@@ -63,6 +92,18 @@
     "ratio_error": null
   },
   "artifacts": {
+    "instruments": {
+      "file": "",
+      "sha256": ""
+    },
+    "station": {
+      "file": "",
+      "sha256": ""
+    },
+    "power_cycle": {
+      "file": "",
+      "sha256": ""
+    },
     "first": {
       "file": "",
       "sha256": ""

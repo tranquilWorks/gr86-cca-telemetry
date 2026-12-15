@@ -16,6 +16,7 @@ e9=midplanes([70,35,35,35,35,70],[203,160,574,160,203])
 assert all(abs(x-y)<1e-9 for x,y in zip(e9,rails.Z))
 alt=midplanes([70,30,30,30,30,70],[203,150,624,150,203])
 assert abs(alt[-1]-1.520)<1e-8
+rails.LOADS['+3V3'][1]['U202.5']=0.
 with (out/'stack-drop.csv').open('w') as f:
     writer=csv.writer(f,lineterminator='\n')
     writer.writerow('net source load A copper_C min_foil E9_mV catalog_mV delta_mV E9_net_mW catalog_net_mW'.split())
@@ -39,4 +40,6 @@ with (out/'catalog-paths.csv').open('w') as f:
     for r,a,b in zip(paths,check,trial,strict=True):
         assert a[:4]==b[:4] and a[2]==r['load'] and round(a[4],5)==float(r['mOhm'])
         w.writerow([*b[:3],round(b[4],5)])
-print('PASS 64 stack stress comparisons and 24 independent load paths')
+assert len(paths)==25 and len({r['load'] for r in paths})==25 and any(r['load']=='U202.5' for r in paths)
+assert sum(len(v[1]) for v in rails.LOADS.values())==25
+print('PASS 68 stack stress comparisons and 25 independent load paths')

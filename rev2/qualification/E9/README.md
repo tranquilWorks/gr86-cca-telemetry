@@ -1,5 +1,7 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
+**[46c response and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+
 [December 15 review response and remaining decisions](ROUTING-RESPONSE.md)
 
 [Factory sourcing](bench/procurement/README.md) · [Onboard GPS backup](bench/retention/README.md) · [Inspection and test plan](bench/first-article/ITP.md) · [Acceptance procedure](bench/first-article/ATP.md) · [Regression results](bench/results.txt)

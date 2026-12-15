@@ -1,5 +1,5 @@
 {
-  "decoder": "E9.2",
+  "decoder": "E9.3",
   "segments": [
     {
       "name": "00000002.GR1",
@@ -71,5 +71,7 @@
     "segment": 0,
     "start": "initial"
   },
+  "boot_min": 1000000,
+  "boot_max": 2000000,
   "unjoined": []
 }

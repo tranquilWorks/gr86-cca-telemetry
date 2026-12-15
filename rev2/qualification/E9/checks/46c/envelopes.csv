@@ -1,0 +1,36 @@
+ref,mpn,source,layer,x1,y1,x2,y2,nominal_court_mm,neighbor,residual_after_0.15_each_mm,case_height_limit_mm,disposition
+C162,PXTE010M477E040STU,https://datasheet.lcsc.com/datasheet/pdf/debb70bdfe94fae64e5aa7031b2c3688.pdf?productCode=C2690546,F.Cu,44.395,-7.595,53.605,-2.405,0.13,R159,-0.17,pending enclosure,HOLD tolerance overlap
+C206,6TPE680MI,https://datasheet.lcsc.com/datasheet/pdf/ae40ecf740f04a6997ed1310ee6fdaff.pdf?productCode=C79115,F.Cu,77.395,-6.595,86.605,-1.405,0.36,U201,0.06,pending enclosure,HOLD verify drawing and assembly
+C407,FMR0H104ZF,https://search.kemet.com/download/specsheet/FMR0H104ZF,B.Cu,33.205,-9.205,44.895,-1.515,0.255,R412,-0.045,12 + standoff,HOLD tolerance overlap
+D1201,TPD2EUSB30ADRTR,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf,F.Cu,19.355,-4.67,21.045,-3.18,1.345,R1207,1.045,pending enclosure,HOLD verify drawing and assembly
+D801,TPD4E05U06DQAR,https://datasheet.lcsc.com/datasheet/pdf/86fce5e377410b6c2d1b0526f306f55e.pdf?productCode=C138714,F.Cu,77.645,66.175,79.555,69.265,0.0,R808,-0.3,pending enclosure,HOLD tolerance overlap
+J1201,USB4105-GF-A,https://gct.co/files/drawings/usb4105.pdf,B.Cu,14.135,-10.55,24.865,-1.52,0.0,R1202,-0.3,pending enclosure,HOLD tolerance overlap
+J701,0430450402,https://www.molex.com/en-us/products/part-detail/430450402,F.Cu,61.875,74.955,73.125,88.715,1.45,J702,1.15,pending enclosure,HOLD verify drawing and assembly
+J702,0430450402,https://www.molex.com/en-us/products/part-detail/430450402,F.Cu,49.175,74.955,60.425,88.715,1.45,J701,1.15,pending enclosure,HOLD verify drawing and assembly
+J703,0430450402,https://www.molex.com/en-us/products/part-detail/430450402,F.Cu,36.475,74.955,47.725,88.715,1.45,J702,1.15,pending enclosure,HOLD verify drawing and assembly
+J704,0430450402,https://www.molex.com/en-us/products/part-detail/430450402,F.Cu,23.775,74.955,35.025,88.715,1.45,J703,1.15,pending enclosure,HOLD verify drawing and assembly
+J705,0430450602,https://www.molex.com/en-us/products/part-detail/430450602,F.Cu,5.875,75.155,20.125,88.915,0.61,U1102,0.31,pending enclosure,HOLD verify drawing and assembly
+J706,0430450802,https://www.molex.com/en-us/products/part-detail/430450802,F.Cu,0.235,49.975,13.995,67.225,0.0,R1214,-0.3,pending enclosure,HOLD tolerance overlap
+J801,DM3AT-SF-PEJM5,https://www.hirose.com/en/product/p/CL0609-0031-0-00,F.Cu,79.835,57.075,97.625,72.865,0.0,R804,-0.3,pending enclosure,HOLD tolerance overlap
+L1401,XFL4020-152MEC,https://www.coilcraft.com/getmedia/50632d43-da1b-4cdb-8ab4-3029cab51df3/xfl4020.pdf,F.Cu,48.325,65.105,53.715,70.495,0.08,C1407,-0.22,pending enclosure,HOLD tolerance overlap
+L406,FHW0603UC1N6KST,https://datasheet.lcsc.com/datasheet/pdf/23b1f721ec15c2ba3b90cb942ff9de73.pdf?productCode=C317978,B.Cu,64.455,11.705,66.145,14.295,0.21,D402,-0.09,pending enclosure,HOLD tolerance overlap
+Q1101,DMG1012T-7,https://www.diodes.com/assets/Datasheets/DMG1012T.pdf,F.Cu,33.605,65.705,35.995,67.895,0.48,R1108,0.18,pending enclosure,HOLD verify drawing and assembly
+R110,WSL2512R0330FEA18,https://www.vishay.com/docs/31057/wslhigh.pdf,F.Cu,29.515,12.604999,33.605,20.194999,0.480001,R109,0.18,pending enclosure,HOLD verify drawing and assembly
+R1211,PHPA1206E1002BST1,https://www.vishay.com/docs/60160/phpa.pdf,B.Cu,7.255,64.545,12.245,66.955,0.23,R1005,-0.07,pending enclosure,HOLD tolerance overlap
+R158,HoRS2512-1W-300mR-1%,https://datasheet.lcsc.com/datasheet/pdf/7dd51d854288ce92ea2336a27522d4fd.pdf?productCode=C2904492,B.Cu,80.655,-7.795,84.745,-0.205,0.01,C166,-0.29,pending enclosure,HOLD tolerance overlap
+R165,CRM2512-FX-4R70ELF,https://datasheet.lcsc.com/datasheet/pdf/6767d0908a666872c30e9ad283ec93a1.pdf?productCode=C1694255,F.Cu,35.485,41.855,43.675,46.145,0.36,Q152,0.06,pending enclosure,HOLD verify drawing and assembly
+U1001,MCP2518FDT-E/SL,https://ww1.microchip.com/downloads/en/DeviceDoc/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf,B.Cu,36.375,55.255,45.625,62.745,0.48,C1003,0.18,pending enclosure,HOLD verify drawing and assembly
+U1002,TCAN3403DDFRQ1,https://www.ti.com.cn/cn/lit/ds/symlink/tcan3403-q1.pdf,B.Cu,15.275,60.455,19.525,64.495,0.21,D1001,-0.09,pending enclosure,HOLD tolerance overlap
+U1201,TLV3012BIDBVR,https://www.ti.com/lit/ds/symlink/tlv3012.pdf,F.Cu,20.155,0.255,24.345,3.745,0.04,C1201,-0.26,pending enclosure,HOLD tolerance overlap
+U1202,TLV3012BIDBVR,https://www.ti.com/lit/ds/symlink/tlv3012.pdf,B.Cu,13.255,67.105,16.745,71.295,0.48,C1211,0.18,pending enclosure,HOLD verify drawing and assembly
+U1301,LSM6DSOXTR,https://www.st.com/resource/en/datasheet/lsm6dsox.pdf,F.Cu,50.705,59.155,54.295,62.245,0.38,C1301,0.08,pending enclosure,HOLD verify drawing and assembly
+U1401,TPS63070RNMR,https://www.ti.com/lit/ds/symlink/tps63070.pdf,F.Cu,44.605,65.755,48.195,69.845,0.13,L1401,-0.17,pending enclosure,HOLD tolerance overlap
+U301,TCAN3403DDFRQ1,https://www.ti.com.cn/cn/lit/ds/symlink/tcan3403-q1.pdf,B.Cu,18.275,7.305,22.525,11.345,0.07,C301,-0.23,pending enclosure,HOLD tolerance overlap
+U601,TCA9534APWR,https://www.ti.com/lit/ds/symlink/tca9534a.pdf,B.Cu,47.805,66.305,55.595,71.895,0.06,C1406,-0.24,pending enclosure,HOLD tolerance overlap
+U801,TPS22918DBVR,https://www.ti.com/lit/ds/symlink/tps22918.pdf,B.Cu,80.905,66.215,85.095,69.705,0.0,C801,-0.3,pending enclosure,HOLD tolerance overlap
+U905,ADS112C04IPWR,https://www.ti.com/lit/ds/symlink/ads112c04.pdf,B.Cu,70.905,45.605,76.495,53.395,0.061866,C913,-0.23813,pending enclosure,HOLD tolerance overlap
+Y1001,ABM8AIG-20.000MHZ-2Z-T,https://abracon.com/AIGcrystals/ABM8AIG.pdf,B.Cu,38.855,64.505,43.145,68.095,0.58,C1001,0.28,pending enclosure,HOLD verify drawing and assembly
+U401,PA1616D,https://www.cdtop-tech.com/products/pa1616d,F.Cu,45.405,0.705,63.595,17.295,0.76,C402,0.46,pending enclosure,HOLD verify drawing and assembly
+J201,"TC2030-IDC-NL (tool, not assembled component)",https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/2019/12/TC2030-IDC-NL-Datasheet-Rev-B.pdf,F.Cu,67.455,3.955,74.545,8.045,0.0,U201,-0.3,pending enclosure,HOLD tolerance overlap
+R1401,RNCF0603TKY4K99,https://jlcpcb.com/partdetail/C3942722,F.Cu,37.425,69.025,40.475,70.575,0.53,R1402,0.23,pending enclosure,HOLD verify drawing and assembly
+R1403,PTFR0603Q1K00N9,https://jlcpcb.com/partdetail/C23067434,F.Cu,41.005,70.575,44.395,72.465,0.08,R1402,-0.22,pending enclosure,HOLD tolerance overlap

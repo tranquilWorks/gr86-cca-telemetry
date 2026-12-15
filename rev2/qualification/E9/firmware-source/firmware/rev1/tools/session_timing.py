@@ -75,6 +75,7 @@ class FlexTiming:
 class TimingReport:
     def __init__(self):
         self.header = None
+        self.pending_fix=None
         self.rmc = self.valid = self.duplicate_utc = self.backward_utc = 0
         self.epoch_gaps = self.nonincreasing_arrival = self.target_intervals = 0
         self.pps = self.coalesced = self.cadence_flags = self.edge_gaps = 0
@@ -107,9 +108,16 @@ class TimingReport:
             if row["interval_us"]:
                 self.pulse.add(row["interval_us"])
             self.last_edge = row["edge_count"]
+        elif row["kind"] == "fix_disposition":
+            if self.pending_fix==(row["epoch_id"],row["date"],row["utc_ms_of_day"]):
+                self.valid+=int(row["confirmed"])
+                self.pending_fix=None
         elif row["kind"] == "rmc_utc":
             self.rmc += 1
-            self.valid += int(row["fix_valid"])
+            self.pending_fix=None
+            if row.get("provisional"):
+                if row["fix_valid"]:self.pending_fix=(row["epoch_id"],row["date"],row["utc_ms_of_day"])
+            else:self.valid+=int(row["fix_valid"])
             day = datetime.date.fromisoformat(row["date"]).toordinal()
             utc = day * 86400000 + row["utc_ms_of_day"]
             if self.last_epoch is not None:

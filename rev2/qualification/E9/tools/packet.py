@@ -61,4 +61,56 @@ c.showPage()
 for l in 'F.Cu In1.Cu In2.Cu In3.Cu In4.Cu B.Cu F.Mask B.Mask F.Silkscreen B.Silkscreen'.split():
  page(l+'   /   '+('Copper' if l.endswith('Cu') else 'Mask openings' if l.endswith('Mask') else 'Legend'),'Top projection including the board outline. Back layers are seen through the board. Use the assembly maps for the component-side view.')
  picture(l)
+page('U153   /   unused PG return','Bottom copper through the board. The exposed pad remains grounded. Local dimensions in mm.')
+a,b,layer,width,net=d['pg153']
+assert layer=='B.Cu' and net=='GND' and a==[80.05,-4] and b==[79.1,-4]
+def point(x,y):return 255+180*(x-b[0]),418-180*(y-b[1])
+for x,y,dx,dy,col in [(79.1,-3.5,.84,2.4,'#085e61'),(80.05,-4,.50,.25,'#085e61')]:
+ c.setFillColor(HexColor(col));c.roundRect(*point(x-dx/2,y+dy/2),180*dx,180*dy,7,fill=1,stroke=0)
+c.setStrokeColor(HexColor('#13a590'));c.setLineWidth(180*width);c.line(*point(*a),*point(*b))
+text(215,310,'11   GND',15,'Helvetica-Bold','#ffffff')
+text(417,412,'7   PG',13,'Helvetica-Bold','#ffffff')
+for i,line in enumerate(['0.160 mm wide   /   0.950 mm long','Pad 7 at (80.05, -4.00)','End inside pad 11 at (79.10, -4.00)','U152 pad 7 still drives 3V3_ENABLE','One reviewed ERC exception on GND','TPS22953-Q1   /   section 9.3.3']):
+ text(533,475-i*39,line,14,'Helvetica-Bold' if i==0 else 'Helvetica')
+text(40,63,'Detail diagram. See B.Cu, mask and paste for surrounding geometry. No paste or drill change.')
+c.showPage()
+from gerbonara import GerberFile
+import shapely as sh
+sys.path.insert(0,str(Path('../../reviews/ASC-R2D-B3-E6-engineering/tools').resolve()))
+from cam_geometry import object_shape
+for l,ext in [('F.Paste','gtp'),('B.Paste','gbp')]:
+ page(l+'   /   factory apertures','Top projection from the factory stencil copy. Owner U401 is excluded. Verify stencil compensation with the assembler.')
+ c.setFillColor(HexColor('#00706b'))
+ film=GerberFile.open(next((w/'films').glob('*.'+ext)))
+ for obj in film.objects:
+  assert obj.polarity_dark
+  for poly in sh.get_parts(object_shape(obj)):
+   path=c.beginPath()
+   for ring in [poly.exterior,*poly.interiors]:
+    for i,(x,y) in enumerate(ring.coords):
+     (path.lineTo if i else path.moveTo)(230+5.2*x,516+5.2*y)
+    path.close()
+   c.drawPath(path,fill=1,stroke=0)
+ c.showPage()
+page('Drill map   /   top projection','Copper plated in teal. Non-plated in orange. Locations from the same absolute Excellon files used in electrical comparison.')
+for suffix,color in [('PTH','#00706b'),('NPTH','#ba561b')]:
+ rows=(w/'films'/('GR86_Rev1-'+suffix+'.drl')).read_text().splitlines()
+ diam={}
+ total=0
+ for line in rows:
+  if re.fullmatch(r'T\d+C[.\d]+',line):
+   tool,size=line.split('C')
+   diam[tool]=float(size)
+  elif line in diam:dia=diam[line]
+  elif line.startswith('X'):
+   points=[(230+5.2*float(x),516+5.2*float(y)) for x,y in re.findall(r'X([.\d-]+)Y([.\d-]+)',line)]
+   if "G85" in line:
+    assert len(points)==2
+    c.setLineWidth(dia*5.2);c.setLineCap(1);c.setStrokeColor(HexColor(color));c.line(*points[0],*points[1])
+   else:assert len(points)==1,line
+   c.setFillColor(HexColor(color));c.circle(*points[0],dia*2.6,fill=1,stroke=0)
+   total+=1
+ if suffix=='PTH':assert total==860
+ text(40,100 if suffix=='PTH' else 80,suffix+'   '+str(total),12,'Helvetica-Bold',color)
+c.showPage()
 c.save()

@@ -12,6 +12,7 @@ def predict(base,fb,top,bottom,branch,shunt):
         return base+fb*upper*(1/(bottom*shunt/(bottom+shunt)+14.3)-1/lower)
     return base
 
+OPEN=('open',0) # physically open both channels, independent of midpoint trim
 def choose(base,target):
     # Passive switched resistor decade. No live switching outside the independent limits.
     return min(((abs(predict(base,.8,4990,1000,k,r)-target),k,r)

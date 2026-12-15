@@ -121,12 +121,12 @@ int digitalRead(int pin){
  assert(pin==board::sdDetectN);
  const uint32_t elapsed=clockMs-started;
  if(scenario=="retry-removed" && mountAttempts==1 && !socketPower && uint32_t(clockMs-poweredOffAt)>=15 && uint32_t(clockMs-poweredOffAt)<75)return HIGH;
- if(scenario=="detect-bounce" && elapsed>=157 && elapsed<193)return HIGH;
- if(scenario=="power-bounce" && elapsed>=188 && elapsed<232)return HIGH;
+ if(scenario=="detect-bounce" && elapsed>=607 && elapsed<643)return HIGH;
+ if(scenario=="power-bounce" && elapsed>=638 && elapsed<682)return HIGH;
  return removed?HIGH:LOW;
 }
 void digitalWrite(int pin,int v){assert(pin==board::sdEnable);if(v==HIGH){
- assert(releasedPins==7 && uint32_t(clockMs-poweredOffAt)>=150);
+ assert(releasedPins==7 && uint32_t(clockMs-poweredOffAt)>=150 && uint32_t(clockMs-started)>=630);
  ++powerUps;
  }else {assert(releasedPins==7);poweredOffAt=clockMs;}socketPower=v;}
 void pinMode(int pin,int mode){
@@ -153,8 +153,8 @@ bool MountedCard::begin(const char* path,bool oneBit,bool format,unsigned freq){
  if(slow && scenario.rfind("seated-",0)==0)assert(uint32_t(clockMs-poweredOffAt)>=500);
  ++mountAttempts;
  if(scenario=="retry-failed" || (scenario.rfind("retry-",0)==0 && mountAttempts==1))return false;
- if(scenario=="detect-bounce")assert(uint32_t(clockMs-started)>=193+50);
- if(scenario=="power-bounce")assert(uint32_t(clockMs-started)>=232+50);
+ if(scenario=="detect-bounce")assert(uint32_t(clockMs-started)>=643+50);
+ if(scenario=="power-bounce")assert(uint32_t(clockMs-started)>=682+50);
  return true;
 }
 void MountedCard::end(){++powerCycles;}
@@ -190,7 +190,7 @@ int xQueueReceive(QueueHandle_t,void* ptr,unsigned ticks){
  if(fifo.empty()){
    clockMs+=ticks;
    if(scenario.rfind("seated-",0)==0){if(mountAttempts>=2 && uint32_t(clockMs-started)>3500)removed=true;}
-   else if(uint32_t(clockMs-started)>1300)removed=true;
+   else if(uint32_t(clockMs-started)>1750)removed=true;
    return 0;
  }
  *static_cast<Pending*>(ptr)=fifo.front();fifo.pop_front();return pdTRUE;

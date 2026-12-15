@@ -14,6 +14,7 @@ def coverage(root,manifest):
     previous=None
     intervals=[]
     watermark=None
+    boots={}
     for item in manifest['sessions']:
         name=item['folder']
         if item['trip']!=trip or name not in available:
@@ -31,6 +32,18 @@ def coverage(root,manifest):
             raise ValueError('wrong unit, boot, duplicate or unverified file set')
         seen.update(hashes)
         start,end=report.get('first_verified'),report.get('last_verified')
+        key=(unit,identity['boot'])
+        lo,hi=report.get('boot_min'),report.get('boot_max')
+        if lo is None or hi is None or hi<lo:raise ValueError('missing boot bounds')
+        if key in boots:
+            high,prior=boots[key]
+            if lo<=high:raise ValueError('same boot overlap')
+            if prior and start:
+                boot=start['boot_us']-prior['boot_us']
+                elapsed=start['utc_us']-prior['utc_us']
+                if abs(elapsed-boot)>boot/4000+start['uncertainty_us']+prior['uncertainty_us']:
+                    raise ValueError('inconsistent clock across same boot')
+        boots[key]=hi,end or boots.get(key,(None,None))[1]
         if bool(start)!=bool(end) or (start and (start['utc_us']>end['utc_us'] or
             any(x['uncertainty_us']<=0 for x in (start,end)))):
             raise ValueError('inconsistent verified bounds')

@@ -3,7 +3,7 @@ import re,time
 
 class J201:
     def command(self,text):
-        if not re.fullmatch(r'CAL (SHOW|RAW|REF [45]\.\d{6}|ADC (SIG|EXC) [01] [0-5]\.\d{6}|VERIFY (SIG|EXC) 0\.\d{6})',text):
+        if not re.fullmatch(r'CAL (BOOT [0-9A-F]{16}|SHOW|RAW|REF [45]\.\d{6}|ADC (SIG|EXC) [01] [0-5]\.\d{6}|VERIFY (SIG|EXC) 0\.\d{6})',text):
             raise ValueError('not a fixture command')
         if self.port.timeout is None or self.port.timeout>.2 or self.port.write_timeout is None or self.port.write_timeout>1:
             raise ValueError('UART must have bounded read and write timeouts')
@@ -18,6 +18,10 @@ class J201:
             if not raw.endswith(b'\n'):raise IOError('incomplete response')
             line=raw.decode('ascii').rstrip()
             if 'FAILED' in line or 'Refused:' in line:raise IOError(line)
+            if text.startswith('CAL BOOT ') and line.startswith('BOOT '):
+                if not re.fullmatch(r'BOOT '+text[9:]+r' [0-9A-F]{16} [0-9A-F]{16}',line):
+                    raise IOError('ambiguous or stale boot reply')
+                return line
             if text=='CAL SHOW':
                 labels=['Device base MAC:','Oil calibration device binding:','Pressure reference:',
                         'Rev1 oil model v5:','  SIG points=','  EXC points=']

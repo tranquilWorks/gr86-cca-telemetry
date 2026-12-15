@@ -1,5 +1,5 @@
 from calibrate import Simulation,run
-for mode in ['','50ohm','interlock','expired','span','disconnect','rail','invalid','save','stale','retention','residual','ratio','unconfirmed','wrong']:
+for mode in ['','50ohm','interlock','expired','span','disconnect','rail','invalid','save','stale','retention','residual','ratio','unconfirmed','wrong','stuck','noop','replay']:
     fixture=Simulation(mode)
     report={}
     try:run('bad' if mode=='wrong' else fixture.device,fixture,report,mode!='unconfirmed')
@@ -51,8 +51,9 @@ class Changed(Simulation):
             if self.fault=='binding':self.device='wrong'
         return answer
     def reboot(self):
-        super().reboot()
+        trace=super().reboot()
         if self.fault=='reboot':self.raw['SIG'][1]=(3.999,4.6)
+        return trace
 for fault in ('loaded','guard','bounds','point','revision','binding','reboot'):
     adapter=Changed(fault)
     try:run(adapter.device,adapter,{},True)
@@ -66,3 +67,18 @@ try:unit.command('CAL REF 4.950000')
 except IOError:pass
 else:raise AssertionError('mixed REF and RAW')
 print('PASS independent metered reference framing and rejection of legacy mixed response')
+
+class Interrupted(Simulation):
+    def command(self,s):
+        answer=super().command(s)
+        if s.startswith('CAL ADC') and self.revision==2:
+            if self.fault=='lost':raise IOError('lost ACK')
+            self.boot+=1
+        return answer
+for fault in ('lost','mid-reset'):
+    adapter=Interrupted(fault)
+    report={}
+    try:run(adapter.device,adapter,report,True)
+    except (IOError,ValueError):assert adapter.is_off() and adapter.revision==2 and report['verdict']=='abort'
+    else:raise AssertionError(fault)
+print('PASS intermediate reset and lost acknowledgment quarantined')

@@ -114,6 +114,7 @@ inline Record ppsRecord(uint64_t edgeUs, uint32_t elapsedUs, uint32_t pending,
 
 inline Record utcRecord(uint64_t arrivalUs, const gps::RmcData& rmc, uint32_t epoch) {
   Record bytes = event('T', rmc.valid, arrivalUs);
+  bytes[2]='2'; // provisional until the matching GZ1 arrives
   const uint32_t date = rmc.year * 10000 + rmc.month * 100 + rmc.day;
   const uint32_t ms = ((rmc.hour * 60 + rmc.minute) * 60 + rmc.second) * 1000 + rmc.millis;
   rev1_put_u32(bytes.data() + 16, date);
@@ -121,6 +122,22 @@ inline Record utcRecord(uint64_t arrivalUs, const gps::RmcData& rmc, uint32_t ep
   rev1_put_u32(bytes.data() + 24, epoch);
   return bytes;
 }
+
+// Retain the original date, time and epoch even if a second talker
+// omits fields. Interrupted or lost acknowledgments leave GT2 untrusted.
+class PendingFix {
+  Record key{};
+  bool pending=false;
+ public:
+  void begin(const Record& utc) { key=utc; pending=utc[3]!=0; }
+  bool finish(uint64_t at,bool valid, Record& out){
+    if(!pending) return false;
+    pending=false;
+    out=event('Z',valid,at);
+    for(unsigned i=16;i<28;++i) out[i]=key[i];
+    return true;
+  }
+};
 
 inline Record ggaRecord(uint64_t arrivalUs, const gps::GgaData& gga) {
   Record bytes = event('G', static_cast<uint8_t>(gga.fix_quality), arrivalUs);
