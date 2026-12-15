@@ -1,4 +1,4 @@
-"""Cut E7 or E8 IPC-labelled etched ground at every uninterrupted projection gap."""
+"""Cut E9 IPC-labelled etched ground at every uninterrupted projection gap."""
 import os,csv,json,math,sys
 from pathlib import Path
 base=Path(__file__).resolve().parents[3]/'reviews/ASC-R2D-B3-E6-engineering'

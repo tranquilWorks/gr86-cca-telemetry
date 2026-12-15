@@ -400,6 +400,8 @@ def main():
                 # Headerless CAN recordings were emitted with the GC1 extension.
                 suffix = args.input.suffix.upper()
                 state = FamilyState() if suffix == ".GR1" else None
+                if re.fullmatch(r"\.[0-9A-F]{3}",suffix):
+                    state=FamilyState(next_segment=int(suffix[1:],16))
                 status = read(source, prefix, output, timing, state, args.gjp_gen2_334)
             if timing is not None:
                 print(json.dumps(timing.result(status == 0), indent=2, allow_nan=False))

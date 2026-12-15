@@ -6,5 +6,7 @@ python3 tools/margins.py
 (cd checks/images && sha256sum -c SHA256SUMS)
 bash firmware-source/firmware/rev1/check.sh
 bash display/test.sh
+python3 station/trim.py
+python3 tools/staged.py
 python3 station/test.py
 python3 desktop/test_replay.py

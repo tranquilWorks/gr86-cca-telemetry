@@ -1,6 +1,7 @@
 """E9 guarded ADC calibration. Requires a commissioned fixture adapter for physical use."""
 import argparse,datetime as dt,hashlib,importlib,json,math,re,sys
 from pathlib import Path
+from trim import choose,predict
 
 HERE=Path(__file__).resolve().parent
 IMAGE=hashlib.sha256((HERE.parent/'checks/images/cca_telemetry.ino.bin').read_bytes()).hexdigest()
@@ -21,6 +22,8 @@ class Simulation:
     simulated=True
     def __init__(self,fault=''):
         self.fault=fault
+        self.base=voltage("normal")
+        self.plan={}
         self.device='02:00:00:00:00:09'
         self.raw={'SIG':{},'EXC':{}}
         self.bounds={}
@@ -30,17 +33,22 @@ class Simulation:
     def off(self):
         self.safe=True
         self.signal=0
-        self.exc=voltage('normal')
+        self.exc=self.base
     def is_off(self):return self.safe
     def metadata(self):
         return dict(unit=self.device,profile=7,firmware_sha256=IMAGE,high_z=self.fault!='50ohm',
                     current_limit_mA=1,range_V=6,uncertainty_V=.0006,interlock=self.fault!='interlock',
                     instruments={k:dict(serial='SIM-'+k,cal='2026-10-01',due='2026-11-01' if self.fault=='expired' else '2027-10-01')
                                  for k in ['DMM','DAC','relay','supply']})
+    def baseline(self):
+        self.safe=False
+        return self.base
+    def configure(self,plan):
+        self.plan=plan
     def set(self,sig,mode):
         self.safe=False
         self.signal=sig
-        self.exc=voltage('normal' if self.fault=='span' else mode)
+        self.exc=predict(self.base,.8,4990,1000,*self.plan[mode])
     def observe(self):
         if self.fault=='disconnect':raise IOError('DMM disconnected')
         return self.signal,5.25 if self.fault=='rail' else self.exc, .045,True
@@ -60,7 +68,10 @@ class Simulation:
             if self.fault!='stale':self.t+=20000
             if self.fault=='invalid':return 'RAW INVALID'
             err=.018 if self.fault=='residual' and self.signal==1.4 else .0001*math.sin(self.t)
-            return f'RAW {self.t} {self.t+1000} {self.signal*GAIN+err:.7f} {self.exc*GAIN:.7f}'
+            if self.fault=='ratio' and self.signal==1.4:err=.014
+            if self.fault=='ratio' and abs(self.exc-5.054)<.003:err=.014
+            gain=.73 if self.fault=='span' else GAIN
+            return f'RAW {self.t} {self.t+1000} {self.signal*GAIN+err:.7f} {self.exc*gain+(err if self.fault=="ratio" and abs(self.exc-5.054)<.003 else 0):.7f}'
         if self.fault=='save':return 'ADC save FAILED'
         k=words[2]
         if words[1]=='ADC':
@@ -94,6 +105,11 @@ def run(dut,fixture,report,connected=False):
             answer=cmd('CAL SHOW')
             require('Device base MAC: '+dut in answer and 'oil model v5:' in answer,'wrong device or model')
             return answer
+        base=fixture.baseline()
+        require(4.92<=base<=5.089,'untrimmed DC voltage outside planned range')
+        report['baseline_V']=base
+        report['passive_shunts']={mode:choose(base,voltage(mode)) for mode in SHUNTS}
+        fixture.configure(report['passive_shunts'])
         initial=show()
         require('sensor_points=0' in initial,'archive measured pressure endpoints before ADC refit')
         last=None

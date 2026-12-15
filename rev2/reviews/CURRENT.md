@@ -1,4 +1,10 @@
-# GR86 Rev 2 · B3-E8
+# GR86 Rev 2 · B3-E9
+
+**B3-E9 is on engineering hold. Do not order.** Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
+
+---
+
+## Earlier B3-E8 handoff
 
 **Engineering hold. Do not order.** Start with the [E8 design and verification notes](../qualification/E8/README.md) and [21-sheet schematic preview](../GR86-B3-E8-schematic-preview.pdf). The [KiCad project](../qualification/E8/cad/GR86_Rev1.kicad_pro) and [engineering archive](../GR86-B3-E8-engineering-HOLD.zip) contain the six-layer candidate. The E6 purchase files and station identity apply only to E6.
 

@@ -63,12 +63,12 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.030s
+Ran 30 tests in 0.031s
 
 OK
 .............................................
 ----------------------------------------------------------------------
-Ran 45 tests in 8.119s
+Ran 45 tests in 7.989s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -77,11 +77,16 @@ edge_queue checks passed
 RaceChrono Monitor state machine checks passed
 Gen2 ASC profile, published frame examples and OEM sample age checks passed
 PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+DC planning sweep 170 baselines, lowest/highest and min raw span 4.952371495113025 5.092780318864533 0.10165609158911906
+room internal staged alternatives meeting both 60 of 60
+room assisted staged alternatives meeting both 60 of 60
+stressed internal staged alternatives meeting both 0 of 60
+stressed assisted staged alternatives meeting both 24 of 60
 PASS simulated two-channel calibration, retention and bounds {'SIG': 0.00294, 'EXC': 0.002701} 0.0011187677125697245
 PASS rejected 50ohm fixture limits
 PASS rejected interlock fixture limits
 PASS rejected expired instrument date
-PASS rejected span stimulus or range
+PASS rejected span insufficient raw span
 PASS rejected disconnect DMM disconnected
 PASS rejected rail DMM or interlock
 PASS rejected invalid invalid ADC
@@ -89,7 +94,11 @@ PASS rejected save save failed
 PASS rejected stale stale ADC
 PASS rejected retention retention
 PASS rejected residual residual guard
+PASS rejected ratio combined ratio
 PASS rejected unconfirmed connection confirmation or unsafe output
 PASS rejected wrong identity
+PASS adaptive trim 4.92 ('bottom', 118000) ('bottom', 25000)
+PASS adaptive trim 5.089 ('top', 142000) ('bottom', 3000000)
+PASS J201 allowlist, framing and refusal
 PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
 Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
