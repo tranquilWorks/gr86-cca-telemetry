@@ -21,9 +21,9 @@ if work.is_relative_to(root):
 work.mkdir()
 src = root / 'cad'
 for ext, digest in {
-    'pcb': 'c6aea3a71964c0993691faab5f17e9a3fe6bb1bd7144c95e2f76df8b70de7ac4',
+    'pcb': '5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd',
     'dru': 'bd9906d3adee94d613ebc8c6d48caef7b096903cf19c28a6432312b925fa5e17',
-    'pro': 'e76560ec45bfb13346e0251505de7a8c328d78e4c9e4f04bc3ec8129fd06b161',
+    'pro': '9f0e8099a5572921d8d03036fa3f043129733c23167f12f8c2ff1062df816d49',
 }.items():
     path = (src / NAME).with_suffix('.kicad_' + ext)
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:

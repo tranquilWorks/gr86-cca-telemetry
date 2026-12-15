@@ -47,3 +47,9 @@ assert conn['J705']['1']=='DISPLAY_VIN_PROTECTED' and conn['R1111']=={'1':'RS485
 print(len(b),'BOM rows',len(pos),'positions',len(manual),'manual')
 for revision,name in [('E8','original'),('E9','geometry')]:
  (Path(sys.argv[1])/(name+'.json')).write_text(json.dumps(geometry(q/revision/'cad'/NAME)))
+import xml.etree.ElementTree as ET
+pins={(a.attrib['ref'],a.attrib['pin']):n.attrib['name']
+      for n in ET.parse(home/'checks/native.xml').findall('./nets/net') for a in n.findall('node')}
+assert len(pins)==1145
+for r,k,n in [('U153','7','GND'),('U153','5','GND'),('U153','11','GND'),('U153','8','+3V3'),('U152','7','3V3_ENABLE')]:
+ assert pins[r,k]==n and conn[r][k]==n

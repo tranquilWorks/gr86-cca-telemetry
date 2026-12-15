@@ -61,7 +61,7 @@ Check the regulator output at C1407 before following|Fixture only • switch pas
 the load path through U501 to TP505.|No parallel source. Monitor TP505 relative to TP504."""
 words=words.replace('on B3-E9.|powered RS485 cable only.', '"on B3-E9."|"powered RS485 cable only."')
 parts={}
-def gps(s):
+def symbols(s,pg=False):
  def clone(ref,new,x,y,props):
   z=next(v for v in s.splitlines() if v.startswith('(symbol (lib_id') and '"Reference" "'+ref+'"' in v)
   X,Y=map(float,re.search(r'\(at ([\d.]+) ([\d.]+)',z).groups())
@@ -70,6 +70,12 @@ def gps(s):
   for key,val in props.items():
    z=re.sub(r'(\(property (?:private )?"'+key+r'" ")[^"]*"',lambda m:m[1]+val+'"',z)
   return z
+ if pg:
+  u,=[v for v in s.splitlines() if '"Reference" "U153"' in v]
+  assert '(uuid "8e1573d2-4b0a-57a0-befe-8f53aea3ca29")' in u and '(pin "7" (uuid "ea7d0c87-3049-5e53-b44b-93ad2bfb03f0"))' in u
+  nc='(no_connect (at 485.14 294.64) (uuid "20d6b5e3-8f7e-5412-80d6-67c760b7e578"))'
+  assert s.count('(no_connect (at 485.14 294.64)')==s.count(nc)==1 and '#PWR05999' not in s
+  return s.replace(nc, f'(wire (pts (xy 485.14 294.64) (xy 492.76 294.64)) (stroke (width 0.23) (type default)) (uuid "{uid("PG153")}"))'+chr(10)+clone('#PWR05001','#PWR05999',492.76,294.64,{}))
  lines=[]
  def wire(x,y,a,b):
   lines.append(f'(wire (pts (xy {x} {y}) (xy {a} {b})) (stroke (width 0.23) (type default)) (uuid "{uid(str((x,y,a,b)))}"))')
@@ -87,10 +93,11 @@ def gps(s):
  label(143.51,200.66,'GPS_STORE');label(182.88,200.66,'VBACKUP')
  lines.append(clone("#FLG5","#FLG99",180.34,200.66,{}))
  return re.sub(r'^\(no_connect \(at 215\.9 200\.66\).*$',lambda m:'\n'.join(lines),s,flags=re.M)
-for f in out.glob('*.kicad_sch'):
+for f in sorted(out.glob('*.kicad_sch')):
  s=f.read_text()
  for pair in words.splitlines():s=s.replace(*pair.split('|'))
- if f.stem=='GPS':s=gps(s)
+ if f.stem=='GPS':s=symbols(s)
+ if f.stem=='Power_3V3':s=symbols(s,True)
  def population(m):
   z=m[0];d=dict(re.findall(r'\(property (?:private )?"([^"]+)" "([^"]*)"',z));ref=d['Reference']
   if ref=='R301':
@@ -117,6 +124,11 @@ mod.write_text('''(footprint "EDLC_FMR_5mm" (version 20241229) (generator "pcbne
 (fp_line (start 3.8 -2.1) (end 5 -2.1) (stroke (width 0.2) (type default)) (layer "F.SilkS"))
 (pad "1" thru_hole rect (at 2.5 0) (size 1.8 1.8) (drill 1) (layers "*.Cu" "*.Mask"))
 (pad "2" thru_hole circle (at -2.5 0) (size 1.8 1.8) (drill 1) (layers "*.Cu" "*.Mask")))''')
+project=out/'GR86_Rev1.kicad_pro'
+config=json.loads(project.read_text())
+assert 'erc' not in config
+config['erc']={'erc_exclusions':[['pin_to_pin|4851400|2946400|ea7d0c87-3049-5e53-b44b-93ad2bfb03f0|b3db4342-5bbe-5368-8699-9d5eae024576|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/a5504a57-4dd6-581d-ab8e-27ba62b099c2', 'TI TPS22953-Q1 SLVSGK4A p24 §9.3.3 unused open-drain PG on GND. F1.1 is the ground return.']]}
+project.write_text(json.dumps(config,indent=2)+'\n')
 raw=(out/name).read_text().replace('B3-E8','B3-E9').replace('unconnected-(U401-VBACKUP-Pad4)','/GPS/VBACKUP')
 (out/name).write_text(raw)
 p.KIID.SeedGenerator(97891)
@@ -163,9 +175,9 @@ def addref(r,x,y,ang,nets):
 g=addref('C407',39.05,-5.36,0,[S,'GND'])
 c=addref('C406',46.7,6.0,90,[N,'GND'])
 r=addref('R412',46.675,-3.4,0,[S,N])
-def route(n,l,*coords):
+def route(n,l,*coords,width=200000):
  for a,z in zip(coords,coords[1:]):
-  t=p.PCB_TRACK(b);t.SetNet(b.FindNet(n));t.SetLayer(l);t.SetWidth(200000)
+  t=p.PCB_TRACK(b);t.SetNet(b.FindNet(n));t.SetLayer(l);t.SetWidth(width)
   t.SetStart(pt(*a));t.SetEnd(pt(*z));b.Add(t)
 def via(n,x,y):
  t=p.PCB_VIA(b);t.SetPosition(pt(x,y));t.SetWidth(600000);t.SetDrill(300000);t.SetNet(b.FindNet(n));b.Add(t)
@@ -199,7 +211,18 @@ route(N,p.B_Cu,(45.2,6.9),(45.325,6.775),(46.7,6.775),(47.5,5.975),(47.5,-3.4))
 route(S,p.B_Cu,(45.85,-3.4),(43.51,-3.4),(41.55,-5.36))
 for ref,x,y in [('R166',35,-9.05),('R167',39,-9.05),('U152',43.6,2.65)]:
  f=b.FindFootprintByReference(ref);f.Reference().SetPosition(pt(x,y));f.Reference().SetTextAngle(p.EDA_ANGLE(0,p.DEGREES_T))
+f=b.FindFootprintByReference('U153')
+pads={a.GetNumber():a for a in f.Pads()}
+pg=pads['7'];ep=pads['11'];orphan=pg.GetNet()
+assert f.GetLayer()==p.B_Cu and pg.GetNetname()=='unconnected-(U153-PG-Pad7)'
+assert ep.GetNetname()==pads['5'].GetNetname()=='GND' and pads['8'].GetNetname()=='+3V3'
+assert b.FindFootprintByReference('U152').FindPadByNumber('7').GetNetname()=='3V3_ENABLE'
+assert sum(a.GetNetCode()==pg.GetNetCode() for a in [*b.GetPads(),*b.GetTracks(),*b.Zones()])==1
+start=xy(pg.GetPosition());end=(xy(ep.GetPosition())[0],start[1])
+assert ep.HitTest(pt(*end)) and (start,end)==((80.05,-4),(79.1,-4)),(start,end)
+pg.SetNet(ep.GetNet());b.Remove(orphan)
+route('GND',p.B_Cu,start,end,width=160000)
 for z in b.Zones():z.UnFill()
 b.BuildConnectivity();p.ZONE_FILLER(b).Fill(b.Zones())
 p.SaveBoard(str(out/name),b)
-(out.parent/'delta.json').write_text(json.dumps(dict(fitted=sorted(factory),centered=edits,relocated={"R409":[[44,8],[43.535,8]]},new=['R412','C406','C407']),indent=2))
+(out.parent/'delta.json').write_text(json.dumps(dict(pg153=[start,end,'B.Cu',0.160,'GND'],fitted=sorted(factory),centered=edits,relocated={"R409":[[44,8],[43.535,8]]},new=['R412','C406','C407']),indent=2))

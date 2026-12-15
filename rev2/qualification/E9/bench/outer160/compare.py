@@ -39,7 +39,7 @@ checks = root / 'checks'
 trial = json.loads((d / 'geometry.json').read_text())
 before = json.loads((d / 'original.json').read_text())
 assert min(t['w'] for t in trial['t'] if t['l'] in (0, 5)) >= .16
-assert len(trial['t']) == 5302 and len(trial['v']) == 808
+assert len(trial['t']) == 5303 and len(trial['v']) == 808
 usb = samples(d / 'results/usb-pour.csv')
 assert len(usb) == 51 and usb == samples(checks / 'usb-pour.csv')
 print(len(usb), 'unchanged USB ground samples')

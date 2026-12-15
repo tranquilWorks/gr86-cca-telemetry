@@ -458,5 +458,6 @@
 (junction (at 538.48 256.54) (diameter 1.02) (color 0 0 0 0) (uuid "3800870f-6211-5edc-8668-f7c29beed67f"))
 (junction (at 558.8 71.12) (diameter 1.02) (color 0 0 0 0) (uuid "c5605fee-6d0b-59b2-9a45-81932f574858"))
 (no_connect (at 370.84 177.8) (uuid "e5cb8045-b44c-5327-aaf7-c0265dc1b572"))
-(no_connect (at 485.14 294.64) (uuid "20d6b5e3-8f7e-5412-80d6-67c760b7e578"))
+(wire (pts (xy 485.14 294.64) (xy 492.76 294.64)) (stroke (width 0.23) (type default)) (uuid "95797125-8efd-510d-b2a2-c13389ef3a6e"))
+(symbol (lib_id "H2:Rail_GND") (at 492.76000 294.64000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "09cfb1f2-e3e9-5769-8f76-157945531dd3") (property "Reference" "#PWR05999" (at 492.76000 294.64000 0) (effects (font (size 1.524 1.524)  )  (hide yes)))(property "Value" "GND" (at 492.76000 291.69360 0) (effects (font (size 1.4986 1.4986)  (color 25 87 123 1))  (hide yes)))(pin "1" (uuid "f372db49-7b29-5151-92c5-cfbf88e1653f")) (instances (project "GR86_Rev1" (path "/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1" (reference "#PWR05999") (unit 1)))))
 )

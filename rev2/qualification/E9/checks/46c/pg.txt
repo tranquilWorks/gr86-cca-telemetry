@@ -1,0 +1,9 @@
+PASS isolated PG delta across 1145 pins, labels and IPC report
+Independent ERC disposition, parity, DRC and manufacturing checks still required.
+PASS rejected unchanged Expected only U153.7 to change, saw {}
+PASS rejected U152 Expected only U153.7 to change, saw {('U152', '7'): ('3V3_ENABLE', 'GND'), ('U153', '7'): ('unconnected-(U153-
+PASS rejected stale IPC Unexpected IPC labels for ('U153', '7'): ['BAD']
+PASS rejected nets Investigate net or barrel count change against the isolated PG experiment
+PASS rejected unprobed_conductive_groups Investigate CAM result for unprobed_conductive_groups
+PASS rejected opens Investigate CAM result for opens
+PASS rejected test_sha256 The CAM report used a different IPC test file

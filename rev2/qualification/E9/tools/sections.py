@@ -22,7 +22,7 @@ r=compare(run/'films',run/'test.d356',visit)
 print(r["layers"],r["records"],r["nets"],r["plated_barrels"])
 if r['unprobed_conductive_groups']:
  raise ValueError(f"Unclassified copper, Gerber coordinates in mm {r['unprobed_islands']}")
-assert len(ground)==6 and r["nets"]==279 and r["plated_barrels"]==len(b["v"])+52 and not any(r[k]for k in ('opens','shorts','unmatched','unprobed_conductive_groups'))
+assert len(ground)==6 and r["nets"]==278 and r["plated_barrels"]==860==len(b["v"])+52 and not any(r[k]for k in ('opens','shorts','unmatched','unprobed_conductive_groups'))
 def read(name):
  with open(base/(name+'.csv')) as f:return list(csv.DictReader(f))
 codes={q['net']:q['function'] for q in read('qualification/classes')}

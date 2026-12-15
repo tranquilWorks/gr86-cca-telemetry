@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>cad/GR86_Rev1.kicad_sch</source>
-    <date>2026-12-14T16:47:17-0700</date>
+    <source>/srv/llm/gr86-rev2/codex-work/replay-final/rev2/qualification/E9/cad/GR86_Rev1.kicad_sch</source>
+    <date>2026-12-15T11:10:00-0700</date>
     <tool>Eeschema 9.0.9</tool>
     <sheet number="1" name="/Vehicle_Interconnect/" tstamps="/a5504a57-4dd6-581d-ab8e-27ba62b099c2/">
       <title_block>
@@ -13789,7 +13789,7 @@
   </libparts>
   <libraries>
     <library logical="H2">
-      <uri>cad/libraries/H2.kicad_sym</uri>
+      <uri>/srv/llm/gr86-rev2/codex-work/replay-final/rev2/qualification/E9/cad/libraries/H2.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
@@ -14789,6 +14789,7 @@
       <node ref="U152" pin="5" pinfunction="GND" pintype="power_in"/>
       <node ref="U153" pin="11" pinfunction="EP" pintype="passive"/>
       <node ref="U153" pin="5" pinfunction="GND" pintype="power_in"/>
+      <node ref="U153" pin="7" pinfunction="PG" pintype="open_collector"/>
       <node ref="U201" pin="1" pinfunction="GND" pintype="power_in"/>
       <node ref="U201" pin="40" pinfunction="GND" pintype="passive"/>
       <node ref="U201" pin="41" pinfunction="GND" pintype="passive"/>
@@ -15418,82 +15419,79 @@
     <net code="253" name="unconnected-(U151-NC-Pad14)" class="Default">
       <node ref="U151" pin="14" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="254" name="unconnected-(U153-PG-Pad7)" class="Default">
-      <node ref="U153" pin="7" pinfunction="PG" pintype="open_collector+no_connect"/>
-    </net>
-    <net code="255" name="unconnected-(U201-IO3-Pad15)" class="Default">
+    <net code="254" name="unconnected-(U201-IO3-Pad15)" class="Default">
       <node ref="U201" pin="15" pinfunction="IO3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="256" name="unconnected-(U201-IO45-Pad26)" class="Default">
+    <net code="255" name="unconnected-(U201-IO45-Pad26)" class="Default">
       <node ref="U201" pin="26" pinfunction="IO45" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="257" name="unconnected-(U201-IO46-Pad16)" class="Default">
+    <net code="256" name="unconnected-(U201-IO46-Pad16)" class="Default">
       <node ref="U201" pin="16" pinfunction="IO46" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="258" name="unconnected-(U401-NC-Pad6)" class="Default">
+    <net code="257" name="unconnected-(U401-NC-Pad6)" class="Default">
       <node ref="U401" pin="6" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="259" name="unconnected-(U401-NC-Pad7)" class="Default">
+    <net code="258" name="unconnected-(U401-NC-Pad7)" class="Default">
       <node ref="U401" pin="7" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="260" name="unconnected-(U401-NC-Pad16)" class="Default">
+    <net code="259" name="unconnected-(U401-NC-Pad16)" class="Default">
       <node ref="U401" pin="16" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="261" name="unconnected-(U401-NC-Pad17)" class="Default">
+    <net code="260" name="unconnected-(U401-NC-Pad17)" class="Default">
       <node ref="U401" pin="17" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="262" name="unconnected-(U401-NC-Pad18)" class="Default">
+    <net code="261" name="unconnected-(U401-NC-Pad18)" class="Default">
       <node ref="U401" pin="18" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="263" name="unconnected-(U401-NC-Pad20)" class="Default">
+    <net code="262" name="unconnected-(U401-NC-Pad20)" class="Default">
       <node ref="U401" pin="20" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="264" name="unconnected-(U401-NRESET-Pad2)" class="Default">
+    <net code="263" name="unconnected-(U401-NRESET-Pad2)" class="Default">
       <node ref="U401" pin="2" pinfunction="NRESET" pintype="input+no_connect"/>
     </net>
-    <net code="265" name="unconnected-(U401-RX1_SCL-Pad14)" class="Default">
+    <net code="264" name="unconnected-(U401-RX1_SCL-Pad14)" class="Default">
       <node ref="U401" pin="14" pinfunction="RX1_SCL" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="266" name="unconnected-(U401-TX1_SDA-Pad15)" class="Default">
+    <net code="265" name="unconnected-(U401-TX1_SDA-Pad15)" class="Default">
       <node ref="U401" pin="15" pinfunction="TX1_SDA" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="267" name="unconnected-(U403-NC-Pad4)" class="Default">
+    <net code="266" name="unconnected-(U403-NC-Pad4)" class="Default">
       <node ref="U403" pin="4" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="268" name="unconnected-(U501-IMON-Pad10)" class="Default">
+    <net code="267" name="unconnected-(U501-IMON-Pad10)" class="Default">
       <node ref="U501" pin="10" pinfunction="IMON" pintype="output+no_connect"/>
     </net>
-    <net code="269" name="unconnected-(U501-NC1-Pad4)" class="Default">
+    <net code="268" name="unconnected-(U501-NC1-Pad4)" class="Default">
       <node ref="U501" pin="4" pinfunction="NC1" pintype="no_connect"/>
     </net>
-    <net code="270" name="unconnected-(U501-NC2-Pad13)" class="Default">
+    <net code="269" name="unconnected-(U501-NC2-Pad13)" class="Default">
       <node ref="U501" pin="13" pinfunction="NC2" pintype="no_connect"/>
     </net>
-    <net code="271" name="unconnected-(U601-INT-Pad13)" class="Default">
+    <net code="270" name="unconnected-(U601-INT-Pad13)" class="Default">
       <node ref="U601" pin="13" pinfunction="INT" pintype="open_collector+no_connect"/>
     </net>
-    <net code="272" name="unconnected-(U601-P7-Pad12)" class="Default">
+    <net code="271" name="unconnected-(U601-P7-Pad12)" class="Default">
       <node ref="U601" pin="12" pinfunction="P7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="273" name="unconnected-(U1101-IMON-Pad10)" class="Default">
+    <net code="272" name="unconnected-(U1101-IMON-Pad10)" class="Default">
       <node ref="U1101" pin="10" pinfunction="IMON" pintype="output+no_connect"/>
     </net>
-    <net code="274" name="unconnected-(U1101-NC1-Pad4)" class="Default">
+    <net code="273" name="unconnected-(U1101-NC1-Pad4)" class="Default">
       <node ref="U1101" pin="4" pinfunction="NC1" pintype="no_connect"/>
     </net>
-    <net code="275" name="unconnected-(U1101-NC2-Pad13)" class="Default">
+    <net code="274" name="unconnected-(U1101-NC2-Pad13)" class="Default">
       <node ref="U1101" pin="13" pinfunction="NC2" pintype="no_connect"/>
     </net>
-    <net code="276" name="unconnected-(U1301-OCS_AUX-Pad10)" class="Default">
+    <net code="275" name="unconnected-(U1301-OCS_AUX-Pad10)" class="Default">
       <node ref="U1301" pin="10" pinfunction="OCS_AUX" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="277" name="unconnected-(U1301-SDO_AUX-Pad11)" class="Default">
+    <net code="276" name="unconnected-(U1301-SDO_AUX-Pad11)" class="Default">
       <node ref="U1301" pin="11" pinfunction="SDO_AUX" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="278" name="unconnected-(U1401-FB2-Pad6)" class="Default">
+    <net code="277" name="unconnected-(U1401-FB2-Pad6)" class="Default">
       <node ref="U1401" pin="6" pinfunction="FB2" pintype="passive+no_connect"/>
     </net>
-    <net code="279" name="unconnected-(U1401-PG-Pad2)" class="Default">
+    <net code="278" name="unconnected-(U1401-PG-Pad2)" class="Default">
       <node ref="U1401" pin="2" pinfunction="PG" pintype="open_collector+no_connect"/>
     </net>
   </nets>

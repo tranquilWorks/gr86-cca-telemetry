@@ -10,6 +10,13 @@ cmp "$dir/delta.json" delta.json
 cmp "$dir/parts.json" parts.json
 p=cad/GR86_Rev1
 "$K9" sch erc --exit-code-violations -o "$dir/erc" "$p.kicad_sch"
+"$K9" sch erc --severity-all --format json -o "$dir/all.json" "$p.kicad_sch"
+python3 - "$dir/all.json" <<'CHECK'
+import sys,json
+v,=[v for sh in json.load(open(sys.argv[1]))['sheets'] for v in sh['violations']]
+assert v['excluded'] and v['type']=='pin_to_pin'
+assert [i['uuid'] for i in v['items']]==['ea7d0c87-3049-5e53-b44b-93ad2bfb03f0','b3db4342-5bbe-5368-8699-9d5eae024576']
+CHECK
 "$K9" pcb drc --severity-all --all-track-errors --schematic-parity --exit-code-violations -o "$dir/drc" "$p.kicad_pcb"
 "${K10:-kicad-cli}" pcb drc --severity-all --all-track-errors --schematic-parity --refill-zones --exit-code-violations -o "$dir/drc10" "$p.kicad_pcb"
 "$K9" sch export netlist --format kicadxml -o "$dir/export.xml" "$p.kicad_sch"

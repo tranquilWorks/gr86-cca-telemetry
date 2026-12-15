@@ -226,6 +226,14 @@
   "cvpcb": {
     "equivalence_files": []
   },
+  "erc": {
+    "erc_exclusions": [
+      [
+        "pin_to_pin|4851400|2946400|ea7d0c87-3049-5e53-b44b-93ad2bfb03f0|b3db4342-5bbe-5368-8699-9d5eae024576|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/a5504a57-4dd6-581d-ab8e-27ba62b099c2",
+        "TI TPS22953-Q1 SLVSGK4A p24 §9.3.3 unused open-drain PG on GND. F1.1 is the ground return."
+      ]
+    ]
+  },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
