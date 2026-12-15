@@ -82,11 +82,19 @@ def copper(items, layer_map):
 before=json.load(open(run/'original.json'))
 a=copper(before['t'],range(6));z=copper(b['t'],range(6))
 changed=set(t[0] for t in (a-z)+(z-a))
-assert changed=={'GPS_FIX_RAW','GND','3V3_ENABLE','3V3_VIN','/GPS/VBACKUP','/GPS/GPS_STORE'},changed
 old_vias={(v['n'],*v['xy']) for v in before['v']}
 new_vias=[v for v in b['v'] if (v['n'],*v['xy']) not in old_vias]
-assert old_vias-{(v['n'],*v['xy']) for v in b['v']}=={('GND',45.2,7.3)}
-assert len(new_vias)==3
+removed=old_vias-{(v['n'],*v['xy']) for v in b['v']}
+if sys.argv[2:]==['--outer160']:
+ # The scratch study compares trial copper to E9, not E9 to E8.
+ assert len(changed)==80 and len(new_vias)==len(removed)==160
+ assert not any(n.startswith(('USB_DP','USB_DM')) for n in changed)
+ assert Counter(v['n'] for v in new_vias)==Counter(n for n,x,y in removed)
+ assert not any(v['n'].startswith(('USB_DP','USB_DM')) for v in new_vias)
+else:
+ assert changed=={'GPS_FIX_RAW','GND','3V3_ENABLE','3V3_VIN','/GPS/VBACKUP','/GPS/GPS_STORE'},changed
+ assert removed=={('GND',45.2,7.3)}
+ assert len(new_vias)==3
 for v in new_vias:
  if v['n']!='GND':continue
  annulus=sh.Point(points(v['xy'])).buffer(.23).exterior
@@ -129,9 +137,11 @@ from cam_geometry import flatten
 for ext in ('gts','gbs'):
  mask=GerberFile.open(next((run/'films').glob('*.'+ext)))
  clearances=[]
+ if sys.argv[2:]==['--outer160']:
+  whole_mask=flatten(mask,sh.box(-40,-100,130,50))
  for via in new_vias:
   x,y=points(via['xy'])
-  opening=flatten(mask,sh.box(x-3,y-3,x+3,y+3))
+  opening=whole_mask if sys.argv[2:]==['--outer160'] else flatten(mask,sh.box(x-3,y-3,x+3,y+3))
   if not opening.is_empty:
    clearances.append(opening.distance(sh.Point(x,y))-via['w']/2)
  assert min(clearances)>=.09

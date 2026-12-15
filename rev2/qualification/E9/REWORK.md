@@ -28,6 +28,8 @@
 
 [708 exterior segments below 0.16 mm](checks/outer-review.csv) include 349 front and 358 back at 0.150 mm and one front at 0.157401 mm. The [capability table](https://jlcpcb.com/capabilities/Capabilities?type=1) and [copper guide](https://jlcpcb.com/help/article/jlcpcb-copper-weight) differ. Obtain a signed disposition of widths and spaces on both sides. Keep the native rules pending that decision. A 0.16 mm requirement triggers a native reroute with repeat DRC, returns, rail, coupon, impedance and CAM review. Preserve both USB structures and evaluate configurable driver damping if copper changes. [31 missing fitted bodies and three access checks](checks/fit-review.csv) need mechanical evidence. Verify case, lead forming, vibration, contact and antenna access. Land presence alone cannot clear fit.
 
+The [0.160 mm routing study](bench/outer160/README.md) cleared all 152 routing errors on a copy. Nine 0.150 mm land gaps remain at U1301 and U1401. The RFQ now asks for separate written acceptance of those gaps. Original E9 copper and release status are unchanged.
+
 [Procurement](bench/procurement/README.md) separates identity from allocation. TE pricing and quantity were withdrawn. The Yageo alternate was rescreened with the larger endurance allowance. The [request](bench/procurement/RFQ.md) covers both quantities and all seven [owner splits](bench/procurement/splits.txt). No requests sent, parts substituted or allocation claimed.
 
 ## Software evidence

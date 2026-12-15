@@ -1,0 +1,55 @@
+** Drc report for GR86_Rev1.kicad_pcb **
+** Created on 2026-12-14T22:01:07 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 9 DRC violations **
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(47.1750 mm, 68.3000 mm): Pad 9 [EXC_L2] of U1401 on F.Cu
+    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
+    @(47.1750 mm, 67.3000 mm): Pad 11 [EXC_L1] of U1401 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(51.3375 mm, 60.9500 mm): Pad 3 [GND] of U1301 on F.Cu
+    @(51.3375 mm, 61.4500 mm): Pad 4 [IMU_INT1] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(52.0000 mm, 61.6125 mm): Pad 5 [+3V3] of U1301 on F.Cu
+    @(52.5000 mm, 61.6125 mm): Pad 6 [GND] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(53.6625 mm, 61.4500 mm): Pad 8 [+3V3] of U1301 on F.Cu
+    @(53.6625 mm, 60.9500 mm): Pad 9 [IMU_INT2] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(53.6625 mm, 60.9500 mm): Pad 9 [IMU_INT2] of U1301 on F.Cu
+    @(53.6625 mm, 60.4500 mm): Pad 10 [unconnected-(U1301-OCS_AUX-Pad10)] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(53.6625 mm, 60.4500 mm): Pad 10 [unconnected-(U1301-OCS_AUX-Pad10)] of U1301 on F.Cu
+    @(53.6625 mm, 59.9500 mm): Pad 11 [unconnected-(U1301-SDO_AUX-Pad11)] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(53.0000 mm, 59.7875 mm): Pad 12 [+3V3] of U1301 on F.Cu
+    @(52.5000 mm, 59.7875 mm): Pad 13 [I2C_SCL] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(52.5000 mm, 59.7875 mm): Pad 13 [I2C_SCL] of U1301 on F.Cu
+    @(52.0000 mm, 59.7875 mm): Pad 14 [I2C_SDA] of U1301 on F.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

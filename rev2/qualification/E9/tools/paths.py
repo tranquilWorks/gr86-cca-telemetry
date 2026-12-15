@@ -18,7 +18,8 @@ paths={
  '5V_ANALOG':('R906.2','U905.12 U502.8 U903.8 U904.8')}
 rails.LOADS={k:(a,{x:1 for x in b.split()}) for k,(a,b) in paths.items()}
 results,_=rails.solve(data,125,True)
-with (root/'checks/paths.csv').open('w') as f:
+output=Path(sys.argv[2]) if len(sys.argv)==3 else root/'checks/paths.csv'
+with output.open('w') as f:
     w=csv.writer(f)
     w.writerow('net source load mOhm'.split())
     for net,src,dst,_,r,*rest in results:w.writerow([net,src,dst,round(r,5)])
