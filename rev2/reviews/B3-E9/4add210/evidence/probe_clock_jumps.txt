@@ -1,0 +1,21 @@
+control index review [False, False] clock reversal None first session duration in us {'boot_us': 3000000, 'utc_us': 3000000}
+speed quality ['observed', 'observed', 'observed', 'observed']
+gap and uncertainty, us 7000000 700
+forward_jump index review [False, False] clock reversal None first session duration in us {'boot_us': 3000000, 'utc_us': 6000000}
+speed quality ['observed', 'observed', 'observed', 'observed']
+gap and uncertainty, us 4000000 700
+forward_day index review [False, False] clock reversal None first session duration in us {'boot_us': 3000000, 'utc_us': 202000000}
+speed quality ['observed', 'observed', 'observed', 'observed']
+gap and uncertainty, us 8000000 700
+reverse_tail index review [False, False] clock reversal None first session duration in us {'boot_us': 1000000, 'utc_us': 1000000}
+speed quality ['observed', 'observed', 'outside verified solution interval']
+gap and uncertainty, us 9000000 700
+reverse_pair index review [True, False] clock reversal True first session duration in us {'boot_us': -1000000, 'utc_us': 7000000}
+speed quality ['outside verified solution interval', 'outside verified solution interval', 'observed', 'observed']
+rejected disputed session or damaged source
+same_boot_overlap index review [False, False] clock reversal None first session duration in us {'boot_us': 1000000, 'utc_us': 1000000}
+speed quality ['observed', 'observed']
+gap and uncertainty, us 9000000 700
+power_tail index review [False, False] clock reversal None first session duration in us {'boot_us': 1000000, 'utc_us': 1000000}
+speed quality ['observed']
+gap and uncertainty, us 9000000 700

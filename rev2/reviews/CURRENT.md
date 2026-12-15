@@ -2,6 +2,12 @@
 
 **B3-E9 is on engineering hold. Do not order.** See the [review response, power limits and regression evidence](../qualification/E9/REWORK.md). Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
 
+## Next revision after 4add210
+
+**Start with the [complete remediation handoff](B3-E9/4add210/NEXT.md)** and copy its [20-item checklist](B3-E9/4add210/ACTIONS.csv) into the next revision’s evidence directory. The [independent review](B3-E9/4add210/README.md) includes nine [replayable probes](B3-E9/4add210/replay.sh). Preserve the historical baseline and implement the corrected assertions in the successor.
+
+Isolate [U153 pin 7 grounding and CAM verification](B3-E9/4add210/Hardware.md) first. Keep U152 pin 7 on 3V3_ENABLE. Proceed with [power](B3-E9/4add210/Power.md), [station and inspection](B3-E9/4add210/Station.md), [timing and display](B3-E9/4add210/Telemetry.md) and [production](B3-E9/4add210/Production.md) work in parallel. The changes described here are pending. Keep the order on hold.
+
 ## December 15 implementation
 
 [Review response and regression results](../qualification/E9/ROUTING-RESPONSE.md) · [Tested revision 36be2d0](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/36be2d0ae61fdfb51c4806e1d069257f1d8d11a1) · [Independent review](B3-E9/GR86_E9_894fe28_Review.md)

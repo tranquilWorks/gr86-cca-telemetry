@@ -1,0 +1,9 @@
+baseline 0 MANUAL REVIEW REQUIRED {'first_lower_V': 2.14, 'retained_lower_V': 2.14, 'first_crank': 'characterization only'}
+coarse, 1 s window covering -1.10 s to -0.10 s 0 MANUAL REVIEW REQUIRED {'first_lower_V': 2.14, 'retained_lower_V': 2.14, 'first_crank': 'characterization only'}
+100 ns time gap at 0 0 MANUAL REVIEW REQUIRED {'first_lower_V': 2.14, 'retained_lower_V': 2.14, 'first_crank': 'characterization only'}
+sum is exact 0.71+0.90=1.61 1 REJECT inconsistent F1 branch peaks
+actual settles before earliest measured reset 1 REJECT c206_settle_ms
+overlap 1 REJECT C206 still charging at reset release
+nominal 3.3 V bleed + 0.15 mA 1 REJECT bulk_at_write_mA
+contradictory display trace 0 MANUAL REVIEW REQUIRED {'first_lower_V': 2.14, 'retained_lower_V': 2.14, 'first_crank': 'characterization only'}
+contradictory oil voltages 0 MANUAL REVIEW REQUIRED {'first_lower_V': 2.14, 'retained_lower_V': 2.14, 'first_crank': 'characterization only'}

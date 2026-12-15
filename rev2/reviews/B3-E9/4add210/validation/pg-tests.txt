@@ -1,0 +1,8 @@
+Direct-ground trial PASS isolated PG delta across 1145 pins, labels and IPC report
+Unchanged schematic HOLD Expected only U153.7 to change, saw {}
+Stale test labels HOLD Unexpected IPC labels for ('U153', '7'): ['(U153-PG-PAD7)']
+Both PG pins grounded HOLD Expected only U153.7 to change, saw {('U152', '7'): ('3V3_ENABLE', 'GND'), ('U153', '7'): ('unconnected-(U153-PG-Pad7)', 'GND')}
+Perturbed opens HOLD Investigate CAM result for opens
+Perturbed unprobed_conductive_groups HOLD Investigate CAM result for unprobed_conductive_groups
+Perturbed nets HOLD Investigate net or barrel count change against the isolated PG experiment
+Perturbed test_sha256 HOLD The CAM report used a different IPC test file

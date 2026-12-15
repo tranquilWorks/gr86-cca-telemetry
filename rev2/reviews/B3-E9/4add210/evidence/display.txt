@@ -1,0 +1,28 @@
+Initial complete lap 2, delta -123 ms
+REVIEW CHANGE  Partial refresh, lap 0, delta 0 ms, visible=0, age=1300010 us
+Complete refresh, lap 3, delta +47 ms
+lap-only event arrived -1 us wrt refresh, processed after request: lap 3 delta -123 visible 1 refresh age 1030010 us
+lap-only event arrived +1 us wrt refresh, processed after request: lap 0 delta 0 visible 0 refresh age 1030010 us
+PASS reverse order refresh, delta then lap
+Slow multipart callback 1450 ms spread, wire refresh age 1000 us after last fragment, delta visible at 1600 ms age 1
+If sent now available mask 13, BUT endpoint only publishes once every 250ms
+period 50: AT TARGET  1000-1000 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 59000 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1200-1200, 20.000-20.000 Hz
+period 50: AT TARGET  950-1050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 71148 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1177-1201, 19.617-20.017 Hz
+period 50: AT TARGET  1000-1300 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 70196 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1175-1200, 19.583-20.000 Hz
+period 50: AT TARGET  3000-3000 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 72000 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1170-1197, 19.500-19.950 Hz
+period 50: AT TARGET  5050-5050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 85850 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1125-1160, 18.750-19.333 Hz
+period 35: AT TARGET  1000-1000 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 53000 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1414-1500, 23.567-25.000 Hz
+period 35: AT TARGET  950-1050 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 56119 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1443-1477, 24.050-24.617 Hz
+period 35: AT TARGET  1000-1300 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 56923 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1435-1473, 23.917-24.550 Hz
+period 35: AT TARGET  3000-3000 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 39000 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1500-1500, 25.000-25.000 Hz
+period 35: AT TARGET  5050-5050 us service, 1707 batches in 60 s, 28.4500 Hz, max gap 70700 us
+40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1341-1379, 22.350-22.983 Hz

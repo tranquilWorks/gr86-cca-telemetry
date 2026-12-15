@@ -1,0 +1,25 @@
+PG unconnected-(U153-PG-Pad7) PG other switch 3V3_ENABLE
+checks/concurrent.csv
+recording           684.87 mA  Tj  91.17 C  eta to fit 930 mA 53.79%
+start_write         926.40 mA  Tj 109.31 C  eta to fit 930 mA 79.61%
+all_peaks          1213.27 mA  Tj 138.84 C  eta to fit 930 mA 111.85%
+settled             910.94 mA  Tj 107.97 C  eta to fit 930 mA 77.94%
+resistive reported feed only 8.3594815 V
+settled_active20    930.94 mA  Tj 109.71 C  eta to fit 930 mA 80.10%
+write_active20      946.40 mA  Tj 111.08 C  eta to fit 930 mA 81.82%
+charge_overlap      955.84 mA  Tj 111.93 C  eta to fit 930 mA 82.79%
+charge_active31     986.84 mA  Tj 114.79 C  eta to fit 930 mA 86.40%
+checks/routing/catalog-concurrent.csv
+recording           684.87 mA  Tj  91.17 C  eta to fit 930 mA 53.79%
+start_write         926.40 mA  Tj 109.31 C  eta to fit 930 mA 79.61%
+all_peaks          1213.27 mA  Tj 138.84 C  eta to fit 930 mA 111.85%
+settled             910.94 mA  Tj 107.97 C  eta to fit 930 mA 77.94%
+resistive reported feed only 8.3594815 V
+settled_active20    930.94 mA  Tj 109.71 C  eta to fit 930 mA 80.10%
+write_active20      946.40 mA  Tj 111.08 C  eta to fit 930 mA 81.82%
+charge_overlap      955.84 mA  Tj 111.93 C  eta to fit 930 mA 82.79%
+charge_active31     986.84 mA  Tj 114.79 C  eta to fit 930 mA 86.40%
+Nominal post-D101 UVLO rising, discharged gate, V 10.81979178994083
+3.4 V at R168 minus 1% resistance, remaining to 3440 uA 5.656565656565817
+Voltage margin across R158, uV 1.6969696969697452
+Effect of catalog leakage as a sensitivity only, mA 0.40015384615384614

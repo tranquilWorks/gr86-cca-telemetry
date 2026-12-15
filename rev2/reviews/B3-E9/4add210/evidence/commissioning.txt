@@ -1,0 +1,7 @@
+baseline 4920 (3.972, 4.077, 4.955251, 5.086313) ('bottom', 42000) 4.955251453221166 5.086312948945048 0.002904
+baseline 5020 (3.972, 4.0785, 4.955182, 5.088184) ('bottom', 3000000) 4.95518189087442 5.08818372439339 0.002808
+baseline 5089 (3.97225, 4.0805, 4.955391, 5.090387) ('top', 278000) 4.955390646411597 5.090386716306156 0.002854
+38 of 170 untrimmed voltages are outside the measured excitation interval
+Extra untrimmed 5mV offset injected on EXC ADC for excitation <4.94. Station verdict electrical sweep only post-reboot bound 0.002825 actual -0.006365595143128289
+Stuck reset simulated with in-RAM C++ commands continuous, adapter accepted electrical sweep only revision 6 CRC 7CF7F595
+Last raw prior / first raw after fake reboot [(1818000, 1819000), (1918000, 1919000)]

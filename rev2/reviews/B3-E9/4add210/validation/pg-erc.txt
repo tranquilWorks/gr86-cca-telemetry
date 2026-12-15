@@ -1,0 +1,50 @@
+ERC report (2026-12-15T07:29:01-0800, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /Vehicle_Interconnect/
+
+***** Sheet /Input_Protection/
+
+***** Sheet /Power_5V/
+
+***** Sheet /Power_3V3/
+[pin_to_pin]: Pins of type Open collector and Power output are connected
+    ; error
+    @(485.14 mm, 294.64 mm): Symbol U153 Pin 7 [PG, Open collector, Line]
+    @(101.60 mm, 114.30 mm): Symbol F1 Pin 1 [Power output, Line]
+
+***** Sheet /ESP32/
+
+***** Sheet /Programming_Debug/
+
+***** Sheet /CAN/
+
+***** Sheet /GPS/
+
+***** Sheet /Oil_Pressure/
+
+***** Sheet /LEDs_Status/
+
+***** Sheet /Test_Points/
+
+***** Sheet /Storage/
+
+***** Sheet /Analog_Acquisition/
+
+***** Sheet /Expansion_CAN/
+
+***** Sheet /Display_Interface/
+
+***** Sheet /Host_and_Flex/
+
+***** Sheet /Motion/
+
+***** Sheet /Sensor_Supply/
+
+***** Sheet /Status_IO/
+
+***** Sheet /Display_Cutoff/
+
+***** Sheet /
+
+ ** ERC messages: 1  Errors 1  Warnings 0

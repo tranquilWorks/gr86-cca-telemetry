@@ -1,0 +1,71 @@
+{
+  "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+  "layers": {
+    "1": 499,
+    "2": 497,
+    "3": 461,
+    "4": 404,
+    "5": 499,
+    "6": 521
+  },
+  "records": {
+    "317": 860,
+    "327": 1110,
+    "367": 21
+  },
+  "nets": 279,
+  "plated_barrels": 860,
+  "unprobed_conductive_groups": 0,
+  "unprobed_islands": [],
+  "unmatched": [],
+  "shorts": [],
+  "opens": {},
+  "test_sha256": "ff1aecf7c45e4c733af484b27d666b9ee17135a795dcba80e170f292fda657d5",
+  "film_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "30ae65ac692206505f77ab6eb7544e45cdb922dd6bcc6be523a7f46cd4648b80",
+    "GR86_Rev1-In1_Cu.g1": "7c6f471b2558d016c55f54fa7d7180496ba6a9f5d2c87a3aaae209a191a3a0c3",
+    "GR86_Rev1-In2_Cu.g2": "0e8dfeda830bf8f78bff2641695892b68d457226bc1e42dec930170cb51d0ea1",
+    "GR86_Rev1-In3_Cu.g3": "48b7486db95976c23f563b212a69d005ac62db733a7d4742b544c2f3681dcab1",
+    "GR86_Rev1-In4_Cu.g4": "8540d6193e2fd2ff1b7234bbd0bdc1c0cea1a8dadd4bb2f42339f93030113e6f",
+    "GR86_Rev1-B_Cu.gbl": "003eb1974d51414b638104ca3351d62dc351c1992f247943d84bfc10f6bb5714",
+    "GR86_Rev1-PTH.drl": "97411e31cdbe91e502aa867eee4e8912050493eccc044d95d5de4831f666f521",
+    "GR86_Rev1-NPTH.drl": "fef16d968c2c84fcda655af4344d98061f105dabbad9ce24964f1eefa1465ed8"
+  },
+  "C532_2_to_OIL_5V_mm": 0.16049899999999795,
+  "USB_DP_L4_over_L2": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.906483369077968,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.962079386810405
+  },
+  "USB_DM_L4_over_L2": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654488465837,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345225061149
+  },
+  "USB_DP_L4_over_L3": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.906483369077968,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.962079386810405
+  },
+  "USB_DM_L4_over_L3": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654488465837,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345225061149
+  },
+  "USB_DP_L4_over_L5": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.906483369077968,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.962079386810405
+  },
+  "USB_DM_L4_over_L5": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654488465837,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345225061149
+  }
+}

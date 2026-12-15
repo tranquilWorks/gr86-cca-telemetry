@@ -1,0 +1,6 @@
+Matched 9 other +3V3 endpoints
+R153.2 to U202.5 mOhm 45.97582
+All 773.44 mA on sense path, sense floor 3.115490 V, reserve vs high falling threshold = -0.560 mV
+Illustrative split across branches, sense floor 3.138784 V, reserve vs high falling threshold = 22.734 mV
+Conservative release threshold with 2.5% hysteresis = 3.193951 V
+Do not apply the full-load row to reset release without testing sequencing.
