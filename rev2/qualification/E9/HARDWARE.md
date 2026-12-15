@@ -1,0 +1,60 @@
+# E9 design review • 14 December 2026 • HOLD
+
+Read the [schematics](E9-schematics.pdf) and [assembly packet](E9-visual-review.pdf) alongside [population changes](delta.json). The profile 7 logger always includes J705, its 40 other formerly omitted parts and R301. R1108, R1127 and R1129 were already fitted. The display accessory remains optional. No claim of automotive qualification.
+
+## Wiring drawing • H2 display accessory
+
+Use the standard bare [Waveshare 27848](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B). Confirm the actual PCB label, DC 7–36 V input and A/B polarity on receipt. Leave J706 for CAN2 and flex. Prewire and strain-relieve the two terminal groups inside the mount. Leave the user one locking plug.
+
+```
+ Mating faces, rotated so cavities 1–3 are the lower row
+ plug 43025-0600                 header J705 43045-0602
+  [4 B] [5 –] [6 –]              [6 –] [5 –] [4 B]
+  [1 +] [2 –] [3 A]              [3 A] [2 –] [1 +]
+   ^ moulded 1                                 ^ square pad
+ 1  red    20 AWG  ====================== DC group 13  +
+ 2  black  20 AWG  ====================== DC group 13  −
+ 3  white  22 AWG  ~~~~~ twisted ~~~~~~~~ RS485 group 16  A
+ 4  blue   22 AWG  ~~~~~ 120 Ω pair ~~~~~ RS485 group 16  B
+ 5 and 6 empty. Do not populate. 13 and 16 are diagram callouts.
+```
+
+Verify orientation against the first-circuit identifier and a de-energized continuity coupon before applying power. The [housing drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43025/430250600_sd.pdf) governs. Use four [43030-0007 tin contacts](https://www.molex.com/en-us/products/part-detail/430300007), 1.42–1.85 mm OD and 2.54–2.92 mm strip with [63819-0000 tooling](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/applicationtoolingspecificationpdf/638/63819/ATS-638190000-001.pdf). Check crimp height and pull force per tool table for each wire lot. Inspect insulation grip, strand containment, latch engagement and secondary retention. Specify flexible automotive jacket, 2.0 m ±50 mm including 100 mm breakout, ≤15 mm untwist. Trial fit and verify terminal acceptance, temperature and abrasion protection. Disconnect power before mating. No vehicle feed to 5 V, VOUT or USB.
+
+Measure each isolated conductor end to end and every other pair for shorts. Reject power loop >0.20 Ω including contacts at operating temperature. R1111 120 Ω and the far switch on should give approximately 60 Ω across the de-energized attached pair. Confirm idle bias, opposite marking conventions, ground offset, common mode and loading with either end off.
+
+## Current budget and protection
+
+At the provisional 2.25 W screen load and 90% conversion assumption expect 208 mA at 12 V, 313 mA at 8 V. The hot 0.20 Ω loop loses 42 mV and 8.8 mW at 210 mA or 200 mV and 200 mW at 1 A. [Sweep](checks/harness.csv) excludes board loss. A 7 V source has no headroom. Budget logger input separately. At 4.95 W and an assumed 80% logger efficiency, both branches draw about 1.09 A at 8 V or 0.73 A at 12 V before other losses and transients. Verify ASC feed, upstream fuse, F1.3 and both returns against total and measured inrush.
+
+RAW_12V splits ahead of F101. Follow F1101 1.25 A, D1111, Q1103/U1103 cutoff, then [TPS26600](https://www.ti.com/lit/ds/symlink/tps2660.pdf). R1104 12 kΩ gives approximately 1 A nominal. Neither the limit nor the fuse rating establishes coordination. Check clamp energy, switch SOA, hot fuse derating and fault clearing time. Capture DISPLAY_EN, SHDN, LINE_GOOD, FLT_N, protected output, terminal voltage and reset at boot, crank, overvoltage, open circuit, hot plug, protected overload and reversed harness. R1108 biases off. Readback of the MCP GPIO is not an output voltmeter. Reset the ESP alone with the MCP retained and block SPI deliberately on an isolated fixture. If the accessory stays powered outside valid conditions, add an independent rail-qualified inhibit before release. Check both CAN2 modes and USB backfeed.
+
+## Navigation
+
+U403 feeds GPS_3V3 via R401 on its input. U401.4 uses the [PA1616D internal diode and 470 Ω path](https://cdn-shop.adafruit.com/product-files/5186/5186_PA1616D_Datasheet.pdf), C406 100 nF local bypass, R412 100 Ω and rear [KEMET FMR0H104ZF](https://search.kemet.com/download/specsheet/FMR0H104ZF). Probe R412 both ends relative to TP405, divide differential voltage by measured resistance, and record TP404 and TP403 simultaneously. Verify the supplied module has this charge path, isolation with R401 open and off-state leakage. A retained RTC cannot supply the MCU, tracking or PPS. Test cold reconfiguration, antenna bias and RF reception with and without sky.
+
+Factory manual after reflow, 5 mm pitch, positive to pad 1, allow at least 11 × 7 × 12 mm plus case, solder and vibration clearance. Verify supplier lead drawing, polarity, allowable hand solder profile, rear enclosure and owner access to U401 before ordering. Rated 5.5 V and −40 to +85 °C. Do not assume the 1 kHz ESR or room-temperature typical 18 µA describes a hot DC backup.
+
+[Curve samples](checks/backup.csv) integrate RC charge and constant current discharge. Room scenario uses 100 mF, 50 Ω, 28 µA combined, 3.3 V and a 0.30 V diode. Worst initial current among scenarios is under 6 mA, adding about 11 mW to U403 at 1.8 V drop. Include this within the budget or reduce other loads. Charging from zero for 2 s then losing power for 10 s leaves **0.088 V**, and five repetitions give 0.427 V. Expect a cold start. Even the low tolerance 80 mF needs 80 mA average to reach 2 V in 2 s. A single current-limited reservoir cannot meet both targets. Do not bypass the internal path. If first-crank retention becomes mandatory, investigate a separately isolated fast stage under 2 mF with a low-leakage, reverse-blocking second reservoir and threshold-controlled handover. Requalify startup, RF and leakage before adoption.
+
+Room model requires 114 s to retain 30 min. Specify a provisional five-minute precharge, giving 2.451 V after 30 min and 2.127 V in the slow case. Combined cold/aging and elevated leakage stresses fail even after full charge. These are sensitivity assumptions, not guaranteed extrema. Obtain actual capacitance, drain, diode loss, ESR and temperature curves. Repeat dips and compare time to first fix, dated UTC and verified PPS phase with E8.
+
+## CAN and station
+
+F1.6 CANH, F1.5 CANL. Verify continuity GPIO5 → R301 (CRCW06030000Z0EA) → TP303 → U301.1, and R303 and R307 10 kΩ to 3V3 on TXD and standby. SJ301 open and R306 absent. Reject unintended termination. Check profile 7/H2 banner and recording. Use a separate acknowledging node and independent analyzer for power-on, bootloader, brownout, corrupt settings, upgrade, recovery and normal 500 kbit/s traffic. Require zero driven frames, ACK and active errors. Track TXD and STB with the differential bus. No vehicle TX or virtual CAN bridge authorized. Physical inhibition is gone.
+
+## Model limits and layout
+
+* R123.2 remains on 5V_SOURCE. The shunt offset is 1.2 + 4.096 × 15800 / 17130 = 4.97798 V. The [ratio comparison](checks/ratio.csv) separates arithmetic sensitivity from qualification. Opposing 0.0725% envelopes shift about ±0.426 mV. One possible allocation is 100 ppm initial, 500 ppm temperature at 5 ppm/K over 100 K and 125 ppm drift. Verify drift, TCR and working voltage by actual grade. Static drops are 0.318 and 3.778 V, dissipations about 0.08 and 0.90 mW. The 0.1625% option costs about another 0.53 mV. Keep both exact parts pending new bias, ripple, startup and thermal replay for any substitution.
+* [Regulator replay](checks/regulator.csv.gz) against E9 native connectivity and BOM reproduces 13,632 expected passes and 32 intentional failures. Minimum lower and upper reserves 18.356 and 10.375 mV. Worst ripple 81.86 mV and peak 1.880 A. The 0.00789 ns minimum timing slack is effectively zero. Verify timing on hardware. The E6 parameter envelope cannot bound unmodeled variations. The [thermal sweep](checks/heat.csv) includes cases above 125 °C. At the prior 8 V, 0.99 A, 85 °C condition, 140.85 °C exceeds target. Do not authorize this continuous envelope. Measure enclosure thermal resistance with display and recharge active, derate current using the corresponding 125 °C column, or improve heat spreading and repeat.
+* [64 forward paths](checks/rails.csv) compare matched copper cases without return drops. Return-field analysis samples 477 gap sections. Longest SCK interruption is about 0.451 mm. R409 moves 0.465 mm for via clearance. Preserve the antenna keepout. C123 changes two endpoints only. [CAM comparison](checks/ipc.json) covers 279 nets and 860 plated barrels. No opens, shorts or unmatched groups. Compare manual paste omissions to [exclusions](checks/excluded.json). Actual stencil, mask registration, DFM and receiver margins are pending.
+* [USB sweep](checks/modes.csv) reproduces the E8 79.99–103.32 Ω range. Outer trace 0.21 mm and gap 0.23 mm describe the model section, not the entire launch. [Unclamped SPI cases](checks/steps.csv) reach 4.86 V. Scope both ends under simultaneous display, CAN and SD activity. Evaluate 22–47 Ω at each driver if receiver excursion or settling fails. No fitted damping claimed. Retain voltage supervision. Do not use an unprotected vehicle divider on a shared measurement channel or rely on a voltage sample for safe SD shutdown.
+* Shared excitation remains a common failure domain. Limit total continuous load to 75 mA. Sensor sweep spans 4.9198–5.0877 V under modeled cases. Test every accessory short and recovery with simultaneous oil capture. Reject pressure on rail failure. Separate protected auxiliary branches if pressure availability during a short becomes mandatory.
+
+## Request for quotation • unsent
+
+[Exact line list](assembly/sourcing.csv) includes owners, supplier codes, dated history, missing codes, feeder assumptions and unresolved allocations. Request separate 25 twice yearly and pooled 50 pricing, lead, stock reservation, lifecycle, MOQ, attrition, currency, taxes, freight and validity. Include 356 SMT and 10 manual placements per start, stencil, fixtures, assembly, electrical test, yield losses and U401 owner cost separately. No alternate is approved. Confirm both H-grade controllers including [exact LTC4367 ordering lead](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4367HMS8-TRPBF/5699886), C907, R1205, C407 and all unmatched lines. Ask for cut tape or consignment first. Historical 5,000 and 1,000 MOQ leads for R122 and R123 imply cash 5000 × quoted 0805 price + 1000 × quoted 0603 price. No valid unit prices yet.
+
+[Budget](assembly/budget.csv) uses historical matches only. At $150 retail, 30% margin, $5 reserve and 24 sales per 25 starts, the priced subset alone is $1.95 over allocation per start. Pooling 50 leaves $8.63 for 45 unpriced lines and all other expenses. The optional accessory adds [an indicative $46.30 screen](https://www.robotshop.com/products/waveshare-esp32-s3-43-touch-display-development-board-type-b-800480-5-point-touch-wi-fi-bluetooth-no-case) plus four contacts, housing, jacketed cable, mount, strain relief, assembly, flashing, freight and test, all requiring quotes. Verify two-lot 27848 continuity. No reserved inventory.
+
+Request an orderable JLC six-layer stack and signed cross-section for 70/35/35/35/35/70 µm copper, nominal 0.203/0.160/0.574/0.160/0.203 mm dielectrics. Obtain Dk, loss, thickness, finished widths/gaps and tolerance by layer, copper profile, annular rings, drill compensation, registration, mask web, resin and via treatment. Require explicit 0.15 mm outer-track approval at 70 µm, IMU common mask and separate paste, USB 90 Ω differential launch and coupon proposal with TDR. [Public limits](https://jlcpcb.com/capabilities/pcb-capabilities) do not establish this stack. No CAM edits approved. Incorporate any change in native rules and rerun routing, planes, drop, thermal, impedance and CAM before release.
