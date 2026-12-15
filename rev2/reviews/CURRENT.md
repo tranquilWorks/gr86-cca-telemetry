@@ -1,8 +1,10 @@
 # GR86 Rev 2 · B3-E9
 
-**B3-E9 is on engineering hold. Do not order.** See the [review response, power limits and regression evidence](../qualification/E9/REWORK.md). Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
+**Engineering hold • E9.3.** [Current candidate and decisions](../qualification/E9/REVISION.md) · [20 dispositions](../qualification/E9/checks/46c/ACTIONS.csv) · [Tested revision](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/37ba1f17f105da73a85d26cb33c4d1f087963d59) · [Schematic](../qualification/E9/E9-schematics.pdf) · [Artwork](../qualification/E9/E9-visual-review.pdf)
 
-## Next revision after 4add210
+The corrected baseline grounds U153.7 and keeps U152.7 on 3V3_ENABLE. Use the matching firmware, decoder and station. Supplier geometry and stack, verified fit, cost, qualified loads and serialized hardware testing remain open. No prototype or batch order is approved.
+
+## Archived handoff after 4add210
 
 **Start with the [complete remediation handoff](B3-E9/4add210/NEXT.md)** and copy its [20-item checklist](B3-E9/4add210/ACTIONS.csv) into the next revision’s evidence directory. The [independent review](B3-E9/4add210/README.md) includes nine [replayable probes](B3-E9/4add210/replay.sh). Preserve the historical baseline and implement the corrected assertions in the successor.
 
