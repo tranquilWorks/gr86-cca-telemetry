@@ -24,7 +24,14 @@ python3 - "$dir/export.xml" <<'PY'
 from pathlib import Path
 import re,sys
 def clean(p):
-    return re.sub('<date>.*','',Path(p).read_text().replace(str(Path.cwd())+'/',''))
+    data=Path(p).read_text()
+    source=re.search(r'<source>([^<]*/)?cad/GR86_Rev1[.]kicad_sch</source>',data)
+    assert source
+    prefix=source[1] or ''
+    if prefix:
+        for tag in ('source','uri'):
+            data=data.replace('<'+tag+'>'+prefix+'cad/','<'+tag+'>cad/')
+    return re.sub('<date>[^<]*</date>', '<date/>',data)
 assert clean(sys.argv[1])==clean('checks/native.xml')
 print('Native CAD, change manifest and normalized electrical export match')
 PY

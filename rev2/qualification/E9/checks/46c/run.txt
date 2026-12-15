@@ -24,3 +24,11 @@ Commands and dispositions. See VERIFICATION.md for paths and environment.
 The auxiliary pcbnew 10.0.4 environment emitted wx property enum diagnostics on import.
 Build warnings included core TinyUSB initializer diagnostics. No compilation errors.
 Independent 10.0.6 is for DRC and adverse CAM only. No supplier or hardware results.
+
+Relocated verification
+The first relocated native comparison failed on absolute paths in the XML.
+tools/native.sh now derives the checkout prefix from each schematic source and
+normalizes only source and library URI prefixes plus the export date.
+A first scratch host replay lacked rev2/ASC-R2C/production/factory-catalog.json.
+With shared review and catalog inputs available, both relocated runs returned 0.
+The host pass preserved all issued files. Source and image hashes are unchanged.
