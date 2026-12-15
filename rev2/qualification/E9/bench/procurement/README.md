@@ -4,6 +4,21 @@
 
 **No allocation, quote or fabrication agreement.** The public listing observations below come from indexed pages of different ages and regions. Reconfirm exact suffix, validity, price, packaging, shipping and inventory before any purchase. Do not combine currencies or replace historical JLC totals with unapproved public leads.
 
+## Factory supply and exceptions
+
+Request **366 factory placements** including the ten factory manual positions. Only U401 is planned for owner assembly. For the 20 factory positions without catalog codes, [the sourcing worksheet](assembler.csv) adds six candidate JLC/LCSC matches covering seven placements plus distributor leads for 13 placements. All 17 factory lines remain the assembler's responsibility. Verify each suffix, land pattern, packing and actual allocation. The public U401 listing has an ambiguous manufacturer and does not change the owner plan.
+
+Try direct library allocation, then [JLC Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) for exact parts, including the six previously short lines. Obtain confirmation before counting any line as available. Request cut tape for R122 and R123. Consignment requires separate agreement. Keep the authoritative part numbers and blank unverified codes in the baseline. Do not populate suggested substitutes from a search result.
+
+If the assembler cannot supply or install an exact part, allow **three owner placements total**, counting U401. The prepared exceptions are C407, R122 and R123. Select at most two. All [seven possible splits](splits.txt) were checked against KiCad 9.0.9 paste exports. If another part goes short, seek factory sourcing or an engineering review. The owner still needs a verified source for each exception. Never power a board with either feedback resistor missing. If either is owner installed, require the factory to skip powered tests and transfer them explicitly to the owner after value, joint and continuity inspection.
+
+Run from this directory with PY and K9 as in [verification](../../VERIFICATION.md). For example, if the factory cannot source the two precision resistors, use a new directory and keep C407 factory fitted.
+
+    python3 split.py /tmp/E9-feedback-review R122 R123
+    python3 quote.py 25 /path/to/returned.csv R122 R123
+
+Use the matching BOM, CPL, SMT, manual, contact and placement lists, both replacement paste layers, owner list and quote schedules together. The generated files are for DFM review. Copper, holes, solder mask and component locations stay unchanged. The serial traveler must identify the exact split. Run python3 split.py with no arguments to replay all seven cases. The audit checks the requested route column. Review the signed quote separately for actual supply, exact owner parts, supplier stack and exclusions. No allocation, MOQ relief or price target is implied by selecting an alternate split.
+
 ## What changed in the estimate
 
 Matching supplier code, manufacturer and a single omitted leading zero recovers four likely Molex matches covering seven connectors. [Molex lists both 430451202 and 0430451202](https://www.molex.com/en-us/products/part-detail/430451202). The other leads are [430450802](https://www.molex.com/en-us/products/part-detail/430450802), [430450402](https://www.molex.com/en-us/products/part-detail/430450402) and [430450602](https://www.molex.com/en-us/products/part-detail/430450602). Keep their original numbers and verify mating face, key, plating and packaging. The [working file](connector-screen.csv) applies only these four explicitly enumerated matches to the December 9 history. Exact original BOM and totals stay intact.

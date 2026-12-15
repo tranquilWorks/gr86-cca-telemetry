@@ -1,17 +1,20 @@
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
 wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 16.555037479999868 7.913018290000018 0.00404527458406
 RFQ populations validated, no supplier allocation assumed
-28 uA, passing 432 of 432, worst first/long volts 2.8979184 2.48908171
-75 uA, passing 432 of 432, worst first/long volts 2.50882331 2.09334004
-100 uA, passing 360 of 432, worst first/long volts 2.30185783 1.83160062
-150 uA, passing 224 of 432, worst first/long volts 1.88792688 1.30812178
-300 uA, passing 16 of 432, worst first/long volts 0.64613401 0.0
-RB1 ERC and DRC logs, placement counts and five-cycle screening pass
+E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
+E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
+E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
+E9 300 s on, 1800 s off, 75 uA, passing 24 of 216
+E9 300 s on, 1800 s off, 168 uA, passing 0 of 216
+Seven factory and owner splits reconcile with 367 total positions
+ITP and ATP template contains 16 pending rows
 0 ohm, peak V and 5% settling ns 4.85982657 13.9175
 22 ohm, peak V and 5% settling ns 3.6123271299999997 18.052500000000002
 33 ohm, peak V and 5% settling ns 3.3000691499999997 20.107499999999998
 47 ohm, peak V and 5% settling ns 3.3000045 22.7175
 No evidence means BLOCKED
-PASS synthetic first and retained traces, 12 rejected faults
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 26 limit breaches rejected
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence

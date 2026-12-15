@@ -1,0 +1,7 @@
+PASS ['U401'] 366 factory, matching paste
+PASS ['C407', 'U401'] 365 factory, matching paste
+PASS ['R122', 'U401'] 365 factory, matching paste
+PASS ['R123', 'U401'] 365 factory, matching paste
+PASS ['C407', 'R122', 'U401'] 364 factory, matching paste
+PASS ['C407', 'R123', 'U401'] 364 factory, matching paste
+PASS ['R122', 'R123', 'U401'] 364 factory, matching paste

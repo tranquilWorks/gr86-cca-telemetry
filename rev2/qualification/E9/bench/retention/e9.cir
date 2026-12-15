@@ -1,0 +1,18 @@
+E9 U401 pin 4, one removable supercapacitor, lumped model
+* Parameter and transient statements provided by simulate.py
+.param rail=@rail vf=@vf cap=@cap esr=@esr drain=@drain sense=@sense
+Vgps gps 0 PWL(@pwl)
+* Assumed diode with fixed forward drop and ideal reverse isolation
+Binternal gps vb I=max((v(gps)-vf-v(vb))/470,0)
+C406 vb 0 100n IC=0
+R412 vb store {sense}
+Resr store core {esr}
+C407 core 0 {cap} IC=0
+* Include total assumed current even during charging. Taper at depletion.
+Bload vb 0 I=drain*min(1,max(0,v(vb)/0.01))
+.options reltol=1e-6 abstol=1e-11 method=gear
+.tran @step @end 0 @step uic
+.meas tran last_v find v(vb) at=@end
+.meas tran lowest_v min v(vb) from=@off to=@end
+.meas tran peak_a max par('-i(Vgps)')
+.end

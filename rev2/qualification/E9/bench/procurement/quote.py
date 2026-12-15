@@ -13,18 +13,26 @@ def write(path,rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 terms='issuer quote_id quote_date valid_through lifecycle allocated moq loss buy unit_usd lead_days approved_route'.split()
 services=['pcb','smt','manual','fixture_and_test','programming','yield_and_rework','freight_and_duty','tax_and_fees']
-def requests(n):
+allowed={'R122','R123','C407'}
+
+def selection(extra):
+    extra=list(extra)
+    if len(extra)>2 or len(set(extra))!=len(extra) or not set(extra)<=allowed:
+        raise ValueError('choose at most two distinct exceptions from C407 R122 R123')
+    return {'U401',*extra}
+
+def requests(n,owner=frozenset({"U401"})):
     result=[]
     for r in read(board/'assembly/sourcing.csv'):
         result.append(dict(starts=n,refs=r['refs'],manufacturer=r['manufacturer'],mpn=r['MPN'],lcsc=r['code'],
-                           required=int(r['net'+str(n)]),route=r['route'],**dict.fromkeys(terms,'')))
+                           required=int(r['net'+str(n)]),route='owner' if r['refs'] in owner else r['route'],**dict.fromkeys(terms,'')))
     for service in services:
         result.append(dict(starts=n,refs='LOT',manufacturer='',mpn=service,lcsc='',required=1,
                            route='lot total',**dict.fromkeys(terms,'')))
     return result
 
-def audit(rows,n,today):
-    req=requests(n)
+def audit(rows,n,today,owner=frozenset({"U401"})):
+    req=requests(n,owner)
     if len(req)!=len(rows):raise ValueError('incomplete or extra rows')
     errors=[]
     total=D(0)
@@ -80,5 +88,5 @@ if __name__=='__main__':
     else:
         n=int(sys.argv[1])
         if n not in (25,50):sys.exit('starts must be 25 or 50')
-        try:audit(read(Path(sys.argv[2])),n,dt.date.today())
+        try:audit(read(Path(sys.argv[2])),n,dt.date.today(),selection(sys.argv[3:]))
         except (ValueError,KeyError) as e:sys.exit(str(e))

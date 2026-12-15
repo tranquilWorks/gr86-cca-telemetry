@@ -1,7 +1,7 @@
 {
   "kind": "physical",
   "logger_board": "B3-E9",
-  "fixture": "RB1",
+  "backup_part": "FMR0H104ZF",
   "unit": "",
   "harness": "",
   "operator": "",
@@ -48,6 +48,18 @@
       "sha256": ""
     },
     "retained": {
+      "file": "",
+      "sha256": ""
+    },
+    "cold_recovery": {
+      "file": "",
+      "sha256": ""
+    },
+    "repeated_crank": {
+      "file": "",
+      "sha256": ""
+    },
+    "leakage": {
       "file": "",
       "sha256": ""
     },

@@ -9,10 +9,11 @@ def reject(call):
     except (ValueError,KeyError):return
     raise AssertionError('accepted bad input')
 def artificial(mode):
-    charge,off=(2,10) if mode=='first' else (600,1800)
+    charge,off=(2,10) if mode=='first' else (300,1800)
     n=-charge*100
+    yield dict(start_s=-charge-.01,end_s=-charge,vin_min_V=0,vin_max_V=.01,backup_min_V=0,backup_max_V=.01)
     while n<off*100:
-        step=1 if mode=='first' or -100<=n<100 or n==-charge*100 else min(100,(-100-n if n<-100 else 100))
+        step=1 if mode=='first' or -100<=n<=100 or n==-charge*100 else min(100,(-100-n if n<-100 else off*100-n))
         power=3.3 if n<0 else 0
         volts=.01 if n==-charge*100 else 2.15
         yield dict(start_s=n/100,end_s=(n+step)/100,vin_min_V=power,vin_max_V=power,backup_min_V=volts,backup_max_V=volts+.01)
@@ -20,13 +21,16 @@ def artificial(mode):
 for mode in ('first','retained'):
     rows=list(artificial(mode))
     assert retention(rows,mode,.01)==2.14
-    for change in [dict(backup_min_V=2.001),dict(backup_min_V=float('nan')),dict(vin_max_V=3.3),dict(end_s=0)]:
+    for change in [dict(backup_min_V=-.3),dict(backup_min_V=float('nan')),dict(vin_max_V=3.3),dict(end_s=0)]:
         fail=rows.copy()
         fail[-1]=dict(fail[-1],**change)
         reject(lambda:retention(fail,mode,.01))
     reject(lambda:retention(rows[1:],mode,.01))
     reject(lambda:retention(rows[:-1],mode,.01))
-print('PASS synthetic first and retained traces, 12 rejected faults')
+    rows[-1].update(backup_min_V=.088,backup_max_V=.09)
+    if mode=='first':assert retention(rows,mode,.01)==.078
+    else:reject(lambda:retention(rows,mode,.01))
+print('PASS first crank characterized, 30-minute floor enforced, 13 rejected faults')
 with tempfile.TemporaryDirectory() as d:
     assert inspect(Path(d))['status']=='BLOCKED'
     (Path(d)/'run.json').write_text('{"kind":"synthetic"}')
@@ -36,10 +40,10 @@ m=dict(can_s=1,oil_s=2,sd_s=4,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_a
        oil_board_max_V=5.09,remote_min_V=4.81,remote_max_V=5.08,harness_drop_mV=91,sensor_load_mA=74,
        combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_view_Hz=20,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.005)
 limits(m)
-for key in m:reject(lambda:limits(dict(m,**{key:99999})))
+for key in m:reject(lambda:limits(dict(m,**{key:0 if key=='combined_drain_upper_uA' else 99999})))
 for key in ('logger_sha','display_sha'):assert key not in m
 print('PASS empty and synthetic evidence blocked and all',len(m),'limit breaches rejected')
-template=dict(kind='physical',logger_board='B3-E9',fixture='RB1',unit='',harness='',operator='',calibration_crc='',
+template=dict(kind='physical',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
               media='',environment='',decoder='',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
@@ -56,3 +60,39 @@ for n in (25,50):
     import io,contextlib
     with contextlib.redirect_stdout(io.StringIO()):assert quote.audit(r,n,t)==367*n+8
 print('PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns')
+
+for bad in [['U401'],['U152'],['C407','C407'],['C407','R122','R123']]:
+    reject(lambda:quote.selection(bad))
+reject(lambda:quote.audit(r,n,t,quote.selection(['R122'])))
+print('PASS owner cap, restricted exceptions, duplicate and wrong quote rejected')
+
+# Exercise the actual manifest path in scratch space. Never persist mock measurements.
+with tempfile.TemporaryDirectory() as d:
+    folder=Path(d)
+    run=copy.deepcopy(template)
+    for key,v in run.items():
+        if v=='':run[key]='TEST'
+    run.update(utc_date='2026-01-01',uncertainty_V=.01,measured_bounds=m)
+    for key,meta in run['artifacts'].items():
+        path=folder/key
+        if key in ('first','retained'):
+            rows=list(artificial(key))
+            if key=='first':rows[-1].update(backup_min_V=.088,backup_max_V=.09)
+            with path.open('w',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
+        else:path.write_text('synthetic test '+key)
+        meta.update(file=key,sha256=digest(path))
+    def review():
+        (folder/'run.json').write_text(json.dumps(run))
+        return inspect(folder)
+    result=review()
+    assert result['status']=='MANUAL REVIEW REQUIRED' and not result['automatic_release']
+    assert result['results']['first_lower_V']==.078
+    run['backup_part']='RB1'
+    reject(review)
+    run['backup_part']=template['backup_part']
+    (folder/'leakage').write_text('changed')
+    reject(review)
+print('PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence')

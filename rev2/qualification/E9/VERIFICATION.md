@@ -1,17 +1,17 @@
 # B3-E9 evidence and release gates
 
-**Follow-up tests** • [#52 component screening and RFQ](bench/procurement/README.md) · [#56 separate RB1 circuit](bench/retention/README.md) · [#64 trace and thermal review](bench/first-article/README.md). All three still require external evidence. Run python3 bench/verify.py to recheck the expanded numerical evidence and rejection tests. The original E9 matrix below remains applicable.
+[Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
 Based on the [handoff](../../reviews/B3-E8-next-agent.md), [hardware plan](../../reviews/B3-E8-successor-hardware.md) and [acceptance plan](../../reviews/B3-E8-successor-telemetry.md) at 04755fdb. E8 hardware remains unchanged. [Change inventory](changes.csv) lists E9 paths new or changed from E8 with hashes. E8-only records remain in E8. Model and host results cover the tested cases only.
 
 | Issue | Evidence in this candidate | Disposition |
 |---|---|---|
 | S1 #51 | [BOM](assembly/BOM.csv), [SMT](assembly/SMT.csv), [manual](assembly/manual.csv), [cost](assembly/budget.csv), [ratio](checks/ratio.csv) | Analysis complete. 111 of 156 lines priced historically. Purchasing owns remaining quotes. |
-| S2 #52 | [Unallocated lines](assembly/sourcing.csv), [RFQ and coupon geometries](HARDWARE.md) | **Blocked** on assembler, fab and supplier responses. No order. |
+| S2 #52 | [Unallocated lines](assembly/sourcing.csv), [RFQ and coupon geometries](HARDWARE.md) | Factory first, up to three owner placements including U401. All seven splits checked. Quotes, stock and stack still pending. |
 | S3 #53 | [Station procedure](station/README.md), [simulated run](station/simulated.json), [DC sweep](station/trim.csv) | Software and fixture design tested. 14 adverse cases refused with outputs off. Actual nest, instrument adapter, residuals and installed harness remain with #64. |
 | S4 #54 | [Two C123 edits](delta.json), [CAM](checks/ipc.json) and [review overlay](E9-visual-review.pdf) | Native rebuild matched byte for byte. Both DRC versions pass under the existing project rules. |
 | H1 #55 | [Connectivity](checks/pins.json), [load cases](checks/harness.csv) and [wire drawing](HARDWARE.md) | 41 newly fitted display positions. Actual load, pinout and fault checks with #64. |
-| H2 #56 | [Routed design](checks/backup.csv), [other topology](checks/staged-concept.csv) | **Target missed**. Room prediction 0.088 V versus 2 V after 2 s on and 10 s off. After 300 s charge and 30 min off, 2.451 V at room but only 0.483 V in the aged hot stress. Hardware lead must resolve the required operating envelope and validate the alternative before rerouting. |
+| H2 #56 | [E9 ngspice results](bench/retention/results.csv) | Single removable C407 selected. First crank from empty misses 2 V and is characterized as cold recovery. The 300 s charge and 1800 s outage gives 2.455 V nominal and 0.498 V in aged hot stress. Qualify any retention claim via A02–A03. |
 | H3 #57 | [Assembly](assembly/CPL.csv), [CAN1 path](HARDWARE.md), [profile identity](firmware-source/firmware/rev1/SOURCE_MANIFEST.json) | R301 fitted and passive software. Physical bus behavior with #64. |
 | H4 #58 | [Thermal](checks/heat.csv), [return sections](checks/fields.csv), [USB](checks/modes.csv), [steps](checks/steps.csv) and [regulator](checks/regulator.csv.gz) | Review complete. At 8 V and 85 °C the 43.4 °C/W reference case reaches 140.85 °C at 0.99 A. The 70 °C/W high-loss stress case reaches 175.07 °C. Neither supports a 125 °C target. Keep this operating point excluded pending #64. |
 | F1 #59 | [Display](display/), [host emulator](display/emulator.cpp), [both builds](checks/builds.txt) | Host and compile pass. No real screen evidence. |
@@ -19,7 +19,7 @@ Based on the [handoff](../../reviews/B3-E8-next-agent.md), [hardware plan](../..
 | F3 #61 | [Worker tests](firmware-source/firmware/rev1/tests/test_storage_worker.py), [download](firmware-source/firmware/rev1/tools/download.py) and [partitions](checks/images/partitions.csv) | Host pass. Full media, power cuts and simultaneous throughput need bench repeats. No signed OTA release. |
 | F4 #62 | [Oil metadata](firmware-source/firmware/rev1/cca_telemetry/src/recording/session_record.h), [clock regression](desktop/test_replay.py) | Synthetic intervening conversion and timing faults pass. No inferred UTC without phase proof. |
 | F5 #63 | [Examples](desktop/example/), [test log](checks/host-tests.txt) and [CLI guide](SOFTWARE.md) | Synthetic replay pass. Worst smoothed straight-line error 0.0492 m across 48 masked predictions. No real-world accuracy claim. |
-| V1 #64 | First-article matrix below | **Blocked** on physical hardware, instrument evidence, vehicle access and human sign-off. |
+| V1 #64 | [ITP](bench/first-article/ITP.md) and [ATP](bench/first-article/ATP.md) | Transferred to serialized test records. All physical rows unexecuted. |
 
 ## First-article record • all rows blocked
 
@@ -27,7 +27,7 @@ Record each run with board serial and revision, loom version, both firmware hash
 
 | Owner | Required observables and acceptance |
 |---|---|
-| EE and manufacturing | Compare 356 SMT and 10 manual placements, edit log and paste to DFM. Check C407 height, polarity, post-reflow process, U401 fit, crest orientation and contact landmarks. Independent human schematic, layout, CPL and fixture review. |
+| EE and manufacturing | Compare the chosen split (baseline 356 SMT and 10 manual placements), edit log and paste to DFM. Check C407 height, polarity, post-reflow process, U401 fit, crest orientation and contact landmarks. Independent human schematic, layout, CPL and fixture review. |
 | Power lab | Repeated ignition ramps, crank and steady threshold dwells. Scope F1, U121, 3V3, TP505, interlock, SD rail, reset, display and reservoir. At most one clean reset per dip, no repeated resets at steady input. Verify actual feedback, transient, ripple and timing margins. Derate and measure enclosure temperature at sustained load and recharge. Require junction estimate ≤125 °C for the approved envelope. |
 | Interface lab | Both USB cable orientations and launch TDR versus approved coupon, host-only power, VBUS removal and backfeed. Scope SCK/MOSI/MISO at receivers under simultaneous SD, CAN, display, BLE and USB. Measure overshoot and settling against device limits. |
 | Vehicle and CAN | Independent analyzer with an acknowledging peer. No CAN1 ACK, active errors or TX during boot, reset, faults, upgrade or normal operation. Verify acquisition ≤2 s with traffic, Gen2 decode, opt-in CAN2 GJP, flex independence, failure isolation, actual phone filtering, loss and reconnect. |
@@ -38,10 +38,12 @@ Record each run with board serial and revision, loom version, both firmware hash
 
 ## Reproduction
 
-Run from E9 in a clean checkout. Use a separate scratch directory and absolute paths. PY selects the Python environment with KiCad 9.0.9 pcbnew. K9 and K10 point to KiCad CLI 9.0.9 and 10.0.6. CAM selects Python with numpy, shapely, gerbonara, Pillow and reportlab. Also provide Python 3.11+, a C++17 compiler, gzip and rsvg-convert. See [software steps](SOFTWARE.md) for pinned Arduino builds. Recheck supplier DFM before incorporating any production rules.
+Run from E9 in a clean checkout. Use a separate scratch directory and absolute paths. PY selects the Python environment with KiCad 9.0.9 pcbnew. K9 and K10 point to KiCad CLI 9.0.9 and 10.0.6. CAM selects Python with numpy, shapely, gerbonara, Pillow and reportlab. Set NGSPICE to ngspice 39.3. Also provide Python 3.11+, a C++17 compiler, gzip and rsvg-convert. See [software steps](SOFTWARE.md) for pinned Arduino builds. Recheck supplier DFM before incorporating any production rules.
 
 ```sh
 sha256sum -c SHA256SUMS
+python3 bench/retention/simulate.py
+python3 bench/procurement/split.py
 bash tools/test.sh
 bash tools/native.sh
 w=$(mktemp -d)
