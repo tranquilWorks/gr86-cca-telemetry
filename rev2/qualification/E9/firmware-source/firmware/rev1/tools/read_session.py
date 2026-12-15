@@ -178,6 +178,8 @@ class FamilyState:
     identity: tuple | None = None
     binding: tuple | None = None
     next_segment: int = 0
+    verified_bytes: int = 0
+    filename_family: str | None = None
     oil_snapshot: dict | None = None
     chain: int | None = None
 
@@ -199,6 +201,9 @@ def gjp_gen2_values(row):
 
 def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
     offset = 0
+    pending = None
+    continuation = bool(family and family.identity is not None)
+    if family: family.verified_bytes = 0
     expected = family.expected if family else None
     legacy = None
     chain = None
@@ -215,11 +220,19 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
                     tag=tuple(row[k] for k in ("unit","boot","family","reset"))
                     if row["segment"]!=family.next_segment or family.binding not in (None,tag):
                         raise ValueError("family, boot or segment mismatch")
+                    if family.filename_family and row['family'] != family.filename_family:
+                        raise ValueError("filename vs recording family")
                     family.next_segment+=1
                     family.binding=tag
-                if prefix is not None: prefix.write(raw)
-                if output is not None: print(json.dumps(row),file=output)
+                first,header_row=pending
+                if not continuation:
+                    if prefix is not None: prefix.write(first+raw)
+                    if output is not None:
+                        print(json.dumps(header_row),file=output)
+                        print(json.dumps(row),file=output)
+                    if timing is not None: timing.observe(header_row)
                 offset+=SIZE
+                if family: family.verified_bytes=offset
                 continue
             if offset==SIZE and not legacy and profile==7:
                 raise ValueError("missing E9 identity")
@@ -241,10 +254,17 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
                         raise ValueError("inconsistent segment identity or header clock")
                     if chain != family.chain:
                         raise ValueError("inconsistent segment checksum chain")
+                    if profile==7: pending=raw,row
+                    else: family.verified_bytes=SIZE
                     # One logical recovery stream has a single initial header.
                     offset += SIZE
                     continue
                 family.identity = identity
+            if header and profile==7:
+                pending=raw,row
+                if family: family.chain=chain
+                offset+=SIZE
+                continue
             consumed=raw
             last_sequence=row.get("sequence",0)
             if row["kind"]=="oil_filter":
@@ -334,6 +354,7 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
         if output is not None:
             print(json.dumps(row, separators=(",", ":"), allow_nan=False), file=output)
         offset += len(consumed)
+        if family: family.verified_bytes=offset
     if offset==SIZE and not legacy and profile==7:
         print("missing E9 identity",file=sys.stderr)
         return 1
@@ -344,7 +365,7 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
 
 
 def read_family(first, first_source, prefix, output, timing=None, gjp_gen2=False):
-    state = FamilyState()
+    state = FamilyState(filename_family=first.stem.upper())
     paths = {0: first}
     for path in first.parent.iterdir():
         if path.stem.upper() != first.stem.upper() or not re.fullmatch(r"\.[0-9a-fA-F]{3}", path.suffix):

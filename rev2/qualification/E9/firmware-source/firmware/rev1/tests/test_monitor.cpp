@@ -4,6 +4,9 @@
 #include <cstring>
 #include <string>
 
+#ifdef TEST_DASH
+#include "dash.h"
+#endif
 using racechrono::Monitor;
 
 int main() {
@@ -63,6 +66,30 @@ int main() {
   m.snapshot(true,++t,lap);
   assert(rev1_get_u16(lap)==7 && rev1_get_u16(lap+2)==0x17);
   assert(rev1_get_i32(lap+12)==-123 && rev1_get_u32(lap+24)==1);
+#ifdef TEST_DASH
+  Dash dash; dash.known=true; dash.lastHello=1000;
+  wired::Packet wire{},reply{};
+  wired::FrameView msg{};
+  wired::Decoder decoder;
+  auto deliver=[&](unsigned now){
+    assert(wired::encode(wire,{REV1_MONITOR_LAP,0,now,now*1000ULL,lap,28}));
+    unsigned frames=0;
+    for(size_t i=0;i<wire.length;i++)frames+=decoder.feed(wire.bytes[i],msg);
+    assert(frames==1);
+    dash.frame(msg,now,reply);
+  };
+  deliver(1001);assert(dash.lapVisible(1001)&&dash.lap==2&&dash.delta==-123);
+  assert(!dash.lapVisible(2501)); // paused updates
+  auto copy=m;
+  uint8_t removed[]={3,0x7f,0xff,0xff,0xff};
+  copy.values(removed,5,t+1);copy.snapshot(true,t+2,lap);deliver(1010);
+  assert(!dash.lap && !dash.delta);
+  m.snapshot(false,t+3,lap);deliver(1011);assert(!dash.lap);
+  copy.subscribe(false);copy.subscribe(true);copy.snapshot(true,t+4,lap);
+  deliver(1012);assert(!dash.lap);
+  m.snapshot(true,t+1500000,lap);deliver(1013);assert(!dash.lap);
+  m.snapshot(true,t+6,lap);deliver(1014);assert(dash.lap==2);
+#endif
   uint8_t invalid[] = {2,0x7f,0xff,0xff,0xff};
   m.values(invalid,5,++t); m.snapshot(true,++t,lap); assert(rev1_get_u16(lap+2)==0x15);
   // An older queued write must not undo the newer explicit invalidation.

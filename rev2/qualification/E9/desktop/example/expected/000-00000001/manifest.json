@@ -64,5 +64,17 @@
     "segment": 0,
     "start": "initial"
   },
-  "unjoined": []
+  "unjoined": [],
+  "first_verified": {
+    "utc_us": 1797292790000000,
+    "uncertainty_us": 350,
+    "block": 0,
+    "boot_us": 1000000
+  },
+  "last_verified": {
+    "utc_us": 1797292815000000,
+    "uncertainty_us": 350,
+    "block": 0,
+    "boot_us": 26000000
+  }
 }

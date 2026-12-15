@@ -24,12 +24,15 @@
   5.06595604497
  ]
 }
+recording 0.6737 0.6817 115.9716 0.5463 0.8663 8.2232 4.7327 3.0742 screen only
+start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6758 3.0286 thermal
+all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6119 2.9793 current thermal main_fuse endpoints
 cca_telemetry.ino.bin: OK
 cca_telemetry.ino.partitions.bin: OK
 dash.ino.bin: OK
 dash.ino.partitions.bin: OK
 partitions.csv: OK
-0149cdd1230a0dc46f2a1270f7402e4f221c0847272586f05972116c0deae08d
+7f76c33ad25a117dcc3eef820e99dc0984cd028eae9d484e1965833d992771e8
 28 firmware GPIO bindings match the SD-B board contract
 test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
 test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
@@ -63,12 +66,12 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.032s
+Ran 30 tests in 0.033s
 
 OK
 .............................................
 ----------------------------------------------------------------------
-Ran 45 tests in 7.995s
+Ran 45 tests in 8.026s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -77,12 +80,13 @@ edge_queue checks passed
 RaceChrono Monitor state machine checks passed
 Gen2 ASC profile, published frame examples and OEM sample age checks passed
 PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+PASS Monitor negotiation to dash decoder, expiry, partial, disconnect, loss and same-boot reconnect
 DC planning sweep 170 baselines, lowest/highest and min raw span 4.952371495113025 5.092780318864533 0.10165609158911906
 room internal staged alternatives meeting both 60 of 60
 room assisted staged alternatives meeting both 60 of 60
 stressed internal staged alternatives meeting both 0 of 60
 stressed assisted staged alternatives meeting both 24 of 60
-PASS simulated two-channel calibration, retention and bounds {'SIG': 0.00294, 'EXC': 0.002701} 0.0011187677125697245
+PASS simulated two-channel calibration, retention and bounds {'EXC': 0.002701, 'SIG': 0.00294} 0.0011187677125697245
 PASS rejected 50ohm fixture limits
 PASS rejected interlock fixture limits
 PASS rejected expired instrument date
@@ -90,9 +94,9 @@ PASS rejected span insufficient raw span
 PASS rejected disconnect DMM disconnected
 PASS rejected rail DMM or interlock
 PASS rejected invalid invalid ADC
-PASS rejected save save failed
+PASS rejected save saved sample mismatch
 PASS rejected stale stale ADC
-PASS rejected retention retention
+PASS rejected retention stale revision, model, or binding
 PASS rejected residual residual guard
 PASS rejected ratio combined ratio
 PASS rejected unconfirmed connection confirmation or unsafe output
@@ -100,10 +104,13 @@ PASS rejected wrong identity
 PASS adaptive trim 4.92 ('bottom', 118000) ('bottom', 25000)
 PASS adaptive trim 5.089 ('top', 142000) ('bottom', 3000000)
 PASS J201 allowlist, framing and refusal
+PASS guarded shutdown and substituted bounds, stale revision, identity and point failures
+PASS 170 reference-first station sweeps, 10880 endpoint pairs, runtime guard unchanged
 PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
 Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
-wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 16.555037479999868 7.913018290000018 0.00404527458406
+wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 9.57934361999957 5.6855595299998285 0.0049444789428
+PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried
 RFQ populations validated, no supplier allocation assumed
 E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
 E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
@@ -118,7 +125,9 @@ ITP and ATP template contains 16 pending rows
 47 ohm, peak V and 5% settling ns 3.3000045 22.7175
 No evidence means BLOCKED
 PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
-PASS empty and synthetic evidence blocked and all 26 limit breaches rejected
+PASS empty and synthetic evidence blocked and all 35 limit breaches rejected
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
+PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
+PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins

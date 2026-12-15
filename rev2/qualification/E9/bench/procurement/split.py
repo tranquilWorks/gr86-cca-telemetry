@@ -40,6 +40,11 @@ def check(extra):
     assert not factory&owner
     parts=json.loads((board/'parts.json').read_text())
     split['owner']=[{k:parts[r][k] for k in ('Reference','MPN','Manufacturer','Footprint','Value')} for r in sorted(owner)]
+    traveler=read(here.parent/'first-article/record.csv')
+    for r in traveler:
+        r.update(owner_refs=' '.join(sorted(owner)),factory_qty=len(factory),
+            factory_power='PROHIBITED - feedback incomplete' if owner&{'R122','R123'} else 'requires approved procedure')
+    split['traveler']=traveler
     for n in (25,50):
         rows=requests(n,owner)
         assert {r['refs'] for r in rows if r['route']=='owner'}==owner

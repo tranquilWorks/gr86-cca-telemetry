@@ -40,3 +40,22 @@ try:unit.command('CAL ADC EXC 1 5.089000')
 except IOError:pass
 else:raise AssertionError('ignored refusal')
 print('PASS J201 allowlist, framing and refusal')
+
+class Changed(Simulation):
+    def command(self,s):
+        answer=super().command(s)
+        if s.startswith('CAL VERIFY '):
+            if self.fault=='bounds':self.bounds[s.split()[2]]=.001
+            if self.fault=='point':self.raw['EXC'][0]=(3.999,4.955)
+            if self.fault=='revision':self.revision-=1
+            if self.fault=='binding':self.device='wrong'
+        return answer
+    def reboot(self):
+        super().reboot()
+        if self.fault=='reboot':self.raw['SIG'][1]=(3.999,4.6)
+for fault in ('loaded','guard','bounds','point','revision','binding','reboot'):
+    adapter=Changed(fault)
+    try:run(adapter.device,adapter,{},True)
+    except ValueError:assert adapter.is_off()
+    else:raise AssertionError(fault)
+print('PASS guarded shutdown and substituted bounds, stale revision, identity and point failures')

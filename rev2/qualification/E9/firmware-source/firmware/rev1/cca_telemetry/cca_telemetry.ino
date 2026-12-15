@@ -1998,9 +1998,10 @@ static void showOilCalibration() {
   g_log.printf("Pressure reference: %s\n", g_oilCalibration.pressurePoints == 0 ?
       "Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains" :
       (g_oilCalibration.pressurePoints == 3 ? "measured endpoint pair" : "incomplete endpoint calibration"));
-  g_log.printf("Rev1 oil model v5: ready=%s r0=%.7f r150=%.7f sensor_points=%lu\n",
+  g_log.printf("Rev1 oil model v5: ready=%s r0=%.7f r150=%.7f sensor_points=%lu revision=%lu crc=%08lX\n",
                 oil::ready(g_oilCalibration) ? "yes" : "no", g_oilCalibration.ratio0,
-                g_oilCalibration.ratio150, static_cast<unsigned long>(g_oilCalibration.pressurePoints));
+                g_oilCalibration.ratio150, static_cast<unsigned long>(g_oilCalibration.pressurePoints),
+                (unsigned long)g_oilCalibration.reserved, (unsigned long)g_oilCalibration.crc);
   for (int i = 0; i < 2; ++i) {
     const auto& c = i ? g_oilCalibration.excitation : g_oilCalibration.signal;
     g_log.printf("  %s points=%lu ADC %.6f/%.6fV -> connector %.6f/%.6fV E=%.6fV verified=%s\n",
@@ -2009,12 +2010,15 @@ static void showOilCalibration() {
   }
 }
 static bool oilCalibrationCommand(const char* input) {
-  if (!strcmp(input,"CAL RAW")) {
+  float dmm = NAN;
+  int parsed = 0;
+  const bool probe = sscanf(input, "CAL REF %f%n", &dmm, &parsed) == 1 && input[parsed] == 0;
+  if (probe || !strcmp(input,"CAL RAW")) {
     serviceAnalog();
     const auto& scan=analog::latest();
     const auto t=micros();
     const auto sig=scan.adcVolts(analog::Oil,t),exc=scan.adcVolts(analog::Reference,t);
-    if(!isfinite(sig)||!isfinite(exc)||!sharedExcitationHealthy(exc)){
+    if(!isfinite(sig)||!isfinite(exc)||(probe ? !oil::referenceProbe(exc,dmm) : !sharedExcitationHealthy(exc))){
       g_log.println("RAW INVALID");return true;
     }
     g_log.printf("RAW %lu %lu %.7f %.7f\n",
@@ -2043,7 +2047,8 @@ static bool oilCalibrationCommand(const char* input) {
     next.pressurePoints = 0;
     next.ratio0 = 0.1f;
     next.ratio150 = 0.9f;
-    g_log.println(saveOilCalibration(next) ? "ADC point saved; sweep and CAL VERIFY required" : "ADC save FAILED");
+    if (saveOilCalibration(next)) g_log.printf("ADC point saved raw=%.7f\n",raw);
+    else g_log.println("ADC save FAILED");
     return true;
   }
   end = 0;

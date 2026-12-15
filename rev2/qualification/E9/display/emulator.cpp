@@ -37,6 +37,17 @@ int main(){
  };
  get(4); assert(screen.storage==1);
  storage[1]=2;get(5);assert(screen.storage==2);
+ rev1_put_u32(storage+8,3);
+ FrameView beat{0x30,0,0,0,storage,32};
+ screen.frame(beat,6,up);assert(screen.storage==2&&screen.lossWarning);
+ storage[1]=6;screen.frame(beat,7,up);assert(screen.storage==6);
+ storage[1]=3;screen.frame(beat,8,up);assert(screen.storage==3);
+ storage[1]=2;screen.frame(beat,9,up);assert(screen.lossWarning);
+ Dash reconnect=screen;
+ uint8_t hello[16]={};rev1_put_u64(hello,screen.boot);rev1_put_u32(hello+8,REV1_SCHEMA_ID);
+ rev1_put_u16(hello+12,REV1_SCHEMA_REVISION);
+ reconnect.frame({REV1_HELLO,0,0,0,hello,16},3000,up);
+ assert(reconnect.lossWarning && !reconnect.storage);
  screen.policy.psi=20;
  for(int t=10;t<=410;t+=50){
    update(1,4000,t*1000);update(2,68948,t*1000);update(3,8500,t*1000);
@@ -46,7 +57,7 @@ int main(){
  assert(!screen.pressureAlarm(460)&&!screen.valid(2,711));
  down.bytes[4]^=1;assert(!receive(lcd,down,msg)&&lcd.errors());
  state.bootId++;get(1002);assert(!screen.joined&&!screen.valid(2,1002)&&!screen.storage);
- assert(poll(1)); // also check request ID reset
+ assert(!screen.lossWarning && !screen.losses);assert(poll(1)); // also check request ID reset
  Dash fresh;assert(!fresh.frame(msg,1003,up));
  assert(!screen.frame(msg,4000,up));
  puts("PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot");

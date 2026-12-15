@@ -12,7 +12,7 @@ def write(path,rows):
     with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 terms='issuer quote_id quote_date valid_through lifecycle allocated moq loss buy unit_usd lead_days approved_route'.split()
-services=['pcb','smt','manual','fixture_and_test','programming','yield_and_rework','freight_and_duty','tax_and_fees']
+services=['pcb','smt','manual','fixture_amortization','test','calibration','owner_labor','housing_if_included','harness_if_included','programming','yield_and_rework','freight_and_duty','tax_and_fees']
 allowed={'R122','R123','C407'}
 
 def selection(extra):
@@ -78,11 +78,32 @@ def generate():
         print(n,'starts, USD/start: exact subset',exact/n,'four connector candidates',alias/n,
               'subtotal',cost,'remaining at $150',D(96)-cost,'component-only retail at 30% + $5 reserve',round((cost/D('.96')+5)/D('.7'),2))
     write(here/'connector-screen.csv',ledgers)
-    leads=read(here/'leads.csv')
-    for r in history:
-        if r['historical_USD50'] and int(r['historical_stock'])<int(r['historical_buy50']):
-            assert any(a['mpn']==r['MPN'] and int(a['public_quantity'])>=int(r['historical_buy50']) for a in leads)
+    verify_leads(read(here/'leads.csv'))
     assert sum(r['required'] for r in requests(25) if r['refs']!='LOT')==367*25
+
+def verify_leads(leads):
+    parts={r['refs']:r for r in read(board/'assembly/sourcing.csv')}
+    for lead in leads:
+        ref=lead['ref']
+        if lead['exact_or_trial']=='trial':
+            if (ref,lead['mpn']) not in {('R122','RT0805BRD071K33L'),('R123','RT0603BRD0715K8L')}:
+                raise ValueError('unknown alternate')
+            manufacturer='YAGEO'
+        elif lead['exact_or_trial']=='exact':
+            if lead['mpn']!=parts[ref]['MPN']:raise ValueError('MPN mismatch')
+            manufacturer=parts[ref]['manufacturer']
+        else:raise ValueError('unknown evidence type')
+        if lead['listing_manufacturer']!=manufacturer or lead['listing_mpn']!=lead['mpn']:
+            raise ValueError('listing differs from claimed identity')
+        if ref=='R513 R523' and (lead['evidence_url']!='https://www.lcsc.com/product-detail/C4131290.html'
+                or any(lead[k] for k in ('public_quantity','unit','currency','tier'))):
+            raise ValueError('TE identity only, no pricing or allocation')
+    if len(leads)!=len({(x['ref'],x['exact_or_trial']) for x in leads}):
+        raise ValueError('duplicate listing')
+    for r in parts.values():
+        if r['historical_USD50'] and int(r['historical_stock'])<int(r['historical_buy50']):
+            if not any(x['ref']==r['refs'] and x['exact_or_trial']=='exact' for x in leads):
+                raise ValueError('missing shortage disposition')
 if __name__=='__main__':
     if len(sys.argv)==1:generate()
     else:

@@ -8,7 +8,7 @@ Based on the [handoff](../../reviews/B3-E8-next-agent.md), [hardware plan](../..
 |---|---|---|
 | S1 #51 | [BOM](assembly/BOM.csv), [SMT](assembly/SMT.csv), [manual](assembly/manual.csv), [cost](assembly/budget.csv), [ratio](checks/ratio.csv) | Analysis complete. 111 of 156 lines priced historically. Purchasing owns remaining quotes. |
 | S2 #52 | [Unallocated lines](assembly/sourcing.csv), [RFQ and coupon geometries](HARDWARE.md) | Factory first, up to three owner placements including U401. All seven splits checked. Quotes, stock and stack still pending. |
-| S3 #53 | [Station procedure](station/README.md), [simulated run](station/simulated.json), [DC sweep](station/trim.csv) | Software and fixture design tested. 14 adverse cases refused with outputs off. Actual nest, instrument adapter, residuals and installed harness remain with #64. |
+| S3 #53 | [Station procedure](station/README.md), [simulated run](station/simulated.json), [DC sweep](station/trim.csv) | Software and fixture design tested. 21 adverse station cases refused with outputs off. Actual nest, instrument adapter, residuals and installed harness remain with #64. |
 | S4 #54 | [Two C123 edits](delta.json), [CAM](checks/ipc.json) and [review overlay](E9-visual-review.pdf) | Native rebuild matched byte for byte. Both DRC versions pass under the existing project rules. |
 | H1 #55 | [Connectivity](checks/pins.json), [load cases](checks/harness.csv) and [wire drawing](HARDWARE.md) | 41 newly fitted display positions. Actual load, pinout and fault checks with #64. |
 | H2 #56 | [E9 ngspice results](bench/retention/results.csv) | Single removable C407 selected. First crank from empty misses 2 V and is characterized as cold recovery. The 300 s charge and 1800 s outage gives 2.455 V nominal and 0.498 V in aged hot stress. Qualify any retention claim via A02–A03. |
@@ -31,10 +31,14 @@ Record each run with board serial and revision, loom version, both firmware hash
 | Power lab | Repeated ignition ramps, crank and steady threshold dwells. Scope F1, U121, 3V3, TP505, interlock, SD rail, reset, display and reservoir. At most one clean reset per dip, no repeated resets at steady input. Verify actual feedback, transient, ripple and timing margins. Derate and measure enclosure temperature at sustained load and recharge. Require junction estimate ≤125 °C for the approved envelope. |
 | Interface lab | Both USB cable orientations and launch TDR versus approved coupon, host-only power, VBUS removal and backfeed. Scope SCK/MOSI/MISO at receivers under simultaneous SD, CAN, display, BLE and USB. Measure overshoot and settling against device limits. |
 | Vehicle and CAN | Independent analyzer with an acknowledging peer. No CAN1 ACK, active errors or TX during boot, reset, faults, upgrade or normal operation. Verify acquisition ≤2 s with traffic, Gen2 decode, opt-in CAN2 GJP, flex independence, failure isolation, actual phone filtering, loss and reconnect. |
-| Display | Verify received 27848, automatic start, idle/turnaround ≥200 µs at each grant edge, 20 Hz full view, contrast day/night, cable loss, empty socket, reboot, threshold commissioning and independent phone expiry. Check reset with retained MCP GPIO and stalled SPI. Measure fuse, SOA, fault currents and logger immunity on protected loads. |
+| Display | Verify received 28141 BOX, automatic start, idle/turnaround ≥200 µs at each grant edge, 20 Hz full view, contrast day/night, cable loss, empty socket, reboot, threshold commissioning and independent phone expiry. Check reset with retained MCP GPIO and stalled SPI. Measure fuse, SOA, fault currents and logger immunity on protected loads. |
 | Calibration | Follow station procedure through reboot, 15 ft loom, hot drops, concurrent loads and open/short recovery. Check calibrated oil ≤3 s with valid stimulus. Measure physical endpoints, step/ramp delay, multiplexer skew and rejection rates. Check IMU bias, six orientations, installation and antenna lever arm. |
 | Navigation | Capture TP403 and MCU edge against dated RMC, polarity and buffering. Measure retained and discharged startup, no-sky restart, rail leakage and repeated outages. Under good reception target cold fix ≤60 s, retained hot fix ≤5 s when prior data exists. Record actual cadence and time to trustworthy UTC separately. Compare to E8 and independent trajectory reference. |
 | Storage and performance | Target sustained recording and BLE advertising ≤5 s with healthy media. Interrupt expendable cards at mount/write/sync/rollover. Verify discharge, limited retries, new family, full/damaged media, no stale healthy state, interrupted USB and previous-file integrity. Capture SD stalls, FIFO gaps/generations, CAN delay and clock mapping, CPU, memory and queue peaks. Review measured gaps and unknown durations. |
+
+## Review follow-up
+
+[Repair record and power limits](REWORK.md) supersede the single-branch current assumptions above. The older issue table records the original scope. No new physical pass is implied.
 
 ## Reproduction
 
@@ -50,6 +54,13 @@ w=$(mktemp -d)
 sh tools/cam.sh "$w"
 sh tools/models.sh "$w"
 sh tools/power.sh "$w"
+"$PY" tools/dfm.py
+"$CAM" tools/paths.py "$w/geometry.json"
+python3 tools/review_power.py
+python3 tools/refine.py "$w"
+alt=$(mktemp -d)
+bash bench/procurement/alternate.sh "$alt"
+gzip -dc bench/procurement/wide.csv.gz | cmp - "$alt/results/fullEnvelope.csv"
 gzip -dc checks/regulator.csv.gz | cmp - "$w/results/fullE9.csv"
 python3 tools/sourcing.py
 "$K9" sch export pdf -o "$w/schematic.pdf" cad/GR86_Rev1.kicad_sch

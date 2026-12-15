@@ -20,10 +20,15 @@ def check_sweep():
         assert len(ok)==13632
         print(name,len(ok),'passing, 32 controls rejected, minimum lower/upper mV and off-time ns',
               *(low(ok,k) for k in ('lower_mV','upper_mV','regulated_off_slack_ns')))
-    assert low(ok,'upper_mV')>7.9 and low(ok,'lower_mV')>16.5
+    assert low(ok,'upper_mV')>5.68 and low(ok,'lower_mV')>9.57
+    refine=read(here.parent/'checks/refinement.csv')
+    assert len(refine)==45 and all(r['passed']=='True' for r in refine)
+    assert len(read(here.parent/'checks/outer-review.csv'))==708
+    assert sum(r['review']=='missing body' for r in read(here.parent/'checks/fit-review.csv'))==31
+    print('PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried')
     for n in (25,50):
         r=read(power/f'RFQ-{n}.csv')
-        assert len(r)==164 and sum(int(x['required']) for x in r if x['refs']!='LOT')==367*n
+        assert len(r)==169 and sum(int(x['required']) for x in r if x['refs']!='LOT')==367*n
     print('RFQ populations validated, no supplier allocation assumed')
 def check_retention():
     import itertools

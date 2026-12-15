@@ -3,9 +3,9 @@ import re,time
 
 class J201:
     def command(self,text):
-        if not re.fullmatch(r'CAL (SHOW|RAW|ADC (SIG|EXC) [01] [0-5]\.\d{6}|VERIFY (SIG|EXC) 0\.\d{6})',text):
+        if not re.fullmatch(r'CAL (SHOW|RAW|REF [45]\.\d{6}|ADC (SIG|EXC) [01] [0-5]\.\d{6}|VERIFY (SIG|EXC) 0\.\d{6})',text):
             raise ValueError('not a fixture command')
-        if self.port.timeout is None or self.port.timeout>.2 or self.port.write_timeout is None:
+        if self.port.timeout is None or self.port.timeout>.2 or self.port.write_timeout is None or self.port.write_timeout>1:
             raise ValueError('UART must have bounded read and write timeouts')
         self.port.reset_input_buffer()
         data=(text+'\n').encode('ascii')
@@ -25,7 +25,7 @@ class J201:
                     lines.append(line)
                     if len(lines)==len(labels):return '\n'.join(lines)
                 elif lines:raise IOError('inconsistent CAL SHOW')
-            elif text=='CAL RAW' and line.startswith('RAW '):return line
+            elif (text=='CAL RAW' or text.startswith('CAL REF ')) and line.startswith('RAW '):return line
             elif text.startswith('CAL ADC ') and line.startswith('ADC point saved'):return line
             elif text.startswith('CAL VERIFY ') and line=='ADC measured error bound saved':return line
         raise TimeoutError('J201 response lost. Quarantine and inspect saved calibration before retry.')

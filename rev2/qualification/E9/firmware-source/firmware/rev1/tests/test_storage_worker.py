@@ -469,7 +469,11 @@ class StorageWorker(unittest.TestCase):
             path=Path(tmp)/"00001234.GR1"
             result=subprocess.run([sys.executable,str(BASE/"tools/read_session.py"),"--family",str(path)],
                                   capture_output=True,check=True)
-            header,identity,row,continuation=map(json.loads,result.stdout.splitlines())
+            header,identity,row=map(json.loads,result.stdout.splitlines())
+            part=subprocess.run([sys.executable,str(BASE/'tools/read_session.py'),str(path.with_suffix('.001'))],
+                                capture_output=True,check=True)
+            _,continuation=map(json.loads,part.stdout.splitlines())
+            self.assertEqual(continuation['boot'],identity['boot'])
             self.assertEqual(header["board_profile"],7)
             self.assertEqual(identity["boot"],"0000000000abcdef")
             self.assertEqual(continuation["segment"],1)

@@ -36,7 +36,7 @@ B3-E9 omits the header and display supply.|J705 and display supply fitted. Scree
 sheets 16 and 21 for the optional branch.|sheets 16 and 21 for the powered branch.
 B3-E9 fits only R1108 on this sheet. The optional supply crosses the cutoff sheet before returning to U1101.|All parts fitted. The display supply crosses the cutoff sheet before returning to U1101. Fit the 120 Ω link at each cable end.
 Pin 1 carries switched vehicle voltage when the option is populated.|Pin 1 carries switched vehicle voltage. Use the display DC input only.
-Fit R1108 only on this sheet. Leave F1101, U1101, U1102 and J705 empty.|Fit F1101, U1101, U1102, R1111 and J705. Screen SKU 27848 is external.
+Fit R1108 only on this sheet. Leave F1101, U1101, U1102 and J705 empty.|Fit F1101, U1101, U1102, R1111 and J705. Boxed SKU 28141 is external.
 Other exposed pads|Interface checks
 Q1101 pad 3 sees the pull-up at R1129 even when the transistor is absent.|Check Q1101 pad 3 at R1129 during enable and fault injection.
 Behavior with the option fitted|Power sequence

@@ -1,0 +1,6 @@
+REVIEW CHANGE  R1  Merged file fails its own reader  0 
+REVIEW CHANGE  R2  Oil time provenance  signal=1125000 reference=1126000 calculation=1127000 raw_export=1125000 offset_us=0
+REVIEW CHANGE  D1  Logger to dash  flags=0x07 valid=0x17 in=2,-123 accepted=2,-123 | control flags=0x0f valid=0x17 in=2,-123 accepted=2,-123
+Station rejected readback persisted EXC points or bound mismatch
+REVIEW CHANGE  C1  Wrong persistent bounds accepted  requested={'EXC': 0.002701, 'SIG': 0.00294} stored={'EXC': 0.001, 'SIG': 0.001} result=abort
+OBSERVED  C2  Tolerance corner rejected despite span  170/170 baselines at one corner. Example low_V estimated_V raw_span_V guard_ok = 4.95526582 4.93548107 0.107249975 0

@@ -67,7 +67,7 @@
 (text "U1001 GPIO1 drives DISPLAY_EN. R1108 biases this line low." (at 424.18 137.16 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "04096da9-86f2-5094-8eb1-fafadc8f24c4"))
 (text "Q1101 gates the fault path to U601 P6. R1129 provides the pull-up." (at 424.18 141.097 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "37d5acb1-dfd5-5b97-8284-3b4dc086ffdb"))
 (text "B3-E9 population" (at 27.94 119.38 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "625ee0a0-16a7-5f6c-a3e6-ad053998d620"))
-(text "Fit F1101, U1101, U1102, R1111 and J705. Screen SKU 27848 is external." (at 27.94 132.08 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "50b1d1c6-286a-5142-b047-9c2abe49006a"))
+(text "Fit F1101, U1101, U1102, R1111 and J705. Boxed SKU 28141 is external." (at 27.94 132.08 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "50b1d1c6-286a-5142-b047-9c2abe49006a"))
 (text "F1101 pad 1 is upstream of F101. Keep it clear of metal hardware." (at 27.94 136.017 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "d81bb04b-4a35-58f6-a84e-a5e394108bdc"))
 (text "Interface checks" (at 27.94 147.32 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "6ea3a0d2-7ddf-5289-bb0a-58ceca3a3ea8"))
 (text "The +3V3 rail still reaches C1105, C1106 and U1102 pin 8." (at 27.94 160.02 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "3b5fa02a-6066-59e6-88f8-ee7b4e26c958"))

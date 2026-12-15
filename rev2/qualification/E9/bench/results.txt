@@ -1,5 +1,6 @@
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
-wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 16.555037479999868 7.913018290000018 0.00404527458406
+wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 9.57934361999957 5.6855595299998285 0.0049444789428
+PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried
 RFQ populations validated, no supplier allocation assumed
 E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
 E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
@@ -14,7 +15,8 @@ ITP and ATP template contains 16 pending rows
 47 ohm, peak V and 5% settling ns 3.3000045 22.7175
 No evidence means BLOCKED
 PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
-PASS empty and synthetic evidence blocked and all 26 limit breaches rejected
+PASS empty and synthetic evidence blocked and all 35 limit breaches rejected
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
+PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected

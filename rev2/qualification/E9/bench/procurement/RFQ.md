@@ -12,4 +12,6 @@ Provide an orderable six-layer stack ID, drawing and tolerances for 70/35/35/35/
 
 Quote independent 90 Ω differential coupons for In3.Cu 0.15 mm width at 0.38 mm center pitch and B.Cu 0.21 mm at 0.44 mm pitch. Preserve 0.35 mm same-layer pour setback. Return compensated geometry, modeled extremes, reference continuity, TDR method and deliverable. List every proposed CAM change and obtain approval first.
 
-Separately quote availability and continuity for two lots of the standard bare Waveshare SKU 27848, cable, terminals, crimping, mount and test. This is a separately sold accessory. Exclude its cost from the logger totals.
+Separately quote availability and continuity for two lots of the Waveshare SKU 28141 BOX (116.3 × 79 mm), cable, terminals, crimping, mount and test. This is a separately sold accessory. Exclude its cost from the logger totals.
+
+Provide written disposition for [every exterior segment below 0.16 mm](../../checks/outer-review.csv) and spacing at finished copper, with signed exceptions or a reroute requirement. Include the [fitted body list](../../checks/fit-review.csv), lead tolerances, mating and probe access. Confirm exact TE RQ73C2A200KBTD, C4131290, R513 and R523. Quote prototype funding separately from production margin. Include test and calibration labor, owner labor, fixture amortization, fallout and any included logger housing or harness. State exclusions explicitly even on zero-cost lot rows. No powered factory test when R122 or R123 is on the owner traveler.

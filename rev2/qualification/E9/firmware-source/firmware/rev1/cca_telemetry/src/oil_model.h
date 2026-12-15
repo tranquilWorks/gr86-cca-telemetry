@@ -64,6 +64,12 @@ struct Reading {
   float signal = 0, excitation = 0, ratio = NAN, psi = NAN;
   uint8_t flags = 0;
 };
+// Read-only commissioning sample. Never grants runtime validity or enables a load.
+inline bool referenceProbe(float raw, float measured) {
+  return std::isfinite(raw) && std::isfinite(measured) &&
+      measured >= 4.90f && measured <= 5.10f &&
+      std::fabs(raw / kNominalGain - measured) <= .040f;
+}
 inline bool excitationValid(const Calibration& c, float excitation) {
   const float error = verified(c.excitation) ? c.excitation.maxError : 0.1f;
   return excitation - error - kRemoteExcitationDrop >= 4.75f && excitation + error <= 5.25f;

@@ -11,6 +11,11 @@ struct Dash {
   uint32_t lastStorage=0, lapAt=0;
   int32_t lap=0,delta=0;
   uint8_t storage=0;
+  uint32_t losses=0;
+  bool lossWarning=false;
+  bool lapVisible(uint32_t now) const {
+    return known && lap>0 && now-lapAt<1500 && now-lastHello<=1800;
+  }
   // Advisory only, disabled until thresholds have been commissioned.
   struct Policy {int rpm=3000,tempC=75;float psi=0,hysteresis=3;unsigned debounce=350;} policy;
   bool valid(int i,uint32_t now) const {
@@ -34,8 +39,15 @@ struct Dash {
     const auto* b=m.payload;
     if(m.type==REV1_HELLO && !m.flags && m.length==16){
       uint64_t id=rev1_get_u64(b);
+      if(rev1_get_u32(b+8)!=REV1_SCHEMA_ID || rev1_get_u16(b+12)!=REV1_SCHEMA_REVISION){
+        known=false;return false;
+      }
       if(!known || id!=boot || now-lastHello>1800){
-        Policy saved=policy;*this=Dash{};policy=saved;boot=id;
+        auto previous=losses;
+        bool same=id==boot,keep=lossWarning;
+        Policy saved=policy;*this=Dash{};policy=saved;
+        if(same){losses=previous;lossWarning=keep;}
+        boot=id;
       }
       known=rev1_get_u32(b+8)==REV1_SCHEMA_ID && rev1_get_u16(b+12)==REV1_SCHEMA_REVISION;
       lastHello=now;return false;
@@ -50,10 +62,15 @@ struct Dash {
     }
     if(m.type==0x30 && !m.flags && m.length==32 && b[0]==1){
       storage=b[1];lastStorage=now;
+      const auto count=rev1_get_u32(b+8);
+      if(count!=losses)lossWarning=true; // includes counter wrap and missed initial losses
+      losses=count;
     }
     if(m.type==REV1_MONITOR_LAP && !m.flags && m.length==28){
-      lap=0;
-      if((rev1_get_u16(b)&15)==15 && (rev1_get_u16(b+2)&5)==5 && rev1_get_u32(b+24)<1500000){
+      lap=delta=0;
+      // No session-running assertion. Display only fresh, connected Monitor values.
+      constexpr unsigned required=REV1_MONITOR_CONNECTED|REV1_MONITOR_CONFIGURED|REV1_MONITOR_RESPONSIVE;
+      if((rev1_get_u16(b)&required)==required && (rev1_get_u16(b+2)&5)==5 && rev1_get_u32(b+24)<1500000){
         lap=rev1_get_i32(b+4);delta=rev1_get_i32(b+12);lapAt=now-rev1_get_u32(b+24)/1000;
       }
     }

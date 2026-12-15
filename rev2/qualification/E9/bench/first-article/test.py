@@ -38,12 +38,14 @@ with tempfile.TemporaryDirectory() as d:
 m=dict(can_s=1,oil_s=2,sd_s=4,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_ack=0,can1_active_errors=0,
        steady_resets=0,crank_resets=1,hidden_loss=0,stale_healthy=0,junction_upper_C=119,oil_board_min_V=4.91,
        oil_board_max_V=5.09,remote_min_V=4.81,remote_max_V=5.08,harness_drop_mV=91,sensor_load_mA=74,
-       combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_view_Hz=20,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.005)
+       combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_wire_Hz=20,visible_Hz=20,presentation_latency_ms=90,
+       u121_total_peak_A=.92,main_fuse_A=.75,screen_peak_A=.95,u151_efficiency=.83,u1401_efficiency=.81,
+       enclosure_ambient_C=59,thermal_resistance_C_per_W=43,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.005)
 limits(m)
-for key in m:reject(lambda:limits(dict(m,**{key:0 if key=='combined_drain_upper_uA' else 99999})))
+for key in m:reject(lambda:limits(dict(m,**{key:0 if key in ('combined_drain_upper_uA','presentation_latency_ms') else 99999})))
 for key in ('logger_sha','display_sha'):assert key not in m
 print('PASS empty and synthetic evidence blocked and all',len(m),'limit breaches rejected')
-template=dict(kind='physical',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
+template=dict(kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
               media='',environment='',decoder='',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
@@ -58,7 +60,7 @@ for n in (25,50):
     for change in [dict(mpn='wrong'),dict(allocated=0),dict(valid_through='2025-01-01'),dict(loss=1),dict(unit_usd='NaN')]:
         reject(lambda:quote.audit([dict(r[0],**change)]+r[1:],n,t))
     import io,contextlib
-    with contextlib.redirect_stdout(io.StringIO()):assert quote.audit(r,n,t)==367*n+8
+    with contextlib.redirect_stdout(io.StringIO()):assert quote.audit(r,n,t)==367*n+len(quote.services)
 print('PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns')
 
 for bad in [['U401'],['U152'],['C407','C407'],['C407','R122','R123']]:
@@ -90,9 +92,19 @@ with tempfile.TemporaryDirectory() as d:
     result=review()
     assert result['status']=='MANUAL REVIEW REQUIRED' and not result['automatic_release']
     assert result['results']['first_lower_V']==.078
+    run['display_sku']='27848'
+    reject(review)
+    run['display_sku']='28141'
     run['backup_part']='RB1'
     reject(review)
     run['backup_part']=template['backup_part']
     (folder/'leakage').write_text('changed')
     reject(review)
 print('PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence')
+
+leads=quote.read(quote.here/'leads.csv')
+quote.verify_leads(leads)
+for change in [dict(listing_manufacturer='Vishay'),dict(listing_mpn='TNPW0805200KBYEN'),
+               dict(public_quantity='217'),dict(evidence_url='https://example.org/other')]:
+    reject(lambda:quote.verify_leads([dict(a,**change) if a['ref']=='R513 R523' else a for a in leads]))
+print('PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected')

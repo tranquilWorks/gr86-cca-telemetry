@@ -1,0 +1,5 @@
+OBSERVED  R1  Merged file fails its own reader  1 byte 32096: misplaced recording identity; verified prefix 32096 bytes
+OBSERVED  R2  Oil time provenance  signal=1125000 reference=1126000 calculation=1127000 raw_export=1131000 offset_us=6000
+OBSERVED  D1  Logger to dash  flags=0x07 valid=0x17 in=2,-123 accepted=0,0 | control flags=0x0f valid=0x17 in=2,-123 accepted=2,-123
+OBSERVED  C1  Wrong persistent bounds accepted  requested={'SIG': 0.00294, 'EXC': 0.002701} stored={'SIG': 0.001, 'EXC': 0.001} result=electrical sweep only
+OBSERVED  C2  Tolerance corner rejected despite span  170/170 baselines at one corner. Example low_V estimated_V raw_span_V guard_ok = 4.95526582 4.93548107 0.107249975 0

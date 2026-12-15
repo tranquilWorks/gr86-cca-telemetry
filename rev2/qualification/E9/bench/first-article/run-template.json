@@ -1,5 +1,6 @@
 {
   "kind": "physical",
+  "display_sku": "28141",
   "logger_board": "B3-E9",
   "backup_part": "FMR0H104ZF",
   "unit": "",
@@ -12,8 +13,8 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "6272150f3d1e7316fade3f6e6382656099b020daee08d123ee1b2eea54949caf",
-  "display_sha": "5511ad6ce32d3b9dedc233fb1f9b48717f0aea807ff9e11f7675c8261c2cbc58",
+  "logger_sha": "154b15ca47f75bc34117f7d6f4778881542d307cebc872e494a762a925ef920d",
+  "display_sha": "bd05ab7ffa495bb7afa8aaafee29376303511a5c709445d2cd09106ee379e36e",
   "measured_bounds": {
     "can_s": null,
     "oil_s": null,
@@ -37,7 +38,16 @@
     "sensor_load_mA": null,
     "combined_drain_upper_uA": null,
     "rs485_min_guard_us": null,
-    "rs485_view_Hz": null,
+    "rs485_wire_Hz": null,
+    "visible_Hz": null,
+    "presentation_latency_ms": null,
+    "u121_total_peak_A": null,
+    "main_fuse_A": null,
+    "screen_peak_A": null,
+    "u151_efficiency": null,
+    "u1401_efficiency": null,
+    "enclosure_ambient_C": null,
+    "thermal_resistance_C_per_W": null,
     "usb_min_ohm": null,
     "usb_max_ohm": null,
     "ratio_error": null
@@ -92,6 +102,18 @@
       "sha256": ""
     },
     "lcd": {
+      "file": "",
+      "sha256": ""
+    },
+    "display_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "presentation": {
+      "file": "",
+      "sha256": ""
+    },
+    "branch_currents": {
       "file": "",
       "sha256": ""
     },

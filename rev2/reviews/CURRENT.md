@@ -1,6 +1,6 @@
 # GR86 Rev 2 · B3-E9
 
-**B3-E9 is on engineering hold. Do not order.** Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
+**B3-E9 is on engineering hold. Do not order.** See the [review response, power limits and regression evidence](../qualification/E9/REWORK.md). Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
 
 **Independent review of E9 at `454fa06`** — Read the [findings and repair handoff](B3-E9/README.md) and run the [five additional checks](B3-E9/reproduce.py) against the baseline before changing it. Compare [expected results](B3-E9/evidence/probes.txt). The first-article order remains on hold pending the power budget, supplier review and mechanical fit checks.
 

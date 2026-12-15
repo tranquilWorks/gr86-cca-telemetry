@@ -56,7 +56,7 @@ class Review:
         self.counts=defaultdict(int)
         self.out=(root/'channels.csv').open('w',newline='')
         self.w=csv.writer(self.out)
-        self.w.writerow('block boot_us utc_us uncertainty_us stream value unit quality sequence segment'.split())
+        self.w.writerow('block boot_us utc_us uncertainty_us stream value unit quality sequence segment timing_basis signal_us reference_us calculation_us publication_us filter_latency_us'.split())
         self.summary=[]
         self.events=[]
         self.generation=None
@@ -72,7 +72,15 @@ class Review:
             self.braking=False
         def add(name,value,unit,limit=250000,quality='observed'):
             if value is None:quality='invalid'
-            self.w.writerow([b,t,r['utc_us'],r['uncertainty_us'],name,value,unit,quality,r['sequence'],r['segment']])
+            timing=r.get('timing',{})
+            basis={'raw':'signal','filtered':'calculation'}.get(name,'publication')
+            instant=timing.get(basis,{}) if timing else r
+            t=instant.get('boot_us')
+            if t is None:value=None;quality='missing timing'
+            self.w.writerow([b,t,instant.get('utc_us'),instant.get('uncertainty_us'),name,value,unit,
+                quality,r['sequence'],r['segment'],basis,
+                *(timing.get(key,{}).get('boot_us') for key in ('signal','reference','calculation','publication')),
+                r.get('filter_latency_us')])
             key=(name,unit)
             prior=self.last.get(key)
             if value is None or not prior or b!=prior[0] or not 0<t-prior[1]<=limit:
@@ -96,8 +104,10 @@ class Review:
             valid=not r['fault_bits'] and r['psi'] is not None
             add('filtered',r['psi'] if valid else None,'psi',80000,'derived')
             add('raw',r.get('filter',{}).get('raw_psi') if valid else None,'psi',80000,'derived')
-            if valid and self.lateral and 0<=t-self.lateral[1]<=50000 and t-self.lateral[0]>=300000:
-                self.events.append([b,t,'sustained lateral >0.5 g',r['psi'],r['utc_us']])
+            point=r['timing']['calculation']
+            t=point['boot_us']
+            if valid and t is not None and self.lateral and 0<=t-self.lateral[1]<=50000 and t-self.lateral[0]>=300000:
+                self.events.append([b,t,'sustained lateral >0.5 g',r['psi'],point['utc_us']])
         if k=='can1' and not r['extended'] and not r['rtr']:
             d=bytes.fromhex(r['data_hex'])
             ident=int(r['can_id'],16)

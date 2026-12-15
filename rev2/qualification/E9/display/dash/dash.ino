@@ -49,10 +49,11 @@ void view(uint32_t t){
  const char* states[]={"UNKNOWN","STARTING","RECORDING","RECOVERY","DEGRADED","NO CARD","FULL","WRITE FAIL"};
  auto s=(dash.known && dash.storage<8&&t-dash.lastStorage<2000 && t-dash.lastHello<=1800)?dash.storage:0;
  draw(30,373,4,states[s],s==2?teal:amber);
- if(dash.known && dash.lap && t-dash.lapAt<1500 && t-dash.lastHello<=1800){
+ if(dash.lapVisible(t)){
   snprintf(txt,sizeof txt,"LAP %ld   %+.3f",long(dash.lap),dash.delta*.001);draw(330,373,4,txt,white);
  }
  draw(30,440,3,dash.policy.psi>0?"ADVISORY ENABLED":"ADVISORY OFF",teal);
+ if(dash.lossWarning)draw(480,440,3,"DATA LOSS",amber);
  esp_lcd_panel_draw_bitmap(panel,0,0,800,480,pixels);
 }
 void setup(){
@@ -75,7 +76,13 @@ void setup(){
  if(!pixels || esp_lcd_new_rgb_panel(&cfg,&panel)!=ESP_OK || esp_lcd_panel_reset(panel)!=ESP_OK ||
     esp_lcd_panel_init(panel)!=ESP_OK) return;
  frames=xQueueCreate(1,sizeof(Dash));if(!frames)return;
- xTaskCreatePinnedToCore([](void*){for(;;){view(millis());vTaskDelay(pdMS_TO_TICKS(100));}},"gauges",6144,nullptr,1,nullptr,0);
+ xTaskCreatePinnedToCore([](void*){TickType_t wake=xTaskGetTickCount();
+   for(;;){
+     view(millis());
+     const auto period=pdMS_TO_TICKS(50);
+     if(xTaskGetTickCount()-wake>=period)wake=xTaskGetTickCount();
+     vTaskDelayUntil(&wake,period);
+   }},"gauges",6144,nullptr,1,nullptr,0);
 }
 void loop(){
  static uint32_t previous=micros();

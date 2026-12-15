@@ -72,12 +72,6 @@ class Clock:
                 return None,None,'holdover unqualified'
         return None,None,'unknown'
 
-class Counter:
-    def __init__(self):
-        self.n=0
-    def write(self,b):
-        self.n+=len(b)
-
 def sha(path):
     h=hashlib.sha256()
     with path.open('rb') as f:
@@ -86,7 +80,7 @@ def sha(path):
     return h.hexdigest()
 
 def decode(parts,root,phase,alignment,windows):
-    state=gr.FamilyState()
+    state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
     report=dict(decoder='E9.1',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
@@ -99,7 +93,6 @@ def decode(parts,root,phase,alignment,windows):
             p=parts[i][0]
             record=dict(name=p.name,sha256=sha(p),size=p.stat().st_size)
             report['segments'].append(record)
-            counter=Counter()
             errors=io.StringIO()
             class Sink:
                 last=0
@@ -119,10 +112,10 @@ def decode(parts,root,phase,alignment,windows):
                         clocks[block].add(r)
                         raw.write(json.dumps(dict(r,segment=i,block=block,source=p.name))+'\n')
             with p.open('rb') as f,contextlib.redirect_stderr(errors):
-                try:bad=gr.read(f,counter,Sink(),family=state)
+                try:bad=gr.read(f,None,Sink(),family=state)
                 except ValueError as e:
                     print(str(e),file=errors);bad=True
-            record.update(valid_bytes=counter.n+(32 if i and counter.n else 0),
+            record.update(valid_bytes=state.verified_bytes,
                           diagnostics=errors.getvalue().splitlines())
             record['tail_bytes']=record['size']-record['valid_bytes']
             if bad:
@@ -131,7 +124,15 @@ def decode(parts,root,phase,alignment,windows):
     report['unjoined']=[p.name for files in parts.values() for p in files
                         if p.name not in {x['name'] for x in report['segments']}]
     if 'identity' not in report:report['review']='unit and boot unknown, never join by filename alone'
-    for c in clocks.values():c.finish()
+    last_pair=None
+    for c in clocks.values():
+        c.finish()
+        for interval in c.intervals:
+            if not interval['qualified']:continue
+            pair=interval['start_us'],interval['proposed_utc_us']
+            if last_pair and (pair[0]<=last_pair[0] or pair[1]<=last_pair[1]):
+                report['clock_reversal']=True
+            last_pair=pair
     dump(root/'anchors.json',{b:c.intervals for b,c in clocks.items()})
     if alignment and (not alignment.get('version') or not alignment.get('unit') or
                       alignment.get('unit')!=report.get('identity',{}).get('unit')):
@@ -146,6 +147,19 @@ def decode(parts,root,phase,alignment,windows):
             last=r['block']
             utc,error,q=clocks[last].map(r['mono_us'])
             r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
+            if r['kind']=='oil':
+                inputs=r.get('inputs',{})
+                times=dict(signal=inputs.get('signal_us'),reference=inputs.get('reference_us'),
+                           calculation=r.get('filter',{}).get('mono_us'),publication=r['mono_us'])
+                r['timing']={}
+                for key,stamp in times.items():
+                    u,e,quality=clocks[last].map(stamp) if stamp is not None else (None,None,'missing')
+                    r['timing'][key]=dict(boot_us=stamp,utc_us=u,uncertainty_us=e,time_quality=quality)
+                r['filter_latency_us']=None  # response is frequency dependent
+            if utc is not None:
+                entry=dict(utc_us=utc,uncertainty_us=error,block=last,boot_us=r['mono_us'])
+                if utc<=report.setdefault('first_verified',entry)['utc_us']: report['first_verified']=entry
+                if utc>=report.setdefault('last_verified',entry)['utc_us']: report['last_verified']=entry
             review.observe(r)
             print(json.dumps(r,separators=(',',':')),file=rows)
         for gap in report['gaps']:
@@ -171,6 +185,14 @@ def run(files,out,phase=None,alignment=None,windows=()):
         results.append(dict(folder=folder.name,identity=report.get('identity'),review=bool(report.get('review') or report['gaps']),
                             gap_to_other_sessions_us=None))
     dump(out/'index.json',results)
+    entries=[]
+    for session in results:
+        identity=session.get('identity')
+        if identity:
+            report=json.loads((out/session['folder']/'manifest.json').read_text())
+            entries.append(dict(trip='',folder=session['folder'],boot=identity['boot'],
+                                sha256=[x['sha256'] for x in report['segments']]))
+    dump(out/'trip-template.json',dict(trip='',unit='',sessions=entries))
     return results
 
 if __name__=='__main__':
@@ -180,8 +202,12 @@ if __name__=='__main__':
     p.add_argument('--verified-edge-bound-us',type=int)
     p.add_argument('--alignment',type=Path)
     p.add_argument('--windows',type=Path)
+    p.add_argument('--trip',type=Path)
     a=p.parse_args()
     if a.verified_edge_bound_us is not None and a.verified_edge_bound_us<=0:p.error('positive bound required')
     load=lambda path:json.loads(path.read_text()) if path else None
     result=run(a.input.rglob('*.*'),a.out,a.verified_edge_bound_us,load(a.alignment),load(a.windows) or [])
+    if a.trip:
+        from trip import coverage
+        coverage(a.out,load(a.trip))
     sys.exit(int(any(v['review'] for v in result)))

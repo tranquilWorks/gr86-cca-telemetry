@@ -46,15 +46,20 @@ def limits(m):
     for k,lo,hi in [('crank_resets',0,1),('junction_upper_C',-40,125),('oil_board_min_V',4.90,5.10),
                     ('oil_board_max_V',4.90,5.10),('remote_min_V',4.75,5.25),('remote_max_V',4.75,5.25),
                     ('harness_drop_mV',0,95),('sensor_load_mA',0,75),
-                    ('rs485_min_guard_us',200,12000),('rs485_view_Hz',20,1000),('usb_min_ohm',81,99),
+                    ('rs485_min_guard_us',200,12000),('rs485_wire_Hz',20,1000),('visible_Hz',20,1000),
+                    ('u121_total_peak_A',.001,.93),('main_fuse_A',.001,.8),('screen_peak_A',.001,1),
+                    ('u151_efficiency',.8,1),('u1401_efficiency',.8,1),('enclosure_ambient_C',-40,60),
+                    ('thermal_resistance_C_per_W',.01,43.4),('usb_min_ohm',81,99),
                     ('usb_max_ohm',81,99),('ratio_error',0,.006)]:
         finite(m[k]);check(lo<=m[k]<=hi,k)
     for stem,unit in [('oil_board','V'),('remote','V'),('usb','ohm')]:
         check(m[f'{stem}_min_{unit}']<=m[f'{stem}_max_{unit}'],'inverted extrema')
+    finite(m['presentation_latency_ms'])
+    check(m['presentation_latency_ms']>0,'presentation_latency_ms')
     finite(m['combined_drain_upper_uA'])
     check(m['combined_drain_upper_uA']>0 and m['sensor_load_mA']>0,'missing load')
     check(type(m['crank_resets']) is int,'crank reset count')
-required='first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd loom pressure imu pps reference camera assembly reviewer'.split()
+required='first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire presentation branch_currents loom pressure imu pps reference camera assembly reviewer'.split()
 def inspect(folder):
     f=folder/'run.json'
     report={'automatic_release':False,'source':'operator input required','results':{}}
@@ -63,6 +68,7 @@ def inspect(folder):
     check(meta.get('kind')=='physical','synthetic input')
     for key in ('unit','harness','operator','calibration_crc','media','environment','logger_board','backup_part','decoder','instrument_record'):
         check(isinstance(meta.get(key),str) and meta[key].strip() and not meta[key].startswith('<'),key+' missing')
+    check(meta['display_sku']=='28141','wrong display SKU')
     check(meta['logger_board']=='B3-E9' and meta['backup_part']=='FMR0H104ZF','wrong board or backup part')
     for key,file in [('logger_sha','cca_telemetry.ino.bin'),('display_sha','dash.ino.bin')]:
         check(meta[key]==digest(root/'checks/images'/file),'wrong image '+key)

@@ -1,5 +1,5 @@
 """E9 guarded ADC calibration. Requires a commissioned fixture adapter for physical use."""
-import argparse,datetime as dt,hashlib,importlib,json,math,re,sys
+import time,argparse,datetime as dt,hashlib,importlib,json,math,re,sys
 from pathlib import Path
 from trim import choose,predict
 
@@ -28,15 +28,23 @@ class Simulation:
         self.raw={'SIG':{},'EXC':{}}
         self.bounds={}
         self.t=0
+        self.revision=0
+        self.powered=False
         self.off()
 
     def off(self):
+        self.powered=False
+        self.disable_stimulus()
+    def disable_stimulus(self):
         self.safe=True
         self.signal=0
         self.exc=self.base
-    def is_off(self):return self.safe
+    def stimulus_off(self):return self.safe
+    def is_off(self):return self.safe and not self.powered
+    def guarded(self):return self.powered and self.fault!='guard'
+    def power_on(self):self.powered=True
     def metadata(self):
-        return dict(unit=self.device,profile=7,firmware_sha256=IMAGE,high_z=self.fault!='50ohm',
+        return dict(ports_unloaded=self.fault!='loaded',hardware_trip=True,watchdog_ms=500,unit=self.device,profile=7,firmware_sha256=IMAGE,high_z=self.fault!='50ohm',
                     current_limit_mA=1,range_V=6,uncertainty_V=.0006,interlock=self.fault!='interlock',
                     instruments={k:dict(serial='SIM-'+k,cal='2026-10-01',due='2026-11-01' if self.fault=='expired' else '2027-10-01')
                                  for k in ['DMM','DAC','relay','supply']})
@@ -55,16 +63,17 @@ class Simulation:
     def reboot(self):
         if self.fault=='retention':self.bounds={}
     def command(self,s):
+        require(self.powered,'DUT power absent')
         words=s.split()
         if s=='CAL SHOW':
             ready=len(self.bounds)==2
-            result=f'Device base MAC: {self.device}\nRev1 oil model v5: ready={"yes" if ready else "no"} r0=0.1000000 r150=0.9000000 sensor_points=0\n'
+            result=f'Device base MAC: {self.device}\nOil calibration device binding: matches\nRev1 oil model v5: ready={"yes" if ready else "no"} r0=0.1000000 r150=0.9000000 sensor_points=0 revision={self.revision} crc={self.revision:08X}\n'
             for k in self.raw:
                 if len(self.raw[k])==2:
                     a,b=self.raw[k].values()
                     result+=f'  {k} points=3 ADC {a[0]:.6f}/{b[0]:.6f}V -> connector {a[1]:.6f}/{b[1]:.6f}V E={self.bounds.get(k,-1):.6f}V verified={"yes" if k in self.bounds else "no"}\n'
             return result
-        if s=='CAL RAW':
+        if s=='CAL RAW' or s.startswith('CAL REF '):
             if self.fault!='stale':self.t+=20000
             if self.fault=='invalid':return 'RAW INVALID'
             err=.018 if self.fault=='residual' and self.signal==1.4 else .0001*math.sin(self.t)
@@ -75,18 +84,26 @@ class Simulation:
         if self.fault=='save':return 'ADC save FAILED'
         k=words[2]
         if words[1]=='ADC':
-            self.raw[k][int(words[3])]=(GAIN*float(words[4]),float(words[4]))
+            self.revision+=1
+            raw=GAIN*(self.signal if k=='SIG' else self.exc)
+            self.raw[k][int(words[3])]=(raw,float(words[4]))
             self.bounds.pop(k,None)
-            return 'ADC point saved'
+            return f'ADC point saved raw={raw:.7f}'
         if words[1]=='VERIFY':
+            self.revision+=1
             self.bounds[k]=float(words[3])
             return 'ADC measured error bound saved'
         raise ValueError(s)
 
 def run(dut,fixture,report,connected=False):
     report.update(version=1,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
+    deadline=time.monotonic()+180
+    def guard():
+        require(time.monotonic()<deadline and fixture.guarded(),'fixture timeout or trip')
     def cmd(s):
+        guard()
         answer=fixture.command(s)
+        guard()
         report['commands'].append([s,answer])
         return answer
     try:
@@ -97,14 +114,19 @@ def run(dut,fixture,report,connected=False):
         require(meta['unit']==dut and meta['profile']==7 and meta['firmware_sha256']==IMAGE,'identity')
         require(meta['interlock'] and meta['high_z'] and 0<meta['current_limit_mA']<=2 and
                 5.25<=meta['range_V']<=10 and 0<meta['uncertainty_V']<=.003,'fixture limits')
+        require(meta.get('ports_unloaded') is True and meta.get('hardware_trip') is True and
+                0<meta.get('watchdog_ms',0)<=1000,'unloaded ports, hardware cutoff and watchdog required')
         today=dt.date(2026,12,14) if fixture.simulated else dt.date.today()
         for k in ['DAC','DMM','relay','supply']:
             m=meta['instruments'][k]
             require(m['serial'] and dt.date.fromisoformat(m['cal'])<=today<dt.date.fromisoformat(m['due']),'instrument date')
         def show():
             answer=cmd('CAL SHOW')
-            require('Device base MAC: '+dut in answer and 'oil model v5:' in answer,'wrong device or model')
+            require(answer.splitlines()[0]=='Device base MAC: '+dut and
+                    answer.count('Rev1 oil model v5:')==1,'wrong device or model')
             return answer
+        fixture.power_on()
+        guard()
         base=fixture.baseline()
         require(4.92<=base<=5.089,'untrimmed DC voltage outside planned range')
         report['baseline_V']=base
@@ -112,15 +134,23 @@ def run(dut,fixture,report,connected=False):
         fixture.configure(report['passive_shunts'])
         initial=show()
         require('sensor_points=0' in initial,'archive measured pressure endpoints before ADC refit')
+        def revision(text):
+            m=re.search(r' sensor_points=0 revision=(\d+) crc=([0-9A-F]{8})$',text,re.M)
+            require(m,'model revision or CRC')
+            return int(m[1]),m[2]
+        start,_=revision(initial)
         last=None
         def read(k,setting):
             nonlocal last
+            guard()
             fixture.set(setting if k=='SIG' else 2.5,setting if k=='EXC' else 'normal')
             values=[]
             for _ in range(3):
                 sig,exc,amps,stable=fixture.observe()
-                require(stable and .3<=sig<=4.7 and 4.90<=exc<=5.10 and 0<=amps<=.075,'DMM or interlock')
-                answer=cmd('CAL RAW').strip()
+                uncertainty=meta['uncertainty_V']
+                require(stable and .3<=sig<=4.7 and 4.90+uncertainty<=exc<=5.10-uncertainty and 0<=amps<=.075,'DMM or interlock')
+                # Single-use metered reference sample, never enables runtime validity.
+                answer=cmd(f'CAL REF {exc:.6f}' if k=='EXC' and not verified else 'CAL RAW').strip()
                 match=re.fullmatch(r'RAW (\d+) (\d+) ([0-9.]+) ([0-9.]+)',answer)
                 require(match,'invalid ADC')
                 t=int(match[1]),int(match[2])
@@ -134,23 +164,35 @@ def run(dut,fixture,report,connected=False):
             require(max(x[1] for x in values)-min(x[1] for x in values)<=.001,'unstable meter')
             return values
         fits={}
-        for k,points in LEVELS.items():
+        levels={'EXC':LEVELS['EXC'],'SIG':LEVELS['SIG']}
+        verified=False
+        def fit(k,text):
+            rows=re.findall(r'^  '+k+r' points=3 ADC ([.0-9]+)/([.0-9]+)V -> connector ([.0-9]+)/([.0-9]+)V E=([-0-9.]+)V verified=(yes|no)$',text,re.M)
+            require(len(rows)==1,'unique fit row')
+            return tuple(map(float,rows[0][:5])),rows[0][5]
+        for k,points in levels.items():
             for setting in points[::4]:
                 values=read(k,setting)
                 if setting==points[0]:low=values[-1]
                 else:require(values[-1][0]-low[0]>=.1,'insufficient raw span')
-        for k,points in LEVELS.items():
+        for k,points in levels.items():
+            raw_points=[]
+            known_points=[]
             for i,setting in enumerate(points[::4]):
-                _,known=read(k,setting)[-1]
-                require('ADC point saved' in cmd(f'CAL ADC {k} {i} {known:.6f}'),'save failed')
-            m=re.search(k+r' points=3 ADC ([.0-9]+)/([.0-9]+)V -> connector ([.0-9]+)/([.0-9]+)V',show())
-            require(m,'fit readback')
-            a,b,c,d=map(float,m.groups())
+                raw,known=read(k,setting)[-1]
+                ack=re.fullmatch(r'ADC point saved raw=([.0-9]+)',cmd(f'CAL ADC {k} {i} {known:.6f}').strip())
+                require(ack and abs(float(ack[1])-raw)<=.001,'saved sample mismatch')
+                raw_points.append(float(ack[1]))
+                known_points.append(round(known,6))
+            stored,status=fit(k,show())
+            require(status=='no' and all(abs(a-b)<=.000001 for a,b in zip(stored,raw_points+known_points)),
+                    'fit differs from sampled or requested points')
+            a,b,c,d=stored[:4]
             require(b-a>=.100002 and d>c,'readback span')
             fits[k]=a,b,c,d
         def sweep():
             result={}
-            for k,points in LEVELS.items():
+            for k,points in levels.items():
                 a,b,c,d=fits[k]
                 worst=0
                 for setting in points+points[::-1]:
@@ -168,13 +210,25 @@ def run(dut,fixture,report,connected=False):
         report.update(fits=fits,bounds=bounds,ratio=ratio)
         for k,v in bounds.items():
             require('ADC measured error bound saved' in cmd(f'CAL VERIFY {k} {v:.6f}'),'verify failed')
-        fixture.off()
-        require(fixture.is_off(),'output stuck on')
-        before=show()
+        def confirm():
+            data=show()
+            rev,crc=revision(data)
+            require(rev==(start+6)&0xffffffff and 'Oil calibration device binding: matches' in data.splitlines() and
+                    'Rev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 ' in data,
+                    'stale revision, model, or binding')
+            for k in levels:
+                values,status=fit(k,data)
+                require(status=='yes' and all(abs(a-b)<.00000051 for a,b in zip(values,(*fits[k],bounds[k]))),
+                        'persisted '+k+' points or bound mismatch')
+            return rev,crc
+        fixture.disable_stimulus()
+        require(fixture.stimulus_off(),'stimulus stuck on')
+        before=confirm()
         fixture.reboot()
         last=None
-        after=show()
-        require(before==after and 'ready=yes' in after and after.count('verified=yes')==2,'retention')
+        require(fixture.stimulus_off() and confirm()==before,'reboot retention')
+        report.update(revision=before[0],crc=before[1])
+        verified=True
         report['retest']=sweep()
         require(all(report['retest'][k]<=v for k,v in bounds.items()),'reboot drift')
         report['verdict']='electrical sweep only'

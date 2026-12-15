@@ -31,6 +31,7 @@ bool load(Calibration& c) {
 }
 bool save(Calibration& active, Calibration candidate) {
   candidate.version = kVersion;
+  candidate.reserved = active.reserved + 1u; // persistent write revision, covered by CRC
   candidate.deviceId = ESP.getEfuseMac();
   if (!candidate.deviceId) return false;
   candidate.crc = checksum(candidate);
