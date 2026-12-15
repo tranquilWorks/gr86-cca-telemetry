@@ -1,0 +1,28 @@
+# First-article evidence • #64
+
+**Blocked.** No physical E9 unit, assigned instruments, vehicle or independent analyzer traces were available. The older ASC-R2B first-article material does not identify E9. This check verifies data completeness and numeric limits only. A successful run always requires human review.
+
+Use the [test matrix](../../VERIFICATION.md) and [station procedure](../../station/README.md). Begin on isolated supplies with known loads. Verify startup, both display fault channels, SD recovery, passive CAN1, calibration and branch currents before connecting a vehicle. The retention experiment and E9 baseline are separate devices. Neither is approved for driving.
+
+## Thermal and signal integrity priorities
+
+[Existing thermal model](../../checks/heat.csv) at 8 V local, 85 °C ambient, 43.4 °C/W, 0.2 W other loss, 0.65 A ripple and 1.2/0.6 Ω switches gives 140.85 °C at 0.99 A. At this point the modeled limit for 125 °C is 0.804 A. At 70 °C/W it falls to 0.565 A. These are screening limits. Start at low current, measure ambient, case, board and electrical losses, derive a defensible junction upper bound with uncertainty and stop before exceeding 125 °C. Verify the actual package and enclosure thermal paths. Include display heat, GNSS recharge and all active consumers. Exclude unsupported steady loads from the qualified range.
+
+[576 ngspice trials](damping.csv) reproduce all 144 issued SCK trials and vary added source resistance. Using the same lossless coupled-line assumptions, 15–60 Ω drivers, 1/3/6 ns transitions and 5/15/50 pF loads gives these worst values.
+
+| Added series resistance | Peak | Victim peak | 5% settling |
+|---|---:|---:|---:|
+| 0 Ω | 4.860 V | 33.70 mV | 13.92 ns |
+| 22 Ω | 3.612 V | 17.84 mV | 18.05 ns |
+| 33 Ω | 3.3001 V | 15.47 mV | 20.11 ns |
+| 47 Ω | 3.3001 V | 13.72 mV | 22.72 ns |
+
+Trial **33 Ω at the source** first if measurements confirm overshoot. E9 has no dedicated series footprint here. A future controlled ECO would place SCK and MOSI damping beside U201 and MISO damping beside the MCP2518FD. The 4 MHz half-period is 125 ns, but the 20.11 ns result excludes receiver setup, skew, simultaneous switching, clamp currents and real driver models. Measure all three at their receivers during concurrent traffic. Preserve the unmodified control. Reproduce with NGSPICE pointing to ngspice 39.3 and CAM to the Python/NumPy environment, then run "$CAM" damp.py. No change to E9 copper or USB geometry is implied.
+
+## Import and controls
+
+Copy [run-template.json](run-template.json) into a new per-unit evidence directory as run.json. Keep every raw file under that directory and assign its relative path and SHA-256. Preserve instrument IDs, calibration dates, test operator, load/environment, pressure CRC, harness revision, decoder and image identity. Record separate original files for power, timing, CAN, USB, phone, screen, harness, pressure, IMU, GNSS, assembly and sign-off. Use conservative measured bounds inclusive of uncertainty in measured_bounds. Record zero only for genuinely observed zero counts. The analysis requires physical evidence for E9 plus the RB1 experiment. Never fill a missing reading with a nominal value.
+
+The first and retained files use CSV columns start_s,end_s,vin_min_V,vin_max_V,backup_min_V,backup_max_V. Also attach the original high-bandwidth captures in scope_power. Use extrema over contiguous acquisition windows, never subsample the waveform. Align zero to loss of the input and split that transition. Start at −2 or −600 s and end at 10 or 1800 s respectively. Resolve startup to demonstrate initial discharge. Intervals must be ≤10 ms for first crank and the second on either side of loss, otherwise ≤1 s. Account for worst instrument error in uncertainty_V. The gate checks stable input during charging, input collapse and the entire off interval. Review turnoff slew, gate hysteresis, STORE preconditioning and instrument loading manually. Other captures, including SPI margins, calibration, actual CAN mode, probe placement and reviewer identity, require substantive external review.
+
+Run python3 inspect_run.py PATH_TO_UNIT. Missing files, invalid data or missed limits return a nonzero status. A complete numeric check returns MANUAL REVIEW REQUIRED. Run python3 test.py to replay synthetic fault cases. Synthetic test data never enters the measured record. A matching hash binds a file to the manifest but cannot vouch for the measurement.

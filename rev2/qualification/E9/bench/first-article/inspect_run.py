@@ -1,0 +1,83 @@
+"""Read-only review of measured evidence. This tool never authorizes release."""
+import csv,datetime,hashlib,json,math,re,sys
+from pathlib import Path
+root=Path(__file__).resolve().parents[2]
+def check(ok,msg):
+    if not ok:raise ValueError(msg)
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for chunk in iter(lambda:f.read(1<<20),b''):h.update(chunk)
+    return h.hexdigest()
+def finite(*xs):
+    check(all(type(x) in (float,int) and math.isfinite(x) for x in xs),'invalid numeric data')
+def retention(rows,mode,err):
+    finite(err)
+    check(0<err<.1,'missing uncertainty or range')
+    charge,duration=(2,10) if mode=='first' else (600,1800)
+    cursor=-charge
+    worst=10
+    count=0
+    for r in rows:
+        a,b,vmin,vmax,bmin,bmax=map(float,(r[k] for k in ('start_s','end_s','vin_min_V','vin_max_V','backup_min_V','backup_max_V')))
+        finite(a,b,vmin,vmax,bmin,bmax)
+        check(abs(cursor-a)<1e-6 and b>a and b-a<=(.010001 if mode=='first' or abs(a)<1 else 1.000001),'trace gap or excessive interval')
+        check(-.1<=vmin<=vmax<=3.6-err and -.1<=bmin<=bmax<=4.3-err,'voltage extrema')
+        if a==-charge:check(bmin+err<=.10 and bmax+err<.5,'not discharged at start')
+        if a>=0:
+            check(vmax+err<=.1,'input still present')
+            worst=min(worst,bmin-err)
+        else:
+            check(b<=0 and vmin-err>=3.15 and vmax+err<=3.465,'charge voltage or unsplit transition')
+        count+=1
+        cursor=b
+    check(abs(duration-cursor)<1e-6 and count>0,'incomplete interval')
+    check(worst>=2,f'below 2 V at {worst:.5f} V with uncertainty')
+    return round(worst,6)
+def limits(m):
+    for k,lim in [('can_s',2),('oil_s',3),('sd_s',5),('ble_s',5),('cold_fix_s',60),('hot_fix_s',5)]:
+        v=m[k];finite(v);check(0<v<=lim,k)
+    for k in ('can1_tx','can1_ack','can1_active_errors','steady_resets','hidden_loss','stale_healthy'):
+        check(type(m[k]) is int and m[k]==0,k)
+    for k,lo,hi in [('crank_resets',0,1),('junction_upper_C',-40,125),('oil_board_min_V',4.90,5.10),
+                    ('oil_board_max_V',4.90,5.10),('remote_min_V',4.75,5.25),('remote_max_V',4.75,5.25),
+                    ('harness_drop_mV',0,95),('sensor_load_mA',0,75),('combined_drain_upper_uA',0,75),
+                    ('rs485_min_guard_us',200,12000),('rs485_view_Hz',20,1000),('usb_min_ohm',81,99),
+                    ('usb_max_ohm',81,99),('ratio_error',0,.006)]:
+        finite(m[k]);check(lo<=m[k]<=hi,k)
+    for stem,unit in [('oil_board','V'),('remote','V'),('usb','ohm')]:
+        check(m[f'{stem}_min_{unit}']<=m[f'{stem}_max_{unit}'],'inverted extrema')
+    check(m['combined_drain_upper_uA']>0 and m['sensor_load_mA']>0,'missing load')
+    check(type(m['crank_resets']) is int,'crank reset count')
+required='first retained canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd loom pressure imu pps reference camera assembly reviewer'.split()
+def inspect(folder):
+    f=folder/'run.json'
+    report={'automatic_release':False,'source':'operator input required','results':{}}
+    if not f.is_file():return dict(report,status='BLOCKED',reason='no per-unit run.json')
+    meta=json.loads(f.read_text())
+    check(meta.get('kind')=='physical','synthetic input')
+    for key in ('unit','harness','operator','calibration_crc','media','environment','logger_board','fixture','decoder','instrument_record'):
+        check(isinstance(meta.get(key),str) and meta[key].strip() and not meta[key].startswith('<'),key+' missing')
+    check(meta['logger_board']=='B3-E9' and meta['fixture']=='RB1','wrong board or fixture')
+    for key,file in [('logger_sha','cca_telemetry.ino.bin'),('display_sha','dash.ino.bin')]:
+        check(meta[key]==digest(root/'checks/images'/file),'wrong image '+key)
+    date=datetime.date.fromisoformat(meta['utc_date'])
+    check(date<=datetime.datetime.now(datetime.timezone.utc).date(),'future date')
+    paths={}
+    for k in required:
+        d=meta['artifacts'][k]
+        p=(folder/d['file']).resolve()
+        check(p.is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size>0 and digest(p)==d['sha256'],k+' raw artifact')
+        check(p not in paths.values(),'duplicate evidence file')
+        paths[k]=p
+    for key in ('first','retained'):
+        with paths[key].open() as f:
+            report['results'][key+'_lower_V']=retention(csv.DictReader(f),key,meta['uncertainty_V'])
+    limits(meta['measured_bounds'])
+    return dict(report,status='MANUAL REVIEW REQUIRED',unit=meta['unit'])
+if __name__=='__main__':
+    try:report=inspect(Path(sys.argv[1]))
+    except (OSError,ValueError,TypeError,KeyError,csv.Error) as e:
+        report=dict(status='REJECT',reason=str(e),automatic_release=False)
+    print(json.dumps(report,indent=2))
+    sys.exit(0 if report['status']=='MANUAL REVIEW REQUIRED' else 1)

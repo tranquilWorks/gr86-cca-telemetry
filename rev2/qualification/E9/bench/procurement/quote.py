@@ -1,0 +1,84 @@
+"""Generate quote workbooks as CSV, audit returned terms and cost per start. No supplier API."""
+from pathlib import Path
+import sys,csv,datetime as dt,hashlib
+from decimal import Decimal as D
+here=Path(__file__).resolve().parent
+board=here.parents[1]
+sys.path.insert(0,str(board.parent))
+from procurement import estimate,catalog,prior
+def read(path):
+    with path.open() as f:return list(csv.DictReader(f))
+def write(path,rows):
+    with path.open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+terms='issuer quote_id quote_date valid_through lifecycle allocated moq loss buy unit_usd lead_days approved_route'.split()
+services=['pcb','smt','manual','fixture_and_test','programming','yield_and_rework','freight_and_duty','tax_and_fees']
+def requests(n):
+    result=[]
+    for r in read(board/'assembly/sourcing.csv'):
+        result.append(dict(starts=n,refs=r['refs'],manufacturer=r['manufacturer'],mpn=r['MPN'],lcsc=r['code'],
+                           required=int(r['net'+str(n)]),route=r['route'],**dict.fromkeys(terms,'')))
+    for service in services:
+        result.append(dict(starts=n,refs='LOT',manufacturer='',mpn=service,lcsc='',required=1,
+                           route='lot total',**dict.fromkeys(terms,'')))
+    return result
+
+def audit(rows,n,today):
+    req=requests(n)
+    if len(req)!=len(rows):raise ValueError('incomplete or extra rows')
+    errors=[]
+    total=D(0)
+    for i,(r,a) in enumerate(zip(req,rows)):
+        if any(str(r[k])!=str(a[k]) for k in r if k not in terms):
+            raise ValueError('changed identity or quantity on row '+str(i+2))
+        try:
+            cost=D(a['unit_usd'])
+            loss,buy,moq,allocated,days=[int(a[k]) for k in ['loss','buy','moq','allocated','lead_days']]
+            if (not all(str(a[k]).strip() for k in terms) or not cost.is_finite() or cost<0 or
+                not dt.date.fromisoformat(a['quote_date'])<=today<=dt.date.fromisoformat(a['valid_through']) or
+                min(loss,days)<0 or moq<1 or buy<max(moq,r['required']+loss) or allocated<buy or
+                (r['refs']!='LOT' and (a['lifecycle']!='active' or cost==0)) or
+                (r['refs']=='LOT' and (buy!=1 or loss!=0))):
+                raise ValueError('invalid terms')
+            total+=cost*buy
+        except (ArithmeticError,TypeError,ValueError,KeyError):errors.append(r['mpn'])
+    if errors:raise ValueError(f'{len(errors)} rows unresolved, first {errors[:6]}')
+    print('Validated fields only. Independently review supplier documents, process and allocations.')
+    print('USD cash',total,'per start',total/n,'remaining at $150 scenario per start',96-total/n)
+    return total
+def generate():
+    history=read(board/'assembly/sourcing.csv')
+    allowed={'C476815','C505074','C587568','C587577'}
+    ledgers=[]
+    for n in (25,50):
+        write(here/f'RFQ-{n}.csv',requests(n))
+        exact=alias=D(0)
+        for r in history:
+            if r['code'] in allowed:
+                key=r['code'],r['MPN'][1:]
+                data,old=catalog[key],prior[key]
+                assert r['MPN'].startswith('0') and data['brand'].upper()=='MOLEX'
+                qty=int(r['net'+str(n)])+n//25*(int(old['lot_25_allowance_qty'])-25*int(old['per_board']))
+                cost,count=estimate(qty,data['price_tiers_usd'])
+                alias+=cost
+                ledgers.append(dict(starts=n,refs=r['refs'],drawing=r['MPN'],candidate=key[1],code=key[0],
+                                    retrieved=data['retrieved_utc'],qty=count,stock=data['overseas_stock'],
+                                    subtotal_usd=cost,url=data['url']))
+            if r['historical_USD25']:
+                exact+=D(r['historical_USD25']) if n==25 else min(D(r['historical_USD25'])*2,D(r['historical_USD50']))
+        cost=(exact+alias)/n
+        print(n,'starts, USD/start: exact subset',exact/n,'four connector candidates',alias/n,
+              'subtotal',cost,'remaining at $150',D(96)-cost,'component-only retail at 30% + $5 reserve',round((cost/D('.96')+5)/D('.7'),2))
+    write(here/'connector-screen.csv',ledgers)
+    leads=read(here/'leads.csv')
+    for r in history:
+        if r['historical_USD50'] and int(r['historical_stock'])<int(r['historical_buy50']):
+            assert any(a['mpn']==r['MPN'] and int(a['public_quantity'])>=int(r['historical_buy50']) for a in leads)
+    assert sum(r['required'] for r in requests(25) if r['refs']!='LOT')==367*25
+if __name__=='__main__':
+    if len(sys.argv)==1:generate()
+    else:
+        n=int(sys.argv[1])
+        if n not in (25,50):sys.exit('starts must be 25 or 50')
+        try:audit(read(Path(sys.argv[2])),n,dt.date.today())
+        except (ValueError,KeyError) as e:sys.exit(str(e))

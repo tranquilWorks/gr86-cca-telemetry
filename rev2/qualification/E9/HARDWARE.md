@@ -1,5 +1,7 @@
 # E9 design review • 14 December 2026 • HOLD
 
+**Follow-up** • [RB1 bench design](bench/retention/README.md) tests an assisted charge path outside the E9 PCB. [Updated cost sensitivity](bench/procurement/README.md) accounts separately for four connector aliases and tests the wider feedback envelope. [SPI trial](bench/first-article/README.md) compares four source resistances. None of these trials changes the logger BOM.
+
 Read the [schematics](E9-schematics.pdf) and [assembly packet](E9-visual-review.pdf) alongside [population changes](delta.json). The profile 7 logger always includes J705, its 40 other formerly omitted parts and R301. R1108, R1127 and R1129 were already fitted. The display accessory remains optional. No claim of automotive qualification.
 
 ## Wiring drawing • H2 display accessory

@@ -1,0 +1,37 @@
+# Supplier and cost review • 14 December 2026
+
+[Unsent RFQ](RFQ.md) · [public leads](leads.csv) · [price sensitivity](sensitivity.txt) · [wider feedback sweep](wide.csv.gz)
+
+**No allocation, quote or fabrication agreement.** The public listing observations below come from indexed pages of different ages and regions. Reconfirm exact suffix, validity, price, packaging, shipping and inventory before any purchase. Do not combine currencies or replace historical JLC totals with unapproved public leads.
+
+## What changed in the estimate
+
+Matching supplier code, manufacturer and a single omitted leading zero recovers four likely Molex matches covering seven connectors. [Molex lists both 430451202 and 0430451202](https://www.molex.com/en-us/products/part-detail/430451202). The other leads are [430450802](https://www.molex.com/en-us/products/part-detail/430450802), [430450402](https://www.molex.com/en-us/products/part-detail/430450402) and [430450602](https://www.molex.com/en-us/products/part-detail/430450602). Keep their original numbers and verify mating face, key, plating and packaging. The [working file](connector-screen.csv) applies only these four explicitly enumerated matches to the December 9 history. Exact original BOM and totals stay intact.
+
+| Starts | Original 111 lines | Four likely matches | Subtotal per start | Remaining at $150 |
+|---:|---:|---:|---:|---:|
+| 25 | $97.95 | $11.20 | $109.15 | −$13.15 |
+| 50 | $87.37 | $9.92 | $97.30 | −$1.30 |
+
+This uses 24 sales per 25 starts, 30% margin and $5 reserve per sale, equivalent to a $96 allowance per start. Even before the remaining 41 lines, board fabrication, assembly, test and shipping, the pooled component scenario implies $151.93 retail. No viable $100–150 build is demonstrated. Quote U151 and L151 together for volume pricing and both controllers independently. U151, L151, U101/U1103, U905 and F101 account for about $28.75 per start in the 50-start subset. Do not delete independent protection to meet price.
+
+## Allocation leads and feedback alternatives
+
+All six short lines in the historical pooled scenario have a public distributor lead that displayed at least the historical buy quantity. [H-grade controller](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4367HMS8-TRPBF/5699886), [C907](https://www.digikey.com/en/products/detail/murata-electronics/GCJ21BR71C475KA01L/5030048), [R1205](https://www.digikey.com/en/products/detail/yageo/RT0603BRD07267KL/1072399), [F101](https://www.digikey.com/en/products/detail/littelfuse-inc/0885001-DR/8345690) and [load switches](https://www.digikey.com/en/products/detail/texas-instruments/TPS22953QDQCRQ1/18159765) have exact product pages. [TE identifies RQ73C2A200KBTD](https://www.te.com/de/product-1-2176382-8.html) as 1-2176382-8. Its [stock lead](https://www.digikey.com/en/products/detail/vishay-dale-thin-film/TNPW0805200KBYEN/14308128) is the TE row A139550CT-ND in the substitute table. Do not buy the page's Vishay parent part. [Screen documentation](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) establishes SKU identity only. [JLCPCB's public tool](https://cart.jlcpcb.com/client/template/placeOrder/impedance.html) does not establish approval of this exact copper combination or tolerance.
+
+The [original 0805](https://www.digikey.si/en/products/detail/stackpole-electronics-inc/RNCF0805TTW1K33/27748084) has a 5,000-piece listing at €6,325.50 and the [original 0603](https://au.mouser.com/en/ProductDetail/SEI-Stackpole/RNCF0603TKY15K8?qs=IKkN%2F947nfD4iQhgPw3LDA%3D%3D) a 1,000-piece regional listing at A$1,400. Seek exact cut tape before committing capital. The alternative [Yageo 1.33 kΩ 0805](https://www.digikey.com/en/products/detail/yageo/RT0805BRD071K33L/5139259) and [15.8 kΩ 0603](https://www.digikey.com/en/products/detail/yageo/RT0603BRD0715K8L/1072264) appeared available at a combined US$7.38 for 50 of each before feeder losses. Both are 0.1% and 25 ppm/K. Request package, working voltage, power derating and life-drift confirmation for both positions. The static model gives 0.318 V at R122 and 3.778 V at R123. Each dissipates below 1 mW.
+
+[alternate.sh](alternate.sh) preserves the E9 netlist and fitted BOM contract and alters only the opposite-sign resistor error envelope in a scratch copy. The trial assumes 0.10% initial error plus 0.25% temperature excursion over 100 K and a provisional 0.05% aging allowance. This tests sensitivity to a wider tolerance pair at unchanged nominal resistance. It does not qualify the proposed manufacturer or prove the life-drift assumption.
+
+| Sweep | Expected passing | Negative controls rejected | Lower reserve | Upper reserve | Minimum off-time reserve |
+|---|---:|---:|---:|---:|---:|
+| E9 exact | 13,632 | 32 | 18.356 mV | 10.375 mV | 0.00789 ns |
+| ±0.400% | 13,632 | 32 | 16.555 mV | 7.913 mV | 0.00405 ns |
+
+Both timing reserves are effectively zero compared with modeling uncertainty. Keep the exact pair in the board source. Require measurement, approved life drift, updated model contract and another candidate replay before a substitution.
+
+## Reproduce or evaluate returned schedules
+
+Run python3 quote.py in a clean working copy to regenerate **blank** CSV templates. Keep supplier replies in a different directory. For a completed response use python3 quote.py 50 PATH_TO_RETURN.csv or replace 50 with 25. Preserve row order and original identity columns. Use ISO dates, integer quantities, USD unit costs and active lifecycle for material. Enter a one-unit total and zero loss for each LOT item. Enter the authorized evidence reference for the sourcing route, quote ID, reference date, expiry and allocated count. The owner line must carry a parallel owner quote. Missing prices, smaller allocations, expired quotes, short buys and identity changes are rejected. Independent purchase review must verify signed source documents, cost inclusions and stack approval. This tool has no ordering or messaging capability.
+
+For the optional regulator rerun, create a fresh scratch directory and pass its absolute path to bash alternate.sh. Compare results/fullEnvelope.csv to the decompressed wide.csv.gz.

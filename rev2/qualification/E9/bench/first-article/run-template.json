@@ -1,0 +1,119 @@
+{
+  "kind": "physical",
+  "logger_board": "B3-E9",
+  "fixture": "RB1",
+  "unit": "",
+  "harness": "",
+  "operator": "",
+  "calibration_crc": "",
+  "media": "",
+  "environment": "",
+  "decoder": "",
+  "utc_date": "",
+  "instrument_record": "",
+  "uncertainty_V": null,
+  "logger_sha": "6272150f3d1e7316fade3f6e6382656099b020daee08d123ee1b2eea54949caf",
+  "display_sha": "5511ad6ce32d3b9dedc233fb1f9b48717f0aea807ff9e11f7675c8261c2cbc58",
+  "measured_bounds": {
+    "can_s": null,
+    "oil_s": null,
+    "sd_s": null,
+    "ble_s": null,
+    "cold_fix_s": null,
+    "hot_fix_s": null,
+    "can1_tx": null,
+    "can1_ack": null,
+    "can1_active_errors": null,
+    "steady_resets": null,
+    "crank_resets": null,
+    "hidden_loss": null,
+    "stale_healthy": null,
+    "junction_upper_C": null,
+    "oil_board_min_V": null,
+    "oil_board_max_V": null,
+    "remote_min_V": null,
+    "remote_max_V": null,
+    "harness_drop_mV": null,
+    "sensor_load_mA": null,
+    "combined_drain_upper_uA": null,
+    "rs485_min_guard_us": null,
+    "rs485_view_Hz": null,
+    "usb_min_ohm": null,
+    "usb_max_ohm": null,
+    "ratio_error": null
+  },
+  "artifacts": {
+    "first": {
+      "file": "",
+      "sha256": ""
+    },
+    "retained": {
+      "file": "",
+      "sha256": ""
+    },
+    "canalyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "scope_power": {
+      "file": "",
+      "sha256": ""
+    },
+    "scope_spi": {
+      "file": "",
+      "sha256": ""
+    },
+    "tdr_both_usb": {
+      "file": "",
+      "sha256": ""
+    },
+    "power_cuts": {
+      "file": "",
+      "sha256": ""
+    },
+    "thermal": {
+      "file": "",
+      "sha256": ""
+    },
+    "phone": {
+      "file": "",
+      "sha256": ""
+    },
+    "lcd": {
+      "file": "",
+      "sha256": ""
+    },
+    "loom": {
+      "file": "",
+      "sha256": ""
+    },
+    "pressure": {
+      "file": "",
+      "sha256": ""
+    },
+    "imu": {
+      "file": "",
+      "sha256": ""
+    },
+    "pps": {
+      "file": "",
+      "sha256": ""
+    },
+    "reference": {
+      "file": "",
+      "sha256": ""
+    },
+    "camera": {
+      "file": "",
+      "sha256": ""
+    },
+    "assembly": {
+      "file": "",
+      "sha256": ""
+    },
+    "reviewer": {
+      "file": "",
+      "sha256": ""
+    }
+  }
+}

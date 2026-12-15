@@ -1,5 +1,9 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
+**Three open gates** • [RB1 test board and leakage limits](bench/retention/README.md) · [Quotation schedules and cost update](bench/procurement/README.md) · [First-article checks](bench/first-article/README.md) · [Regression results](bench/results.txt)
+
+RB1 is a separate bench design. E9 still fails first-crank retention. The expanded 50-start historical estimate is $97.30 per logger for 115 material lines, above the $96 allowance before the other 41 lines, fabrication or assembly.
+
 [21-sheet schematic](E9-schematics.pdf) · [PCB and assembly review](E9-visual-review.pdf) · [KiCad project](cad/GR86_Rev1.kicad_pro) · [Candidate BOM](assembly/BOM.csv) · [CPL](assembly/CPL.csv) · [Supplier exceptions](assembly/sourcing.csv)
 
 E9 adds the J705 powered interface, R301 and the rear FMR0H104ZF GNSS reservoir. Order nothing from this branch. The 356 SMT and 10 factory manual positions exclude the owner-installed PA1616D. The display is sold separately. Protect the unpowered CAN tap by keeping SJ301 open and R306 absent. R301 makes transmission physically possible. Verify passive operation independently.

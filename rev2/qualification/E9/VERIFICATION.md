@@ -1,5 +1,7 @@
 # B3-E9 evidence and release gates
 
+**Follow-up tests** • [#52 component screening and RFQ](bench/procurement/README.md) · [#56 separate RB1 circuit](bench/retention/README.md) · [#64 trace and thermal review](bench/first-article/README.md). All three still require external evidence. Run python3 bench/verify.py to recheck the expanded numerical evidence and rejection tests. The original E9 matrix below remains applicable.
+
 Based on the [handoff](../../reviews/B3-E8-next-agent.md), [hardware plan](../../reviews/B3-E8-successor-hardware.md) and [acceptance plan](../../reviews/B3-E8-successor-telemetry.md) at 04755fdb. E8 hardware remains unchanged. [Change inventory](changes.csv) lists E9 paths new or changed from E8 with hashes. E8-only records remain in E8. Model and host results cover the tested cases only.
 
 | Issue | Evidence in this candidate | Disposition |

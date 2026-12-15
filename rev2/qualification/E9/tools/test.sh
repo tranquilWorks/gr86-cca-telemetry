@@ -10,3 +10,4 @@ python3 station/trim.py
 python3 tools/staged.py
 python3 station/test.py
 python3 desktop/test_replay.py
+python3 bench/verify.py
