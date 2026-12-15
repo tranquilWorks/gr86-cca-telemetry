@@ -2,6 +2,16 @@
 
 **B3-E9 is on engineering hold. Do not order.** See the [review response, power limits and regression evidence](../qualification/E9/REWORK.md). Review the [candidate](../qualification/E9/README.md), [schematic](../qualification/E9/E9-schematics.pdf), [assembly and copper views](../qualification/E9/E9-visual-review.pdf) and [verification matrix](../qualification/E9/VERIFICATION.md). The routed GNSS reservoir misses the first-crank target. Supplier approvals, thermal limits and physical qualification remain open.
 
+## Next revision after `894fe28`
+
+Start with the [independent routing review and remediation instructions](B3-E9/GR86_E9_894fe28_Review.md). The [0.160 mm trial](../qualification/E9/bench/outer160/README.md) clears the routing violations. Its expected exit code is 2 for nine remaining pad gaps. Keep the original E9 as the [quotation baseline](../qualification/E9/bench/procurement/RFQ.md).
+
+- **Hardware.** Evaluate JLC061621-7628B alongside the requested stack. Confirm finished copper, tolerances, U1301 and U1401 land and mask rules, and both USB cross-sections before committing a reroute. Keep trial plots out of fabrication. Check the KiCad refill discrepancy before changing export tools.
+- **Work that can proceed now.** Exercise the full `CAL REF` command through reboot, align GNSS to validated solution time, flag disputed session gaps and clear stale lap deltas. Include the antenna and C206 charging in the startup budget. A crank reset is acceptable if the logger and display recover automatically and the log preserves the dropout.
+- **Return with the revision.** Identify the tested commit, include before/after regression results and list supplier, mechanical and bench decisions still pending. Preserve the engineering hold until those decisions are supported by evidence.
+
+## Earlier E9 baseline
+
 **Independent review of E9 at `454fa06`** — Read the [findings and repair handoff](B3-E9/README.md) and run the [five additional checks](B3-E9/reproduce.py) against the baseline before changing it. Compare [expected results](B3-E9/evidence/probes.txt). The first-article order remains on hold pending the power budget, supplier review and mechanical fit checks.
 
 ---
