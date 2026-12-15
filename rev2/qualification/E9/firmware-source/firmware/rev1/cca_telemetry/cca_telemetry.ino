@@ -2017,8 +2017,16 @@ static bool oilCalibrationCommand(const char* input) {
     serviceAnalog();
     const auto& scan=analog::latest();
     const auto t=micros();
-    const auto sig=scan.adcVolts(analog::Oil,t),exc=scan.adcVolts(analog::Reference,t);
-    if(!isfinite(sig)||!isfinite(exc)||(probe ? !oil::referenceProbe(exc,dmm) : !sharedExcitationHealthy(exc))){
+    const float exc = scan.adcVolts(analog::Reference, t);
+    if (probe) {
+      // A metered reference can be measured while the runtime interlock
+      // discards all signal channels. Never publish a signal in this mode.
+      if (!oil::referenceProbe(exc, dmm)) g_log.println("RAW INVALID");
+      else g_log.printf("REF %lu %.7f\n", (unsigned long)scan.inputs[analog::Reference].startUs, exc);
+      return true;
+    }
+    const float sig = scan.adcVolts(analog::Oil, t);
+    if (!isfinite(sig) || !isfinite(exc) || !sharedExcitationHealthy(exc)) {
       g_log.println("RAW INVALID");return true;
     }
     g_log.printf("RAW %lu %lu %.7f %.7f\n",
@@ -2037,9 +2045,9 @@ static bool oilCalibrationCommand(const char* input) {
     oil::Calibration next = g_oilCalibration;
     auto& c = !strcmp(channel, "SIG") ? next.signal : next.excitation;
     serviceAnalog();
-    const float raw = analog::latest().adcVolts(!strcmp(channel, "SIG") ?
-        analog::Oil : analog::Reference, micros());
-    if (!isfinite(raw)) { g_log.println("Refused: ADC stale, saturated or rail fault"); return true; }
+    const bool reference = !strcmp(channel, "EXC");
+    const float raw = analog::latest().adcVolts(reference ? analog::Reference : analog::Oil, micros());
+    if (!isfinite(raw) || (reference && !oil::referenceProbe(raw, known))) { g_log.println("Refused: ADC stale, saturated or rail fault"); return true; }
     c.raw[point] = raw;
     c.volts[point] = known;
     c.points |= 1u << point;
@@ -2720,7 +2728,7 @@ static void setupImpl() {
   initWatchdog();
   wired::beginPorts();
   recording::identify(ESP.getEfuseMac(),wired::bootIdentity(),g_bootResetReason);
-  recording::begin();
+  recording::isolateAtBoot();
 
   pinMode(board::statusLed, OUTPUT);
   // R301 is fitted. Keep the PHY in standby through TWAI installation.
@@ -2740,6 +2748,9 @@ static void setupImpl() {
 #endif
 
   initBle();
+  // No socket turn-on during BLE initialization. The worker still observes
+  // the full discharge and insertion dwell before enabling the card.
+  recording::begin();
 
   startGpsProbe(0, millis());
 

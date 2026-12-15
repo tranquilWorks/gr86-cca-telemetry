@@ -80,6 +80,22 @@ int main() {
   };
   deliver(1001);assert(dash.lapVisible(1001)&&dash.lap==2&&dash.delta==-123);
   assert(!dash.lapVisible(2501)); // paused updates
+  auto partial=m;
+  uint8_t nextLap[]={1,0,0,0,3};
+  partial.values(nextLap,5,t+1);
+  partial.snapshot(true,t+2,lap);deliver(1002);assert(!dash.lapVisible(1002)&&!dash.delta);
+  partial.values(some+10,5,t+3);
+  partial.snapshot(true,t+4,lap);deliver(1003);assert(!dash.lapVisible(1003));
+  partial=m;
+  const auto refresh=t+1000001;
+  assert(partial.next(refresh,packet)==1);
+  partial.indication(true,refresh+1);
+  partial.values(nextLap,5,refresh+2);
+  partial.snapshot(true,refresh+3,lap);deliver(1004);assert(!dash.lapVisible(1004));
+  partial.values(some+5,10,refresh+4);
+  partial.snapshot(true,refresh+5,lap);deliver(1005);assert(!dash.lapVisible(1005));
+  partial.values(best,5,refresh+6);
+  partial.snapshot(true,refresh+7,lap);deliver(1006);assert(dash.lap==3 && dash.delta==-123);
   auto copy=m;
   uint8_t removed[]={3,0x7f,0xff,0xff,0xff};
   copy.values(removed,5,t+1);copy.snapshot(true,t+2,lap);deliver(1010);

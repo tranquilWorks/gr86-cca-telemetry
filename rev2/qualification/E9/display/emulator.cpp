@@ -3,6 +3,7 @@
 #include "live.h"
 #include <cassert>
 #include <cstdio>
+#include <initializer_list>
 using namespace wired;
 int main(){
  Endpoint logger(true);
@@ -55,6 +56,27 @@ int main(){
  }
  update(2,24*6895,460000);update(1,4000,460000);get(460);
  assert(!screen.pressureAlarm(460)&&!screen.valid(2,711));
+ // Service jitter must not accumulate into a permanently slower subscription.
+ for(unsigned tick : {3000u,5050u}){
+ Endpoint jitter=logger;
+ unsigned count=0;
+ uint64_t last=0;
+ for(uint64_t t=500000;t<60500000;t+=tick){
+   if(!jitter.next(t,state,down))continue;
+   assert(receive(lcd,down,msg));
+   if(msg.type==REV1_SAMPLE_BATCH){++count;last=t;}
+ }
+ assert(count==1200 && last>=60460000);
+ assert(jitter.next(70000000,state,down));
+ unsigned bursts=0;
+ while(jitter.next(70000000,state,down)){
+   assert(receive(lcd,down,msg));
+   bursts+=msg.type==REV1_SAMPLE_BATCH;
+ }
+ assert(bursts==1);
+ printf("PASS %u sample batches in 60 s with %u us service ticks and no backlog after stall\n",count,tick);
+ }
+ get(510);
  down.bytes[4]^=1;assert(!receive(lcd,down,msg)&&lcd.errors());
  state.bootId++;get(1002);assert(!screen.joined&&!screen.valid(2,1002)&&!screen.storage);
  assert(!screen.lossWarning && !screen.losses);assert(poll(1)); // also check request ID reset

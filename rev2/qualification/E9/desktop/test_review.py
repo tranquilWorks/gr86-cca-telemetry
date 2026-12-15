@@ -75,3 +75,49 @@ def test(root):
     print('PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins')
 
 with tempfile.TemporaryDirectory() as d:test(Path(d))
+
+def test_solution(root):
+    src=root/'src'
+    src.mkdir()
+    def fix(w,t,ms,i):
+        at=t+110000
+        w.add('GT1',at,1,20261214,ms,i)
+        w.add('GL1',at,1,332000000,-1120000000,i,fmt='iiI')
+        w.add('GV1',at,1,10000,0,i)
+    for i,variant in enumerate(('good','gga_before','gga_after','velocity','lost','unpaired'),1):
+        w=Writer(src,i,100+i)
+        w.add('GP1',1000000,1,1000000,1,1)
+        if variant=='gga_before':w.add('GG1',1080000,0,10000,gr.MISSING,0,0,0,fmt='IiBHB')
+        fix(w,1000000,10000,1)
+        if variant=='gga_after':w.add('GG1',1150000,0,10000,gr.MISSING,0,0,0,fmt='IiBHB')
+        if variant=='velocity':w.add('GV1',1110000,0,gr.MISSING,gr.MISSING,1,fmt='iiI')
+        if variant=='unpaired':w.add('GL1',1150000,1,10000,0,99,fmt='iiI')
+        if variant=='lost':w.seq+=1
+        fix(w,1300000,10300,2)
+        w.add('GP1',2000000,1,1000000,1,2)
+        fix(w,2000000,11000,3)
+    out=root/'result'
+    entries=run(src.iterdir(),out,100)
+    assert [e['review'] for e in entries]==[False,True,True,True,True,True]
+    def channels(e):
+        with (out/e['folder']/'channels.csv').open() as f:return list(csv.DictReader(f))
+    aligned=channels(entries[0])
+    assert len(aligned)==9
+    for j,r in enumerate(aligned):
+        assert r['timing_basis']=='solution'
+        assert int(r['boot_us'])==[1000000,1300000,2000000][j//3]
+        assert int(r['utc_us'])%1000000==int(r['boot_us'])%1000000
+    for entry in entries[1:4]:assert all(not x['value'] for x in channels(entry))
+    plan=dict(trip='restart',unit='0000000000000005',sessions=[])
+    for item in entries:
+        doc=json.loads((out/item['folder']/'manifest.json').read_text())
+        plan['sessions'].append(dict(folder=item['folder'],boot=item['identity']['boot'],trip='restart',
+                                      sha256=[r['sha256'] for r in doc['segments']]))
+    for item in plan['sessions'][1:]:
+        rejects(lambda:coverage(out,dict(plan,sessions=[plan['sessions'][0],item])))
+    unknown=root/'unqualified'
+    run([src/'00000001.GR1'],unknown)
+    with (unknown/entries[0]['folder']/'channels.csv').open() as f:
+        assert all(not r['boot_us'] and not r['utc_us'] for r in csv.DictReader(f))
+    print('PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase')
+with tempfile.TemporaryDirectory() as d:test_solution(Path(d))

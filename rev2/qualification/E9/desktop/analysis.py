@@ -74,9 +74,10 @@ class Review:
             if value is None:quality='invalid'
             timing=r.get('timing',{})
             basis={'raw':'signal','filtered':'calculation'}.get(name,'publication')
+            if 'solution' in timing:basis='solution'
             instant=timing.get(basis,{}) if timing else r
             t=instant.get('boot_us')
-            if t is None:value=None;quality='missing timing'
+            if t is None:value=None;quality=instant.get('time_quality','missing timing')
             self.w.writerow([b,t,instant.get('utc_us'),instant.get('uncertainty_us'),name,value,unit,
                 quality,r['sequence'],r['segment'],basis,
                 *(timing.get(key,{}).get('boot_us') for key in ('signal','reference','calculation','publication')),
@@ -141,7 +142,9 @@ class Review:
             a,c=r['latitude_deg'],r['longitude_deg']
             add('latitude',a,'deg',1500000)
             add('longitude',c,'deg',1500000)
+            t=r['timing']['solution']['boot_us']
             track=self.track[b]
+            if t is None:track.append(None);return
             if track and track[-1] and not 0<t-track[-1][0]<=1500000:track.append(None)
             track.append((t,a,c) if a is not None else None)
         if k=='pps':

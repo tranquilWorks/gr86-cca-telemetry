@@ -35,14 +35,16 @@ with tempfile.TemporaryDirectory() as d:
     assert inspect(Path(d))['status']=='BLOCKED'
     (Path(d)/'run.json').write_text('{"kind":"synthetic"}')
     reject(lambda:inspect(Path(d)))
-m=dict(can_s=1,oil_s=2,sd_s=4,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_ack=0,can1_active_errors=0,
+m=dict(manual_restarts=0,unmarked_reboots=0,loaded_j401=0,sd_during_bulk_ramp=0,
+       reset_delay_min_ms=190,reset_delay_max_ms=395,c206_settle_ms=110,bulk_at_write_mA=3.3,
+       F1_combined_peak_A=1.68,display_recovery_s=3,can_s=1,oil_s=2,sd_s=4,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_ack=0,can1_active_errors=0,
        steady_resets=0,crank_resets=1,hidden_loss=0,stale_healthy=0,junction_upper_C=119,oil_board_min_V=4.91,
        oil_board_max_V=5.09,remote_min_V=4.81,remote_max_V=5.08,harness_drop_mV=91,sensor_load_mA=74,
        combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_wire_Hz=20,visible_Hz=20,presentation_latency_ms=90,
        u121_total_peak_A=.92,main_fuse_A=.75,screen_peak_A=.95,u151_efficiency=.83,u1401_efficiency=.81,
        enclosure_ambient_C=59,thermal_resistance_C_per_W=43,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.005)
 limits(m)
-for key in m:reject(lambda:limits(dict(m,**{key:0 if key in ('combined_drain_upper_uA','presentation_latency_ms') else 99999})))
+for key in m:reject(lambda:limits(dict(m,**{key:0 if key in ('combined_drain_upper_uA','presentation_latency_ms','display_recovery_s') else 99999})))
 for key in ('logger_sha','display_sha'):assert key not in m
 print('PASS empty and synthetic evidence blocked and all',len(m),'limit breaches rejected')
 template=dict(kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',

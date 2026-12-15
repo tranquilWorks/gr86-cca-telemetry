@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
 python3 tools/margins.py
 python3 tools/review_power.py
+python3 tools/review_power.py --catalog
 (cd checks/images && sha256sum -c SHA256SUMS)
 bash firmware-source/firmware/rev1/check.sh
 bash display/test.sh

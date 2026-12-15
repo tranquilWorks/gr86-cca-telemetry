@@ -73,6 +73,7 @@ size_t Monitor::next(uint64_t nowUs, uint8_t (&packet)[20]) {
     size = 3 + n;
   } else {
     if (refreshing_ && nowUs - sent_ < 2 * refreshPeriod) return 0;
+    if (refreshing_ && received_) valid_ &= ~4u;
     packet[0] = 4;
     refreshing_ = true;
     received_ = 0;
@@ -87,7 +88,10 @@ void Monitor::indication(bool delivered, uint64_t nowUs) {
   if (!pending_) return;
   pending_ = false;
   if (!delivered) {
-    if (stage_ == Stage::Run) refreshing_ = false;
+    if (stage_ == Stage::Run) {
+      if (refreshing_ && received_) valid_ &= ~4u;
+      refreshing_ = false;
+    }
     due_ = nowUs + 250000;
     return;
   }
@@ -109,21 +113,30 @@ void Monitor::result(const uint8_t* data, size_t len, uint64_t nowUs) {
 
 void Monitor::values(const uint8_t* data, size_t len, uint64_t nowUs) {
   if (stage_ != Stage::Run || !len || len > 20 || len % 5) return;
+  uint8_t updated = 0;
   for (size_t i = 0; i < len; i += 5) {
     if (!data[i] || data[i] > 5) continue;
     const unsigned field = data[i] - 1;
     const uint8_t bit = 1u << field;
     if (!(enabled_ & bit) || nowUs < fieldReceiptUs_[field]) continue;
+    updated |= bit;
     fieldReceiptUs_[field] = nowUs;
     const uint32_t raw = static_cast<uint32_t>(data[i+1]) << 24 |
                          static_cast<uint32_t>(data[i+2]) << 16 |
                          static_cast<uint32_t>(data[i+3]) << 8 | data[i+4];
     const int32_t value = static_cast<int32_t>(raw);
     const bool valid = value != INT32_MAX && value != INT32_MIN && (field == 2 || value >= 0);
+    if (field == 0 && refreshing_ && (received_ & 1) && fields_[0] != value) {
+      received_ &= ~4u;
+      valid_ &= ~4u;
+    }
     fields_[field] = valid ? value : 0;
     if (valid) valid_ |= bit; else valid_ &= ~bit;
     if (refreshing_ && nowUs >= sent_) received_ |= bit;
   }
+  // A lap number and delta must come from one write or the same complete
+  // requested refresh. Never borrow a field from the last lap.
+  if (!refreshing_ && (updated & 5) && (updated & 5) != 5) valid_ &= ~4u;
   if (refreshing_ && received_ == enabled_) {
     refreshing_ = false;
     haveRefresh_ = true;
@@ -141,8 +154,11 @@ void Monitor::snapshot(bool connected, uint64_t nowUs, uint8_t (&payload)[28]) c
   uint16_t available = 0;
   for (unsigned i = 0; i < 5; ++i) {
     const uint16_t bit = 1u << i;
-    const bool fresh = responsive && (valid_ & bit) && nowUs >= fieldReceiptUs_[i]
-                       && nowUs - fieldReceiptUs_[i] <= staleUs;
+    const bool partial = refreshing_ && received_ && (i == 0 || i == 2);
+    const bool fresh = responsive && !partial && (valid_ & bit) && nowUs >= fieldReceiptUs_[i]
+                       && nowUs - fieldReceiptUs_[i] <= staleUs &&
+                       (i != 2 || (nowUs - fieldReceiptUs_[i] < 1500000 &&
+                         nowUs >= fieldReceiptUs_[0] && nowUs - fieldReceiptUs_[0] < 1500000));
     if (fresh) available |= bit;
     rev1_put_i32(payload + 4 + 4*i, fresh ? fields_[i] : 0);
   }

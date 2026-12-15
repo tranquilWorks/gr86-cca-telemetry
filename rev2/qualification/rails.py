@@ -18,7 +18,7 @@ LOADS={
  'OIL_EFUSE_OUT':('U501.15',{'R507.1':.075}),
  'OIL_5V':('R507.2',{'J70%d.1'%i:.01875 for i in range(1,5)})}
 
-def network(b,net,temp,corner):
+def network(b,net,temp,corner,*,inner_scale=1.,z=Z):
     rho=.01724*(1+.00393*(temp-20)) # mOhm mm
     g=defaultdict(dict)
     def add(a,d,r,idx=None):
@@ -44,6 +44,7 @@ def network(b,net,temp,corner):
         for v in vias:
             if sh.Point(v['xy']).distance(s)<.00001:keys.add(node(v['xy'],l))
         thick=(.060 if corner else .070)/(2 if l in (2,3) else 1)
+        if l in (2,3):thick*=inner_scale
         resistance=rho/(thick*q['w']*(.90 if corner else 1))
         order=sorted(keys,key=lambda a:s.project(sh.Point(a[:2])))
         for a,d in zip(order,order[1:]):
@@ -55,18 +56,18 @@ def network(b,net,temp,corner):
                     add(a,node(v['xy'],l),resistance*dist,i)
     for v in vias:
         for l,m in zip(layers,layers[1:]):
-            add(node(v['xy'],l),node(v['xy'],m),rho*(Z[m]-Z[l])/(math.pi*v['d']*.020))
+            add(node(v['xy'],l),node(v['xy'],m),rho*(z[m]-z[l])/(math.pi*v['d']*.020))
     sites=[(a,sh.Point(a[:2]))for a in g]
     for ref,ls,poly in pads:
         for a,pt in sites:
             if a[2] in ls and pt.distance(poly)<.001:add(a,ref,0)
     return g
 
-def solve(b,temp=100,corner=False):
+def solve(b,temp=100,corner=False,*,inner_scale=1.,z=Z):
     results=[]
     active=set()
     for net,(source,loads) in LOADS.items():
-        g=network(b,net,temp,corner)
+        g=network(b,net,temp,corner,inner_scale=inner_scale,z=z)
         todo=[(0,0,source,[])]; serial=itertools.count(1)
         paths={}
         while todo:

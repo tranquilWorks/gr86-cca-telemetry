@@ -432,9 +432,12 @@ void worker(void*) {
 void identify(uint64_t device,uint64_t boot,uint8_t reset){
   deviceId=device;bootToken=boot;resetCode=reset;
 }
-void begin() {
+void isolateAtBoot() {
   pinMode(board::sdEnable, OUTPUT);
   isolateSocket();
+}
+void begin() {
+  isolateAtBoot();
   pinMode(board::sdDetectN, INPUT_PULLUP);
   externalQueueStorage = static_cast<uint8_t*>(
       heap_caps_malloc(largeDepth * sizeof(Pending), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));

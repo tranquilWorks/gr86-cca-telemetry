@@ -1,5 +1,7 @@
 """Generate provisional E9 from pinned E8. Run with KiCad 9.0.9 pcbnew."""
 import pcbnew as p
+if p.GetBuildVersion() != "9.0.9":
+    raise RuntimeError("Use KiCad 9.0.9 for the E9 zone fill")
 from pathlib import Path
 import re,hashlib,uuid,shutil,sys,json,math
 root=Path(__file__).resolve().parents[1]

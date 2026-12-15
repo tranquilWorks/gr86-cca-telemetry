@@ -104,16 +104,26 @@ def compare(films, test, visitor=None):
         island = root(found[0])
         nets[name].add(island)
         labels[island].add(name)
-    if visitor:
-        for layer,islands in layers.items():
-            visitor(layer, islands, [labels[root(offsets[layer]+i)] for i in range(len(islands))])
+    unprobed = {root(i) for i in range(len(parents))} - labels.keys()
+    details = []
+    for layer, islands in layers.items():
+        names = []
+        for i, shape in enumerate(islands):
+            key = root(offsets[layer] + i)
+            names.append(frozenset(labels.get(key, ())))
+            if key in unprobed:
+                details.append(dict(group=key, layer=layer, island=i, area_mm2=shape.area,
+                                    bounds_mm=list(shape.bounds), centroid_mm=list(shape.centroid.coords[0])))
+        if visitor:
+            visitor(layer, islands, names)
     if not (counts["317"] or counts["327"]):
         raise ValueError("No electrical test points supplied")
     return {
         "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
         "layers": {layer: len(shapes) for layer, shapes in layers.items()},
         "records": dict(counts), "nets": len(nets), "plated_barrels": len(anchors),
-        "unprobed_conductive_groups": len({root(i) for i in range(len(parents))} - labels.keys()),
+        "unprobed_conductive_groups": len(unprobed),
+        "unprobed_islands": details,
         "unmatched": unmatched,
         "shorts": sorted(sorted(names) for names in labels.values() if len(names) > 1),
         "opens": {name: len(islands) for name, islands in nets.items() if len(islands) > 1},
@@ -130,4 +140,6 @@ if __name__ == "__main__":
     result = compare(args.films, args.test)
     args.result.write_text(json.dumps(result, indent=2) + "\n")
     print(result["records"], {k: len(result[k]) for k in ("unmatched", "shorts", "opens")})
-    raise SystemExit(int(any(result[k] for k in ("unmatched", "shorts", "opens"))))
+    if result['unprobed_islands']:
+        print('Unclassified copper, Gerber coordinates in mm', result['unprobed_islands'])
+    raise SystemExit(int(any(result[k] for k in ("unmatched", "shorts", "opens", "unprobed_conductive_groups"))))

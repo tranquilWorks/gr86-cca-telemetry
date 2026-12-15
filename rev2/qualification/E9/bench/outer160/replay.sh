@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reproduce the trial. No release files are written. Fail for any unresolved DRC.
 set -euo pipefail
+test "$("$K9" version)" = 9.0.9 || { echo "E9 CAM requires KiCad 9.0.9" >&2; exit 1; }
 cd "$(dirname "$0")/../.."
 d=$(realpath -m "${1:?Provide an absolute path to a new scratch directory}")
 "$PY" bench/outer160/build.py "$d"

@@ -13,9 +13,19 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "154b15ca47f75bc34117f7d6f4778881542d307cebc872e494a762a925ef920d",
-  "display_sha": "bd05ab7ffa495bb7afa8aaafee29376303511a5c709445d2cd09106ee379e36e",
+  "logger_sha": "e48adc113329269423502c162adfbc76471d477ee78be3ab3bb56bc297d65625",
+  "display_sha": "f7e3e5ba586edde5dc955aa05532adbf5f326b4b25cdf7b6ce23a513378f06f1",
   "measured_bounds": {
+    "manual_restarts": null,
+    "unmarked_reboots": null,
+    "loaded_j401": null,
+    "sd_during_bulk_ramp": null,
+    "reset_delay_min_ms": null,
+    "reset_delay_max_ms": null,
+    "c206_settle_ms": null,
+    "bulk_at_write_mA": null,
+    "F1_combined_peak_A": null,
+    "display_recovery_s": null,
     "can_s": null,
     "oil_s": null,
     "sd_s": null,
@@ -114,6 +124,18 @@
       "sha256": ""
     },
     "branch_currents": {
+      "file": "",
+      "sha256": ""
+    },
+    "reset_and_bulk": {
+      "file": "",
+      "sha256": ""
+    },
+    "restart_timeline": {
+      "file": "",
+      "sha256": ""
+    },
+    "antenna_current": {
       "file": "",
       "sha256": ""
     },

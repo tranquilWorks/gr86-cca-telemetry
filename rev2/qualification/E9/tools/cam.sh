@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+test "$("$K9" version)" = 9.0.9 || { echo "E9 CAM requires KiCad 9.0.9" >&2; exit 1; }
 work=$(realpath "$1")
 cd "$(dirname "$0")/.."
 pcb=cad/GR86_Rev1.kicad_pcb

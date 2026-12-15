@@ -1,5 +1,7 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
+[December 15 review response and remaining decisions](ROUTING-RESPONSE.md)
+
 [Factory sourcing](bench/procurement/README.md) · [Onboard GPS backup](bench/retention/README.md) · [Inspection and test plan](bench/first-article/ITP.md) · [Acceptance procedure](bench/first-article/ATP.md) · [Regression results](bench/results.txt)
 
 **[Independent review response and test limits](REWORK.md)** • Hold the order for power, mechanical fit, DFM and purchasing (#52). The purchased display is the 28141 BOX. Request factory sourcing and installation of 366 parts. U401 goes to the owner. If required, [reviewed alternatives](bench/procurement/splits.txt) permit at most two more owner placements. Supplier allocation, pricing and fabrication approval are outstanding. The historical pooled estimate of $97.30 per start already exceeds the $96 allowance before 41 lines and all services.

@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 
 import pcbnew as p
+if p.GetBuildVersion() != "9.0.9":
+    raise RuntimeError("Use KiCad 9.0.9 for the E9 zone fill")
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]

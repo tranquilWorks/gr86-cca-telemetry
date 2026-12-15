@@ -15,18 +15,47 @@ class Clock:
         self.qualified=qualified
         self.edges=[]
         self.fixes=[]
+        self.sentences=defaultdict(list)
+        self.retractions=defaultdict(list)
+        self.disputed={}
+        self.by_epoch={}
+        self.utc_starts=[]
         self.intervals=[]
         self.starts=[]
 
     def add(self,r):
         if r['kind']=='pps':
             self.edges.append(r)
+        if r['kind']=='gga' and not r['fix_quality']:
+            self.retractions[r['utc_ms_of_day']].append(r['mono_us'])
+        if r['kind'].startswith('rmc_'):
+            self.sentences[r['epoch_id']].append(r)
         if r['kind']=='rmc_utc':
             self.fixes.append(r)
 
     def finish(self):
+        # GGA may retract a fix before or after the RMC arrives. Pair only
+        # within the firmware freshness window. Time of day alone repeats daily.
+        epochs=defaultdict(list)
+        for f in self.fixes:
+            epochs[self.utc(f)].append(f['epoch_id'])
+        for epoch,group in self.sentences.items():
+            utc=[r for r in group if r['kind']=='rmc_utc']
+            if len(utc)!=1 or len({r['kind'] for r in group})!=len(group):
+                self.disputed[epoch]='missing or duplicate RMC evidence'
+                continue
+            f=utc[0]
+            self.by_epoch[epoch]=f
+            if len(epochs[self.utc(f)])!=1:
+                self.disputed[epoch]='duplicate solution time'
+            elif any(r['mono_us']!=f['mono_us'] or r['fix_valid']!=f['fix_valid'] for r in group):
+                self.disputed[epoch]='inconsistent RMC fragments'
+            elif f['fix_valid'] and any(abs(t-f['mono_us'])<=500000 for t in self.retractions[f['utc_ms_of_day']]):
+                self.disputed[epoch]='GGA reports no fix'
         observations=defaultdict(list)
         for f in self.fixes:
+            if f['epoch_id'] in self.disputed:
+                f=dict(f,fix_valid=False)
             if f['utc_ms_of_day']%1000==0 or not f['fix_valid']:
                 observations[f['mono_us']].append(f)
         times=sorted(observations)
@@ -42,8 +71,7 @@ class Clock:
                 previous=None
                 continue
             f=candidates[0]
-            day=dt.date.fromisoformat(f['date'])
-            utc=(day-dt.date(1970,1,1)).days*86400000000+1000*f['utc_ms_of_day']
+            utc=self.utc(f)
             count=edge['edge_count']
             if utc in seen or f['epoch_id'] is None:
                 previous=None
@@ -55,9 +83,33 @@ class Clock:
                     (count-n)&0xffffffff==1 and epoch!=f['epoch_id'] and
                     not any(not x['fix_valid'] for k in times[bisect.bisect_left(times,old):a] for x in observations[k])):
                     self.starts.append(old)
+                    self.utc_starts.append(base)
                     self.intervals.append(dict(start_us=old,end_us=t,proposed_utc_us=base,
                         drift_ppm=t-old-1000000,phase_us=f['mono_us']-t,qualified=self.qualified))
             previous=(t,utc,count,f['epoch_id'])
+
+    @staticmethod
+    def utc(f):
+        days=(dt.date.fromisoformat(f['date'])-dt.date(1970,1,1)).days
+        return days*86400000000+1000*f['utc_ms_of_day']
+
+    def solution(self,r):
+        epoch=r['epoch_id']
+        reason=self.disputed.get(epoch)
+        f=self.by_epoch.get(epoch)
+        unknown=dict(boot_us=None,utc_us=None,uncertainty_us=None)
+        if reason or not f or not r['fix_valid']:
+            return dict(unknown,time_quality=reason or 'invalid fix')
+        utc=self.utc(f)
+        if not self.qualified:
+            return dict(unknown,time_quality='phase unverified')
+        i=bisect.bisect_right(self.utc_starts,utc)-1
+        if i>=0 and utc-self.utc_starts[i]<=1000000:
+            x=self.intervals[i]
+            t=x['start_us']+round((utc-self.utc_starts[i])*(x['end_us']-x['start_us'])/1e6)
+            if 0<=r['mono_us']-t<=450000:
+                return dict(boot_us=t,utc_us=utc,uncertainty_us=self.qualified+250,time_quality='paired')
+        return dict(unknown,time_quality='outside verified solution interval')
 
     def map(self,t):
         i=bisect.bisect_right(self.starts,t)-1
@@ -81,7 +133,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.1',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.2',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0
@@ -125,8 +177,11 @@ def decode(parts,root,phase,alignment,windows):
                         if p.name not in {x['name'] for x in report['segments']}]
     if 'identity' not in report:report['review']='unit and boot unknown, never join by filename alone'
     last_pair=None
-    for c in clocks.values():
+    for number,c in clocks.items():
         c.finish()
+        if c.disputed:
+            report.setdefault('fix_conflicts',[]).extend(dict(block=number,epoch_id=e,reason=v)
+                                                         for e,v in c.disputed.items())
         for interval in c.intervals:
             if not interval['qualified']:continue
             pair=interval['start_us'],interval['proposed_utc_us']
@@ -147,6 +202,11 @@ def decode(parts,root,phase,alignment,windows):
             last=r['block']
             utc,error,q=clocks[last].map(r['mono_us'])
             r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
+            if r['kind'].startswith('rmc_'):
+                stamp=clocks[last].solution(r)
+                r['timing']=dict(solution=stamp,receipt=dict(boot_us=r['mono_us'],utc_us=utc,
+                    uncertainty_us=error,time_quality=q))
+                r['solution_latency_us']=None if stamp['boot_us'] is None else r['mono_us']-stamp['boot_us']
             if r['kind']=='oil':
                 inputs=r.get('inputs',{})
                 times=dict(signal=inputs.get('signal_us'),reference=inputs.get('reference_us'),
@@ -169,6 +229,8 @@ def decode(parts,root,phase,alignment,windows):
     return report
 
 def run(files,out,phase=None,alignment=None,windows=()):
+    if phase is not None and (type(phase) is not int or phase<=0):
+        raise ValueError('positive measured phase bound required')
     out.mkdir()
     families=defaultdict(lambda:defaultdict(list))
     for p in files:
@@ -182,7 +244,7 @@ def run(files,out,phase=None,alignment=None,windows=()):
         folder=out/f'{j:03}-{name}'
         folder.mkdir()
         report=decode(parts,folder,phase,alignment,windows)
-        results.append(dict(folder=folder.name,identity=report.get('identity'),review=bool(report.get('review') or report['gaps']),
+        results.append(dict(folder=folder.name,identity=report.get('identity'),review=bool(report.get('review') or report['gaps'] or report.get('clock_reversal') or report.get('fix_conflicts') or report['unjoined']),
                             gap_to_other_sessions_us=None))
     dump(out/'index.json',results)
     entries=[]
@@ -209,5 +271,10 @@ if __name__=='__main__':
     result=run(a.input.rglob('*.*'),a.out,a.verified_edge_bound_us,load(a.alignment),load(a.windows) or [])
     if a.trip:
         from trip import coverage
-        coverage(a.out,load(a.trip))
+        try:
+            intervals=coverage(a.out,load(a.trip))
+        except (ValueError,KeyError,TypeError) as error:
+            dump(a.out/'join-rejected.json',dict(status='rejected',reason=str(error)))
+            p.error('session join rejected: '+str(error))
+        if any(g['duration_us'] is None for g in intervals):sys.exit(1)
     sys.exit(int(any(v['review'] for v in result)))

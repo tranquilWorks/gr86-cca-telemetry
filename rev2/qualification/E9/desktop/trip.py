@@ -3,10 +3,13 @@ import json
 from html import escape
 
 def coverage(root,manifest):
+    # Never leave an old accepted plot beside a rejected retry.
+    for name in ('coverage.json','coverage.svg'):
+        (root/name).unlink(missing_ok=True)
     trip,unit=manifest['trip'],manifest['unit']
     if not trip.strip() or not unit.strip() or len(manifest['sessions'])<2:
         raise ValueError('missing trip, unit or sessions')
-    available={r['folder'] for r in json.loads((root/'index.json').read_text())}
+    available={r['folder']:r for r in json.loads((root/'index.json').read_text())}
     seen=set()
     previous=None
     intervals=[]
@@ -17,24 +20,33 @@ def coverage(root,manifest):
             raise ValueError('unrelated trip or unknown family')
         report=json.loads((root/name/'manifest.json').read_text())
         identity=report.get('identity',{})
+        if (available[name].get('review') or available[name].get('identity')!=identity or
+            report.get('review') or report.get('gaps') or report.get('fix_conflicts') or
+            any(s.get('tail_bytes') or s.get('diagnostics') or s['valid_bytes']!=s['size']
+                for s in report['segments'])):
+            raise ValueError('disputed session or damaged source')
         hashes=[s['sha256'] for s in report['segments']]
         if (not hashes or hashes!=item['sha256'] or seen.intersection(hashes) or len(set(hashes))!=len(hashes)
             or identity.get('unit')!=unit or identity.get('boot')!=item['boot'] or report.get('unjoined')):
             raise ValueError('wrong unit, boot, duplicate or unverified file set')
         seen.update(hashes)
         start,end=report.get('first_verified'),report.get('last_verified')
+        if bool(start)!=bool(end) or (start and (start['utc_us']>end['utc_us'] or
+            any(x['uncertainty_us']<=0 for x in (start,end)))):
+            raise ValueError('inconsistent verified bounds')
         if report.get('clock_reversal') or (start and watermark is not None and start['utc_us']<=watermark):
             raise ValueError('clock reversal or overlapping sessions')
         if end:watermark=end['utc_us']
         if previous:
             prior,left=previous
-            gap=dict(before=prior,after=name,kind='missing coverage',duration_us=None,
+            gap=dict(before=prior,after=name,kind='missing coverage',duration_us=None,review='missing verified time',
                      uncertainty_us=None,last_verified=left,first_verified=start)
             if left and start:
                 difference=start['utc_us']-left['utc_us']
                 uncertainty=start['uncertainty_us']+left['uncertainty_us']
                 if difference>uncertainty:
-                    gap.update(duration_us=difference,uncertainty_us=uncertainty)
+                    gap.update(duration_us=difference,uncertainty_us=uncertainty,review=None)
+                else:gap['review']='interval within uncertainty'
             intervals.append(gap)
         previous=name,end
     (root/'coverage.json').write_text(json.dumps(dict(trip=trip,unit=unit,intervals=intervals),indent=2)+'\n')

@@ -79,7 +79,7 @@ void setup(){
  xTaskCreatePinnedToCore([](void*){TickType_t wake=xTaskGetTickCount();
    for(;;){
      view(millis());
-     const auto period=pdMS_TO_TICKS(50);
+     const auto period=pdMS_TO_TICKS(40);
      if(xTaskGetTickCount()-wake>=period)wake=xTaskGetTickCount();
      vTaskDelayUntil(&wake,period);
    }},"gauges",6144,nullptr,1,nullptr,0);

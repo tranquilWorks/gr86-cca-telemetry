@@ -26,10 +26,54 @@ def check_sweep():
     assert len(read(here.parent/'checks/outer-review.csv'))==708
     assert sum(r['review']=='missing body' for r in read(here.parent/'checks/fit-review.csv'))==31
     print('PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried')
+    assembly=here.parent/'assembly'
+    def placements(name):
+        rows=read(assembly/name)
+        refs={r['Designator']:r for r in rows}
+        assert len(rows)==len(refs)
+        return refs
+    smt,manual,cpl=map(placements,('SMT.csv','manual.csv','CPL.csv'))
+    assert len(smt)==356 and len(manual)==10 and len(cpl)==366 and smt|manual==cpl
+    assert 'C407' in manual and 'U401' not in cpl
+    bom={}
+    for row in read(assembly/'BOM.csv'):
+        for ref in row['Designator'].split(','):
+            assert ref not in bom
+            bom[ref]=row
+    assert bom.keys()==cpl.keys()
+    material=read(assembly/'sourcing.csv')
+    assert len(material)==156
     for n in (25,50):
         r=read(power/f'RFQ-{n}.csv')
-        assert len(r)==169 and sum(int(x['required']) for x in r if x['refs']!='LOT')==367*n
-    print('RFQ populations validated, no supplier allocation assumed')
+        lines=[x for x in r if x['refs']!='LOT']
+        assert len(r)==169 and len(lines)==156
+        seen=set()
+        for x,m in zip(lines,material,strict=True):
+            refs=x['refs'].split()
+            assert len(refs)==len(set(refs)) and not seen.intersection(refs)
+            seen.update(refs)
+            assert int(x['required'])==len(refs)*n and int(x['starts'])==n
+            assert (x['mpn'],x['manufacturer'],x['lcsc'],x['refs'],x['route'])==(
+                m['MPN'],m['manufacturer'],m['code'],m['refs'],m['route'])
+            assert (x['route']=='owner')==(refs==['U401'])
+            for ref in refs:
+                if ref=='U401':
+                    assert x['mpn']=='PA1616D'
+                    continue
+                b=bom[ref]
+                assert (b['MPN'],b['LCSC Part #'])==(x['mpn'],x['lcsc'])
+                assert b['Manufacturer'] in x['manufacturer'].split(' / ')
+        assert seen==set(cpl)|{'U401'}
+    print('PASS 156 material lines at 25 and 50, 356 SMT and 10 manual matched to BOM and CPL, only U401 by owner')
+    for variant in ('original','trial'):
+        for version in (9,10):
+            text=(here.parent/'checks/routing'/f'{variant}-{version}.json').read_text()
+            data=json.loads(text)
+            assert data['nets']==279 and data['plated_barrels']==860
+            assert not any(data[k] for k in ('unmatched','opens','shorts'))
+            assert data['unprobed_conductive_groups']==len(data['unprobed_islands'])==(3 if version==10 else 0)
+            assert abs(data['C532_2_to_OIL_5V_mm']-(.149800 if variant=='original' else .160499))<1e-6
+    print('PASS classified KiCad 9 plots and detected all six unprobed KiCad 10 groups across two studies')
 def check_retention():
     import itertools
     sys.path.insert(0,str(retention))

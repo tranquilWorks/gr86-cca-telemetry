@@ -7,6 +7,7 @@ namespace oil { struct Calibration; }
 
 namespace recording {
 void identify(uint64_t device,uint64_t boot,uint8_t reset);
+void isolateAtBoot();
 void begin();
 // Versioned wire snapshot. Only the acquisition task calls these functions.
 void storageStatus(uint8_t (&out)[32], uint32_t resets);

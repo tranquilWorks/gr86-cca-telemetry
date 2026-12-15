@@ -1,0 +1,120 @@
+{
+  "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+  "layers": {
+    "1": 496,
+    "2": 497,
+    "3": 464,
+    "4": 404,
+    "5": 499,
+    "6": 520
+  },
+  "records": {
+    "317": 860,
+    "327": 1110,
+    "367": 21
+  },
+  "nets": 279,
+  "plated_barrels": 860,
+  "unprobed_conductive_groups": 3,
+  "unprobed_islands": [
+    {
+      "group": 1245,
+      "layer": 3,
+      "island": 252,
+      "area_mm2": 6.250520047101915e-07,
+      "bounds_mm": [
+        51.696822,
+        -49.910187,
+        53.299012,
+        -47.899594
+      ],
+      "centroid_mm": [
+        52.69283466666667,
+        -48.660288
+      ]
+    },
+    {
+      "group": 1247,
+      "layer": 3,
+      "island": 254,
+      "area_mm2": 6.879900016631968e-07,
+      "bounds_mm": [
+        53.299012,
+        -47.899594,
+        54.351467,
+        -46.578865
+      ],
+      "centroid_mm": [
+        53.68358866666666,
+        -47.416987999999996
+      ]
+    },
+    {
+      "group": 1250,
+      "layer": 3,
+      "island": 257,
+      "area_mm2": 2.18987999182213e-07,
+      "bounds_mm": [
+        54.351467,
+        -46.578865,
+        54.613691,
+        -46.249799
+      ],
+      "centroid_mm": [
+        54.442319,
+        -46.46485500000001
+      ]
+    }
+  ],
+  "unmatched": [],
+  "shorts": [],
+  "opens": {},
+  "test_sha256": "f5bc98f5a496069fd3acf5dcb9eed27b9f465d7cf06ec82d5d8ab159c64ec8c2",
+  "film_sha256": {
+    "GR86_Rev1-F_Cu.gtl": "d7f7a60a35a3851bc5145345dae45602149ce0d56ff8158c15b1d8415eaedd2c",
+    "GR86_Rev1-In1_Cu.g1": "972f8653c7d017d434db2e65ff873c8f27e690f547865e634c30cf2f13714963",
+    "GR86_Rev1-In2_Cu.g2": "abe5d604a2f1b1e9b02680238c5b93fb2b05aa8511582cf72120ea3f15d04380",
+    "GR86_Rev1-In3_Cu.g3": "7a1ee75a6b690f96f5278b83c8616eb35f8517ae6f14c9a4b7ef4300b5dcfd86",
+    "GR86_Rev1-In4_Cu.g4": "725d2c6f02bb7c6bfe01f0ef5b6efc7267f1c8a1d633c75d5351fcdaae8bd166",
+    "GR86_Rev1-B_Cu.gbl": "e470e713a8aa856fe22164cd5f761ba5dc0c39780a1488e3acb21d64bf5e8a19",
+    "GR86_Rev1-PTH.drl": "61e18bbbf9d4b78a911f83b283bb76e04c5418a370072ec30918f6572720cdf6",
+    "GR86_Rev1-NPTH.drl": "36a3f53c5a97966154a71c193585926b210109c76497dd2bd10385f11144ca9a"
+  },
+  "C532_2_to_OIL_5V_mm": 0.14979999999999905,
+  "USB_DP_L4_over_L2": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.90648355141149,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.9620793944684692
+  },
+  "USB_DM_L4_over_L2": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654000373174,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345017290827
+  },
+  "USB_DP_L4_over_L3": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.90648355141149,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.9620793944684692
+  },
+  "USB_DM_L4_over_L3": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654000373174,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345017290827
+  },
+  "USB_DP_L4_over_L5": {
+    "trace_mm": 23.809348462417585,
+    "ground_mm": 22.90648355141149,
+    "other_mm": 0.29957479478304627,
+    "projected_ground_fraction": 0.9620793944684692
+  },
+  "USB_DM_L4_over_L5": {
+    "trace_mm": 23.491933743801493,
+    "ground_mm": 22.590654000373174,
+    "other_mm": 0.29998113864378134,
+    "projected_ground_fraction": 0.9616345017290827
+  }
+}

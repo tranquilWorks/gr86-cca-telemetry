@@ -106,7 +106,13 @@ bool Endpoint::next(uint64_t t, const State& state, Packet& out) {
     return frame(REV1_MONITOR_LAP,0,t,state.monitor,28,out);
   }
   if (!count_ || (!cursor_ && t < samplesAt_)) return false;
-  if (!cursor_) samplesAt_ = t+static_cast<uint64_t>(period_)*1000;
+  if (!cursor_) {
+    const uint64_t period = static_cast<uint64_t>(period_) * 1000;
+    // Keep the display cadence on its original phase despite service jitter.
+    // Skip missed slots after stalls, never send a backlog of batches.
+    if (!display_ || !samplesAt_) samplesAt_ = t + period;
+    else samplesAt_ += ((t - samplesAt_) / period + 1) * period;
+  }
   uint8_t payload[REV1_MAX_PAYLOAD]; const size_t count = std::min<size_t>(REV1_MAX_SAMPLES,count_-cursor_);
   rev1_put_u16(payload,count); rev1_put_u16(payload+2,0);
   for (size_t i=0; i<count; ++i) sample(ids_[cursor_++],t,payload+4+12*i);

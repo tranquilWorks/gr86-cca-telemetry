@@ -25,7 +25,10 @@ class J201:
                     lines.append(line)
                     if len(lines)==len(labels):return '\n'.join(lines)
                 elif lines:raise IOError('inconsistent CAL SHOW')
-            elif (text=='CAL RAW' or text.startswith('CAL REF ')) and line.startswith('RAW '):return line
+            elif text.startswith('CAL REF ') and line.startswith('REF '):return line
+            elif (text=='CAL RAW' or text.startswith('CAL REF ')) and line.startswith('RAW '):
+                if text!='CAL RAW' and line!='RAW INVALID':raise IOError('unexpected signal during reference probe')
+                return line
             elif text.startswith('CAL ADC ') and line.startswith('ADC point saved'):return line
             elif text.startswith('CAL VERIFY ') and line=='ADC measured error bound saved':return line
         raise TimeoutError('J201 response lost. Quarantine and inspect saved calibration before retry.')

@@ -41,7 +41,8 @@ def retention(rows,mode,err):
 def limits(m):
     for k,lim in [('can_s',2),('oil_s',3),('sd_s',5),('ble_s',5),('cold_fix_s',60),('hot_fix_s',5)]:
         v=m[k];finite(v);check(0<v<=lim,k)
-    for k in ('can1_tx','can1_ack','can1_active_errors','steady_resets','hidden_loss','stale_healthy'):
+    for k in ('can1_tx','can1_ack','can1_active_errors','steady_resets','hidden_loss','stale_healthy',
+              'manual_restarts','unmarked_reboots','loaded_j401','sd_during_bulk_ramp'):
         check(type(m[k]) is int and m[k]==0,k)
     for k,lo,hi in [('crank_resets',0,1),('junction_upper_C',-40,125),('oil_board_min_V',4.90,5.10),
                     ('oil_board_max_V',4.90,5.10),('remote_min_V',4.75,5.25),('remote_max_V',4.75,5.25),
@@ -50,16 +51,23 @@ def limits(m):
                     ('u121_total_peak_A',.001,.93),('main_fuse_A',.001,.8),('screen_peak_A',.001,1),
                     ('u151_efficiency',.8,1),('u1401_efficiency',.8,1),('enclosure_ambient_C',-40,60),
                     ('thermal_resistance_C_per_W',.01,43.4),('usb_min_ohm',81,99),
-                    ('usb_max_ohm',81,99),('ratio_error',0,.006)]:
+                    ('usb_max_ohm',81,99),('ratio_error',0,.006),
+                    ('reset_delay_min_ms',180,420),('reset_delay_max_ms',180,420),
+                    ('c206_settle_ms',.001,180),('bulk_at_write_mA',.001,3.44),
+                    ('F1_combined_peak_A',.001,1.8),('display_recovery_s',.001,float('inf'))]:
         finite(m[k]);check(lo<=m[k]<=hi,k)
     for stem,unit in [('oil_board','V'),('remote','V'),('usb','ohm')]:
         check(m[f'{stem}_min_{unit}']<=m[f'{stem}_max_{unit}'],'inverted extrema')
+    check(m['reset_delay_min_ms']<=m['reset_delay_max_ms'],'reset delay extrema')
+    check(m['c206_settle_ms']<m['reset_delay_min_ms'],'C206 still charging at reset release')
+    check(max(m['main_fuse_A'],m['screen_peak_A'])<=m['F1_combined_peak_A']<=m['main_fuse_A']+m['screen_peak_A'],
+          'inconsistent F1 branch peaks')
     finite(m['presentation_latency_ms'])
     check(m['presentation_latency_ms']>0,'presentation_latency_ms')
     finite(m['combined_drain_upper_uA'])
     check(m['combined_drain_upper_uA']>0 and m['sensor_load_mA']>0,'missing load')
     check(type(m['crank_resets']) is int,'crank reset count')
-required='first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire presentation branch_currents loom pressure imu pps reference camera assembly reviewer'.split()
+required='first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure imu pps reference camera assembly reviewer'.split()
 def inspect(folder):
     f=folder/'run.json'
     report={'automatic_release':False,'source':'operator input required','results':{}}

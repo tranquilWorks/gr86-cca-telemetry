@@ -80,6 +80,7 @@ class Simulation:
             if self.fault=='ratio' and self.signal==1.4:err=.014
             if self.fault=='ratio' and abs(self.exc-5.054)<.003:err=.014
             gain=.73 if self.fault=='span' else GAIN
+            if s.startswith('CAL REF '):return f'REF {self.t+1000} {self.exc*gain:.7f}'
             return f'RAW {self.t} {self.t+1000} {self.signal*GAIN+err:.7f} {self.exc*gain+(err if self.fault=="ratio" and abs(self.exc-5.054)<.003 else 0):.7f}'
         if self.fault=='save':return 'ADC save FAILED'
         k=words[2]
@@ -150,13 +151,23 @@ def run(dut,fixture,report,connected=False):
                 uncertainty=meta['uncertainty_V']
                 require(stable and .3<=sig<=4.7 and 4.90+uncertainty<=exc<=5.10-uncertainty and 0<=amps<=.075,'DMM or interlock')
                 # Single-use metered reference sample, never enables runtime validity.
-                answer=cmd(f'CAL REF {exc:.6f}' if k=='EXC' and not verified else 'CAL RAW').strip()
-                match=re.fullmatch(r'RAW (\d+) (\d+) ([0-9.]+) ([0-9.]+)',answer)
-                require(match,'invalid ADC')
-                t=int(match[1]),int(match[2])
-                require(last is None or all(0<((x-y)&0xffffffff)<30000000 for x,y in zip(t,last)),'stale ADC')
-                last=t
-                known,raw=(sig,float(match[3])) if k=='SIG' else (exc,float(match[4]))
+                probe=k=='EXC' and not verified
+                answer=cmd(f'CAL REF {exc:.6f}' if probe else 'CAL RAW').strip()
+                if probe:
+                    match=re.fullmatch(r'REF (\d+) ([0-9.]+)',answer)
+                    require(match,'invalid reference')
+                    t=(None,int(match[1]))
+                    known,raw=exc,float(match[2])
+                    require(abs(raw/GAIN-known)<=.040,'meter disagreement')
+                else:
+                    match=re.fullmatch(r'RAW (\d+) (\d+) ([0-9.]+) ([0-9.]+)',answer)
+                    require(match,'invalid ADC')
+                    t=int(match[1]),int(match[2])
+                    known,raw=(sig,float(match[3])) if k=='SIG' else (exc,float(match[4]))
+                require(all(x is None or 0<=x<=0xffffffff for x in t),'timestamp range')
+                require(last is None or all(x is None or y is None or 0<((x-y)&0xffffffff)<30000000
+                                           for x,y in zip(t,last)),'stale ADC')
+                last=tuple(x if x is not None or last is None else last[i] for i,x in enumerate(t))
                 value=setting if k=='SIG' else voltage(setting)
                 require(abs(known-value)<.025 and 0<=raw<=5.25,'stimulus or range')
                 values.append((raw,known))

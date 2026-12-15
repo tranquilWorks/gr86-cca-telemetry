@@ -1,7 +1,9 @@
-7f76c33ad25a117dcc3eef820e99dc0984cd028eae9d484e1965833d992771e8
-GR1 build input SHA-256 7f76c33ad25a117dcc3eef820e99dc0984cd028eae9d484e1965833d992771e8
-Sketch uses 871779 bytes (26%) of program storage space. Maximum is 3342336 bytes.
+9da9412be312e5e82930b3e626dc149c698a4847797838c8093159a26d950de2
+GR1 build input SHA-256 9da9412be312e5e82930b3e626dc149c698a4847797838c8093159a26d950de2
+Sketch uses 872311 bytes (26%) of program storage space. Maximum is 3342336 bytes.
 Global variables use 81396 bytes (24%) of dynamic memory, leaving 246284 bytes for local variables. Maximum is 327680 bytes.
 esp32:esp32 3.3.6     4.0.0  esp32
 Sketch uses 340031 bytes (10%) of program storage space. Maximum is 3342336 bytes.
 Global variables use 24012 bytes (7%) of dynamic memory, leaving 303668 bytes for local variables. Maximum is 327680 bytes.
+
+Compiler diagnostics included missing field initializer warnings in the pinned Arduino ESP32 TinyUSB and SPI headers. Both builds completed. No firmware was flashed.

@@ -1,0 +1,82 @@
+{
+  "unmodeled_courtyards": [],
+  "C407": {
+    "assumed_body_xy_mm": [
+      33.55,
+      -8.86,
+      44.55,
+      -1.86
+    ],
+    "rear_height_mm": 12,
+    "nearest_rear_courtyard": [
+      0.6,
+      "R412"
+    ],
+    "edge_drawing_bbox_clearance_mm": 1.115,
+    "north_edge_clearance_mm": 1.14
+  },
+  "R1401": {
+    "courtyard": [
+      37.425,
+      69.025,
+      40.475,
+      70.575
+    ],
+    "nearest_same_side_courtyard": [
+      0.53,
+      "R1402"
+    ],
+    "nominal_pad_windows": {
+      "1": [
+        37.725,
+        69.325,
+        38.525,
+        70.275
+      ],
+      "2": [
+        39.375,
+        69.325,
+        40.175,
+        70.275
+      ]
+    }
+  },
+  "R1403": {
+    "courtyard": [
+      41.005,
+      70.575,
+      44.395,
+      72.465
+    ],
+    "nearest_same_side_courtyard": [
+      0.08,
+      "R1402"
+    ],
+    "nominal_pad_windows": {
+      "1": [
+        43.2,
+        70.92,
+        44.1,
+        72.12
+      ],
+      "2": [
+        41.3,
+        70.92,
+        42.2,
+        72.12
+      ]
+    }
+  },
+  "J705": {
+    "courtyard": [
+      5.875,
+      75.155,
+      20.125,
+      88.915
+    ],
+    "nearest_same_side_courtyard": [
+      0.61,
+      "U1102"
+    ]
+  }
+}

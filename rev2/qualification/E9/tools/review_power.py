@@ -1,18 +1,24 @@
 """P1 simultaneous current, loss and end-point screens. Limits are test allocations."""
 from pathlib import Path
-import csv,json,itertools,math
+import csv,json,itertools,math,sys
 home=Path(__file__).resolve().parents[1]
 out=home/'checks'
+catalog=sys.argv[1:]==['--catalog']
+if sys.argv[1:] and not catalog:raise SystemExit('expected --catalog or no arguments')
+paths=out/('routing/catalog-paths.csv' if catalog else 'paths.csv')
 def rows(p):
     with p.open() as f:return list(csv.DictReader(f))
 def save(name,data):
+    if catalog:
+        if name!='concurrent.csv':return
+        name='routing/catalog-concurrent.csv'
     with (out/name).open('w',newline='') as f:
         w=csv.DictWriter(f,list(data[0]))
         w.writeheader()
         w.writerows([{k:round(v,7) if isinstance(v,float) else v for k,v in row.items()} for row in data])
-r={a['load']:float(a['mOhm'])/1000 for a in rows(out/'paths.csv')}
+r={a['load']:float(a['mOhm'])/1000 for a in rows(paths)}
 pins=json.loads((out/'pins.json').read_text())
-for a in rows(out/'paths.csv'):
+for a in rows(paths):
     for k in ['source','load']:
         part,pad=a[k].split('.')
         assert pins[part][pad]==a['net']
@@ -21,15 +27,35 @@ peak=max(float(a['peak_mA']) for a in rows(home/'bench/retention/results.csv'))
 # Five named 3V3 consumers then driver, remaining digital, switched bulk, GNSS,
 # antenna, 5V housekeeping, analog, display input demand on its own branch.
 loads=[
- ('recording',240,100,35,30,30,60,40,0,45,0,10,10,.32),
+ ('recording',240,100,35,30,30,60,40,3.44,45,0,10,10,.32),
  ('start_write',360,180,40,40,40,65,45,20,45,0,10,10,1.0),
  ('all_peaks',500,250,50,50,50,65,50,50,55,20,10,10,1.0)]
+# U153, C166 and C206. TI SLVSGK4A Eq 4 uses pF and us/V.
+# Treat the slope scale and enable offsets as sensitivities, never guaranteed limits.
+assert pins['C206']['1']==pins['R158']['2']==pins['R168']['1']=='3V3_BULK_DAMPED'
+assert pins['U153']['6']==pins['C166']['1']=='3V3_BULK_CT'
+assert pins['U202']['4']==pins['R204']['2']=='SUP_RESET_DELAY'
+assert pins['U401']['11']==pins['L406']['1'] and pins['L406']['2']==pins['J401']['1']
+bulk=[]
+for ct,cap,scale,enable in itertools.product((64600,68000,71400),(544,680,816),(.75,1,1.25),(0,100,200,400)):
+    slope=(.35*ct+20)*scale
+    finish=enable+3.4*slope/1000
+    bulk.append(dict(ct_pF=ct,cap_uF=cap,slope_scale=scale,enable_offset_ms=enable,
+                     charge_mA=1000*cap/slope,bleed_mA=3.4/.99,finish_ms=finish,
+                     overlaps_earliest_reset=finish>180,overlaps_earliest_sd=finish>360))
+save('bulk-timing.csv',bulk)
+# Keep the original 20 mA allocation for comparison. Explicitly replace
+# it in the physically separated and overlapping scenarios, without adding it twice.
+peak_bulk=max(x['charge_mA']+x['bleed_mA'] for x in bulk)
+for case,bulk_ma,ant in [('settled',3.44,0),('settled_active20',3.44,20),('write_active20',20,20),
+                         ('charge_overlap',peak_bulk,0),('charge_active31',peak_bulk,31)]:
+    loads.append((case,*loads[1][1:8],bulk_ma,45,ant,10,10,1.0))
 cols='case ESP_BLE SD CAN2_controller CAN1 CAN2 RS485 other_digital switched_bulk GPS10Hz antenna housekeeping5 analog5 display_A'.split()
 save('allocations.csv',[dict(zip(cols,x)) for x in loads])
 budget=[]
 for row,vin,ta,theta,eta in itertools.product(loads,[8,12,16],[60,85],[43.4,70],[.75,.80,.85,.90]):
     name,*numbers,display=row
-    cpu,sd,mcp,can1,can2,driver,other,bulk,gnss,antenna,house,analog=[a*.001 for a in numbers]
+    cpu,sd,mcp,can1,can2,driver,other,bulk_load,gnss,antenna,house,analog=[a*.001 for a in numbers]
     digital=sum(numbers[:8])*.001
     gps=gnss+antenna+.002+(peak/1000 if name!='recording' else 0)
     # Worst specified rail power at minimum local input floors. Reject if floors do not hold.
@@ -58,18 +84,26 @@ for row,vin,ta,theta,eta in itertools.product(loads,[8,12,16],[60,85],[43.4,70],
     checks=dict(current=i<=1 and i5<=.99,thermal=tj<=125,main_fuse=main<=.80,
         endpoints=buckin>=4.55 and sensorin>=4.65 and analog_min>=4.5 and min(cpu_min,remote_min,sd_min,gpsmin)>=3,
         screen=terminal>=7 and display<=1)
-    proposed=ta<=60 and theta<=43.4 and eta>=.80 and i<=.93 and all(checks.values())
+    proposed=name in ("recording","settled") and ta<=60 and theta<=43.4 and eta>=.80 and i<=.93 and all(checks.values())
     budget.append(dict(proposed_test=proposed,case=name,local_V=vin,ambient_C=ta,theta=theta,efficiency=eta,
         digital_A=digital,buck_in_A=buck,sensor_in_A=sensor,gps_A=gps,analog_A=analog,house_A=house,
         external_A=i5,total_A=i,loss_W=heat,junction_C=tj,main_A=main,display_A=display,
         F1_A=common,required_feed_V=feed,display_V=terminal,buck_V=buckin,sensor_V=sensorin,
         analog_V=analog_min,gps_in_V=gpsin,gps_V=gpsmin,cpu_V=cpu_min,sd_V=sd_min,other3V3_V=remote_min,
-        excluded=' '.join(k for k,v in checks.items() if not v) or 'screen only'))
+        headroom_mA=(.93-i)*1000,
+        excluded=' '.join(k for k,v in checks.items() if not v) or ('over test current' if i>.93 else 'screen only')))
 save('concurrent.csv',budget)
 for x in budget:
     if x['local_V']==8 and x['theta']==43.4 and x['efficiency']==.80 and x['ambient_C']==85:
         print(x['case'],*[round(x[k],4) for k in ['external_A','total_A','junction_C','main_A','F1_A','required_feed_V','buck_V','other3V3_V']],x['excluded'])
 assert all(x['excluded']!='screen only' for x in budget if x['case']=='all_peaks')
-assert len(budget)==144
+assert len(budget)==384
+corner={x['case']:x for x in budget if (x['local_V'],x['efficiency'],x['theta'],x['ambient_C'])==(8,.8,43.4,60)}
+assert abs(corner['write_active20']['total_A']-corner['start_write']['total_A']-.020)<1e-10
+assert corner['settled']['total_A']<.93<corner['settled_active20']['total_A']
+assert corner['charge_overlap']['total_A']>.93 and not corner['charge_overlap']['proposed_test']
+assert all(not x['overlaps_earliest_reset'] for x in bulk if x['enable_offset_ms']==0)
+assert any(x['overlaps_earliest_sd'] for x in bulk)
+assert all(not x['proposed_test'] for x in budget if x['case'] not in ('recording','settled'))
 assert sum(x['proposed_test'] for x in budget)==18
 assert not any(x['proposed_test'] for x in budget if x['ambient_C']>=85 or x['case']=='all_peaks')

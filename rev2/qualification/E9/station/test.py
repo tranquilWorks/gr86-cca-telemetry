@@ -59,3 +59,10 @@ for fault in ('loaded','guard','bounds','point','revision','binding','reboot'):
     except ValueError:assert adapter.is_off()
     else:raise AssertionError(fault)
 print('PASS guarded shutdown and substituted bounds, stale revision, identity and point failures')
+unit.port.lines=[b'REF 32000 3.9675000']
+assert unit.command('CAL REF 4.950000')=='REF 32000 3.9675000'
+unit.port.lines=[b'RAW 12000 13000 2.0000000 3.9675000']
+try:unit.command('CAL REF 4.950000')
+except IOError:pass
+else:raise AssertionError('mixed REF and RAW')
+print('PASS independent metered reference framing and rejection of legacy mixed response')

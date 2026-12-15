@@ -12,7 +12,6 @@ import shapely as sh
 import numpy as np
 F=['F.Cu','In1','In2','In3','In4','B.Cu']
 def visit(l,islands,names):
- assert all(len(n)==1 for n in names)
  g=sh.union_all([p for p,n in zip(islands,names) if n=={'GND'}])
  sh.prepare(g)
  ground.append(g)
@@ -21,6 +20,8 @@ b=json.load(open(run/'geometry.json'))
 r=compare(run/'films',run/'test.d356',visit)
 (run/"ipc.json").write_text(json.dumps(r,indent=1))
 print(r["layers"],r["records"],r["nets"],r["plated_barrels"])
+if r['unprobed_conductive_groups']:
+ raise ValueError(f"Unclassified copper, Gerber coordinates in mm {r['unprobed_islands']}")
 assert len(ground)==6 and r["nets"]==279 and r["plated_barrels"]==len(b["v"])+52 and not any(r[k]for k in ('opens','shorts','unmatched','unprobed_conductive_groups'))
 def read(name):
  with open(base/(name+'.csv')) as f:return list(csv.DictReader(f))

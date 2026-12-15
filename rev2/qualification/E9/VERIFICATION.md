@@ -68,3 +68,20 @@ sh tools/render.sh "$w"
 ```
 
 Regeneration writes assembly and review outputs. The native script rebuilds E8 into a fresh scratch E9, including filled zones, then compares the CAD tree, parts and delta. It repeats ERC, DRC, connectivity and parity and compares an independently exported XML netlist after removing only the date and checkout path. See [ERC](checks/erc), [9 DRC](checks/drc), [10 DRC](checks/drc10) including inherited ignored categories. Both versions report zero violations, unconnected pads and footprint errors. No rules changed for E9. The CAM script makes a separate stencil copy and compares the plotted copper and drills against IPC D-356. The model scripts consume this geometry. The recorded E9 regulator file matches all 13,664 rows including the expected negative controls. Filenames, timestamps and rendering environments can change binary plot hashes. Compare new plots to a fresh electrical export before replacing the frozen set. The candidate SHA256SUMS covers all E9 files except itself and local tool caches.
+
+## December 15 review replay
+
+The [review response](ROUTING-RESPONSE.md) records the baseline, measured differences in software and open decisions. Run the host tests above with assertions enabled. The optional control for station/corners.py is an unmodified trusted copy of cca_telemetry.ino at 894fe28. To rerun the additional analyses, retain the completed original cam.sh output in $w and use these commands from E9. Use exact 9.0.9 for PY and K9. The K10 control used 10.0.6.
+
+```sh
+"$PY" tools/access.py > "$w/access.json"
+"$CAM" tools/stack_review.py "$w/geometry.json"
+python3 tools/review_power.py --catalog
+scratch=$(mktemp -d)
+bash bench/outer160/replay.sh "$scratch/outer"
+# Expected hold status 2 after validating the nine land gaps
+bash tools/cam_replay.sh "$scratch/audit" "$w" "$scratch/outer"
+# Expected hold status 2 after both KiCad 10 plots fail classification
+```
+
+Run the last two commands separately. Inspect the reports and the hold message. A missing input, unexpected violation count or failed assertion needs investigation. The comparison uses the same absolute IPC test coordinates for the two plot generators. Compare geometry and counts across runs because Gerber headers carry timestamps. The [unclassified polygon records](checks/routing/original-10.json) use Gerber coordinates, with Y inverted from KiCad. The board manifest covers E9. The shared copper6.py and rails.py are tracked in the parent directory by Git.
