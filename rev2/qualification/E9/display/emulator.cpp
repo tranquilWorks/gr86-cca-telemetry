@@ -1,0 +1,53 @@
+#include "dash/dash.h"
+#include "endpoint.h"
+#include "live.h"
+#include <cassert>
+#include <cstdio>
+using namespace wired;
+int main(){
+ Endpoint logger(true);
+ Dash screen;
+ Packet down,up;
+ Decoder lcd,host;
+ FrameView msg{},req{};
+ auto receive=[](Decoder& d,Packet& p,FrameView& m){
+  int n=0;
+  for(size_t i=0;i<p.length;i++)n+=d.feed(p.bytes[i],m);
+  return n;
+ };
+ uint8_t storage[32]={1,1};
+ State state{123,0,nullptr,nullptr,storage};
+ logger.attach();
+ assert(logger.next(1000,state,down)&&receive(lcd,down,msg));
+ assert(!screen.frame(msg,1,up)&&screen.known);
+ auto poll=[&](unsigned id,unsigned delay=0){
+   assert(logger.poll(id,2000,down)&&receive(lcd,down,msg));
+   return screen.frame(msg,screen.lastHello+1,up,delay);
+ };
+ assert(!poll(1,11000)&&!poll(1)); // skipped late, reject duplicate
+ assert(poll(2)&&receive(host,up,req)&&req.type==REV1_COMMAND);
+ logger.command(req,state);
+ assert(logger.next(3000,state,down)&&receive(lcd,down,msg));
+ assert(!screen.frame(msg,3,up)&&screen.joined);
+ assert(poll(3)&&receive(host,up,req)&&req.type==REV1_ACK);
+ assert(!poll(3));
+ auto get=[&](unsigned t){
+   assert(logger.next(t*1000ULL,state,down)&&receive(lcd,down,msg));
+   assert(!screen.frame(msg,t,up));
+ };
+ get(4); assert(screen.storage==1);
+ storage[1]=2;get(5);assert(screen.storage==2);
+ screen.policy.psi=20;
+ for(int t=10;t<=410;t+=50){
+   update(1,4000,t*1000);update(2,68948,t*1000);update(3,8500,t*1000);
+   get(t);assert(screen.valid(2,t));assert(screen.pressureAlarm(t)==(t>=360));
+ }
+ update(2,24*6895,460000);update(1,4000,460000);get(460);
+ assert(!screen.pressureAlarm(460)&&!screen.valid(2,711));
+ down.bytes[4]^=1;assert(!receive(lcd,down,msg)&&lcd.errors());
+ state.bootId++;get(1002);assert(!screen.joined&&!screen.valid(2,1002)&&!screen.storage);
+ assert(poll(1)); // also check request ID reset
+ Dash fresh;assert(!fresh.frame(msg,1003,up));
+ assert(!screen.frame(msg,4000,up));
+ puts("PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot");
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "block": 0,
+    "start_us": 1000000,
+    "end_us": 5000000,
+    "label": "lap A \u2022 turn 1",
+    "channels": {
+      "latitude": {
+        "min": 33.2,
+        "max": 33.20027,
+        "n": 4
+      },
+      "longitude": {
+        "min": -112.0,
+        "max": -112.0,
+        "n": 4
+      },
+      "GNSS speed": {
+        "min": 10.0,
+        "max": 10.0,
+        "n": 4
+      },
+      "rpm": {
+        "min": 3000,
+        "max": 3030,
+        "n": 4
+      },
+      "oil temperature": {
+        "min": 88,
+        "max": 88,
+        "n": 4
+      },
+      "coolant": {
+        "min": 90,
+        "max": 90,
+        "n": 4
+      },
+      "brake": {
+        "min": 0,
+        "max": 1,
+        "n": 4
+      },
+      "longitudinal": {
+        "min": 14.64,
+        "max": 14.64,
+        "n": 40
+      },
+      "lateral": {
+        "min": 610.0,
+        "max": 610.0,
+        "n": 40
+      },
+      "filtered": {
+        "min": 41.0,
+        "max": 41.3,
+        "n": 40
+      },
+      "raw": {
+        "min": 42.0,
+        "max": 42.3,
+        "n": 40
+      }
+    }
+  },
+  {
+    "block": 0,
+    "start_us": 5000000,
+    "end_us": 9000000,
+    "label": "lap B \u2022 turn 1",
+    "channels": {
+      "latitude": {
+        "min": 33.20036,
+        "max": 33.20063,
+        "n": 4
+      },
+      "longitude": {
+        "min": -112.0,
+        "max": -112.0,
+        "n": 4
+      },
+      "GNSS speed": {
+        "min": 10.0,
+        "max": 10.0,
+        "n": 4
+      },
+      "rpm": {
+        "min": 3040,
+        "max": 3070,
+        "n": 4
+      },
+      "oil temperature": {
+        "min": 88,
+        "max": 88,
+        "n": 4
+      },
+      "coolant": {
+        "min": 90,
+        "max": 90,
+        "n": 4
+      },
+      "brake": {
+        "min": 0,
+        "max": 1,
+        "n": 4
+      },
+      "longitudinal": {
+        "min": 14.64,
+        "max": 14.64,
+        "n": 40
+      },
+      "lateral": {
+        "min": 610.0,
+        "max": 610.0,
+        "n": 40
+      },
+      "filtered": {
+        "min": 41.4,
+        "max": 41.7,
+        "n": 39
+      },
+      "raw": {
+        "min": 42.4,
+        "max": 42.7,
+        "n": 39
+      }
+    }
+  }
+]

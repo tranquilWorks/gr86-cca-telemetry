@@ -1,0 +1,44 @@
+[
+  {
+    "folder": "000-00000001",
+    "identity": {
+      "kind": "identity",
+      "unit": "0000000000000005",
+      "boot": "000000000000007b",
+      "family": "00000001",
+      "reset": 1,
+      "segment": 0,
+      "start": "initial"
+    },
+    "review": false,
+    "gap_to_other_sessions_us": null
+  },
+  {
+    "folder": "001-00000002",
+    "identity": {
+      "kind": "identity",
+      "unit": "0000000000000005",
+      "boot": "000000000000007c",
+      "family": "00000002",
+      "reset": 1,
+      "segment": 0,
+      "start": "initial"
+    },
+    "review": true,
+    "gap_to_other_sessions_us": null
+  },
+  {
+    "folder": "002-00000003",
+    "identity": {
+      "kind": "identity",
+      "unit": "0000000000000005",
+      "boot": "000000000000007d",
+      "family": "00000003",
+      "reset": 1,
+      "segment": 0,
+      "start": "initial"
+    },
+    "review": true,
+    "gap_to_other_sessions_us": null
+  }
+]

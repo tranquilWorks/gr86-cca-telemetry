@@ -1,0 +1,68 @@
+{
+  "decoder": "E9.1",
+  "segments": [
+    {
+      "name": "00000001.GR1",
+      "sha256": "bc0e0dbd751b8b3d1e555c7d340816b8d24400ce9e185b914d95c6e084c511b0",
+      "size": 32096,
+      "valid_bytes": 32096,
+      "diagnostics": [],
+      "tail_bytes": 0
+    },
+    {
+      "name": "00000001.001",
+      "sha256": "a5c5c9e80d803da7ecc312d33f18e690212e41f07ab1b1ce4657ae26c3a9ac8b",
+      "size": 32096,
+      "valid_bytes": 32096,
+      "diagnostics": [],
+      "tail_bytes": 0
+    }
+  ],
+  "gaps": [],
+  "end": "unknown, no clean-stop marker",
+  "alignment": {
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "bias_mg": [
+      0,
+      0,
+      0
+    ],
+    "version": "sim1",
+    "unit": "0000000000000005"
+  },
+  "clock_bound_us": 100,
+  "header": {
+    "chain_seed": 9,
+    "kind": "header",
+    "mono_us": 10000,
+    "source_id": "0000000200000001",
+    "board_profile": 7,
+    "harness_contract": 2
+  },
+  "identity": {
+    "kind": "identity",
+    "unit": "0000000000000005",
+    "boot": "000000000000007b",
+    "family": "00000001",
+    "reset": 1,
+    "segment": 0,
+    "start": "initial"
+  },
+  "unjoined": []
+}

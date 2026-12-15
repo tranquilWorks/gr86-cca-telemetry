@@ -1,0 +1,75 @@
+{
+  "decoder": "E9.1",
+  "segments": [
+    {
+      "name": "00000002.GR1",
+      "sha256": "16886de13eda753837da481641ddcee5df555f16bc8c55eb3336cf15e92c39e8",
+      "size": 131,
+      "valid_bytes": 128,
+      "diagnostics": [
+        "byte 96: sequence gap (expected 1, got 3)",
+        "byte 128: short record (3 of 32 bytes); verified prefix 128 bytes"
+      ],
+      "tail_bytes": 3
+    }
+  ],
+  "gaps": [
+    {
+      "segment": 0,
+      "sequence": 3,
+      "reason": "sequence gap",
+      "duration_us": null
+    },
+    {
+      "segment": 0,
+      "reason": "invalid or truncated",
+      "duration_us": null
+    }
+  ],
+  "end": "unknown, no clean-stop marker",
+  "alignment": {
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "bias_mg": [
+      0,
+      0,
+      0
+    ],
+    "version": "sim1",
+    "unit": "0000000000000005"
+  },
+  "clock_bound_us": 100,
+  "header": {
+    "chain_seed": 9,
+    "kind": "header",
+    "mono_us": 10000,
+    "source_id": "0000000200000001",
+    "board_profile": 7,
+    "harness_contract": 2
+  },
+  "identity": {
+    "kind": "identity",
+    "unit": "0000000000000005",
+    "boot": "000000000000007c",
+    "family": "00000002",
+    "reset": 1,
+    "segment": 0,
+    "start": "initial"
+  },
+  "unjoined": []
+}

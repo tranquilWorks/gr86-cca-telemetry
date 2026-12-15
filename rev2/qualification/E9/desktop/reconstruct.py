@@ -1,0 +1,187 @@
+"""Stream validated GR1 families to separate, loss-aware boot timelines."""
+import argparse,bisect,contextlib,csv,datetime as dt,hashlib,io,json,math,re,sys
+from collections import defaultdict
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'firmware-source/firmware/rev1/tools'))
+import read_session as gr
+from analysis import Review
+
+def dump(p,obj):
+    p.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n')
+
+class Clock:
+    """Only interpolate between adjacent, uniquely paired PPS and dated RMC observations."""
+    def __init__(self,qualified):
+        self.qualified=qualified
+        self.edges=[]
+        self.fixes=[]
+        self.intervals=[]
+        self.starts=[]
+
+    def add(self,r):
+        if r['kind']=='pps':
+            self.edges.append(r)
+        if r['kind']=='rmc_utc':
+            self.fixes.append(r)
+
+    def finish(self):
+        observations=defaultdict(list)
+        for f in self.fixes:
+            if f['utc_ms_of_day']%1000==0 or not f['fix_valid']:
+                observations[f['mono_us']].append(f)
+        times=sorted(observations)
+        previous=None
+        seen=set()
+        for edge in self.edges:
+            t=edge['mono_us']
+            a,b=bisect.bisect_left(times,t),bisect.bisect_right(times,t+450000)
+            candidates=[f for k in times[a:b] for f in observations[k]]
+            if (len(candidates)!=1 or not candidates[0]['fix_valid'] or
+                    edge['edges_since_service']!=1 or not edge['cadence_plausible'] or
+                    abs(edge['interval_us']-1000000)>250):
+                previous=None
+                continue
+            f=candidates[0]
+            day=dt.date.fromisoformat(f['date'])
+            utc=(day-dt.date(1970,1,1)).days*86400000000+1000*f['utc_ms_of_day']
+            count=edge['edge_count']
+            if utc in seen or f['epoch_id'] is None:
+                previous=None
+                continue
+            seen.add(utc)
+            if previous:
+                old,base,n,epoch=previous
+                if (utc-base==1000000 and abs(t-old-1000000)<=250 and
+                    (count-n)&0xffffffff==1 and epoch!=f['epoch_id'] and
+                    not any(not x['fix_valid'] for k in times[bisect.bisect_left(times,old):a] for x in observations[k])):
+                    self.starts.append(old)
+                    self.intervals.append(dict(start_us=old,end_us=t,proposed_utc_us=base,
+                        drift_ppm=t-old-1000000,phase_us=f['mono_us']-t,qualified=self.qualified))
+            previous=(t,utc,count,f['epoch_id'])
+
+    def map(self,t):
+        i=bisect.bisect_right(self.starts,t)-1
+        if i>=0:
+            x=self.intervals[i]
+            if t<=x['end_us']:
+                if self.qualified:
+                    return (x['proposed_utc_us']+round((t-x['start_us'])*1e6/(x['end_us']-x['start_us'])),
+                            self.qualified+250,'paired')
+                return None,None,'phase unverified'
+            if t-x['end_us']<=2000000:
+                return None,None,'holdover unqualified'
+        return None,None,'unknown'
+
+class Counter:
+    def __init__(self):
+        self.n=0
+    def write(self,b):
+        self.n+=len(b)
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(1<<20),b''):
+            h.update(block)
+    return h.hexdigest()
+
+def decode(parts,root,phase,alignment,windows):
+    state=gr.FamilyState()
+    report=dict(decoder='E9.1',segments=[],gaps=[],end='unknown, no clean-stop marker',
+                alignment=alignment,clock_bound_us=phase)
+    clocks=defaultdict(lambda:Clock(phase))
+    block=0
+    with (root/'observations.jsonl').open('w') as raw:
+        for i in range(max(parts)+1):
+            if i not in parts or len(parts[i])!=1:
+                report['gaps'].append(dict(segment=i,reason='missing or ambiguous segment',duration_us=None))
+                break
+            p=parts[i][0]
+            record=dict(name=p.name,sha256=sha(p),size=p.stat().st_size)
+            report['segments'].append(record)
+            counter=Counter()
+            errors=io.StringIO()
+            class Sink:
+                last=0
+                def write(self,s):
+                    nonlocal block
+                    if not s.strip():return
+                    r=json.loads(s)
+                    if r['kind']=='header':report['header']=r
+                    elif r['kind']=='identity':
+                        if r['family']!=p.stem.upper():raise ValueError('filename vs recording family')
+                        report.setdefault('identity',r)
+                    else:
+                        if errors.tell()!=self.last:
+                            block+=1
+                            self.last=errors.tell()
+                            report['gaps'].append(dict(segment=i,sequence=r['sequence'],reason='sequence gap',duration_us=None))
+                        clocks[block].add(r)
+                        raw.write(json.dumps(dict(r,segment=i,block=block,source=p.name))+'\n')
+            with p.open('rb') as f,contextlib.redirect_stderr(errors):
+                try:bad=gr.read(f,counter,Sink(),family=state)
+                except ValueError as e:
+                    print(str(e),file=errors);bad=True
+            record.update(valid_bytes=counter.n+(32 if i and counter.n else 0),
+                          diagnostics=errors.getvalue().splitlines())
+            record['tail_bytes']=record['size']-record['valid_bytes']
+            if bad:
+                report['gaps'].append(dict(segment=i,reason='invalid or truncated',duration_us=None))
+                break
+    report['unjoined']=[p.name for files in parts.values() for p in files
+                        if p.name not in {x['name'] for x in report['segments']}]
+    if 'identity' not in report:report['review']='unit and boot unknown, never join by filename alone'
+    for c in clocks.values():c.finish()
+    dump(root/'anchors.json',{b:c.intervals for b,c in clocks.items()})
+    if alignment and (not alignment.get('version') or not alignment.get('unit') or
+                      alignment.get('unit')!=report.get('identity',{}).get('unit')):
+        raise ValueError("alignment needs a version and matching unit")
+    review=Review(root,alignment,windows)
+    with (root/'observations.jsonl').open() as raw,(root/'timeline.jsonl').open('w') as rows:
+        last=None
+        for line in raw:
+            r=json.loads(line)
+            if r['block']!=last and last is not None:
+                print(json.dumps(dict(kind='gap',duration_us=None)),file=rows)
+            last=r['block']
+            utc,error,q=clocks[last].map(r['mono_us'])
+            r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
+            review.observe(r)
+            print(json.dumps(r,separators=(',',':')),file=rows)
+        for gap in report['gaps']:
+            if 'sequence' not in gap:print(json.dumps(dict(kind='gap',**gap)),file=rows)
+    review.finish()
+    dump(root/'manifest.json',report)
+    return report
+
+def run(files,out,phase=None,alignment=None,windows=()):
+    out.mkdir()
+    families=defaultdict(lambda:defaultdict(list))
+    for p in files:
+        if re.fullmatch(r'[0-9a-fA-F]{8}\.(GR1|[0-9a-fA-F]{3})',p.name,re.I):
+            if p.suffix=='.000' or not p.is_file():raise ValueError('invalid segment '+p.name)
+            i=0 if p.suffix.upper()=='.GR1' else int(p.suffix[1:],16)
+            families[(p.parent.resolve(),p.stem.upper())][i].append(p)
+    if not families:raise ValueError('no GR1 families')
+    results=[]
+    for j,((directory,name),parts) in enumerate(sorted(families.items())):
+        folder=out/f'{j:03}-{name}'
+        folder.mkdir()
+        report=decode(parts,folder,phase,alignment,windows)
+        results.append(dict(folder=folder.name,identity=report.get('identity'),review=bool(report.get('review') or report['gaps']),
+                            gap_to_other_sessions_us=None))
+    dump(out/'index.json',results)
+    return results
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('input',type=Path)
+    p.add_argument('out',type=Path)
+    p.add_argument('--verified-edge-bound-us',type=int)
+    p.add_argument('--alignment',type=Path)
+    p.add_argument('--windows',type=Path)
+    a=p.parse_args()
+    if a.verified_edge_bound_us is not None and a.verified_edge_bound_us<=0:p.error('positive bound required')
+    load=lambda path:json.loads(path.read_text()) if path else None
+    result=run(a.input.rglob('*.*'),a.out,a.verified_edge_bound_us,load(a.alignment),load(a.windows) or [])
+    sys.exit(int(any(v['review'] for v in result)))

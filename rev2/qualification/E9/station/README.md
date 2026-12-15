@@ -1,0 +1,40 @@
+# Profile 7 calibration station • fixture concept and software verification
+
+**Blocked for physical use.** No commissioned instrument driver, contact fit, rail waveform or production residual is on file. The [dry run](simulated.json) includes deliberately synthetic equipment identifiers and a simulated DUT. Reject earlier E6 station recipes.
+
+## Isolated fixture drawing
+
+```
+ Current limited DUT supply ───── F1.3      F1.1/2 ───── supply return
+ Controlled ignition ──────────── F1.4      J201 ─────── isolated 3.3 V UART0
+                                                        VTREF sense only
+ DC DAC high Z, ≤2 mA limit ───── J701.3    J701.2 ───── DAC return
+ Independent meter A ──────────── J701.3 to J701.2, sensor unplugged
+ Independent meter B ──────────── TP505 to TP504, rail monitor always present
+ TP510 ── U501 output side         TP509 ── private return, never tie to ground
+
+ Passive fixture, floating normally open dry contacts, mechanical interlock
+ R1401 pad 1 ●────── K1 ─── 300k or 619k ────● pad 2   lower rail
+ R1403 pad 1 ●────── K2 ─── 60k4 or 121k ────● pad 2   raise rail
+```
+
+Use the exposed resistor ends on the top side only after mechanical proof. Native XY in mm for R1401 is (38.125,69.800) to (39.775,69.800). R1403 is (43.650,71.520) to (41.750,71.520). Confirm datums and pad reach on the actual board. Use insulated compliant probes, an unloaded support nest, isolated relays, resistor at each probe and break-before-make switching. No voltage source contacts the divider or excitation. Default both open restores the regulator. Inhibit power on a bad contact map or welded relay. Check resistance and alignment with the board de-energized. Latch the fixture supply and DAC off on overvoltage, overcurrent, lost communication or interlock opening, independently of Python. Never use the fixture in the vehicle.
+
+At 0.8 V FB, 4.99 kΩ + 360 Ω over 1 kΩ + 14.3 Ω gives 5.01966 V. Trim currents are under 15 µA at nominal voltage. Model endpoints are 4.95527 and 5.08852 V, giving 107.2 mV raw separation at gain 0.804785. Only 7.2 mV nominal excess. The nominal low point also lies close to the initial software limit. Some boards may reject the fit. Abort on any actual rail violation, stale sample, nonmonotonic stimulus, ADC saturation or insufficient span. Do not change firmware limits. Measure transients and contact bounce on a protected first article, allow settling to within 1 mV for three readings, then check every saved point against CAL SHOW. Verify chosen divider tolerances and relay insulation at temperature.
+
+## Procedure
+
+Run from E9 with Python 3.11 or later.
+
+```sh
+python3 station/test.py
+python3 station/calibrate.py /tmp/E9-simulation.json --confirmed
+```
+
+The dry run uses both real firmware command formats and synthetic responses. The operator confirmation follows verification of polarity, board identity, unloaded ports, fixture wiring, output-off indication, DAC high-impedance setting and a valid independent DMM calibration. Commission a local module implementing the Simulation interface before using --adapter and --unit with the engraved serial mapped to base MAC. Its open_fixture must start de-energized. off and is_off must physically open both trim relays and inhibit outputs. metadata must independently verify the logger hash, profile, MAC, instrument identities, calibration, DAC limit, range and worst-case uncertainty. set selects a DAC voltage and one passive relay state. observe waits for fresh conversion and settling and returns measured signal, excitation, total port current and stable status. command uses J201 with bounded timeouts and returns just the complete solicited response. Reject unrelated diagnostic lines. reboot must cycle the DUT, wait for stable rails, then allow the adapter to repeat the sweep. Require a hardware watchdog for process failure.
+
+Save the original CAL SHOW. A measured transducer fit requires separate preservation and requalification before refitting either ADC channel. SIG and EXC points are saved with the DMM values, then independently checked in each direction. The simulated bound adds worst residual, repeat spread, twice meter uncertainty, 1 mV provisional allowance and 0.5 mV reboot guard. Review the actual uncertainty budget before use. Require 1–25 mV per path and (E_sig + 0.94 × E_exc)/(4.90 − E_exc) ≤ 0.006. For a measured ratio span below 0.8, multiply that limit by span/0.8. The script accepts nominal endpoints only. A failed write or failed reboot check quarantines the board even if earlier writes persisted.
+
+Repeat with 15 ft one-way loom and independent sensor-end meter. Log supply and return drops separately, differential excitation, signal against each return, temperature, auxiliary loads, ignition interference and protected open/short recovery. Require combined cable drop ≤95 mV, board 4.90–5.10 V, remote 4.75–5.25 V and ≤75 mA continuous total. For measured supply drop S, return rise G and board excitation V, compare (signal_board − G)/(V − S − G) with signal_board/V. Convert the difference using 150/(r150 − r0) psi per ratio unit. Keep nominal sealed-gauge Honeywell endpoints until certified pressure references justify CAL 0 and CAL 1. Never assume ambient is zero.
+
+Record the board serial, harness, both image hashes, calibration revision and CRC, instrument serials and dates, contact map, test conditions, captures and disposition per unit. IMU work separately requires six gravity orientations, gyro zero, temperature sweeps, scale, cross-axis matrix, installed alignment, vibration and antenna offsets. Archive installed transform and bias by version and unit.
