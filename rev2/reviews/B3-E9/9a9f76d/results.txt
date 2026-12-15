@@ -1,0 +1,63 @@
+Running python screens.py
+12 V static cold holds 3 of 18 max rising V 12.3255508
+14 V static cold holds 0 of 18 max rising V 12.3255508
+8 V write mA 925.1677000000001 margin to test cap mA 4.8323
+C206 304.64uF minimum,1432.08uF maximum stacked envelope; <=3.78V steady at125C
+C206 uF 816 peak branch mA 52.073 U121 charging mA 798.814
+C206 uF 1432.08 peak branch mA 88.371 U121 charging mA 833.317
+Tolerance overlap screens among missing solids 17 of 31
+USB stresses outside 81 to 99 ohms 26 of 100
+Running python stops.py
+Counter({b'GT2': 101, b'GL1': 101, b'GV1': 101, b'GZ1': 100})
+Counter({b'GT2': 101, b'GL1': 101, b'GV1': 101, b'GZ1': 100})
+True [{'block': 0, 'epoch_id': 101, 'reason': 'incomplete or conflicting provisional fix'}] 303 273 [] 0 {'utc_us': 1797206419000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 10000000}
+True [{'block': 0, 'epoch_id': 101, 'reason': 'incomplete or conflicting provisional fix'}] 303 273 [] 0 {'utc_us': 1797206439000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 10000000}
+RMC count 101 coverage rejected disputed session or damaged source timed 273 of 303
+RMC count 102 coverage rejected disputed session or damaged source timed 273 of 306
+RMC count 103 coverage rejected disputed session or damaged source timed 273 of 309
+RMC count 104 coverage rejected disputed session or damaged source timed 273 of 312
+RMC count 105 coverage rejected disputed session or damaged source timed 303 of 315
+RMC count 106 coverage rejected disputed session or damaged source timed 303 of 318
+RMC count 107 coverage rejected disputed session or damaged source timed 303 of 321
+RMC count 108 coverage rejected disputed session or damaged source timed 303 of 324
+RMC count 109 coverage rejected disputed session or damaged source timed 303 of 327
+RMC count 110 coverage rejected disputed session or damaged source timed 303 of 330
+RMC count 111 coverage rejected disputed session or damaged source timed 303 of 333
+Running python void.py
+live channel after duplicate = unavailable, duplicate count 0, RMC epochs saved 1
+row 0 {'block': '0', 'boot_us': '1000000', 'utc_us': '1797206410000000', 'uncertainty_us': '350', 'stream': 'latitude', 'value': '33.75', 'unit': 'deg', 'quality': 'observed', 'sequence': '2', 'segment': '0', 'timing_basis': 'solution', 'signal_us': '', 'reference_us': '', 'calculation_us': '', 'publication_us': '', 'filter_latency_us': ''}
+index.review False first latitude 33.75 quality observed
+Released monitor
+Running c++ -std=c++17
+Running phase
+phase=50000 us; 60 complete acknowledged refreshes; 60/240 frames showing lap and delta
+phase=125000 us; 60 complete acknowledged refreshes; 0/240 frames showing lap and delta
+phase=200000 us; 60 complete acknowledged refreshes; 0/240 frames showing lap and delta
+Temporary hold-last-coherent-pair trial
+Running c++ -std=c++17
+Running phase2
+phase=50000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=125000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=200000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+Running c++ -std=c++17
+Running stock
+Running c++ -std=c++17
+Running age
+sample packet 78 bytes, reported age 249000 us, actual at reception 252620 us, valid 1
+Running python offset.py
+electrical sweep only {'EXC': 0.002867, 'SIG': 0.00273} {'EXC': 0.002367, 'SIG': 0.00223} [0.00030020999788638036, -0.0004659716440729156, 0.00030020999788638036] 0.0034321532860322117
+Running python review_probe.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 55 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+SD enable 115 ms / write 191 ms MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+SD enable 200 ms / write 230 ms MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Two pressure codes in Pa, both render 40.0 psi MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Only 600 unique source timestamps MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Missing traveler MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Failed traveler MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Inconsistent identity and self-referencing retest MANUAL REVIEW REQUIRED automatic_release False visible changes 1200
+Example harness pressure bias in psi -1.9127978008551816
+Baseline reproductions completed. Inspect the printed outcomes. No hardware tested.

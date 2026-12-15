@@ -4,6 +4,16 @@
 
 The corrected baseline grounds U153.7 and keeps U152.7 on 3V3_ENABLE. Use the matching firmware, decoder and station. Supplier geometry and stack, verified fit, cost, qualified loads and serialized hardware testing remain open. No prototype or batch order is approved.
 
+## Independent E9.3 review at 9a9f76d
+
+**Start the next revision with the [findings and remediation instructions](B3-E9/9a9f76d/README.md).** The independent review reopens GNSS trip coverage and withdrawals, lap visibility and sample age, calibration bounds, and first-article evidence checks. Preserve the verified U153 correction. Reconcile the power assumptions, manufacturing limits, fixture access and purchasing evidence before any order.
+
+Run the [baseline replay](B3-E9/9a9f76d/replay.py) from the repository root before editing the candidate. Compare with the [recorded results](B3-E9/9a9f76d/results.txt). A successful replay reproduces the defects on the reviewed version. Add tests for the corrected behavior to the successor and record any pending supplier or physical verification separately.
+
+```sh
+python3 rev2/reviews/B3-E9/9a9f76d/replay.py .
+```
+
 ## Archived handoff after 4add210
 
 **Start with the [complete remediation handoff](B3-E9/4add210/NEXT.md)** and copy its [20-item checklist](B3-E9/4add210/ACTIONS.csv) into the next revision’s evidence directory. The [independent review](B3-E9/4add210/README.md) includes nine [replayable probes](B3-E9/4add210/replay.sh). Preserve the historical baseline and implement the corrected assertions in the successor.
