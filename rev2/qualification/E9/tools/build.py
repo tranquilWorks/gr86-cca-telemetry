@@ -60,6 +60,9 @@ can require a cold start. The secondary serial port is unused.|Probe R412 for cu
 Check the regulator output at C1407 before following|Fixture only • switch passive shunts at R1401 or R1403.
 the load path through U501 to TP505.|No parallel source. Monitor TP505 relative to TP504."""
 words=words.replace('on B3-E9.|powered RS485 cable only.', '"on B3-E9."|"powered RS485 cable only."')
+bulk='304.64uF minimum,1432.08uF maximum stacked envelope; <=3.78V steady at125C'
+rating='680uF +/-20%, -55 to 105C. 304.64uF minimum,1432.08uF maximum sensitivity only'
+words+='\n'+bulk+'|'+rating
 parts={}
 def symbols(s,pg=False):
  def clone(ref,new,x,y,props):
@@ -100,6 +103,7 @@ for f in sorted(out.glob('*.kicad_sch')):
  if f.stem=='Power_3V3':s=symbols(s,True)
  def population(m):
   z=m[0];d=dict(re.findall(r'\(property (?:private )?"([^"]+)" "([^"]*)"',z));ref=d['Reference']
+  if ref in ('R1401','R1403'):z=z.replace(d['Footprint'],'RevB:E95_'+ref)
   if ref=='R301':
    z=z.replace('0R DNP','0R TX LINK').replace('0R   DNP','0R   FIT').replace('"Assembly" "DNP"','"Assembly" "FACTORY_SMT"').replace('"Manufacturer" ""','"Manufacturer" "Vishay"').replace('"LCSC" ""','"LCSC" "C844915"')
   if ref in ('J705','R301') or f.stem in ('Display_Cutoff','Display_Interface'):
@@ -130,7 +134,7 @@ assert 'erc' not in config
 config['erc']={'erc_exclusions':[['pin_to_pin|4851400|2946400|ea7d0c87-3049-5e53-b44b-93ad2bfb03f0|b3db4342-5bbe-5368-8699-9d5eae024576|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/4593baa2-c851-5487-8bf2-51d129d528a1|/4108b523-946e-532e-b734-a3b8d9b0fa0b/a5504a57-4dd6-581d-ab8e-27ba62b099c2', 'TI TPS22953-Q1 SLVSGK4A p24 §9.3.3 unused open-drain PG on GND. F1.1 is the ground return.']]}
 project.write_text(json.dumps(config,indent=2)+'\n')
 raw=(out/name).read_text().replace('B3-E8','B3-E9').replace('unconnected-(U401-VBACKUP-Pad4)','/GPS/VBACKUP')
-(out/name).write_text(raw)
+(out/name).write_text(raw.replace(bulk,rating))
 p.KIID.SeedGenerator(97891)
 b=p.LoadBoard(str(out/name))
 pt=lambda x,y:p.VECTOR2I(round(x*1e6),round(y*1e6))
@@ -222,7 +226,39 @@ start=xy(pg.GetPosition());end=(xy(ep.GetPosition())[0],start[1])
 assert ep.HitTest(pt(*end)) and (start,end)==((80.05,-4),(79.1,-4)),(start,end)
 pg.SetNet(ep.GetNet());b.Remove(orphan)
 route('GND',p.B_Cu,start,end,width=160000)
+# Extend only the outside toe. Each unnumbered paste aperture retains the
+# original stencil position, size and corner radius in footprint coordinates.
+def extend(fp,ref,extra):
+ center=fp.GetPosition().x
+ fp.SetFPIDAsString('RevB:E95_'+ref)
+ fp.SetLibDescription(f"{parts[ref]['MPN']} / {parts[ref]['LCSC']} E9.5. Extend each toe {extra/1e6:.2f} mm. Original 0603 apertures. Verify reflow.")
+ fp.SetKeywords('0603 calibration '+parts[ref]['MPN'])
+ def shift(v,step):
+  return p.VECTOR2I(v.x+(step if v.x>center else -step),v.y)
+ for g in fp.GraphicalItems():
+  if g.GetLayer()==p.F_CrtYd:
+   a,b=g.GetStart(),g.GetEnd()
+   g.SetStart(shift(a,extra));g.SetEnd(shift(b,extra))
+ for pad in list(fp.Pads()):
+  assert pad.GetSizeX()+extra==1200000
+  paste=pad.Duplicate()
+  paste.SetNumber('');paste.SetNetCode(0);st=p.LSET();st.AddLayer(p.F_Paste);paste.SetLayerSet(st)
+  fp.Add(paste)
+  cu=p.LSET();cu.AddLayer(p.F_Cu);cu.AddLayer(p.F_Mask);pad.SetLayerSet(cu)
+  pad.SetPosition(shift(pad.GetPosition(),extra//2))
+  pad.SetSize(p.VECTOR2I(1200000,pad.GetSizeY()))
+  if ref=='R1401':pad.SetRoundRectCornerRadius(200000)
+toes={'R1401':400000,'R1403':300000}
+for ref,extra in toes.items():
+ fp=b.FindFootprintByReference(ref)
+ mod=p.FootprintLoad(str(lib),fp.GetFPIDAsString().split(':')[1])
+ mod.SetReference('R**');mod.SetValue('E95_'+ref)
+ for field in mod.GetFields():
+  if field.GetName() in parts[ref] and field.GetName() not in ('Reference','Value'):
+   field.SetText(parts[ref][field.GetName()])
+ extend(fp,ref,extra);extend(mod,ref,extra)
+ p.FootprintSave(str(lib),mod)
 for z in b.Zones():z.UnFill()
 b.BuildConnectivity();p.ZONE_FILLER(b).Fill(b.Zones())
 p.SaveBoard(str(out/name),b)
-(out.parent/'delta.json').write_text(json.dumps(dict(pg153=[start,end,'B.Cu',0.160,'GND'],fitted=sorted(factory),centered=edits,relocated={"R409":[[44,8],[43.535,8]]},new=['R412','C406','C407']),indent=2))
+(out.parent/'delta.json').write_text(json.dumps(dict(outward_um={k:v//1000 for k,v in toes.items()},pg153=[start,end,'B.Cu',0.160,'GND'],fitted=sorted(factory),centered=edits,relocated={"R409":[[44,8],[43.535,8]]},new=['R412','C406','C407']),indent=2))

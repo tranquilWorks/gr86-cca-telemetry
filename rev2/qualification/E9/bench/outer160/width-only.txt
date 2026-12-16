@@ -1,5 +1,5 @@
 ** Drc report for GR86_Rev1.kicad_pcb **
-** Created on 2026-12-15T11:10:40 **
+** Created on 2026-12-15T22:38:53 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 161 DRC violations **
@@ -15,14 +15,6 @@
     Rule: Raw vehicle transient clearance; error
     @(-4.8125 mm, 31.7500 mm): Pad 1 [DISPLAY_RECTIFIED] of R1120 on B.Cu
     @(-1.2401 mm, 29.3974 mm): Track [DISPLAY_CTRL_VIN] on B.Cu, length 7.0625 mm
-[clearance]: Clearance violation (rule 'Protected automotive voltage clearance' clearance 0.2500 mm; actual 0.2468 mm)
-    Rule: Protected automotive voltage clearance; error
-    @(-6.6982 mm, 43.2190 mm): Track [DISPLAY_LINE_GOOD] on B.Cu, length 0.5840 mm
-    @(-7.8375 mm, 42.9250 mm): Pad 5 [DISPLAY_CTRL_EN] of U1103 on B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1514 mm)
-    Rule: Outer 160 B; error
-    @(54.0063 mm, 67.4750 mm): Track [DISPLAY_LINE_GOOD] on B.Cu, length 0.9033 mm
-    @(54.5625 mm, 66.8250 mm): Pad 9 [LED_OIL_K] of U601 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1509 mm)
     Rule: Outer 160 B; error
     @(53.3676 mm, 64.8228 mm): Track [DISPLAY_LINE_GOOD] on B.Cu, length 1.6798 mm
@@ -31,10 +23,18 @@
     Rule: Protected automotive voltage clearance; error
     @(-9.6229 mm, 35.9345 mm): Track [DISPLAY_CTRL_EN] on B.Cu, length 7.0072 mm
     @(-8.9962 mm, 42.0549 mm): Via [DISPLAY_LINE_GOOD] on F.Cu - B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1562 mm)
+    Rule: Outer 160 B; error
+    @(48.8375 mm, 68.7750 mm): Pad 5 [LED_FIX_K] of U601 on B.Cu
+    @(49.4287 mm, 68.1250 mm): Track [LED_CAN_K] on B.Cu, length 1.7354 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1518 mm)
     Rule: Outer 160 B; error
     @(51.2076 mm, 69.2444 mm): Track [LED_BLE_K] on B.Cu, length 1.6614 mm
     @(50.6558 mm, 70.1550 mm): Via [LED_CAN_K] on F.Cu - B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1519 mm)
+    Rule: Outer 160 B; error
+    @(48.8375 mm, 68.7750 mm): Pad 5 [LED_FIX_K] of U601 on B.Cu
+    @(48.2524 mm, 69.4250 mm): Track [LED_GPS_K] on B.Cu, length 0.5730 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1528 mm)
     Rule: Outer 160 B; error
     @(48.8375 mm, 68.7750 mm): Pad 5 [LED_FIX_K] of U601 on B.Cu
@@ -47,26 +47,22 @@
     Rule: Outer 160 B; error
     @(47.8472 mm, 69.0198 mm): Track [LED_GPS_K] on B.Cu, length 3.2922 mm
     @(48.8375 mm, 67.4750 mm): Pad 7 [LED_BLE_K] of U601 on B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1519 mm)
-    Rule: Outer 160 B; error
-    @(48.8375 mm, 68.7750 mm): Pad 5 [LED_FIX_K] of U601 on B.Cu
-    @(48.2524 mm, 69.4250 mm): Track [LED_GPS_K] on B.Cu, length 0.5730 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1528 mm)
     Rule: Outer 160 B; error
     @(48.8375 mm, 66.8250 mm): Pad 8 [GND] of U601 on B.Cu
     @(47.8472 mm, 69.0198 mm): Track [LED_GPS_K] on B.Cu, length 3.2922 mm
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1562 mm)
+[clearance]: Clearance violation (rule 'Protected automotive voltage clearance' clearance 0.2500 mm; actual 0.2468 mm)
+    Rule: Protected automotive voltage clearance; error
+    @(-6.6982 mm, 43.2190 mm): Track [DISPLAY_LINE_GOOD] on B.Cu, length 0.5840 mm
+    @(-7.8375 mm, 42.9250 mm): Pad 5 [DISPLAY_CTRL_EN] of U1103 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1514 mm)
     Rule: Outer 160 B; error
-    @(48.8375 mm, 68.7750 mm): Pad 5 [LED_FIX_K] of U601 on B.Cu
-    @(49.4287 mm, 68.1250 mm): Track [LED_CAN_K] on B.Cu, length 1.7354 mm
+    @(54.0063 mm, 67.4750 mm): Track [DISPLAY_LINE_GOOD] on B.Cu, length 0.9033 mm
+    @(54.5625 mm, 66.8250 mm): Pad 9 [LED_OIL_K] of U601 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1468 mm)
     Rule: Outer 160 F; error
-    @(41.7500 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
+    @(41.6000 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
     @(40.6568 mm, 70.6932 mm): Track [SENSOR_REG] on F.Cu, length 1.6386 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1478 mm)
-    Rule: Outer 160 F; error
-    @(41.7500 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
-    @(42.2954 mm, 70.6932 mm): Track [SENSOR_REG] on F.Cu, length 0.3790 mm
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1527 mm)
     Rule: Outer 160 F; error
     @(50.1581 mm, 73.1561 mm): Via [LED_CAN_K] on F.Cu - B.Cu
@@ -77,24 +73,28 @@
     @(50.1581 mm, 73.1561 mm): Via [LED_CAN_K] on F.Cu - B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1540 mm)
     Rule: Outer 160 F; error
-    @(41.7500 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
+    @(41.6000 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
     @(42.5634 mm, 72.3250 mm): Track [SENSOR_REG] on F.Cu, length 0.8238 mm
-[clearance]: Clearance violation (rule 'Protected automotive voltage clearance' clearance 0.2500 mm; actual 0.2493 mm)
-    Rule: Protected automotive voltage clearance; error
-    @(-13.8881 mm, 40.3011 mm): Track [DISPLAY_LIMITED] on B.Cu, length 1.3603 mm
-    @(-11.8400 mm, 40.3300 mm): Pad 1 [DISPLAY_GATE] of Q1103 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1478 mm)
+    Rule: Outer 160 F; error
+    @(41.6000 mm, 71.5200 mm): Pad 2 [EXC_DIV_BOT] of R1403 on F.Cu
+    @(42.2954 mm, 70.6932 mm): Track [SENSOR_REG] on F.Cu, length 0.3790 mm
 [clearance]: Clearance violation (rule 'Protected automotive voltage clearance' clearance 0.2500 mm; actual 0.2466 mm)
     Rule: Protected automotive voltage clearance; error
     @(-9.6229 mm, 35.9345 mm): Track [DISPLAY_CTRL_EN] on B.Cu, length 7.0072 mm
     @(-10.1095 mm, 42.6579 mm): Track [DISPLAY_LIMITED] on B.Cu, length 0.1261 mm
-[clearance]: Clearance violation (rule 'Raw vehicle transient clearance' clearance 0.6000 mm; actual 0.5967 mm)
-    Rule: Raw vehicle transient clearance; error
-    @(-9.7636 mm, 34.1240 mm): Via [DISPLAY_RECTIFIED] on F.Cu - B.Cu
-    @(-8.7869 mm, 34.9388 mm): Track [DISPLAY_FUSED_RAW] on F.Cu, length 1.6401 mm
+[clearance]: Clearance violation (rule 'Protected automotive voltage clearance' clearance 0.2500 mm; actual 0.2493 mm)
+    Rule: Protected automotive voltage clearance; error
+    @(-13.8881 mm, 40.3011 mm): Track [DISPLAY_LIMITED] on B.Cu, length 1.3603 mm
+    @(-11.8400 mm, 40.3300 mm): Pad 1 [DISPLAY_GATE] of Q1103 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1584 mm)
     Rule: Outer 160 B; error
     @(43.3426 mm, 63.2250 mm): Track [CAN2_TXD] on B.Cu, length 2.0752 mm
     @(43.5400 mm, 61.4750 mm): Pad 2 [CAN2_RXD] of U1001 on B.Cu
+[clearance]: Clearance violation (rule 'Raw vehicle transient clearance' clearance 0.6000 mm; actual 0.5967 mm)
+    Rule: Raw vehicle transient clearance; error
+    @(-9.7636 mm, 34.1240 mm): Via [DISPLAY_RECTIFIED] on F.Cu - B.Cu
+    @(-8.7869 mm, 34.9388 mm): Track [DISPLAY_FUSED_RAW] on F.Cu, length 1.6401 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1570 mm)
     Rule: Outer 160 B; error
     @(19.9500 mm, 69.0625 mm): Pad 2 [unconnected-(D1202-NC-Pad2)] of D1202 on B.Cu
@@ -111,14 +111,14 @@
     Rule: Outer 160 F; error
     @(69.0048 mm, 24.9050 mm): Pad 22 [CAN2_INT_MCU] of U201 on F.Cu
     @(70.0065 mm, 24.0850 mm): Track [CAN2_MISO] on F.Cu, length 1.5744 mm
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1530 mm)
-    Rule: Outer 160 B; error
-    @(72.5864 mm, 48.2250 mm): Track [5V_ANALOG] on B.Cu, length 1.0418 mm
-    @(72.7250 mm, 46.6375 mm): Pad 11 [ADC_OIL_AIN0] of U905 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1558 mm)
     Rule: Outer 160 B; error
     @(68.0500 mm, 55.5000 mm): Track [5V_ANALOG] on B.Cu, length 1.7678 mm
     @(69.9500 mm, 55.5000 mm): Pad 2 [GND] of C907 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1530 mm)
+    Rule: Outer 160 B; error
+    @(72.5864 mm, 48.2250 mm): Track [5V_ANALOG] on B.Cu, length 1.0418 mm
+    @(72.7250 mm, 46.6375 mm): Pad 11 [ADC_OIL_AIN0] of U905 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1553 mm)
     Rule: Outer 160 B; error
     @(56.6290 mm, 55.6697 mm): Track [I2C_SCL] on B.Cu, length 8.7433 mm
@@ -157,11 +157,11 @@
     @(75.6268 mm, 63.9882 mm): Track [SD_DAT3] on F.Cu, length 3.1423 mm
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1517 mm)
     Rule: Outer 160 F; error
-    @(79.1550 mm, 59.9800 mm): Track [SD_DAT2] on F.Cu, length 1.3694 mm
+    @(80.1233 mm, 60.9483 mm): Track [SD_DAT2] on F.Cu, length 0.8267 mm
     @(80.9750 mm, 60.6750 mm): Pad 11 [GND] of J801 on F.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1517 mm)
     Rule: Outer 160 F; error
-    @(80.1233 mm, 60.9483 mm): Track [SD_DAT2] on F.Cu, length 0.8267 mm
+    @(79.1550 mm, 59.9800 mm): Track [SD_DAT2] on F.Cu, length 1.3694 mm
     @(80.9750 mm, 60.6750 mm): Pad 11 [GND] of J801 on F.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
     Rule: Outer 160 F; error
@@ -195,18 +195,18 @@
     Rule: Outer 160 B; error
     @(31.9143 mm, 10.9482 mm): Track [CORE_RAILS_GOOD] on B.Cu, length 0.3157 mm
     @(32.1375 mm, 11.3750 mm): Pad 7 [3V3_VCC_INTERNAL] of U151 on B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1584 mm)
-    Rule: Outer 160 B; error
-    @(16.5728 mm, 38.1566 mm): Track [CORE_RAILS_GOOD] on B.Cu, length 0.2813 mm
-    @(15.5400 mm, 38.5000 mm): PTH pad 2 [GND] of J203
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1517 mm)
-    Rule: Outer 160 F; error
-    @(46.0756 mm, 42.4118 mm): Via [CORE_RAILS_GOOD] on F.Cu - B.Cu
-    @(46.7152 mm, 41.8601 mm): Track [CAN2_MOSI] on F.Cu, length 2.1413 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
     Rule: Outer 160 B; error
     @(10.8566 mm, 33.0000 mm): Track [SENSOR_REG] on B.Cu, length 1.5264 mm
     @(10.3495 mm, 31.7212 mm): Via [CORE_RAILS_GOOD] on F.Cu - B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1517 mm)
+    Rule: Outer 160 F; error
+    @(46.0756 mm, 42.4118 mm): Via [CORE_RAILS_GOOD] on F.Cu - B.Cu
+    @(46.7152 mm, 41.8601 mm): Track [CAN2_MOSI] on F.Cu, length 2.1413 mm
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1584 mm)
+    Rule: Outer 160 B; error
+    @(16.5728 mm, 38.1566 mm): Track [CORE_RAILS_GOOD] on B.Cu, length 0.2813 mm
+    @(15.5400 mm, 38.5000 mm): PTH pad 2 [GND] of J203
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
     Rule: Outer 160 B; error
     @(9.7773 mm, 31.9207 mm): Track [SENSOR_REG] on B.Cu, length 1.7453 mm
@@ -287,29 +287,45 @@
     Rule: Outer 160 B; error
     @(17.3514 mm, 78.6507 mm): Track [OIL_5V] on B.Cu, length 1.3207 mm
     @(18.1750 mm, 77.7500 mm): Pad 1 [ETH_FREQ_OUT] of R1216 on B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1512 mm)
-    Rule: Outer 160 B; error
-    @(19.0000 mm, 76.8258 mm): Track [OIL_5V] on B.Cu, length 1.1883 mm
-    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1504 mm)
     Rule: Outer 160 B; error
     @(24.9268 mm, 27.2223 mm): Via [OIL_ILIM] on F.Cu - B.Cu
     @(25.2992 mm, 26.4910 mm): Track [OIL_5V] on B.Cu, length 1.0563 mm
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1512 mm)
+    Rule: Outer 160 B; error
+    @(19.0000 mm, 76.8258 mm): Track [OIL_5V] on B.Cu, length 1.1883 mm
+    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1567 mm)
     Rule: Outer 160 B; error
     @(46.9619 mm, 36.8091 mm): Track [OIL_5V] on B.Cu, length 1.0969 mm
     @(47.9340 mm, 36.7111 mm): Via [DISPLAY_TX] on F.Cu - B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
-    Rule: Outer 160 B; error
-    @(20.2979 mm, 76.8258 mm): Track [OIL_5V] on B.Cu, length 1.2979 mm
-    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1589 mm)
     Rule: Outer 160 B; error
     @(46.9619 mm, 36.8091 mm): Track [OIL_5V] on B.Cu, length 1.0969 mm
     @(48.2764 mm, 37.0535 mm): Track [DISPLAY_TX] on B.Cu, length 1.3606 mm
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
+    Rule: Outer 160 B; error
+    @(20.2979 mm, 76.8258 mm): Track [OIL_5V] on B.Cu, length 1.2979 mm
+    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1512 mm)
     Rule: Outer 160 B; error
     @(19.0000 mm, 76.8258 mm): Track [OIL_5V] on B.Cu, length 1.1883 mm
+    @(18.1750 mm, 77.7500 mm): Pad 1 [ETH_FREQ_OUT] of R1216 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
+    Rule: Outer 160 B; error
+    @(9.3490 mm, 77.6689 mm): Track [OIL_5V] on B.Cu, length 1.7551 mm
+    @(10.0000 mm, 76.4500 mm): PTH pad 6 [unconnected-(J705-Pad6)] of J705
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
+    Rule: Outer 160 B; error
+    @(19.0000 mm, 78.3228 mm): Track [OIL_5V] on B.Cu, length 1.4970 mm
+    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1552 mm)
+    Rule: Outer 160 B; error
+    @(14.5000 mm, 47.3000 mm): Track [OIL_5V] on B.Cu, length 3.3497 mm
+    @(14.5000 mm, 41.7000 mm): Pad 2 [GND] of C507 on B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
+    Rule: Outer 160 B; error
+    @(19.0000 mm, 78.3228 mm): Track [OIL_5V] on B.Cu, length 1.4970 mm
     @(18.1750 mm, 77.7500 mm): Pad 1 [ETH_FREQ_OUT] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1589 mm)
     Rule: Outer 160 B; error
@@ -319,18 +335,10 @@
     Rule: Outer 160 F; error
     @(54.2000 mm, 38.8000 mm): Pad 1 [5V_SOURCE] of TP122 on F.Cu
     @(55.5146 mm, 40.0342 mm): Track [OIL_5V] on F.Cu, length 1.8267 mm
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
-    Rule: Outer 160 B; error
-    @(9.3490 mm, 77.6689 mm): Track [OIL_5V] on B.Cu, length 1.7551 mm
-    @(10.0000 mm, 76.4500 mm): PTH pad 6 [unconnected-(J705-Pad6)] of J705
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1540 mm)
     Rule: Outer 160 F; error
     @(50.5000 mm, 38.8000 mm): Pad 1 [CORE_RAILS_GOOD] of TP124 on F.Cu
     @(51.2384 mm, 37.5847 mm): Track [OIL_5V] on F.Cu, length 1.7505 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1540 mm)
-    Rule: Outer 160 F; error
-    @(49.4879 mm, 37.5847 mm): Track [OIL_5V] on F.Cu, length 1.7505 mm
-    @(46.8000 mm, 37.6250 mm): Pad 1 [5V_EN] of R126 on F.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1498 mm)
     Rule: Outer 160 F; error
     @(18.0250 mm, 25.5000 mm): Pad 2 [GND] of C532 on F.Cu
@@ -339,10 +347,6 @@
     Rule: Outer 160 F; error
     @(54.2000 mm, 38.8000 mm): Pad 1 [5V_SOURCE] of TP122 on F.Cu
     @(53.6879 mm, 40.0342 mm): Track [OIL_5V] on F.Cu, length 1.7321 mm
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1552 mm)
-    Rule: Outer 160 B; error
-    @(14.5000 mm, 47.3000 mm): Track [OIL_5V] on B.Cu, length 3.3497 mm
-    @(14.5000 mm, 41.7000 mm): Pad 2 [GND] of C507 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
     Rule: Outer 160 F; error
     @(71.2661 mm, 15.8281 mm): Track [I2C_SDA] on F.Cu, length 0.8775 mm
@@ -359,14 +363,6 @@
     Rule: Outer 160 F; error
     @(31.3289 mm, 16.3539 mm): Via [GPS_SEARCH_BUFFER] on F.Cu - B.Cu
     @(31.0392 mm, 16.8872 mm): Track [CORE_RAILS_GOOD] on F.Cu, length 0.5044 mm
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
-    Rule: Outer 160 B; error
-    @(19.0000 mm, 78.3228 mm): Track [OIL_5V] on B.Cu, length 1.4970 mm
-    @(19.8250 mm, 77.7500 mm): Pad 2 [ETH_FREQ_MCU] of R1216 on B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1540 mm)
-    Rule: Outer 160 B; error
-    @(19.0000 mm, 78.3228 mm): Track [OIL_5V] on B.Cu, length 1.4970 mm
-    @(18.1750 mm, 77.7500 mm): Pad 1 [ETH_FREQ_OUT] of R1216 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1567 mm)
     Rule: Outer 160 B; error
     @(73.3925 mm, 10.6309 mm): Via [GPS_PPS_BUFFER] on F.Cu - B.Cu
@@ -379,6 +375,10 @@
     Rule: Outer 160 B; error
     @(49.8332 mm, 72.2661 mm): Via [LED_FIX_K] on F.Cu - B.Cu
     @(49.2963 mm, 71.8338 mm): Track [GND] on B.Cu, length 1.1937 mm
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1540 mm)
+    Rule: Outer 160 F; error
+    @(49.4879 mm, 37.5847 mm): Track [OIL_5V] on F.Cu, length 1.7505 mm
+    @(46.8000 mm, 37.6250 mm): Pad 1 [5V_EN] of R126 on F.Cu
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1547 mm)
     Rule: Outer 160 B; error
     @(50.5194 mm, 64.3305 mm): Track [GND] on B.Cu, length 1.3698 mm
@@ -431,10 +431,6 @@
     Rule: Outer 160 F; error
     @(17.9250 mm, 6.7950 mm): Via [GND] on F.Cu - B.Cu
     @(17.0000 mm, 6.8250 mm): Pad 1 [+3V3] of R601 on F.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1559 mm)
-    Rule: Outer 160 B; error
-    @(71.7925 mm, 10.6309 mm): Via [GND] on F.Cu - B.Cu
-    @(71.9750 mm, 9.7000 mm): Pad 1 [SUP_RESET_RAW] of R203 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1549 mm)
     Rule: Outer 160 F; error
     @(70.5800 mm, 25.4482 mm): Via [GND] on F.Cu - B.Cu
@@ -451,6 +447,10 @@
     Rule: Outer 160 F; error
     @(47.4294 mm, 73.0275 mm): Track [GND] on F.Cu, length 1.8669 mm
     @(46.4957 mm, 73.6888 mm): Track [SENSOR_REG] on F.Cu, length 1.9662 mm
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1559 mm)
+    Rule: Outer 160 B; error
+    @(71.7925 mm, 10.6309 mm): Via [GND] on F.Cu - B.Cu
+    @(71.9750 mm, 9.7000 mm): Pad 1 [SUP_RESET_RAW] of R203 on B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1563 mm)
     Rule: Outer 160 F; error
     @(45.6019 mm, 71.2000 mm): Track [GND] on F.Cu, length 2.5845 mm
@@ -495,14 +495,6 @@
     Rule: Outer 160 F; error
     @(38.3383 mm, 15.9371 mm): Via [+5V] on F.Cu - B.Cu
     @(42.8181 mm, 21.1684 mm): Track [STATUS_LED] on F.Cu, length 7.6789 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1474 mm)
-    Rule: Outer 160 F; error
-    @(47.6892 mm, 60.9467 mm): Via [DISPLAY_LINE_GOOD] on F.Cu - B.Cu
-    @(47.1618 mm, 60.6476 mm): Track [+5V] on F.Cu, length 3.5842 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1514 mm)
-    Rule: Outer 160 F; error
-    @(38.3383 mm, 15.9371 mm): Track [+5V] on F.Cu, length 5.5566 mm
-    @(42.8181 mm, 21.1684 mm): Track [STATUS_LED] on F.Cu, length 7.6789 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1467 mm)
     Rule: Outer 160 B; error
     @(52.0610 mm, 70.3654 mm): Via [I2C_SDA] on F.Cu - B.Cu
@@ -511,6 +503,10 @@
     Rule: Outer 160 B; error
     @(51.2076 mm, 69.2444 mm): Track [LED_BLE_K] on B.Cu, length 1.6614 mm
     @(51.5343 mm, 70.5835 mm): Track [+3V3] on B.Cu, length 1.1194 mm
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1514 mm)
+    Rule: Outer 160 F; error
+    @(38.3383 mm, 15.9371 mm): Track [+5V] on F.Cu, length 5.5566 mm
+    @(42.8181 mm, 21.1684 mm): Track [STATUS_LED] on F.Cu, length 7.6789 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1467 mm)
     Rule: Outer 160 B; error
     @(52.0610 mm, 70.3654 mm): Via [I2C_SDA] on F.Cu - B.Cu
@@ -527,14 +523,14 @@
     Rule: Outer 160 B; error
     @(76.6510 mm, 17.3010 mm): Via [GND] on F.Cu - B.Cu
     @(76.4000 mm, 17.8000 mm): Track [+3V3] on B.Cu, length 0.1414 mm
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1474 mm)
+    Rule: Outer 160 F; error
+    @(47.6892 mm, 60.9467 mm): Via [DISPLAY_LINE_GOOD] on F.Cu - B.Cu
+    @(47.1618 mm, 60.6476 mm): Track [+5V] on F.Cu, length 3.5842 mm
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1516 mm)
     Rule: Outer 160 B; error
     @(19.7559 mm, 16.0691 mm): Track [+3V3] on B.Cu, length 1.9483 mm
     @(18.1894 mm, 15.3675 mm): Via [CAN1_STB] on F.Cu - B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1529 mm)
-    Rule: Outer 160 B; error
-    @(10.0200 mm, 17.0435 mm): Track [+3V3] on B.Cu, length 1.4740 mm
-    @(11.3000 mm, 17.5000 mm): PTH pad 9 [unconnected-(F1-Pad9)] of F1
 [clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1579 mm)
     Rule: Outer 160 B; error
     @(76.6510 mm, 17.3010 mm): Via [GND] on F.Cu - B.Cu
@@ -583,6 +579,22 @@
     Rule: Outer 160 B; error
     @(74.6263 mm, 70.6089 mm): Via [SD_3V3] on F.Cu - B.Cu
     @(73.8769 mm, 70.4950 mm): Via [+3V3] on F.Cu - B.Cu
+[clearance]: Clearance violation (rule 'Outer 160 B' clearance 0.1600 mm; actual 0.1529 mm)
+    Rule: Outer 160 B; error
+    @(10.0200 mm, 17.0435 mm): Track [+3V3] on B.Cu, length 1.4740 mm
+    @(11.3000 mm, 17.5000 mm): PTH pad 9 [unconnected-(F1-Pad9)] of F1
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1535 mm)
+    Rule: Outer 160 F; error
+    @(76.6612 mm, 59.2515 mm): Track [+3V3] on F.Cu, length 1.3097 mm
+    @(77.5050 mm, 59.9800 mm): Pad 1 [SD_3V3] of R804 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
+    Rule: Outer 160 F; error
+    @(77.7394 mm, 6.8910 mm): Track [IMU_INT_MCU] on F.Cu, length 1.4664 mm
+    @(77.4287 mm, 5.8000 mm): Track [+3V3] on F.Cu, length 4.8963 mm
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
+    Rule: Outer 160 F; error
+    @(77.7394 mm, 6.8910 mm): Track [IMU_INT_MCU] on F.Cu, length 1.4664 mm
+    @(77.4287 mm, 5.8000 mm): Via [+3V3] on F.Cu - B.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1466 mm)
     Rule: Outer 160 F; error
     @(53.1145 mm, 70.2648 mm): Via [+3V3] on F.Cu - B.Cu
@@ -599,26 +611,6 @@
     Rule: Outer 160 B; error
     @(53.1145 mm, 70.2648 mm): Via [+3V3] on F.Cu - B.Cu
     @(52.4871 mm, 70.7915 mm): Track [I2C_SDA] on B.Cu, length 2.0089 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
-    Rule: Outer 160 F; error
-    @(77.7394 mm, 6.8910 mm): Track [IMU_INT_MCU] on F.Cu, length 1.4664 mm
-    @(77.4287 mm, 5.8000 mm): Via [+3V3] on F.Cu - B.Cu
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1518 mm)
-    Rule: Outer 160 F; error
-    @(77.7394 mm, 6.8910 mm): Track [IMU_INT_MCU] on F.Cu, length 1.4664 mm
-    @(77.4287 mm, 5.8000 mm): Track [+3V3] on F.Cu, length 4.8963 mm
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1535 mm)
-    Rule: Outer 160 F; error
-    @(76.6612 mm, 59.2515 mm): Track [+3V3] on F.Cu, length 1.3097 mm
-    @(77.5050 mm, 59.9800 mm): Pad 1 [SD_3V3] of R804 on F.Cu
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
-    Rule: Outer 160 F; error
-    @(47.1750 mm, 68.3000 mm): Pad 9 [EXC_L2] of U1401 on F.Cu
-    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
-[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
-    Rule: Outer 160 F; error
-    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
-    @(47.1750 mm, 67.3000 mm): Pad 11 [EXC_L1] of U1401 on F.Cu
 [clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
     Rule: Outer 160 F; error
     @(51.3375 mm, 60.9500 mm): Pad 3 [GND] of U1301 on F.Cu
@@ -647,6 +639,14 @@
     Rule: Outer 160 F; error
     @(52.5000 mm, 59.7875 mm): Pad 13 [I2C_SCL] of U1301 on F.Cu
     @(52.0000 mm, 59.7875 mm): Pad 14 [I2C_SDA] of U1301 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(47.1750 mm, 68.3000 mm): Pad 9 [EXC_L2] of U1401 on F.Cu
+    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
+[clearance]: Clearance violation (rule 'Outer 160 F' clearance 0.1600 mm; actual 0.1500 mm)
+    Rule: Outer 160 F; error
+    @(47.0000 mm, 67.8000 mm): Pad 10 [GND] of U1401 on F.Cu
+    @(47.1750 mm, 67.3000 mm): Pad 11 [EXC_L1] of U1401 on F.Cu
 
 ** Found 0 unconnected pads **
 

@@ -1,4 +1,4 @@
-# Request for quotation • GR86 B3-E9 engineering evaluation
+# Request for quotation • GR86 B3-E9.5 engineering evaluation
 
 **Draft, unsent. Quotation only. No purchase authorization.**
 
@@ -27,8 +27,12 @@ Please distinguish finished trace width, trace spacing, trace-to-land and land-t
 
 ## H1 corrected quotation baseline
 
-Please return the signed process revision against PCB SHA-256 `5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd` and review ZIP SHA-256 `98db0918599946e7fff2fd37068645ef943990f44c91ce503d0e950aeb76153e`. The corrected board grounds U153.7. Return a separate compensated drawing and coupon plan for each proposed stack. Identify finished foil, prepreg thickness and tolerance, Dk, loss, plating, registration, process limits, backdrill assumptions and each CAM change. State width, pitch, 0.230 mm nominal gap, pour setback, launch and via transitions on L4 and L6. Include raw TDR for both layers, 81–99 Ω acceptance. The 0.160 mm reroute remains a separate study with nine unresolved land pairs.
+Please return the signed process revision against PCB SHA-256 `38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad` and review ZIP SHA-256 `11e0dc773c82569aa4c7a5636ae8d69ff7193063ac4eaba586c67e721c696ee4`. The corrected board grounds U153.7. Return a separate compensated drawing and coupon plan for each proposed stack. Identify finished foil, prepreg thickness and tolerance, Dk, loss, plating, registration, process limits, backdrill assumptions and each CAM change. State width, pitch, 0.230 mm nominal gap, pour setback, launch and via transitions on L4 and L6. Include raw TDR for both layers, 81–99 Ω acceptance. The 0.160 mm reroute remains a separate study with nine unresolved land pairs.
 
 Use independent schedules [25 A](../../checks/46c/lot-A.csv), [25 B](../../checks/46c/lot-B.csv) six months later and [pooled 50](../../checks/46c/lot-pool.csv). List issuer, exact manufacturer, dated allocation ID, quantities including attrition, signed source, approved route, USD basis, expiry, MOQ, lead, service exclusions, custody, shelf life and excess disposition. Specify separate costs for consignment and for the boxed screen, cable, mount, programming and test. Return all material lifecycle and PCN evidence. No pricing or process reply has been received.
 
 For every material and service row, include the signed document under the return directory, enter its relative path in signed_source_file and the 64-digit hexadecimal digest in signed_source_sha256. Include both resistor termination drawings, finished fillet dimensions, compression limits and probe recommendations. Provide written confirmation of C206 service limits for 6TPE680MI. Use 105 °C maximum pending confirmation.
+
+Use the named supplier_id, confirmed_qty and split_id fields under [allocation control](README.md#allocation-control-for-e95). Include one signed allocation breakdown for any split. Keep the pooled option independent.
+
+Verify the new E95_R1401 and E95_R1403 outer toes against [the contact drawing](../../E9-visual-review.pdf#page=20). Retain the original stencil apertures and both inner edges. Return actual mask registration, finished copper tolerance, stencil registration and balanced paste volume per pair. Identify any aperture compensation or shared mask opening. Confirm reflowed exposed reach and permissible probe load. Include underside support, cover clearance and tooling access. Quote the revised qualification separately from recurring per-serial checks.

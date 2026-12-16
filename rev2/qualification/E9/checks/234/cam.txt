@@ -1,0 +1,21 @@
+E9.5  |  KiCad 9.0.9  |  independent re-export
+PASS 15 issued copper, mask, paste, legend, profile and drill files excluding two timestamp lines each
+PASS fresh CAM matches frozen report, including D-356 hash, geometry and electrical comparisons
+D-356 exact match
+Same 1145 schematic pin assignments as E9.4
+Same 366 factory parts, 356 SMT and 10 manual placements. U401 owner.
+All 462 front stencil objects match E9.4 by reference, bounds and area
+mask to copper Hausdorff mm 0.003843
+mask to copper Hausdorff mm 0.003843
+mask to copper Hausdorff mm 0.0
+mask to copper Hausdorff mm 0.0
+R1401 1 SENSOR_REG trial margins mm 0.075555 0.025555 0.075555
+R1401 2 EXC_DIV_TOP trial margins mm 0.075555 0.025555 0.075555
+R1403 1 EXC_FB trial margins mm 0.100555 0.050555 0.100555
+R1403 2 EXC_DIV_BOT trial margins mm 0.100555 0.050555 0.100555
+HOLD until dimensions, mask, reflowed fillet, force and contact resistance are measured
+38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad  cad/GR86_Rev1.kicad_pcb
+11e0dc773c82569aa4c7a5636ae8d69ff7193063ac4eaba586c67e721c696ee4  checks/plots-HOLD.zip
+f570c82d4919de8bf510bba4e1c55e73f06dfe9a29f38dcb0c47959b077d5cb0  checks/native.xml
+ee8de645ef6116e0f8ef4170c1d757ee61d04e9a41c4b5035dacfc0063c79cad  checks/test.d356
+35951b3979545336decb3c8d7f5d9de0dda67f0cf19890baee4e0aa23a63f6bf  checks/routing/original-9.json

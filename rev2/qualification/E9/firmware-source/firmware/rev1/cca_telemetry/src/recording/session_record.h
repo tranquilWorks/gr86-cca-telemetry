@@ -139,6 +139,35 @@ class PendingFix {
   }
 };
 
+// A second talker may retract a previously confirmed fix. Preserve the
+// recorded key, including the mount token. A void is terminal for that key.
+class ConfirmedFixes {
+  struct Entry { Record key{}; uint32_t mount=0; };
+  Entry recent[16]{};
+  unsigned next=0;
+ public:
+  void remember(const Record& confirmation, uint32_t mount) {
+    recent[next++ % 16]={confirmation,mount};
+  }
+  bool withdraw(const gps::RmcData& rmc,uint32_t tod,uint64_t now,
+                Record& out,uint32_t& mount) {
+    const uint32_t date=rmc.year*10000+rmc.month*100+rmc.day;
+    for (auto& e:recent) {
+      const auto* key=e.key.data();
+      const uint64_t t=rev1_get_u64(key+8);
+      if (!e.mount || now<t || now-t>500000 || rev1_get_u32(key+20)!=tod ||
+          (rmc.has_date && rev1_get_u32(key+16)!=date)) continue;
+      out=e.key;
+      out[3]=0;
+      rev1_put_u64(out.data()+8,now);
+      mount=e.mount;
+      e.mount=0;
+      return true;
+    }
+    return false;
+  }
+};
+
 inline Record ggaRecord(uint64_t arrivalUs, const gps::GgaData& gga) {
   Record bytes = event('G', static_cast<uint8_t>(gga.fix_quality), arrivalUs);
   rev1_put_u32(bytes.data() + 16, gga.utc_ms);

@@ -3,6 +3,50 @@ import json
 from html import escape
 
 def coverage(root,manifest):
+    for name in ('review-only.json','review-only.svg'):
+        (root/name).unlink(missing_ok=True)
+    try:return join(root,manifest)
+    except ValueError as exc:
+        if str(exc)=='disputed session or damaged source':
+            # Validate ALL identities before producing even a review overlay.
+            # No inferred pairwise durations or shared time axis in this view.
+            damaged_view(root,manifest)
+        raise
+
+def damaged_view(root,manifest):
+    available={r['folder']:r for r in json.loads((root/'index.json').read_text())}
+    seen=set()
+    spans=[]
+    for item in manifest['sessions']:
+        name=item['folder']
+        if name not in available or item['trip']!=manifest['trip']:raise ValueError('unrelated session')
+        report=json.loads((root/name/'manifest.json').read_text())
+        ident=report['identity']
+        hashes=[s['sha256'] for s in report['segments']]
+        if (ident!=available[name]['identity'] or ident['unit']!=manifest['unit'] or
+            ident['boot']!=item['boot'] or not hashes or hashes!=item['sha256'] or
+            len(set(hashes))!=len(hashes) or seen.intersection(hashes)):
+            raise ValueError('review identity mismatch')
+        seen.update(hashes)
+        spans.append(dict(folder=name,identity=ident,sha256=hashes,
+            review=available[name]['review'],verified_blocks=report['verified_blocks'],
+            gap_to_next_us=None,local_trace=name+'/timeline.jsonl'))
+    (root/'review-only.json').write_text(json.dumps(dict(certified=False,sessions=spans),indent=2)+'\n')
+    labels=[]
+    for span in spans:
+        if labels:labels.append('UNKNOWN GAP')
+        labels.append(span['folder']+(' • damaged or disputed' if span['review'] else ''))
+        for b,ends in span['verified_blocks'].items():
+            labels.append(f"Block {b} • verified observations at boot {ends['first']['boot_us']} … {ends['last']['boot_us']} µs")
+        if not span['verified_blocks']:labels.append('No verified time endpoints')
+    svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{80+32*len(labels)}" font-family="sans-serif">',
+         '<text x="20" y="30" font-size="20">Review only • separate clocks • no interpolation</text>']
+    for i,label in enumerate(labels):
+        color='#9c3814' if label=='UNKNOWN GAP' else '#173657'
+        svg.append(f'<text x="20" y="{68+32*i}" fill="{color}">{escape(label)}</text>')
+    (root/'review-only.svg').write_text('\n'.join(svg+['</svg>']))
+
+def join(root,manifest):
     # Never leave an old accepted plot beside a rejected retry.
     for name in ('coverage.json','coverage.svg'):
         (root/name).unlink(missing_ok=True)
@@ -21,7 +65,7 @@ def coverage(root,manifest):
             raise ValueError('unrelated trip or unknown family')
         report=json.loads((root/name/'manifest.json').read_text())
         identity=report.get('identity',{})
-        if (available[name].get('review') or available[name].get('identity')!=identity or
+        if (len(report.get('verified_blocks',{}))>1 or available[name].get('review') or available[name].get('identity')!=identity or
             report.get('review') or report.get('gaps') or report.get('fix_conflicts') or
             any(s.get('tail_bytes') or s.get('diagnostics') or s['valid_bytes']!=s['size']
                 for s in report['segments'])):

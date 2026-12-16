@@ -66,7 +66,7 @@ int main(){
    assert(receive(lcd,down,msg));
    if(msg.type==REV1_SAMPLE_BATCH){++count;last=t;}
  }
- assert(count>=1713 && count<=1715 && last>=60460000);
+ assert(count>=1874 && count<=1876 && last>=60460000);
  assert(jitter.next(70000000,state,down));
  unsigned bursts=0;
  while(jitter.next(70000000,state,down)){
@@ -82,5 +82,48 @@ int main(){
  assert(!screen.lossWarning && !screen.losses);assert(poll(1)); // also check request ID reset
  Dash fresh;assert(!fresh.frame(msg,1003,up));
  assert(!screen.frame(msg,4000,up));
+ // Force service jitter across the 32-bit microsecond boundary. The
+ // preceding batch arrived late, just before the next phase deadline.
+ for (unsigned n:{1u,2u}) {
+   Endpoint e(true);
+   State s{9,0,nullptr,nullptr,nullptr};
+   const uint64_t base=(1ULL<<32)-50000;
+   auto send=[&](uint64_t at,int type){
+     bool sent=e.next(base+at,s,down);
+     if(!type){assert(!sent);return;}
+     assert(sent&&receive(lcd,down,msg)&&msg.type==type);
+   };
+   auto subscribe=[&](unsigned at){
+     uint8_t b[16]{};
+     rev1_put_u16(b+4,REV1_SUBSCRIBE);rev1_put_u16(b+6,4+2*n);
+     rev1_put_u16(b+8,32);rev1_put_u16(b+10,n);
+     rev1_put_u16(b+12,1);rev1_put_u16(b+10+2*n,2);
+     e.command({REV1_COMMAND,REV1_FLAG_REQUEST_REPLY,0,0,b,static_cast<uint16_t>(12+2*n)},s);
+     send(at,REV1_ACK);
+   };
+   e.attach();send(0,REV1_HELLO);subscribe(1);
+   update(1,3500,base); update(2,345000,base);
+   send(10,REV1_SAMPLE_BATCH);
+   update(2,330000,base+58000);
+   send(60000,REV1_SAMPLE_BATCH);send(64010,0);
+   if(n==2)update(1,8000,base+64500);
+   else e.dropped();
+   send(65000,REV1_SAMPLE_BATCH);
+   update(2,310000,base+120000);
+   send(125000,REV1_SAMPLE_BATCH);send(128010,0);
+   send(145000,REV1_SAMPLE_BATCH); // 25 ms escape on stalled input
+   update(2,310000,base+181000);
+   send(187000,REV1_SAMPLE_BATCH);send(192010,0);
+   update(2,0,base+192100,REV1_UNAVAILABLE);
+   send(192200,REV1_SAMPLE_BATCH);
+   assert(msg.payload[4+12*(n-1)+2]==REV1_UNAVAILABLE);
+   update(2,330000,base+246000);
+   send(249000,REV1_SAMPLE_BATCH);
+   subscribe(250000);send(250001,REV1_SAMPLE_BATCH);
+   e.attach();send(250002,REV1_HELLO);subscribe(250003);send(250004,REV1_SAMPLE_BATCH);
+   send(600000,REV1_SAMPLE_BATCH);
+   assert(msg.payload[4+12*(n-1)+2]==REV1_STALE);
+ }
+ puts("PASS bounded repeat, loss, alarm changes, stale data, drop, attach, resubscribe and timer wrap");
  puts("PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot");
 }

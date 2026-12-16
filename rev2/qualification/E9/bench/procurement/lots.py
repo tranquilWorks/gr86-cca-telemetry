@@ -33,7 +33,7 @@ if __name__=='__main__' and len(sys.argv)==1:
         rows=requests(n)
         assert len(rows)==169
         for i,r in enumerate(rows):
-            r.update(schedule=label,need_month=month,allocation_id='',signed_source_file='',signed_source_sha256='',currency='USD',
+            r.update(schedule=label,need_month=month,supplier_id='',allocation_id='',split_id='',confirmed_qty='',signed_source_file='',signed_source_sha256='',currency='USD',
                      excess_owner='',service_scope='',reserve_through='',shelf_life='',excess_qty='')
         write(out/f'lot-{label}.csv',rows)
     print('PASS 367 placements and three independent 156 material + 13 service schedules')
@@ -47,9 +47,21 @@ def verify_source(schedule,row):
     if (not source.is_relative_to(folder) or not source.is_file() or source==schedule.resolve()
         or source.stat().st_size==0 or hashlib.sha256(source.read_bytes()).hexdigest()!=claimed.lower()):
         raise ValueError('source missing, outside directory or digest mismatch')
-def returns(files,dates):
+def registry(path):
+    result={}
+    for r in read(path):
+        supplier=r['supplier_id']
+        issuer=r['approved_issuer'].strip().casefold()
+        if not re.fullmatch('[A-Z0-9_-]+',supplier) or not issuer or issuer in result:
+            raise ValueError('ambiguous supplier registry')
+        result[issuer]=supplier
+    return result
+
+def returns(files,dates,approved=here/'suppliers.csv'):
     money=[]
-    reservations=set()
+    suppliers=registry(approved)
+    reservations={}
+    originals={}
     for (label,n,month),path,need in zip(lots,files,dates,strict=True):
         rows=read(path)
         cost=audit(rows,n,datetime.date.today())
@@ -62,12 +74,34 @@ def returns(files,dates):
                 datetime.date.today()+datetime.timedelta(days=int(r['lead_days']))>need or
                 int(r['excess_qty'])!=int(r['buy'])-int(r['required'])-int(r['loss'])):
                 raise ValueError('schedule, evidence, expiry or cash terms')
-            if r['refs']!='LOT':
-                if datetime.date.fromisoformat(r['shelf_life'])<end:raise ValueError('shelf life')
-                key=(r['issuer'],r['allocation_id'],r['mpn'])
-                if label=='B' and key in reservations:raise ValueError('reservation reused')
-                if label=='A':reservations.add(key)
+            if r['refs']!='LOT' and datetime.date.fromisoformat(r['shelf_life'])<end:
+                raise ValueError('shelf life')
+            supplier=suppliers.get(r['issuer'].strip().casefold())
+            allocation=r['allocation_id']
+            if (not supplier or supplier!=r['supplier_id'] or
+                not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.:/-]*',allocation)):
+                raise ValueError('unregistered supplier or ambiguous allocation ID')
+            # One signed document may cover many lines. The same bytes cannot
+            # establish two reservations, even if renamed or re-encoded in hex.
+            key=(supplier,allocation.casefold())
+            sha=r['signed_source_sha256'].lower()
+            if originals.setdefault(sha,key)!=key:raise ValueError('relabelled signed source')
+            reservations.setdefault((*key,r['mpn']),[]).append((label,sha,r))
         money.append(cost)
+    for group in reservations.values():
+        labels={x[0] for x in group}
+        if len(group)==1:
+            row=group[0][2]
+            if row['split_id'] or int(row['confirmed_qty'])!=int(row['allocated']):
+                raise ValueError('orphan split or inconsistent quantity')
+            continue
+        if len(group)!=2 or labels!={'A','B'}:raise ValueError('reservation reused')
+        (_,sha,a),(_,other,b)=group
+        if (not re.fullmatch('[A-Z0-9_-]+',a['split_id']) or sha!=other or
+            any(a[k]!=b[k] for k in ('allocation_id','split_id','confirmed_qty','quote_id')) or
+            int(a['confirmed_qty'])!=sum(int(r['allocated']) for r in (a,b)) or
+            any(int(r['allocated'])!=int(r['buy']) for r in (a,b))):
+            raise ValueError('unconfirmed or oversubscribed split')
     print('Two lots USD',sum(money[:2]),'pooled USD',money[2],'cash delta before carrying costs',sum(money[:2])-money[2])
 if __name__=='__main__' and len(sys.argv)>1:
     a,b=map(datetime.date.fromisoformat,sys.argv[1:3])

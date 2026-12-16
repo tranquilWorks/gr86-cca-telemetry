@@ -71,10 +71,12 @@ class Clock:
                 and epoch==next(reversed(self.sentences))):
                 self.pending[epoch]='unconfirmed final solution'
                 continue
-            if (len(z)!=1 or self.utc(f)!=self.utc(z[0]) or z[0]['mono_us']<f['mono_us']
-                or not complete):
+            retract=(len(z)==2 and z[0]['confirmed'] and not z[1]['confirmed']
+                     and 0<=z[1]['mono_us']-z[0]['mono_us']<=500000)
+            if ((len(z)!=1 and not retract) or not complete or
+                any(self.utc(f)!=self.utc(d) or d['mono_us']<f['mono_us'] for d in z)):
                 self.disputed[epoch]='incomplete or conflicting provisional fix'
-            elif not z[0]['confirmed']:
+            elif not z[-1]['confirmed']:
                 self.disputed[epoch]='withdrawn by GNSS'
         observations=defaultdict(list)
         for f in self.fixes:
@@ -249,6 +251,8 @@ def decode(parts,root,phase,alignment,windows):
     review=Review(root,alignment,windows)
     with (root/'observations.jsonl').open() as raw,(root/'timeline.jsonl').open('w') as rows:
         last=None
+        latest={}
+        endpoints={}
         for line in raw:
             r=json.loads(line)
             clock=clocks[r['block']]
@@ -257,6 +261,16 @@ def decode(parts,root,phase,alignment,windows):
             if r['block']!=last and last is not None:
                 print(json.dumps(dict(kind='gap',duration_us=None)),file=rows)
             last=r['block']
+            # Producers enqueue asynchronously. Compare against the high-water
+            # mark, not just the preceding record (a chain can drift backwards).
+            high=latest.get(last,0)
+            # One 10 Hz interval plus 25 ms service allowance for the
+            # legacy recorder, which grouped GNSS ahead of queued ADC.
+            budget=125000 if any(not x.get('provisional') for x in clock.fixes[:1]) else 20000
+            if r['mono_us']+budget<high:
+                report['clock_reversal']=True
+                report.setdefault('queue_conflicts',[]).append(dict(block=last,high_us=high,observed_us=r['mono_us']))
+            latest[last]=max(high,r['mono_us'])
             utc,error,q=clock.map(r['mono_us'])
             r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
             if r['kind'].startswith('rmc_'):
@@ -281,12 +295,17 @@ def decode(parts,root,phase,alignment,windows):
                 r['filter_latency_us']=None  # response is frequency dependent
             if utc is not None:
                 entry=dict(utc_us=utc,uncertainty_us=error,block=last,boot_us=r['mono_us'])
-                report.setdefault('first_verified',entry)
-                report['last_verified']=entry
+                bounds=endpoints.setdefault(last,dict(first=entry,last=entry))
+                if utc<bounds['first']['utc_us']:bounds['first']=entry
+                if utc>bounds['last']['utc_us']:bounds['last']=entry
             review.observe(r)
             print(json.dumps(r,separators=(',',':')),file=rows)
         for gap in report['gaps']:
             if 'sequence' not in gap:print(json.dumps(dict(kind='gap',**gap)),file=rows)
+    report['verified_blocks']=endpoints
+    if endpoints and not report.get('clock_reversal'):
+        report['first_verified']=endpoints[min(endpoints)]['first']
+        report['last_verified']=endpoints[max(endpoints)]['last']
     review.finish()
     dump(root/'manifest.json',report)
     return report

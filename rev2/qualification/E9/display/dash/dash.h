@@ -95,7 +95,7 @@ struct Dash {
     }else{
       requested=id;issued=now;
       rev1_put_u16(msg+4,REV1_SUBSCRIBE);rev1_put_u16(msg+6,16);
-      rev1_put_u16(msg+8,35);rev1_put_u16(msg+10,6);
+      rev1_put_u16(msg+8,32);rev1_put_u16(msg+10,6);
       const uint8_t ids[]={2,1,3,4,9,30};
       for(unsigned i=0;i<6;++i)rev1_put_u16(msg+12+i*2,ids[i]);
       wired::encode(reply,{REV1_COMMAND,REV1_FLAG_REQUEST_REPLY,seq++,uint64_t(now)*1000,msg,24});

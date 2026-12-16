@@ -817,9 +817,17 @@ static void initBle() {
   }
   NimBLEDevice::init(DEVICE_NAME);
 
-  // 3 dBm is ample inside a vehicle and materially reduces radio current peaks
-  // compared with the previous maximum-power setting.
-  NimBLEDevice::setPower(static_cast<int8_t>(3));
+  // E9.5 power profile. This verifies the requested controller levels,
+  // not the supply current. Keep the radio offline on a configuration error.
+  if (!NimBLEDevice::setPower(0) ||
+      NimBLEDevice::getPower(NimBLETxPowerType::Advertise) != 0 ||
+      NimBLEDevice::getPower(NimBLETxPowerType::Scan) != 0 ||
+      NimBLEDevice::getPower(NimBLETxPowerType::Connection) != 0) {
+    g_log.println("BLE disabled for this boot: 0 dBm profile failed");
+    NimBLEDevice::deinit(true);
+    return;
+  }
+  g_log.println("BLE power verified: ADV/SCAN/DEFAULT 0 dBm");
 
   // RaceChrono's documented DIY service does not require pairing. The previous
   // passkey/encrypted-filter layer caused iOS pairing churn and rejected the
@@ -1603,6 +1611,7 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         g_ggaEpoch = gps::GgaEpoch{};  // GGA on the previous clock has no date.
       }
       static recording::PendingFix pendingFix;
+      static recording::ConfirmedFixes history;
       static uint32_t fixMount = 0;
       recording::Record disposition{};
       wired::updateRmc(rmc, epoch, arrivalUs, ggaNoFix);
@@ -1615,14 +1624,21 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         // A duplicate talker/sentence is not a new solution. In particular it
         // cannot renew the 500 ms age of an otherwise stale position.
       } else if (epoch == gps::EpochResult::Backward || epoch == gps::EpochResult::Missing) {
+        if (!rmc.valid && rmc.has_time) {
+          uint32_t mount;
+          if (history.withdraw(rmc,utc,arrivalUs,disposition,mount))
+            recording::captureDisposition(disposition,mount);
+        }
         if (epoch == gps::EpochResult::Backward)
           diagnostics::saturatingAdd(g_gpsBackwardRmcEpochs, 1);
         g_gpsValidFix = false;
         g_gpsConfigured = false;
         g_gps10HzIntervals = 0;
       } else {
-        if (pendingFix.finish(arrivalUs,epoch!=gps::EpochResult::Reacquired,disposition))
+        if (pendingFix.finish(arrivalUs,epoch!=gps::EpochResult::Reacquired,disposition)) {
           recording::captureDisposition(disposition, fixMount);
+          if (disposition[3] && fixMount) history.remember(disposition,fixMount);
+        }
         ++g_gpsRmcSequence;
         const auto provisional=recording::utcRecord(arrivalUs, rmc, g_gpsRmcSequence);
         recording::Record group[] = {provisional,

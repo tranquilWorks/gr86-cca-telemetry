@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.4 response to 8820b5a and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.5 response to 5bf72ed and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -112,12 +112,12 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
-## E9.4 replay
+## E9.5 replay
 
-The [independent reproducer](../../reviews/B3-E9/9a9f76d/replay.py) expects the exact 9a9f76d tree. Run it against that checkout only. Keep its negative results. The [E9.4 log](checks/host-tests.txt) uses the successor harnesses. Run with Python assertions enabled.
+The [independent reproducer](../../reviews/B3-E9/5bf72ed/replay.py) expects the exact 5bf72ed tree. Run it against that checkout only. Keep its negative results. The [E9.5 log](checks/host-tests.txt) uses the successor harnesses. Run with Python assertions enabled.
 
 1. Follow [the pinned build recipes](SOFTWARE.md) twice in distinct output directories. Compare each application and partition binary. Verify the source digest, image checksums and slots with tools/images.py.
-2. Use the original controlled artwork. For a fresh comparison run the following after tools/native.sh, with the environment above.
+2. Use the E9.5 controlled artwork. Set E94 to a separate E9 directory from the pinned 5bf72ed commit. For a fresh comparison run the following after tools/native.sh, with the environment above.
 
 ```sh
 w=$(mktemp -d)
@@ -126,10 +126,13 @@ sh tools/cam.sh "$w"
 python3 tools/compare_cam.py "$w" "$w/report.json"
 "$CAM" tools/sense.py "$w/geometry.json"
 "$PY" tools/fit46.py
+"$CAM" tools/toes.py "$E94"
 python3 bench/procurement/lots.py
 python3 bench/first-article/test.py --template
 bash tools/test.sh
 sha256sum -c SHA256SUMS
 ```
 
-Only creation timestamps may differ in these Gerber and drill comparisons. Preserve both export controls and the supplier hold. The station simulation artifact contains fresh challenges when regenerated. Keep it separate from hardware records. The [verification summary](checks/882/run.txt) distinguishes the reruns from archived results.
+Only creation timestamps may differ in these Gerber and drill comparisons. Preserve both export controls and the supplier hold. The station simulation artifact contains fresh challenges when regenerated. Keep it separate from hardware records. The [verification summary](checks/234/run.txt) distinguishes the reruns from archived results.
+
+See the [E9.5 matrix](checks/234/ACTIONS.csv) and [artifact comparison](checks/234/cam.txt). Rerun \`sh tools/power.sh "$w/reg"\` in a new directory after creating it and compare the resulting results/fullE9.csv with decompressed checks/regulator.csv.gz. The old 360 mA, 3.20 V, 12 V fixed diode and 50 ms scheduler cases remain deliberate negative controls. \`tools/power95.py\` evaluates the new limits against both stack models. A report row labeled operation_permitted_by_model cannot release any hardware. Require independent measurement through the [updated acceptance procedure](bench/first-article/CAPTURES.md).

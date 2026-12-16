@@ -42,6 +42,7 @@ with open(out/'lands.csv','w') as f:
     w.writerow('ref pad x_mm y_mm mask_expansion_mm'.split())
     for ref in ('U1301','U1401'):
         for p in board.FindFootprintByReference(ref).Pads():
+            if not p.GetNumber():continue
             if p.GetNumber():w.writerow([ref,p.GetNumber(),*[i/1e6 for i in p.GetPosition()],p.GetSolderMaskExpansion(k.F_Mask)/1e6])
 
 # Fitted access, board X axis. Separate a direct end contact from a
@@ -55,6 +56,7 @@ with (root/'checks/882/contacts.csv').open('w') as f:
         fp=board.FindFootprintByReference(ref)
         center=fp.GetPosition().x/1e6
         for p in fp.Pads():
+            if not p.GetNumber():continue
             x,y=[i/1e6 for i in p.GetPosition()]
             a,b,c,d=bounds(p.GetBoundingBox())
             sign=1 if x>center else -1

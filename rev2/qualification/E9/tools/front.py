@@ -124,3 +124,27 @@ with (home/'checks/882/recovery.csv').open('w') as f:
     w=csv.DictWriter(f,list(cases[0]))
     w.writeheader()
     w.writerows(cases)
+
+# Bound the actual low-current drop needed for restart at 12 V. Reapply
+# the fixed 1.15 V stress at full load immediately after main turn-on.
+recover=[]
+for c,r in zip([x for x in rows if x['mode']=='cold' and x['F1_V']==12],
+               [x for x in rows if x['mode']=='running dropout' and x['F1_V']==12],strict=True):
+    for v,ms,repeat in product([12,12.5],[1,100,1000],[False,True]):
+        limit=.75 if v==12 else 1.15
+        cold=dict(c,main_transition_F1_V=c['main_transition_F1_V']-c['D101_V']+limit)
+        run=dict(r,main_transition_F1_V=r['main_transition_F1_V']-r['D101_V']+1.15,
+                 display_transition_F1_V=r['display_transition_F1_V']-r['D1111_V']+1.15)
+        case=replay(cold,run,v,ms,repeat)
+        case.pop('fixed_diode')
+        case.update(D101_start_upper_V=limit,D101_run_upper_V=1.15,D1111_run_upper_V=1.15,
+            rise_margin_V=round(v-cold['main_transition_F1_V'],6),
+            run_margin_V=round(v-run['main_transition_F1_V'],6))
+        if case not in recover:recover.append(case)
+assert len(recover)==108 and all(x['main_on'] and x['display_qualified'] and
+       min(x['rise_margin_V'],x['run_margin_V'])>0 for x in recover)
+with (home/'checks/234/restart.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,list(recover[0]))
+    w.writeheader()
+    w.writerows(recover)
+print('PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve',min(x['rise_margin_V'] for x in recover))

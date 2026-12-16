@@ -44,6 +44,12 @@ std::atomic<unsigned> lastMountClockKHz{0};
 std::atomic<uint32_t> mountFailures{0}, slowerMountAttempts{0};
 // The SD worker is the sole writer. UART can observe these boot maxima.
 std::atomic<uint32_t> maxWriteUs{0}, maxSyncUs{0};
+// Single writer. Publish boot-relative milestones without logging in the
+// timing path. Saturation explicitly fails the five-second startup gate.
+std::atomic<uint32_t> workerUs{0},enableUs{0},cardUs{0},dataUs{0},healthyUs{0};
+uint32_t bootStamp() {
+  return static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time(),UINT32_MAX));
+}
 void observeLatency(std::atomic<uint32_t>& maximum, int64_t started) {
   const uint32_t elapsed = static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time() - started, UINT32_MAX));
   if (elapsed > maximum.load(std::memory_order_relaxed))
@@ -241,6 +247,7 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
       abandoned += count;  // Complete records in a partial write may still be readable.
       return false;
     }
+    if (!dataUs.load()) dataUs.store(bootStamp());
     recordsWritten += count;
     advanced.store(millis());hasProgress.store(true);
     // Preserve the next sector end after any partial or multi-sector write.
@@ -290,6 +297,7 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
     }
     if (dirty && now - lastSync >= 1000) {
       if (syncFile(fd) != 0) return false;
+      if (!healthyUs.load() && dataUs.load()) healthyUs.store(bootStamp());
       lastSync = now;
       dirty = false;
     }
@@ -314,6 +322,7 @@ bool contactStaysClosed(unsigned durationMs) {
 }
 
 void worker(void*) {
+  workerUs.store(bootStamp());
   uint32_t generation = 0;
   bool seatedRetryUsed = false;
   unsigned clockKHz = normalClockKHz;
@@ -337,6 +346,9 @@ void worker(void*) {
       ++interruptedInsertions;
       clockKHz = normalClockKHz;
       continue;
+    }
+    if (!healthyUs.load()) {
+      dataUs.store(0);cardUs.store(0);enableUs.store(bootStamp());
     }
     digitalWrite(board::sdEnable, HIGH);
     if (!contactStaysClosed(20)) {
@@ -371,7 +383,10 @@ void worker(void*) {
       }
     }
     clockKHz = normalClockKHz;
-    if (ok) updateFreeSpace();
+    if (ok) {
+      if (!healthyUs.load()) cardUs.store(bootStamp());
+      updateFreeSpace();
+    }
     errno = 0;
     uint32_t family = 0;
     int fd = ok ? createFile(family) : -1;
@@ -599,6 +614,10 @@ bool wireStatus(uint8_t& logging, uint8_t& sd, uint32_t& dropped, uint32_t& free
 }
 
 void printStatus(Print& output) {
+  const auto healthy=healthyUs.load();
+  output.printf("SD start us worker=%lu enable=%lu card=%lu data=%lu synced_data=%lu\n",
+                (unsigned long)workerUs.load(), (unsigned long)enableUs.load(),
+                (unsigned long)cardUs.load(), (unsigned long)dataUs.load(), (unsigned long)healthy);
   output.printf("SD I/O: max_write_us=%lu max_sync_us=%lu\n",
                 (unsigned long)maxWriteUs.load(), (unsigned long)maxSyncUs.load());
   output.printf("SD queue: depth=%u pending=%u memory=%s\n", queueDepth,

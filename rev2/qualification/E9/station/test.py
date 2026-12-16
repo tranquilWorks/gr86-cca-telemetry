@@ -110,3 +110,20 @@ for fault in ('sig','exc','begin','end'):
         if fault=='end':assert not report['outputs_off']
     else:raise AssertionError(fault)
 print('PASS both meter spreads and open contacts before and after power')
+
+class StaleChannel(Simulation):
+    def command(self,s):
+        answer=super().command(s)
+        if self.boot>1 and self.mode=='high' and s=='CAL RAW':
+            fields=answer.split()
+            i=2 if self.fault=='exc' else 1
+            fields[i]=str(int(fields[i])+(30000 if self.fault=='skew' else -20000))
+            return ' '.join(fields)
+        return answer
+for mode in ('sig','exc','skew'):
+    adapter=StaleChannel(mode)
+    report={}
+    try:run(adapter.device,adapter,report,True)
+    except ValueError as exc:assert str(exc) in ('stale ADC','pair skew') and report['outputs_off']
+    else:raise AssertionError(mode)
+print('PASS rebooted stale individual channels and excessive pair skew fail closed')

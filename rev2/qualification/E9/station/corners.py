@@ -137,3 +137,34 @@ with tempfile.TemporaryDirectory() as tmp:
         assert report['retest']['SIG']==.003433 and report['bounds']['SIG']==.002730
         print('PASS open SIG repeat rejected', report['retest']['SIG'], 'saved',report['bounds']['SIG'])
     else:raise AssertionError('open SIG spread missed')
+
+    class Pair(Corner):
+        resetDone=False
+        def reboot(self):
+            self.resetDone=True
+            return super().reboot()
+        def command(self,s):
+            original=self.signal,self.exc
+            if s=='CAL RAW' and self.mode==mode and self.resetDone==post:
+                self.signal+=sig
+                self.exc+=exc
+            try:return super().command(s)
+            finally:self.signal,self.exc=original
+    for mode,post in itertools.product(('low','minus','plus','high','open'),(False,True)):
+        for sig,exc in [(0,0),(.003,0),(-.003,0),(.040,0),(-.040,0),(0,.003),(0,-.003),(.003,.003),(-.003,.003)]:
+            f=Pair()
+            report={}
+            try:run(f.device,f,report,True)
+            except ValueError as e:
+                assert (sig or exc) and report['verdict']=='abort',e
+                if mode=='high' and sig>0 and not post:
+                    assert 'SIG' in str(e) and ('ratio' in str(e))==(sig>.030),e
+                    print('PASS high EXC rejected',sig,str(e))
+            else:
+                assert not sig and not exc
+                pairs=[r for r in report['readings'] if r['raw_V'][0]!=None]
+                assert all(r['ratio_upper']<=.006 for r in pairs)
+                assert all(len([r for r in pairs if r['phase']==phase and r['setting']=='high'])==6
+                           for phase in ('calibrated','rebooted'))
+            assert report['outputs_off'] and f.is_off()
+    print('PASS 90 paired controls and signed fault injections before and after reboot')

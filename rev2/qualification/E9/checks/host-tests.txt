@@ -55,7 +55,7 @@ cca_telemetry.ino.partitions.bin: OK
 dash.ino.bin: OK
 dash.ino.partitions.bin: OK
 partitions.csv: OK
-782342751c81f02d3d3796ee9605e856e2b4bdb9cea6ac2f45d02d8f544b3cfe
+8bec449767203cc30b2b29b644d8b9d67682fccc378c472854d8118afd60a4e4
 28 firmware GPIO bindings match the SD-B board contract
 test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
 test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
@@ -89,12 +89,12 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.029s
+Ran 30 tests in 0.030s
 
 OK
 .............................................
 ----------------------------------------------------------------------
-Ran 45 tests in 7.999s
+Ran 45 tests in 7.988s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -102,8 +102,9 @@ analog checks passed
 edge_queue checks passed
 RaceChrono Monitor state machine checks passed
 Gen2 ASC profile, published frame examples and OEM sample age checks passed
-PASS 1715 sample batches in 60 s with 3000 us service ticks and no backlog after stall
-PASS 1715 sample batches in 60 s with 5050 us service ticks and no backlog after stall
+PASS 1876 sample batches in 60 s with 3000 us service ticks and no backlog after stall
+PASS 1876 sample batches in 60 s with 5050 us service ticks and no backlog after stall
+PASS bounded repeat, loss, alarm changes, stale data, drop, attach, resubscribe and timer wrap
 PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
 PASS pressure stale at 252620 us including transport and service
 phase=50000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
@@ -127,7 +128,7 @@ PASS rejected save saved sample mismatch
 PASS rejected stale stale ADC
 PASS rejected retention stale revision, model, or binding
 PASS rejected residual residual guard
-PASS rejected ratio reboot drift
+PASS rejected ratio paired residual EXC
 PASS rejected unconfirmed connection confirmation or unsafe output
 PASS rejected wrong identity
 PASS rejected stuck shutdown failed
@@ -140,9 +141,14 @@ PASS guarded shutdown and substituted bounds, stale revision, identity and point
 PASS independent metered reference framing and rejection of legacy mixed response
 PASS intermediate reset and lost acknowledgment quarantined
 PASS both meter spreads and open contacts before and after power
+PASS rebooted stale individual channels and excessive pair skew fail closed
 PASS 170 firmware command sweeps through interlock, save, CRC reload and reboot retest, 10880 endpoint pairs, runtime guard unchanged
 PASS injected low-range residual 0.006365595143128289 guarded by 0.009067
 PASS open SIG repeat rejected 0.003433 saved 0.00273
+PASS high EXC rejected 0.003 paired residual SIG
+PASS high EXC rejected 0.04 paired residual ratio,SIG
+PASS high EXC rejected 0.003 paired residual SIG,EXC
+PASS 90 paired controls and signed fault injections before and after reboot
 PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
 Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
@@ -167,48 +173,33 @@ PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
-PASS signed-source document binding on 507 synthetic rows and eight rejection controls
+PASS signed-source document binding on 507 synthetic rows including originals, aliases, allocation reuse, pool exclusion and reconciled splits
 PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
 PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
 PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
 PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
-cca_telemetry program 873359 image 873504 slot 3342336 SHA256 87b990197f708e8882514319d9b231d203ad08d9df2e552f9ff556e96fadea22
-Logger source 782342751c81f02d at 199668
-dash program 340147 image 340288 slot 3342336 SHA256 46dacbc18bf88b6439b624df82f6eb337f9c3f6a9e44e9a1a0c36446017d8c2d
+cca_telemetry program 877371 image 877520 slot 3342336 SHA256 effb4211bd0c3d4610145318c0b92fb04546f64ac08606c25d7a53d38b3367fe
+Logger source 8bec449767203cc3 at 199696
+dash program 340147 image 340288 slot 3342336 SHA256 7a0c7a43cb19d22bf1afb3464495e2ea417add1ce5bb478b59aa68ab59be8bd7
 cold 10.8198 7.8982 11.3697 8.4482
 running dropout 8.687 7.5221 9.7507 8.6221
 partial 10.4073 7.8982 10.9572 8.4482
 F1 return 12 V, main holds 18 of 108
 F1 return 14 V, main holds 0 of 108
-period 50: AT TARGET  1000-1000 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 59000 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1200-1200, 20.000-20.000 Hz
-period 50: AT TARGET  950-1050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 71148 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1177-1201, 19.617-20.017 Hz
-period 50: AT TARGET  1000-1300 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 70196 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1175-1200, 19.583-20.000 Hz
-period 50: AT TARGET  3000-3000 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 72000 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1170-1197, 19.500-19.950 Hz
-period 50: AT TARGET  5050-5050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 85850 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1125-1160, 18.750-19.333 Hz
-period 50: AT TARGET  1000-5050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 77338 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1152-1184, 19.200-19.733 Hz
-period 35: AT TARGET  1000-1000 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 53000 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1414-1500, 23.567-25.000 Hz
-period 35: AT TARGET  950-1050 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 56119 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1443-1477, 24.050-24.617 Hz
-period 35: AT TARGET  1000-1300 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 56923 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1435-1473, 23.917-24.550 Hz
-period 35: AT TARGET  3000-3000 us service, 1714 batches in 60 s, 28.5667 Hz, max gap 39000 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1500-1500, 25.000-25.000 Hz
-period 35: AT TARGET  5050-5050 us service, 1707 batches in 60 s, 28.4500 Hz, max gap 70700 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1341-1379, 22.350-22.983 Hz
-period 35: AT TARGET  1000-5050 us service, 1713 batches in 60 s, 28.5500 Hz, max gap 64778 us
-40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1410-1438, 23.500-23.967 Hz
+PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve 0.074449
+U121 mA at 8 V, 80%, ESP+BLE 360 mA by ramp uF, 0 settled {0: 925.17, 304.64: 941.27, 544: 954.68, 680: 962.3, 816: 969.91, 1432.08: 1004.42}
+U121 mA at 8 V, 80%, ESP+BLE 240 mA by ramp uF, 0 settled {0: 811.1, 304.64: 827.21, 544: 840.61, 680: 848.23, 816: 855.85, 1432.08: 890.35}
+PASS 144 of 864 in-profile current and rail screens including forced overlaps, highest Tj 106.22 C, min remaining after 10 mA 29.65 mA. Overlap still fails ATP.
+PASS 48 conditional 3.28 V source screens. Minimum release and run margins mV 31.43 76.911
+PASS 4970 us UART replay through A06 {'batches': 1857, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+PASS 145 intervals + 6 fixed and jitter controls x 400 phases x 60 s, minimum visible 20 wire 29 no repeats. Retained six 50 ms controls.
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 index.review True first latitude  quality withdrawn by GNSS
@@ -237,7 +228,26 @@ GT2 110 timed 0 of 330 gap us None
 GT2 111 timed 303 of 333 gap us 10000000
 GT2 111 timed 0 of 333 gap us None
 PASS 11 stop phases, two boots, rollover, no phase proof, cuts and remount
+insertion us 0 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 1200 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 4500 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+Counter({'success': 11, 'failed': 8})
+live valid 0 duplicates 1 backward 0
+live valid 0 duplicates 0 backward 1
+live valid 0 duplicates 0 backward 1
+live valid 0 duplicates 1 backward 0
+live valid 0 duplicates 0 backward 0
+live valid 0 duplicates 0 backward 0
+PASS delayed void 10 ms dated
+PASS delayed void 110 ms dated
+PASS delayed void 210 ms dated
+PASS delayed void 10 ms undated
+PASS delayed void 110 ms undated
+PASS delayed void 210 ms undated
+PASS midnight, wrong day and delayed withdrawal after remount
 PASS both stencil faces, all 356 SMT references once, manual and owner absent
 PASS current traveler image pins and separate simulated station report
-PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 32 sense screens
+PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens
 PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
+PASS E9.5 fixture targets, RFQ, board, logger and display identity

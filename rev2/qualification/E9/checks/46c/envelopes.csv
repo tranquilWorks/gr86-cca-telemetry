@@ -32,5 +32,5 @@ U905,ADS112C04IPWR,https://www.ti.com/lit/ds/symlink/ads112c04.pdf,B.Cu,70.905,4
 Y1001,ABM8AIG-20.000MHZ-2Z-T,https://abracon.com/AIGcrystals/ABM8AIG.pdf,B.Cu,38.855,64.505,43.145,68.095,0.58,C1001,0.28,pending enclosure,HOLD verify drawing and assembly
 U401,PA1616D,https://www.cdtop-tech.com/products/pa1616d,F.Cu,45.405,0.705,63.595,17.295,0.76,C402,0.46,pending enclosure,HOLD verify drawing and assembly
 J201,"TC2030-IDC-NL (tool, not assembled component)",https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/2019/12/TC2030-IDC-NL-Datasheet-Rev-B.pdf,F.Cu,67.455,3.955,74.545,8.045,0.0,U201,-0.3,pending enclosure,HOLD tolerance overlap
-R1401,RNCF0603TKY4K99,https://jlcpcb.com/partdetail/C3942722,F.Cu,37.425,69.025,40.475,70.575,0.53,R1402,0.23,pending enclosure,HOLD verify drawing and assembly
-R1403,PTFR0603Q1K00N9,https://jlcpcb.com/partdetail/C23067434,F.Cu,41.005,70.575,44.395,72.465,0.08,R1402,-0.22,pending enclosure,HOLD tolerance overlap
+R1401,RNCF0603TKY4K99,https://jlcpcb.com/partdetail/C3942722,F.Cu,37.025,69.025,40.875,70.575,0.0,R1403,-0.3,pending enclosure,HOLD tolerance overlap
+R1403,PTFR0603Q1K00N9,https://jlcpcb.com/partdetail/C23067434,F.Cu,40.705,70.575,44.695,72.465,0.0,R1401,-0.3,pending enclosure,HOLD tolerance overlap

@@ -20,8 +20,10 @@ PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected

@@ -7,6 +7,7 @@
 namespace wired {
 void Endpoint::attach() {
   count_ = cursor_ = period_ = replyType_ = 0;
+  lastOil_=0;
   helloAt_ = monitorAt_ = samplesAt_ = 0;
   if (display_) {
     const uint16_t defaults[] = {REV1_CH_OIL_PRESSURE, REV1_CH_GPS_SPEED, REV1_CH_SENSOR_EXC_V, REV1_CH_UPTIME};
@@ -33,6 +34,7 @@ uint16_t Endpoint::subscribe(const uint8_t* b, uint16_t n) {
     for (unsigned j=0; j<i; ++j) if (id == rev1_get_u16(b+4+2*j)) return REV1_ACK_BAD_REQUEST;
   }
   for (unsigned i=0; i<count; ++i) ids_[i] = rev1_get_u16(b+4+2*i);
+  lastOil_=0;
   period_ = period; count_ = count; cursor_ = 0; samplesAt_ = 0;
   return REV1_ACK_OK;
 }
@@ -107,6 +109,24 @@ bool Endpoint::next(uint64_t t, const State& state, Packet& out) {
   }
   if (!count_ || (!cursor_ && t < samplesAt_)) return false;
   if (!cursor_) {
+    // Only defer a fresh repeat with unchanged values, quality and validity.
+    // New alarms and loss indications bypass the delay, regardless of ID order.
+    if (display_ && period_<=35) {
+      bool changed=false;
+      uint64_t oil=0;
+      for (size_t i=0;i<count_;++i) {
+        uint8_t stamp[12];
+        sample(ids_[i],t,stamp);
+        changed |= std::memcmp(previous_[i],stamp+2,6)!=0;
+        std::memcpy(previous_[i],stamp+2,6);
+        if (ids_[i]==REV1_CH_OIL_PRESSURE && stamp[2]==REV1_VALID) {
+          const auto age=rev1_get_u32(stamp+8);
+          if (age<25000 && age<=t) oil=t-age;
+        }
+      }
+      if (oil && oil==lastOil_ && !changed) return false;
+      lastOil_=oil;
+    }
     const uint64_t period = static_cast<uint64_t>(period_) * 1000;
     // Keep the display cadence on its original phase despite service jitter.
     // Skip missed slots after stalls, never send a backlog of batches.

@@ -18,8 +18,11 @@ python3 bench/procurement/test_lots.py
 python3 desktop/test_review.py
 python3 tools/images.py
 python3 tools/front.py
+python3 tools/power95.py
 python3 display/rate.py .
 python3 desktop/test_withdraw.py .
 python3 desktop/test_rate.py .
 python3 desktop/test_stops.py
+python3 desktop/test_queue.py
+python3 desktop/test_late.py
 python3 tools/revision.py

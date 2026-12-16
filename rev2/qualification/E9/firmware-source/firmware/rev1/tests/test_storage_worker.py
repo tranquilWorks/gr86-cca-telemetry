@@ -114,7 +114,7 @@ unsigned releasedPins=0;
 bool removed=false,interrupted=false;
 MountedCard SD_MMC;
 uint32_t millis(){return clockMs;}
-int64_t esp_timer_get_time(){return UINT64_C(0xfffe0000)+uint32_t(clockMs-started)*1000ULL;}
+int64_t esp_timer_get_time(){return (scenario=="normal" ? UINT64_C(200000) : UINT64_C(0xfffe0000))+uint32_t(clockMs-started)*1000ULL;}
 uint32_t esp_random(){if(scenario=="e9")return 0x1234;if(scenario.rfind("seated-",0)==0)return 0x1234+openAttempts;return openAttempts ? 0x1234 : 0xaabbccdd;}
 int esp_vfs_fat_info(const char*,uint64_t* total,uint64_t* free){*total=4096*1024;*free=1024*1024;return 0;}
 int digitalRead(int pin){
@@ -447,6 +447,15 @@ int main(int argc,char** argv){
  }else assert(!interruptedInsertions);
  if(scenario=="full")assert(cardState==REV1_SD_FULL && abandoned==produce+1 && recordsWritten==0 && writeErrors==1);
  if(scenario=="header")assert(cardState==REV1_SD_IO_ERROR && !produce && recordsWritten==0);
+ if(scenario=="normal" || scenario=="sync" || scenario=="header"){
+   assert(workerUs && enableUs && cardUs);
+   if(scenario=="header")assert(!dataUs);
+   if(scenario!="normal")assert(!healthyUs);
+   else {
+     assert(workerUs==200000 && enableUs>=workerUs+630000 && cardUs>=enableUs+20000);
+     assert(dataUs && healthyUs>dataUs && dataUs>=cardUs && healthyUs<5000000);
+   }
+ }
  if(scenario=="sync")assert(cardState==REV1_SD_IO_ERROR && recordsWritten==20 && syncCount==2);
  if(scenario=="normal" || scenario=="short" || scenario=="aligned")assert(removed && !writeErrors && abandoned==1 && recordsWritten==(scenario=="aligned" ? 70u : 20u) && syncCount>=2);
  if(scenario=="short")assert(interrupted && writeCount>90);

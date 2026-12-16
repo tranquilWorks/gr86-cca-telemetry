@@ -1,0 +1,17 @@
+finding,host_result,evidence_relative_to_E9,supplier_response,first_article_measurement,independent_disposition
+C1 C2 paired calibration,PASS signed SIG and EXC faults including 3 and 40 mV,station/corners.py,not applicable,pending real meter and reboot sweeps,pending
+A07 installed accuracy,PASS 72.99 mA and reject wrong endpoints and ambiguous steps,bench/first-article/test.py,not applicable,pending nominal calibration and installed 15 ft grid,pending
+T1 GPS ordering,PASS 9.000000 s at all supported offsets and reversals withheld,desktop/test_queue.py,not applicable,pending phase and queue limits,pending
+T2 delayed void,PASS 10 to 210 ms dated and undated plus remount and midnight,desktop/test_late.py,not applicable,pending actual receiver logs,pending
+Cuts,PASS 11 joins and 8 review-only views for 19 cuts,desktop/test_queue.py,not applicable,pending four real media interruption stages,pending
+D2 A06 screen,PASS 145 intervals plus 6 and reject 21 then 19 wire bins,checks/234/display.csv,not applicable,pending synchronized BOX and loaded bus traces,pending
+Q1 Q2 recording,PASS synced startup maximum and 7085 ms rejection,bench/results.txt,not applicable,pending cold and restored common-clock traces,pending
+S3 early stop,PASS sealed FAIL and BLOCKED plus linked retests,bench/results.txt,not applicable,pending operator and retest records,pending
+S1 reservations,PASS normalization and reconciled splits on 507 synthetic lines,bench/procurement/test_lots.py,pending signed allocation and controlled issuer registry,not applicable,pending
+Fixture,PASS planar and plotted margins for all four toes,checks/234/targets.csv,pending R1403 drawing and process tolerances,pending assembled access and repeated contact,pending
+P1 U121,CONDITIONAL 240 mA radio and 180 mA card at qualified efficiency,checks/234/load.csv,pending exact media and component confirmations,pending simultaneous current and thermal tests,pending
+P2 restart,CONDITIONAL 12 V with 0.75 V low-current drop and 12.5 V at 1.15 V,checks/234/restart.csv,pending cold diode limit,pending F1 ramp and rejoin evidence,pending
+P3 supervisor,CONDITIONAL 3.28 V regulated floor after instrument allowance,checks/234/sense.csv,not applicable,pending SENSE and return captures,pending
+C206,PASS corrected CAD temperature and separate stress values,tools/bulk.py,pending installed part confirmation,pending 68 nF ramp and closed-case temperatures,pending
+Fabrication,PASS controlled KiCad 9 films only,checks/234/cam.txt,pending six-layer process and USB stack solution,pending impedance coupons and inspection,pending
+Economics,HOLD historical partial costs exceed target,checks/234/cost.txt,pending dated fully burdened quotes,pending yield and unit time,pending

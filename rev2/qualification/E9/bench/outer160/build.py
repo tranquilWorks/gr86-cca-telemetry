@@ -21,7 +21,7 @@ if work.is_relative_to(root):
 work.mkdir()
 src = root / 'cad'
 for ext, digest in {
-    'pcb': '5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd',
+    'pcb': '38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad',
     'dru': 'bd9906d3adee94d613ebc8c6d48caef7b096903cf19c28a6432312b925fa5e17',
     'pro': '9f0e8099a5572921d8d03036fa3f043129733c23167f12f8c2ff1062df816d49',
 }.items():

@@ -110,7 +110,7 @@ class Simulation:
         raise ValueError(s)
 
 def run(dut,fixture,report,connected=False):
-    report.update(version=2,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
+    report.update(version=3,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
     deadline=time.monotonic()+180
     def guard():
         require(time.monotonic()<deadline and fixture.guarded(),'fixture timeout or trip')
@@ -204,6 +204,8 @@ def run(dut,fixture,report,connected=False):
                     t=int(match[1]),int(match[2])
                     known,raw=(sig,float(match[3])) if k=='SIG' else (exc,float(match[4]))
                 require(all(x is None or 0<=x<=0xffffffff for x in t),'timestamp range')
+                if not probe:
+                    require(min((t[0]-t[1])&0xffffffff,(t[1]-t[0])&0xffffffff)<=25000,'pair skew')
                 require(last is None or all(x is None or y is None or 0<((x-y)&0xffffffff)<30000000
                                            for x,y in zip(t,last)),'stale ADC')
                 last=tuple(x if x is not None or last is None else last[i] for i,x in enumerate(t))
@@ -215,12 +217,15 @@ def run(dut,fixture,report,connected=False):
                     require(abs(err)+2*uncertainty+.001<=bounds['SIG'],'open signal residual')
                     report.setdefault('open_signal',[]).append([t,sig,float(match[3]),err,uncertainty])
                 values.append((raw,known))
-                report['readings'].append([k,setting,t,sig,exc,amps,raw])
+                report['readings'].append(dict(channel=k,setting=setting,mode=mode,phase=phase,
+                    timestamp_us=t,meter_V=[sig,exc],amps=amps,uncertainty_V=uncertainty,
+                    raw_V=[None if probe else float(match[3]),raw if probe else float(match[4])]))
             require(all(max(v)-min(v)<=.001 for v in zip(*meters)),'unstable meter')
             return values
         fits={}
         levels={'EXC':LEVELS['EXC'],'SIG':LEVELS['SIG']}
         verified=False
+        phase='setup'
         def fit(k,text):
             rows=re.findall(r'^  '+k+r' points=3 ADC ([.0-9]+)/([.0-9]+)V -> connector ([.0-9]+)/([.0-9]+)V E=([-0-9.]+)V verified=(yes|no)$',text,re.M)
             require(len(rows)==1,'unique fit row')
@@ -267,6 +272,35 @@ def run(dut,fixture,report,connected=False):
                 bound=max(map(abs,errors))+spread+2*meta['uncertainty_V']+.001
                 result['SIG']=max(result['SIG'],math.ceil(bound*1e6)/1e6)
             return result
+        def paired(start):
+            # Apply frozen bounds. Cross-stimulus observations cannot increase them.
+            for i in range(start,len(report['readings']),3):
+                group=report['readings'][i:i+3]
+                require(len(group)==3,'incomplete group')
+                if group[0]['raw_V'][0] is None:continue  # REF only
+                scores=[]
+                for row in group:
+                    actual=[]
+                    for k,x in zip(('SIG','EXC'),row['raw_V']):
+                        a,b,c,d=fits[k]
+                        require(0<=x<=5.25,'pair range')
+                        actual.append(c+(x-a)*(d-c)/(b-a))
+                    s,e=row['meter_V']
+                    u=row['uncertainty_V']
+                    require(actual[1]>0,'pair excitation')
+                    observed=actual[0]/actual[1]
+                    row.update(corrected_V=actual,residual_V=[actual[0]-s,actual[1]-e],
+                        ratio_error=observed-s/e,
+                        ratio_upper=max(abs(observed-(s+u)/(e-u)),abs(observed-(s-u)/(e+u))))
+                    scores.append(row['ratio_upper'])
+                # Retain both failure reasons, even if the ratio itself also fails.
+                failures=['ratio'] if max(scores)>.006 else []
+                for j,k in enumerate(('SIG','EXC')):
+                    errors=[r['residual_V'][j] for r in group]
+                    upper=max(map(abs,errors))+max(errors)-min(errors)+2*u+.001
+                    if upper>bounds[k]+1e-12:failures.append(k)
+                require(not failures,'paired residual '+','.join(failures))
+        phase='fit check'
         bounds=sweep()
         # Include repeat and post-reboot guard, always round up.
         bounds={k:math.ceil((v+.0005)*1e6)/1e6 for k,v in bounds.items()}
@@ -274,6 +308,7 @@ def run(dut,fixture,report,connected=False):
         ratio=(bounds['SIG']+.94*bounds['EXC'])/(4.90-bounds['EXC'])
         require(ratio<=.006,'combined ratio')
         report.update(fits=fits,bounds=bounds,ratio=ratio)
+        paired(0)
         for k,v in bounds.items():
             require('ADC measured error bound saved' in cmd(f'CAL VERIFY {k} {v:.6f}'),'verify failed')
             require(identity()==original,'unexpected reboot during verification')
@@ -292,6 +327,14 @@ def run(dut,fixture,report,connected=False):
         require(fixture.stimulus_off(),'stimulus stuck on')
         contacts('open')
         before=confirm()
+        verified=True
+        phase='calibrated'
+        start_pair=len(report['readings'])
+        report['calibrated']=sweep()
+        paired(start_pair)
+        fixture.disable_stimulus()
+        contacts('open')
+        require(fixture.stimulus_off() and confirm()==before,'pre-cycle retention')
         require(identity()==original,'unexpected reset')
         report['pre_cycle']=report['commands'][-2][1]
         trace=fixture.reboot()
@@ -304,9 +347,12 @@ def run(dut,fixture,report,connected=False):
         last=None
         require(fixture.stimulus_off() and confirm()==before and report['commands'][-1][1]==report['pre_cycle'],'reboot retention')
         report.update(revision=before[0],crc=before[1])
-        verified=True
+        phase='rebooted'
+        start_pair=len(report['readings'])
         report['retest']=sweep()
         require(all(report['retest'][k]<=v for k,v in bounds.items()),'reboot drift')
+        paired(start_pair)
+        report['readback_sha256']=hashlib.sha256(report['pre_cycle'].encode()).hexdigest()
         require(identity()==after and confirm()==before,'post-cycle identity or calibration drift')
         report['verdict']='electrical sweep only'
     finally:

@@ -1,5 +1,5 @@
 {
-  "decoder": "E9.3",
+  "decoder": "E9.4",
   "segments": [
     {
       "name": "00000001.GR1",
@@ -67,6 +67,22 @@
   "boot_min": 1000000,
   "boot_max": 26491000,
   "unjoined": [],
+  "verified_blocks": {
+    "0": {
+      "first": {
+        "utc_us": 1797292790000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 1000000
+      },
+      "last": {
+        "utc_us": 1797292815000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 26000000
+      }
+    }
+  },
   "first_verified": {
     "utc_us": 1797292790000000,
     "uncertainty_us": 350,

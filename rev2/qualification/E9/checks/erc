@@ -1,5 +1,5 @@
-ERC report (2026-12-15T11:10:01-0700, Encoding UTF8)
-Report includes: Errors, Warnings, Exclusions
+ERC report (2026-12-15T22:37:21-0700, Encoding UTF8)
+Report includes: Errors, Warnings
 
 ***** Sheet /Vehicle_Interconnect/
 
@@ -8,11 +8,6 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /Power_5V/
 
 ***** Sheet /Power_3V3/
-[pin_to_pin]: Conflict problem between pins
-    ; warning (excluded)
-    @(485.14 mm, 294.64 mm): Symbol U153 Pin 7 [PG, Open collector, Line]
-    @(101.60 mm, 114.30 mm): Symbol F1 Pin 1 [Power output, Line]
-    TI TPS22953-Q1 SLVSGK4A p24 §9.3.3 unused open-drain PG on GND. F1.1 is the ground return.
 
 ***** Sheet /ESP32/
 
@@ -48,4 +43,4 @@ Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 
- ** ERC messages: 1  Errors 0  Warnings 1
+ ** ERC messages: 0  Errors 0  Warnings 0

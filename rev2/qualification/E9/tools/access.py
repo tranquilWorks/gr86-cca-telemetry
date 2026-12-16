@@ -48,6 +48,6 @@ for ref in ('R1401','R1403','J705'):
     f=board.FindFootprintByReference(ref)
     row=dict(courtyard=courts[ref][1],nearest_same_side_courtyard=nearest(ref,courts[ref][1]))
     if ref.startswith('R'):
-        row['nominal_pad_windows']={pad.GetNumber():bounds(pad.GetBoundingBox()) for pad in f.Pads()}
+        row['nominal_pad_windows']={pad.GetNumber():bounds(pad.GetBoundingBox()) for pad in f.Pads() if pad.GetNumber()}
     checks[ref]=row
 print(json.dumps(checks,indent=2))

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/srv/llm/gr86-rev2/codex-work/replay-final/rev2/qualification/E9/cad/GR86_Rev1.kicad_sch</source>
-    <date>2026-12-15T11:10:00-0700</date>
+    <source>cad/GR86_Rev1.kicad_sch</source>
+    <date>2026-12-15T22:37:19-0700</date>
     <tool>Eeschema 9.0.9</tool>
     <sheet number="1" name="/Vehicle_Interconnect/" tstamps="/a5504a57-4dd6-581d-ab8e-27ba62b099c2/">
       <title_block>
@@ -3218,7 +3218,7 @@
         <field name="Manufacturer">PANASONIC</field>
         <field name="LCSC">C79115</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="Capacitance_Condition">304.64uF minimum,1432.08uF maximum stacked envelope; &lt;=3.78V steady at125C</field>
+        <field name="Capacitance_Condition">680uF +/-20%, -55 to 105C. 304.64uF minimum,1432.08uF maximum sensitivity only</field>
         <field name="ProcurementRoute">JLC_CATALOG</field>
         <field name="ProcurementURL">https://jlcpcb.com/partdetail/C79115</field>
         <field name="SupplierMPN">6TPE680MI</field>
@@ -3232,7 +3232,7 @@
       <property name="Manufacturer" value="PANASONIC"/>
       <property name="LCSC" value="C79115"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="Capacitance_Condition" value="304.64uF minimum,1432.08uF maximum stacked envelope; &lt;=3.78V steady at125C"/>
+      <property name="Capacitance_Condition" value="680uF +/-20%, -55 to 105C. 304.64uF minimum,1432.08uF maximum sensitivity only"/>
       <property name="ProcurementRoute" value="JLC_CATALOG"/>
       <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C79115"/>
       <property name="SupplierMPN" value="6TPE680MI"/>
@@ -11276,7 +11276,7 @@
     </comp>
     <comp ref="R1401">
       <value>4.99k /0.01% 5ppm</value>
-      <footprint>RevB:R_0603_1608Metric</footprint>
+      <footprint>RevB:E95_R1401</footprint>
       <datasheet>https://jlcpcb.com/partdetail/C3942722</datasheet>
       <description>Sensor regulator feedback divider member; see the R2C power review.</description>
       <fields>
@@ -11288,7 +11288,7 @@
         <field name="ProcurementURL">https://jlcpcb.com/partdetail/C3942722</field>
         <field name="SupplierMPN">RNCF0603TKY4K99</field>
         <field name="Qualification">0603. Independent divider tolerance and 100 K drift screened with positive-leg copper.</field>
-        <field name="Footprint">RevB:R_0603_1608Metric</field>
+        <field name="Footprint">RevB:E95_R1401</field>
         <field name="Datasheet">https://jlcpcb.com/partdetail/C3942722</field>
         <field name="Description">Sensor regulator feedback divider member; see the R2C power review.</field>
       </fields>
@@ -11340,7 +11340,7 @@
     </comp>
     <comp ref="R1403">
       <value>1k /0.02% 10ppm</value>
-      <footprint>RevB:I32_PROCUREMENT_R162</footprint>
+      <footprint>RevB:E95_R1403</footprint>
       <datasheet>https://jlcpcb.com/partdetail/C23067434</datasheet>
       <description>Sensor regulator feedback divider member; see the R2C power review.</description>
       <fields>
@@ -11352,7 +11352,7 @@
         <field name="ProcurementURL">https://jlcpcb.com/partdetail/C23067434</field>
         <field name="SupplierMPN">PTFR0603Q1K00N9</field>
         <field name="Qualification">0603. Independent divider tolerance and 100 K drift screened with positive-leg copper.</field>
-        <field name="Footprint">RevB:I32_PROCUREMENT_R162</field>
+        <field name="Footprint">RevB:E95_R1403</field>
         <field name="Datasheet">https://jlcpcb.com/partdetail/C23067434</field>
         <field name="Description">Sensor regulator feedback divider member; see the R2C power review.</field>
       </fields>
@@ -13789,7 +13789,7 @@
   </libparts>
   <libraries>
     <library logical="H2">
-      <uri>/srv/llm/gr86-rev2/codex-work/replay-final/rev2/qualification/E9/cad/libraries/H2.kicad_sym</uri>
+      <uri>cad/libraries/H2.kicad_sym</uri>
     </library>
   </libraries>
   <nets>

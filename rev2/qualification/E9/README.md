@@ -1,8 +1,10 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
-**[E9.4 response to 8820b5a and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.5 response to 5bf72ed and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
-[Earlier routing review](ROUTING-RESPONSE.md)
+[Finding register](checks/234/ACTIONS.csv) · [Reproduction results](checks/234/run.txt) · [Earlier routing review](ROUTING-RESPONSE.md)
+
+Use the E9.5 board and matching firmware together. Four calibration contacts changed, with original stencil apertures and unchanged placement origins. Confirm the proposed 0 dBm profile, ≤240 mA module and ≤180 mA card on hardware. The 930 mA ceiling remains. A 12 V return depends on the actual cold path drop. See the [operating conditions and failure controls](REVISION.md#power-and-recovery).
 
 [Factory sourcing](bench/procurement/README.md) · [Onboard GPS backup](bench/retention/README.md) · [Inspection and test plan](bench/first-article/ITP.md) · [Acceptance procedure](bench/first-article/ATP.md) · [Regression results](bench/results.txt)
 

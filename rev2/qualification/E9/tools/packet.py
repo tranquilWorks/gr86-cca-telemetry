@@ -18,11 +18,11 @@ for s in board.split('\n\t(footprint ')[1:]:
 with open('assembly/models.csv','w') as f:
  c=csv.writer(f);c.writerow(['reference','class','file']);c.writerows([[r,k,' '.join(paths)] for r,(k,*paths) in sorted(model.items())])
 c=Canvas('E9-visual-review.pdf',pagesize=(960,720),invariant=1)
-c.setTitle('GR86 B3-E9 | Engineering review')
+c.setTitle('GR86 B3-E9.5 | Engineering review')
 def text(x,y,s,size=12,font='Helvetica',color='#163341'):
  c.setFillColor(HexColor(color));c.setFont(font,size);c.drawString(x,y,s)
 def page(title,caption):
- text(34,687,'GR86     /     TELEMETRY                                      B3-E9     /     PROFILE 7     /     ENGINEERING HOLD',11,'Helvetica-Bold','#00706b')
+ text(34,687,'GR86     /     TELEMETRY                                      B3-E9.5   /     PROFILE 7     /     ENGINEERING HOLD',11,'Helvetica-Bold','#00706b')
  text(34,646,title,26,'Helvetica-Bold');text(34,620,caption)
  text(34,21,'ASC-R2D    /    CAD    '+sha[:20]+'    /    NOT FOR FABRICATION',10,'Courier')
  text(874,21,'%02d'%c.getPageNumber(),11,'Helvetica-Bold')
@@ -112,5 +112,35 @@ for suffix,color in [('PTH','#00706b'),('NPTH','#ba561b')]:
    total+=1
  if suffix=='PTH':assert total==860
  text(40,100 if suffix=='PTH' else 80,suffix+'   '+str(total),12,'Helvetica-Bold',color)
+c.showPage()
+page('Calibration contacts   /   top side','Enlarged plan views in native board coordinates. Dimensions in mm. The red circle includes registration and tilt.')
+targets=list(csv.DictReader(open('checks/234/targets.csv')))
+for i,(r,length,height,old,gap) in enumerate([('R1401',1.55,.95,.8,.85),('R1403',1.60,1.20,.9,1.0)]):
+ x,y,k=250+i*455,424,101
+ text(x-190,570,r,18,'Helvetica-Bold')
+ text(x-190,545,'Outward extension   +%.2f per side'%(1.2-old))
+ for sign in (-1,1):
+  start=x+sign*gap*k/2
+  for span,color in ((1.20,'#00706b'),(old,'#abbeca')):
+   c.setFillColor(HexColor(color))
+   c.roundRect(start-(span*k if sign<0 else 0),y-height*k/2,span*k,height*k,.20*k if i==0 else 0,stroke=0,fill=1)
+ c.setFillColor(HexColor('#203949'))
+ c.rect(x-length*k/2,y-.40*k,length*k,.80*k,fill=1,stroke=0)
+ text(x-18,y-4,r,12,'Helvetica-Bold','#ffffff')
+ for j,a in enumerate(sorted((a for a in targets if a['ref']==r),key=lambda a:float(a['x_mm']))):
+  at=x+(float(a['x_mm'])-[38.95,42.70][i])*k
+  c.setStrokeColor(HexColor('#b42e25'));c.setLineWidth(1.5)
+  c.circle(at,y,k*.224445,stroke=1,fill=0)
+  c.setFillColor(HexColor('#b42e25'));c.circle(at,y,k*.10,stroke=0,fill=1)
+  text(at-8,y+77,'P'+a['pad'],12,'Helvetica-Bold')
+  text(x-191,316-j*22,'P'+a['pad']+'  '+a['net'].ljust(14)+'   X %7.3f   Y %7.3f'%(float(a['x_mm']),float(a['y_mm'])),12,'Courier')
+ text(x-191,253,'Tip reserve     %.3f     /     after mask allowance     %.3f'%(float(a['tip_margin_mm']),float(a['mask_etch_margin_mm'])),12,'Helvetica-Bold')
+for i,(label,color) in enumerate([('Copper extension','#00706b'),('Original stencil','#abbeca'),('Body','#203949'),('Probe tip','#b42e25')]):
+ c.setFillColor(HexColor(color));c.rect(60+210*i,183,14,14,stroke=0,fill=1)
+ text(82+210*i,185,label)
+text(60,137,'Fixture qualification required',14,'Helvetica-Bold')
+text(60,112,'Probe from above with the cover removed. Check the actual R1403 body, support and solder fillet after reflow.')
+text(60,90,'Verify tilt, force, repeatability and contact resistance. A standard 0.10 radius tip assumes ±0.10 registration.')
+text(60,68,'Use the shunts only on an isolated, guarded bench. Do not parallel-drive the excitation rail.')
 c.showPage()
 c.save()

@@ -3,7 +3,8 @@ from pathlib import Path
 import json
 part=json.loads((Path(__file__).resolve().parents[1]/'parts.json').read_text())['C206']
 assert part['MPN']=='6TPE680MI'
-# The source property is historical. The exact-part category ceiling is 105 C.
+assert '680uF +/-20%, -55 to 105C' in part['Capacitance_Condition']
+assert 'sensitivity only' in part['Capacitance_Condition']
 assert '304.64uF minimum,1432.08uF maximum' in part['Capacitance_Condition']
 caps=(304.64,544,680,816,1432.08)
 rail=3.46

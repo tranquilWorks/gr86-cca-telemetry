@@ -1,5 +1,5 @@
 {
-  "decoder": "E9.3",
+  "decoder": "E9.4",
   "segments": [
     {
       "name": "00000003.GR1",
@@ -64,5 +64,6 @@
   },
   "unjoined": [
     "00000003.002"
-  ]
+  ],
+  "verified_blocks": {}
 }

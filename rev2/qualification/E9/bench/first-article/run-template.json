@@ -1,11 +1,12 @@
 {
+  "calibration_sha256": "",
   "parent_run": null,
   "parent_sha256": null,
   "owner_refs": "U401",
   "cycle_ids": [],
   "concurrent_load": false,
   "serial": "",
-  "board_sha": "5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd",
+  "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
   "lot": "",
   "run_id": "",
   "reviewer_id": "",
@@ -15,6 +16,7 @@
     null
   ],
   "channels": {
+    "power_peaks": "",
     "branch_currents": "",
     "loom": "",
     "display_wire": "",
@@ -37,8 +39,8 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "87b990197f708e8882514319d9b231d203ad08d9df2e552f9ff556e96fadea22",
-  "display_sha": "46dacbc18bf88b6439b624df82f6eb337f9c3f6a9e44e9a1a0c36446017d8c2d",
+  "logger_sha": "effb4211bd0c3d4610145318c0b92fb04546f64ac08606c25d7a53d38b3367fe",
+  "display_sha": "7a0c7a43cb19d22bf1afb3464495e2ea417add1ce5bb478b59aa68ab59be8bd7",
   "measured_bounds": {
     "c206_case_upper_C": null,
     "installed_error_psi": null,
@@ -101,6 +103,14 @@
     "ratio_error": null
   },
   "artifacts": {
+    "power_peaks": {
+      "file": "",
+      "sha256": ""
+    },
+    "calibration_readback": {
+      "file": "",
+      "sha256": ""
+    },
     "record.csv": {
       "file": "record.csv",
       "sha256": ""

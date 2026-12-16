@@ -22,6 +22,10 @@ template=obj('bench/first-article/run-template.json')
 for key,filename in [('display_sha','dash'),('logger_sha','cca_telemetry')]:
     assert template[key]==sha('checks/images/'+filename+'.ino.bin')
 sim=obj('station/simulated.json')
+assert template['board_sha']==sha('cad/GR86_Rev1.kicad_pcb')
+rfq=(home/'bench/procurement/RFQ.md').read_text()
+assert template['board_sha'] in rfq and sha('checks/plots-HOLD.zip') in rfq
+assert sim['version']==3 and all('ratio_upper' in r for r in sim['readings'] if r['raw_V'][0] is not None)
 assert sim['mode']=='simulated' and sim['equipment']['firmware_sha256']==template['logger_sha']
 assert sim['before_boot']!=sim['after_boot'] and sim['outputs_off']
 print('PASS current traveler image pins and separate simulated station report')
@@ -32,9 +36,9 @@ for path in ['checks/concurrent.csv','checks/routing/catalog-concurrent.csv']:
     data=rows(path)
     assert len(data)==384 and 'required_feed_V' not in data[0]
 assert len(rows('checks/46c/coupons.csv'))==100
-assert len(rows('checks/46c/sense.csv'))==32
+assert len(rows('checks/46c/sense.csv'))==56
 assert len(rows('checks/bulk-timing.csv'))==180
-print('PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 32 sense screens')
+print('PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens')
 
 timing=rows('checks/bulk-timing.csv')
 phases=rows('checks/46c/phases.csv')
@@ -52,4 +56,11 @@ assert len(rows('checks/882/recovery.csv'))==324
 access=rows('checks/882/contacts.csv')
 assert len(access)==64 and all(r['disposition']=='reject screen' for r in access if r['surface']=='top')
 assert len([r for r in access if r['disposition']=='trial only' and r['profile']=='fine'])==16
+assert len([r for r in access if r['disposition']=='trial only' and r['profile']=='standard'])==16
+assert len([r for r in sense if r['phase'].startswith('E95') and float(r['feedback_fall_margin_mV'])>0])==24
 print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens')
+
+targets=rows('checks/234/targets.csv')
+assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 for r in targets)
+assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
+print('PASS E9.5 fixture targets, RFQ, board, logger and display identity')

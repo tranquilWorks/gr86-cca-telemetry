@@ -1,0 +1,27 @@
+GR86 B3-E9.5   2026-12-15 Arizona   ENGINEERING HOLD
+Review commit    234597a577196fadcd23ea5d26feba58a077b18f
+Reviewed E9.4    5bf72eda438553f1762a90cd3c196a8eb4dda58b
+
+Baseline replay.py and margins.py reproduced the review output byte for byte.
+The disposable geometry trial reproduced the clearance fault with KiCad 10.0.6.
+The trial files are excluded from the new native generator.
+
+Native regeneration, KiCad 9.0.9 and 10.0.6 DRC, parity and connection checks passed.
+ERC retained one scoped PG to ground exception. See checks/erc.
+All 1,145 schematic pin assignments match E9.4. See cam.txt.
+All 15 released-for-review films and drill files and D-356 matched a separate export.
+278 nets, 860 barrels, no unmatched, open, short or unprobed groups in the controlled set.
+Both KiCad 10 export controls retain three unclassified conductor groups. Do not issue.
+The optional 0.160 mm trial still fails nine fixed land gaps. Do not issue.
+BOM and placement reconciliation covers 356 SMT plus 10 manual plus owner U401.
+All seven permitted population and stencil combinations passed.
+The 21-sheet schematic and 20-page review packet include the current board and fixture changes.
+
+Two clean logger and display builds produced byte-identical applications and partition tables.
+Image digests, embedded logger source identity and slot sizes are in images.txt.
+Host and bench runs are in ../host-tests.txt and ../../bench/results.txt.
+The regenerated fullE9.csv matched the decompressed regulator result byte for byte.
+13,632 expected passes and 32 control rejections. Load and supervisor assumptions are separate.
+The 360 mA radio case still fails on renewed charging. The lower allocation requires measurement.
+The fixed-drop 12 V return fails 18 of 108 control cases. Check the actual cold path.
+No physical tests, signatures, live pricing, allocation or purchase. See ACTIONS.csv.

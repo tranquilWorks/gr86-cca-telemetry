@@ -19,6 +19,13 @@ for r in delta['fitted']+delta['new']:
  a=d[r];assert r not in factory and not a['dnp'] and a['MPN'] and a['Manufacturer']
  factory.add(r); b.append(dict(zip(b[0],[a['Value'],r,a['Footprint'],a['LCSC'],a['MPN'],a['Manufacturer']])))
 assert len(factory)==366
+for ref in ('R1401','R1403'):
+ row,=[a for a in b if ref in a['Designator'].split(',')]
+ others=[r for r in row['Designator'].split(',') if r!=ref]
+ if others:
+  row['Designator']=','.join(others)
+  row=dict(row,Designator=ref);b.append(row)
+ row['Footprint']=d[ref]['Footprint']
 write('BOM.csv',b[0],[a.values() for a in b])
 manual={r['Designator'] for r in read('forms/manual.csv')}|{'C407','J705'}
 assert len(manual)==10
