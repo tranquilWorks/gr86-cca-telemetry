@@ -1,0 +1,12 @@
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+Q2 isolated boot 0.1 +/- 5 mA -> REJECT write overlap | desired MANUAL REVIEW REQUIRED
+P3 BLE A in cycle B -> MANUAL REVIEW REQUIRED  | desired REJECT
+D1 impossible 100 us batch -> MANUAL REVIEW REQUIRED  | desired REJECT
+D1 impossible zero transport age -> MANUAL REVIEW REQUIRED  | desired REJECT
+P3 actual pre-access contact opening -> REJECT early pulse or contact loss | desired MANUAL REVIEW REQUIRED
+P3 same early abort, contact never opens -> MANUAL REVIEW REQUIRED  | desired REJECT

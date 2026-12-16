@@ -1,0 +1,4 @@
+station after_boot 0000000000000002 DUT off True
+installed boot 0000000000000003 same CAL SHOW bytes
+GB1 0000000000000002 accepted 8
+GB1 0000000000000003 rejected pressure source, board, MAC or boot mismatch

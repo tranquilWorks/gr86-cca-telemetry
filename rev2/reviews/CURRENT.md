@@ -1,5 +1,7 @@
 # GR86 Rev 2 · B3-E9.8
 
+**Next local task** — [Persistent repair, verification and push](B3-E9/f450351/PERSISTENT.md). The independent [E9.8 review](B3-E9/f450351/README.md) found seven additional issues in the host decoder and inspection procedures. [Reproduce the baseline](B3-E9/f450351/replay.py) before implementing the fixes. Keep the PCB and embedded images as the quotation baseline. Manufacturing remains on hold.
+
 **All eight E9.7 checks reproduced. E9.8 blocks all 18 additional negative cases and revises the R1403 fixture targets.** Use [engineering commit e1be1ca](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/e1be1ca3493b9b4d774c4eeeaf235d43a8f06111) on `design/asc-r2d-e9`. Independent approval, supplier decisions and physical testing remain open.
 
 [Action register](../qualification/E9/checks/07b/ACTIONS.csv) · [Design decisions](../qualification/E9/REVISION.md) · [Test summary](../qualification/E9/checks/07b/run.txt) · [Reproduce](../qualification/E9/VERIFICATION.md#e98-reproduction) · [Host log](../qualification/E9/checks/host-tests.txt) · [Compare with E9.7](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/07bce86e280f257a67a24dad1c08065069d05033...e1be1ca3493b9b4d774c4eeeaf235d43a8f06111)
