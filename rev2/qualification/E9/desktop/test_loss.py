@@ -4,7 +4,7 @@ Run python3 desktop/test_loss.py from E9.
 from test_replay import Writer, run, gr
 from pathlib import Path
 import json, csv, tempfile
-evidence=Path(__file__).resolve().parents[1]/'checks/82e'
+evidence=Path(__file__).resolve().parents[1]/'checks/631'
 for source in ('GZ1','GG1'):
   for mode in ['clean','rollover','drop','rollover+drop']:
     with tempfile.TemporaryDirectory() as d:
@@ -40,7 +40,7 @@ for source in ('GZ1','GG1'):
         assert row['stream']=='latitude' and idx['review']
         assert bool(meta['gaps'])==('drop' in mode) and (7,8) in pairs
         assert all(not c['value'] and not c['utc_us'] for c in withdrawn)
-        assert (4,5) not in pairs and meta['decoder']=='E9.6'
+        assert (4,5) not in pairs and meta['decoder']=='E9.7'
         records=[x for x in map(json.loads,(report/'timeline.jsonl').read_text().splitlines())
                  if x['kind'].startswith('rmc_') and x['epoch_id']==11]
         assert len(records)==3 and all(not r['fix_valid'] and r['timing']['solution']['utc_us'] is None

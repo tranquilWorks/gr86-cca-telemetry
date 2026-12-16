@@ -1,0 +1,28 @@
+GR86 B3-E9.7 · 16 December 2026 · Engineering hold
+Branch design/asc-r2d-e9
+Reviewed E9.6 commit 6311d344da386272392efb4046358f2cb6e07169
+Review-only commit dafe4bfeefd77c9059a1248c9c37a1cc0375d435
+Current engineering commit is linked from rev2/reviews/CURRENT.md.
+
+The baseline replay and negative observations are in rev2/reviews/B3-E9/6311d34.
+Use the successor instructions in VERIFICATION.md. Keep the archived examples on their own revision.
+The checks below use local host models, compiled firmware components and synthetic records.
+
+PASS 1  Seven boot timelines, two valid and five impossible. Both CLI paths exercised.
+PASS 2  Oil gaps of 5000 and 5001 us separated. Original 754/1875 invalid packets excluded.
+PASS 3  Healthy 322 schedules incl. 170 loaded. Separate 21 reset trials. Original 32 missing batches excluded.
+PASS 4  W 0.302 psi with O 0.4 accepted. O digit substitution blocked. Invalid 0.0799 blocked.
+PASS 5  288 final-ramp screens. At SENSE 88 within / 32 outside / 24 no start.
+        After gate 48 within / 72 outside / 24 no start. The 3 ms lag is illustrative.
+PASS 6  Single and one-sided SD pulses rejected. Isolation and resolved controls retained.
+PASS 7  Sealed retests and separate serials checked. Reuse, changed instruments and wrong expiry rejected.
+PASS 8  Six calendar months enforced, including leap-year clamp and quote/cost identity. No supplier returns.
+PASS    F96 sensitivity shows R1403 first limit near 27.54 um total registration at baseline allowances.
+PASS    KiCad 10.0.8 native refill and parity. Zero DRC issues and one existing ERC exclusion.
+PASS    Existing release hashes, application slots and embedded source IDs. No image or firmware edits.
+
+Host Python 3.12.16, C++ 14.2.0, OpenSSL 3.5.10. No fresh target compilation.
+The E9.6 logger and screen, E9.5 CAD, assembly, plots and test netlist are unchanged.
+The 20-page board visual packet still describes the carried-forward artwork and F96 drawing.
+Use E9.7 desktop, E9.7 traveler and station v4. Preserve the independent lot decision.
+No supplier submission, hardware testing, order or release.

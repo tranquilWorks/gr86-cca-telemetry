@@ -63,10 +63,9 @@ print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 prob
 targets=rows('checks/82e/targets.csv')
 assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 for r in targets)
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
-print('PASS E9.6 fixture targets, RFQ, board, logger and display identity')
+print('PASS E9.7 fixture targets, RFQ, board, logger and display identity')
 
-e=home/'checks/82e'
-assert template['decoder']=='E9.6'
+assert template['decoder']=='E9.7'
 assert all(json.loads(path.read_text())['decoder']==template['decoder'] for path in
     (home/'desktop/example/expected').glob('*/manifest.json'))
 for model in (sim,obj('checks/82e/host-station.json')):
@@ -81,10 +80,45 @@ for r in rows('bench/first-article/record.csv'):
     step,=[x for x in (home/f'bench/first-article/{plan}.md').read_text().splitlines()
            if x.startswith('| '+r['test_id']+' |')]
     assert [x.strip() for x in step.split('|')[2:4]]==[r['step'],r['acceptance']]
-grid=rows('checks/82e/display.csv')
-supported=[r for r in grid if r['render_us']=='30000' and r['hold_us']!='50000']
+grid=rows('checks/631/display.csv')
+supported=[r for r in grid if r['result']=='pass' and r['render_us']=='30000']
 assert len(supported)==322 and all(min(int(r[k]) for k in ('visible_min','wire_min'))>=20 and
-    int(r['max_latency_us'])<=250000 and int(r['max_gap_us'])<=250000 for r in supported)
-loaded=[r for r in supported if r['reconnected']=='1']
+    int(r['max_latency_us'])<=250000 and int(r['max_gap_us'])<=250000 and
+    int(r['oil_gap_us'])<=5000 and not int(r['rejected']) for r in supported)
+loaded=[r for r in supported if r['loaded']=='1']
 assert len(loaded)==170 and all(int(r['guard_lower_us'])>=200 for r in loaded)
-print('PASS version 4 and raw digests, E9.6 decoder, procedure/traveler text and 170 loaded display schedules')
+faults=rows('checks/631/oil_stalls.csv')
+assert len(faults)==7 and all((r['result']=='pass')==(int(r['oil_gap_us'])<=5000 and
+    not int(r['stale'])) for r in faults)
+rejoin=rows('checks/631/rejoin.csv')
+assert len(rejoin)==21 and all(r['result']=='recovery' and r['lost']==r['rejected'] and
+    int(r['reset_to_draw_upper_us'])>=int(r['reset_to_valid_us'])>0 for r in rejoin)
+stall,reset=rows('checks/631/display_controls.csv')
+assert stall['result']=='reject' and stall['invalid']==stall['rejected']=='754'
+assert reset['lost']==reset['rejected']=='32' and reset['result']=='recovery'
+print('PASS station v4, E9.7 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
+
+cases=obj('checks/631/chronology.json')
+assert len(cases)==7 and sum(c['decision']=='retain' for c in cases)==2
+for c in cases:
+    elapsed=c['tail_us']+c['head_us']
+    possible=elapsed*4000<=(c['proposed_us']+c['uncertainty_us'])*4001
+    assert c['lower_counter_us']==elapsed and (c['duration_us'] is not None)==possible
+assert any(c['first_us']==27000000 and c['decision']=='reject' for c in cases)
+screens=rows('checks/631/restart.csv')
+assert len(screens)==288 and sum(r['result']=='NO_START' for r in screens)==48
+nominal=[r for r in screens if r['start_drop_V']=='0.75' and r['load_edge']=='sense']
+assert len(nominal)==72 and all(r['result']=='WITHIN_MODEL' for r in nominal)
+print('PASS seven cross-boot timelines and 288 restart screens including unsupported cases')
+
+actions=rows('checks/631/ACTIONS.csv')
+assert [item['id'] for item in actions]==list('12345678')
+for item in actions:
+    for column in ('implementation','local_control','evidence'):
+        assert (home/item[column]).is_file(),item
+fixture=rows('checks/631/fixture.csv')
+for pad in ('1','2'):
+    samples={r['total_registration_um']:r['within_model'] for r in fixture
+             if r['ref']=='R1403' and r['pad']==pad}
+    assert samples['20.0']==samples['27']=='True' and samples['27.54']==samples['75']=='False'
+print('PASS eight review items mapped to controls and evidence, F96 sensitivity limits retained')

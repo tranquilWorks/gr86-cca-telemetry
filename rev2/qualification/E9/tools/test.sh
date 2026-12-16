@@ -29,4 +29,5 @@ python3 desktop/test_rate.py .
 python3 desktop/test_stops.py
 python3 desktop/test_queue.py
 python3 desktop/test_late.py
+python3 tools/fixture_budget.py
 python3 tools/revision.py

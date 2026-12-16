@@ -2,7 +2,7 @@
 from decimal import Decimal as D
 from pathlib import Path
 from quote import read,write,here,board,requests,physical,selection,approvals
-from lots import lots,returns
+from lots import lots,reviewed_returns
 import datetime,sys
 
 out=board/'checks/82e'
@@ -94,7 +94,9 @@ if __name__=='__main__':
     else:
         a,b,lot_a,lot_b,pool,inputs,*extra=sys.argv[1:]
         dates=tuple(map(datetime.date.fromisoformat,(a,b,a)))
-        totals=compare(returns(list(map(Path,(lot_a,lot_b,pool))),dates,owner=selection(extra),exceptions=approvals(here/'exceptions.json',extra)),read(Path(inputs)))
+        cash,basis=reviewed_returns(list(map(Path,(lot_a,lot_b,pool))),dates,Path(inputs),
+                                    owner=selection(extra),exceptions=approvals(here/'exceptions.json',extra))
+        totals=compare(cash,basis)
         for row in totals:print(row)
         print('A+B minus pooled USD',totals[0]['total']+totals[1]['total']-totals[2]['total'])
         if not all(r['within_budget'] for r in totals):sys.exit('HOLD budget')

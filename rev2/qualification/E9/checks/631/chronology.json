@@ -1,0 +1,77 @@
+[
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 4000000,
+    "lower_counter_us": 4210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "retain",
+    "duration_us": 9000000
+  },
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 8000000,
+    "lower_counter_us": 8210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "retain",
+    "duration_us": 9000000
+  },
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 9000000,
+    "lower_counter_us": 9210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "reject",
+    "duration_us": null,
+    "reason": "incompatible observed elapsed ranges across boots"
+  },
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 10000000,
+    "lower_counter_us": 10210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "reject",
+    "duration_us": null,
+    "reason": "incompatible observed elapsed ranges across boots"
+  },
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 12000000,
+    "lower_counter_us": 12210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "reject",
+    "duration_us": null,
+    "reason": "incompatible observed elapsed ranges across boots"
+  },
+  {
+    "first_us": 2000000,
+    "tail_us": 210000,
+    "head_us": 35000000,
+    "lower_counter_us": 35210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "reject",
+    "duration_us": null,
+    "reason": "incompatible observed elapsed ranges across boots"
+  },
+  {
+    "first_us": 27000000,
+    "tail_us": 210000,
+    "head_us": 35000000,
+    "lower_counter_us": 35210000,
+    "proposed_us": 9000000,
+    "uncertainty_us": 700,
+    "decision": "reject",
+    "duration_us": null,
+    "reason": "incompatible observed elapsed ranges across boots"
+  }
+]

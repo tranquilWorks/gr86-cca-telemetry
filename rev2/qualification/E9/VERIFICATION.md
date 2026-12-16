@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.6 response to 82e1431 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.7 response to 6311d34 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -112,9 +112,48 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
+## E9.7 reproduction
+
+[Pre-hardware closure](../../reviews/B3-E9/6311d34/CLOSURE.md) · [Eight actions](checks/631/ACTIONS.csv) · [Summary](checks/631/run.txt) · [Log](checks/host-tests.txt)
+
+Use a disposable clean checkout of the engineering commit linked in the [review index](../../reviews/CURRENT.md). The run used Linux, Python 3.12.16 with assertions enabled, C++ 14.2.0, OpenSSL 3.5.10 and the host dependencies above. Run from the repository root. Keep the adjacent procurement module and ASC-R2C production references. No equipment or network connection is required for these tests.
+
+~~~sh
+set -eu
+cd rev2/qualification/E9
+export PYTHONDONTWRITEBYTECODE=1
+sha256sum --quiet -c SHA256SUMS
+bash tools/test.sh
+sha256sum --quiet -c SHA256SUMS
+r=../../reviews/B3-E9
+PYTHONPATH=desktop python3 "$r/6311d34/late_mount.py" --fixed
+PYTHONPATH=desktop python3 "$r/82e1431/boot_overlap.py" --fixed
+PYTHONPATH=desktop python3 "$r/82e1431/withdrawal_gap.py" --fixed
+python3 "$r/82e1431/validate.py"
+python3 "$r/82e1431/power.py" .
+python3 "$r/6311d34/fixture_registration.py" checks/82e/targets.csv
+~~~
+
+The main command exercises the actual inspector, routine qualification, allocation and costing entry points with synthetic fixtures. Read the [separate probe output](checks/631/independent.txt), [bench transcript](bench/results.txt) and [first-article transcript](bench/first-article/tests.txt). Temporary signing material, record hashes and timing lines in captured logs can vary. Verify assertions and regenerated manifest entries. The approval calendar, supplier register and traveler are intentionally empty or blocked. Never copy synthetic records into an acceptance package.
+
+Compare the controlled design and programming files from the repository root. In a disposable copy of cad, repeat the two native checks. The recorded [ERC](checks/631/erc.txt) and [DRC](checks/631/drc.txt) used KiCad CLI 10.0.8 with the project rules and existing PG exclusion. No new target builds or plot exports were issued.
+
+~~~sh
+git diff --exit-code 6311d344da386272392efb4046358f2cb6e07169 HEAD -- \
+  rev2/qualification/E9/cad rev2/qualification/E9/assembly rev2/qualification/E9/firmware-source \
+  rev2/qualification/E9/display/dash rev2/qualification/E9/checks/images \
+  rev2/qualification/E9/checks/plots-HOLD.zip rev2/qualification/E9/checks/test.d356 \
+  rev2/qualification/E9/E9-schematics.pdf rev2/qualification/E9/E9-visual-review.pdf
+cd rev2/qualification/E9/cad
+kicad-cli sch erc --severity-all -o /tmp/e97-erc.txt GR86_Rev1.kicad_sch
+kicad-cli pcb drc --refill-zones --severity-all --all-track-errors --schematic-parity -o /tmp/e97-drc.txt GR86_Rev1.kicad_pcb
+~~~
+
+The full [E9.6 replay](../../reviews/B3-E9/6311d34/replay.py) asserts the original failures and pins the old manifest. Run it from the root of the review-only commit dafe4bf, with `python3 rev2/reviews/B3-E9/6311d34/replay.py .`. Use the older instructions below only on the identified baseline versions.
+
 ## E9.6 reproduction
 
-The [current register](checks/82e/ACTIONS.csv) uses the IDs in the December 16 [handoff](../../reviews/B3-E9/82e1431/CLOSURE.md). Earlier registers describe their respective baselines. See [the review index](../../reviews/CURRENT.md) for the tested commit. Keep the reviewed 82e1431 E9.5 tree separate from the successor.
+The [E9.6 register](checks/82e/ACTIONS.csv) uses the IDs in the December 16 [handoff](../../reviews/B3-E9/82e1431/CLOSURE.md). Earlier registers describe their respective baselines. See [the review index](../../reviews/CURRENT.md) for the tested commit. Keep the reviewed 82e1431 E9.5 tree separate from the successor.
 
 1. Use disposable clean trees with Python assertions enabled. Before edits, the review was run at handoff 0b99a56608253bd25abdc861d4b8e4b9dee67173. Reproduce from that repository root. The tree contains the unchanged 82e1431 design plus the independent review. Combine stdout and stderr to include live diagnostics.
 

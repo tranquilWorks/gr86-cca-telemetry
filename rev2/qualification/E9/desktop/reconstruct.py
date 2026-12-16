@@ -180,7 +180,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.6',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.7',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0

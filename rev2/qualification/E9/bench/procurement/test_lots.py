@@ -1,11 +1,15 @@
 """Use synthetic paperwork in a disposable directory."""
-from lots import lots,returns,here,datetime,write,read,Path,hashlib
-import tempfile,contextlib,io,subprocess
+from lots import lots,returns,here,datetime,write,read,Path,hashlib,second_receipt,reviewed_returns
+import tempfile,contextlib,io,subprocess,sys,shutil
 from quote import physical,requests,selection,audit
 with tempfile.TemporaryDirectory() as d:
     root=Path(d)
     now=datetime.date.today()
-    a,b=[now+datetime.timedelta(days=n) for n in (30,210)]
+    a=now+datetime.timedelta(days=30)
+    b=second_receipt(a)
+    for start,end in [('2026-08-31','2027-02-28'),('2027-08-31','2028-02-29'),
+                      ('2028-02-29','2028-08-29'),('2026-12-16','2027-06-16')]:
+        assert second_receipt(datetime.date.fromisoformat(start)).isoformat()==end
     files=[]
     approved=root/'suppliers.csv'
     approved.write_text('supplier_id,approved_issuer,public_key\nSIM,SIM,pub\nSIM,Test Vendor,pub\n')
@@ -26,13 +30,96 @@ with tempfile.TemporaryDirectory() as d:
                 signed_source_sha256=hashlib.sha256(docs.read_bytes()).hexdigest().upper())
         files.append(root/f'{label}.csv')
         write(files[-1],rows)
-    def exercise(ok):
+    calendar_file=root/'purchase-calendar.csv'
+    cost_file=root/'inputs.csv'
+    from cost import columns,compare
+    write(cost_file,[dict(dict.fromkeys(columns,1),schedule=label,good_units=n,evidence='synthetic')
+                     for label,n,_ in lots])
+    def seal(**change):
+        # Rebind synthetic paperwork after deliberate edits so field tests
+        # still exercise all internal checks past the outer calendar guard.
+        plan=dict(approved_by='SIM',date_A=str(a),date_B=str(b))
+        for key,path in zip(('A','B','pool','cost'),[*files,cost_file],strict=True):
+            plan[key+'_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        plan.update(change)
+        write(calendar_file,[plan])
+
+    def exercise(ok, *, dates=None, bind=True, reason=None, cost=False):
+        if bind:seal()
+        if dates is None:dates=(a,b,a)
         with contextlib.redirect_stdout(io.StringIO()):
-            try:returns(files,(a,b,a),approved)
-            except ValueError:
+            try:
+                if cost:
+                    cash,basis=reviewed_returns(files,dates,cost_file,approved)
+                    assert len(compare(cash,basis))==3
+                else:returns(files,dates,approved)
+            except ValueError as e:
                 if ok:raise
+                if reason:assert reason in str(e),e
             else:assert ok
+
+    exercise(False,bind=False,reason='missing controlled')
+    seal(approved_by='')
+    exercise(False,bind=False,reason='one approved')
     exercise(True)
+    exercise(True,cost=True)
+    # Caller dates cannot move an otherwise valid calendar, even in lockstep.
+    day=datetime.timedelta(days=1)
+    shifted=a+day
+    for moved in [(a,shifted,a),(shifted,second_receipt(shifted),shifted),(a,b-day,a),(a,b,b)]:
+        for cost in (False,True):exercise(False,dates=moved,reason='schedule dates',cost=cost)
+    # Even a fully rebound schedule claiming month 6 cannot use B=A+1.
+    original=[read(f) for f in files]
+    for f,data in zip(files,original):
+        write(f,[dict(r,reserve_through=str(shifted),shelf_life=str(shifted)) for r in data])
+    for cost in (False,True):
+        exercise(False,reason='expiry',cost=cost)
+        seal(date_B=str(shifted))
+        exercise(False,dates=(a,shifted,a),bind=False,reason='schedule dates',cost=cost)
+    for f,data in zip(files,original):write(f,data)
+    # The boundary itself passes. One day short fails independently in B and pool.
+    for idx in (1,2):
+        data=original[idx]
+        for key,reason in [('reserve_through','expiry'),('shelf_life','shelf life')]:
+            write(files[idx],[dict(data[0],**{key:str(b-day)})]+data[1:])
+            exercise(False,reason=reason)
+            write(files[idx],data)
+    # No substitution of inputs under an earlier calendar review.
+    for f,key in zip([*files,cost_file],['A','B','pool','cost']):
+        seal()
+        raw=f.read_bytes()
+        f.write_bytes(raw+b'\n')
+        exercise(False,bind=False,cost=True,reason='calendar evidence mismatch for '+key)
+        f.write_bytes(raw)
+    exercise(True)
+    print('PASS calendar month boundaries, date substitution, A+1 coverage, B and pool expiry, reviewed cost and return hashes')
+    # Exercise both production entry points in a disposable purchasing copy.
+    # Give it a temporary registry and no write path to real customer inputs.
+    app=root/'qualification/E9/bench/procurement'
+    app.mkdir(parents=True)
+    for name in ('quote.py','cost.py','lots.py','uncoded.csv','assembler.csv'):
+        shutil.copyfile(here/name,app/name)
+    shutil.copyfile(here.parent/'signature.py',app.parent/'signature.py')
+    for name in ('suppliers.csv','pub'):
+        shutil.copyfile(root/name,app/name)
+    for name in ('assembly','parts.json','../procurement.py'):
+        (app.parents[1]/name).symlink_to(here.parents[1]/name,target_is_directory=name=='assembly')
+    def command(name,receipt,ok,why):
+        shutil.copyfile(calendar_file,app/calendar_file.name)
+        args=[sys.executable,name,str(a),str(receipt),*files]
+        if name=='cost.py':args.append(cost_file)
+        p=subprocess.run(args,cwd=app,text=True,capture_output=True)
+        assert (p.returncode==0)==ok and why in (p.stdout if ok else p.stderr),(p.stdout,p.stderr)
+    for name in ('lots.py','cost.py'):
+        command(name,shifted,False,'schedule dates')
+    command('cost.py',b,False,'HOLD budget')
+    for f,data in zip(files,original):write(f,[dict(r,unit_usd='0.01') for r in data])
+    seal()
+    command('lots.py',b,True,'Reviewed receipt dates')
+    command('cost.py',b,True,'Independent review and funding required')
+    for f,data in zip(files,original):write(f,data)
+    seal()
+    print('PASS lots.py and cost.py CLIs on signed synthetic returns including calendar and budget holds')
     for change in [dict(signed_source_sha256='x'*64),dict(signed_source_sha256='0'*64),
                    dict(signed_source_file='missing'),dict(signed_source_file='../outside'),
                    dict(signed_source_file='pool.csv'),dict(schedule='A'),dict(need_month=6)]:

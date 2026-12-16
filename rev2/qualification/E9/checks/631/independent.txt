@@ -1,0 +1,55 @@
+A tail + B uptime 4.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 8.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 8 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 9.21 s. First B sample at 2 s. Impossible True | 9 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 10.21 s. First B sample at 2 s. Impossible True | 10 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 35.21 s. First B sample at 27 s. Impossible True | 35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 35.21 s. First B sample at 2 s. Impossible True | 35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+SMT 356 Counter({'FACTORY_SMT': 356})
+manual 10 Counter({'FACTORY_THT': 10})
+C407 FMR0H104ZF FACTORY_THT
+F1 0430451202 FACTORY_THT
+J202 61300211121 FACTORY_THT
+J203 61300211121 FACTORY_THT
+J701 0430450402 FACTORY_THT
+J702 0430450402 FACTORY_THT
+J703 0430450402 FACTORY_THT
+J704 0430450402 FACTORY_THT
+J705 0430450602 FACTORY_THT
+J706 0430450802 FACTORY_THT
+checking Footprint
+checking MPN
+checking Manufacturer
+checking LCSC Part #
+schedule A 169 qty 9175 quotes 0
+schedule B 169 qty 9175 quotes 0
+schedule pool 169 qty 18350 quotes 0
+missing codes 17
+historical short [('C907', '6', '29', '58'), ('F101', '40', '25', '50'), ('R513 R523', '95', '50', '100'), ('U152 U153', '78', '50', '100'), ('U101 U1103', '0', '50', '200'), ('R1205', '11', '41', '82')]
+coded unpriced [('U123', 'TPS3701DDCR'), ('R125', 'RT1206BRD0710KL'), ('C131 C136 C507', '10SVPE220M'), ('L121', 'SRP1265A-150M'), ('U121', 'LM5164QDDARQ1'), ('R110', 'WSL2512R0330FEA18'), ('C504 C505 C506', 'GRM32ER71E226KE15L'), ('C130 C134', 'C0603C103F3GACTU'), ('R135', 'CRCW06031M50FKEA'), ('C135', 'C0603C471J5GACTU'), ('F1', '0430451202'), ('J706', '0430450802'), ('R507', 'WSL2512R0200FEA'), ('C103 C121 C122 C129', 'GRM32EC72A106KE05L'), ('J701 J702 J703 J704', '0430450402'), ('J705', '0430450602'), ('C1409', 'GRM188R71E224KA88D'), ('C501', 'GRM32ER71A476KE15L'), ('R1404', 'RT0603BRB0714R3L'), ('R103 R1214', 'RT0603BRD07169KL'), ('R1102', 'RT0603BRD0716K9L'), ('R132', 'RT0603BRD072K2L'), ('R114', 'RT0603BRD07576KL'), ('R1101', 'RT0805BRD07137KL'), ('R1121', 'RT1206BRC07590KL'), ('C503', 'GRM21BZ71A226ME15L'), ('R126 R134', 'RT0603BRD0710KL')]
+qty no priced 45
+0 uF (0 settled), U121 811.102 mA, after 10 mA allowance margin 108.898 mA, break-even ESP+BLE 354.564 mA
+304.64 uF (0 settled), U121 827.208 mA, after 10 mA allowance margin 92.792 mA, break-even ESP+BLE 337.620 mA
+544 uF (0 settled), U121 840.613 mA, after 10 mA allowance margin 79.387 mA, break-even ESP+BLE 323.517 mA
+680 uF (0 settled), U121 848.230 mA, after 10 mA allowance margin 71.770 mA, break-even ESP+BLE 315.504 mA
+816 uF (0 settled), U121 855.847 mA, after 10 mA allowance margin 64.153 mA, break-even ESP+BLE 307.491 mA
+1432.08 uF (0 settled), U121 890.350 mA, after 10 mA allowance margin 29.650 mA, break-even ESP+BLE 271.192 mA
+12 V restart with 0.750 V pre-release diode allowance, reference reserve 74.449 mV
+-20 C high-threshold sensitivity including TCR, minimum 11.950511 V, reserve 49.489 mV
+25 C high-threshold sensitivity including TCR, minimum 11.926442 V, reserve 73.558 mV
+60 C high-threshold sensitivity including TCR, minimum 11.945157 V, reserve 54.843 mV
+85 C high-threshold sensitivity including TCR, minimum 11.958546 V, reserve 41.454 mV
+R1401 1 max registration for >25um reserve <77.54um, nominal margin 82.54um, at 75um registration 27.54um
+R1401 2 max registration for >25um reserve <77.54um, nominal margin 82.54um, at 75um registration 27.54um
+R1403 1 max registration for >25um reserve <27.54um, nominal margin 32.54um, at 75um registration -22.46um
+R1403 2 max registration for >25um reserve <27.54um, nominal margin 32.54um, at 75um registration -22.46um

@@ -8,15 +8,35 @@ from signature import verify
 
 fields="lot board_sha owner_refs stack stencil parts date_codes logger_sha display_sha decoder enclosure harness media fixture instruments method load calibration_due".split()
 steps={'I02','I03','I04','I05','I07'}
-artifacts=steps|{'station','pre','post','power_cycle','startup','storage','display'}
+artifacts=steps|{'instruments','station','pre','post','power_cycle','startup','storage','display'}
 
-def configuration(meta,config):
+def instrument_set(paths):
+    return (json.loads(paths['instruments'].read_bytes()),
+            json.loads(paths['station'].read_bytes())['equipment']['instruments'])
+
+def calibration(day,config,controlled):
+    """Apply each instrument's own [cal, due) interval and bind the signed minimum."""
+    probes,station=controlled
+    check('power' in probes and {'DAC','DMM','relay','supply'}<=station.keys(),'missing instrument')
+    due=[]
+    for group,devices in [('bench',probes),('station',station)]:
+        for name,device in devices.items():
+            key='probe' if (group,name)==('bench','power') else 'serial'
+            check(name.strip() and device[key].strip(),'instrument identity')
+            if group=='bench':check(device['certificate'].strip(),'calibration certificate')
+            expiry=datetime.date.fromisoformat(device['due'])
+            check(datetime.date.fromisoformat(device['cal'])<=day<expiry,'invalid calibration interval')
+            due.append(expiry)
+    check(config['calibration_due']==min(due).isoformat(),'calibration_due must match earliest certificate')
+
+def configuration(meta,config,paths=None):
     check(set(config)==set(fields) and all(isinstance(v,str) and v.strip() for v in config.values()),'configuration coverage')
     check(all(config[k]==meta[k] for k in fields if k in meta),'qualified configuration mismatch')
     check(config['stencil']==digest(root/'checks/plots-HOLD.zip') if config['owner_refs']=='U401' else
           re.fullmatch('[0-9a-f]{64}',config['stencil']),'stencil identity')
     check(datetime.date.fromisoformat(meta['utc_date'])<datetime.date.fromisoformat(config['calibration_due']),'expired calibration')
     population(meta)
+    if paths is not None:calibration(datetime.date.fromisoformat(meta['utc_date']),config,instrument_set(paths))
 
 def review(first,approval,folder,key):
     verify(approval,key)
@@ -26,13 +46,46 @@ def review(first,approval,folder,key):
           grant['reviewer']==ref['reviewer_id'] and ref['operator'].casefold()!=grant['reviewer'].casefold(),
           'missing qualification or independent disposition')
     check(inspect(first)['status']=='MANUAL REVIEW REQUIRED','first article incomplete')
-    cfg=json.loads((first/ref['artifacts']['configuration']['file']).read_bytes())
-    configuration(ref,cfg)
+    paths={k:first/v['file'] for k,v in ref['artifacts'].items()}
+    cfg=json.loads(paths['configuration'].read_bytes())
+    configuration(ref,cfg,paths)
     check(cfg==grant['configuration'],'unqualified configuration')
+    controlled=instrument_set(paths)
+    # One lot directory under quality custody, checked as a whole. Re-reading an
+    # existing record is allowed. A second serial must have its own captures.
+    seen={kind:set() for kind in ('serial','MAC','boot','nonce','UART','power trace')}
+    inventory=[]
+    def register(meta,station,trace,sha):
+        values={'serial':{meta['serial'].casefold()},'MAC':{meta['unit']},
+                'boot':{station['before_boot'],station['after_boot']},
+                'nonce':{s for s,_ in station['commands'] if s.startswith('CAL BOOT ')},
+                'UART':{station['pre_sha256'],station['readback_sha256']},
+                'power trace':{digest(trace)}}
+        for k,items in values.items():
+            check(seen[k].isdisjoint(items),'reused lot '+k)
+            seen[k].update(items)
+        inventory.append((meta['serial'],meta['unit'],sha))
+    register(ref,json.loads(paths['station'].read_bytes()),paths['power_cycle'],grant['run_sha256'])
+    check(not folder.parent.is_symlink(),'linked lot directory')
+    result=None
+    approval_sha=digest(approval)
+    for member in sorted(folder.parent.iterdir(),key=lambda p:p.name):
+        check(not member.is_symlink(),'linked lot entry')
+        if not member.is_dir():continue
+        item,record,station=_review_unit(member,ref,grant,approval_sha,controlled)
+        register(record,station,member/'power_cycle',item['unit_sha256'])
+        if member==folder:result=item
+    check(result is not None,'unknown lot member')
+    result['registered_count']=len(inventory)
+    result['register_sha256']=hashlib.sha256(json.dumps(inventory,separators=(',',':')).encode()).hexdigest()
+    return result
+
+def _review_unit(folder,ref,grant,approval_sha,controlled):
+    cfg=grant['configuration']
     path=folder/'unit.json'
     check(not folder.is_symlink() and not path.is_symlink(),'linked unit record')
     record=json.loads(path.read_bytes())
-    check(record['qualification_sha256']==digest(approval) and record['configuration']==cfg,'invalid qualification link')
+    check(record['qualification_sha256']==approval_sha and record['configuration']==cfg,'invalid qualification link')
     configuration(record,cfg)
     day=datetime.date.fromisoformat(record['utc_date'])
     check(datetime.date.fromisoformat(ref['utc_date'])<=datetime.date.fromisoformat(grant['signed_on'])<=day
@@ -57,10 +110,15 @@ def review(first,approval,folder,key):
     check(station['serial']==record['serial'] and station['unit']==record['unit'] and
           station['power_trace']=='power_cycle' and station['pre_sha256']==digest(folder/'pre') and
           station['readback_sha256']==digest(folder/'post'),'unit calibration')
+    check((folder/'pre').read_bytes()==station['pre_cycle'].encode('ascii') and
+          (folder/'post').read_bytes()==station['post_cycle'].encode('ascii'),'UART capture mismatch')
+    actual=instrument_set({name:folder/name for name in ('station','instruments')})
+    check(actual==controlled,'changed instrument set or certificate')
+    calibration(day,cfg,actual)
     audit(station,day)
     for k in ('startup','storage','display'):
         r=json.loads((folder/k).read_bytes())
-        check(r['serial']==record['serial'] and r['unit']==record['unit'] and r['media']==cfg['media']
+        check(r['serial']==record['serial'] and r['unit']==record['unit'] and r['lot']==cfg['lot'] and r['media']==cfg['media']
               and r['boot']==station['after_boot'],'functional trace identity')
         if k=='startup':
             check(0<D(r['edge_error_us']) and 0<D(r['sync_us'])-D(r['good_us'])<=5000000-2*D(r['edge_error_us'])
@@ -73,8 +131,9 @@ def review(first,approval,folder,key):
                   0<D(r['max_age_upper_ms'])<=250,'installed display')
     check(D(record['operator_minutes'])>0 and 0<=D(record['owner_minutes'])<=D(record['operator_minutes']) and
           record['rework_minutes']==0 and record['first_pass'] is True,'unit labor or yield')
-    return dict(status='INDEPENDENT UNIT REVIEW REQUIRED',automatic_release=False,serial=folder.name,
-                unit_sha256=digest(path),qualification_sha256=digest(approval),operator_minutes=record['operator_minutes'])
+    result=dict(status='INDEPENDENT UNIT REVIEW REQUIRED',automatic_release=False,serial=folder.name,
+                unit_sha256=digest(path),qualification_sha256=approval_sha,operator_minutes=record['operator_minutes'])
+    return result,record,station
 
 if __name__=='__main__':
     try:

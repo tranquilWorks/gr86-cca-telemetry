@@ -1,8 +1,10 @@
 """State-dependent feed sensitivity. Resistance and diode assumptions require captures."""
 from pathlib import Path
 from itertools import product
-import csv,json,math
+import csv,json,math,sys
 home=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(home/'bench/first-article'))
+from input_path import d101_ok, illustrative_return
 pins=json.load(open(home/'checks/pins.json'))
 parts=json.load(open(home/'parts.json'))
 for ref,value in {'R102':'3.3M','R103':'169k','R115':'20M','R116':'20M','R1121':'590k',
@@ -71,9 +73,9 @@ for mode in ('cold','running dropout','partial'):
 assert not any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']<9)
 assert any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']==14)
 
-# Time-ordered return from a discharged gate. Use loaded dropout after
-# qualification and reset the timers independently on each loss. The 1 A
-# screen table deliberately stresses protection. This is a threshold model.
+# Time-ordered threshold screen. Switch to a conservative full-load dropout
+# bound after gate turn-on. That bound does not authorize the diode drop to
+# change before SENSE. The final return is checked separately below.
 def replay(cold,loaded,target,rise_ms,repeat):
     main=screen=False
     good=display_good=0
@@ -147,7 +149,7 @@ with (home/'checks/234/restart.csv').open('w',newline='') as f:
     w=csv.DictWriter(f,list(recover[0]))
     w.writeheader()
     w.writerows(recover)
-print('PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve',min(x['rise_margin_V'] for x in recover))
+print('PASS 108 threshold-only restarts at 12 and 12.5 V, minimum threshold reserve',min(x['rise_margin_V'] for x in recover))
 
 # Independent resistance / TCR, comparator, hysteresis and leakage signs.
 # Endpoints maximize the affine / monotonic terms at fixed temperature.
@@ -188,6 +190,7 @@ for temp,volts,ms,repeat in product((-20,25,60,85),(12,12.5,14),(1,100,1000),(Fa
         loaded=dict(loaded,main_transition_F1_V=max(highest('running',1.15),loaded['main_transition_F1_V']),
                     display_transition_F1_V=max(r['display_transition_F1_V'] for r in rows if r['mode']=='running dropout'))
         case=replay(cold,loaded,volts,ms,repeat)
+        # The historical 'claimed' column is only a threshold prediction.
         supported=volts>=12.5 or start_drop==.75
         assert (case['main_on'] and case['display_qualified'])==supported
         case.update(start_drop_V=start_drop,loaded_drop_V=1.15,claimed=supported,
@@ -198,4 +201,42 @@ for name,study in [('thresholds',bounds),('ramps',profiles)]:
         w=csv.DictWriter(f,list(study[0]))
         w.writeheader()
         w.writerows(study)
-print('PASS independent-sign ramp controls',len(profiles),'unsupported',sum(not x['claimed'] for x in profiles))
+print('PASS independent-sign threshold controls',len(profiles),'unsupported',sum(not x['claimed'] for x in profiles))
+
+# Test the same instrument limits as the bench inspector on illustrative
+# traces. Check each instantaneous F1 bound, even in a slow ramp to 14 V.
+# Do not infer SENSE timing from gate feedback. No actual waveform is verified.
+screens=[]
+for case,load in product(profiles,('sense','after_gate')):
+    gate=case['main_ms_from_ramp_end']
+    lag=3  # synthetic interval used in the delayed-SENSE regression
+    prior_gate=False
+    violation=None
+    crossing=None
+    for t,f1,on,sense,drop in illustrative_return(case,load,lag):
+        if f1>=12 and crossing is None:crossing=t
+        if (f1>=12 or on) and not d101_ok(f1,drop,prior_gate,sense) and violation is None:
+            violation=(t,f1,'gate_to_sense' if on else 'before_gate')
+        prior_gate=on
+    assert crossing==case['f1_good_from_end_ms']
+    outcome=('NO_START' if not case['claimed'] else
+             'DROP_OUTSIDE_LIMIT' if violation else 'WITHIN_MODEL')
+    record={k:case[k] for k in ('temp_C','return_V','rise_ms','repeated','start_drop_V','loaded_drop_V')}
+    record.update(load_edge=load,threshold_pass=case['claimed'],f1_good_ms=crossing,gate_ms=gate,
+                  synthetic_sense_ms='' if gate=='' else gate+lag,
+                  first_bad_ms=violation[0] if violation else '',
+                  first_bad_F1_V=violation[1] if violation else '',
+                  first_bad_phase=violation[2] if violation else '',result=outcome)
+    screens.append(record)
+for load in ('sense','after_gate'):
+    group=[r for r in screens if r['load_edge']==load]
+    counts=[sum(r['result']==k for r in group) for k in ('WITHIN_MODEL','DROP_OUTSIDE_LIMIT','NO_START')]
+    print('D101 synthetic transition',load,'within model, drop outside limit, no start',*counts)
+    assert counts==([88,32,24] if load=='sense' else [48,72,24])
+    assert all((r['result']=='WITHIN_MODEL')==(r['threshold_pass'] and r['first_bad_ms']=='') for r in group)
+folder=home/'checks/631'
+folder.mkdir(exist_ok=True)
+with (folder/'restart.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,list(screens[0]),lineterminator='\n')
+    w.writeheader()
+    w.writerows(screens)

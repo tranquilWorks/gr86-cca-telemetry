@@ -45,7 +45,7 @@ m=dict(c206_case_upper_C=75,installed_error_psi=.4,installed_limit_psi=1,max_vis
        oil_board_max_V=5.001,remote_min_V=4.979,remote_max_V=4.981,harness_drop_mV=22,sensor_load_mA=74,
        combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_wire_Hz=20,visible_Hz=20,presentation_latency_ms=30.008,
        u121_total_peak_A=.92,main_fuse_A=.75,screen_peak_A=.90,u151_efficiency=.83,u1401_efficiency=.81,
-       enclosure_ambient_C=59,thermal_resistance_C_per_W=43,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.00038)
+       enclosure_ambient_C=59,thermal_resistance_C_per_W=43,usb_min_ohm=84,usb_max_ohm=98,ratio_error=.000394)
 limits(m)
 for key in m:reject(lambda:limits(dict(m,**{key:0 if key in ('combined_drain_upper_uA','presentation_latency_ms','display_recovery_s') else 99999})))
 for key in ('logger_sha','display_sha'):assert key not in m
@@ -70,7 +70,7 @@ print('PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, desi
 template=dict(calibration_sha256='',parent_run=None,parent_sha256=None,owner_refs='U401',cycle_ids=[],concurrent_load=False,serial='',board_sha=digest(root/'cad/GR86_Rev1.kicad_pcb'),lot='',run_id='',reviewer_id='',time_error_us=None,window_us=[None,None],
               channels=dict.fromkeys('power_peaks branch_currents loom display_wire presentation first retained reset_and_bulk'.split(),''),
               kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
-              media='',environment='',decoder='E9.6',utc_date='',instrument_record='',uncertainty_V=None,
+              media='',environment='',decoder='E9.7',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
 template['artifacts']['record.csv']['file']='record.csv'
@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as d:
         return json.dumps(attempts)
     print('Compiled clock fixture us',stamps)
     sim=json.loads((evidence/'host-station.json').read_text())
-    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.6')
+    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.7')
     readback=(evidence/'host-station.json.post_cycle.uart').read_bytes().decode('ascii')
     def raw_adc(channel,v):
         a,b,c,d=sim['fits'][channel]
@@ -191,11 +191,11 @@ with tempfile.TemporaryDirectory() as d:
         elif key=='pressure_plan':
             path.write_text(json.dumps(dict(serial=run['serial'],harness=run['harness'],approved_by=run['reviewer_id'],
                 approved_on=run['utc_date'],limit_psi=1,bands=[2,2,2],calibration_sha256=run['calibration_sha256'],loads_mA=[15,73],temperatures_C=[0,60],pressures_psi=[0,150])))
-        elif key=='loom':
-            import itertools
-            path.write_text('t_us,board_V,remote_V,supply_mV,return_mV,error_mV,load_mA,load_error_mA,board_sig_V,remote_sig_V,logger_ratio,reference_psi,reference_error_psi,temp_C,temp_error_C,step_id,calibration_sha256,signal_adc_V,exc_adc_V,acquisition_us,validity,quality,oil_flags,indicated_psi,unclamped_residual_psi\n'+
-                ''.join(f'{10000+j*50000},5,4.98,10,10,1,{load},1,{v},.1,{temp},.5,L{j//2%2}T{j//4}P{j%2},{run["calibration_sha256"]},{raw_adc("SIG",4.492 if j%2 else .508)},{raw_adc("EXC",5)},{9000+j*50000},1,0,0,{149.7 if j%2 else .3},{-.3 if j%2 else .3}\n' for j,(temp,load,v) in enumerate(
-                itertools.product([0,60],[15,73],['.508,.498,.1016,0','4.492,4.482,.8984,150']))))
+        elif key in ('loom','pressure'):
+            from pressure_test import grid,encode,recording
+            points=grid(sim,run)
+            if key=='loom':path.write_text(encode(points))
+            else:path.write_bytes(recording(sim,points))
         elif key=='display_wire':
             def stimulus(i):return round((30+i%100/10)*6894.757)
             path.write_text('t_us,id,pressure_Pa,source_us,validity,quality\n'+''.join(f'{i*50000+10000},{i},{stimulus(i)},{i*50000},1,0\n' for i in range(-1,1200)))
@@ -255,6 +255,8 @@ with tempfile.TemporaryDirectory() as d:
     def replace_file(k,raw):
         (folder/k).write_text(raw)
         run['artifacts'][k]['sha256']=digest(folder/k)
+    from startup_test import check_startup
+    check_startup((folder/'reset_and_bulk').read_text(),replace_file,cli)
     replace_file('attempts',history(3914))
     bad_file('reset_and_bulk',lambda _: '\n'.join(trace(lag=3914))+'\n','unreconciled sd_s')
     profile=(folder/'reset_and_bulk')
@@ -310,6 +312,33 @@ with tempfile.TemporaryDirectory() as d:
         bad_file(k,lambda x:x.replace(old,new),why)
         print('REJECT',k,why)
     (evidence/'synthetic-unresolved.csv').write_text((folder/'power_peaks').read_text().replace('225,5,170,5','225,5,0,5'))
+    # 20,050 us decoded write with ±8 us relative uncertainty. At 100 kS/s
+    # we need both brackets (20,040, 20,060) and the sample between them.
+    original_peaks=(folder/'power_peaks').read_text()
+    original_activity=(folder/'sd_activity').read_text()
+    def write_pulse(times):
+        points=list(csv.DictReader(io.StringIO(original_peaks)))
+        for row in points:
+            if row['phase']=='write' and int(row['t_us']) not in times:
+                row['sd_mA']='0'
+        write_record(folder/'power_peaks',points)
+        run['artifacts']['power_peaks']['sha256']=digest(folder/'power_peaks')
+    for support in [{20040},{20050},{20060},{20040,20060},{20040,20050},{20050,20060}]:
+        write_pulse(support)
+        cli(False,'unresolved load')
+    write_pulse({20040,20050,20060})
+    cli(True,'MANUAL REVIEW REQUIRED')
+    # 20052+8 lands exactly on the right bracket. One more microsecond
+    # requires the 20070 sample too, even when the nominal current is high.
+    replace_file('sd_activity',original_activity.replace('20100,20050','20100,20052'))
+    cli(True,'MANUAL REVIEW REQUIRED')
+    replace_file('sd_activity',original_activity.replace('20100,20050','20100,20053'))
+    cli(False,'unresolved load')
+    write_pulse({20040,20050,20060,20070})
+    cli(True,'MANUAL REVIEW REQUIRED')
+    replace_file('power_peaks',original_peaks)
+    replace_file('sd_activity',original_activity)
+    print('PASS displaced and one-sided SD pulses blocked, full event brackets and between-sample boundaries verified')
     # Even a self-consistently rehashed non-nominal configuration must fail.
     saved=copy.deepcopy(run)
     artifacts={k:(folder/k).read_bytes() for k in ('station','calibration_readback','calibration_pre','pressure_plan','loom')}
@@ -357,10 +386,17 @@ with tempfile.TemporaryDirectory() as d:
     print('PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames')
     bias=((.90*4.822+.030)/4.911-.9)*187.5
     assert -1.92<bias<-1.91
-    bad_file('loom',lambda x:x.replace('5,4.98,10,10,1,73,1,4.492,4.482,.8984','4.911,4.822,59,30,1,73,1,4.3698,4.3398,.8898').replace(raw_adc('SIG',4.492),raw_adc('SIG',4.449)),'fitted ADC')
+    def alter_pressure(text):
+        rows=list(csv.DictReader(text.splitlines()))
+        for r in rows:
+            if r['load_mA']=='73' and r['reference_psi']=='150':
+                r.update(board_V=4.911,remote_V=4.822,supply_mV=59,return_mV=30,
+                         board_sig_V=4.3698,remote_sig_V=4.3398,logger_ratio=.8898,signal_adc_V=raw_adc('SIG',4.449))
+        return encode(rows)
+    bad_file('loom',alter_pressure,'fitted ADC')
     # Keep drop, current and all electrical summaries consistent. Isolate the
     # installed pressure decision by changing only the reference measurement.
-    bad_file('loom',lambda x:x.replace(',.8984,150,.1,60',',.8984,150,1.1,60'),'installed_error_psi')
+    bad_file('loom',lambda x:x.replace(',150,0.1,60',',150,1.1,60'),'installed_error_psi')
     bad_file('pressure_plan',lambda x:x.replace('"limit_psi": 1','"limit_psi": 3'),'installed target')
     print('PASS installed vs board error, adverse harness example psi',bias)
     for k in ('lot','serial','owner_refs','run_id','parent_run'):
@@ -384,15 +420,36 @@ with tempfile.TemporaryDirectory() as d:
     parent['artifacts']['record.csv']['sha256']=digest(prior/'record.csv')
     (prior/'run.json').write_text(json.dumps(parent))
     here=folder
-    def bind(name,sha):
+    def bind(name,sha,first='no'):
         run.update(parent_run=name,parent_sha256=sha)
-        write_record(folder/'record.csv',[dict(r,parent_run=name or '',parent_sha256=sha or '') for r in records])
+        write_record(folder/'record.csv',[dict(r,parent_run=name or '',parent_sha256=sha or '',
+                    first_pass=first if r['test_id']=='I07' else '') for r in records])
         run['artifacts']['record.csv']['sha256']=digest(folder/'record.csv')
+    bind('old',digest(prior/'run.json'),'yes')
+    cli(False,'first-pass claim')
     bind('old',digest(prior/'run.json'))
     station=json.loads((folder/'station').read_text())
     cli(True,'MANUAL REVIEW REQUIRED')
     traveler(here,run,station)
     print('Full parent and child SHA256',digest(prior/'run.json'),digest(folder/'run.json'))
+    # Reseal each synthetic inconsistency independently. A matching hash tree
+    # must not excuse a conflict between an ancestor and its own evidence.
+    with (prior/'record.csv').open() as f:original_parent=list(csv.DictReader(f))
+    def reseal(rows):
+        write_record(prior/'record.csv',rows)
+        parent['artifacts']['record.csv']['sha256']=digest(prior/'record.csv')
+        (prior/'run.json').write_text(json.dumps(parent))
+        bind('old',digest(prior/'run.json'))
+    for field,value in [('operator','other'),('utc_date','2025-01-01'),('boot_before','F'*16),
+                        ('boot_after','C'*16),('instrument_record','other'),('factory_qty','365'),
+                        ('step','alternate instructions')]:
+        reseal([dict(r,**{field:value}) for r in original_parent])
+        cli(False,'traveler identity')
+    reseal([dict(r,sign_date='2025-01-01') if r['test_id']=='I07' else r for r in original_parent])
+    cli(False,'unit review')
+    reseal(original_parent)
+    cli(True,'MANUAL REVIEW REQUIRED')
+    print('PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked')
     for name in ('scope_power','reset_and_bulk'):
         p=prior/name
         p.unlink()
@@ -406,11 +463,16 @@ with tempfile.TemporaryDirectory() as d:
     grand=folder.parent/'middle'
     shutil.copytree(prior,grand)
     mid=dict(parent,run_id='middle',parent_run='old',parent_sha256=digest(prior/'run.json'))
-    write_record(grand/'record.csv',[dict(r,run_id='middle',parent_run='old',parent_sha256=mid['parent_sha256']) for r in records])
+    def middle(first):
+        write_record(grand/'record.csv',[dict(r,run_id='middle',parent_run='old',parent_sha256=mid['parent_sha256'],
+                     first_pass=first if r['test_id']=='I07' else '') for r in records])
+        mid['artifacts']['record.csv']['sha256']=digest(grand/'record.csv')
+        (grand/'run.json').write_text(json.dumps(mid))
+        bind('middle',digest(grand/'run.json'))
     mid=copy.deepcopy(mid)
-    mid['artifacts']['record.csv']['sha256']=digest(grand/'record.csv')
-    (grand/'run.json').write_text(json.dumps(mid))
-    bind('middle',digest(grand/'run.json'))
+    middle('yes')
+    cli(False,'first-pass claim')
+    middle('no')
     cli(True,'MANUAL REVIEW REQUIRED')
     (prior/'assembly').write_text('altered grandparent')
     cli(False,'assembly raw artifact')
@@ -449,7 +511,10 @@ with tempfile.TemporaryDirectory() as d:
         first=inspect(failed)
         assert first['status']==result and 'I05' in first['unperformed'] and not first['automatic_release']
         invoke(folder.parent/(key+'2'),'--start',run['lot'],run['serial'],key+'2','--retest-of',key)
-        bind(key,digest(failed/'run.json'))
+        bind(key,digest(failed/'run.json'),'yes')
+        if result=='FAIL':
+            cli(False,'first-pass claim')
+            bind(key,digest(failed/'run.json'),'no')
         cli(True,'MANUAL REVIEW REQUIRED')
         (failed/'assembly').write_text('modified')
         cli(False,'partial evidence')

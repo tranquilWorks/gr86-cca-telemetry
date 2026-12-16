@@ -1,0 +1,9 @@
+id,prior,work,implementation,local_control,evidence,local_result,external_evidence,external_result
+1,T1,Count full uptime before logging,desktop/trip.py,desktop/test_boots.py,checks/631/chronology.json,PASS,Independently time cuts and late insertion,OPEN
+2,D2,Distinguish a port delay from stalled oil sampling,display/rate.py,display/rate.py,checks/631/oil_stalls.csv,PASS,Measure oil service and availability during concurrent loads,OPEN
+3,D1+D2,Score only accepted dash data and report reconnect separately,display/rate.py,display/rate.py,checks/631/rejoin.csv,PASS,Observe installed 28141 BOX through camera and correlated bus capture,OPEN
+4,C2,Bind raw and indicated pressure to device records,bench/first-article/pressure.py,bench/first-article/pressure_test.py,checks/631/pressure.csv,PASS,Measure the 15 ft installed loom and approved grid with a traceable reference,OPEN
+5,P3,Apply one D101 limit across the ramp and SENSE edge,bench/first-article/input_path.py,bench/first-article/startup_test.py,checks/631/restart.csv,PASS,Measure cold path voltage and gate to SENSE timing plus automatic recovery,OPEN
+6,Q2,Bracket decoded SD activity with resolved current,bench/first-article/inspect_run.py,bench/first-article/test.py,bench/first-article/tests.txt,PASS,Correlate calibrated current and traffic on actual media,OPEN
+7,S3+V2,Check retest ancestry and serial identity with actual instrument expiry,bench/first-article/routine.py,bench/first-article/routine_test.py,bench/results.txt,PASS,Reconcile retained runs and physical inventory with independent quality review,OPEN
+8,S1+S4,Bind both sourcing alternatives and costs to the approved calendar,bench/procurement/lots.py,bench/procurement/test_lots.py,checks/host-tests.txt,PASS,Obtain signed allocations and complete commercial terms for the authorized lots,OPEN

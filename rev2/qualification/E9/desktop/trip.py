@@ -81,7 +81,13 @@ def join(root,manifest):
         start,end=report.get('first_verified'),report.get('last_verified')
         key=(unit,identity['boot'])
         lo,hi=report.get('boot_min'),report.get('boot_max')
-        if lo is None or hi is None or hi<lo:raise ValueError('missing boot bounds')
+        # A validated GB1 on a chained profile-7 recording binds the E9
+        # monotonic counter to a boot. Header time is mount time, not zero.
+        header=report.get('header',{})
+        if header.get('board_profile')!=7 or 'chain_seed' not in header:
+            raise ValueError('unverified boot clock origin')
+        if type(lo) is not int or type(hi) is not int or not 0<=lo<=hi:
+            raise ValueError('missing boot bounds')
         if key!=last_boot and key in boots:
             raise ValueError('reused boot token')
         if key in boots:
@@ -98,12 +104,14 @@ def join(root,manifest):
             raise ValueError('inconsistent verified bounds')
         if report.get('clock_reversal') or (start and watermark is not None and start['utc_us']<=watermark):
             raise ValueError('clock reversal or overlapping sessions')
-        # Count the tail, whole intervening mounts and head once. Same-boot
-        # gaps also consume elapsed time, even if a mount was omitted.
+        # A distinct boot consumes its full uptime, including time before
+        # the first card mount. A remount consumes only the increment since
+        # the last observation on that boot. Include unanchored boots once.
         if start and not lo<=start['boot_us']<=end['boot_us']<=hi:
             raise ValueError('anchor outside boot bounds')
         if anchor:
-            observed+=(start['boot_us'] if start else hi)-(high if key==last_boot else lo)
+            origin=high if key==last_boot else 0
+            observed+=(start['boot_us'] if start else hi)-origin
             if start and key!=anchor_boot:
                 upper=(start['utc_us']-anchor['utc_us']+
                        start['uncertainty_us']+anchor['uncertainty_us'])

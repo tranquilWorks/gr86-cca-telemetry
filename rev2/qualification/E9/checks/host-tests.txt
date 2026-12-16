@@ -89,14 +89,14 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.030s
+Ran 30 tests in 0.033s
 
 OK
 ......................................worker,detect,enable,access,mount,write,sync
 200000,804000,839000,864000,864000,880000,1872000
 .......
 ----------------------------------------------------------------------
-Ran 45 tests in 8.053s
+Ran 45 tests in 9.346s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -206,9 +206,11 @@ PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid retu
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
 PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS D101 CLI, 12 V delayed SENSE, gate-only rejection, 12.5 V boundary, 14 V ramp and local input
 PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
 PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
 PASS compiled oil model through CLI, 0.0799 invalid at 4 psi allowance, both clamps, stale, quality, ADC mismatch and NaN
+PASS paired GR1 filter: W 0.302 psi, O 0.4 psi accepted, substituted 0.3 and mismatched record groups rejected
 REJECT power_peaks unresolved load
 REJECT power_peaks clipping
 REJECT power_peaks window coverage
@@ -218,9 +220,20 @@ REJECT sd_activity missing load case
 REJECT sd_activity activity alignment
 REJECT instruments bandwidth
 REJECT instruments calibration
+PASS displaced and one-sided SD pulses blocked, full event brackets and between-sample boundaries verified
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+REJECT routine [] reused lot serial
+REJECT routine [] reused lot MAC
+REJECT routine [] reused lot MAC
+REJECT routine [] reused lot boot
+REJECT routine [] reused lot nonce
+REJECT routine ['files'] reused lot power trace
+REJECT routine ['files'] unit calibration
+REJECT routine ['files'] changed instrument set or certificate
+REJECT routine ['files'] changed instrument set or certificate
+PASS distinct station CLI, lot identity, boot, nonce, UART, power trace and instrument controls
 REJECT routine ['substitution'] repeat affected qualification
 REJECT routine ['rework'] repeat affected qualification
 REJECT routine ['drift'] repeat affected qualification
@@ -237,12 +250,15 @@ REJECT routine ['serial'] serial or MAC
 REJECT routine [] damaged post
 REJECT routine [] signature verification failed
 PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
-Full parent and child SHA256 593ea24b2bd3dbe901f7b3211ee8db97271653c79d4cbb238554aaf995ecce7e 28bea5e250d3d1fb75011125a1ae4dde960cc133a69bc580989dfdddda4055fd
+Full parent and child SHA256 df9c1e76dc6588ca16d7c0424dd15859e48bf3c9de08b8ab0ff299743b9472fb 09eecb14fdb85527f67bfda7ced5b8af172d11ca048eab4dd2068ffe8e1d35a3
+PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
+PASS calendar month boundaries, date substitution, A+1 coverage, B and pool expiry, reviewed cost and return hashes
+PASS lots.py and cost.py CLIs on signed synthetic returns including calendar and budget holds
 PASS alias and cross-material pool reuse rejected, owner-all, unauthorized route and expiry rejected
 PASS signed-source document binding on 507 synthetic rows including originals, aliases, allocation reuse, pool exclusion and reconciled splits
 HOLD 507 unsigned rows, 41 unpriced lines plus 13 services per option. Historical partial A+B and pool USD 5457.5916 4864.8426
@@ -259,9 +275,13 @@ GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS in
 GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
 GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
 GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
-first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
-12 s to first verified time, rejected incompatible observed elapsed ranges across boots
-35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+PASS boot B first sample 2 s, first verified 4 s, retain
+PASS boot B first sample 2 s, first verified 8 s, retain
+PASS boot B first sample 2 s, first verified 9 s, reject
+PASS boot B first sample 2 s, first verified 10 s, reject
+PASS boot B first sample 2 s, first verified 12 s, reject
+PASS boot B first sample 2 s, first verified 35 s, reject
+PASS boot B first sample 27 s, first verified 35 s, reject
 PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A
 cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
 Logger source 62b57247ef3fe8c1 at 199704
@@ -271,20 +291,22 @@ running dropout 8.687 7.5221 9.7507 8.6221
 partial 10.4073 7.8982 10.9572 8.4482
 F1 return 12 V, main holds 18 of 108
 F1 return 14 V, main holds 0 of 108
-PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve 0.074449
+PASS 108 threshold-only restarts at 12 and 12.5 V, minimum threshold reserve 0.074449
 Discharged -20 C adverse margin mV 49.489
 Discharged 25 C adverse margin mV 73.558
 Discharged 60 C adverse margin mV 54.843
 Discharged 85 C adverse margin mV 41.454
-PASS independent-sign ramp controls 144 unsupported 24
+PASS independent-sign threshold controls 144 unsupported 24
+D101 synthetic transition sense within model, drop outside limit, no start 88 32 24
+D101 synthetic transition after_gate within model, drop outside limit, no start 48 72 24
 U121 mA at 8 V, 80%, ESP+BLE 360 mA by ramp uF, 0 settled {0: 925.17, 304.64: 941.27, 544: 954.68, 680: 962.3, 816: 969.91, 1432.08: 1004.42}
 U121 mA at 8 V, 80%, ESP+BLE 240 mA by ramp uF, 0 settled {0: 811.1, 304.64: 827.21, 544: 840.61, 680: 848.23, 816: 855.85, 1432.08: 890.35}
 PASS 144 of 864 in-profile current and rail screens including forced overlaps, highest Tj 106.22 C, min remaining after 10 mA 29.65 mA. Overlap still fails ATP.
 PASS 48 conditional 3.28 V source screens. Minimum release and run margins mV 31.43 76.911
-REJECT original 40 ms alternate wake [5040, 0, 32, 0, 40000, 1000, 2, 0, 0, 0, 19, 39000, 11, 2, 1356, 1399, 29, 80008, 64308, 9322800, 0, 0, 0]
-loaded hold 3000 us per 100 ms, visible, wire 26 27
-loaded hold 6000 us per 100 ms, visible, wire 24 27
-loaded hold 50000 us per 100 ms, visible, wire 11 15
+REJECT original 40 ms alternate wake {'service_us': 5040, 'jitter_us': 0, 'subscription_ms': 32, 'hold_us': 0, 'render_us': 40000, 'delay_us': 1000, 'every': 2, 'adc_age_us': 0, 'rpm': 0, 'repeats': 0, 'visible_min': 19, 'phase_us': 39000, 'second': 11, 'sub20_bins': 2, 'min_changes': 1356, 'max_changes': 1399, 'wire_min': 29, 'max_gap_us': 80008, 'max_latency_us': 64308, 'logger_bus_us': 9322800, 'reply_bus_us': 0, 'guard_lower_us': 0, 'loaded': 0, 'oil_gap_us': 1000, 'violations': 0, 'cleared': 0, 'batches': 1818, 'invalid': 0, 'stale': 0, 'rejected': 0, 'lost': 0, 'reset_to_valid_us': 0, 'reset_to_draw_upper_us': 0, 'oil_task': 'independent', 'freeze_ms': 0, 'initially_paired': 1, 'reset_phase_ms': -2, 'result': 'reject'}
+port hold 3000 us per 100 ms, visible, wire 26 28
+port hold 6000 us per 100 ms, visible, wire 25 28
+port hold 50000 us per 100 ms, visible, wire 11 15
 PASS production A06, 4970 us, changing RPM 0 render 40000 {'batches': 1857, 'acquisitions': 1857, 'wire_changes': 1857, 'repeats': 0, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
 PASS production A06, 4970 us, changing RPM 1 render 40000 {'batches': 1857, 'acquisitions': 1759, 'wire_changes': 1759, 'repeats': 98, 'changes': 1393, 'missed': 366, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
 REJECT pressure_Pa batch ID or source time
@@ -301,6 +323,17 @@ REJECT source_us wire age or ordering
 REJECT quality invalid pressure or quality
 REJECT validity invalid pressure or quality
 PASS fixed grid 145 + 6 controls, alternate wake and loaded sweep, 100 us phases
+CPU hold 0 gap 1000 invalid 0 of 1875 visible, wire 27 30 pass
+CPU hold 3000 gap 4000 invalid 0 of 1875 visible, wire 26 28 pass
+CPU hold 4000 gap 5000 invalid 0 of 1875 visible, wire 25 28 pass
+CPU hold 4001 gap 5001 invalid 756 of 1875 visible, wire 15 17 reject
+CPU hold 6000 gap 7000 invalid 756 of 1875 visible, wire 15 17 reject
+CPU hold 50000 gap 51000 invalid 795 of 1170 visible, wire 5 5 reject
+First-sample reset, service 1000 lost 31 valid 1004000 draw 1034928
+First-sample reset, service 4970 lost 31 valid 1038730 draw 1069708
+First-sample reset, service 5040 lost 31 valid 1008000 draw 1036948
+PASS separate CPU faults, stale source and 21 reset cases
+PASS previous unpaired controls, 754 invalid and 32 unaccepted batches excluded
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 index.review True first latitude  quality withdrawn by GNSS
@@ -347,9 +380,12 @@ PASS delayed void 10 ms undated
 PASS delayed void 110 ms undated
 PASS delayed void 210 ms undated
 PASS midnight, wrong day and delayed withdrawal after remount
+PASS F96 registration sensitivity on four targets. R1403 clears 27 um and fails 27.54 um. Tooling on hold.
 PASS both stencil faces, all 356 SMT references once, manual and owner absent
 PASS current traveler image pins and separate simulated station report
 PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens
 PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
-PASS E9.6 fixture targets, RFQ, board, logger and display identity
-PASS version 4 and raw digests, E9.6 decoder, procedure/traveler text and 170 loaded display schedules
+PASS E9.7 fixture targets, RFQ, board, logger and display identity
+PASS station v4, E9.7 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls
+PASS seven cross-boot timelines and 288 restart screens including unsupported cases
+PASS eight review items mapped to controls and evidence, F96 sensitivity limits retained

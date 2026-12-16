@@ -1,5 +1,5 @@
 """Prepare three independent unsigned requests. Never infer allocation from stock."""
-import re,sys,csv,json,hashlib,datetime
+import re,sys,csv,json,hashlib,datetime,calendar,io
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from signature import verify
@@ -68,16 +68,50 @@ def registry(path):
         result[issuer]=(supplier,key)
     return result
 
+def second_receipt(first):
+    # Calendar months, with a final-day clamp when the target month is shorter.
+    year,month=divmod(first.month-1+6,12)
+    year+=first.year
+    month+=1
+    return datetime.date(year,month,min(first.day,calendar.monthrange(year,month)[1]))
+
+def approved_calendar(approved,dates):
+    # The calendar is maintained with the trusted issuer registry, outside
+    # the supplier returns. The same receipt pair governs both alternatives.
+    path=approved.with_name('purchase-calendar.csv')
+    if path.is_symlink() or not path.is_file():
+        raise ValueError('missing controlled purchase calendar')
+    records=read(path)
+    if len(records)!=1 or not records[0]['approved_by'].strip():
+        raise ValueError('one approved purchase calendar required')
+    plan=records[0]
+    a,b=(datetime.date.fromisoformat(plan[k]) for k in ('date_A','date_B'))
+    if b!=second_receipt(a) or tuple(dates)!=(a,b,a):
+        raise ValueError('schedule dates must match approved A, A plus six calendar months, A')
+    return plan
+
+def reviewed_csv(path,plan,label):
+    # Parse precisely the bytes Purchasing reconciled against the calendar.
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=plan[label+'_sha256'].lower():
+        raise ValueError('calendar evidence mismatch for '+label)
+    return list(csv.DictReader(io.StringIO(raw.decode('utf-8'),newline='')))
+
 def returns(files,dates,approved=here/'suppliers.csv',owner=frozenset({'U401'}),exceptions=None):
+    money,_=reviewed_returns(files,dates,None,approved,owner,exceptions)
+    return money
+
+def reviewed_returns(files,dates,cost_path,approved=here/'suppliers.csv',owner=frozenset({'U401'}),exceptions=None):
+    plan=approved_calendar(approved,dates)
+    basis=reviewed_csv(cost_path,plan,'cost') if cost_path is not None else None
     money=[]
     suppliers=registry(approved)
     reservations={}
     originals={}
     usage={}
     verified=set()
-    if len(dates)!=3 or dates[0]!=dates[2] or dates[1]<=dates[0]:raise ValueError('schedule dates')
     for (label,n,month),path,need in zip(lots,files,dates,strict=True):
-        rows=read(path)
+        rows=reviewed_csv(path,plan,label)
         cost=audit(rows,n,datetime.date.today(),owner,exceptions)
         for r in rows:
             source=verify_source(path,r)
@@ -128,8 +162,9 @@ def returns(files,dates,approved=here/'suppliers.csv',owner=frozenset({'U401'}),
             int(a['confirmed_qty'])!=sum(int(r['allocated']) for r in (a,b)) or
             any(int(r['allocated'])!=int(r['buy']) for r in (a,b))):
             raise ValueError('unconfirmed or oversubscribed split')
+    print('Reviewed receipt dates A and pool',dates[0],'B and pooled coverage through',dates[1])
     print('Two lots USD',sum(money[:2]),'pooled USD',money[2],'cash delta before carrying costs',sum(money[:2])-money[2])
-    return money
+    return money,basis
 if __name__=='__main__' and len(sys.argv)>1:
     a,b=map(datetime.date.fromisoformat,sys.argv[1:3])
     if b<=a:raise ValueError('lot order')

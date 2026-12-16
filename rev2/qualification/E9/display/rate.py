@@ -1,6 +1,21 @@
-"""Exercise the actual UART service against a changing 50 Hz source."""
+"""Exercise the actual UART service, oil fault state and receiving dash.
+
+The grid assumes a 1 ms oil task even if the display port is delayed. CPU
+blackouts and screen resets have separate reports. All conversion values,
+UART, frame timing and draw times are synthetic, including resets with zero
+boot time. A06 on the assembled pair is still required.
+
+In checks/631, display.csv exercises port delays without obstructing oil,
+oil_stalls.csv compares blocked CPU and frozen publication, rejoin.csv
+contains the phase sweep, and display_controls.csv preserves the two
+originally unpaired E9.6 counterexamples. reset_phase_ms is -2 for no
+reset, -1 at HELLO, 0 on the first following sample or a positive offset
+from HELLO. wire_min counts distinct changes in accepted batches only.
+reset_to_valid_us measures decoded receipt. reset_to_draw_upper_us is
+the worst scheduled draw over the phase grid plus timing uncertainty.
+Neither models actual LCD light output.
+"""
 from pathlib import Path
-import argparse
 import subprocess
 import tempfile
 
@@ -26,10 +41,16 @@ def run(e9, tmp):
     ports = (protocol / "ports.cpp").read_text()
     globals_ = ports[ports.index("Endpoint usb("):ports.index("constexpr uart_port_t port")]
     service = ports[ports.index("void receiveWindow("):ports.index("\n}\n\nuint64_t bootIdentity")]
+    ino=(src.parent/"cca_telemetry.ino").read_text()
+    assert all(x in ino for x in ('OIL_SERVICE_LIMIT_US = 5000u;', 'OIL_SAMPLE_PERIOD_MS = 10u;',
+                                  'g_oilPublishPeriodMs = 20;', 'g_oilServiceGap.observe(entryUs)',
+                                  'due || timingFault || invalidateNow'))
     rate_program = r"""
 int testPeriod=50;
 
 #include "endpoint.h"
+#include "../runtime_timing.h"
+#include "../oil_fault_recovery.h"
 #include "../../pidmaps/gr86_2022.h"
 #include "live.h"
 #include "dash.h"
@@ -48,7 +69,11 @@ constexpr int ESP_OK=0,port=0;
 uint64_t T,busy,busUs,rxReady,replyUs;
 Dash connected;
 Packet pending{};
-bool loaded=false,rejoined=false;
+bool loaded=false;
+constexpr int healthy=-2, atHello=-1, firstSample=0;
+int resetPhase=healthy;
+uint64_t hello=0,resetAt=0,restored=0;
+unsigned lost=0,invalid=0,stale=0;
 unsigned minGuard=12000;
 
 int uart_wait_tx_done(int,int){return T>=busy?0:1;}
@@ -60,86 +85,159 @@ int uart_read_bytes(int,unsigned char *dest,size_t size,int){
  std::memcpy(dest,pending.bytes,n);pending.length=0;return n;
 }
 Decoder decoder;
-std::vector<uint64_t> batches,sources; std::vector<int32_t> pressures;
+std::vector<uint64_t> batches,sources;
+std::vector<int32_t> pressures;
+std::vector<Dash> received;
+std::vector<bool> accepted;
 int uart_write_bytes(int,unsigned char*data,size_t n){
  assert(T>=busy);busUs+=n*40;busy=T+n*40;
  FrameView msg{};
  for(size_t i=0;i<n;i++)if(decoder.feed(data[i],msg)){
-   if(loaded){
-     if(!rejoined && T>=31000000 && msg.type==REV1_HELLO){
-       connected=Dash{};rejoined=true;
-     }
-     Packet response{};
-     if(connected.frame(msg,busy/1000,response,1500)){
-       unsigned grant=rev1_get_u32(msg.payload+8);
-       unsigned duration=response.length*40;
-       assert(!pending.length && 1500+240+duration+400<grant);
-       pending=response;rxReady=busy+1500+240+duration;
-       replyUs+=duration;
-       minGuard=std::min({minGuard,240u-8,grant-1500-240-duration-8});
-     }
+   // Reset either at a HELLO, before its next sample, or between frames.
+   // Reboot duration is zero, so these are protocol-only recovery times.
+   if(resetPhase!=healthy && !hello && busy>=31000000 && msg.type==REV1_HELLO)
+     hello=busy;
+   if(hello && !resetAt &&
+      (resetPhase==atHello || (resetPhase==firstSample && msg.type==REV1_SAMPLE_BATCH) ||
+       (resetPhase>0 && busy>=hello+resetPhase*1000))){
+     resetAt=resetPhase>0 ? hello+resetPhase*1000 : busy;
+     connected=Dash{};
+     assert(!connected.valid(2,resetAt/1000));
+   }
+   Packet response{};
+   if(connected.frame(msg,busy/1000,response,1500) && loaded){
+     unsigned grant=rev1_get_u32(msg.payload+8);
+     unsigned duration=response.length*40;
+     assert(!pending.length && 1500+240+duration+400<grant);
+     pending=response;rxReady=busy+1500+240+duration;
+     replyUs+=duration;
+     minGuard=std::min({minGuard,240u-8,grant-1500-240-duration-8});
    }
    if(msg.type!=REV1_SAMPLE_BATCH)continue;
    assert(rev1_get_u16(msg.payload)==6);
    assert(rev1_get_u16(msg.payload+4)==REV1_CH_OIL_PRESSURE);
-   assert(msg.payload[6]==REV1_VALID && msg.payload[7]==0);
-   pressures.push_back(rev1_get_i32(msg.payload+8));
-   batches.push_back(busy); sources.push_back(T-rev1_get_u32(msg.payload+12));
+   const auto age=rev1_get_u32(msg.payload+12);
+   const auto pressure=rev1_get_i32(msg.payload+8);
+   const bool valid=msg.payload[6]==REV1_VALID && msg.payload[7]==0 && age<=T;
+   const bool seen=valid && busy-T+age+8<=250000 && connected.valid(2,busy/1000) &&
+                   connected.data[2].at==busy/1000 && connected.data[2].value==pressure;
+   if(busy>=1000000 && busy<61000000){
+     invalid+=!valid;
+     stale+=msg.payload[6]==REV1_STALE;
+   }
+   if(resetAt && !restored){
+     if(seen) restored=busy;
+     else ++lost;
+   }
+   accepted.push_back(seen);
+   received.push_back(connected);
+   pressures.push_back(pressure);
+   batches.push_back(busy);
+   sources.push_back(age<=T ? T-age : 0);
  }
  return n;
 }
 
 """ + service + r"""
 int main(int argc, char**argv){
- assert(argc==10);
+ assert(argc==14);
+ const bool cpu=atoi(argv[10]),freeze=atoi(argv[12]);
+ resetPhase=atoi(argv[11]);
  const unsigned period=atoi(argv[5]),late=atoi(argv[6]),every=atoi(argv[7]),age=atoi(argv[8]);
  const bool changing=atoi(argv[9]);testPeriod=atoi(argv[3]);printf("period %d: ",testPeriod);
  int base=atoi(argv[1]),jitter=atoi(argv[2]); std::mt19937 prng(878);
- Dash screen; Packet packet{},resp{}; Decoder d{},recv{}; FrameView msg{},reply{};
+ Packet packet{},resp{}; Decoder d{},recv{}; FrameView msg{},reply{};
  uint8_t status[32]={1,2},lap[28]={};State state{123,0,nullptr,lap,status};
  display.attach();rsReady=true;announced=true;nextPoll=50000;
  assert(display.next(0,state,packet));
- for(size_t i=0;i<packet.length;i++) if(d.feed(packet.bytes[i],msg)) screen.frame(msg,0,resp);
+ for(size_t i=0;i<packet.length;i++) if(d.feed(packet.bytes[i],msg)) connected.frame(msg,0,resp);
  assert(display.poll(++pollId,0,packet));
- for(size_t i=0;i<packet.length;i++)if(d.feed(packet.bytes[i],msg)) assert(screen.frame(msg,0,resp));
+ for(size_t i=0;i<packet.length;i++)if(d.feed(packet.bytes[i],msg)) assert(connected.frame(msg,0,resp));
  for(size_t i=0;i<resp.length;i++)if(recv.feed(resp.bytes[i],reply))display.command(reply,state);
  assert(display.replyPending());
+ // The E9.6 counterexamples started with a separate, unpaired receiver
+ // after the logger had negotiated a subscription. Preserve that phase.
+ if(atoi(argv[13]))connected=Dash{};
  const unsigned stall=atoi(argv[4]);
  loaded=age!=0;
  uint64_t stallAt=100000;
+ timing::ServiceGapMonitor monitor(5000);
+ timing::PeriodicSchedule sample,publish;
+ oil::FaultRecovery recovery;
+ oil::Reading reading{};
+ uint32_t acquired=1,skipped=0;
+ unsigned clears=0,clean=0,lastFault=0;
+ // Prime the warmup. The pressure staircase is a transport stimulus. Ideal
+ // clean ADC conversions isolate the 5 ms service watchdog and recovery.
+ update(REV1_CH_OIL_PRESSURE,6895,1);
+ auto serviceOil=[&](uint32_t now){
+   bool overrun=monitor.observe(now);
+   if(overrun){
+     reading.flags|=1u<<7;
+     reading=recovery.apply(reading,now-age);
+     lastFault=now; clean=0; acquired=0;
+   }
+   if(sample.due(now/1000,10,skipped)){
+     acquired=now-age;
+     reading=recovery.apply(oil::Reading{},acquired);
+     if(lastFault && now>lastFault){
+       if(++clean<3)assert(reading.flags);
+       else {assert(!reading.flags); ++clears; lastFault=0;}
+     }
+   }
+   if(publish.due(now/1000,20,skipped) || overrun){
+     if(freeze && now>=31000000 && now<31500000)return;
+     update(REV1_CH_OIL_PRESSURE,(now/20000%100+1)*6895,acquired,
+            reading.flags ? REV1_SENSOR_FAULT : REV1_VALID);
+   }
+ };
+ uint64_t nextOil=0;
  for(T=1000;T<61000000;T+=base+prng()%(jitter+1)){
-   // Synthetic pressure updated every 20 ms, 1 psi step, 1..100 psi
-   const uint64_t src=T/20000;
    if(changing && T>=10000){
      const uint16_t rpm=2500+(T/10000)%500;
      const uint8_t can[8]={0,0,uint8_t(rpm),uint8_t(rpm>>8)};
      pidmaps::observeVehicleFrame(&pidmaps::GR86_2022,true,0x040,false,false,can,8,T/10000*10000);
      rev1_put_u32(lap+4,T/250000);
    }
-   update(REV1_CH_OIL_PRESSURE, (src%100+1)*6895, src ? src*20000-age : 1);
    if(stall && T>=stallAt){
-     T+=stall;stallAt+=100000; // periodic CPU blackout, source resumes on next tick
+     T+=stall;stallAt+=100000;
      if(T>=61000000)break;
      const auto delayed=T/20000;
-     update(REV1_CH_OIL_PRESSURE,(delayed%100+1)*6895,delayed*20000-age);
      status[1]=2+(delayed/5)%2; // force an additional storage state packet
    }
+   if(cpu)serviceOil(T); // oil and display blocked together
+   else while(nextOil<=T){serviceOil(nextOil);nextOil+=1000;} // independent oil task
    displayService(T,state);
  }
  assert(batches.size()>1 && batches.front()<1000000);
  assert(busUs+replyUs<61000000ULL*55/100);
- if(loaded)assert(rejoined && connected.joined && minGuard>=200 && replyUs>0);
- printf("\nLINK %llu %u %d\n",(unsigned long long)replyUs,loaded?minGuard:0,int(rejoined));
- printf("\nLOAD %u %llu\n",stall,(unsigned long long)busUs);
- int count=0,maxgap=0,duplicates=0,wire_bins[60]={};
- for(size_t i=1;i<batches.size();i++)if(batches[i]>=1000000 && batches[i]<61000000){
-   if(sources[i]==sources[i-1])duplicates++;
-   if(batches[i]<61000000 && pressures[i]!=pressures[i-1]) wire_bins[batches[i]/1000000-1]++;
-   count++;maxgap=std::max(maxgap,int(batches[i]-batches[i-1]));
+ if(loaded)assert(connected.joined && minGuard>=200 && replyUs>0);
+ if(resetPhase!=healthy)assert(restored>resetAt && resetAt);
+ printf("\nLINK %llu %u %d\n",(unsigned long long)replyUs,loaded?minGuard:0,int(loaded));
+ printf("LOAD %u %llu\n",stall,(unsigned long long)busUs);
+ int count=0,maxgap=0,duplicates=0,wire_bins[60]={},rejected=0;
+ size_t previous=batches.size();
+ for(size_t i=0;i<batches.size();i++){
+   if(batches[i]>=61000000)break;
+   bool inWindow=batches[i]>=1000000;
+   if(inWindow)++count;
+   if(!accepted[i]){rejected+=inWindow;continue;}
+   if(previous==batches.size()){previous=i;continue;}
+   assert(sources[i]>=sources[previous]);
+   bool repeat=sources[i]==sources[previous];
+   assert(!repeat || pressures[i]==pressures[previous]);
+   if(inWindow){
+     duplicates+=repeat;
+     if(!repeat && pressures[i]!=pressures[previous])wire_bins[batches[i]/1000000-1]++;
+     maxgap=std::max(maxgap,int(batches[i]-batches[previous]));
+   }
+   previous=i;
  }
- printf("%s  %d-%d us service, %d batches in 60 s, %.4f Hz, max gap %d us\n",
-        count<1200?"OBSERVED":"AT TARGET",base,base+jitter,count,count/60.,maxgap); int worst=9999,best=0;
- unsigned gap=0,latency=0;
+ printf("OIL %u %llu %u %d %u %u %d\n",monitor.maximumUs(),
+      (unsigned long long)monitor.violations(),clears,count,invalid,stale,rejected);
+ printf("WIRE_GAP %d\n",maxgap);
+ int worst=9999,best=0;
+ unsigned gap=0,latency=0,maxRecovery=0;
  int low=100,wphase=-1,wsec=-1,below=0;
  auto wake=[&](unsigned t){return t+((t/period)%every==0?late:0);};
  for(unsigned phase=0;phase<period;phase+=100){
@@ -147,17 +245,29 @@ int main(int argc, char**argv){
    unsigned first=1000000+phase;
    if(wake(first-period)>=1000000)first-=period;
    auto previous=std::upper_bound(batches.begin(),batches.end(),wake(first-period));
-   unsigned prior=1000000;
+   unsigned prior=1000000,firstValid=0;
+   size_t shown=previous-batches.begin()-1;
+   while(shown && !accepted[shown])--shown;
+   if(!accepted[shown])shown=batches.size();
    for(unsigned nominal=first;wake(nominal)<61000000;nominal+=period){
      const unsigned render=wake(nominal);
      auto last=std::upper_bound(previous,batches.end(),render);
      size_t i=last-batches.begin()-1;
-     if(last!=previous && pressures[i]!=pressures[(previous-batches.begin())-1] && batches[i]>=1000000) {
-       changes++;bins[render/1000000-1]++;
-       gap=std::max(gap,render-prior+8);prior=render;
-       latency=std::max(latency,unsigned(render-sources[i]+8));
+     bool preReset=resetAt && render>=resetAt && batches[i]<resetAt;
+     if(!preReset && accepted[i] && render-sources[i]+8<=250000 && received[i].valid(2,render/1000)){
+       if(resetAt && render>=resetAt && !firstValid)firstValid=render;
+       if(shown<batches.size() && sources[i]!=sources[shown] && pressures[i]!=pressures[shown] && batches[i]>=1000000){
+         changes++;bins[render/1000000-1]++;
+         gap=std::max(gap,render-prior+8);prior=render;
+         latency=std::max(latency,unsigned(render-sources[i]+8));
+       }
+       shown=i;
      }
      previous=last;
+   }
+   if(resetAt){
+     assert(firstValid>=restored);
+     maxRecovery=std::max(maxRecovery,unsigned(firstValid-resetAt+8));
    }
    gap=std::max(gap,61000000-prior+8);
    for(int i=0;i<60;++i){
@@ -166,9 +276,10 @@ int main(int argc, char**argv){
    }
    worst=std::min(worst,changes);best=std::max(best,changes);
  }
+ printf("RECOVERY %u %llu %u\n",lost,(unsigned long long)(restored-resetAt),maxRecovery);
  printf("BOUND %u %u\n",gap,latency);
  printf("TEST %d %d %d %d %d %d %d %d %d %d\n",base,base+jitter,duplicates,low,wphase,wsec,below,worst,best,*std::min_element(wire_bins,wire_bins+60));
- if(testPeriod==32 && base==4970){
+ if(testPeriod==32 && base==4970 && !loaded){
     for(size_t i=0;i<batches.size();i++)
       printf("WIRE %llu %zu %d %llu\n",(unsigned long long)batches[i],i,pressures[i],(unsigned long long)sources[i]);
  }
@@ -188,25 +299,39 @@ int main(int argc, char**argv){
     scenarios=[(1000,1000),(950,1050),(1000,1300),(3000,3000),(5050,5050),(1000,5050)]
     grid=[(i,i) for i in range(3600,5050,10)]
     data=[]
-    evidence=e9/'checks/82e'
+    evidence=e9/'checks/631'
+    evidence.mkdir(parents=True,exist_ok=True)
+    columns=('service_us jitter_us subscription_ms hold_us render_us delay_us every adc_age_us rpm '
+             'repeats visible_min phase_us second sub20_bins min_changes max_changes wire_min '
+             'max_gap_us max_latency_us logger_bus_us reply_bus_us guard_lower_us loaded '
+             'oil_gap_us violations cleared batches invalid stale rejected '
+             'lost reset_to_valid_us reset_to_draw_upper_us').split()
     sketch=(e9/'display/dash/dash.ino').read_text()
-    assert all(x in sketch for x in ('pdMS_TO_TICKS(30)','delayMicroseconds(240)','response.length*40+400','late>1500'))
-    def test(a,b,sub=32,hold=0,period=30000,late=0,every=2,age=0,rpm=0,negative=False):
+    assert all(x in sketch for x in ('pdMS_TO_TICKS(30)','delayMicroseconds(240)','response.length*40+400',
+                                      'late>1500','if(dash.valid(2,t))','NO PRESSURE DATA','SENSOR FAULT'))
+    def test(a,b,sub=32,hold=0,period=30000,late=0,every=2,age=0,rpm=0,negative=False,
+             cpu=False,reset=-2,freeze=False,unpaired=False):
         args=[a,b-a,sub,hold,period,late,every,age,rpm]
-        out=subprocess.check_output([tmp/'rate',*map(str,args)],text=True)
+        out=subprocess.check_output([tmp/'rate',*map(str,[*args,int(cpu),reset,int(freeze),int(unpaired)])],text=True)
         def line(label):
             row,=[list(map(int,s.split()[1:])) for s in out.splitlines() if s.startswith(label+' ')]
             return row
         stats=line('TEST')
         gap,latency=line('BOUND')
-        data.append([*args,*stats[2:],gap,latency,line('LOAD')[1],*line('LINK')])
-        ok=stats[3]>=20 and stats[-1]>=20 and stats[6]==0 and stats[7]>=1200 and max(latency,gap)<=250000
-        if sub==32:assert ok!=negative,data[-1]
+        values=[*args,*stats[2:],gap,latency,line('LOAD')[1],*line('LINK'),*line('OIL'),*line('RECOVERY')]
+        r=dict(zip(columns,values,strict=True))
+        ok=(not r['violations'] and not r['rejected'] and min(r['visible_min'],r['wire_min'])>=20 and
+            not r['sub20_bins'] and r['min_changes']>=1200 and max(latency,gap)<=250000)
+        if sub==32 and (reset==-2 or negative):assert ok!=negative,r
+        r.update(oil_task='shared' if cpu else 'independent',freeze_ms=500*int(freeze),
+                 initially_paired=int(not unpaired),reset_phase_ms=reset,
+                 result='reject' if negative else 'recovery' if reset!=-2 else 'legacy' if sub!=32 else 'pass')
+        data.append(r)
         return out
     for a,b in scenarios:test(a,b,50,period=40000)
     for a,b in scenarios+grid:test(a,b)
     test(5040,5040,period=40000,late=1000,negative=True)
-    assert data[-1][10:14]==[19,39000,11,2]
+    assert [data[-1][k] for k in ('visible_min','phase_us','second','sub20_bins')]==[19,39000,11,2]
     print('REJECT original 40 ms alternate wake',data[-1])
     for tick in [3850,4710,4720,4740,4760,4770,4850,*range(4920,5060,10)]:
         for delay in (0,500,1000,2000):
@@ -214,10 +339,10 @@ int main(int argc, char**argv){
                 test(tick,tick,late=delay,every=every,age=5500,rpm=1)
     for hold in (3000,6000,50000):
         test(1000,1000,hold=hold,late=1000,age=5500,rpm=1,negative=hold==50000)
-        print('loaded hold',hold,'us per 100 ms, visible, wire',data[-1][10],data[-1][16])
+        print('port hold',hold,'us per 100 ms, visible, wire',data[-1]['visible_min'],data[-1]['wire_min'])
     def save(name,rows):
         with (evidence/(name+'.csv')).open('w',newline='') as f:
-            w=csv.DictWriter(f,list(rows[0]))
+            w=csv.DictWriter(f,list(rows[0]),lineterminator='\n')
             w.writeheader()
             w.writerows(rows)
     for changing,period in ((0,40000),(1,40000),(1,30000)):
@@ -239,9 +364,10 @@ int main(int argc, char**argv){
             assert result['acquisitions']==1759
             if period==40000:assert result['changes']==1393
             else:
-                save('wire',wire)
-                save('render',frames)
-                save('source',[dict(t_us=i*20000,pressure_Pa=(i%100+1)*6895) for i in range(1,3050)])
+                assert result['changes']==1628
+                for name,rows in [('wire',wire),('render',frames)]:
+                    with (e9/f'checks/82e/{name}.csv').open() as f:
+                        assert list(csv.DictReader(f))==[{k:str(v) for k,v in row.items()} for row in rows]
             prev,r=next((x,y) for x,y in zip(wire,wire[1:]) if x['source_us']==y['source_us'])
             for key,bad in [('pressure_Pa',str(int(r['pressure_Pa'])+1)),('id',prev['id']),
                             ('source_us',str(int(r['source_us'])-1)),('source_us',str(int(r['t_us'])-250000)),
@@ -252,11 +378,41 @@ int main(int argc, char**argv){
                 except ValueError as exc:print('REJECT',key,exc)
                 else:raise AssertionError(key)
                 r[key]=old
-    with (evidence/'display.csv').open('w',newline='') as f:
-        w=csv.writer(f)
-        w.writerow('service_us jitter_us subscription_ms hold_us render_us delay_us every adc_age_us rpm repeats visible_min phase_us second sub20_bins min_changes max_changes wire_min max_gap_us max_latency_us logger_bus_us reply_bus_us guard_lower_us reconnected'.split())
-        w.writerows(data)
+    save('display',data)
     print('PASS fixed grid 145 + 6 controls, alternate wake and loaded sweep, 100 us phases')
+    data.clear()
+    for hold in (0,3000,4000,4001,6000,50000):
+        test(1000,1000,hold=hold,late=1000,age=5500,rpm=1,cpu=True,negative=hold>4000)
+        row=data[-1]
+        assert row['oil_gap_us']==1000+hold
+        if hold>4000:
+            assert row['violations'] and row['invalid']==row['rejected']>0 and row['cleared']
+        print('CPU hold',hold,'gap',row['oil_gap_us'],'invalid',row['invalid'],
+              'of',row['batches'],'visible, wire',row['visible_min'],row['wire_min'],row['result'])
+    test(1000,1000,late=1000,age=5500,rpm=1,freeze=True,negative=True)
+    assert data[-1]['stale'] and data[-1]['max_gap_us']>250000
+    save('oil_stalls',data)
+    data.clear()
+    for tick in (1000,4970,5040):
+        for phase in (-1,0,1,250,500,750,990):
+            test(tick,tick,late=1000,age=5500,rpm=1,reset=phase)
+            r=data[-1]
+            assert r['lost']==r['rejected'] and not r['invalid']
+            if phase==0:
+                assert r['wire_min']<20 and r['visible_min']<20 and r['max_gap_us']>250000
+                print('First-sample reset, service',tick,'lost',r['lost'],
+                      'valid',r['reset_to_valid_us'],'draw',r['reset_to_draw_upper_us'])
+    save('rejoin',data)
+    print('PASS separate CPU faults, stale source and 21 reset cases')
+    data.clear()
+    test(1000,1000,hold=6000,late=1000,age=5500,rpm=1,cpu=True,negative=True,unpaired=True,reset=-1)
+    a=data[-1]
+    assert a['rejected']==754 and (a['invalid'],a['batches'])==(754,1875) and a['visible_min']<20 and a['wire_min']<20,a
+    test(4970,4970,late=1000,age=5500,rpm=1,reset=0,unpaired=True)
+    b=data[-1]
+    assert b['rejected']==32 and (b['lost'],b['reset_to_valid_us'])==(32,1003940) and b['wire_min']<20 and b['visible_min']<20,b
+    save('display_controls',data)
+    print('PASS previous unpaired controls, 754 invalid and 32 unaccepted batches excluded')
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as d:

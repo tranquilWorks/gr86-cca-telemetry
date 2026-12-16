@@ -98,6 +98,7 @@ def aligned(paths,m,meta):
         return data
     def same(k,x):
         check(D(m[k])==x,'unreconciled '+k)
+    from input_path import d101_ok
     # Event-resolved common trigger. Each cycle starts in reset and ends
     # at its first successful data sync. Every logic transition must have its own timestamp.
     from itertools import groupby
@@ -131,7 +132,7 @@ def aligned(paths,m,meta):
                 # Include independent voltage uncertainty in each bound.
                 f1=D(r['F1_lower_V'])
                 drop=D(r['D101_upper_V'])
-                check(0<f1<=16 and 0<drop<=(D('1.15') if f1>=D('12.5') or (prev and prev['gate']=='1' and r['sense']=='1') else D('.75')),
+                check(d101_ok(f1,drop,prev is not None and prev['gate']=='1',r['sense']=='1'),
                       'unsupported cold path drop')
                 if r['sense']=='1':
                     check(D(r['U121_lower_V'])>=8 and D(r['U121_lower_V'])<=f1,'local input floor')
@@ -267,14 +268,17 @@ def aligned(paths,m,meta):
         prior=end
         check(len(group)>=3 and D(group[0]['t_us'])==start and D(group[-1]['t_us'])==end and
               all(D(b['t_us'])-D(a['t_us'])<=dt for a,b in zip(group,group[1:])),'power window coverage')
-        active=[r for r in group if abs(D(r['t_us'])-event)<=u+dt]
-        check(active,'unobserved event')
         if phase=='boot':
             check(w['enabled']=='0' and w['traffic']=='none' and int(w['bytes'])==0 and
                   all(D(r['sd_mA'])<=D(r['sd_u']) for r in group),'boot isolation')
         else:
+            # Resolve current throughout the possible event interval. The
+            # sample period bounds coverage, not the allowed clock error.
+            # Window coverage and sorted timestamps guarantee both brackets.
+            left=max(i for i,r in enumerate(group) if D(r['t_us'])<=event-u)
+            right=next(i for i,r in enumerate(group) if D(r['t_us'])>=event+u)
             check(w['enabled']=='1' and w['traffic']=={'mount':'init','sync':'fsync','retry':'retry'}.get(phase,'write')
-                  and int(w['bytes'])>0 and any(D(r['sd_mA'])>D(r['sd_u']) for r in active),
+                  and int(w['bytes'])>0 and all(D(r['sd_mA'])>D(r['sd_u']) for r in group[left:right+1]),
                   'unresolved load or SD activity')
     for k,values in zip(('esp_ble_peak_mA','sd_peak_mA','u121_total_peak_A','c206_case_upper_C','junction_upper_C'),zip(*peaks)):
         same(k,max(values)/(1000 if k.endswith('_A') else 1))
@@ -302,8 +306,11 @@ def aligned(paths,m,meta):
         a,z,x,y=map(D,station['fits'][k])
         check(0<=raw<=D('5.25'),'raw ADC')
         return x+(raw-a)*(y-x)/(z-a)
+    from pressure import read_pressure
+    samples=rows('loom')
+    publications=read_pressure(paths['pressure'],{D(r['t_us']) for r in samples},station)
     previous=None
-    for r in rows('loom'):
+    for r in samples:
         b,v,d,g,u,i,ei=[D(r[k]) for k in ('board_V','remote_V','supply_mV','return_mV','error_mV','load_mA','load_error_mA')]
         check(min(u,i,ei)>0 and min(d,g)>=0 and abs((b-v)*1000-d-g)<=4*u,'inconsistent simultaneous loom readings')
         bs,rs,adc,ref,ref_err,temp=map(D,[r[k] for k in
@@ -328,7 +335,17 @@ def aligned(paths,m,meta):
               and D('.08')<=adc<=D('.92') and D('.08')<=sig/exc<=D('.92'),'invalid logger pressure')
         unclamped=(adc-D('.1'))*D('187.5')
         psi=D(r['indicated_psi'])
-        check(0<=psi<=150 and abs(psi-max(0,min(150,unclamped)))<=D('.05')
+        # Use the unfiltered GW1 for the transfer curve, then the actual
+        # filtered GO1 for the installed indication. Do not invent missing IIR steps.
+        group=publications[D(r['t_us'])]
+        w=group['filter']
+        raw_exc=D(w['reference_code'])/4000
+        raw_sig=D(w['signal_code'])*raw_exc/32768
+        check(group['inputs']['signal_us']==acq and
+              abs(raw_sig-D(r['signal_adc_V']))<=D('.0000005') and
+              abs(raw_exc-D(r['exc_adc_V']))<=D('.0000005'),'pressure acquisition or codes')
+        check(abs(D(w['raw_psi'])-max(0,min(150,unclamped)))<=D('.001'),'instantaneous pressure')
+        check(0<=psi<=150 and psi==D(group['psi'])
               and abs(D(r['unclamped_residual_psi'])-(unclamped-ref))<=D('.001'),'indication or residual')
         installed.append(abs(psi-ref)+ref_err)
         key=r['step_id']
@@ -449,6 +466,39 @@ def artifact_paths(folder,meta,partial_run=False):
         paths[k]=p
     return paths
 
+def traveler_rows(folder,meta,station,template,partial_run=False):
+    """Check the same record identity and instructions at every generation."""
+    record=folder/'record.csv'
+    doc=meta['artifacts']['record.csv']
+    check(doc['file']=='record.csv' and digest(record)==doc['sha256'],'traveler digest')
+    with record.open() as f:
+        reader=csv.DictReader(f)
+        check(reader.fieldnames==list(template[0]),'traveler schema')
+        rows=list(reader)
+    check(len(rows)==len(template),'traveler row count')
+    check(meta['operator'].strip() and meta['instrument_record']==meta['artifacts']['instruments']['file'],
+          'traveler operator or instrument record')
+    expected={k:meta[k] for k in ('lot','serial','run_id','board_sha','logger_sha','display_sha')}
+    expected.update(population(meta),parent_run=meta['parent_run'] or '',parent_sha256=meta['parent_sha256'] or '')
+    details={k:meta[k] for k in ('unit','operator','utc_date','instrument_record')}
+    details.update(boot_before=station.get('before_boot',''),boot_after=station.get('after_boot',''))
+    if not partial_run:
+        check(station['serial']==meta['serial'] and station['unit']==meta['unit'] and
+              station['date']==meta['utc_date'] and station['equipment']['firmware_sha256']==meta['logger_sha'] and
+              all(re.fullmatch('[A-F0-9]{16}',station[k]) and int(station[k],16) for k in ('before_boot','after_boot')) and
+              station['before_boot']!=station['after_boot'],'traveler station identity')
+    else:
+        # An unpowered stop may precede the MAC read or station test.
+        for k,v in [('serial',meta['serial']),('unit',meta['unit']),('date',meta['utc_date'])]:
+            check(k not in station or station[k]==v,'partial station identity')
+    for r,base in zip(rows,template):
+        check(None not in r and None not in r.values() and
+              all(r[k]==base[k] for k in ('test_id','step','acceptance')) and
+              all(r[k]==v for k,v in expected.items()) and
+              all(r[k]==v or (partial_run and r[k]=='') for k,v in details.items()),
+              'traveler identity, split or step')
+    return rows
+
 def partial(folder,meta):
     # Retain an unpowered failure even when a MAC cannot yet be read.
     check(meta['kind']=='physical' and meta['run_id']==folder.name and
@@ -459,20 +509,16 @@ def partial(folder,meta):
     check(meta['partial'] in ('FAIL','BLOCKED') and meta['instrument_record']==meta['artifacts']['instruments']['file'],
           'partial disposition')
     check({'record.csv','assembly','instruments'}<=meta['artifacts'].keys()<=set(required),'missing partial evidence')
-    artifact_paths(folder,meta,True)
+    paths=artifact_paths(folder,meta,True)
     check(meta['artifacts']['record.csv']['file']=='record.csv','partial record')
     with Path(__file__).with_name('record.csv').open() as f:template=list(csv.DictReader(f))
-    with (folder/'record.csv').open() as f:rows=list(csv.DictReader(f))
-    check(len(rows)==len(template),'partial step count')
+    station=json.loads(paths['station'].read_text()) if 'station' in paths else {}
+    rows=traveler_rows(folder,meta,station,template,partial_run=True)
     stopped=False
     unperformed=[]
     performed=[]
-    expected={k:meta[k] for k in ('lot','serial','run_id','board_sha','logger_sha','display_sha')}
-    expected.update(population(meta),parent_run=meta['parent_run'] or '',parent_sha256=meta['parent_sha256'] or '')
-    for base,r in zip(template,rows):
+    for r in rows:
         step=r['test_id']
-        check(all(base[k]==r[k] for k in ('test_id','step','acceptance')) and
-              all(r[k]==v for k,v in expected.items()),'partial traveler identity')
         if step==meta['stop_step']:
             check(step!='A09' and r['result']==meta['partial'],'partial stop')
             stopped=True
@@ -488,43 +534,42 @@ def partial(folder,meta):
     check(stopped,'missing stop step')
     return dict(last_completed=performed[-1] if performed else None,unperformed=unperformed)
 
-def traveler(folder,meta,station):
-    record=folder/'record.csv'
-    doc=meta['artifacts']['record.csv']
-    check(doc['file']=='record.csv' and digest(record)==doc['sha256'],'traveler digest')
-    with (Path(__file__).with_name('record.csv')).open() as f:template=list(csv.DictReader(f))
-    with record.open() as f:
-        reader=csv.DictReader(f)
-        check(reader.fieldnames==list(template[0]),'traveler schema')
-        rows=list(reader)
-    check(len(rows)==len(template),'traveler row count')
-    expected={k:str(meta[k]) for k in ('lot','serial','unit','run_id','board_sha','logger_sha','display_sha',
-        'operator','utc_date','instrument_record')}
-    expected.update(population(meta),parent_run=meta['parent_run'] or '',parent_sha256=meta['parent_sha256'] or '',
-        boot_before=station['before_boot'],boot_after=station['after_boot'])
-    for r,base in zip(rows,template):
-        check(None not in r and all(r[k]==base[k] for k in ('test_id','step','acceptance')) and
-              all(r[k]==v for k,v in expected.items()),'traveler identity, split or step')
+def full_traveler(folder,meta,station,template,*,retest_date=None):
+    rows=traveler_rows(folder,meta,station,template)
+    # Failures remain part of the history. Do not require an old run to
+    # pass today's measurements, or silently drop its identity checks.
+    allowed=('PASS','FAIL') if retest_date is not None else ('PASS',)
+    last_date=retest_date or datetime.datetime.now(datetime.timezone.utc).date()
+    for r in rows:
         if r['test_id']=='A09':
             check(r['result']=='PENDING' and not r['sign_date'] and not r['reviewer'],'independent disposition required separately')
             continue
-        check(r['result']=='PASS' and all(r[k].strip() and not r[k].startswith('<') for k in
+        check(r['result'] in allowed and all(r[k].strip() and not r[k].startswith('<') for k in
               ('measured','uncertainty','scope','evidence')),'failed or incomplete traveler')
         check(all(k in required and k!='record.csv' for k in r['evidence'].split()),'unknown traveler evidence')
         if r['test_id']=='I07':
-            check(r['reviewer']==meta['reviewer_id'] and
-                  datetime.date.fromisoformat(meta['utc_date'])<=datetime.date.fromisoformat(r['sign_date'])<=datetime.datetime.now(datetime.timezone.utc).date() and
+            check(r['reviewer']==meta['reviewer_id'] and r['reviewer'].strip() and
+                  r['reviewer'].strip().casefold()!=meta['operator'].strip().casefold() and
+                  datetime.date.fromisoformat(meta['utc_date'])<=datetime.date.fromisoformat(r['sign_date'])<=last_date and
                   D(r['operator_minutes'])>0 and 0<=D(r['owner_minutes'])<=D(r['operator_minutes']) and
                   0<=D(r['rework_minutes'])<=D(r['operator_minutes']) and
                   r['first_pass'] in ('yes','no') and r['rework_cause'].strip() and
                   (r['first_pass']=='no' or D(r['rework_minutes'])==0),'unit review')
-    # A failed run is a valid ancestor. Verify its original hashes and identity,
-    # without requiring the prior measurements to pass the current gates.
-    ancestry(folder,meta,template)
+    return rows
 
-def ancestry(folder,meta,template):
+def traveler(folder,meta,station):
+    with Path(__file__).with_name('record.csv').open() as f:template=list(csv.DictReader(f))
+    rows=full_traveler(folder,meta,station,template)
+    ancestry(folder,meta,template,rows)
+
+def ancestry(folder,meta,template,rows=None):
     seen={meta['run_id']}
     child=meta
+    if rows is None:
+        with (folder/'record.csv').open() as f:rows=list(csv.DictReader(f))
+    def first_claim(items):
+        return next(r for r in items if r['test_id']=='I07')['first_pass']=='yes'
+    claimed=first_claim(rows)
     while child['parent_run'] is not None:
         name=child['parent_run']
         check(re.fullmatch('[A-Za-z0-9_-]+',name) and name not in seen,'retest cycle or invalid ID')
@@ -532,27 +577,24 @@ def ancestry(folder,meta,template):
         prior=folder.parent/name
         old=prior/'run.json'
         check(not prior.is_symlink() and not old.is_symlink() and digest(old)==child['parent_sha256'],'parent hash')
-        child_date=child['utc_date']
+        child_date=datetime.date.fromisoformat(child['utc_date'])
         child=json.loads(old.read_text())
-        check(child['run_id']==name and child['kind']=='physical' and child['utc_date']<=child_date and
+        check(child['run_id']==name and child['kind']=='physical' and datetime.date.fromisoformat(child['utc_date'])<=child_date and
               all(child[k]==meta[k] for k in ('serial','lot')) and
               (child['unit']==meta['unit'] or (child.get('partial') and not child['unit'])),'retest ancestry')
-        if child.get('partial'):
+        if 'partial' in child:
             check(child['completion']==partial(prior,child),'partial ancestor')
-            continue
-        previous=child['artifacts']['record.csv']
-        check(previous['file']=='record.csv' and not (prior/'record.csv').is_symlink() and
-              digest(prior/'record.csv')==previous['sha256'],'parent traveler')
-        artifact_paths(prior,child)
-        with (prior/'record.csv').open() as f:history=list(csv.DictReader(f))
-        check(all(r['result']=='PENDING' if r['test_id']=='A09' else
-              r['result'] in ('PASS','FAIL') and r['scope'].strip() and r['measured'].strip() and
-              r['evidence'].split() and all(k in child['artifacts'] for k in r['evidence'].split())
-              for r in history),'parent scope')
-        check([r['test_id'] for r in history]==[r['test_id'] for r in template] and
-              all(all(r[k]==child[k] for k in ('serial','unit','lot','run_id','board_sha','logger_sha','display_sha','owner_refs'))
-                  and r['parent_run']==(child['parent_run'] or '') and r['parent_sha256']==(child['parent_sha256'] or '')
-                  for r in history),'parent record identity')
+            with (prior/'record.csv').open() as f:history=list(csv.DictReader(f))
+        else:
+            paths=artifact_paths(prior,child)
+            station=json.loads(paths['station'].read_text())
+            history=full_traveler(prior,child,station,template,retest_date=child_date)
+        # Carry every downstream first-pass claim back to the first run.
+        # A BLOCKED observation alone is not a failed unit.
+        review=next(r for r in history if r['test_id']=='I07')
+        lost=any(r['result']=='FAIL' for r in history) or review['first_pass']=='no' or D(review['rework_minutes'] or 0)>0
+        check(not (claimed and lost),'first-pass claim after failure or rework')
+        claimed=claimed or first_claim(history)
     check(child['parent_sha256'] is None,'unexpected parent digest')
 
 def inspect(folder):
@@ -569,7 +611,7 @@ def inspect(folder):
     for key in ('serial','lot','run_id','reviewer_id','unit','harness','operator','calibration_crc','media','environment','logger_board','backup_part','decoder','instrument_record'):
         check(isinstance(meta.get(key),str) and meta[key].strip() and not meta[key].startswith('<'),key+' missing')
     check(folder.name==meta['run_id'],'run folder identity')
-    check(meta['decoder']=='E9.6','decoder identity')
+    check(meta['decoder']=='E9.7','decoder identity')
     check(meta['display_sku']=='28141','wrong display SKU')
     check(meta['logger_board']=='B3-E9' and meta['backup_part']=='FMR0H104ZF','wrong board or backup part')
     for key,file in [('logger_sha','cca_telemetry.ino.bin'),('display_sha','dash.ino.bin')]:
@@ -585,7 +627,7 @@ def inspect(folder):
     for k in ('power_peaks','branch_currents','loom','display_wire','presentation','first','retained','reset_and_bulk'):
         check(meta['channels'][k].strip(),'missing channel')
     from routine import configuration
-    configuration(meta,json.loads(paths['configuration'].read_text()))
+    configuration(meta,json.loads(paths['configuration'].read_text()),paths)
     station=json.loads(paths['station'].read_text())
     check(station['mode']=='fixture' and station['verdict']=='electrical sweep only' and station['outputs_off'] is True and
           station['unit']==meta['unit'] and station['crc']==meta['calibration_crc'] and

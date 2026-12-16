@@ -1,10 +1,10 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
-**[E9.6 response to 82e1431 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.7 response to 6311d34 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
-[Finding register](checks/82e/ACTIONS.csv) · [Reproduction results](checks/82e/run.txt) · [Earlier routing review](ROUTING-RESPONSE.md)
+[Eight checks and closure criteria](../../reviews/B3-E9/6311d34/CLOSURE.md) · [Current register](checks/631/ACTIONS.csv) · [Reproduction results](checks/631/run.txt) · [Earlier routing review](ROUTING-RESPONSE.md)
 
-Pair E9.6 firmware, desktop decoder and version 4 station records with the unchanged E9.5 PCB. The F96 contact drawing supersedes the old targets. Confirm the proposed 0 dBm profile, ≤240 mA module and ≤180 mA card on hardware. The 930 mA ceiling remains. A 12 V return depends on the actual cold path drop. See the [operating conditions and failure controls](REVISION.md#power-and-recovery).
+Pair E9.6 firmware, the E9.7 desktop decoder and traveler, and version 4 station records with the unchanged E9.5 PCB. The F96 contact drawing supersedes the old targets. Confirm the proposed 0 dBm profile, ≤240 mA module and ≤180 mA card on hardware. The 930 mA ceiling remains. A 12 V return depends on the actual cold path drop. See the [operating conditions and failure controls](REVISION.md#power-and-recovery).
 
 [Factory sourcing](bench/procurement/README.md) · [Onboard GPS backup](bench/retention/README.md) · [Inspection and test plan](bench/first-article/ITP.md) · [Acceptance procedure](bench/first-article/ATP.md) · [Regression results](bench/results.txt)
 

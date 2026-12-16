@@ -45,7 +45,9 @@ def test(root):
     for i in range(1,4):
         a=Writer(src,i,100+i)
         for j in range(2 if i<3 else 1):
-            t=(1<<32)-2000+j*1000000
+            # Keep rollover on the first boot. The next boot has only
+            # nine seconds of UTC available before its first anchor.
+            t=((1<<32)-2000 if i==1 else 2000000)+j*1000000
             a.add('GP1',t,1,1000000,1,j)
             a.add('GT1',t+110000,1,20261214,(i*10+j)*1000,j)
             a.add('GJ1',t+2900,0,2500,500,5)
