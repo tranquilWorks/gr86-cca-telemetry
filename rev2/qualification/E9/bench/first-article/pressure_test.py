@@ -38,7 +38,7 @@ def recording(station,rows,*,wrong_boot=False,wrong_crc=False,raw_offset=0,reset
     """Use the logger's actual GH2, GB1, GK1/GQ1 and GJ1/GW1/GO1 layouts."""
     from pressure import firmware
     payload=bytearray()
-    seed=0x23456789
+    seed=zlib.crc32(struct.pack('<IQ',4,900000))
     seq=0
     def append(tag,flags,n,t,data,prior=None):
         body=struct.pack('<3sBIQ12s',tag.encode(),flags,n,t,data)
@@ -51,7 +51,7 @@ def recording(station,rows,*,wrong_boot=False,wrong_crc=False,raw_offset=0,reset
         seq+=1
     source=int(json.loads((firmware/'SOURCE_MANIFEST.json').read_text())['input_sha256'][:16],16)
     mac=int.from_bytes(bytes.fromhex(station['unit'].replace(':','')),'little')
-    boot=int(station['after_boot'],16)
+    boot=int(station['installed_boot'],16)
     append('GH2',1,seed,900000,struct.pack('<QHH',source,7,2))
     append('GB1',1,4,boot+wrong_boot,struct.pack('<QHBB',mac,0,1,0))
     crc=int(station['crc'],16)

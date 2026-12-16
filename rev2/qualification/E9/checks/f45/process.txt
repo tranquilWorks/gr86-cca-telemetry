@@ -1,0 +1,228 @@
+******
+** ngspice-39 : Circuit level simulation program
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2022, The ngspice team.
+** Please get your ngspice manual from http://ngspice.sourceforge.net/docs.html
+KiCad DFM, clearances, feedback and sensor probes
+Counter({('B.Cu', 150000): 358, ('F.Cu', 150000): 349, ('F.Cu', 157401): 1})
+{
+  "unmodeled_courtyards": [],
+  "C407": {
+    "assumed_body_xy_mm": [
+      33.55,
+      -8.86,
+      44.55,
+      -1.86
+    ],
+    "rear_height_mm": 12,
+    "nearest_rear_courtyard": [
+      0.6,
+      "R412"
+    ],
+    "edge_drawing_bbox_clearance_mm": 1.115,
+    "north_edge_clearance_mm": 1.14
+  },
+  "R1401": {
+    "courtyard": [
+      37.025,
+      69.025,
+      40.875,
+      70.575
+    ],
+    "nearest_same_side_courtyard": [
+      0.0,
+      "R1403"
+    ],
+    "nominal_pad_windows": {
+      "1": [
+        37.325,
+        69.325,
+        38.525,
+        70.275
+      ],
+      "2": [
+        39.375,
+        69.325,
+        40.575,
+        70.275
+      ]
+    }
+  },
+  "R1403": {
+    "courtyard": [
+      40.705,
+      70.575,
+      44.695,
+      72.465
+    ],
+    "nearest_same_side_courtyard": [
+      0.0,
+      "R1401"
+    ],
+    "nominal_pad_windows": {
+      "1": [
+        43.2,
+        70.92,
+        44.4,
+        72.12
+      ],
+      "2": [
+        41.0,
+        70.92,
+        42.2,
+        72.12
+      ]
+    }
+  },
+  "J705": {
+    "courtyard": [
+      5.875,
+      75.155,
+      20.125,
+      88.915
+    ],
+    "nearest_same_side_courtyard": [
+      0.61,
+      "U1102"
+    ]
+  }
+}
+U151 feedback static bounds mV 3307.0051719279545 3364.729458917836 3422.627028404249
+E9 review single fall/rise mV 2.463 -75.438
+E9 review distributed fall/rise mV 24.242 -53.659
+E9 write single fall/rise mV -2.64 -80.542
+E9 write distributed fall/rise mV 19.162 -58.739
+E9 E95-settled single fall/rise mV 5.348 -72.554
+E9 E95-settled distributed fall/rise mV 25.228 -52.673
+E9 E95-overlap-304.64uF single fall/rise mV 4.22 -73.681
+E9 E95-overlap-304.64uF distributed fall/rise mV 24.364 -53.537
+E9 E95-overlap-544uF single fall/rise mV 3.281 -74.62
+E9 E95-overlap-544uF distributed fall/rise mV 23.644 -54.257
+E9 E95-overlap-680uF single fall/rise mV 2.748 -75.154
+E9 E95-overlap-680uF distributed fall/rise mV 23.236 -54.666
+E9 E95-overlap-816uF single fall/rise mV 2.214 -75.687
+E9 E95-overlap-816uF distributed fall/rise mV 22.827 -55.074
+E9 E95-overlap-1432.08uF single fall/rise mV -0.202 -78.103
+E9 E95-overlap-1432.08uF distributed fall/rise mV 20.975 -56.926
+E9 pre-release-304.64uF single fall/rise mV 34.841 -43.06
+E9 pre-release-304.64uF distributed fall/rise mV 42.12 -35.781
+E9 pre-release-544uF single fall/rise mV 33.902 -43.999
+E9 pre-release-544uF distributed fall/rise mV 41.4 -36.501
+E9 pre-release-680uF single fall/rise mV 33.369 -44.532
+E9 pre-release-680uF distributed fall/rise mV 40.991 -36.91
+E9 pre-release-816uF single fall/rise mV 32.836 -45.066
+E9 pre-release-816uF distributed fall/rise mV 40.583 -37.319
+E9 pre-release-1432.08uF single fall/rise mV 30.419 -47.482
+E9 pre-release-1432.08uF distributed fall/rise mV 38.731 -39.17
+E9 pre-release-clean single fall/rise mV 67.969 -9.932
+E9 pre-release-clean distributed fall/rise mV 74.984 -2.917
+7628B review single fall/rise mV -0.56 -78.462
+7628B review distributed fall/rise mV 22.734 -55.167
+7628B write single fall/rise mV -5.67 -83.571
+7628B write distributed fall/rise mV 17.649 -60.253
+7628B E95-settled single fall/rise mV 2.787 -75.114
+7628B E95-settled distributed fall/rise mV 24.184 -53.717
+7628B E95-overlap-304.64uF single fall/rise mV 1.593 -76.308
+7628B E95-overlap-304.64uF distributed fall/rise mV 23.253 -54.648
+7628B E95-overlap-544uF single fall/rise mV 0.599 -77.302
+7628B E95-overlap-544uF distributed fall/rise mV 22.479 -55.423
+7628B E95-overlap-680uF single fall/rise mV 0.034 -77.867
+7628B E95-overlap-680uF distributed fall/rise mV 22.038 -55.863
+7628B E95-overlap-816uF single fall/rise mV -0.53 -78.432
+7628B E95-overlap-816uF distributed fall/rise mV 21.598 -56.303
+7628B E95-overlap-1432.08uF single fall/rise mV -3.089 -80.99
+7628B E95-overlap-1432.08uF distributed fall/rise mV 19.604 -58.297
+7628B pre-release-304.64uF single fall/rise mV 34.013 -43.889
+7628B pre-release-304.64uF distributed fall/rise mV 41.92 -35.981
+7628B pre-release-544uF single fall/rise mV 33.019 -44.883
+7628B pre-release-544uF distributed fall/rise mV 41.145 -36.756
+7628B pre-release-680uF single fall/rise mV 32.454 -45.447
+7628B pre-release-680uF distributed fall/rise mV 40.705 -37.196
+7628B pre-release-816uF single fall/rise mV 31.889 -46.012
+7628B pre-release-816uF distributed fall/rise mV 40.265 -37.636
+7628B pre-release-1432.08uF single fall/rise mV 29.331 -48.57
+7628B pre-release-1432.08uF distributed fall/rise mV 38.271 -39.63
+7628B pre-release-clean single fall/rise mV 67.207 -10.694
+7628B pre-release-clean distributed fall/rise mV 74.851 -3.051
+U1301 3 4 mask gap 0.0 paste gap 0.185
+U1301 5 6 mask gap 0.0 paste gap 0.185
+U1301 8 9 mask gap 0.0 paste gap 0.185
+U1301 9 10 mask gap 0.0 paste gap 0.185
+U1301 10 11 mask gap 0.0 paste gap 0.185
+U1301 12 13 mask gap 0.0 paste gap 0.185
+U1301 13 14 mask gap 0.0 paste gap 0.185
+U1401 9 10 mask gap 0.25 paste gap 0.25
+U1401 10 11 mask gap 0.25 paste gap 0.25
+Assembly splits for 25 starts
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>_o7pv/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>_o7pv/out/GR86_Rev1-B_Paste.gbp'.
+Plotted to '<scratch>/out/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/out/GR86_Rev1-B_Paste.gbp'.
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['U401'] F 462 c46fdb562fc66730647d9eb240110697c374456c8ede84c6f73c701f7618367b
+PASS paste ['U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['U401'] 366 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['C407', 'U401'] F 462 c46fdb562fc66730647d9eb240110697c374456c8ede84c6f73c701f7618367b
+PASS paste ['C407', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['C407', 'U401'] 365 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['R122', 'U401'] F 460 e6e02b7da7dada5ee3014de236405d82f9c7ceaf2ca0c56d97fed1ef87fa7d9a
+PASS paste ['R122', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['R122', 'U401'] 365 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['R123', 'U401'] F 460 9f9b01bdcdc5cfd8ee56627cd6464ca98d73c6002393706f56ed3f51198751f8
+PASS paste ['R123', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['R123', 'U401'] 365 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['C407', 'R122', 'U401'] F 460 e6e02b7da7dada5ee3014de236405d82f9c7ceaf2ca0c56d97fed1ef87fa7d9a
+PASS paste ['C407', 'R122', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['C407', 'R122', 'U401'] 364 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['C407', 'R123', 'U401'] F 460 9f9b01bdcdc5cfd8ee56627cd6464ca98d73c6002393706f56ed3f51198751f8
+PASS paste ['C407', 'R123', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['C407', 'R123', 'U401'] 364 factory, matching paste
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+PASS paste ['R122', 'R123', 'U401'] F 458 09cfeacc0d32247c9741cb13fc8104f317222511cfd8c964e8aceded4447c8ff
+PASS paste ['R122', 'R123', 'U401'] B 604 40347c481a736bee7ab02a72f3cc96bce72f011bed6316361f7f9bc2f591d5a7
+PASS ['R122', 'R123', 'U401'] 364 factory, matching paste
+GNSS backup retention replay
+SPI termination sensitivity
+0 ohm worst peak, coupled V, 5% settling ns, midpoint crossings 4.85982657 0.0336993200000002 13.9175 1.0
+22 ohm worst peak, coupled V, 5% settling ns, midpoint crossings 3.6123271299999997 0.01784268 18.052500000000002 1.0
+33 ohm worst peak, coupled V, 5% settling ns, midpoint crossings 3.3000691499999997 0.015474615000000025 20.107499999999998 1.0
+47 ohm worst peak, coupled V, 5% settling ns, midpoint crossings 3.3000045 0.013720785000000069 22.7175 1.0
+Controlled E9.8 manifest after generation
+PASS exact E9.8 file check

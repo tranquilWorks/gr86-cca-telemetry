@@ -1,10 +1,32 @@
-# GR86 B3-E9.8 · Review of E9.7
+# GR86 B3-E9.9 · Inspection and timing corrections
+
+**Engineering hold.** The [seven E9.8 findings](../../reviews/B3-E9/f450351/README.md) reproduced. This revision corrects the desktop timing decision and host inspection procedures. The board, BOM, placement files, F98 coordinates, issued images, embedded sources and quotation films remain unchanged. No reflash or new purchasing authority follows from this review.
+
+[Current register](checks/f45/ACTIONS.csv) · [Replay instructions](VERIFICATION.md#e99-reproduction) · [Results](checks/f45/run.txt) · [Additional challenges](checks/f45/challenge.txt) · [Closure](../../reviews/B3-E9/f450351/CLOSURE.md)
+
+| Finding | Required behavior and evidence |
+|---|---|
+| A07 · Station handoff | Keep shutdown and open contacts. [Challenge the installed or functional boot](bench/first-article/phase.py) after safe reconnection and at completion. Bind all installed GR1 publications to the same calibrated device. A different boot is required after each stop. |
+| P3 · SD | [Check worker stages against the contact and bus](bench/first-article/recovery_test.py). An opening at 847 ms with off at 849 ms, retry and sync at 2,069 ms is valid. An invisible opening, later I/O, unqualified seated retry or short discharge fails. |
+| P3 · BLE | Prove valid power through both responses in each cycle. Use independent five-second deadlines from F1 good for sync and radio, including both timing errors. A radio reply from a different cycle cannot qualify. |
+| T1 · Desktop | [Propagate exact UTC intervals](desktop/clock_path.py) through every retained anchor. Reject incompatible observations, remove stale coverage and leave unsupported gaps unknown. [All nine starting cases](checks/f45/pps.txt) match, including the 2,250 µs conflict against a 1,950.5625 µs limit. |
+| S3 · Retest | [Check receipt and measurement history](bench/first-article/acquisitions.py) for every failed step, including grandparents and uncited files. Changing metadata or adding unrelated files earns no credit. Verify originals independently. Keep A09 separate. |
+| D1 · Display | [Decode full RS-485 packets](bench/first-article/rs485.py) and compare actual direction, timing, receiver service, transport age and camera evidence. A corrected 200 µs guard passes, 199 fails. Zero age and a 100 µs batch fail. |
+| Q2 · Isolation | [Test switch, probe zero, traffic and uncertainty](bench/first-article/isolation_test.py). ±0.1 mA readings with 5 mA uncertainty can qualify during isolated charging. Touching off and loaded bounds fail. Keep the 0.5 mA charging ceiling during traffic. |
+
+Use the [new capture sequence](bench/first-article/CAPTURES.md), [routine path](bench/first-article/ROUTINE.md) and E9.9 decoder for new records. Keep station v4 and the E9.6 target applications. Preserve earlier sealed records under their original procedures. The [native replay](checks/f45/native.txt) and [fresh builds](checks/f45/build.txt) verify engineering files. No operating point, timing claim, tooling or supplier process has been qualified on hardware.
+
+### Before ordering
+
+Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open for supplier DFM, controlled stack, fine features, coupons, fixture, parts, assembly and funding. Obtain independent I01 disposition on the exact lot. Retain the factory split of 356 SMT and 10 manual placements with U401 installed by the owner. Model two lots of 25 starts per year. The historical partial prices of $109.15 per start for 25 and $97.30 pooled for 50 both exceed the $96 per-start allowance before the remaining 41 prices and 13 services. The [RFQ](bench/procurement/RFQ.md) remains unsent. No order, test operation or production release.
+
+## E9.8 control history
 
 **The eight E9.7 fixes reproduced. The extended tests exposed 18 additional cases that passed their respective checks. E9.8 rejects all 18.** These are synthetic cases, including two purchasing commands exercised on the same input. The complete [hardware, fixture and inspection register](checks/07b/ACTIONS.csv) distinguishes local results from missing measurements and supplier decisions. Manufacturing remains on hold.
 
 [Reproduce the review](VERIFICATION.md#e98-reproduction) · [Before](checks/07b/before.txt) · [After](checks/07b/after.txt) · [Summary](checks/07b/run.txt) · [Host log](checks/host-tests.txt) · [Current index](../../reviews/CURRENT.md)
 
-Use the E9.8 desktop decoder and [new traveler](bench/first-article/CAPTURES.md) together. Retain the E9.5 board, controlled artwork, assembly and schematic. [Two builds of each E9.6 application](checks/07b/build.txt) and their partitions matched the issued files. Keep station v4 and use the F98 trial coordinates on [page 20](E9-visual-review.pdf#page=20). No reflash is needed. Preserve historical signed records under their original procedure. A missing capture needs a fresh measurement.
+The E9.8 decoder and traveler remain paired for their archived records. Retain the E9.5 board, controlled artwork, assembly and schematic. [Two builds of each E9.6 application](checks/07b/build.txt) and their partitions matched the issued files. Keep station v4 and use the F98 trial coordinates on [page 20](E9-visual-review.pdf#page=20). No reflash is needed. Preserve historical signed records under their original procedure. A missing capture needs a fresh measurement.
 
 ## Additional challenges
 

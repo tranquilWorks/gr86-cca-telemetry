@@ -1,0 +1,19 @@
+Synthetic challenge against interim E9 tree 06f245aeeadaa1961fa1a4ce53669760b4f71c91
+CHECK A07 intervening GO1 calibration CRC, correct chain MANUAL REVIEW REQUIRED
+CHECK A07 all selected publications before mount MANUAL REVIEW REQUIRED
+CHECK Q2 calibrated -0.1 +/- 5 mA REJECT power uncertainty
+CHECK D1 subscription ACK header inside logger receive grant MANUAL REVIEW REQUIRED
+CHECK P3 mount before access REJECT stale attempt
+CHECK S3 old JSON vs re-encoded CSV intersection False
+
+Synthetic follow-up to the interim repairs
+E99 | P3 undocumented seated timeout | REVIEW | manual only
+E99 | P3 third seated mount without removal | REVIEW | manual only
+Synthetic challenge against interim E9 tree a4fc98cd7d5a0c13f3ec29ef93f0fa20a43cb151
+E99 | Q2 decoded second event at 0 mA, +/- 5, outside primary bracket | REVIEW | manual only
+E99 | Q2 decoded second event at 8 mA, +/- 5, outside primary bracket | REVIEW | manual only
+E99 | D1 impossible reply clock despite valid CRC | REVIEW | manual only
+S3 intersection with exact samples in uncited nested scope JSON False
+S3 identical native CSV fields reordered and requoted False
+S3 partial A08 failure, I07 first pass, A07 PASS with empty phase 0 Sealed partial FAIL {'last_completed': 'A08', 'unperformed': ['A09']}
+{'automatic_release': False, 'source': 'operator input required', 'results': {}, 'status': 'FAIL', 'reason': 'cut', 'last_completed': 'A08', 'unperformed': ['A09']}

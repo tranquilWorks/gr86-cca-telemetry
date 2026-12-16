@@ -1,0 +1,49 @@
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E99 | 2 A07 opening replaced after finish | REJECT | stale phase
+E99 | 2 A07 new boot with prior GR1 | REJECT | MAC or boot mismatch
+E99 | 2 A07 high-bit token and matching GB1 | REVIEW | manual only
+E99 | 2 A07 unissued logger image blocked before first challenge
+Compiled worker, synthetic switch and UART captures
+SD enabled=0 t=200000
+SD enabled=1 t=839000
+SD enabled=0 t=849000
+SD enabled=1 t=1036000
+SD enabled=0 t=2510000
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,0,0,0,0
+200000,1001000,1036000,1061000,1061000,1076000,2069000
+E99 | 2 P3 SD response 4980 us measured | REVIEW | manual only
+E99 | 2 P3 SD response 4981 us measured | REJECT | pre-access opening
+E99 | 2 P3 SD response 20 us measured | REVIEW | manual only
+E99 | 2 P3 SD response 19 us measured | REJECT | pre-access opening
+E99 | 2 P3 SD slow retry failed, removal at 1449980 | REVIEW | manual only
+E99 | 2 P3 SD slow retry failed, removal at 1449981 | REJECT | early retry
+E99 | 2 P3 SD durable sync 5000000 us corrected | REVIEW | manual only
+E99 | 2 P3 SD durable sync 5000001 us corrected | REJECT | late recording
+E99 | 2 P3 BLE restored response 2395020 | REJECT | unsupported BLE
+E99 | 2 P3 BLE restored response 2395021 | REVIEW | manual only
+E99 | 2 P3 BLE slow ramp 4999980 us | REVIEW | manual only
+E99 | 2 P3 BLE slow ramp 4999981 us | REJECT | unsupported BLE
+E99 | 2 D1 grant use 12000 us | REVIEW | manual only
+E99 | 2 D1 grant use 12001 us | REJECT | dashboard service
+E99 | 2 D1 both logs claim 100 us | REJECT | frame duration
+E99 | 2 Q2 post-zero -2 mA at 70108 | REVIEW | manual only
+E99 | 2 Q2 post-zero -2 mA at 70107 | REJECT | probe zero timing
+E99 | 2 Q2 post-zero -2.000001 mA at 70108 | REJECT | probe zero uncertainty
+E99 | 2 S3 rejected I03 replay with new receipt and new assembly file
+E99 | 2 S3 failed I03 preserved, changed continuity plus new assembly reached manual review
+E99 | T1 2 separated changes +2200 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 separated changes +2201 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 separated changes -2199 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 separated changes -2200 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 split boot and restart 1790825 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 split boot and restart 1790826 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 remount accumulated +1950 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 remount accumulated +1951 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 remount accumulated -1949 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 remount accumulated -1950 | REJECT | all-pairs oracle | CLI 2

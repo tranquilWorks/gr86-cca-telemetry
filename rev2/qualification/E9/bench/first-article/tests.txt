@@ -4,6 +4,142 @@ PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design vers
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E99 | S3 A08 stop retained A07, no premature qualification or yield credit
+E99 | A07 partial stop rejected empty phase and damaged GR1, intact run remained FAIL
+E99 | Q2 isolated .1 +/- 5 mA at 80 mA bulk | REVIEW | manual only
+E99 | Q2 isolated -.1 +/- 5 mA at 80 mA bulk | REVIEW | manual only
+E99 | Q2 isolated 5 +/- 5 mA at 80 mA bulk | REVIEW | manual only
+E99 | Q2 isolated -5 +/- 5 mA at 80 mA bulk | REVIEW | manual only
+E99 | Q2 isolated 5.000001 +/- 5 mA at 80 mA bulk | REJECT | boot isolation
+E99 | Q2 isolated -5.000001 +/- 5 mA at 80 mA bulk | REJECT | boot isolation
+E99 | Q2 loaded 10.100001 +/- 5 mA versus off upper 5.1 | REVIEW | manual only
+E99 | Q2 loaded 10.1 +/- 5 mA versus off upper 5.1 | REJECT | overlaps
+E99 | Q2 loaded 10.099999 +/- 5 mA versus off upper 5.1 | REJECT | overlaps
+E99 | Q2 additional traffic 0 +/- 5 mA outside trigger bracket | REJECT | unresolved load
+E99 | Q2 additional traffic 8 +/- 5 mA outside trigger bracket | REJECT | overlaps
+E99 | Q2 additional traffic 10.1 +/- 5 mA outside trigger bracket | REJECT | overlaps
+E99 | Q2 additional traffic 10.100001 +/- 5 mA outside trigger bracket | REVIEW | manual only
+E99 | Q2 ramp switch evidence missing | REJECT | boot isolation
+E99 | Q2 ramp enabled | REJECT | boot isolation
+E99 | Q2 ramp activity | REJECT | boot isolation
+E99 | Q2 conflicting boot {'enabled': '1'} | REJECT | boot isolation
+E99 | Q2 conflicting boot {'traffic': 'write', 'bytes': 512} | REJECT | boot isolation
+E99 | Q2 conflicting boot {'enabled': ''} | REJECT | boot isolation
+E99 | Q2 probe drift | REJECT | probe zero
+E99 | Q2 probe zero uncertainty | REJECT | probe zero
+E99 | Q2 probe unbudgeted | REJECT | probe zero
+E99 | Q2 probe wrong clock | REJECT | probe zero
+E99 | Q2 probe clip | REJECT | probe zero
+E99 | Q2 probe missing offset | REJECT | probe zero
+E99 | Q2 probe late first zero | REJECT | probe zero
+E99 | Q2 traffic charge .5 mA at 4 mA total | REVIEW | manual only
+E99 | Q2 traffic charge .500001 mA at 4 mA total | REJECT | renewed charging
+E99 | Q2 no bracketed decoded activity | REJECT | unresolved load
+E99 | D1 compiled loaded sender, receiver, service and camera schedule | REVIEW | manual only
+E99 | D1 compiled 60 s 3564 frames 610 turns 1859 wire 1811 visible
+E99 | D1 compiled frame age 1 us short | REJECT | decoder age
+E99 | D1 59900 us resume, 60000 us batch end | REJECT | logger resume
+E99 | D1 zero age | REJECT | decoder age
+E99 | D1 recorded acceptance and exact transport age | REVIEW | manual only
+E99 | D1 duration too short | REJECT | frame duration
+E99 | D1 short count | REJECT | byte count
+E99 | D1 batch direction | REJECT | reply direction
+E99 | D1 reply direction | REJECT | reply direction
+E99 | D1 delimiter | REJECT | delimiter
+E99 | D1 skipped loop | REJECT | receiver service
+E99 | D1 insufficient elapsed | REJECT | receiver service
+E99 | D1 age off by 1 | REJECT | decoder age
+E99 | D1 poll duration | REJECT | frame duration
+E99 | D1 reply length | REJECT | frame duration
+E99 | D1 mismatched frame | REJECT | byte count
+E99 | D1 bad frame CRC | REJECT | wire CRC
+E99 | D1 bad grant | REJECT | poll order or grant
+E99 | D1 bad reply ID | REJECT | reply ID
+E99 | D1 broken subscription | REJECT | subscription
+E99 | D1 bad batch count | REJECT | batch length
+E99 | D1 wrong channel | REJECT | subscription
+E99 | D1 wrong quality | REJECT | transmitted pressure
+E99 | D1 different age with valid CRC | REJECT | transmitted acquisition
+E99 | D1 wrong batch sequence | REJECT | wire sequence
+E99 | D1 logger ACK timestamp during grant | REJECT | logger header inside grant
+E99 | D1 receiver copied between batches | REJECT | receiver frame
+E99 | D1 dashboard header us 18446744073709551615 | REJECT | dashboard reply clock
+E99 | D1 dashboard header us 4294967296000 | REJECT | dashboard reply clock
+E99 | D1 dashboard header us 1925000 | REJECT | dashboard reply clock
+E99 | D1 continuous dashboard millis wrap | REVIEW | manual only
+E99 | D1 valid longer service and poll wrap | REVIEW | manual only
+E99 | D1 early logger even with reply finished | REJECT | bus turnaround
+E99 | A07 live challenges, shutdown 2 then installed 3, CRLF | REVIEW | manual only
+E99 | A07 phase swap | REJECT | phase or setup
+E99 | A07 wrong image | REJECT | phase or setup
+E99 | A07 live reconnection | REJECT | phase or setup
+E99 | A07 stale nonce | REJECT | stale phase
+E99 | A07 stale echo | REJECT | phase challenge echo
+E99 | A07 other MAC | REJECT | phase challenge echo
+E99 | A07 reboot | REJECT | phase reboot
+E99 | A07 counter | REJECT | phase calibration drift
+E99 | A07 fitted SIG | REJECT | phase calibration drift
+E99 | A07 CRC | REJECT | phase calibration drift
+E99 | A07 station boot 1 | REJECT | station boot replay
+E99 | A07 station boot 2 | REJECT | station boot replay
+E99 | A07 pre-mount publications | REJECT | publication before mount
+E99 | A07 additional intervening measurement | REVIEW | manual only
+E99 | A07 changed calibration CRC between selected steps | REJECT | calibration mismatch
+E99 | A07 station GR1 | REJECT | boot mismatch
+E99 | A07 other MAC in GB1 | REJECT | MAC or boot mismatch
+E99 | A07 wrong source ID | REJECT | pressure source
+E99 | A07 remount | REJECT | recording start
+E99 | A07 relabelled family | REJECT | family seed
+E99 | A07 interrupted | REJECT | invalid pressure recording
+E99 | A07 missing tail group | REJECT | missing pressure publication
+E99 | A07 concatenated boot | REJECT | invalid pressure recording
+Compiled worker, synthetic switch and UART captures
+SD enabled=0 t=200000
+SD enabled=1 t=839000
+SD enabled=0 t=849000
+SD enabled=1 t=1036000
+SD enabled=0 t=2510000
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,0,0,0,0
+200000,1001000,1036000,1061000,1061000,1076000,2069000
+E99 | P3 SD enable 839, open 847, off 849, detect 1001, sync 2069 ms | REVIEW | manual only
+E99 | P3 SD opening erased | REJECT | pre-access opening
+E99 | P3 SD before enable | REJECT | early SD enable
+E99 | P3 SD at enable | REJECT | early SD enable
+E99 | P3 SD shutdown missing | REJECT | powered contact loss
+E99 | P3 SD worker delay too long | REJECT | powered contact loss
+E99 | P3 SD I/O after loss | REJECT | powered contact loss
+E99 | P3 SD write after loss | REJECT | early first write
+E99 | P3 SD opening at access | REJECT | powered contact loss
+E99 | P3 SD absent final bus activity | REJECT | missing edge
+E99 | P3 SD lost final sync | REJECT | missing edge
+E99 | P3 SD corrected discharge 149999 us | REJECT | early retry
+E99 | P3 SD corrected discharge 150000 us | REVIEW | manual only
+E99 | P3 SD corrected discharge 150001 us | REVIEW | manual only
+E99 | P3 SD late measured off governs discharge | REJECT | early retry
+E99 | P3 SD fabricated access during power bounce | REJECT | attempt access
+E99 | P3 SD third seated initialization | REJECT | second mount failure needs removal
+E99 | P3 SD media retry None at 1375020 | REJECT | missing media error
+E99 | P3 SD media retry ENOSPC at 1375020 | REJECT | unauthorized seated
+E99 | P3 SD media retry EIO at 1375020 | REJECT | unauthorized seated
+E99 | P3 SD media retry EAGAIN at 1375019 | REJECT | early retry
+E99 | P3 SD media retry ETIMEDOUT at 1375020 | REVIEW | manual only
+E99 | P3 SD media retry EAGAIN at 1375021 | REVIEW | manual only
+E99 | P3 BLE before sync | REVIEW | manual only
+E99 | P3 BLE after sync with power held | REVIEW | manual only
+E99 | P3 BLE last covered microsecond | REVIEW | manual only
+E99 | P3 BLE capture edge ambiguous | REJECT | powered BLE
+E99 | P3 BLE A in B | REJECT | powered BLE
+E99 | P3 BLE next reset before | REJECT | powered BLE
+E99 | P3 BLE next reset after | REJECT | powered BLE
+E99 | P3 BLE overlapping own reset | REJECT | unsupported BLE
+E99 | P3 BLE own reset cleared | REVIEW | manual only
+E99 | P3 BLE post-sync exactly 5 seconds | REVIEW | manual only
+E99 | P3 BLE loss of ignition | REJECT | F1 threshold
+E99 | P3 BLE loss of sense | REJECT | early pulse
+E99 | P3 BLE loss of reset_n | REJECT | early pulse
+E99 | P3 BLE loss of gate | REJECT | early pulse
+E99 | P3 BLE loss of input_good | REJECT | early pulse
 PROBE | C2 both rails scaled 1 percent | BLOCKED | ADC channels disagree with board terminals
 PROBE | C2 intervening revision | BLOCKED | changed pressure revision
 PROBE | P3 UART detect 2 ms before closure | BLOCKED | worker contact history
@@ -35,6 +171,7 @@ PASS displaced and one-sided SD pulses blocked, full event brackets and between-
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+E99 | A07 routine phase and lot CLI accepted boot 102 after shutdown on 101, independent review only
 PROBE | V2 storage | BLOCKED | BLOCKED storage readback
 PROBE | V2 startup | BLOCKED | BLOCKED startup or automatic sync
 REJECT routine [] reused lot serial
@@ -42,6 +179,11 @@ REJECT routine [] reused lot MAC
 REJECT routine [] reused lot MAC
 REJECT routine [] reused lot boot
 REJECT routine [] reused lot nonce
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] phase challenge echo or MAC
+E99 | A07 routine boot 102 verified, old station boot on all three functions and stale echo rejected
 REJECT routine ['files'] reused lot power trace
 REJECT routine ['files'] unit calibration
 REJECT routine ['files'] changed instrument set or certificate
@@ -63,9 +205,15 @@ REJECT routine ['serial'] serial or MAC
 REJECT routine [] damaged post
 REJECT routine [] signature verification failed
 PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
+E99 | S3 uncited JSON and nested instrument exports resubmitted as CSV rejected
+E99 | S3 uncited UTF-16 scope changed order, delimiter, precision and encoding rejected
+E99 | A07 matching phase transcripts with duplicate installed boot across retests rejected
+E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
+E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 8944eab128735fbf8d5d2303f7abc6a499a76acc25435b0b59f87bb2a4503ce6 7f6a73a8f637e40cb805c98843a38f77af7939d34670677deb938d1ac5d9a130
+Full parent and child SHA256 17da754af2706e619f20324fd4e9289b75d498d952682cb409db903d2e0ac99f 9658fd7481232e677c328d15f197299e2cc5f2fcc4fde6c18d8701b9584ccee2
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
+E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent

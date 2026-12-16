@@ -145,7 +145,12 @@ def clocks(baseline=False):
                 doc=dict(identity=idx[i]['identity'],header=dict(board_profile=7,chain_seed=9),
                     boot_min=4001,boot_max=4001,first_verified=pt,last_verified=pt,
                     segments=[dict(sha256=key,valid_bytes=1,size=1)])
-                (root/key/'manifest.json').write_text(json.dumps(doc))
+                if not baseline:
+                    doc.update(decoder='E9.9',clock_points=[dict(pt,count=1)],clock_bound_us=100)
+                path=root/key/'manifest.json'
+                path.write_text(json.dumps(doc))
+                if not baseline:idx[i]['manifest_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+            (root/'index.json').write_text(json.dumps(idx))
             try:gaps=coverage(root,plan)
             except ValueError as err:
                 assert span<7300 and not list(root.glob('coverage.*'))

@@ -1,10 +1,21 @@
 """User-attested ordering of separate recording families, with no clock extrapolation."""
 import json
 from html import escape
-from fractions import Fraction
+from clock_path import advance
+import hashlib
+
+def read_report(path, entry):
+    data=path.read_bytes()
+    if hashlib.sha256(data).hexdigest()!=entry.get('manifest_sha256'):
+        raise ValueError('changed session manifest')
+    report=json.loads(data)
+    if report.get('decoder')!='E9.9' or not isinstance(report.get('clock_points'),list):
+        raise ValueError('missing E9.9 clock evidence')
+    return report
+
 
 def coverage(root,manifest):
-    for name in ('review-only.json','review-only.svg'):
+    for name in ('review-only.json','review-only.svg','join-rejected.json'):
         (root/name).unlink(missing_ok=True)
     try:return join(root,manifest)
     except ValueError as exc:
@@ -21,7 +32,7 @@ def damaged_view(root,manifest):
     for item in manifest['sessions']:
         name=item['folder']
         if name not in available or item['trip']!=manifest['trip']:raise ValueError('unrelated session')
-        report=json.loads((root/name/'manifest.json').read_text())
+        report=read_report(root/name/'manifest.json',available[name])
         ident=report['identity']
         hashes=[s['sha256'] for s in report['segments']]
         if (ident!=available[name]['identity'] or ident['unit']!=manifest['unit'] or
@@ -66,26 +77,11 @@ def join(root,manifest):
     # Propagate the feasible UTC window. A middle observation cannot be
     # simultaneously late for one join and early for the next.
     feasible=None
-    def advance(point,dt,cross):
-        nonlocal feasible
-        utc,error=point['utc_us'],point['uncertainty_us']
-        lower,upper=utc-error,utc+error
-        if feasible is not None:
-            if cross:
-                lower=max(lower,feasible[0]+Fraction(4000*dt,4001))
-            else:
-                # Same acceptance convention as the local PPS clock screen.
-                lower=max(lower,feasible[0]+Fraction(3999*dt,4000))
-                upper=min(upper,feasible[1]+Fraction(4001*dt,4000))
-        if lower>upper:
-            raise ValueError('incompatible observed elapsed ranges across boots' if cross
-                             else 'incompatible clock intervals within boot')
-        feasible=lower,upper
     for item in manifest['sessions']:
         name=item['folder']
         if item['trip']!=trip or name not in available:
             raise ValueError('unrelated trip or unknown family')
-        report=json.loads((root/name/'manifest.json').read_text())
+        report=read_report(root/name/'manifest.json',available[name])
         identity=report.get('identity',{})
         if (len(report.get('verified_blocks',{}))>1 or available[name].get('review') or available[name].get('identity')!=identity or
             report.get('review') or report.get('gaps') or report.get('fix_conflicts') or
@@ -128,15 +124,39 @@ def join(root,manifest):
         # the last observation on that boot. Include unanchored boots once.
         if start and not lo<=start['boot_us']<=end['boot_us']<=hi:
             raise ValueError('anchor outside boot bounds')
+        # A lone plausible PPS constrains chronology but cannot be used
+        # for interpolation or to manufacture a measured gap endpoint.
+        points=report['clock_points']
+        if start:
+            stamps={(p['boot_us'],p['utc_us'],p['uncertainty_us']) for p in points}
+            if any((x['boot_us'],x['utc_us'],x['uncertainty_us']) not in stamps for x in (start,end)):
+                raise ValueError('unsupported verified endpoints')
+        origin=high if key==last_boot else 0
+        for point in points:
+            stamp=point['boot_us']
+            bound=report['clock_bound_us']
+            if (type(stamp) is not int or not lo<=stamp<=hi or stamp<origin
+                    or type(bound) is not int or bound<=0 or point['uncertainty_us']!=bound+250):
+                raise ValueError('invalid retained PPS')
+            cross=anchor is not None and key!=anchor_boot
+            if anchor:
+                observed+=stamp-origin
+                if not cross:
+                    seconds=(point['count']-anchor['count'])&0xffffffff
+                    if stamp<=anchor['boot_us'] or not seconds or (
+                            point['utc_us']-anchor['utc_us']!=seconds*1000000):
+                        raise ValueError('inconsistent PPS across same boot')
+            feasible=advance(feasible,point,observed,cross_boot=cross)
+            if feasible is None:
+                raise ValueError('incompatible observed elapsed ranges across boots' if cross
+                                 else 'incompatible clock intervals within boot')
+            anchor,anchor_boot=point,key
+            origin=stamp
+            observed=0
         if anchor:
-            origin=high if key==last_boot else 0
-            observed+=(start['boot_us'] if start else hi)-origin
+            observed+=hi-origin
         if end:
-            advance(start,observed,key!=anchor_boot)
-            advance(end,end['boot_us']-start['boot_us'],False)
-            anchor,anchor_boot=end,key
             watermark=end['utc_us']
-            observed=hi-end['boot_us']
         high,last_boot=hi,key
         if previous:
             prior,left=previous

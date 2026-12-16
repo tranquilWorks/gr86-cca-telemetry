@@ -1,4 +1,7 @@
 {
+  "display_epoch_us": null,
+  "bus_edge_error_us": null,
+  "installed_boot": "",
   "calibration_sha256": "",
   "parent_run": null,
   "parent_sha256": null,
@@ -16,6 +19,7 @@
     null
   ],
   "channels": {
+    "analyzer": "",
     "power_peaks": "",
     "branch_currents": "",
     "loom": "",
@@ -38,7 +42,7 @@
   "calibration_crc": "",
   "media": "",
   "environment": "",
-  "decoder": "E9.8",
+  "decoder": "E9.9",
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
@@ -106,6 +110,58 @@
     "ratio_error": null
   },
   "artifacts": {
+    "probe_zero": {
+      "file": "",
+      "sha256": ""
+    },
+    "analyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "lot_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "receiving": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "continuity": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "rails": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "qualification": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "interface_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "can_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "interruption_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "phase": {
+      "file": "",
+      "sha256": ""
+    },
     "ble_events": {
       "file": "",
       "sha256": ""
@@ -148,7 +204,8 @@
     },
     "station": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "power_cycle": {
       "file": "",
@@ -156,11 +213,13 @@
     },
     "first": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "retained": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "cold_recovery": {
       "file": "",
@@ -216,7 +275,8 @@
     },
     "presentation": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "branch_currents": {
       "file": "",
@@ -224,7 +284,8 @@
     },
     "reset_and_bulk": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "restart_timeline": {
       "file": "",
@@ -236,7 +297,8 @@
     },
     "loom": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     },
     "pressure_plan": {
       "file": "",
@@ -268,7 +330,8 @@
     },
     "reviewer": {
       "file": "",
-      "sha256": ""
+      "sha256": "",
+      "acquisition_id": ""
     }
   }
 }

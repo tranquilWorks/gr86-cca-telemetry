@@ -1,0 +1,38 @@
+Scoped Git export from verified E9.8 sources at f450351f9fab14d51c7ec9999a22f79312f80184
+Verified E9.8 at 3ce1006a55c7fdc565f1c7137ac96fdf99bb9e4b
+REPRODUCED installed_boot (exit 0)
+  station after_boot 0000000000000002 DUT off True
+  installed boot 0000000000000003 same CAL SHOW bytes
+  GB1 0000000000000002 accepted 8
+  GB1 0000000000000003 rejected pressure source, board, MAC or boot mismatch
+REPRODUCED worker98 (exit 0)
+  SD enabled=0 t=200000
+  SD enabled=1 t=839000
+  SD enabled=0 t=849000
+  SD enabled=1 t=1036000
+  SD enabled=0 t=2510000
+  worker,detect,enable,access,mount,write,sync
+  200000,804000,839000,0,0,0,0
+  200000,1001000,1036000,1061000,1061000,1076000,2069000
+REPRODUCED bench98 (exit 0)
+  Q2 isolated boot 0.1 +/- 5 mA -> REJECT write overlap | desired MANUAL REVIEW REQUIRED
+  P3 BLE A in cycle B -> MANUAL REVIEW REQUIRED  | desired REJECT
+  D1 impossible 100 us batch -> MANUAL REVIEW REQUIRED  | desired REJECT
+  D1 impossible zero transport age -> MANUAL REVIEW REQUIRED  | desired REJECT
+  P3 actual pre-access contact opening -> REJECT early pulse or contact loss | desired MANUAL REVIEW REQUIRED
+  P3 same early abort, contact never opens -> MANUAL REVIEW REQUIRED  | desired REJECT
+REPRODUCED retest98 (exit 0)
+  A01 prior evidence scope_power
+  A01 retest scope_power reset_and_bulk unchanged files 40
+  A01 expected REJECT, observed MANUAL REVIEW REQUIRED
+REPRODUCED pps_chain (exit 1)
+  PASS +0 us  drift=0 us  limit=1950.0000 us  expect_review=False  actual_review=False  CLI=0
+  PASS +975 us  drift=1950 us  limit=1950.4875 us  expect_review=False  actual_review=False  CLI=0
+  FAIL +976 us  drift=1952 us  limit=1950.4880 us  expect_review=True  actual_review=False  CLI=0
+  FAIL +1125 us  drift=2250 us  limit=1950.5625 us  expect_review=True  actual_review=False  CLI=0
+  PASS +1201 us  drift=2402 us  limit=1950.6005 us  expect_review=True  actual_review=True  CLI=2
+  PASS -974 us  drift=1948 us  limit=1949.5130 us  expect_review=False  actual_review=False  CLI=0
+  FAIL -975 us  drift=1950 us  limit=1949.5125 us  expect_review=True  actual_review=False  CLI=0
+  FAIL -1125 us  drift=2250 us  limit=1949.4375 us  expect_review=True  actual_review=False  CLI=0
+  PASS -1201 us  drift=2402 us  limit=1949.3995 us  expect_review=True  actual_review=True  CLI=2
+All seven baseline findings reproduced. Candidate fixes and physical qualification remain separate.

@@ -3,7 +3,7 @@ from test_replay import Writer,run,record,P
 from trip import coverage
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json,subprocess,sys
+import json,subprocess,sys,hashlib
 evidence=Path(__file__).resolve().parents[1]/'checks/631'
 cases=[]
 for boot_seconds,first in [(4,2),(8,2),(9,2),(10,2),(12,2),(35,2),(35,27)]:
@@ -87,24 +87,28 @@ with TemporaryDirectory() as d:
         plan['sessions'].append(dict(folder=name,boot=boot,sha256=[name],trip='trip'))
         (root/name).mkdir()
         path=root/name/'manifest.json'
-        path.write_text(json.dumps(item))
-    (root/'index.json').write_text(json.dumps(idx))
+        def save():
+            item.update(decoder='E9.9',clock_points=[dict(pt,count=1)] if pt else [],clock_bound_us=100)
+            path.write_text(json.dumps(item))
+            idx[-1]['manifest_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+            (root/'index.json').write_text(json.dumps(idx))
+        save()
     for span in (4000,4001,4002):
         item['boot_max']=item['first_verified']['boot_us']=span-3000
-        path.write_text(json.dumps(item))
+        save()
         try:assert all(x['duration_us'] is None for x in coverage(root,plan)) and span<=4001
         except ValueError as exc:assert span==4002 and 'incompatible' in str(exc)
     # Unknown clock origin cannot turn an otherwise possible gap into a
     # certified duration, even when the attestation lists a valid boot.
     item['boot_max']=item['first_verified']['boot_us']=1001
     header=item.pop('header')
-    path.write_text(json.dumps(item))
+    save()
     try:coverage(root,plan)
     except ValueError as exc:assert 'clock origin' in str(exc)
     else:raise AssertionError('accepted unknown clock')
     item['header']=header
     ident['boot']=plan['sessions'][-1]['boot']='A'
-    path.write_text(json.dumps(item))
+    save()
     (root/'index.json').write_text(json.dumps(idx))
     try:coverage(root,plan)
     except ValueError as exc:assert 'reused boot' in str(exc)

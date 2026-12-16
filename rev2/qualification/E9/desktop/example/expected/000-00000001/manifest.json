@@ -1,5 +1,215 @@
 {
-  "decoder": "E9.8",
+  "decoder": "E9.9",
+  "clock_points": [
+    {
+      "block": 0,
+      "boot_us": 1000000,
+      "utc_us": 1797292790000000,
+      "count": 4294967288,
+      "epoch": 0,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 2000000,
+      "utc_us": 1797292791000000,
+      "count": 4294967289,
+      "epoch": 1,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 3000000,
+      "utc_us": 1797292792000000,
+      "count": 4294967290,
+      "epoch": 2,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 4000000,
+      "utc_us": 1797292793000000,
+      "count": 4294967291,
+      "epoch": 3,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 5000000,
+      "utc_us": 1797292794000000,
+      "count": 4294967292,
+      "epoch": 4,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 6000000,
+      "utc_us": 1797292795000000,
+      "count": 4294967293,
+      "epoch": 5,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 7000000,
+      "utc_us": 1797292796000000,
+      "count": 4294967294,
+      "epoch": 6,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 8000000,
+      "utc_us": 1797292797000000,
+      "count": 4294967295,
+      "epoch": 7,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 9000000,
+      "utc_us": 1797292798000000,
+      "count": 0,
+      "epoch": 8,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 10000000,
+      "utc_us": 1797292799000000,
+      "count": 1,
+      "epoch": 9,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 11000000,
+      "utc_us": 1797292800000000,
+      "count": 2,
+      "epoch": 10,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 12000000,
+      "utc_us": 1797292801000000,
+      "count": 3,
+      "epoch": 11,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 13000000,
+      "utc_us": 1797292802000000,
+      "count": 4,
+      "epoch": 12,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 14000000,
+      "utc_us": 1797292803000000,
+      "count": 5,
+      "epoch": 13,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 15000000,
+      "utc_us": 1797292804000000,
+      "count": 6,
+      "epoch": 14,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 16000000,
+      "utc_us": 1797292805000000,
+      "count": 7,
+      "epoch": 15,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 17000000,
+      "utc_us": 1797292806000000,
+      "count": 8,
+      "epoch": 16,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 18000000,
+      "utc_us": 1797292807000000,
+      "count": 9,
+      "epoch": 17,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 19000000,
+      "utc_us": 1797292808000000,
+      "count": 10,
+      "epoch": 18,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 20000000,
+      "utc_us": 1797292809000000,
+      "count": 11,
+      "epoch": 19,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 21000000,
+      "utc_us": 1797292810000000,
+      "count": 12,
+      "epoch": 20,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 22000000,
+      "utc_us": 1797292811000000,
+      "count": 13,
+      "epoch": 21,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 23000000,
+      "utc_us": 1797292812000000,
+      "count": 14,
+      "epoch": 22,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 24000000,
+      "utc_us": 1797292813000000,
+      "count": 15,
+      "epoch": 23,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 25000000,
+      "utc_us": 1797292814000000,
+      "count": 16,
+      "epoch": 24,
+      "uncertainty_us": 350
+    },
+    {
+      "block": 0,
+      "boot_us": 26000000,
+      "utc_us": 1797292815000000,
+      "count": 17,
+      "epoch": 25,
+      "uncertainty_us": 350
+    }
+  ],
   "segments": [
     {
       "name": "00000001.GR1",

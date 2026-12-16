@@ -3,12 +3,13 @@ import datetime,json,sys,hashlib,re
 from pathlib import Path
 from inspect_run import loads,inspect,check,digest,D,population,root
 from calibrate import audit
+from phase import verify as verify_phase, STAGES, tokens
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from signature import verify
 
 fields="lot board_sha owner_refs stack stencil parts date_codes logger_sha display_sha decoder enclosure harness media fixture instruments method load calibration_due".split()
 steps={'I02','I03','I04','I05','I07'}
-artifacts=steps|{'instruments','station','pre','post','power_cycle','startup','storage','display'}
+artifacts=steps|{'phase','instruments','station','pre','post','power_cycle','startup','storage','display'}
 
 def instrument_set(paths):
     return (loads(paths['instruments'].read_bytes()),
@@ -60,17 +61,27 @@ def review(first,approval,folder,key):
     # existing record is allowed. A second serial must have its own captures.
     seen={kind:set() for kind in ('serial','MAC','boot','nonce','UART','power trace')}
     inventory=[]
-    def register(meta,station,trace,sha):
+    def register(meta,station,trace,sha,proof,boot):
         values={'serial':{meta['serial'].casefold()},'MAC':{meta['unit']},
-                'boot':{station['before_boot'],station['after_boot']},
-                'nonce':{s for s,_ in station['commands'] if s.startswith('CAL BOOT ')},
+                'boot':{station['before_boot'],station['after_boot'],boot},
+                'nonce':{s for s,_ in station['commands'] if s.startswith('CAL BOOT ')} |
+                        {proof[stage]['command'] for stage in STAGES},
                 'UART':{station['pre_sha256'],station['readback_sha256']},
                 'power trace':{digest(trace)}}
         for k,items in values.items():
             check(seen[k].isdisjoint(items),'reused lot '+k)
             seen[k].update(items)
         inventory.append((meta['serial'],meta['unit'],sha))
-    register(ref,loads(paths['station'].read_bytes()),paths['power_cycle'],grant['run_sha256'])
+    register(ref,loads(paths['station'].read_bytes()),paths['power_cycle'],grant['run_sha256'],
+             loads(paths['phase'].read_bytes()),ref['installed_boot'])
+    # inspect(first) already checked the complete chain and file hashes.
+    parent=ref
+    while parent['parent_run'] is not None:
+        old=first.parent/parent['parent_run']
+        parent=loads((old/'run.json').read_bytes())
+        boots,commands=tokens(parent,{k:old/v['file'] for k,v in parent['artifacts'].items()})
+        seen['boot'].update(boots)
+        seen['nonce'].update(commands)
     check(not folder.parent.is_symlink(),'linked lot directory')
     result=None
     approval_sha=digest(approval)
@@ -78,7 +89,8 @@ def review(first,approval,folder,key):
         check(not member.is_symlink(),'linked lot entry')
         if not member.is_dir():continue
         item,record,station=_review_unit(member,ref,grant,approval_sha,controlled)
-        register(record,station,member/'power_cycle',item['unit_sha256'])
+        register(record,station,member/'power_cycle',item['unit_sha256'],
+                 loads((member/'phase').read_bytes()),item['functional_boot'])
         if member==folder:result=item
     check(result is not None,'unknown lot member')
     result['registered_count']=len(inventory)
@@ -121,10 +133,13 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
     check(actual==controlled,'changed instrument set or certificate')
     calibration(day,cfg,actual)
     audit(station,day)
+    boot=verify_phase({k:folder/k for k in ('station','phase')},
+                      dict(record,run_id=record['serial'],media=cfg['media'],harness=cfg['harness'],
+                           logger_sha=cfg['logger_sha']),'functional')
     for k in ('startup','storage','display'):
         r=loads((folder/k).read_bytes())
         check(r['serial']==record['serial'] and r['unit']==record['unit'] and r['lot']==cfg['lot'] and r['media']==cfg['media']
-              and r['boot']==station['after_boot'],'functional trace identity')
+              and r['boot']==boot,'functional trace identity')
         if k=='startup':
             check(0<D(r['edge_error_us']) and 2*D(r['edge_error_us'])<D(r['sync_us'])-D(r['good_us'])<=5000000-2*D(r['edge_error_us'])
                   and r['automatic'] is True,'startup or automatic sync')
@@ -137,7 +152,7 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
                   0<D(r['max_age_upper_ms'])<=250,'installed display')
     check(D(record['operator_minutes'])>0 and 0<=D(record['owner_minutes'])<=D(record['operator_minutes']) and
           type(record['rework_minutes']) in (int,float) and record['rework_minutes']==0 and record['first_pass'] is True,'unit labor or yield')
-    result=dict(status='INDEPENDENT UNIT REVIEW REQUIRED',automatic_release=False,serial=folder.name,
+    result=dict(status='INDEPENDENT UNIT REVIEW REQUIRED',automatic_release=False,serial=folder.name,functional_boot=boot,
                 unit_sha256=digest(path),qualification_sha256=approval_sha,operator_minutes=record['operator_minutes'])
     return result,record,station
 

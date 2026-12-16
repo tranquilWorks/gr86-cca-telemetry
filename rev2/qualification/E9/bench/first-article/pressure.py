@@ -1,5 +1,7 @@
 """Join selected A07 measurements to the actual CRC-chained logger stream."""
 import json
+import struct
+import zlib
 from pathlib import Path
 import sys
 
@@ -16,6 +18,7 @@ class Observations:
         self.groups = {}
         self.snapshot = None
         self.revision = None
+        self.last_oil = None
 
     def observe(self, row):
         if row['kind'] == 'oil_calibration':
@@ -25,6 +28,11 @@ class Observations:
         elif row['kind'] == 'oil':
             # The acquisition plan selects only steady steps. A calibration
             # change between them invalidates the entire uninterrupted run.
+            if not row['calibration_snapshot'] or self.snapshot['mono_us']>row['mono_us']:
+                raise ValueError('pressure calibration mismatch on publication')
+            if self.last_oil is not None and row['mono_us']<=self.last_oil:
+                raise ValueError('pressure publication order')
+            self.last_oil=row['mono_us']
             if 'inputs' in row:
                 rev=row['inputs']['calibration_revision']
                 if not rev or self.revision not in (None,rev):
@@ -38,21 +46,29 @@ class Observations:
             self.groups[stamp] = (self.snapshot, row)
 
 
-def read_pressure(path, times, station):
+def read_pressure(path, times, station, installed_boot):
     """One uninterrupted A07 recording. A loss or a remount needs a fresh capture."""
     selected = Observations(times)
     state = gr.FamilyState()
     with path.open('rb') as f:
+        header, binding = gr.decode(f.read(gr.SIZE)), gr.decode(f.read(gr.SIZE))
+        if (header.get('chain_seed') is None or binding.get('start') != 'initial'
+                or header['chain_seed'] != zlib.crc32(struct.pack('<IQ', int(binding['family'],16), header['mono_us']))):
+            raise ValueError('pressure recording start or family seed')
+        f.seek(0)
         status = gr.read(f, None, None, timing=selected, family=state)
     if status or selected.sequence_gaps or state.verified_bytes != path.stat().st_size:
         raise ValueError('invalid pressure recording or sequence gap')
     source = json.loads((firmware/'SOURCE_MANIFEST.json').read_text())['input_sha256'][:16]
     # ESP.getEfuseMac() places the first printed octet in the low byte.
     device = int.from_bytes(bytes.fromhex(station['unit'].replace(':', '')), 'little')
-    if (state.identity is None or state.identity[:3] != (7, 2, source)
+    if (installed_boot in (station['before_boot'], station['after_boot'])
+            or state.identity is None or state.identity[:3] != (7, 2, source)
             or state.binding is None or state.binding[:2] !=
-            (f'{device:016x}', station['after_boot'].lower())):
+            (f'{device:016x}', installed_boot.lower())):
         raise ValueError('pressure source, board, MAC or boot mismatch')
+    if any(t<header['mono_us'] for t in times):
+        raise ValueError('pressure publication before mount')
     if set(selected.groups) != times:
         raise ValueError('missing pressure publication')
     revision = None

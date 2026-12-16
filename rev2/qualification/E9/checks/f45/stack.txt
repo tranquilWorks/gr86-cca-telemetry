@@ -1,0 +1,53 @@
+E8 False 384 4.923955 5.087649 0
+E8 True 384 4.919802 5.085391 0
+E9 False 384 4.923955 5.087649 0
+E9 True 384 4.919802 5.085391 0
+PASS fields CSV
+PASS rails CSV
+PASS parallel CSV
+PASS modes CSV
+PASS steps CSV
+PASS sensor CSV
+PASS heat CSV
+PASS gaps CSV
+PASS runs CSV
+PASS usb-pour CSV
+['E9', 'L6'] 1.2 90.73053494
+['E9', 'L4'] 0.574 88.42429226
+['E9', 'L4'] 0.769 88.6567437
+['E9', 'L4'] 1.2 88.82129506
+['E9', 'L1-launch'] 1.2 89.3039014
+['7628B', 'L6'] 1.2 90.73053494
+['7628B', 'L4'] 0.624 88.57978936
+['7628B', 'L4'] 0.804 88.73658458
+['7628B', 'L4'] 1.2 88.87496462
+['7628B', 'L1-launch'] 1.2 89.3039014
+PASS 68 stack stress comparisons and 25 independent load paths
+recording 0.6769 0.6849 116.1732 0.5489 0.8689 8.2241 4.7319 3.0736 screen only
+start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6758 3.0286 thermal
+all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6119 2.9793 current thermal main_fuse endpoints
+settled 0.9029 0.9109 132.9671 0.7414 1.7414 8.3595 4.6795 3.0315 thermal
+settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6772 3.0315 thermal
+write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6736 3.0286 thermal
+charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6689 3.0229 thermal
+charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6654 3.0229 thermal main_fuse
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+recording 0.6769 0.6849 116.1732 0.5489 0.8689 8.2241 4.73 3.0642 screen only
+start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6732 3.0147 thermal
+all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6085 2.9607 current thermal main_fuse endpoints
+settled 0.9029 0.9109 132.9671 0.7414 1.7414 8.3595 4.6769 3.018 thermal
+settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6746 3.018 thermal
+write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6709 3.0147 thermal
+charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6662 3.0085 thermal
+charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6626 3.0085 thermal main_fuse
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+Remaining manifest checks
+PASS manifest after stack and signal checks

@@ -63,9 +63,9 @@ print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 prob
 targets=rows('checks/82e/targets.csv')
 assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 for r in targets)
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
-print('PASS E9.8 fixture targets, RFQ, board, logger and display identity')
+print('PASS historical F96 fixture targets, RFQ, board, logger and display identity')
 
-assert template['decoder']=='E9.8'
+assert template['decoder']=='E9.9'
 assert {'receiver','bus_turns','ble_events'}<=template['channels'].keys()<=template['artifacts'].keys()
 approved=rows('checks/07b/targets.csv')
 assert len(approved)==4 and all(r['scenario']=='F98' for r in approved)
@@ -108,7 +108,7 @@ assert len(rejoin)==21 and all(r['result']=='recovery' and r['lost']==r['rejecte
 stall,reset=rows('checks/631/display_controls.csv')
 assert stall['result']=='reject' and stall['invalid']==stall['rejected']=='754'
 assert reset['lost']==reset['rejected']=='32' and reset['result']=='recovery'
-print('PASS station v4, E9.8 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
+print('PASS station v4, E9.9 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
 
 cases=obj('checks/631/chronology.json')
 assert len(cases)==7 and sum(c['decision']=='retain' for c in cases)==2
@@ -151,3 +151,35 @@ def challenges(name,status):
     return labels
 assert challenges('before','ADMITTED')==challenges('after','BLOCKED')
 print('PASS E9.8 controls, 18 paired negative cases, ten review areas and open external gates')
+
+# Test the current procedure against the same accepted document and
+# schema the operator receives. The historical records stay pinned.
+import sys
+sys.path[:0]=[str(home/'bench'),str(home/'bench/first-article')]
+from acquisitions import SOURCES,TOPICS
+forms=rows('bench/first-article/record.csv')
+assert set(SOURCES)=={r['test_id'] for r in forms if r['test_id']!='A09'}
+assert all(not r[k] for k in ('acquisition_id','captured_utc','recorder','installed_boot') for r in forms)
+assert template['installed_boot']=='' and template['bus_edge_error_us'] is template['display_epoch_us'] is None
+assert {'phase','analyzer','probe_zero','sd_activity'}<=template['artifacts'].keys()
+assert {k for k,v in template['artifacts'].items() if 'acquisition_id' in v}=={v[0] for v in SOURCES.values()}
+guide=(home/'bench/first-article/CAPTURES.md').read_text()
+for key,keys in SOURCES.items():
+    assert set(keys)<=template['artifacts'].keys()
+    topics='`'+TOPICS[key]+'`' if key in TOPICS else '—'
+    assert '| '+key+' | `'+' '.join(keys)+'` | '+topics+' |' in guide
+for key in ('probe_zero','sd_activity','power_peaks'):
+    headings=','.join(rows('checks/f45/synthetic-'+key+'.csv')[0])
+    assert '| '+key+' | '+headings+' |' in guide
+for entry in obj('desktop/example/expected/index.json'):
+    assert entry['manifest_sha256']==sha('desktop/example/expected/'+entry['folder']+'/manifest.json')
+    assert isinstance(obj('desktop/example/expected/'+entry['folder']+'/manifest.json')['clock_points'],list)
+print('PASS E9.9 blank inputs, 15 step receipts, observation keys and desktop manifest pins')
+
+current=rows('checks/f45/ACTIONS.csv')
+assert [r['id'] for r in current]==list(map(str,range(1,13)))
+assert [r['prior'] for r in current[:7]]==['A07','P3 SD','P3 BLE','T1','S3','D1','Q2']
+for item in current:
+    assert item['local_result']=='PASS' and item['external_result']=='OPEN'
+    assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
+print('PASS E9.9 seven host issues and five follow-up areas, external evidence pending')

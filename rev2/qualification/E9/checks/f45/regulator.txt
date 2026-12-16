@@ -1,0 +1,11 @@
+PASS sh tools/power.sh produced identical output to checks/regulator.csv.gz
+e8241713cd5edbfd6b5116b0be9926eae21a4694850558f7cbfc9e341517ad4e  fullE9.csv
+13665 fullE9.csv
+PASS bash bench/procurement/alternate.sh produced identical output to bench/procurement/wide.csv.gz
+9f816d53be5f5d3f0166ceb93b7e2752e273d4bd520ba49f396c50be1b351f17  fullEnvelope.csv
+13665 fullEnvelope.csv
+Refinement conditional_write 15 min V 4.9216807241 max V 5.08619051648 min slack ns 0.692195137717 passed 15
+Refinement issued 15 min V 4.918356001 max V 5.08962474582 min slack ns 0.00789098704578 passed 15
+Refinement recording 15 min V 4.93159315278 max V 5.07447306292 min slack ns 2.09841234463 passed 15
+Refinement start_write 15 min V 4.92162473697 max V 5.08484125784 min slack ns 0.692180957369 passed 15
+PASS 60 refinement rows byte identical

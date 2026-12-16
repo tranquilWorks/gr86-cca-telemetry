@@ -1,0 +1,87 @@
++ <KiCad9> version
+9.0.9
++ kicad-cli version
+10.0.6
++ bash tools/native.sh
+C407 1 (41.55, -5.36) /GPS/GPS_STORE
+C407 2 (36.55, -5.36) GND
+C406 1 (46.7, 6.775) /GPS/VBACKUP
+C406 2 (46.7, 5.225) GND
+R412 1 (45.85, -3.4) /GPS/GPS_STORE
+R412 2 (47.5, -3.4) /GPS/VBACKUP
+Found 0 violations
+Saved ERC Report to <scratch>/reports/erc
+Found 1 violations
+Saved ERC Report to <scratch>/reports/all.json
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to <scratch>/reports/drc
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to <scratch>/reports/drc10
+Native CAD, change manifest and normalized electrical export match
++ sh tools/cam.sh <scratch>/cam
+12:48:43: Debug: Adding duplicate image handler for 'PNG file'
+12:48:43: Debug: Adding duplicate image handler for 'JPEG file'
+12:48:43: Debug: Adding duplicate image handler for 'TIFF file'
+12:48:43: Debug: Adding duplicate image handler for 'GIF file'
+12:48:43: Debug: Adding duplicate image handler for 'PNM file'
+12:48:43: Debug: Adding duplicate image handler for 'PCX file'
+12:48:43: Debug: Adding duplicate image handler for 'IFF file'
+12:48:43: Debug: Adding duplicate image handler for 'Windows icon file'
+12:48:43: Debug: Adding duplicate image handler for 'Windows cursor file'
+12:48:43: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+12:48:43: Debug: Adding duplicate image handler for 'TGA file'
+12:48:43: Debug: Adding duplicate image handler for 'XPM file'
+12:48:43: Debug: Adding duplicate image handler for 'WebP file'
+12:48:44: Debug: Adding duplicate image handler for 'PNG file'
+12:48:44: Debug: Adding duplicate image handler for 'JPEG file'
+12:48:44: Debug: Adding duplicate image handler for 'TIFF file'
+12:48:44: Debug: Adding duplicate image handler for 'GIF file'
+12:48:44: Debug: Adding duplicate image handler for 'PNM file'
+12:48:44: Debug: Adding duplicate image handler for 'PCX file'
+12:48:44: Debug: Adding duplicate image handler for 'IFF file'
+12:48:44: Debug: Adding duplicate image handler for 'Windows icon file'
+12:48:44: Debug: Adding duplicate image handler for 'Windows cursor file'
+12:48:44: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+12:48:44: Debug: Adding duplicate image handler for 'TGA file'
+12:48:44: Debug: Adding duplicate image handler for 'XPM file'
+12:48:44: Debug: Adding duplicate image handler for 'WebP file'
+224 BOM rows 366 positions 10 manual
+Plotted to '<scratch>/cam/films/GR86_Rev1-F_Cu.gtl'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-In1_Cu.g1'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-In2_Cu.g2'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-In3_Cu.g3'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-In4_Cu.g4'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-B_Cu.gbl'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-F_Silkscreen.gto'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-B_Silkscreen.gbo'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-F_Mask.gts'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-B_Mask.gbs'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-Edge_Cuts.gm1'.
+Created file '<scratch>/cam/films/GR86_Rev1-PTH.drl'
+Created file '<scratch>/cam/films/GR86_Rev1-NPTH.drl'
+Done.
+Successfully created IPC-D-356 file
+Plotted to '<scratch>/cam/films/GR86_Rev1-F_Paste.gtp'.
+Plotted to '<scratch>/cam/films/GR86_Rev1-B_Paste.gbp'.
+{1: 495, 2: 497, 3: 461, 4: 404, 5: 499, 6: 518} {'317': 860, '327': 1110, '367': 21} 278 860
+1535 segments 477 gaps 177.7100476974333 mm crossing both voids
+Longest contiguous gap (3.334644306737815, 'DISPLAY_EFUSE_RTN', 'F.Cu') clock (0.45050000000000523, 'CAN2_SCK', 'In3')
+Local signal and power antipads 462
+gts minimum added via land to mask opening (mm) 0.15177427992306353
+gbs minimum added via land to mask opening (mm) 0.15795742160161852
+1 plate pF/m 1305.01 theory 1305.01
+2 plate pF/m 1305.01 theory 1305.01
++ <CAM> tools/cam_review.py <scratch>/cam <scratch>/cam/geometry.json <scratch>/cam/original-9.json
+original-9.json 278 0 {'C532_2_to_OIL_5V_mm': 0.14979999999999905, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}}
++ python3 tools/compare_cam.py <scratch>/cam <scratch>/cam/original-9.json
+PASS 15 issued copper, mask, paste, legend, profile and drill files excluding two timestamp lines each
+PASS fresh CAM matches frozen report, including D-356 hash, geometry and electrical comparisons
++ cmp <scratch>/cam/test.d356 checks/test.d356
++ diff -rq <E9>/assembly assembly
++ sha256sum --quiet -c SHA256SUMS
++ echo 'PASS complete original manifest after regeneration'
+PASS complete original manifest after regeneration

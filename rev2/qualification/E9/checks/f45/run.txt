@@ -1,0 +1,53 @@
+GR86 B3-E9.9 · 16 December 2026 · Engineering hold
+Branch design/asc-r2d-e9
+Reviewed E9.8 f450351f9fab14d51c7ec9999a22f79312f80184
+Repair instructions 32ff2e81df576b6a79eec14bca906d4794d88a4d
+Tested revision and two clean checkout records in rev2/reviews/B3-E9/f450351/CLOSURE.md
+
+Reproduced all seven E9.8 issues on the pinned engineering tree. See baseline.txt.
+Additional interim failures are retained in challenge-before.txt. Repairs are exercised by the
+current CLI tests in bench/first-article/tests.txt, checks/host-tests.txt and challenge.txt.
+Synthetic or compiled host evidence only. No physical results, supplier returns or real approvals.
+
+A07  PASS  Station shutdown after 2, installed phase on 3. Signed synthetic lot with routine boot 102 after 101.
+           Check fresh challenges, retained maps, counter, source, MAC, CRC, GB1 and uninterrupted GR1.
+           Reject a substituted opening, station boot, changed phase, mid-run reboot or reused installed boot.
+P3   PASS  Worker enabled at 839 ms, contact lost at 847, off at 849, retry detected at 1001, sync at 2069.
+           Corrected 150000 us discharge passes, 149999 fails. Confirmed powered response bounds.
+           Separate seated initialization and post-mount timeout rules. Reject undocumented retries.
+P3   PASS  BLE before or after sync requires the same uninterrupted powered cycle. Reject the 2030 ms
+           response after the 1997 ms next cycle. BLE and sync pass at 5000000 us and fail at 5000001.
+T1   PASS  All nine original PPS outcomes in pps.txt. No verified coverage after contradiction.
+           All-pairs checks include both drift signs, reacquisition, wrap, remount and multiple boots.
+           Preserve 7300 us pass, 7299 us rejection and honest unknown gaps.
+S3   PASS  A01 and I03 failed retests, old uncited records, changed encodings, receipt reuse and
+           grandparent replay blocked. New measurements allowed for review. Partial A08 keeps I06 and I07 open.
+D1   PASS  Actual C++ framing, sender and receiver with simulated traffic and camera scheduling.
+           3564 frames, 610 turns, 1859 wire changes and 1811 modeled visible changes in the loaded run.
+           Corrected guards 200 us pass and 199 fail. Service budget 12000 us passes and 12001 fails.
+           Reject 100 us complete batch, invalid clock, grant intrusion, zero or mismatched decoder age.
+Q2   PASS  Accept +0.1 and -0.1 +/- 5 mA isolated during 80 mA bulk charging with verified zeros.
+           Reject missing off evidence, touching current intervals, hidden loaded events, and renewed
+           charging at 0.500001 mA during traffic. The traffic ceiling remains 0.5 mA.
+
+Inherited controls
+PASS All eight E9.7 review areas and all 18 E9.8 negative outcomes including the exact reasons.
+PASS 51 independent lines, 322 supported display schedules, 21 reset cases, 288 restart screens.
+PASS Torn-record trial deliberately rejects 8 of 19 cuts. Eleven join and eight have unknown gaps.
+PASS Allocation and cost validation exercised both commands and 507 synthetic schedule rows.
+PASS Two fresh application builds per target. Both applications and partition files match the issued bytes.
+PASS KiCad 9.0.9 and 10.0.6 DRC and parity, sole expected PG exclusion in KiCad 9 ERC.
+PASS 15 films and drills after excluding timestamps, IPC D-356, 278 nets, 860 barrels and assembly files.
+PASS Matched 356 SMT and 10 factory manual parts plus U401 for the owner. All seven permitted split trials.
+PASS Matched both 13664-row regulator sweeps including 32 intentional failures in each. All 60 refinement rows match.
+PASS Replayed both stack calculations and ten archived field, route, thermal and transient CSVs.
+PASS Matched controlled GPS retention, mask, fit and 576 termination trials. Adverse cases remain visible.
+
+Design limits
+The 360 mA radio and module sensitivity can exceed 1 A with renewed charging. The conditional 240 mA
+module and 180 mA SD profile retains 29.65 mA after a separate 10 mA allowance in the extreme model.
+Verify these peaks, D101 and SENSE on cold return, switching timing, loaded recovery and thermal limits.
+The 49.49 mV cold threshold reserve and F98 19.54 um excess at 20 um registration are modeled only.
+Do not infer guaranteed backup retention, display timing, serial ownership, current or supplier capability.
+Keep issue 52 open. Independent review, exact DFM, tooling, sourcing, complete pricing, funding and first
+articles remain outstanding. No fabrication, purchase, hardware operation, vehicle test or release.

@@ -20,6 +20,7 @@ python3 bench/procurement/cost.py
 python3 desktop/test_review.py
 python3 desktop/test_loss.py
 python3 desktop/test_boots.py
+python3 desktop/test_clock.py
 python3 tools/images.py
 python3 tools/front.py
 python3 tools/power95.py

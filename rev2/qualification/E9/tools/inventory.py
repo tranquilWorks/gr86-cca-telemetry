@@ -10,7 +10,7 @@ def inventory(d):
         not p.name.startswith('~') and p.relative_to(d).as_posix() not in ('SHA256SUMS','changes.csv')}
 a,b=inventory(baseline),inventory(root)
 with (root/'changes.csv').open('w',newline='') as f:
-    w=csv.writer(f)
+    w=csv.writer(f,lineterminator='\n')
     w.writerow(['path','E8_sha256','E9_sha256','status'])
     for p in sorted(b):
         if a.get(p)!=b[p]:w.writerow([p,a.get(p,''),b[p],'changed' if p in a else 'new'])

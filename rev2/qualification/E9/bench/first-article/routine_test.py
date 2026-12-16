@@ -52,7 +52,13 @@ def exercise(folder,run,cli):
         shutil.copyfile(folder/'instruments',unit/'instruments')
         for a,b in [('pre_cycle','pre'),('post_cycle','post')]:
             (unit/b).write_bytes(station[a].encode('ascii'))
-        common=dict(identity,media=cfg['media'],boot=station['after_boot'])
+        from phase_test import proof_for,acquire
+        setup=dict(r,run_id=serial,media=cfg['media'],logger_sha=cfg['logger_sha'],harness=cfg['harness'])
+        if serial=='SECOND':
+            acquire(unit,setup,'functional')
+        else:
+            (unit/'phase').write_text(proof_for(unit,setup,'functional',boot+2))
+        common=dict(identity,media=cfg['media'],boot=f'{boot+2:016X}')
         for k,obj in [('startup',dict(automatic=True,good_us=1000,sync_us=2001000,edge_error_us=10)),
                       ('storage',dict(bytes_written=512,bytes_read=512,synced=True,read_sha='a'*64,write_sha='a'*64)),
                       ('display',dict(sku='28141',live=True,expired=True,max_age_upper_ms=120))]:
@@ -75,6 +81,8 @@ def exercise(folder,run,cli):
     assert first['registered_count']==2 and first['serial']=='SECOND'
     cmd=[sys.executable,str(Path(__file__).with_name('routine.py')),folder,grant,unit,key]
     assert json.loads(subprocess.check_output(cmd))==first
+    assert first['functional_boot']=='0000000000000066'
+    print('E99 | A07 routine phase and lot CLI accepted boot 102 after shutdown on 101, independent review only')
     sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
     import challenge98
     challenge98.routine(unit,r,cmd, baseline=False)
@@ -98,6 +106,14 @@ def exercise(folder,run,cli):
         p.write_bytes(raw)
         trial(why=why,files=dict(r['files'],**{name:digest(p)}))
         p.write_bytes(old)
+    for filename in ('startup','storage','display'):
+        obs=json.loads((unit/filename).read_text())
+        obs['boot']=json.loads((unit/'station').read_text())['after_boot']
+        changed(filename,json.dumps(obs).encode(),'functional trace identity')
+    bad=json.loads((unit/'phase').read_text())
+    bad['finish']['reply']=bad['begin']['reply']
+    changed('phase',json.dumps(bad).encode(),'phase challenge echo')
+    print('E99 | A07 routine boot 102 verified, old station boot on all three functions and stale echo rejected')
     changed('power_cycle',(folder/'power_cycle').read_bytes(),'reused lot power trace')
     changed('post',(folder/'calibration_readback').read_bytes(),'unit calibration')
     probe=json.loads((unit/'instruments').read_bytes())

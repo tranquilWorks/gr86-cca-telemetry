@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'firmware-source/firmware/rev1/tools'))
 import read_session as gr
 from analysis import Review
+from clock_path import advance
 
 def dump(p,obj):
     p.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n')
@@ -15,6 +16,7 @@ class Clock:
         self.qualified=qualified
         self.decisions=defaultdict(list)
         self.conflicts=[]
+        self.points=[]
         self.breaks=[]
         self.edges=[]
         self.fixes=[]
@@ -88,6 +90,7 @@ class Clock:
         times=sorted(observations)
         previous=None
         anchor=None
+        feasible=None
         seen=set()
         for edge in self.edges:
             t=edge['mono_us']
@@ -107,18 +110,25 @@ class Clock:
             seen.add(utc)
             current=dict(boot_us=t,utc_us=utc,count=count,epoch=f['epoch_id'],
                          uncertainty_us=self.qualified+250 if self.qualified else None)
+            # Losing eligibility for interpolation resets previous, never
+            # the feasible interval for the same running oscillator.
+            point = dict(current, uncertainty_us=(self.qualified or 0)+250)
+            dt_boot = t-anchor['boot_us'] if anchor else 0
+            possible = advance(feasible,point,max(0,dt_boot))
             if anchor:
-                dt_boot=t-anchor['boot_us']
                 dt_utc=utc-anchor['utc_us']
                 pulses=(count-anchor['count'])&0xffffffff
-                # Same ±250 ppm bound as the per-second screen, plus endpoint errors.
-                limit=2*((self.qualified or 0)+250)+abs(dt_boot)/4000
-                if (dt_boot<=0 or dt_utc<=0 or abs(dt_boot-dt_utc)>limit or
-                        dt_utc!=pulses*1000000):
-                    self.conflicts.append(dict(left=anchor,right=current,reason='PPS count, boot or UTC discontinuity'))
+                if dt_boot<=0 or dt_utc<=0 or possible is None or dt_utc!=pulses*1000000:
+                    self.conflicts.append(dict(left=anchor,right=current,
+                        reason='empty PPS interval' if possible is None else 'PPS count, boot or UTC discontinuity'))
                     self.breaks.append(t)
                     previous=None
+                    # Continue collecting diagnostics, never certify this block.
+                    possible = advance(None,point,0)
+            feasible=possible
             anchor=current
+            if self.qualified:
+                self.points.append(current)
             if previous:
                 old,base,n,epoch=previous
                 if (utc-base==1000000 and abs(t-old-1000000)<=250 and
@@ -129,6 +139,9 @@ class Clock:
                     self.intervals.append(dict(run=len(self.breaks),first_count=n,last_count=count,start_us=old,end_us=t,proposed_utc_us=base,
                         drift_ppm=t-old-1000000,phase_us=f['mono_us']-t,qualified=self.qualified))
             previous=(t,utc,count,f['epoch_id'])
+        if self.conflicts:
+            for interval in self.intervals:
+                interval.update(qualified=None,quarantined=True)
 
     @staticmethod
     def utc(f):
@@ -142,6 +155,8 @@ class Clock:
         unknown=dict(boot_us=None,utc_us=None,uncertainty_us=None)
         if reason or not f or not r['fix_valid']:
             return dict(unknown,time_quality=reason or 'invalid fix')
+        if self.conflicts:
+            return dict(unknown,time_quality='clock conflict')
         utc=self.utc(f)
         if not self.qualified:
             return dict(unknown,time_quality='phase unverified')
@@ -159,6 +174,8 @@ class Clock:
         return dict(unknown,time_quality='outside verified solution interval')
 
     def map(self,t):
+        if self.conflicts:
+            return None,None,'clock conflict'
         i=bisect.bisect_right(self.starts,t)-1
         if i>=0:
             x=self.intervals[i]
@@ -180,7 +197,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.8',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.9',clock_points=[],segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0
@@ -254,6 +271,8 @@ def decode(parts,root,phase,alignment,windows):
         if c.conflicts:
             report['review']='clock discontinuity'
             report.setdefault('clock_conflicts',[]).extend(dict(block=number,identity=report.get('identity'),**x) for x in c.conflicts)
+        else:
+            report['clock_points'].extend(dict(block=number,**p) for p in c.points)
         if c.pending:
             report.setdefault('unconfirmed_tail',[]).extend(dict(block=number,epoch_id=e,reason=v)
                                                             for e,v in c.pending.items())
@@ -348,7 +367,7 @@ def run(files,out,phase=None,alignment=None,windows=()):
         folder=out/f'{j:03}-{name}'
         folder.mkdir()
         report=decode(parts,folder,phase,alignment,windows)
-        results.append(dict(folder=folder.name,identity=report.get('identity'),review=bool(report.get('review') or report['gaps'] or report.get('clock_reversal') or report.get('fix_conflicts') or report['unjoined']),
+        results.append(dict(folder=folder.name,manifest_sha256=sha(folder/'manifest.json'),identity=report.get('identity'),review=bool(report.get('review') or report['gaps'] or report.get('clock_reversal') or report.get('fix_conflicts') or report['unjoined']),
                             gap_to_other_sessions_us=None))
     dump(out/'index.json',results)
     entries=[]
