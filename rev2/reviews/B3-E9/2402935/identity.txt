@@ -1,0 +1,7 @@
+Bench source hashes match: 8
+Bench application, embedded ELF digest and partition match profile.
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c checks/images/cca_telemetry.ino.partitions.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c checks/images/dash.ino.partitions.bin
+cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4 checks/images/dash.ino.bin
+ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255 checks/images/cca_telemetry.ino.bin
+Issued applications and partitions match predecessor build record.

@@ -1,6 +1,8 @@
 # GR86 Rev 2 · B3-E9.10
 
-**All four verification findings passed locally. Ordering and release remain on hold.** The [assignment](B3-E9/0192b7f/PERSISTENT.md) on `design/asc-r2d-e9` is complete. The [engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/b6453ea8239eed36d42f84e810bb4f9b973106d3) is `b6453ea8239eed36d42f84e810bb4f9b973106d3`. The following commit adds the review handoff only.
+**Next assignment · E9.11 pending.** Run the [persistent handoff](B3-E9/2402935/PERSISTENT.md) for dashboard pressure expiry, power-loss evidence, SD retry accounting and repeatable host verification. See the [independent review](B3-E9/2402935/README.md) and [pinned replay](B3-E9/2402935/baseline.py). Keep the PCB and logger frozen. Ordering and release remain on hold.
+
+**All four prior E9.9 verification findings passed locally. Ordering and release remain on hold.** The [assignment](B3-E9/0192b7f/PERSISTENT.md) on `design/asc-r2d-e9` is complete. The [engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/b6453ea8239eed36d42f84e810bb4f9b973106d3) is `b6453ea8239eed36d42f84e810bb4f9b973106d3`. The following commit adds the review handoff only.
 
 [Findings and closure](B3-E9/0192b7f/CLOSURE.md) · [Action register](../qualification/E9/checks/019/ACTIONS.csv) · [Local results](../qualification/E9/checks/019/run.txt) · [Integrated pass](B3-E9/0192b7f/pass1.txt) · [Challenge pass](B3-E9/0192b7f/pass2.txt) · [Engineering diff](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/5494a4450293d844e5bd84ce9a42b5263bb07f12...b6453ea8239eed36d42f84e810bb4f9b973106d3)
 

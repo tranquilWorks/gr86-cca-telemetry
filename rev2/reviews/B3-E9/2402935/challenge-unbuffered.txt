@@ -1,0 +1,27 @@
+Candidate checkout b6453ea8239eed36d42f84e810bb4f9b973106d3
+E9.9 Git tree 1152c42a7e91e36e7ef73e9c1c5e97dcd31a3747
+PASS unchanged E9.9 engineering targets, releases, historical controls and desktop
+Pass challenge
+E9.8 Git tree 928f0914db21d31c0aee8c4995403d5d923b4f05
+Candidate E9 Git tree df57ad0b23aa43ac29aba136e0addc989c912bec
+PASS frozen design, assembly, targets, drawings, firmware, images and historical controls
+PASS 1205 SHA-256 entries
+PASS host suite
+PASS all 18 inherited labels, dispositions and exact reasons
+PASS nine original PPS decisions
+PASS independent cases, sealed I03 failure and recovery, all-pairs timing
+PASS 1205 SHA-256 entries
+PASS clean checkout before and after
+c8f5870c083a5b3dce039bea46dc4e64ed53cec35144c75ee8ff9130ecf3af3b  host.log
+b3a8267e368c542e23219f84b5ec002f64c3ad60f261b991f2a52fa2452eefbe  observed
+22d41221bfb3f5cc6bd6416de677475b70e553130a439b1b3f6b6e25956b8b74  pps.txt
+33f0912dd6b4276282c11bba666e799abaf47cb3dd5113d634f90d8e24108d89  second.log
+PASS 67 integrated E9.10 observations and exact decisions
+PASS 64 additional two-boot PPS controls
+PASS 35 independent E9.10 challenges including CLI retest and manual review
+c415a0e3061d1deeba27085a46c1cc09ca8fdc2ec97475f5e2748de2791e29ed  new.log
+PASS complete archived transcript, normalizing only unittest durations
+27a72be3f7c241b70cb23d5720c67fd9f63d414c890eb9bd1269076064a3b614  normalized
+0503f206fbe11e0820298a595a8f2336dd8ab4c6b12b73d672837ac312e6b2cb  integrated.txt
+02c0c0c2e4aee504daa113c98e33d3e337672d2f8efafad56c293132c564dc90  pps64.txt
+PASS final 1205 manifest entries and clean checkout

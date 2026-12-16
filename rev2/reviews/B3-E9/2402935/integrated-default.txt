@@ -1,0 +1,42 @@
+Candidate checkout b6453ea8239eed36d42f84e810bb4f9b973106d3
+E9.9 Git tree 1152c42a7e91e36e7ef73e9c1c5e97dcd31a3747
+PASS unchanged E9.9 engineering targets, releases, historical controls and desktop
+Pass integrated
+E9.8 Git tree 928f0914db21d31c0aee8c4995403d5d923b4f05
+Candidate E9 Git tree df57ad0b23aa43ac29aba136e0addc989c912bec
+PASS frozen design, assembly, targets, drawings, firmware, images and historical controls
+PASS 1205 SHA-256 entries
+PASS host suite
+PASS all 18 inherited labels, dispositions and exact reasons
+PASS nine original PPS decisions
+PASS 1205 SHA-256 entries
+PASS clean checkout before and after
+9fff33a25b38810b94697d3897470501126b347992ad5249135a523f0c274989  host.log
+b3a8267e368c542e23219f84b5ec002f64c3ad60f261b991f2a52fa2452eefbe  observed
+22d41221bfb3f5cc6bd6416de677475b70e553130a439b1b3f6b6e25956b8b74  pps.txt
+PASS 67 integrated E9.10 observations and exact decisions
+PASS 64 additional two-boot PPS controls
+--- archived normalized host report
++++ local normalized host report
+@@ -630,16 +630,16 @@
+ 5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+ Counter({'success': 11, 'failed': 8})
+ live valid 0 duplicates 1 backward 0
+-PASS delayed void 10 ms dated
+ live valid 0 duplicates 0 backward 1
+-PASS delayed void 110 ms dated
+ live valid 0 duplicates 0 backward 1
+-PASS delayed void 210 ms dated
+ live valid 0 duplicates 1 backward 0
+-PASS delayed void 10 ms undated
+ live valid 0 duplicates 0 backward 0
+-PASS delayed void 110 ms undated
+ live valid 0 duplicates 0 backward 0
++PASS delayed void 10 ms dated
++PASS delayed void 110 ms dated
++PASS delayed void 210 ms dated
++PASS delayed void 10 ms undated
++PASS delayed void 110 ms undated
+ PASS delayed void 210 ms undated
+ PASS midnight, wrong day and delayed withdrawal after remount
+ PASS F96 registration sensitivity on four targets. R1403 clears 27 um and fails 27.54 um. Tooling on hold.
