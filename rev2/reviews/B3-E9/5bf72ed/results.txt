@@ -1,0 +1,107 @@
+Running order.py
+insertion us 0 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 1200 review [False, False] reported 9001200 uncertainty 700 actual from mapped timeline 9000000
+insertion us 4500 review [False, False] reported 9004500 uncertainty 700 actual from mapped timeline 9000000
+
+Running cut.py
+5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+Counter({'success': 11, 'failed': 8})
+
+Running retract.py
+live valid 0 duplicates 1 backward 0
+10 ms later True {'block': '0', 'boot_us': '', 'utc_us': '', 'uncertainty_us': '', 'stream': 'latitude', 'value': '', 'unit': 'deg', 'quality': 'withdrawn by GNSS', 'sequence': '43', 'segment': '0', 'timing_basis': 'solution', 'signal_us': '', 'reference_us': '', 'calculation_us': '', 'publication_us': '', 'filter_latency_us': ''}
+live valid 0 duplicates 0 backward 1
+110 ms later False {'block': '0', 'boot_us': '5000000', 'utc_us': '1797206411000000', 'uncertainty_us': '350', 'stream': 'latitude', 'value': '33.75', 'unit': 'deg', 'quality': 'observed', 'sequence': '43', 'segment': '0', 'timing_basis': 'solution', 'signal_us': '', 'reference_us': '', 'calculation_us': '', 'publication_us': '', 'filter_latency_us': ''}
+live valid 0 duplicates 0 backward 1
+210 ms later False {'block': '0', 'boot_us': '5000000', 'utc_us': '1797206411000000', 'uncertainty_us': '350', 'stream': 'latitude', 'value': '33.75', 'unit': 'deg', 'quality': 'observed', 'sequence': '43', 'segment': '0', 'timing_basis': 'solution', 'signal_us': '', 'reference_us': '', 'calculation_us': '', 'publication_us': '', 'filter_latency_us': ''}
+
+Running add_test.py
+Injected 0.0 V electrical sweep only {'EXC': 0.002867, 'SIG': 0.00273} 0.0011077869439118765 {'EXC': 0.002367, 'SIG': 0.00223}
+saved pairs 6
+RAW 298000 299000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+RAW 318000 319000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+RAW 338000 339000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+RAW 358000 359000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+RAW 378000 379000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+RAW 398000 399000 2.0120044 4.0955000 signal err V 1.789331113144499e-05 ratio observed 0.4912611927286655 ground truth 0.4912577026168172 difference 3.4901118482477678e-06
+Injected 0.003 V electrical sweep only {'EXC': 0.002867, 'SIG': 0.00273} 0.0011077869439118765 {'EXC': 0.002367, 'SIG': 0.00223}
+saved pairs 6
+RAW 298000 299000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+RAW 318000 319000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+RAW 338000 339000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+RAW 358000 359000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+RAW 378000 379000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+RAW 398000 399000 2.0143790 4.0955000 signal err V 0.0029685500205021143 ratio observed 0.4918410058325063 ground truth 0.4912577026168172 difference 0.0005833032156890572
+Injected 0.04 V electrical sweep only {'EXC': 0.002867, 'SIG': 0.00273} 0.0011077869439118765 {'EXC': 0.002367, 'SIG': 0.00223}
+saved pairs 6
+RAW 298000 299000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+RAW 318000 319000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+RAW 338000 339000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+RAW 358000 359000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+RAW 378000 379000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+RAW 398000 399000 2.0441256 4.0955000 signal err V 0.039931408973992166 ratio observed 0.4991043211170634 ground truth 0.4912577026168172 difference 0.00784661850024615
+
+Running add_test.py
+Reused allocation 'SIM' 'A' accepted False
+Reused allocation 'SIM' 'A ' accepted True
+Reused allocation 'sim' 'A' accepted True
+
+Running add_test.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+wire buckets 21 19
+{'automatic_release': False, 'source': 'operator input required', 'results': {'first_lower_V': 0.078, 'retained_lower_V': 2.14, 'first_crank': 'characterization only', 'display': {'batches': 1200, 'changes': 1200, 'missed': 0, 'max_gap_us': 50008.0, 'latency_us': [30008.0, 30008.0, 41008.0]}}, 'status': 'MANUAL REVIEW REQUIRED', 'unit': '02:00:00:00:00:09'}
+
+Running qa94.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Accepted SD 7.045 s, first write 7.085 s, stated sd_s=4.0 s
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Rejected one 72.99 mA reading in 73 mA step with 1 mA uncertainty
+BLOCKED. Record per-unit evidence in draft.json.
+ValueError: station
+FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/failed/run.json'
+
+Running display_replay.py
+period_ms 35 model only
+service 1000-1000 us, duplicates 0, wire min 28, visible min 23 at phase 8100 us second 0, below 20 0/24000, average 23.567-25.000 Hz
+service 950-1050 us, duplicates 10, wire min 27, visible min 22 at phase 0 us second 40, below 20 0/24000, average 24.033-24.600 Hz
+service 1000-1300 us, duplicates 18, wire min 26, visible min 22 at phase 13400 us second 6, below 20 0/24000, average 23.917-24.533 Hz
+service 3000-3000 us, duplicates 0, wire min 28, visible min 24 at phase 0 us second 0, below 20 0/24000, average 24.983-25.000 Hz
+service 5050-5050 us, duplicates 78, wire min 25, visible min 20 at phase 1500 us second 37, below 20 0/24000, average 22.333-22.967 Hz
+service 1000-5050 us, duplicates 38, wire min 26, visible min 21 at phase 4900 us second 20, below 20 0/24000, average 23.483-23.950 Hz
+service 4970-4970 us, duplicates 61, wire min 23, visible min 17 at phase 35600 us second 39, below 20 1053/24000, average 22.700-23.200 Hz
+5/7 cases with repeat acquisitions, 1/7 with sub-20 visible bins, 0/7 with sub-20 wire bins
+
+Running display_replay.py
+period_ms 35 model only
+service 4970-4970 us, duplicates 61, wire min 23, visible min 17 at phase 35600 us second 39, below 20 1053/24000, average 22.700-23.200 Hz
+142/145 cases with repeat acquisitions, 31/145 with sub-20 visible bins, 0/145 with sub-20 wire bins
+
+Running display_replay.py
+period_ms 32 model only
+service 1000-1000 us, duplicates 0, wire min 30, visible min 23 at phase 5100 us second 12, below 20 0/24000, average 24.300-25.000 Hz
+service 950-1050 us, duplicates 0, wire min 30, visible min 22 at phase 13900 us second 32, below 20 0/24000, average 24.267-24.900 Hz
+service 1000-1300 us, duplicates 0, wire min 31, visible min 22 at phase 22000 us second 51, below 20 0/24000, average 24.267-24.850 Hz
+service 3000-3000 us, duplicates 0, wire min 30, visible min 23 at phase 0 us second 0, below 20 0/24000, average 24.283-24.617 Hz
+service 5050-5050 us, duplicates 0, wire min 29, visible min 20 at phase 16500 us second 0, below 20 0/24000, average 22.733-23.550 Hz
+service 1000-5050 us, duplicates 0, wire min 30, visible min 22 at phase 0 us second 2, below 20 0/24000, average 23.767-24.333 Hz
+service 4970-4970 us, duplicates 0, wire min 29, visible min 21 at phase 0 us second 24, below 20 0/24000, average 23.167-23.650 Hz
+0/7 cases with repeat acquisitions, 0/7 with sub-20 visible bins, 0/7 with sub-20 wire bins
+
+Running display_replay.py
+period_ms 32 model only
+service 4970-4970 us, duplicates 0, wire min 29, visible min 21 at phase 0 us second 24, below 20 0/24000, average 23.167-23.650 Hz
+0/145 cases with repeat acquisitions, 0/145 with sub-20 visible bins, 0/145 with sub-20 wire bins
+
+Host review completed. Temporary changes are for simulation only.

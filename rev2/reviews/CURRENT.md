@@ -4,7 +4,20 @@
 
 The E9.3 PCB and controlled films are unchanged. E9.4 fixes GPS stop handling and withdrawals, lap visibility, displayed sample age and calibration checks. Use the new [logger and display images](../qualification/E9/checks/882/images.txt) with the matching decoder and [first-article instructions](../qualification/E9/bench/first-article/CAPTURES.md). [Schematic](../qualification/E9/E9-schematics.pdf) · [Assembly and film packet](../qualification/E9/E9-visual-review.pdf)
 
-Keep prototype and production orders on hold. A write with renewed bulk charging models above 1 A. Verify the actual load limits and restart behavior, C206 temperature, finished geometry and stack, tooling, fit, exact supply and cost. No hardware pass, live quote or supplier acceptance is recorded.
+Keep prototype and production orders on hold. The settled write model leaves 4.83 mA to the 930 mA trial ceiling. A full renewed ramp during a write models at 969.91 mA at the specified 816 µF maximum and 1,004.42 mA in the separate 1,432.08 µF stress case. Verify the actual load limits and restart behavior, C206 temperature, finished geometry and stack, tooling, fit, exact supply and cost. No hardware pass, live quote or supplier acceptance is recorded.
+
+## Independent E9.4 review at 5bf72ed
+
+**[Start the next revision here](B3-E9/5bf72ed/README.md).** Preserve the passing regressions and the existing PCB while addressing the paired pressure readings, GNSS event order and late withdrawals, per-second display rate, startup evidence, failed travelers and allocation checks. Resolve fixture access, power margin, stack acceptance and cost separately. The display timing and pad changes in the review are disposable experiments.
+
+Run these from the repository root with the unmodified E9.4 qualification files. The [replay results](B3-E9/5bf72ed/results.txt) include intentionally reproduced defects. Add corrected expectations to the successor’s tests. Compare the [power and probe calculations](B3-E9/5bf72ed/margins.txt) and the optional [KiCad clearance trial](B3-E9/5bf72ed/geometry.txt) separately.
+
+```sh
+python3 rev2/reviews/B3-E9/5bf72ed/replay.py .
+python3 rev2/reviews/B3-E9/5bf72ed/margins.py .
+# Optional with KiCad CLI 10.0.8
+python3 rev2/reviews/B3-E9/5bf72ed/geometry.py .
+```
 
 ## Independent E9.3 review at 9a9f76d
 

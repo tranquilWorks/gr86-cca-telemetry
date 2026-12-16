@@ -1,0 +1,12 @@
+Settled U121 mA 925.1677 margin to 930 mA 4.8323
+uF 544 renewed charging branch mA 36.047 overlap U121 mA 954.679
+uF 680 renewed charging branch mA 44.06 overlap U121 mA 962.296
+uF 816 renewed charging branch mA 52.073 overlap U121 mA 969.913
+uF 1432.08 renewed charging branch mA 88.371 overlap U121 mA 1004.416
+return V 10 main off 108 of 108 diode values on failed cases ['0', '1']
+return V 12 main off 18 of 108 diode values on failed cases ['1']
+return V 14 main off 0 of 108 diode values on failed cases []
+fine R1401 required mm 0.188889 current longitudinal margin mm 0.005555 outward trial margin mm 0.205555
+fine R1403 required mm 0.188889 current longitudinal margin mm 0.080555 outward trial margin mm 0.230555
+standard R1401 required mm 0.448889 current longitudinal margin mm -0.124445 outward trial margin mm 0.075555
+standard R1403 required mm 0.448889 current longitudinal margin mm -0.049445 outward trial margin mm 0.100555

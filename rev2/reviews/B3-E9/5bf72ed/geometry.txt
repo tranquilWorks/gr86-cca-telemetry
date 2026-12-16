@@ -1,0 +1,78 @@
+KiCad 10.0.8
+as_drawn
+ ** Drc report for GR86_Rev1.kicad_pcb **
+** Created on 2026-12-15T21:19:10 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
+
+wider
+ ** Drc report for GR86_Rev1.kicad_pcb **
+** Created on 2026-12-15T21:19:21 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[clearance]: Clearance violation (rule 'Logic clearance' clearance 0.1500 mm; actual 0.1450 mm)
+    Rule: Logic clearance; error
+    @(37.3704 mm, 70.7600 mm): Track [SENSOR_REG] on F.Cu, length 3.2196 mm
+    @(39.9000 mm, 69.8000 mm): Pad 2 [EXC_DIV_TOP] of R1401 on F.Cu
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'RevB'
+    Local override; warning
+    @(38.9500 mm, 69.8000 mm): Footprint R1401
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
+
+outward
+ ** Drc report for GR86_Rev1.kicad_pcb **
+** Created on 2026-12-15T21:19:32 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[lib_footprint_mismatch]: Footprint 'I32_PROCUREMENT_R162' does not match copy in library 'RevB'
+    Local override; warning
+    @(42.7000 mm, 71.5200 mm): Footprint R1403
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'RevB'
+    Local override; warning
+    @(38.9500 mm, 69.8000 mm): Footprint R1401
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
+
+Spacing only. Paste, mask, footprint library, production tolerance and contact reliability have no approval.
