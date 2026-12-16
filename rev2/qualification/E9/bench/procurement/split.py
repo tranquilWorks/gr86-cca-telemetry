@@ -1,5 +1,5 @@
 """Prepare a single alternate population for PCBA review. Never change the master CAD or BOM."""
-import argparse, csv, itertools, json, os, re, shutil, subprocess, tempfile, zipfile
+import hashlib, argparse, csv, itertools, json, os, re, shutil, subprocess, tempfile, zipfile
 from pathlib import Path
 from quote import board, here, read, write, requests
 
@@ -50,6 +50,23 @@ def check(extra):
         assert {r['refs'] for r in rows if r['route']=='owner'}==owner
         assert sum(int(r['required']) for r in rows if r['refs']!='LOT' and r['route']!='owner')==len(factory)*n
         split['RFQ-'+str(n)]=rows
+    from quote import physical,audit,terms
+    import datetime
+    for n in (25,50):
+        now=datetime.date(2026,12,16)
+        rows=[dict(r,issuer='SIM',quote_id='test',quote_date=str(now),valid_through=str(now),
+              lifecycle='active',allocated=r['required'],moq=1,loss=0,buy=r['required'],unit_usd=1,
+              lead_days=1,approved_route=physical(r['refs'],owner)) for r in split['RFQ-'+str(n)]]
+        approvals={r:dict(ref=r,failure='synthetic',approved_by='test',approval='test') for r in extra}
+        if extra:
+            try:audit(rows,n,now,owner)
+            except ValueError as e:assert 'approval' in str(e)
+            else:raise AssertionError('exception accepted without evidence')
+        assert audit(rows,n,now,owner,approvals)==367*n+13
+    # Issue all three controlled schedule identities with this population.
+    for label,n in [('A',25),('B',25),('pool',50)]:
+        template=read(board/f'checks/46c/lot-{label}.csv')
+        split['lot-'+label]=[dict(base,**line) for base,line in zip(template,split['RFQ-'+str(n)],strict=True)]
     return split
 
 def packet(dest,extra):
@@ -83,6 +100,8 @@ def packet(dest,extra):
                     if line.endswith('D03*'):yield aperture,line
             actual=(dest/name).read_text()
             assert norm(actual)==norm(expected) and list(flashes(actual))==list(flashes(expected)),name
+            print('PASS paste',sorted(selection(extra)),side,len(list(flashes(actual))),
+                  hashlib.sha256(repr((norm(actual),list(flashes(actual)))).encode()).hexdigest())
     (dest/'HOLD.txt').write_text('Review only. Use both replacement paste layers with this population. No power or functional test before owner feedback parts are fitted and verified.\n')
 
 if __name__=='__main__':

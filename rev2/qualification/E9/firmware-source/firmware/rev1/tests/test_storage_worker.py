@@ -122,7 +122,7 @@ int digitalRead(int pin){
  const uint32_t elapsed=clockMs-started;
  if(scenario=="retry-removed" && mountAttempts==1 && !socketPower && uint32_t(clockMs-poweredOffAt)>=15 && uint32_t(clockMs-poweredOffAt)<75)return HIGH;
  if(scenario=="detect-bounce" && elapsed>=607 && elapsed<643)return HIGH;
- if(scenario=="power-bounce" && elapsed>=638 && elapsed<682)return HIGH;
+ if(scenario=="power-bounce" && elapsed>=647 && elapsed<682)return HIGH;
  return removed?HIGH:LOW;
 }
 void digitalWrite(int pin,int v){assert(pin==board::sdEnable);if(v==HIGH){
@@ -435,6 +435,7 @@ int main(int argc,char** argv){
    if(scenario=="retry-failed"){
      assert(mountFailures==2 && writeErrors==1 && cardState==REV1_SD_IO_ERROR && !openAttempts);
    }else{
+     assert(attemptCount==2 && attempts[0].access && !attempts[0].mounted && !attempts[0].data && attempts[1].mounted);
      assert(mountFailures==1 && !writeErrors && openAttempts==2 && closes==1 && recordsWritten==20);
    }
    return 0;
@@ -452,7 +453,12 @@ int main(int argc,char** argv){
    if(scenario=="header")assert(!dataUs);
    if(scenario!="normal")assert(!healthyUs);
    else {
-     assert(workerUs==200000 && enableUs>=workerUs+630000 && cardUs>=enableUs+20000);
+     assert(workerUs==200000 && enableUs>=workerUs+634000 && cardUs>=enableUs+22000);
+     const auto& a=attempts[0];
+     assert(attemptCount==1 && a.detect>=workerUs+604000 && a.enable>=a.detect+32000);
+     assert(a.access>=a.enable+22000 && a.mounted==cardUs && a.data==dataUs && a.sync==healthyUs);
+     printf("worker,detect,enable,access,mount,write,sync\n%u,%u,%u,%u,%u,%u,%u\n",
+       workerUs.load(),a.detect.load(),a.enable.load(),a.access.load(),a.mounted.load(),a.data.load(),a.sync.load());
      assert(dataUs && healthyUs>dataUs && dataUs>=cardUs && healthyUs<5000000);
    }
  }

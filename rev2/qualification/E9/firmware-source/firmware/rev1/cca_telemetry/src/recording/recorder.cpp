@@ -50,6 +50,15 @@ std::atomic<uint32_t> workerUs{0},enableUs{0},cardUs{0},dataUs{0},healthyUs{0};
 uint32_t bootStamp() {
   return static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time(),UINT32_MAX));
 }
+// Preserve every startup attempt up to capacity. Later attempts increment
+// the count so an incomplete capture can never be mistaken for complete.
+struct Attempt {
+  std::atomic<uint32_t> detect{}, enable{}, access{}, mounted{}, data{}, sync{};
+};
+constexpr unsigned maxAttempts=8;
+Attempt attempts[maxAttempts];
+std::atomic<unsigned> attemptCount{0};
+Attempt* activeAttempt=nullptr; // worker only
 void observeLatency(std::atomic<uint32_t>& maximum, int64_t started) {
   const uint32_t elapsed = static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time() - started, UINT32_MAX));
   if (elapsed > maximum.load(std::memory_order_relaxed))
@@ -247,6 +256,7 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
       abandoned += count;  // Complete records in a partial write may still be readable.
       return false;
     }
+    if (activeAttempt && !activeAttempt->data.load()) activeAttempt->data.store(bootStamp());
     if (!dataUs.load()) dataUs.store(bootStamp());
     recordsWritten += count;
     advanced.store(millis());hasProgress.store(true);
@@ -297,6 +307,8 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
     }
     if (dirty && now - lastSync >= 1000) {
       if (syncFile(fd) != 0) return false;
+      if (activeAttempt && activeAttempt->data.load() && !activeAttempt->sync.load())
+        activeAttempt->sync.store(bootStamp());
       if (!healthyUs.load() && dataUs.load()) healthyUs.store(bootStamp());
       lastSync = now;
       dirty = false;
@@ -312,10 +324,20 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
 
 // Qualify insertion on the storage worker. Removal during recording is still
 // handled on the first observed open contact, before another batch is taken.
+// Monotonic deadlines survive millis wrap and short RTOS sleeps. Two
+// extra milliseconds cover a tick, two 10 us edges and 250 ppm drift.
+int64_t deadline(unsigned ms) {return esp_timer_get_time()+1000LL*ms+2000;}
+void waitThrough(int64_t until) {
+  for (;;) {
+    const auto left=until-esp_timer_get_time();
+    if (left<=0) return;
+    delay(unsigned((left+999)/1000));
+  }
+}
 bool contactStaysClosed(unsigned durationMs) {
-  const uint32_t start = millis();
+  const auto until=deadline(durationMs);
   while (digitalRead(board::sdDetectN) == LOW) {
-    if (millis()-start >= durationMs) return true;
+    if (esp_timer_get_time() >= until) return true;
     delay(5);
   }
   return false;
@@ -328,10 +350,10 @@ void worker(void*) {
   unsigned clockKHz = normalClockKHz;
   // An MCU-only reset can leave the card charged. begin() has released the
   // bus and commanded the switch off. Keep other acquisition unblocked.
-  delay(socketDischargeMs);
+  waitThrough(deadline(socketDischargeMs));
   // 400 ms delayed enable + 107 ms ramp + 20 ms dwell in the test
   // envelope. Start the conservative 600 ms guard anew on each boot.
-  delay(450);
+  waitThrough(deadline(450));
   for (;;) {
     if (digitalRead(board::sdDetectN) == HIGH) {
       clockKHz = normalClockKHz;
@@ -342,22 +364,27 @@ void worker(void*) {
       continue;
     }
     cardState.store(probing);
+    const auto index=attemptCount.fetch_add(1);
+    activeAttempt=index<maxAttempts?&attempts[index]:nullptr;
+    if (activeAttempt) activeAttempt->detect.store(bootStamp());
     if (!contactStaysClosed(30)) {
       ++interruptedInsertions;
       clockKHz = normalClockKHz;
       continue;
     }
+    digitalWrite(board::sdEnable, HIGH);
+    if (activeAttempt) activeAttempt->enable.store(bootStamp());
     if (!healthyUs.load()) {
       dataUs.store(0);cardUs.store(0);enableUs.store(bootStamp());
     }
-    digitalWrite(board::sdEnable, HIGH);
     if (!contactStaysClosed(20)) {
       ++interruptedInsertions;
       clockKHz = normalClockKHz;
       powerOff();
-      delay(socketDischargeMs);
+      waitThrough(deadline(socketDischargeMs));
       continue;
     }
+    if (activeAttempt) activeAttempt->access.store(bootStamp());
     const bool pinsReady = SD_MMC.setPins(board::sdClock, board::sdCommand, board::sdData0);
     bool ok = false;
     if (pinsReady) {
@@ -370,13 +397,12 @@ void worker(void*) {
           // Only retry initialization, before any file opens. A new insertion
           // gets the normal clock. Respect the entire discharge interval.
           powerOff();
-          const uint32_t offAt = millis();
+          const auto dischargeEnd=deadline(socketDischargeMs);
           if (contactStaysClosed(socketDischargeMs)) {
             clockKHz = recoveryClockKHz;
           } else {
             ++interruptedInsertions;
-            const uint32_t elapsed = millis() - offAt;
-            if (elapsed < socketDischargeMs) delay(socketDischargeMs - elapsed);
+            waitThrough(dischargeEnd);
           }
           continue;
         }
@@ -384,6 +410,7 @@ void worker(void*) {
     }
     clockKHz = normalClockKHz;
     if (ok) {
+      if (activeAttempt) activeAttempt->mounted.store(bootStamp());
       if (!healthyUs.load()) cardUs.store(bootStamp());
       updateFreeSpace();
     }
@@ -428,13 +455,12 @@ void worker(void*) {
         seatedRetryUsed = true;
         recovering.store(true);
         ++seatedRetries;
-        const uint32_t offAt = millis();
+        const auto dischargeEnd=deadline(socketDischargeMs);
         if (contactStaysClosed(mediaRetryBackoffMs)) {
           clockKHz = recoveryClockKHz;
         } else {
           seatedRetryUsed = false;
-          const uint32_t elapsed = millis() - offAt;
-          if (elapsed < socketDischargeMs) delay(socketDischargeMs - elapsed);
+          waitThrough(dischargeEnd);
         }
         continue;
       }
@@ -442,7 +468,7 @@ void worker(void*) {
       while (digitalRead(board::sdDetectN) == LOW) delay(100);
       seatedRetryUsed = false;
     }
-    delay(socketDischargeMs);  // Allow the switched socket supply to discharge.
+    waitThrough(deadline(socketDischargeMs));  // Allow the switched socket supply to discharge.
   }
 }
 }
@@ -618,6 +644,14 @@ void printStatus(Print& output) {
   output.printf("SD start us worker=%lu enable=%lu card=%lu data=%lu synced_data=%lu\n",
                 (unsigned long)workerUs.load(), (unsigned long)enableUs.load(),
                 (unsigned long)cardUs.load(), (unsigned long)dataUs.load(), (unsigned long)healthy);
+  const auto total=attemptCount.load();
+  output.printf("SD attempts=%u lost=%u\n",total,total>maxAttempts?total-maxAttempts:0);
+  for (unsigned i=0;i<total && i<maxAttempts;++i) {
+    const auto& a=attempts[i];
+    output.printf("SD attempt %u us detect=%u enable=%u access=%u mount=%u data=%u sync=%u\n",
+        i+1,unsigned(a.detect.load()),unsigned(a.enable.load()),unsigned(a.access.load()),
+        unsigned(a.mounted.load()),unsigned(a.data.load()),unsigned(a.sync.load()));
+  }
   output.printf("SD I/O: max_write_us=%lu max_sync_us=%lu\n",
                 (unsigned long)maxWriteUs.load(), (unsigned long)maxSyncUs.load());
   output.printf("SD queue: depth=%u pending=%u memory=%s\n", queueDepth,

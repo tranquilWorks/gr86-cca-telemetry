@@ -1,7 +1,7 @@
 """Open a new traveler or bind raw hashes to an immutable review copy."""
 import argparse,json,re,csv
 from pathlib import Path
-from inspect_run import digest,required,check,population,partial,ancestry
+from inspect_run import digest,required,check,population,partial,ancestry,artifact_paths
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser()
 p.add_argument('directory',type=Path)
@@ -63,5 +63,8 @@ else:
         doc['completion']=partial(d,doc)
         with (here/'record.csv').open() as f:ancestry(d,doc,list(csv.DictReader(f)))
         print('Sealed partial',doc['partial'],doc['completion'])
+    else:
+        artifact_paths(d,doc)
+        with (here/'record.csv').open() as f:ancestry(d,doc,list(csv.DictReader(f)))
     with (d/'run.json').open('x') as f:json.dump(doc,f,indent=2)
     print('Evidence hashes recorded. Run inspect_run.py and retain for independent review.')

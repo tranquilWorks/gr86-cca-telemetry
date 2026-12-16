@@ -16,7 +16,7 @@ class J201:
             raw=self.port.read_until(b'\n',256)
             if not raw:continue
             if not raw.endswith(b'\n'):raise IOError('incomplete response')
-            line=raw.decode('ascii').rstrip()
+            line=raw.decode('ascii').removesuffix('\n').removesuffix('\r')
             if 'FAILED' in line or 'Refused:' in line:raise IOError(line)
             if text.startswith('CAL BOOT ') and line.startswith('BOOT '):
                 if not re.fullmatch(r'BOOT '+text[9:]+r' [0-9A-F]{16} [0-9A-F]{16}',line):
@@ -26,9 +26,11 @@ class J201:
                 labels=['Device base MAC:','Oil calibration device binding:','Pressure reference:',
                         'Rev1 oil model v5:','  SIG points=','  EXC points=']
                 if line.startswith(labels[len(lines)]):
-                    lines.append(line)
-                    if len(lines)==len(labels):return '\n'.join(lines)
-                elif lines:raise IOError('inconsistent CAL SHOW')
+                    lines.append(raw)
+                    if len(lines)==len(labels):
+                        if getattr(self.port,'in_waiting',0):raise IOError('extra CAL SHOW bytes')
+                        return b''.join(lines).decode('ascii')
+                else:raise IOError('inconsistent CAL SHOW')
             elif text.startswith('CAL REF ') and line.startswith('REF '):return line
             elif (text=='CAL RAW' or text.startswith('CAL REF ')) and line.startswith('RAW '):
                 if text!='CAL RAW' and line!='RAW INVALID':raise IOError('unexpected signal during reference probe')

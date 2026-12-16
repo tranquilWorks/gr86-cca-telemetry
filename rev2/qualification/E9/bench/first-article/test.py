@@ -40,7 +40,7 @@ m=dict(c206_case_upper_C=75,installed_error_psi=.4,installed_limit_psi=1,max_vis
        bleed_upper_mA=3.3,leak_upper_mA=.15,charge_upper_mA=.2,branch_error_mA=.1,
        dwell_ms=20,time_uncertainty_ms=.01,sense_release_margin_mV=8,sense_run_margin_mV=13,
        sd_peak_mA=175,esp_ble_peak_mA=230,
-       F1_combined_peak_A=1.62,display_recovery_s=3,can_s=1,oil_s=2,sd_s=2.03602,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_ack=0,can1_active_errors=0,
+       F1_combined_peak_A=1.62,display_recovery_s=3,can_s=1,oil_s=2,sd_s=2.07802,ble_s=4,cold_fix_s=50,hot_fix_s=4,can1_tx=0,can1_ack=0,can1_active_errors=0,
        steady_resets=0,crank_resets=1,hidden_loss=0,stale_healthy=0,junction_upper_C=119,oil_board_min_V=4.999,
        oil_board_max_V=5.001,remote_min_V=4.979,remote_max_V=4.981,harness_drop_mV=22,sensor_load_mA=74,
        combined_drain_upper_uA=75,rs485_min_guard_us=220,rs485_wire_Hz=20,visible_Hz=20,presentation_latency_ms=30.008,
@@ -70,7 +70,7 @@ print('PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, desi
 template=dict(calibration_sha256='',parent_run=None,parent_sha256=None,owner_refs='U401',cycle_ids=[],concurrent_load=False,serial='',board_sha=digest(root/'cad/GR86_Rev1.kicad_pcb'),lot='',run_id='',reviewer_id='',time_error_us=None,window_us=[None,None],
               channels=dict.fromkeys('power_peaks branch_currents loom display_wire presentation first retained reset_and_bulk'.split(),''),
               kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
-              media='',environment='',decoder='',utc_date='',instrument_record='',uncertainty_V=None,
+              media='',environment='',decoder='E9.6',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
 template['artifacts']['record.csv']['file']='record.csv'
@@ -81,7 +81,7 @@ for n in (25,50):
     reject(lambda:quote.audit(r,n,t))
     for a in r:
         a.update(issuer='SIM',quote_id='S',quote_date=t.isoformat(),valid_through=t.isoformat(),lifecycle='active',
-                 allocated=a['required'],moq=1,loss=0,buy=a['required'],unit_usd='1',lead_days=14,approved_route='SIM')
+                 allocated=a['required'],moq=1,loss=0,buy=a['required'],unit_usd='1',lead_days=14,approved_route=quote.physical(a['refs'],{'U401'}))
     for change in [dict(mpn='wrong'),dict(allocated=0),dict(valid_through='2025-01-01'),dict(loss=1),dict(unit_usd='NaN')]:
         reject(lambda:quote.audit([dict(r[0],**change)]+r[1:],n,t))
     import io,contextlib
@@ -102,9 +102,31 @@ with tempfile.TemporaryDirectory() as d:
         if v=='':run[key]='TEST'
     run.update(cycle_ids=['A','B'],concurrent_load=True,unit='02:00:00:00:00:09',calibration_crc='ABCDEF12',instrument_record='instruments',reviewer_id='independent',time_error_us=4,window_us=[0,60000000],
                channels={k:'test_'+k for k in template['channels']},utc_date='2026-01-01',uncertainty_V=.01,measured_bounds=m)
-    readback='Device base MAC: '+run['unit']+'\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=ABCDEF12\n'
-    sim=json.loads((root/'station/simulated.json').read_text())
-    readback+=sim['pre_cycle'].split('crc=00000006\n')[1]
+    evidence=root/'checks/82e'
+    import subprocess
+    sys.path.insert(0,str(root/'firmware-source/firmware/rev1/tests'))
+    from test_storage_worker import StorageWorker
+    StorageWorker.setUpClass()
+    with tempfile.TemporaryDirectory() as scratch:
+        (Path(scratch)/'AABBCCDD.GR1').write_text('old')
+        worker=subprocess.check_output([StorageWorker.e9,'normal'],cwd=scratch,text=True)
+    StorageWorker.tmp.cleanup()
+    (evidence/'worker.csv').write_text(worker)
+    stamps,=csv.DictReader(worker.splitlines())
+    def history(lag=993):
+        attempts={}
+        for key,offset in [('A',0),('B',2205000)]:
+            item={k:int(v)+offset for k,v in stamps.items()}
+            if key=='B':item['sync']=item['write']+lag*1000
+            attempts[key]=[dict(item,attempt=1,lost=0)]
+        return json.dumps(attempts)
+    print('Compiled clock fixture us',stamps)
+    sim=json.loads((evidence/'host-station.json').read_text())
+    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.6')
+    readback=(evidence/'host-station.json.post_cycle.uart').read_bytes().decode('ascii')
+    def raw_adc(channel,v):
+        a,b,c,d=sim['fits'][channel]
+        return f'{a+(v-c)*(b-a)/(d-c):.10f}'
     run['calibration_sha256']=hashlib.sha256(readback.encode()).hexdigest()
     for key,meta in run['artifacts'].items():
         path=folder/key
@@ -119,10 +141,10 @@ with tempfile.TemporaryDirectory() as d:
             with Path(__file__).with_name('record.csv').open() as f:records=list(csv.DictReader(f))
             for r in records:
                 r.update({k:run[k] for k in ('lot','unit','serial','run_id','operator','board_sha','logger_sha','display_sha','instrument_record','utc_date')})
-                r.update(population(run),boot_before='A'*16,boot_after='B'*16)
+                r.update(population(run),boot_before=sim['before_boot'],boot_after=sim['after_boot'])
                 if r['test_id']=='A09':r['result']='PENDING'
                 else:r.update(result='PASS',measured='test',uncertainty='test',scope='test',evidence='assembly')
-                if r['test_id']=='I07':r.update(reviewer=run['reviewer_id'],sign_date=run['utc_date'],owner_minutes=10,rework_cause='none')
+                if r['test_id']=='I07':r.update(reviewer=run['reviewer_id'],sign_date=run['utc_date'],operator_minutes=25,owner_minutes=10,rework_minutes=0,first_pass='yes',rework_cause='none')
             def write_record(target,items):
                 with target.open('w',newline='') as f:
                     writer=csv.DictWriter(f,list(items[0]))
@@ -130,19 +152,39 @@ with tempfile.TemporaryDirectory() as d:
                     writer.writerows(items)
             write_record(path,records)
         elif key=='calibration_readback':path.write_bytes(readback.encode())
-        elif key=='power_peaks':
-            path.write_text('t_us,phase,load,media,rf_dBm,esp_mA,esp_u,sd_mA,sd_u,u121_mA,u121_u,c206_C,c206_u,tj_C,tj_u,bulk_upper_mA,v3_floor_V,v3_peak_V,v3_ripple_mV\n'+
-                ''.join(f'{j*10000},{phase},CAN+BLE+SD+display,TEST,0,225,5,{170 if j else 0},5,910,10,73,2,116,3,{4 if j else 80},3.29,3.43,25\n' for j,phase in enumerate(
-                ('boot','mount','write','sync','retry','reconnect','droop','steady'))))
+        elif key=='configuration':
+            from routine import fields
+            cfg={k:run.get(k,'TEST') for k in fields}
+            cfg.update(stencil=digest(root/'checks/plots-HOLD.zip'),calibration_due='2027-01-01')
+            path.write_text(json.dumps(cfg))
+        elif key=='instruments':
+            path.write_text(json.dumps(dict(power=dict(probe='PROBE1',certificate='synthetic',
+                clock='test_power_peaks',cal='2026-01-01',due='2027-01-01',bandwidth_Hz=40000,
+                required_Hz=30000,sample_Hz=100000,range_mA=200,floor_mA=3))))
+        elif key in ('power_peaks','sd_activity'):
+            phases=('boot','mount','write','sync','retry','reconnect','droop','steady')
+            if key=='power_peaks':
+                path.write_text('t_us,phase,load,media,rf_dBm,esp_mA,esp_u,sd_mA,sd_u,u121_mA,u121_u,c206_C,c206_u,tj_C,tj_u,bulk_upper_mA,v3_floor_V,v3_peak_V,v3_ripple_mV,probe,clock,clipped\n'+
+                    ''.join(f'{j*10000+t},{phase},CAN+BLE+SD+display,TEST,0,225,5,{170 if j else 0},5,910,10,73,2,116,3,{4 if j else 80},3.29,3.43,25,PROBE1,test_power_peaks,0\n'
+                            for j,phase in enumerate(phases) for t in range(0,101,10)))
+            else:
+                path.write_text('t_us,phase,end_us,event_us,clock,media,enabled,traffic,bytes\n'+
+                    ''.join(f'{j*10000},{phase},{j*10000+100},{j*10000+50},test_power_peaks,TEST,{int(j>0)},{action},{512 if j else 0}\n'
+                            for j,(phase,action) in enumerate(zip(phases,['none','init','write','fsync','retry','write','write','write']))))
+            (evidence/('synthetic-'+key+'.csv')).write_bytes(path.read_bytes())
+        elif key=='attempts':path.write_text(history())
         elif key=='reset_and_bulk':
-            def trace(sd=840,wr=880,detect=100,bs=1045,bw=1085,lag=950):
-                yield 't_us,cycle,sense,reset_n,worker,detect,sd,write,bleed_mA,leak_mA,residual_mA,error_mA,total_mA,kind,input_good,F1_lower_V,card_ready,recording_ready,D101_upper_V,U121_lower_V'
+            def trace(sd=int(stamps['enable'])//1000,wr=int(stamps['write'])//1000,detect=100,
+                      bs=int(stamps['enable'])//1000+205,bw=int(stamps['write'])//1000+205,lag=993,ready=25,slow=0):
+                yield 't_us,cycle,sense,reset_n,worker,detect,sd,write,bleed_mA,leak_mA,residual_mA,error_mA,total_mA,kind,input_good,F1_lower_V,card_ready,recording_ready,D101_upper_V,U121_lower_V,ignition,gate'
                 for cycle,base,reset,start,end in [('A',0,190,sd,wr),('B',2000,395,bs,bw)]:
-                    for i in range(-2,end+(lag if cycle=='B' else 950)+1):
+                    limit=lag if cycle=='B' else (int(stamps['sync'])-int(stamps['write']))//1000
+                    crossing=slow if slow and cycle=='B' else -1
+                    for i in range(-3,end+limit+1):
                         levels=','.join(str(int(i>=x)) for x in (0,reset,reset+10,detect,start,end))
                         currents='3.3,.15,.2,.1,3.65' if i>=90 else '3.3,.15,10,.1,13.45'
                         kind='cold' if cycle=='A' else 'restored'
-                        yield f'{(base+i)*1000},{cycle},{levels},{currents},{kind},{int(i>=-1)},{12 if i>=-1 else 0},{int(i>=start+21)},{int(i>=end+(lag if cycle=="B" else 950))},.70,{10 if i>=0 else 0}'
+                        yield f'{(base+i)*1000},{cycle},{levels},{currents},{kind},{int(i>=crossing)},{12 if i>=crossing else 12-.006*(crossing-i) if crossing>0 else 0},{int(i>=start+ready)},{int(i>=end+limit)},.70,{10 if i>=0 else 0},{int(i>=-2)},{int(i>=-1)}'
             path.write_text('\n'.join(trace())+'\n')
         elif key=='branch_currents':
             path.write_text('t_us,main_A,screen_A,main_error_A,screen_error_A\n0,.74,.86,.01,.01\n10,.71,.89,.01,.01\n')
@@ -151,18 +193,19 @@ with tempfile.TemporaryDirectory() as d:
                 approved_on=run['utc_date'],limit_psi=1,bands=[2,2,2],calibration_sha256=run['calibration_sha256'],loads_mA=[15,73],temperatures_C=[0,60],pressures_psi=[0,150])))
         elif key=='loom':
             import itertools
-            path.write_text('t_us,board_V,remote_V,supply_mV,return_mV,error_mV,load_mA,load_error_mA,board_sig_V,remote_sig_V,logger_ratio,reference_psi,reference_error_psi,temp_C,temp_error_C,step_id,calibration_sha256\n'+
-                ''.join(f'{j*10},5,4.98,10,10,1,{load},1,{v},.1,{temp},.5,L{j//2%2}T{j//4}P{j%2},{run["calibration_sha256"]}\n' for j,(temp,load,v) in enumerate(
+            path.write_text('t_us,board_V,remote_V,supply_mV,return_mV,error_mV,load_mA,load_error_mA,board_sig_V,remote_sig_V,logger_ratio,reference_psi,reference_error_psi,temp_C,temp_error_C,step_id,calibration_sha256,signal_adc_V,exc_adc_V,acquisition_us,validity,quality,oil_flags,indicated_psi,unclamped_residual_psi\n'+
+                ''.join(f'{10000+j*50000},5,4.98,10,10,1,{load},1,{v},.1,{temp},.5,L{j//2%2}T{j//4}P{j%2},{run["calibration_sha256"]},{raw_adc("SIG",4.492 if j%2 else .508)},{raw_adc("EXC",5)},{9000+j*50000},1,0,0,{149.7 if j%2 else .3},{-.3 if j%2 else .3}\n' for j,(temp,load,v) in enumerate(
                 itertools.product([0,60],[15,73],['.508,.498,.1016,0','4.492,4.482,.8984,150']))))
         elif key=='display_wire':
             def stimulus(i):return round((30+i%100/10)*6894.757)
-            path.write_text('t_us,id,pressure_Pa,source_us\n'+''.join(f'{i*50000+10000},{i},{stimulus(i)},{i*50000}\n' for i in range(-1,1200)))
+            path.write_text('t_us,id,pressure_Pa,source_us,validity,quality\n'+''.join(f'{i*50000+10000},{i},{stimulus(i)},{i*50000},1,0\n' for i in range(-1,1200)))
         elif key=='presentation':
             path.write_text('t_us,frame,id,glyph_psi\n'+''.join(f'{i*50000+30000+j*10000},{5*(i+1)+j},{i},{stimulus(i)/6894.757:.1f}\n'
                 for i in range(-1,1200) for j in range(5)))
         elif key=='station':
-            path.write_text(json.dumps(dict(version=3,pre_cycle=readback,fits=sim['fits'],bounds=sim['bounds'],readback_sha256=run['calibration_sha256'],open_before_enable=True,open_after_shutdown=True,mode='fixture',verdict='electrical sweep only',outputs_off=True,unit=run['unit'],crc=run['calibration_crc'],
-                equipment=dict(profile=7,firmware_sha256=run['logger_sha']),power_trace='power_cycle',before_boot='A'*16,after_boot='B'*16)))
+            path.write_text(json.dumps(dict(sim,mode='fixture',power_trace='power_cycle')))
+        elif key=='calibration_pre':
+            path.write_bytes((evidence/'host-station.json.pre_cycle.uart').read_bytes())
         else:path.write_text('synthetic test '+key)
         meta.update(file=key,sha256=digest(path))
     def review():
@@ -188,18 +231,66 @@ with tempfile.TemporaryDirectory() as d:
         path.write_text(raw)
         run['artifacts'][k]['sha256']=digest(path)
     bad_file('reset_and_bulk',lambda _: '\n'.join(trace(bs=7045,bw=7085))+'\n','late recording')
-    bad_file('reset_and_bulk',lambda _: '\n'.join(trace(lag=3914))+'\n','late recording')
-    bad_file('reset_and_bulk',lambda _: '\n'.join(trace(lag=3913))+'\n','unreconciled sd_s')
+    bad_file('reset_and_bulk',lambda _: '\n'.join(trace(lag=3915))+'\n','late recording')
+    # Both limits include two independent edge errors. Reaching 180 or
+    # 420 on an uncorrected trace must fail before inspecting a summary.
+    def reset_change(raw,cycle,edge):
+        lines=raw.splitlines()
+        for i in range(1,len(lines)):
+            fields=lines[i].split(',')
+            if fields[1]==cycle:
+                t=int(fields[0])//1000-(2000 if cycle=='B' else 0)
+                fields[3]=str(int(t>=edge))
+                if cycle=='B' and t<edge:fields[4]='0'
+                lines[i]=','.join(fields)
+        return '\n'.join(lines)+'\n'
+    bad_file('reset_and_bulk',lambda x:reset_change(x,'A',180),'reset release')
+    bad_file('reset_and_bulk',lambda x:reset_change(x,'B',420),'reset release')
+    bad_file('reset_and_bulk',lambda x:x.replace('-1000,A,0,0,0,0,0,0,3.3,.15,10,.1,13.45,cold,1,12,0,0,.70,0,1,1',
+                       '-1000,A,0,0,0,0,0,0,3.3,.15,10,.1,13.45,cold,1,12,0,0,.70,0,1,0'),'missing gate')
+    bad_file('reset_and_bulk',lambda x:x.replace('880000,A,1,1,1,1,1,1,3.3,.15,.2,.1,3.65',
+        '880000,A,1,1,1,1,1,1,3.3,.15,10,.1,13.45'),'renewed charging')
+    bad_file('reset_and_bulk',lambda x:x.replace('3.3,.15,.2,.1,3.65','3.3,.15,10,.1,13.45'),'missing edge')
+    print('PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge')
+    def replace_file(k,raw):
+        (folder/k).write_text(raw)
+        run['artifacts'][k]['sha256']=digest(folder/k)
+    replace_file('attempts',history(3914))
+    bad_file('reset_and_bulk',lambda _: '\n'.join(trace(lag=3914))+'\n','unreconciled sd_s')
     profile=(folder/'reset_and_bulk')
     before=profile.read_bytes()
-    profile.write_text('\n'.join(trace(lag=3913))+'\n')
+    profile.write_text('\n'.join(trace(lag=3914))+'\n')
     run['artifacts']['reset_and_bulk']['sha256']=digest(profile)
     run['measured_bounds']['sd_s']=4.99902
     cli(True,'MANUAL REVIEW REQUIRED')
     profile.write_bytes(before)
     run['artifacts']['reset_and_bulk']['sha256']=digest(profile)
-    run['measured_bounds']['sd_s']=2.03602
+    replace_file('attempts',history())
+    run['measured_bounds']['sd_s']=2.01702
+    replace_file('reset_and_bulk','\n'.join(trace(slow=60))+'\n')
+    cli(True,'MANUAL REVIEW REQUIRED')
+    profile.write_bytes(before)
+    run['artifacts']['reset_and_bulk']['sha256']=digest(profile)
+    run['measured_bounds']['sd_s']=2.07802
+    bad_file('reset_and_bulk',lambda _: '\n'.join(trace(sd=831,ready=20))+'\n','early card ready')
+    bad_file('reset_and_bulk',lambda x:x.replace('50000,A,1,','50000,A,0,',1),'early pulse')
+    bad_file('reset_and_bulk',lambda x:x.replace('838000,A,1,1,1,1','838000,A,1,1,1,0',1),'early SD')
+    bad_file('attempts',lambda x:x.replace('1872000','1800000'),'stale retry stamps')
+    bad_file('attempts',lambda x:x.replace('"lost": 0','"lost": 1'),'worker history')
+    bad_file('reset_and_bulk',lambda x:x.replace('restored,1,12,1,0,.70,10','restored,0,11,1,0,.70,10',1),'early pulse')
+    bad_file('attempts',lambda x:x.replace('864000','859000',1),'attempt access')
+    print('PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection')
     bad_file('display_wire',lambda x:x.replace('2010000,40,'+str(stimulus(40))+',2000000','1999000,40,'+str(stimulus(40))+',1989000'),'sustained wire rate')
+    for field in ('commands','readings','residuals','retest','open_signal','calibrated'):
+        bad_file('station',lambda x:json.dumps({k:v for k,v in json.loads(x).items() if k!=field}),'')
+    for key in ('calibration_pre','calibration_readback'):
+        bad_file(key,lambda x:x[:-1],'calibration digest')
+    bad_file('station',lambda x:x.replace('CAL ADC SIG','CAL ADC EXC',1),'out-of-order')
+    bad_file('station',lambda x:x.replace('CAL BOOT 0000000000000002','CAL BOOT 0000000000000001',1),'nonce')
+    bad_file('station',lambda x:x.replace('"ratio_upper": ','"ratio_upper": 1, "hidden": ',1),'station replay')
+    print('PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.')
+    from pressure_test import vectors
+    vectors(folder,run,sim,evidence,cli)
     bad_file('loom',lambda x:x.replace('L1T1P1','L0T0P0'),'duplicate')
     bad_file('loom',lambda x:x.replace(',73,1,4.492',',71.99,1,4.492'),'step outside')
     bad_file('pressure_plan',lambda x:x.replace('[15, 73]','[15, 17]'),'ambiguous steps')
@@ -208,9 +299,20 @@ with tempfile.TemporaryDirectory() as d:
     for old,new,why in [('3.29,3.43','3.20,3.43','3V3 envelope'),('TEST,0,225','TEST,3,225','power profile'),('225,5','238,5','esp_ble_peak'),
                         ('910,10','925,10','u121_total_peak'),('116,3,4','116,3,6','write overlap')]:
         bad_file('power_peaks',lambda x:x.replace(old,new),why)
+    for k,old,new,why in [('power_peaks','225,5,170,5','225,5,0,5','unresolved load'),
+        ('power_peaks','PROBE1,test_power_peaks,0','PROBE1,test_power_peaks,1','clipping'),
+        ('power_peaks','20000,write','20001,write','window coverage'),
+        ('sd_activity',',fsync,512',',fsync,0','unresolved load'),
+        ('sd_activity','20100,20050','20100,22000','activity alignment'),
+        ('sd_activity','10000,mount','10000,other','missing load case'),
+        ('sd_activity','TEST,1,retry','WRONG,1,retry','activity alignment'),
+        ('instruments','40000','20000','bandwidth'),('instruments','2027','2025','calibration')]:
+        bad_file(k,lambda x:x.replace(old,new),why)
+        print('REJECT',k,why)
+    (evidence/'synthetic-unresolved.csv').write_text((folder/'power_peaks').read_text().replace('225,5,170,5','225,5,0,5'))
     # Even a self-consistently rehashed non-nominal configuration must fail.
     saved=copy.deepcopy(run)
-    artifacts={k:(folder/k).read_bytes() for k in ('station','calibration_readback','pressure_plan','loom')}
+    artifacts={k:(folder/k).read_bytes() for k in ('station','calibration_readback','calibration_pre','pressure_plan','loom')}
     altered=readback.replace('0.1000000','0.1100000').replace('0.9000000','0.9100000')
     new_hash=hashlib.sha256(altered.encode()).hexdigest()
     for k,raw in artifacts.items():
@@ -218,6 +320,10 @@ with tempfile.TemporaryDirectory() as d:
             b'0.1000000',b'0.1100000').replace(b'0.9000000',b'0.9100000'))
         run['artifacts'][k]['sha256']=digest(folder/k)
     run['calibration_sha256']=new_hash
+    damaged=json.loads((folder/'station').read_text())
+    damaged['pre_sha256']=new_hash
+    (folder/'station').write_text(json.dumps(damaged))
+    run['artifacts']['station']['sha256']=digest(folder/'station')
     cli(False,'nominal calibration only')
     for k,raw in artifacts.items():(folder/k).write_bytes(raw)
     run=saved
@@ -240,18 +346,18 @@ with tempfile.TemporaryDirectory() as d:
                           ('reset_and_bulk','190000,A,1,1','190000,A,1,0','unreconciled reset'),
                           ('record.csv',',PASS,',',FAIL,','failed or incomplete'),
                           ('record.csv',',U401,366,',',C407 U401,365,','traveler identity'),
-                          ('record.csv','A'*16,'C'*16,'traveler identity'),
-                          ('station','B'*16,'A'*16,'retention')]:
+                          ('record.csv',sim['before_boot'],'C'*16,'traveler identity'),
+                          ('station','"after_boot": "'+sim['after_boot'],'"after_boot": "'+sim['before_boot'],'retention')]:
         bad_file(k,lambda text:text.replace(old,new,1),why)
     bad_file('presentation',lambda text:'\n'.join([text.splitlines()[0]]+text.splitlines()[3:]),'pre-roll')
     bad_file('display_wire',lambda x:x.splitlines()[0]+'\n'+''.join(
-        f'{i*50000+10000},{i},{275790+i%2},{i*50000}\n' for i in range(-1,1200)),'ambiguous rendered')
+        f'{i*50000+10000},{i},{275790+i%2},{i*50000},1,0\n' for i in range(-1,1200)),'ambiguous rendered')
     bad_file('display_wire',lambda x:x.splitlines()[0]+'\n'+''.join(
-        f'{i*50000+10000},{i},{stimulus(i)},{i//2*100000}\n' for i in range(-1,1200)),'source time')
+        f'{i*50000+10000},{i},{stimulus(i)},{i//2*100000},1,0\n' for i in range(-1,1200)),'source time')
     print('PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames')
     bias=((.90*4.822+.030)/4.911-.9)*187.5
     assert -1.92<bias<-1.91
-    bad_file('loom',lambda x:x.replace('5,4.98,10,10,1,73,1,4.492,4.482,.8984','4.911,4.822,59,30,1,73,1,4.3698,4.3398,.8898'),'unreconciled')
+    bad_file('loom',lambda x:x.replace('5,4.98,10,10,1,73,1,4.492,4.482,.8984','4.911,4.822,59,30,1,73,1,4.3698,4.3398,.8898').replace(raw_adc('SIG',4.492),raw_adc('SIG',4.449)),'fitted ADC')
     # Keep drop, current and all electrical summaries consistent. Isolate the
     # installed pressure decision by changing only the reference measurement.
     bad_file('loom',lambda x:x.replace(',.8984,150,.1,60',',.8984,150,1.1,60'),'installed_error_psi')
@@ -265,12 +371,16 @@ with tempfile.TemporaryDirectory() as d:
     (folder/'record.csv').rename(folder/'saved')
     cli(False)
     (folder/'saved').rename(folder/'record.csv')
+    from routine_test import exercise
+    exercise(folder,run,cli)
     # A prior failure can be superseded, never silently replaced.
     prior=folder.parent/'old'
     prior.mkdir()
     parent=copy.deepcopy(run)
     parent.update(run_id='old')
-    write_record(prior/'record.csv',[dict(r,run_id='old',result='FAIL') for r in records])
+    import shutil
+    for name in run['artifacts']:shutil.copyfile(folder/name,prior/name)
+    write_record(prior/'record.csv',[dict(r,run_id='old',result='FAIL' if r['test_id']=='A01' else r['result']) for r in records])
     parent['artifacts']['record.csv']['sha256']=digest(prior/'record.csv')
     (prior/'run.json').write_text(json.dumps(parent))
     here=folder
@@ -282,6 +392,31 @@ with tempfile.TemporaryDirectory() as d:
     station=json.loads((folder/'station').read_text())
     cli(True,'MANUAL REVIEW REQUIRED')
     traveler(here,run,station)
+    print('Full parent and child SHA256',digest(prior/'run.json'),digest(folder/'run.json'))
+    for name in ('scope_power','reset_and_bulk'):
+        p=prior/name
+        p.unlink()
+        if name=='reset_and_bulk':p.write_text('altered')
+        cli(False,name+' raw artifact')
+        p.unlink(missing_ok=True)
+        p.symlink_to(folder/name)
+        cli(False,name+' raw artifact')
+        p.unlink()
+        shutil.copyfile(folder/name,p)
+    grand=folder.parent/'middle'
+    shutil.copytree(prior,grand)
+    mid=dict(parent,run_id='middle',parent_run='old',parent_sha256=digest(prior/'run.json'))
+    write_record(grand/'record.csv',[dict(r,run_id='middle',parent_run='old',parent_sha256=mid['parent_sha256']) for r in records])
+    mid=copy.deepcopy(mid)
+    mid['artifacts']['record.csv']['sha256']=digest(grand/'record.csv')
+    (grand/'run.json').write_text(json.dumps(mid))
+    bind('middle',digest(grand/'run.json'))
+    cli(True,'MANUAL REVIEW REQUIRED')
+    (prior/'assembly').write_text('altered grandparent')
+    cli(False,'assembly raw artifact')
+    shutil.copyfile(folder/'assembly',prior/'assembly')
+    bind('old',digest(prior/'run.json'))
+    print('PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked')
     # Populate a real retest draft through the operator CLI, including the split.
     child=folder.parent/'new'
     subprocess.run([sys.executable,str(Path(__file__).with_name('traveler.py')),str(child),

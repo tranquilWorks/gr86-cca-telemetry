@@ -148,3 +148,54 @@ with (home/'checks/234/restart.csv').open('w',newline='') as f:
     w.writeheader()
     w.writerows(recover)
 print('PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve',min(x['rise_margin_V'] for x in recover))
+
+# Independent resistance / TCR, comparator, hysteresis and leakage signs.
+# Endpoints maximize the affine / monotonic terms at fixed temperature.
+bounds=[]
+for temp,state in product((-20,25,60,85),('discharged','retained','running')):
+    span=abs(temp-25)
+    cases=[]
+    for signs in product((-1,1),repeat=9):
+        a,b,c,d,e,f,g,h,i=signs
+        rt=3300*(1+.001*a)*(1+25e-6*d*span)
+        rb=169*(1+.001*b)*(1+25e-6*e*span)
+        rf=40000*(1+.01*c)*(1+100e-6*f*span)
+        on=state=='running'
+        main=.8 if on else .01
+        total=1.8 if on else .02
+        v=.5+.0075*g+(0 if on else .026+.006*h)
+        gate=7.2-.1*main if on else 5 if state=='retained' else 0
+        uv=(v*(1+rt/rb+rt/rf)+rt*i*1e-5-gate*rt/rf)/(1+rt/rf if on else 1)
+        pre=uv+total*.10+main*.12
+        cases.append((pre,rt,rb,rf,v,gate,i))
+    for drop in ([1.15] if on else [.75,1.15]):
+        low=min(cases)[0]+drop
+        high,rt,rb,rf,v,gate,i=max(cases)
+        high+=drop
+        bounds.append(dict(temp_C=temp,state=state,d101_V=drop,sign_cases=len(cases),
+            top_k=rt,bottom_k=rb,feedback_k=rf,comparator_V=v,gate_or_boost_V=gate,
+            leakage_nA=i*10,low_V=low,high_V=high,reserve_12_mV=(12-high)*1000))
+        if drop==.75 and state=='discharged':
+            print('Discharged',temp,'C adverse margin mV',round((12-high)*1000,3))
+            if temp==-20:assert abs((12-high)*1000-49.49)<.01
+profiles=[]
+for temp,volts,ms,repeat in product((-20,25,60,85),(12,12.5,14),(1,100,1000),(False,True)):
+    def highest(state,drop):
+        return next(r['high_V'] for r in bounds if r['temp_C']==temp and r['state']==state and r['d101_V']==drop)
+    for start_drop in (.75,1.15):
+        cold,loaded=[max((r for r in rows if r['mode']==mode and r['F1_V']==12),key=lambda r:r['main_transition_F1_V']) for mode in ('cold','running dropout')]
+        cold=dict(cold,main_transition_F1_V=highest('discharged',start_drop),temp_C=temp)
+        loaded=dict(loaded,main_transition_F1_V=max(highest('running',1.15),loaded['main_transition_F1_V']),
+                    display_transition_F1_V=max(r['display_transition_F1_V'] for r in rows if r['mode']=='running dropout'))
+        case=replay(cold,loaded,volts,ms,repeat)
+        supported=volts>=12.5 or start_drop==.75
+        assert (case['main_on'] and case['display_qualified'])==supported
+        case.update(start_drop_V=start_drop,loaded_drop_V=1.15,claimed=supported,
+                    f1_good_from_end_ms=math.ceil(ms*6/(volts-6))-ms)
+        profiles.append(case)
+for name,study in [('thresholds',bounds),('ramps',profiles)]:
+    with (home/f'checks/82e/{name}.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,list(study[0]))
+        w.writeheader()
+        w.writerows(study)
+print('PASS independent-sign ramp controls',len(profiles),'unsupported',sum(not x['claimed'] for x in profiles))

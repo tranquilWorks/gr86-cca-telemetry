@@ -1,4 +1,4 @@
-# Supplier and cost review • 14 December 2026
+# Supplier and cost review • 16 December 2026
 
 [Unsent RFQ](RFQ.md) · [public leads](leads.csv) · [price sensitivity](sensitivity.txt) · [wider feedback sweep](wide.csv.gz)
 
@@ -17,7 +17,7 @@ Run from this directory with PY and K9 as in [verification](../../VERIFICATION.m
     python3 split.py /tmp/E9-feedback-review R122 R123
     python3 quote.py 25 /path/to/engineering-estimate.csv R122 R123
 
-Use the matching BOM, CPL, SMT, manual, contact and placement lists, both replacement paste layers, owner list and quote schedules together. The generated files are for DFM review. Copper, holes, solder mask and component locations stay unchanged. The serial traveler must identify the exact split. Run python3 split.py with no arguments to replay all seven cases. The audit checks the requested route column. Review the signed quote separately for actual supply, exact owner parts, supplier stack and exclusions. No allocation, MOQ relief or price target is implied by selecting an alternate split.
+Use the matching BOM, CPL, SMT, manual, contact and placement lists, both replacement paste layers, owner list and quote schedules together. The generated files are for DFM review. Copper, holes, solder mask and component locations stay unchanged. The serial traveler must identify the exact split. Run python3 split.py with no arguments to replay all seven cases. The audit checks the requested route and actual assembly responsibility for every reference. Review the signed quote separately for actual supply, exact owner parts, supplier stack and exclusions. No allocation, MOQ relief or price target is implied by selecting an alternate split.
 
 ## What changed in the estimate
 
@@ -59,10 +59,24 @@ The historical screen would spend about $5,458 across two separate starts of 25 
 
 The lot checker resolves each signed_source_file under the returned schedule directory. It rejects missing, empty, self-referencing and out-of-directory sources and verifies exactly 64 hexadecimal SHA-256 digits against the actual bytes. This verifies file identity only. Independently confirm signatures, issuer, covered rows, date and reserved stock. A different owner split requires issuing the corresponding controlled schedules before applying these checks.
 
-### Allocation control for E9.5
+### Allocation control for E9.6
 
 [Approved supplier identifiers](suppliers.csv) start empty. Purchasing controls this file separately from returns. Record the canonical uppercase supplier_id and one approved issuer spelling per row, with the same ID for all approved aliases of one supplier. Review changes independently. Preserve signed originals. Reject unlisted issuers and ambiguous aliases. Trim and compare issuer names without case. Allocation IDs must contain only ASCII letters, digits and \`_.:/-\`, begin with a letter or digit and contain no whitespace. Compare IDs without case. For a case-sensitive system, obtain unambiguous signed identifiers before counting separately.
 
 Allocate each exact MPN or named service against one supplier and reservation. A signed document may cover many rows under that key. Renaming the file, changing case on its hash, or assigning the same bytes to a second key creates no new stock. Enter confirmed_qty equal to allocated on an independent line. For a single signed A/B split, repeat the identical allocation ID, quote ID, source digest and approved uppercase split_id. Enter each lot's allocated quantity equal to buy, including loss and excess. The two allocations must sum to the same confirmed_qty printed on both rows. The pooled alternative must have its own reservation and original. Inspect the signed split against the allocation before accepting the numerical result.
 
 The [cost replay](../../checks/234/cost.txt) uses historical partial prices. All 169 lines per schedule remain unsigned. Quote the complete assembly, calibration, qualification and unit testing separately. Include expected scrap, rework, freight, tax and packaging. The comparison cannot establish a sale price until those inputs and dated stock are available.
+
+## Return and cost check
+
+Use approved_route equal to factory, owner or service. The requested route describes sourcing. Factory consignment still requires factory assembly. The only default owner part is U401. The [split report](splits.txt) includes SHA-256 of normalized artwork and aperture-flash pairs for both faces of each of seven choices. Each packet includes the matching A, B and pool schedules. Before an exception, purchasing keeps exceptions.json in this directory under separate control. Key it by each moved reference and include ref, approved_by, failure, failure_sha256, approval and approval_sha256. Give relative paths to the original factory inability to supply and explicit signed approval. Verify the authority and scope of those documents before selecting the packet. Use the same extra reference arguments after the return paths for quote.py, lots.py or cost.py.
+
+For each approved issuer specify the controlled Ed25519 public_key path in suppliers.csv. Keep the trusted register and keys outside supplier control. Preserve the original bytes unchanged with a detached signature in the adjacent file with .sig appended. The verifier uses OpenSSL 3. If the supplier uses a different signature format, hold that return for independent authentication and an approved verification method. A verified signature authenticates only those bytes. Purchasing must independently reconcile the actual signed quantities, suffixes, reservation, authorized split, packaging, schedules, lead time and validity against the transcription. No supplier has supplied a verified reservation.
+
+[Shortfalls by schedule](../../checks/82e/shortfalls.csv) show the requested quantity, historical pricing quantity, dated stock and arithmetic deficit, including tier overbuy. A blank indicates missing data. [Partial economics](../../checks/82e/economics.csv) includes four unqualified connector-number matches. No missing position is considered free. Confirm life cycle, PCN, storage, approved unit price and assembly route for every line. No alternate is approved.
+
+Fill a separate copy of [cost-input.csv](cost-input.csv) in schedule order. From this directory run the following with actual ISO need dates and supplier originals.
+
+    python3 cost.py DATE_A DATE_B A.csv B.csv pool.csv INPUT.csv
+
+Quote A and B six months apart. Reconfirm before B. Include PCB, SMT, manual operations, programming, calibration, test, fixture, yield and rework services, freight, tax and duty in the 13 LOT charges. Material buy includes losses, MOQ and excess. Add incremental setup, packaging, carrying, disposal of excess and scrap only once. Enter total additional operator, owner and rework minutes as disjoint quantities, fully burdened hourly cost and expected good units. Exclude those minutes from service pricing. Document exclusions and explicit zeros in evidence. Keep original dated invoices or estimates. Compare each full cost per start and per sale against the lower of $96 per start and $100 per good unit under the 24-of-25 model. Reject incomplete inputs. A negative margin needs a funded economic revision before proceeding.

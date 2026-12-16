@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
+python3 -c "import sys; sys.exit(0 if __debug__ else 1)"
 python3 tools/margins.py
 python3 tools/review_power.py
 python3 tools/review_power.py --catalog
@@ -15,7 +16,10 @@ python3 station/corners.py
 python3 desktop/test_replay.py
 python3 bench/verify.py
 python3 bench/procurement/test_lots.py
+python3 bench/procurement/cost.py
 python3 desktop/test_review.py
+python3 desktop/test_loss.py
+python3 desktop/test_boots.py
 python3 tools/images.py
 python3 tools/front.py
 python3 tools/power95.py

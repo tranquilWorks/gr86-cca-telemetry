@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.5 response to 5bf72ed and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.6 response to 82e1431 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -112,27 +112,57 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
-## E9.5 replay
+## E9.6 reproduction
 
-The [independent reproducer](../../reviews/B3-E9/5bf72ed/replay.py) expects the exact 5bf72ed tree. Run it against that checkout only. Keep its negative results. The [E9.5 log](checks/host-tests.txt) uses the successor harnesses. Run with Python assertions enabled.
+The [current register](checks/82e/ACTIONS.csv) uses the IDs in the December 16 [handoff](../../reviews/B3-E9/82e1431/CLOSURE.md). Earlier registers describe their respective baselines. See [the review index](../../reviews/CURRENT.md) for the tested commit. Keep the reviewed 82e1431 E9.5 tree separate from the successor.
 
-1. Follow [the pinned build recipes](SOFTWARE.md) twice in distinct output directories. Compare each application and partition binary. Verify the source digest, image checksums and slots with tools/images.py.
-2. Use the E9.5 controlled artwork. Set E94 to a separate E9 directory from the pinned 5bf72ed commit. For a fresh comparison run the following after tools/native.sh, with the environment above.
+1. Use disposable clean trees with Python assertions enabled. Before edits, the review was run at handoff 0b99a56608253bd25abdc861d4b8e4b9dee67173. Reproduce from that repository root. The tree contains the unchanged 82e1431 design plus the independent review. Combine stdout and stderr to include live diagnostics.
 
-```sh
-w=$(mktemp -d)
-sh tools/cam.sh "$w"
-"$CAM" tools/cam_review.py "$w" "$w/geometry.json" "$w/report.json"
-python3 tools/compare_cam.py "$w" "$w/report.json"
-"$CAM" tools/sense.py "$w/geometry.json"
-"$PY" tools/fit46.py
-"$CAM" tools/toes.py "$E94"
-python3 bench/procurement/lots.py
-python3 bench/first-article/test.py --template
+~~~sh
+r=rev2/reviews/B3-E9/82e1431
+python3 "$r/replay.py" . >/tmp/e95-replay.log 2>&1
+cmp "$r/results.txt" /tmp/e95-replay.log
+~~~
+
+2. In a separate clean copy of the tested successor, use C++17, OpenSSL 3, Python and the host prerequisites above. Python 3.11.2 was available here. The requested 3.12 interpreter was unavailable. Run from the successor root. The [host tests](checks/host-tests.txt) include the bench inspection, station, timing, telemetry, procurement and routine invalidation cases. The script regenerates deterministic outputs. Do not point the baseline-only failure probes at the successor.
+
+~~~sh
+cd rev2/qualification/E9
+r=../../reviews/B3-E9/82e1431
+sha256sum --quiet -c SHA256SUMS
 bash tools/test.sh
-sha256sum -c SHA256SUMS
-```
+sha256sum --quiet -c SHA256SUMS
+PYTHONPATH=desktop python3 "$r/boot_overlap.py" --fixed
+PYTHONPATH=desktop python3 "$r/withdrawal_gap.py" --fixed
+python3 "$r/validate.py"
+python3 "$r/power.py" .
+~~~
 
-Only creation timestamps may differ in these Gerber and drill comparisons. Preserve both export controls and the supplier hold. The station simulation artifact contains fresh challenges when regenerated. Keep it separate from hardware records. The [verification summary](checks/234/run.txt) distinguishes the reruns from archived results.
+3. Repeat [both builds](SOFTWARE.md) in two distinct output directories. Compare each application and partition binary with cmp and checks/images. Verify source manifest and run python3 tools/images.py. Keep random station challenges unique. The deterministic host fixture uses test challenges only. For production use new report filenames and preserve all outputs.
 
-See the [E9.5 matrix](checks/234/ACTIONS.csv) and [artifact comparison](checks/234/cam.txt). Rerun \`sh tools/power.sh "$w/reg"\` in a new directory after creating it and compare the resulting results/fullE9.csv with decompressed checks/regulator.csv.gz. The old 360 mA, 3.20 V, 12 V fixed diode and 50 ms scheduler cases remain deliberate negative controls. \`tools/power95.py\` evaluates the new limits against both stack models. A report row labeled operation_permitted_by_model cannot release any hardware. Require independent measurement through the [updated acceptance procedure](bench/first-article/CAPTURES.md).
+4. Set E95 to the unmodified 82e1431 E9 directory and use the pinned CAD environment above. Run in the successor E9 directory. Archive results outside the tree.
+
+~~~sh
+scratch=$(mktemp -d)
+w="$scratch/cam"
+mkdir "$w"
+bash tools/native.sh
+sh tools/cam.sh "$w"
+"$CAM" tools/cam_review.py "$w" "$w/geometry.json" "$w/original-9.json"
+python3 tools/compare_cam.py "$w" "$w/original-9.json"
+"$CAM" tools/sense.py "$w/geometry.json"
+"$CAM" tools/mask46.py "$w"
+"$PY" tools/fit46.py
+"$CAM" tools/toes.py "$E95"
+sh tools/render.sh "$w"
+python3 bench/procurement/split.py
+mkdir "$scratch/reg"
+sh tools/power.sh "$scratch/reg"
+cmp "$scratch/reg/results/fullE9.csv" <(gzip -dc checks/regulator.csv.gz)
+~~~
+
+Use Bash for process substitution. The wide routing and alternate export commands in the December 15 section were repeated. Both exited 2 with the specified holds. [Native and film replay](checks/82e/cam.txt) includes the alternate observations and unchanged board and ZIP digests. Reuse existing plots only after the independent comparison succeeds. Native rules, original placement orientation, D-356 and the schematic remain frozen. Use the new fixture page in the visual review.
+
+5. Only for a deliberate new issue, regenerate the example manifests with python3 desktop/test_replay.py --examples, the station dry run and both images. Regenerate run-template.json with python3 bench/first-article/test.py --template, then the complete host and bench logs. Run python3 tools/inventory.py with the sibling E8 baseline present, followed by a clean replay. The [delta ledger](checks/82e/delta.csv) compares E9.6 with E9.5. The root changes.csv retains the historical comparison to E8.
+
+Local success covers synthetic or file-based evidence only. The [capture contract](bench/first-article/CAPTURES.md), [signed lot workflow](bench/first-article/ROUTINE.md) and [draft RFQ](bench/procurement/RFQ.md) define the evidence still required. No supplier contact, physical measurement or independent approval was performed.

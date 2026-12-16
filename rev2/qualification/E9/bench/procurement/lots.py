@@ -1,7 +1,9 @@
 """Prepare three independent unsigned requests. Never infer allocation from stock."""
 import re,sys,csv,json,hashlib,datetime
 from pathlib import Path
-from quote import read,write,requests,audit,here,board,terms
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from signature import verify
+from quote import read,write,requests,audit,here,board,terms,approvals,selection
 out=board/'checks/46c'
 materials=read(board/'assembly/sourcing.csv')
 manual={r['Designator'] for r in read(board/'assembly/manual.csv')}
@@ -47,26 +49,38 @@ def verify_source(schedule,row):
     if (not source.is_relative_to(folder) or not source.is_file() or source==schedule.resolve()
         or source.stat().st_size==0 or hashlib.sha256(source.read_bytes()).hexdigest()!=claimed.lower()):
         raise ValueError('source missing, outside directory or digest mismatch')
+    return source
+
+def canonical(value):
+    import unicodedata
+    return ' '.join(unicodedata.normalize('NFKC',value).split()).casefold()
+
 def registry(path):
     result={}
     for r in read(path):
         supplier=r['supplier_id']
-        issuer=r['approved_issuer'].strip().casefold()
+        issuer=canonical(r['approved_issuer'])
         if not re.fullmatch('[A-Z0-9_-]+',supplier) or not issuer or issuer in result:
             raise ValueError('ambiguous supplier registry')
-        result[issuer]=supplier
+        key=path.parent/r['public_key']
+        if not key.is_file() or any(s==supplier and k!=key for s,k in result.values()):
+            raise ValueError('uncontrolled verification key')
+        result[issuer]=(supplier,key)
     return result
 
-def returns(files,dates,approved=here/'suppliers.csv'):
+def returns(files,dates,approved=here/'suppliers.csv',owner=frozenset({'U401'}),exceptions=None):
     money=[]
     suppliers=registry(approved)
     reservations={}
     originals={}
+    usage={}
+    verified=set()
+    if len(dates)!=3 or dates[0]!=dates[2] or dates[1]<=dates[0]:raise ValueError('schedule dates')
     for (label,n,month),path,need in zip(lots,files,dates,strict=True):
         rows=read(path)
-        cost=audit(rows,n,datetime.date.today())
+        cost=audit(rows,n,datetime.date.today(),owner,exceptions)
         for r in rows:
-            verify_source(path,r)
+            source=verify_source(path,r)
             end=dates[1] if label=='pool' else need
             if (r['schedule']!=label or r['currency']!='USD' or not r['allocation_id'].strip() or
                 not r['excess_owner'].strip() or not r['service_scope'].strip() or
@@ -76,7 +90,7 @@ def returns(files,dates,approved=here/'suppliers.csv'):
                 raise ValueError('schedule, evidence, expiry or cash terms')
             if r['refs']!='LOT' and datetime.date.fromisoformat(r['shelf_life'])<end:
                 raise ValueError('shelf life')
-            supplier=suppliers.get(r['issuer'].strip().casefold())
+            supplier,pub=suppliers.get(canonical(r['issuer']),(None,None))
             allocation=r['allocation_id']
             if (not supplier or supplier!=r['supplier_id'] or
                 not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.:/-]*',allocation)):
@@ -86,13 +100,25 @@ def returns(files,dates,approved=here/'suppliers.csv'):
             key=(supplier,allocation.casefold())
             sha=r['signed_source_sha256'].lower()
             if originals.setdefault(sha,key)!=key:raise ValueError('relabelled signed source')
+            if (source,pub,sha) not in verified:
+                verify(source,pub)
+                verified.add((source,pub,sha))
+            # Check scheduling scope *before* partitioning by material.
+            for token in (key,sha):
+                labels=usage.setdefault(token,set())
+                labels.add(label)
+                if 'pool' in labels and len(labels)>1:raise ValueError('pooled reservation reused')
             reservations.setdefault((*key,r['mpn']),[]).append((label,sha,r))
         money.append(cost)
     for group in reservations.values():
         labels={x[0] for x in group}
         if len(group)==1:
             row=group[0][2]
-            if row['split_id'] or int(row['confirmed_qty'])!=int(row['allocated']):
+            if len(usage[(row['supplier_id'],row['allocation_id'].casefold())])>1 and not row['split_id']:
+                # A document can include unsplit lines only alongside a real A/B split.
+                related=[g for k,g in reservations.items() if k[:2]==(row['supplier_id'],row['allocation_id'].casefold()) and len(g)==2]
+                if not related:raise ValueError('cross-lot document without approved split')
+            if row['split_id'] or int(row['allocated'])!=int(row['buy']) or int(row['confirmed_qty'])!=int(row['allocated']):
                 raise ValueError('orphan split or inconsistent quantity')
             continue
         if len(group)!=2 or labels!={'A','B'}:raise ValueError('reservation reused')
@@ -103,7 +129,9 @@ def returns(files,dates,approved=here/'suppliers.csv'):
             any(int(r['allocated'])!=int(r['buy']) for r in (a,b))):
             raise ValueError('unconfirmed or oversubscribed split')
     print('Two lots USD',sum(money[:2]),'pooled USD',money[2],'cash delta before carrying costs',sum(money[:2])-money[2])
+    return money
 if __name__=='__main__' and len(sys.argv)>1:
     a,b=map(datetime.date.fromisoformat,sys.argv[1:3])
     if b<=a:raise ValueError('lot order')
-    returns([Path(x) for x in sys.argv[3:]],(a,b,a))
+    extra=sys.argv[6:]
+    returns([Path(x) for x in sys.argv[3:6]],(a,b,a),owner=selection(extra),exceptions=approvals(here/'exceptions.json',extra))

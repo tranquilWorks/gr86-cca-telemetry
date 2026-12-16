@@ -97,7 +97,8 @@ def check_retention():
     assert list(split.routes())==read(power/'assembler.csv')
     for n in range(3):
         for extra in itertools.combinations(sorted(split.allowed),n):split.check(extra)
-    assert len((power/'splits.txt').read_text().splitlines())==7
+    lines=(power/'splits.txt').read_text().splitlines()
+    assert len(lines)==21 and sum(x.startswith('PASS paste ') for x in lines)==14
     print('Seven factory and owner splits reconcile with 367 total positions')
     traveler=read(fa/'record.csv')
     assert [r['test_id'] for r in traveler]==[f'{k}{i:02d}' for k,n in [('I',7),('A',9)] for i in range(1,n+1)]

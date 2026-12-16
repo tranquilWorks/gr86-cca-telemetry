@@ -54,7 +54,11 @@ for cpu in (360,240):
     values={r['ramp_uF']:round(r['U121_mA'],2) for r in cases}
     if cpu==360:
         assert [values[c] for c in [0,544,680,816,1432.08]]==[925.17,954.68,962.30,969.91,1004.42]
+    else:
+        assert [values[c] for c in (0,816,1432.08)]==[811.10,855.85,890.35]
     print('U121 mA at 8 V, 80%, ESP+BLE',cpu,'mA by ramp uF, 0 settled',values)
+assert any(not r['electrical_screen'] and r['efficiency']==.75 for r in loads)
+assert all(not r['operation_permitted_by_model'] for r in loads if r['ramp_uF'] and r['sd_mA'])
 accepted=[r for r in loads if r['proposed_envelope']]
 print('PASS',len(accepted),'of',len(loads),'in-profile current and rail screens including forced overlaps, highest Tj',
       round(max(r['junction_C'] for r in accepted),2),'C, min remaining after 10 mA',

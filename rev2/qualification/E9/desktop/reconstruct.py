@@ -180,7 +180,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.4',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.6',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0
@@ -226,6 +226,28 @@ def decode(parts,root,phase,alignment,windows):
     report['unjoined']=[p.name for files in parts.values() for p in files
                         if p.name not in {x['name'] for x in report['segments']}]
     if 'identity' not in report:report['review']='unit and boot unknown, never join by filename alone'
+    # Only negative evidence may cross a lost-record boundary. Clocks in
+    # this call belong to a single identity-checked mount chain. Mark every
+    # plausible match before selecting anchors. Positive decisions stay local.
+    withdrawn=defaultdict(list)
+    no_fix=defaultdict(list)
+    for c in clocks.values():
+        for epoch,decisions in c.decisions.items():
+            for d in decisions:
+                if not d['confirmed']:
+                    withdrawn[epoch,c.utc(d)].append(d['mono_us'])
+        for tod,times in c.retractions.items():
+            no_fix[tod].extend(times)
+    for c in clocks.values():
+        for f in c.fixes:
+            epoch=f['epoch_id']
+            utc=c.utc(f)
+            times=[f['mono_us']]+[d['mono_us'] for d in c.decisions.get(epoch,())
+                                 if d['confirmed'] and c.utc(d)==utc]
+            if any(0<=stamp-t<=500000 for stamp in withdrawn.get((epoch,utc),()) for t in times):
+                c.disputed[epoch]='withdrawn by GNSS'
+            if any(abs(stamp-f['mono_us'])<=500000 for stamp in no_fix.get(f['utc_ms_of_day'],())):
+                c.disputed[epoch]='GGA reports no fix'
     last_pair=None
     for number,c in clocks.items():
         c.finish()

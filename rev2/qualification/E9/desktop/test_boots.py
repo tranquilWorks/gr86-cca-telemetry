@@ -1,0 +1,73 @@
+"""Check trip chronology with two distinct boot tokens. Run from E9 with PYTHONPATH=desktop."""
+from test_replay import Writer,run
+from trip import coverage
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+evidence=Path(__file__).resolve().parents[1]/'checks/82e'
+for boot_seconds in (4,12,35):
+ with TemporaryDirectory() as tmp:
+    p=Path(tmp)
+    for session,base in enumerate((10,30),1):
+        w=Writer(p,session,120+session)
+        # SD can record CAN long before GNSS acquisition. Set a real observation
+        # close to boot and leave the first qualified PPS until the fix is ready.
+        w.add('GC1',2000000,4,64,b'\0'*4,fmt='I8s')
+        for i in range(112):
+            t=(4 if session==1 else boot_seconds)*1000000+i*100000
+            if i%10==0:
+                w.add('GP1',t,1,1000000,1,t//1000000)
+            if i:w.add('GZ1',t+110000,1,20261214,base*1000+(i-1)*100,i)
+            w.add('GT2',t+110000,1,20261214,base*1000+i*100,i+1)
+            w.add('GL1',t+110000,1,332000000,-1120000000,i+1,fmt='iiI')
+            w.add('GV1',t+110000,1,10000,0,i+1)
+    out=p/'out'
+    idx=run(p.glob('*.GR1'),out,100)
+    plan=json.loads((out/'trip-template.json').read_text())
+    plan.update(trip='drive',unit='0000000000000005')
+    for item in plan['sessions']:item['trip']='drive'
+    evidence.joinpath(f'boot-{boot_seconds}.json').write_text(json.dumps(
+        dict(input=plan,manifests=[json.loads((out/i['folder']/'manifest.json').read_text()) for i in plan['sessions']]),indent=2)+'\n')
+    try: gap,=coverage(out,plan)
+    except ValueError as er:
+        print(boot_seconds,'s to first verified time, rejected',er)
+        assert boot_seconds>9 and 'incompatible observed elapsed' in str(er)
+        assert not (out/'coverage.json').exists() and not (out/'coverage.svg').exists()
+        continue
+    print('first verified B uptime s',boot_seconds,'reported gap s',gap['duration_us']/1e6 if gap['duration_us'] else None,'uncertainty us',gap['uncertainty_us'],'reviews',[x['review'] for x in idx],'gap review',gap['review'])
+    assert boot_seconds==4 and gap['duration_us']==9000000 and gap['uncertainty_us']==700 and not gap['review'] and not any(x['review'] for x in idx)
+
+    (evidence/'coverage.json').write_bytes((out/'coverage.json').read_bytes())
+
+# Boundary with known A tail, same-boot unanchored remount, B without
+# anchors and C head. Removing a remount must not lose known A time.
+with TemporaryDirectory() as d:
+    root=Path(d)
+    idx=[]
+    plan=dict(trip='trip',unit='unit',sessions=[])
+    for i,(boot,lo,hi,stamp) in enumerate([('A',0,1000,0),('A',1200,2000,None),
+                                         ('B',0,1000,None),('C',0,1001,1001)]):
+        ident=dict(unit='unit',boot=boot)
+        pt=None if stamp is None else dict(boot_us=stamp,utc_us=3300 if i else 0,uncertainty_us=350)
+        name=str(i)
+        item=dict(identity=ident,boot_min=lo,boot_max=hi,first_verified=pt,last_verified=pt,
+                  segments=[dict(sha256=name,valid_bytes=1,size=1)])
+        idx.append(dict(folder=name,identity=ident))
+        plan['sessions'].append(dict(folder=name,boot=boot,sha256=[name],trip='trip'))
+        (root/name).mkdir()
+        path=root/name/'manifest.json'
+        path.write_text(json.dumps(item))
+    (root/'index.json').write_text(json.dumps(idx))
+    for span in (4000,4001,4002):
+        item['boot_max']=item['first_verified']['boot_us']=span-3000
+        path.write_text(json.dumps(item))
+        try:assert all(x['duration_us'] is None for x in coverage(root,plan)) and span<=4001
+        except ValueError as exc:assert span==4002 and 'incompatible' in str(exc)
+    ident['boot']=plan['sessions'][-1]['boot']='A'
+    path.write_text(json.dumps(item))
+    (root/'index.json').write_text(json.dumps(idx))
+    try:coverage(root,plan)
+    except ValueError as exc:assert 'reused boot' in str(exc)
+    else:raise AssertionError()
+    assert not (root/'coverage.json').exists()
+    print('PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A')

@@ -8,6 +8,34 @@ E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
 E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
 E9 300 s on, 1800 s off, 75 uA, passing 24 of 216
 E9 300 s on, 1800 s off, 168 uA, passing 0 of 216
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
 Seven factory and owner splits reconcile with 367 total positions
 ITP and ATP template contains 16 pending rows
 0 ohm, peak V and 5% settling ns 4.85982657 13.9175
@@ -20,9 +48,41 @@ PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
+PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
+PASS compiled oil model through CLI, 0.0799 invalid at 4 psi allowance, both clamps, stale, quality, ADC mismatch and NaN
+REJECT power_peaks unresolved load
+REJECT power_peaks clipping
+REJECT power_peaks window coverage
+REJECT sd_activity unresolved load
+REJECT sd_activity activity alignment
+REJECT sd_activity missing load case
+REJECT sd_activity activity alignment
+REJECT instruments bandwidth
+REJECT instruments calibration
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+REJECT routine ['substitution'] repeat affected qualification
+REJECT routine ['rework'] repeat affected qualification
+REJECT routine ['drift'] repeat affected qualification
+REJECT routine ['excursion'] repeat affected qualification
+REJECT routine ['unexpected_failure'] repeat affected qualification
+REJECT routine ['lot'] qualified configuration mismatch
+REJECT routine ['configuration', 'lot'] invalid qualification link
+REJECT routine ['configuration'] invalid qualification link
+REJECT routine ['utc_date'] expired calibration
+REJECT routine ['qualification_sha256'] invalid qualification link
+REJECT routine ['steps'] unit inspection incomplete
+REJECT routine ['files'] damaged storage
+REJECT routine ['serial'] serial or MAC
+REJECT routine [] damaged post
+REJECT routine [] signature verification failed
+PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
+Full parent and child SHA256 593ea24b2bd3dbe901f7b3211ee8db97271653c79d4cbb238554aaf995ecce7e 28bea5e250d3d1fb75011125a1ae4dde960cc133a69bc580989dfdddda4055fd
+PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence

@@ -80,7 +80,7 @@ class Simulation:
             return f'BOOT {key} {mac:016X} {self.boot:016X}'
         if s=='CAL SHOW':
             ready=len(self.bounds)==2
-            result=f'Device base MAC: {self.device}\nOil calibration device binding: matches\nRev1 oil model v5: ready={"yes" if ready else "no"} r0=0.1000000 r150=0.9000000 sensor_points=0 revision={self.revision} crc={self.revision:08X}\n'
+            result=f'Device base MAC: {self.device}\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready={"yes" if ready else "no"} r0=0.1000000 r150=0.9000000 sensor_points=0 revision={self.revision} crc={self.revision:08X}\n'
             for k in self.raw:
                 if len(self.raw[k])==2:
                     a,b=self.raw[k].values()
@@ -109,8 +109,29 @@ class Simulation:
             return 'ADC measured error bound saved'
         raise ValueError(s)
 
-def run(dut,fixture,report,connected=False):
-    report.update(version=3,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
+def canonical(raw):
+    # Retain raw in the command log. Only line endings are normalized.
+    raw.encode('ascii')
+    delimiter='\r\n' if '\r' in raw else '\n'
+    require(raw.endswith(delimiter) and '\r' not in raw.replace(delimiter,'') and
+            '\n' not in raw.replace(delimiter,''),'CAL SHOW framing')
+    return '\n'.join(raw[:-len(delimiter)].split(delimiter))
+
+def parse_final(raw,unit):
+    rows=canonical(raw).split('\n')
+    require(len(rows)==6 and rows[:3]==['Device base MAC: '+unit,'Oil calibration device binding: matches',
+        'Pressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains'],'CAL SHOW identity or fields')
+    model=re.fullmatch(r'Rev1 oil model v5: ready=yes r0=0\.1000000 r150=0\.9000000 sensor_points=0 revision=(\d+) crc=([0-9A-F]{8})',rows[3])
+    require(model and int(model[1])<=0xffffffff,'nominal calibration only')
+    parsed=dict(revision=int(model[1]),crc=model[2],unit=unit)
+    for k,row in zip(('SIG','EXC'),rows[4:]):
+        fit=re.fullmatch(r'  '+k+r' points=3 ADC (\d\.\d{6})/(\d\.\d{6})V -> connector (\d\.\d{6})/(\d\.\d{6})V E=(0\.\d{6})V verified=yes',row)
+        require(fit,'invalid '+k+' map')
+        parsed[k]=list(map(float,fit.groups()))
+    return parsed
+
+def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces=None):
+    report.update(version=4,serial=serial,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
     deadline=time.monotonic()+180
     def guard():
         require(time.monotonic()<deadline and fixture.guarded(),'fixture timeout or trip')
@@ -124,6 +145,7 @@ def run(dut,fixture,report,connected=False):
         return answer
     try:
         fixture.off()
+        require(serial.strip() and (fixture.simulated or serial!='SIM'),'unit serial required')
         require(fixture.is_off() and connected,'connection confirmation or unsafe output')
         meta=fixture.metadata()
         report['equipment']=meta
@@ -133,11 +155,13 @@ def run(dut,fixture,report,connected=False):
         require(meta.get('ports_unloaded') is True and meta.get('hardware_trip') is True and
                 0<meta.get('watchdog_ms',0)<=1000,'unloaded ports, hardware cutoff and watchdog required')
         today=dt.date(2026,12,14) if fixture.simulated else dt.date.today()
+        if audit_date:today=audit_date
+        report["date"]=today.isoformat()
         for k in ['DAC','DMM','relay','supply']:
             m=meta['instruments'][k]
             require(m['serial'] and dt.date.fromisoformat(m['cal'])<=today<dt.date.fromisoformat(m['due']),'instrument date')
         def show():
-            answer=cmd('CAL SHOW')
+            answer=canonical(cmd('CAL SHOW'))
             require(answer.splitlines()[0]=='Device base MAC: '+dut and
                     answer.count('Rev1 oil model v5:')==1,'wrong device or model')
             return answer
@@ -148,8 +172,11 @@ def run(dut,fixture,report,connected=False):
         def contacts(mode):
             branch=OPEN[0] if mode=='open' else report['passive_shunts'][mode][0]
             require(tuple(fixture.contacts())==(branch=='top',branch=='bottom'),'relay feedback')
+        used=set()
         def identity():
-            token=secrets.token_hex(8).upper()
+            token=next(nonces,'') if nonces is not None else secrets.token_hex(8).upper()
+            require(re.fullmatch('[A-F0-9]{16}',token) and token not in used,'nonce')
+            used.add(token)
             ans=cmd('CAL BOOT '+token)
             m=re.fullmatch(r'BOOT '+token+r' ([0-9A-F]{16}) ([0-9A-F]{16})',ans)
             require(m and int(m[2],16) and int(m[1],16) and
@@ -337,6 +364,8 @@ def run(dut,fixture,report,connected=False):
         require(fixture.stimulus_off() and confirm()==before,'pre-cycle retention')
         require(identity()==original,'unexpected reset')
         report['pre_cycle']=report['commands'][-2][1]
+        report['parsed']=parse_final(report['pre_cycle'],dut)
+        report['pre_sha256']=hashlib.sha256(report['pre_cycle'].encode()).hexdigest()
         trace=fixture.reboot()
         contacts('open')
         after=identity()
@@ -345,15 +374,18 @@ def run(dut,fixture,report,connected=False):
         require(fixture.metadata()==meta,'changed DUT or profile')
         report.update(after_boot=after,power_trace=trace)
         last=None
-        require(fixture.stimulus_off() and confirm()==before and report['commands'][-1][1]==report['pre_cycle'],'reboot retention')
+        require(fixture.stimulus_off() and confirm()==before and canonical(report['commands'][-1][1])==canonical(report['pre_cycle']),'reboot retention')
+        report['post_cycle']=report['commands'][-1][1]
+        require(parse_final(report['post_cycle'],dut)==report['parsed'],'readback changed')
         report.update(revision=before[0],crc=before[1])
         phase='rebooted'
         start_pair=len(report['readings'])
         report['retest']=sweep()
         require(all(report['retest'][k]<=v for k,v in bounds.items()),'reboot drift')
         paired(start_pair)
-        report['readback_sha256']=hashlib.sha256(report['pre_cycle'].encode()).hexdigest()
+        report['readback_sha256']=hashlib.sha256(report['post_cycle'].encode()).hexdigest()
         require(identity()==after and confirm()==before,'post-cycle identity or calibration drift')
+        require(parse_final(report['commands'][-1][1],dut)==report['parsed'],'final readback drift')
         report['verdict']='electrical sweep only'
     finally:
         fixture.off()
@@ -362,19 +394,49 @@ def run(dut,fixture,report,connected=False):
         if not report['outputs_off']:report['verdict']='abort'
         require(report['outputs_off'],'shutdown failed')
 
+def audit(record,date):
+    """Run the exact acceptance arithmetic against a read-only transcript."""
+    commands=iter(record['commands'])
+    observations=iter(record['readings'])
+    class Transcript(Simulation):
+        simulated=False
+        def command(self,s):
+            item=next(commands,None)
+            require(item and len(item)==2 and item[0]==s,'missing or out-of-order command')
+            return item[1]
+        def metadata(self):return record['equipment']
+        def observe(self):
+            r=next(observations,None)
+            require(r,'missing observation')
+            return *r['meter_V'],r['amps'],True
+        def baseline(self):return record['baseline_V']
+        def reboot(self):return record['power_trace']
+    expected={}
+    tokens=(s[9:] for s,_ in record['commands'] if s.startswith('CAL BOOT '))
+    run(record['unit'],Transcript(),expected,True,record['serial'],audit_date=date,nonces=tokens)
+    require(json.loads(json.dumps(expected,allow_nan=False))==record,'station replay or evidence mismatch')
+
+def persist(path,report):
+    for key in ('pre_cycle','post_cycle'):
+        if key in report:
+            with Path(str(path)+'.'+key+'.uart').open('xb') as f:f.write(report[key].encode('ascii'))
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('report',type=Path)
     p.add_argument('--adapter',help='commissioned Python module providing open_fixture()')
     p.add_argument('--unit',default='02:00:00:00:00:09')
+    p.add_argument('--serial',default='SIM')
     p.add_argument('--confirmed',action='store_true')
     args=p.parse_args()
     report={}
     with args.report.open('x') as f:
         try:
             fixture=importlib.import_module(args.adapter).open_fixture() if args.adapter else Simulation()
-            run(args.unit,fixture,report,args.confirmed)
+            run(args.unit,fixture,report,args.confirmed,args.serial)
         except Exception as exc:
             report.update(verdict='abort',error=str(exc))
             raise
-        finally:json.dump(report,f,indent=2,allow_nan=False)
+        finally:
+            json.dump(report,f,indent=2,allow_nan=False)
+            persist(args.report,report)

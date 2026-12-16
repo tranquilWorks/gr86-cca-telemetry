@@ -55,7 +55,7 @@ cca_telemetry.ino.partitions.bin: OK
 dash.ino.bin: OK
 dash.ino.partitions.bin: OK
 partitions.csv: OK
-8bec449767203cc30b2b29b644d8b9d67682fccc378c472854d8118afd60a4e4
+62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86
 28 firmware GPIO bindings match the SD-B board contract
 test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
 test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
@@ -92,9 +92,11 @@ test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check
 Ran 30 tests in 0.030s
 
 OK
-.............................................
+......................................worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,880000,1872000
+.......
 ----------------------------------------------------------------------
-Ran 45 tests in 7.988s
+Ran 45 tests in 8.053s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -142,6 +144,7 @@ PASS independent metered reference framing and rejection of legacy mixed respons
 PASS intermediate reset and lost acknowledgment quarantined
 PASS both meter spreads and open contacts before and after power
 PASS rebooted stale individual channels and excessive pair skew fail closed
+Compiled SHOW 441 440 3d3219b08831922f931a687b6e99f9c85cfafd6de145b554679de8446282d4c2 3d3219b08831922f931a687b6e99f9c85cfafd6de145b554679de8446282d4c2
 PASS 170 firmware command sweeps through interlock, save, CRC reload and reboot retest, 10880 endpoint pairs, runtime guard unchanged
 PASS injected low-range residual 0.006365595143128289 guarded by 0.009067
 PASS open SIG repeat rejected 0.003433 saved 0.00273
@@ -161,6 +164,34 @@ E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
 E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
 E9 300 s on, 1800 s off, 75 uA, passing 24 of 216
 E9 300 s on, 1800 s off, 168 uA, passing 0 of 216
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
 Seven factory and owner splits reconcile with 367 total positions
 ITP and ATP template contains 16 pending rows
 0 ohm, peak V and 5% settling ns 4.85982657 13.9175
@@ -173,33 +204,103 @@ PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
+PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
+PASS compiled oil model through CLI, 0.0799 invalid at 4 psi allowance, both clamps, stale, quality, ADC mismatch and NaN
+REJECT power_peaks unresolved load
+REJECT power_peaks clipping
+REJECT power_peaks window coverage
+REJECT sd_activity unresolved load
+REJECT sd_activity activity alignment
+REJECT sd_activity missing load case
+REJECT sd_activity activity alignment
+REJECT instruments bandwidth
+REJECT instruments calibration
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+REJECT routine ['substitution'] repeat affected qualification
+REJECT routine ['rework'] repeat affected qualification
+REJECT routine ['drift'] repeat affected qualification
+REJECT routine ['excursion'] repeat affected qualification
+REJECT routine ['unexpected_failure'] repeat affected qualification
+REJECT routine ['lot'] qualified configuration mismatch
+REJECT routine ['configuration', 'lot'] invalid qualification link
+REJECT routine ['configuration'] invalid qualification link
+REJECT routine ['utc_date'] expired calibration
+REJECT routine ['qualification_sha256'] invalid qualification link
+REJECT routine ['steps'] unit inspection incomplete
+REJECT routine ['files'] damaged storage
+REJECT routine ['serial'] serial or MAC
+REJECT routine [] damaged post
+REJECT routine [] signature verification failed
+PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
+Full parent and child SHA256 593ea24b2bd3dbe901f7b3211ee8db97271653c79d4cbb238554aaf995ecce7e 28bea5e250d3d1fb75011125a1ae4dde960cc133a69bc580989dfdddda4055fd
+PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
 PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
+PASS alias and cross-material pool reuse rejected, owner-all, unauthorized route and expiry rejected
 PASS signed-source document binding on 507 synthetic rows including originals, aliases, allocation reuse, pool exclusion and reconciled splits
+HOLD 507 unsigned rows, 41 unpriced lines plus 13 services per option. Historical partial A+B and pool USD 5457.5916 4864.8426
+PASS complete synthetic cash, missing inputs, excess spending and yield loss controls
 PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
 PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
 PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
 PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
-cca_telemetry program 877371 image 877520 slot 3342336 SHA256 effb4211bd0c3d4610145318c0b92fb04546f64ac08606c25d7a53d38b3367fe
-Logger source 8bec449767203cc3 at 199696
-dash program 340147 image 340288 slot 3342336 SHA256 7a0c7a43cb19d22bf1afb3464495e2ea417add1ce5bb478b59aa68ab59be8bd7
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A
+cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
+Logger source 62b57247ef3fe8c1 at 199704
+dash program 340147 image 340288 slot 3342336 SHA256 cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4
 cold 10.8198 7.8982 11.3697 8.4482
 running dropout 8.687 7.5221 9.7507 8.6221
 partial 10.4073 7.8982 10.9572 8.4482
 F1 return 12 V, main holds 18 of 108
 F1 return 14 V, main holds 0 of 108
 PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve 0.074449
+Discharged -20 C adverse margin mV 49.489
+Discharged 25 C adverse margin mV 73.558
+Discharged 60 C adverse margin mV 54.843
+Discharged 85 C adverse margin mV 41.454
+PASS independent-sign ramp controls 144 unsupported 24
 U121 mA at 8 V, 80%, ESP+BLE 360 mA by ramp uF, 0 settled {0: 925.17, 304.64: 941.27, 544: 954.68, 680: 962.3, 816: 969.91, 1432.08: 1004.42}
 U121 mA at 8 V, 80%, ESP+BLE 240 mA by ramp uF, 0 settled {0: 811.1, 304.64: 827.21, 544: 840.61, 680: 848.23, 816: 855.85, 1432.08: 890.35}
 PASS 144 of 864 in-profile current and rail screens including forced overlaps, highest Tj 106.22 C, min remaining after 10 mA 29.65 mA. Overlap still fails ATP.
 PASS 48 conditional 3.28 V source screens. Minimum release and run margins mV 31.43 76.911
-PASS 4970 us UART replay through A06 {'batches': 1857, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
-PASS 145 intervals + 6 fixed and jitter controls x 400 phases x 60 s, minimum visible 20 wire 29 no repeats. Retained six 50 ms controls.
+REJECT original 40 ms alternate wake [5040, 0, 32, 0, 40000, 1000, 2, 0, 0, 0, 19, 39000, 11, 2, 1356, 1399, 29, 80008, 64308, 9322800, 0, 0, 0]
+loaded hold 3000 us per 100 ms, visible, wire 26 27
+loaded hold 6000 us per 100 ms, visible, wire 24 27
+loaded hold 50000 us per 100 ms, visible, wire 11 15
+PASS production A06, 4970 us, changing RPM 0 render 40000 {'batches': 1857, 'acquisitions': 1857, 'wire_changes': 1857, 'repeats': 0, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+PASS production A06, 4970 us, changing RPM 1 render 40000 {'batches': 1857, 'acquisitions': 1759, 'wire_changes': 1759, 'repeats': 98, 'changes': 1393, 'missed': 366, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+REJECT pressure_Pa batch ID or source time
+REJECT id batch ID or source time
+REJECT source_us batch ID or source time
+REJECT source_us wire age or ordering
+REJECT quality invalid pressure or quality
+REJECT validity invalid pressure or quality
+PASS production A06, 4970 us, changing RPM 1 render 30000 {'batches': 1857, 'acquisitions': 1759, 'wire_changes': 1759, 'repeats': 98, 'changes': 1628, 'missed': 131, 'max_gap_us': 90008.0, 'latency_us': [30058.0, 50058.0, 50058.0]}
+REJECT pressure_Pa batch ID or source time
+REJECT id batch ID or source time
+REJECT source_us batch ID or source time
+REJECT source_us wire age or ordering
+REJECT quality invalid pressure or quality
+REJECT validity invalid pressure or quality
+PASS fixed grid 145 + 6 controls, alternate wake and loaded sweep, 100 us phases
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 index.review True first latitude  quality withdrawn by GNSS
@@ -250,4 +351,5 @@ PASS both stencil faces, all 356 SMT references once, manual and owner absent
 PASS current traveler image pins and separate simulated station report
 PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens
 PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
-PASS E9.5 fixture targets, RFQ, board, logger and display identity
+PASS E9.6 fixture targets, RFQ, board, logger and display identity
+PASS version 4 and raw digests, E9.6 decoder, procedure/traveler text and 170 loaded display schedules

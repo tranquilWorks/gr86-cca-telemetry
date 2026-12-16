@@ -35,12 +35,12 @@
   "calibration_crc": "",
   "media": "",
   "environment": "",
-  "decoder": "",
+  "decoder": "E9.6",
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "effb4211bd0c3d4610145318c0b92fb04546f64ac08606c25d7a53d38b3367fe",
-  "display_sha": "7a0c7a43cb19d22bf1afb3464495e2ea417add1ce5bb478b59aa68ab59be8bd7",
+  "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+  "display_sha": "cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4",
   "measured_bounds": {
     "c206_case_upper_C": null,
     "installed_error_psi": null,
@@ -103,6 +103,22 @@
     "ratio_error": null
   },
   "artifacts": {
+    "configuration": {
+      "file": "",
+      "sha256": ""
+    },
+    "sd_activity": {
+      "file": "",
+      "sha256": ""
+    },
+    "attempts": {
+      "file": "",
+      "sha256": ""
+    },
+    "calibration_pre": {
+      "file": "",
+      "sha256": ""
+    },
     "power_peaks": {
       "file": "",
       "sha256": ""

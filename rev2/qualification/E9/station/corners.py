@@ -16,7 +16,21 @@ class Corner(Simulation):
         return "simulated-cycle"
     def command(self,s,age=1000,supply=5):
         exc=round((self.exc*self.gain+self.offset)*4000)/4000
-        return lib.command(s.encode(),self.signal*GAIN,exc,age,supply).decode().strip()
+        raw=lib.command(s.encode(),self.signal*GAIN,exc,age,supply)
+        if s!='CAL SHOW':return raw.decode().strip()
+        from uart import J201
+        class Port:
+            timeout=.1
+            write_timeout=1
+            def reset_input_buffer(self):pass
+            def write(self,data):
+                assert data==b'CAL SHOW\n'
+                self.lines=raw.splitlines(keepends=True)
+                return len(data)
+            def read_until(self,*args):return self.lines.pop(0)
+        link=J201()
+        link.port=Port()
+        return link.command(s)
 
 def bind(tmp,path):
     sketch=path.read_text()
@@ -88,6 +102,24 @@ with tempfile.TemporaryDirectory() as tmp:
     lib=bind(Path(tmp),src.parent/'cca_telemetry.ino')
     sample=lib.sample
     sample.argtypes=(ct.c_double,ct.c_double,ct.c_bool)
+    import json
+    from calibrate import persist,canonical,parse_final
+    # Stable synthetic challenges for a reproducible host fixture only.
+    f=Corner()
+    report={}
+    run(f.device,f,report,True,'TEST',nonces=iter(f'{i:016X}' for i in range(1,20)))
+    path=here.parent/'checks/82e/host-station.json'
+    path.write_text(json.dumps(report,indent=2)+'\n')
+    for suffix in ('.pre_cycle.uart','.post_cycle.uart'):Path(str(path)+suffix).unlink(missing_ok=True)
+    persist(path,report)
+    raw=report['post_cycle']
+    print('Compiled SHOW',len(raw),len(canonical(raw)),report['pre_sha256'],report['readback_sha256'])
+    assert len(raw)==441 and len(canonical(raw))==440
+    assert parse_final(raw.replace('\n','\r\n'),f.device)==report['parsed']
+    for invalid in (raw[:-1],raw[:-2]+'\n',raw+'extra\n',raw.split('\n',1)[1],raw.replace('  SIG','  EXC'),raw.replace('  EXC','  SIG'),raw.replace('09\n','08\n')):
+        try:parse_final(invalid,f.device)
+        except ValueError:pass
+        else:raise AssertionError(invalid)
     results=list(exercise())
     assert len(results)==170
     with (here/'corners.csv').open('w',newline='') as f:

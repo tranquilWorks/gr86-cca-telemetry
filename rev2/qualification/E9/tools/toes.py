@@ -1,4 +1,4 @@
-"""Independent comparison with E9.4. Run with CAM Python and a trusted baseline E9 directory."""
+"""Independent comparison with E9.5. Run with CAM Python and a trusted baseline E9 directory."""
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from tempfile import TemporaryDirectory
@@ -10,7 +10,7 @@ sys.path.insert(0,str(home.parents[1]/'reviews/ASC-R2D-B3-E6-engineering/tools')
 from cam_geometry import object_shape
 base=Path(sys.argv[1])
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-assert sha(base/'cad/GR86_Rev1.kicad_pcb')=='5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd'
+assert sha(base/'cad/GR86_Rev1.kicad_pcb')=='38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad'
 def read(p):
     with p.open() as f:return list(csv.DictReader(f))
 def pins(d):
@@ -19,7 +19,7 @@ def pins(d):
     assert len(entries)==len(set(entries))
     return sorted(entries)
 assert pins(base)==pins(home)
-print('Same',len(pins(home)),'schematic pin assignments as E9.4')
+print('Same',len(pins(home)),'schematic pin assignments as E9.5')
 def parts(d):
     return {r:(a['MPN'],a['LCSC Part #'],a['Manufacturer']) for a in read(d/'assembly/BOM.csv')
             for r in a['Designator'].split(',')}
@@ -41,7 +41,7 @@ def flashes(layer):
     return sorted((str(o.attrs),tuple(round(n,6) for corners in o.bounding_box() for n in corners),
                    round(object_shape(o).area,8)) for o in layer)
 assert flashes(oldpaste)==flashes(paste)
-print('All',len(paste),'front stencil objects match E9.4 by reference, bounds and area')
+print('All',len(paste),'front stencil objects match E9.5 by reference, bounds and area')
 def shape(layer,r,p):
     obj,=[o for o in layer if isinstance(o.attrs,dict) and o.attrs.get('.P')==(r,p)]
     return object_shape(obj),obj.attrs['.N'][0]
@@ -50,8 +50,8 @@ def at(layer,point):
     return found
 openings=[object_shape(o) for o in mask]
 targets=[]
-for row in read(home/'checks/882/contacts.csv'):
-    if (row['surface'],row['profile'],row['fillet_mm'],row['compression_mm'])!=('flat toe','standard','0.15','0.7'):continue
+trials=[]
+for row in read(home/'checks/82e/keepouts.csv'):
     r,p=row['ref'],row['pad']
     land,net=shape(cu,r,p)
     former,n=shape(old,r,p)
@@ -61,36 +61,55 @@ for row in read(home/'checks/882/contacts.csv'):
     aperture=at([o for o in paste if isinstance(o.attrs,dict) and o.attrs.get('.C')==(r,)],former.centroid)
     opening,=[o for o in openings if o.covers(former.centroid)]
     extension=.4 if r=='R1401' else .3
-    sign=1 if land.centroid.x>former.centroid.x else -1
+    assert former.equals(land)
+    sign=1 if land.centroid.x>aperture.centroid.x else -1
     shift=2 if sign>0 else 0
-    for j,(x,y) in enumerate(zip(land.bounds,former.bounds)):
+    for j,(x,y) in enumerate(zip(land.bounds,aperture.bounds)):
         assert abs((x-y)-(sign*extension if j==shift else 0))<1e-6
-    assert aperture.symmetric_difference(former).area<.00001
+    assert abs(land.area-aperture.area-extension*(land.bounds[3]-land.bounds[1]))<.00001
     print("mask to copper Hausdorff mm",round(opening.hausdorff_distance(land),6))
     assert all(abs(a-b)<.000001 for a,b in zip(opening.bounds,land.bounds))
     assert opening.hausdorff_distance(land)<.01 # polygonal mask vs circular land corners
     assert land.buffer(.00001).covers(aperture)
-    x=float(row['target_x_mm'])
-    y=float(row['target_y_mm'])
-    # Worst independent inward loss of 50 um for mask or 25 um copper.
-    # Keep the original probe center to ease inspection transfer.
-    tip=.10+.10+.70*math.tan(math.radians(2))
-    pt=sh.Point(x,-y)
-    reserve=min(pt.distance(opening.boundary)-.050,pt.distance(land.boundary)-.025)-tip
-    assert opening.contains(pt) and land.contains(pt) and reserve>.025
-    # Insulated shank radius 0.25 at the part plane. Include tilt and
-    # registration and retain 0.15 around neighboring courtyard outlines.
-    body=min(float(row['neighbor_mm'])-.15,float(row['x_reserve_mm'])+.15-.15)
-    assert body>.075
-    targets.append(dict(ref=r,pad=p,net=net,x_mm=x,y_mm=y,extension_mm=extension,
-                        stencil_mm2=round(aperture.area,6),tip_margin_mm=row['x_reserve_mm'],
-                        mask_etch_margin_mm=round(reserve,6),shank_margin_mm=round(body,6)))
+    mid,length,tol=(38.95,1.55,.10) if r=='R1401' else (42.7,1.60,.20)
+    previous,=[t for t in read(base/'checks/234/targets.csv') if t['ref']==r and t['pad']==p]
+    orig=float(previous['x_mm'])
+    for name,x,tip,reg,stroke,shaft in [
+        ('old',orig,.10,.10,.70,.25),
+        ('outward',orig+(sign*.025 if r=='R1403' else 0),.10,.10,.70,.25),
+        ('tighter',orig,.10,.05,.70,.20),
+        ('F96',float(row['x_mm']),.03,.02,.50,.20)]:
+        y=float(row['y_mm'])
+        pt=sh.Point(x,-y)
+        sweep=reg+stroke*math.tan(math.radians(2))
+        inward=abs(x-mid)-(length+tol)/2-.05
+        flat=inward-.15-tip-sweep
+        neighbor=float(row[{'F96':'distance_mm','outward':'trial_dist_mm'}.get(name,'old_dist_mm')])-.15-shaft-sweep
+        shank=min(inward-shaft-sweep,neighbor)
+        reserve=min(pt.distance(opening.boundary)-.05,pt.distance(land.boundary)-.025)-tip-sweep
+        paste_margin=sign*(x-aperture.bounds[shift])-tip-sweep-.05
+        assert opening.contains(pt) and land.contains(pt)
+        record=dict(ref=r,pad=p,net=net,x_mm=round(x,3),y_mm=y,extension_mm=extension,
+            stencil_mm2=round(aperture.area,6),tip_margin_mm=round(flat,6),
+            mask_etch_margin_mm=round(reserve,6),shank_margin_mm=round(shank,6),
+            paste_margin_mm=round(paste_margin,6),neighbor_mm=round(neighbor,6),
+            scenario=name,radius_mm=tip,registration_mm=reg,stroke_mm=stroke,shank_radius_mm=shaft)
+        trials.append(record)
+        if name=='F96':
+            assert flat>0 and reserve>.025 and shank>.075 and paste_margin>0,record
+            targets.append(record)
+        elif name in ('old','outward') and r=='R1403':
+            assert abs(shank-(.050555 if name=='old' else .075555))<.000001
+with (home/'checks/82e/trials.csv').open('w',newline='') as f:
+    w=csv.DictWriter(f,list(trials[0]))
+    w.writeheader()
+    w.writerows(trials)
 assert len(targets)==4
 for r in ('R1401','R1403'):
     a,b=[x for x in targets if x['ref']==r]
     assert a['stencil_mm2']==b['stencil_mm2']
 assert min(math.hypot(x['x_mm']-y['x_mm'],x['y_mm']-y['y_mm']) for x in targets for y in targets if x!=y)>1.8
-with (home/'checks/234/targets.csv').open('w',newline='') as f:
+with (home/'checks/82e/targets.csv').open('w',newline='') as f:
     w=csv.DictWriter(f,list(targets[0]))
     w.writeheader()
     w.writerows(targets)

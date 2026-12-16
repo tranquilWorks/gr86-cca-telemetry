@@ -1,6 +1,6 @@
 """Generate quote workbooks as CSV, audit returned terms and cost per start. No supplier API."""
 from pathlib import Path
-import sys,csv,datetime as dt,hashlib
+import sys,csv,datetime as dt,hashlib,json
 from decimal import Decimal as D
 here=Path(__file__).resolve().parent
 board=here.parents[1]
@@ -21,7 +21,14 @@ def selection(extra):
         raise ValueError('choose at most two distinct exceptions from C407 R122 R123')
     return {'U401',*extra}
 
+def physical(refs,owner):
+    if refs=='LOT':return 'service'
+    modes={'owner' if ref in owner else 'factory' for ref in refs.split()}
+    if len(modes)!=1:raise ValueError('mixed population on quote line')
+    return modes.pop()
+
 def requests(n,owner=frozenset({"U401"})):
+    if selection(set(owner)-{'U401'})!=set(owner):raise ValueError('unauthorized owner set')
     result=[]
     for r in read(board/'assembly/sourcing.csv'):
         result.append(dict(starts=n,refs=r['refs'],manufacturer=r['manufacturer'],mpn=r['MPN'],lcsc=r['code'],
@@ -31,7 +38,29 @@ def requests(n,owner=frozenset({"U401"})):
                            route='lot total',**dict.fromkeys(terms,'')))
     return result
 
-def audit(rows,n,today,owner=frozenset({"U401"})):
+def approvals(path,extra):
+    if not extra:return None
+    # Purchasing stores reviewed failure and approval bytes under its own
+    # directory. Never accept an approval key from a supplier schedule.
+    doc=json.loads(path.read_text())
+    if set(doc)!=set(extra):raise ValueError('exception scope')
+    for ref,proof in doc.items():
+        for label in ('failure','approval'):
+            artifact=path.parent/proof[label]
+            if (artifact.is_symlink() or not artifact.resolve().is_relative_to(path.parent.resolve())
+                or not artifact.is_file() or not artifact.stat().st_size
+                or hashlib.sha256(artifact.read_bytes()).hexdigest()!=proof[label+'_sha256']):
+                raise ValueError('exception evidence mismatch')
+    return doc
+
+def audit(rows,n,today,owner=frozenset({"U401"}),exceptions=None):
+    extra=set(owner)-{'U401'}
+    if set(exceptions or {})!=extra:raise ValueError('missing or mismatched exception approvals')
+    for ref in extra:
+        proof=exceptions[ref]
+        if not (proof['failure'].strip() and proof['approved_by'].strip() and
+                proof['approval'].strip() and proof['ref']==ref):
+            raise ValueError('factory failure and approval required')
     req=requests(n,owner)
     if len(req)!=len(rows):raise ValueError('incomplete or extra rows')
     errors=[]
@@ -39,12 +68,14 @@ def audit(rows,n,today,owner=frozenset({"U401"})):
     for i,(r,a) in enumerate(zip(req,rows)):
         if any(str(r[k])!=str(a[k]) for k in r if k not in terms):
             raise ValueError('changed identity or quantity on row '+str(i+2))
+        if a['approved_route']!=physical(r['refs'],owner):
+            raise ValueError('assembly responsibility on row '+str(i+2))
         try:
             cost=D(a['unit_usd'])
             loss,buy,moq,allocated,days=[int(a[k]) for k in ['loss','buy','moq','allocated','lead_days']]
             if (not all(str(a[k]).strip() for k in terms) or not cost.is_finite() or cost<0 or
                 not dt.date.fromisoformat(a['quote_date'])<=today<=dt.date.fromisoformat(a['valid_through']) or
-                min(loss,days)<0 or moq<1 or buy<max(moq,r['required']+loss) or allocated<buy or
+                min(loss,days)<0 or moq<1 or buy<max(moq,r['required']+loss) or allocated!=buy or
                 (r['refs']!='LOT' and (a['lifecycle']!='active' or cost==0)) or
                 (r['refs']=='LOT' and (buy!=1 or loss!=0))):
                 raise ValueError('invalid terms')
@@ -109,5 +140,5 @@ if __name__=='__main__':
     else:
         n=int(sys.argv[1])
         if n not in (25,50):sys.exit('starts must be 25 or 50')
-        try:audit(read(Path(sys.argv[2])),n,dt.date.today(),selection(sys.argv[3:]))
+        try:audit(read(Path(sys.argv[2])),n,dt.date.today(),selection(sys.argv[3:]),approvals(here/'exceptions.json',sys.argv[3:]))
         except (ValueError,KeyError) as e:sys.exit(str(e))

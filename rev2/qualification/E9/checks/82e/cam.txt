@@ -1,0 +1,61 @@
+Python 3.11.2
+c++ (Debian 12.2.0-14+deb12u1) 12.2.0
+OpenSSL 3.0.18 30 Sep 2025 (Library: OpenSSL 3.0.18 30 Sep 2025)
+9.0.9
+10.0.6
+Native controls. The all-severity ERC includes the one UUID-pinned pin_to_pin exclusion.
+C407 1 (41.55, -5.36) /GPS/GPS_STORE
+C407 2 (36.55, -5.36) GND
+C406 1 (46.7, 6.775) /GPS/VBACKUP
+C406 2 (46.7, 5.225) GND
+R412 1 (45.85, -3.4) /GPS/GPS_STORE
+R412 2 (47.5, -3.4) /GPS/VBACKUP
+Found 0 violations
+Saved ERC Report to scratch/erc
+Found 1 violations
+Saved ERC Report to scratch/all.json
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to scratch/drc
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to scratch/drc10
+Native CAD, change manifest and normalized electrical export match
+original-9.json 278 0 {'C532_2_to_OIL_5V_mm': 0.14979999999999905, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}}
+PASS 15 issued copper, mask, paste, legend, profile and drill files excluding two timestamp lines each
+PASS fresh CAM matches frozen report, including D-356 hash, geometry and electrical comparisons
+U1301 3 4 mask gap 0.0 paste gap 0.185
+U1301 5 6 mask gap 0.0 paste gap 0.185
+U1301 8 9 mask gap 0.0 paste gap 0.185
+U1301 9 10 mask gap 0.0 paste gap 0.185
+U1301 10 11 mask gap 0.0 paste gap 0.185
+U1301 12 13 mask gap 0.0 paste gap 0.185
+U1301 13 14 mask gap 0.0 paste gap 0.185
+U1401 9 10 mask gap 0.25 paste gap 0.25
+U1401 10 11 mask gap 0.25 paste gap 0.25
+Unapproved 0.16 mm and alternate export controls, exit status 2 each
+Minimum section capacitance ratio 0.4822788795
+Maximum absolute charge residual 2.059006909e-06
+25 paths, largest increase 0.149200 mOhm at U904.8
+64 shared path cases, largest increase 0.0002756 mV at U301.3
+HOLD. Nine 0.150 mm land clearances fail the 0.160 mm trial rule.
+original-9.json 278 0 {'C532_2_to_OIL_5V_mm': 0.14979999999999905, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}}
+original-10.json 278 3 {'C532_2_to_OIL_5V_mm': 0.14979999999999905, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}}
+trial-9.json 278 0 {'C532_2_to_OIL_5V_mm': 0.16049899999999795, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}}
+trial-10.json 278 3 {'C532_2_to_OIL_5V_mm': 0.16049899999999795, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.90648355141149, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.9620793944684692}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654000373174, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345017290827}}
+HOLD. Unclassified copper in both KiCad 10 exports.
+38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad  cad/GR86_Rev1.kicad_pcb
+32ba152b391032c681b7854f76632801160437c91252885382f9e6a23db6b8df  cad/GR86_Rev1.kicad_sch
+ee8de645ef6116e0f8ef4170c1d757ee61d04e9a41c4b5035dacfc0063c79cad  checks/test.d356
+11e0dc773c82569aa4c7a5636ae8d69ff7193063ac4eaba586c67e721c696ee4  checks/plots-HOLD.zip
+f628e1cd08d0c07572278de509e691b2978e254b71a01763880c57449c5f891b  E9-schematics.pdf
+15db3da1b952bb5631c265240b99a0c8509a287405444a06e290f7cc0cbd1942  E9-visual-review.pdf
+31b381ab7630047d2922a2e25d6f82ecdce396acfa543d36bd494a0e52e5e0bb  assembly/CPL.csv
+ee019c04aaa461b4802174c718d433227e75d857e75bb313670bf8b4c38a6a7e  assembly/BOM.csv
+e407c727c8a4ccf380238abe843464f4a7ebecbaad654c5d58786be83737ed0d  assembly/SMT.csv
+4f79417b69e797ced96cffd3e3c2b3ad7556fb5abaa8ff03cdbc8977214872a2  assembly/manual.csv
+d6d6cc4439c7d0450ce41fd078a29c16751a6eb66b6601319d3447621b4a1a97  assembly/placements.csv
+PASS 13664 fresh power rows match checks/regulator.csv.gz decompressed
+e8241713cd5edbfd6b5116b0be9926eae21a4694850558f7cbfc9e341517ad4e  -

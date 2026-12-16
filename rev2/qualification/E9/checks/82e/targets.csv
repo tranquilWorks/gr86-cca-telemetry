@@ -1,0 +1,5 @@
+ref,pad,net,x_mm,y_mm,extension_mm,stencil_mm2,tip_margin_mm,mask_etch_margin_mm,shank_margin_mm,paste_margin_mm,neighbor_mm,scenario,radius_mm,registration_mm,stroke_mm,shank_radius_mm
+R1401,1,SENSOR_REG,37.525,69.8,0.4,0.725651,0.33254,0.08254,0.31254,0.08254,1.13754,F96,0.03,0.02,0.5,0.2
+R1401,2,EXC_DIV_TOP,40.375,69.8,0.4,0.725651,0.33254,0.08254,0.29254,0.08254,0.29254,F96,0.03,0.02,0.5,0.2
+R1403,1,EXC_FB,44.25,71.52,0.3,1.08,0.38254,0.03254,0.16754,0.03254,0.16754,F96,0.03,0.02,0.5,0.2
+R1403,2,EXC_DIV_BOT,41.15,71.52,0.3,1.08,0.38254,0.03254,0.33754,0.03254,0.33754,F96,0.03,0.02,0.5,0.2

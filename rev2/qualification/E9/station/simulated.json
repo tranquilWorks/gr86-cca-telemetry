@@ -1,16 +1,17 @@
 {
-  "version": 3,
+  "version": 4,
+  "serial": "SIM",
   "unit": "02:00:00:00:00:09",
   "mode": "simulated",
   "verdict": "electrical sweep only",
   "commands": [
     [
-      "CAL BOOT 969E3FA5D04F7420",
-      "BOOT 969E3FA5D04F7420 0000090000000002 0000000000000001"
+      "CAL BOOT 04136FE7CECAF5E7",
+      "BOOT 04136FE7CECAF5E7 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=0 crc=00000000\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=0 crc=00000000\n"
     ],
     [
       "CAL REF 5.019659",
@@ -89,8 +90,8 @@
       "ADC point saved raw=3.9879224"
     ],
     [
-      "CAL BOOT 5DB28980009B1D22",
-      "BOOT 5DB28980009B1D22 0000090000000002 0000000000000001"
+      "CAL BOOT 7A86C26CA6382AAE",
+      "BOOT 7A86C26CA6382AAE 0000090000000002 0000000000000001"
     ],
     [
       "CAL REF 5.088979",
@@ -109,12 +110,12 @@
       "ADC point saved raw=4.0955326"
     ],
     [
-      "CAL BOOT F19880A84B0A89DA",
-      "BOOT F19880A84B0A89DA 0000090000000002 0000000000000001"
+      "CAL BOOT D6DAA0EE3D601AC7",
+      "BOOT D6DAA0EE3D601AC7 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=2 crc=00000002\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=-1.000000V verified=no\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=2 crc=00000002\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=-1.000000V verified=no\n"
     ],
     [
       "CAL RAW",
@@ -133,8 +134,8 @@
       "ADC point saved raw=0.3219139"
     ],
     [
-      "CAL BOOT 00FF28847B0D797A",
-      "BOOT 00FF28847B0D797A 0000090000000002 0000000000000001"
+      "CAL BOOT FEDE667AE840E362",
+      "BOOT FEDE667AE840E362 0000090000000002 0000000000000001"
     ],
     [
       "CAL RAW",
@@ -153,12 +154,12 @@
       "ADC point saved raw=3.7020099"
     ],
     [
-      "CAL BOOT 4057300BE79978EF",
-      "BOOT 4057300BE79978EF 0000090000000002 0000000000000001"
+      "CAL BOOT 080DDBCF865F49A9",
+      "BOOT 080DDBCF865F49A9 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=4 crc=00000004\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=-1.000000V verified=no\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=-1.000000V verified=no\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=no r0=0.1000000 r150=0.9000000 sensor_points=0 revision=4 crc=00000004\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=-1.000000V verified=no\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=-1.000000V verified=no\n"
     ],
     [
       "CAL REF 4.955266",
@@ -417,20 +418,20 @@
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 2F9487F4E6DFEBEC",
-      "BOOT 2F9487F4E6DFEBEC 0000090000000002 0000000000000001"
+      "CAL BOOT 4A72C9E0B50FE980",
+      "BOOT 4A72C9E0B50FE980 0000090000000002 0000000000000001"
     ],
     [
       "CAL VERIFY SIG 0.002939",
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 01864DB9098D8697",
-      "BOOT 01864DB9098D8697 0000090000000002 0000000000000001"
+      "CAL BOOT 212612A5D443AA8C",
+      "BOOT 212612A5D443AA8C 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ],
     [
       "CAL RAW",
@@ -686,19 +687,19 @@
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ],
     [
-      "CAL BOOT EADAA6765999F799",
-      "BOOT EADAA6765999F799 0000090000000002 0000000000000001"
+      "CAL BOOT E61F0A1B52E4108B",
+      "BOOT E61F0A1B52E4108B 0000090000000002 0000000000000001"
     ],
     [
-      "CAL BOOT 213234DD2B4CBE86",
-      "BOOT 213234DD2B4CBE86 0000090000000002 0000000000000002"
+      "CAL BOOT EC3C8305868D2CEA",
+      "BOOT EC3C8305868D2CEA 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ],
     [
       "CAL RAW",
@@ -953,12 +954,12 @@
       "RAW 1260000 1261000 0.3220130 4.0408610"
     ],
     [
-      "CAL BOOT 52ABBA900A46A800",
-      "BOOT 52ABBA900A46A800 0000090000000002 0000000000000002"
+      "CAL BOOT 19548B6DD10F03CD",
+      "BOOT 19548B6DD10F03CD 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
-      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
+      "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ]
   ],
   "readings": [
@@ -6969,7 +6970,7 @@
     "watchdog_ms": 500,
     "unit": "02:00:00:00:00:09",
     "profile": 7,
-    "firmware_sha256": "effb4211bd0c3d4610145318c0b92fb04546f64ac08606c25d7a53d38b3367fe",
+    "firmware_sha256": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
     "high_z": true,
     "current_limit_mA": 1,
     "range_V": 6,
@@ -6998,6 +6999,7 @@
       }
     }
   },
+  "date": "2026-12-14",
   "open_before_enable": true,
   "before_boot": "0000000000000001",
   "baseline_V": 5.0196588780439715,
@@ -7897,16 +7899,37 @@
     "EXC": 0.002201,
     "SIG": 0.00244
   },
-  "pre_cycle": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n",
+  "pre_cycle": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n",
+  "parsed": {
+    "revision": 6,
+    "crc": "00000006",
+    "unit": "02:00:00:00:00:09",
+    "SIG": [
+      0.321914,
+      3.70201,
+      0.4,
+      4.6,
+      0.002939
+    ],
+    "EXC": [
+      3.987922,
+      4.095533,
+      4.955266,
+      5.088979,
+      0.002701
+    ]
+  },
+  "pre_sha256": "bc1ad9e3fc000a2285bb9b0ca8c6173c99415d5324930e585891ce9a2c7f754b",
   "after_boot": "0000000000000002",
   "power_trace": "simulated-cycle",
+  "post_cycle": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n",
   "revision": 6,
   "crc": "00000006",
   "retest": {
     "EXC": 0.002201,
     "SIG": 0.002477
   },
-  "readback_sha256": "d3205b8bc4e1334e770195cbf13d0e7804e4482dd5dfa37e2d06152d6bdc091b",
+  "readback_sha256": "bc1ad9e3fc000a2285bb9b0ca8c6173c99415d5324930e585891ce9a2c7f754b",
   "open_after_shutdown": true,
   "outputs_off": true
 }

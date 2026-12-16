@@ -1,0 +1,45 @@
+GR86 B3-E9.6   2026-12-16   ENGINEERING HOLD
+Branch design/asc-r2d-e9
+Handoff 0b99a56608253bd25abdc861d4b8e4b9dee67173
+Reviewed design 82e14313a58ed985d8653a61fa596f08acf60168
+Tested commit recorded in the review index and final action register.
+Commands and reproduction notes are in ../../VERIFICATION.md.
+
+Before any change all 1,029 original manifest entries matched. The combined
+baseline log matches the independent results.txt byte for byte. Python 3.11.2,
+C++ 12.2.0, OpenSSL 3.0.18. Python 3.12 was unavailable. The firmware and
+screen were built in distinct clean directories twice with ESP32 3.3.6.
+Both binaries and partition binaries matched. See images.txt and build-repeat.txt.
+
+T1/T2   fixed.txt and cuts.txt. 4 s control 9.000000 +/-0.000700 s.
+        12/35 s and boot reuse reject. Lost-record negative evidence removes
+        position, velocity and solution UTC before interpolation. 11 joins,
+        eight explicit unknown-gap views. Check manifests and GG1/GZ1 exports.
+D1/D2   display.csv and synchronized synthetic source, wire and render CSVs.
+        At 4970 us, 1857 batches, 1759 acquisitions, 98 repeats.
+        1393 presentations at 40 ms, 1628 at 30 ms. Old 5040 us case has
+        two failing bins. Loaded 30 ms alternate-wake case minimum 23.
+        Supported minima 22 visible, 25 wire. The 50 ms stall fails.
+C1/C2   host-station.json and its raw pre/post UART siblings. Both 441 bytes.
+        Compiled model pressure.csv retains flag 4 and NaN at 0.0799.
+        Recomputed 170 sweeps, 10880 endpoints, signed 3/40 mV controls.
+Q1/Q2   baseline.log and worker.csv. E9 test clock 200/839/864/879/1872 ms.
+        Guards after two 10 us errors are 638.98 and 24.98 ms.
+        Cold/restored and late, stale, clipped and missing activity controls
+        use the production inspector. See synthetic-* and ../../bench/results.txt.
+H1/H2   fixture.txt, trials.csv, targets.csv and cam.txt. Tool F96 only.
+        Frozen films and 1145 assignments matched, no PCB or population change.
+        KiCad 9 controlled. Wider rules and both alternate exports still fail.
+P1-P3   13664 fresh power cases matched byte for byte. 32 deliberate controls.
+        144 of 864 budget cases in profile. Renewed charging remains prohibited.
+        48 SENSE cases under 3.28 V assumption, thresholds.csv and ramps.csv.
+        Retain 18/108 original missed 12 V returns. No field recovery claim.
+S1-S4   All 507 schedule rows reconciled. All seven splits compared with
+        both paste layers. Preserve signed source bytes and every ancestor.
+        Historical incomplete materials exceed the economic gate at both sizes.
+V1/V2   See ../host-tests.txt and ../../bench/results.txt. Synthetic signatures
+        exercised independent qualification and serial gates. No automatic release.
+
+No order, RFQ submission, signed supplier response, bench pass, commissioned
+fixture, hardware qualification or independent disposition. ACTIONS.csv assigns
+the next evidence and hold. Never use these synthetic fixtures as unit records.

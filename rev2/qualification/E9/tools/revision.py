@@ -25,7 +25,7 @@ sim=obj('station/simulated.json')
 assert template['board_sha']==sha('cad/GR86_Rev1.kicad_pcb')
 rfq=(home/'bench/procurement/RFQ.md').read_text()
 assert template['board_sha'] in rfq and sha('checks/plots-HOLD.zip') in rfq
-assert sim['version']==3 and all('ratio_upper' in r for r in sim['readings'] if r['raw_V'][0] is not None)
+assert sim['version']==4 and all('ratio_upper' in r for r in sim['readings'] if r['raw_V'][0] is not None)
 assert sim['mode']=='simulated' and sim['equipment']['firmware_sha256']==template['logger_sha']
 assert sim['before_boot']!=sim['after_boot'] and sim['outputs_off']
 print('PASS current traveler image pins and separate simulated station report')
@@ -60,7 +60,31 @@ assert len([r for r in access if r['disposition']=='trial only' and r['profile']
 assert len([r for r in sense if r['phase'].startswith('E95') and float(r['feedback_fall_margin_mV'])>0])==24
 print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens')
 
-targets=rows('checks/234/targets.csv')
+targets=rows('checks/82e/targets.csv')
 assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 for r in targets)
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
-print('PASS E9.5 fixture targets, RFQ, board, logger and display identity')
+print('PASS E9.6 fixture targets, RFQ, board, logger and display identity')
+
+e=home/'checks/82e'
+assert template['decoder']=='E9.6'
+assert all(json.loads(path.read_text())['decoder']==template['decoder'] for path in
+    (home/'desktop/example/expected').glob('*/manifest.json'))
+for model in (sim,obj('checks/82e/host-station.json')):
+    assert model['version']==4 and model['parsed']['crc']==model['crc']
+    assert model['equipment']['firmware_sha256']==template['logger_sha']
+    for key,digest in [('pre_cycle','pre_sha256'),('post_cycle','readback_sha256')]:
+        assert hashlib.sha256(model[key].encode()).hexdigest()==model[digest]
+assert {r['scenario'] for r in targets}=={'F96'}
+assert all(float(r['paste_margin_mm'])>0 for r in targets)
+for r in rows('bench/first-article/record.csv'):
+    plan='ITP' if r['test_id'].startswith('I') else 'ATP'
+    step,=[x for x in (home/f'bench/first-article/{plan}.md').read_text().splitlines()
+           if x.startswith('| '+r['test_id']+' |')]
+    assert [x.strip() for x in step.split('|')[2:4]]==[r['step'],r['acceptance']]
+grid=rows('checks/82e/display.csv')
+supported=[r for r in grid if r['render_us']=='30000' and r['hold_us']!='50000']
+assert len(supported)==322 and all(min(int(r[k]) for k in ('visible_min','wire_min'))>=20 and
+    int(r['max_latency_us'])<=250000 and int(r['max_gap_us'])<=250000 for r in supported)
+loaded=[r for r in supported if r['reconnected']=='1']
+assert len(loaded)==170 and all(int(r['guard_lower_us'])>=200 for r in loaded)
+print('PASS version 4 and raw digests, E9.6 decoder, procedure/traveler text and 170 loaded display schedules')

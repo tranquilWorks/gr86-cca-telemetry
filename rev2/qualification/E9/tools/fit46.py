@@ -53,6 +53,8 @@ with (root/'checks/882/contacts.csv').open('w') as f:
     w=csv.writer(f)
     w.writerow('ref pad surface profile radius_mm registration_mm placement_mm fillet_mm compression_mm sweep_mm required_width_mm target_x_mm target_y_mm x_reserve_mm y_reserve_mm neighbor_mm disposition'.split())
     for ref,length,width,terminal in [('R1401',1.55,.80,.10),('R1403',1.60,.80,.10)]:
+        tolerance=.20 if ref=='R1403' else .10
+        end=tolerance/2+.05  # worst body edge including placement
         fp=board.FindFootprintByReference(ref)
         center=fp.GetPosition().x/1e6
         for p in fp.Pads():
@@ -63,14 +65,14 @@ with (root/'checks/882/contacts.csv').open('w') as f:
             toe=abs((c if sign>0 else a)-center)
             for (profile,r,reg),fillet,compression in product(
                     [('standard',.10,.10),('fine',.04,.03)],[.05,.15],[.30,.70]):
-                # 2 degree tilt, ±0.10 body length/width, ±0.05 placement.
+                # 2 degree tilt, drawing-specific length/width, ±0.05 placement.
                 sweep=compression*math.tan(math.radians(2))
                 outer=r+reg+sweep
                 # Intersection of end metallization over placement + length.
                 top=length/2
                 for face,left,right,half in [
-                    ('top',top+.10-terminal,top-.10,(width-.10)/2-.05),
-                    ('flat toe',top+.10+fillet,toe,min(y-b,d-y))]:
+                    ('top',top+end-terminal,top-end,(width-tolerance)/2-.05),
+                    ('flat toe',top+end+fillet,toe,min(y-b,d-y))]:
                     target=center+sign*(left+right)/2
                     tx=k.VECTOR2I(round(target*1e6),round(y*1e6))
                     clearance,_=probe_space(ref,tx)
@@ -78,3 +80,20 @@ with (root/'checks/882/contacts.csv').open('w') as f:
                     w.writerow([ref,p.GetNumber(),face,profile,r,reg,.05,fillet,compression,
                         *[round(v,6) for v in (sweep,2*outer,target,y,*margins)],
                         'trial only' if min(margins)>0 else 'reject screen'])
+
+with (root/'checks/82e/keepouts.csv').open('w') as f:
+    w=csv.writer(f)
+    w.writerow('ref pad x_mm y_mm distance_mm neighbor old_dist_mm trial_dist_mm'.split())
+    for ref,span in [('R1401',1.425),('R1403',1.55)]:
+        fp=board.FindFootprintByReference(ref)
+        for p in fp.Pads():
+            if not p.GetNumber():continue
+            x,y=[i/1e6 for i in p.GetPosition()]
+            mid=fp.GetPosition().x/1e6
+            target=round(mid+math.copysign(span,x-mid),3)
+            dist,n=probe_space(ref,k.VECTOR2I(round(target*1e6),round(y*1e6)))
+            def at(delta):
+                tx=mid+math.copysign(delta,x-mid)
+                return probe_space(ref,k.VECTOR2I(round(tx*1e6),round(y*1e6)))[0]
+            w.writerow([ref,p.GetNumber(),target,y,dist,n,
+                        at(1.325 if ref=='R1401' else 1.375),at(1.325 if ref=='R1401' else 1.4)])

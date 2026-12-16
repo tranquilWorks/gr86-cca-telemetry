@@ -1,0 +1,170 @@
+{
+  "input": {
+    "trip": "drive",
+    "unit": "0000000000000005",
+    "sessions": [
+      {
+        "trip": "drive",
+        "folder": "000-00000001",
+        "boot": "0000000000000079",
+        "sha256": [
+          "a4797b1d123ea3419277c20376feb2475b7ad386168c92ccc4cf17783c7c559a"
+        ]
+      },
+      {
+        "trip": "drive",
+        "folder": "001-00000002",
+        "boot": "000000000000007a",
+        "sha256": [
+          "d7bae6d206bfb3592996eb7ef2bfcea7b7cc2ecbfab5b1386686aeef7b4af7aa"
+        ]
+      }
+    ]
+  },
+  "manifests": [
+    {
+      "decoder": "E9.6",
+      "segments": [
+        {
+          "name": "00000001.GR1",
+          "sha256": "a4797b1d123ea3419277c20376feb2475b7ad386168c92ccc4cf17783c7c559a",
+          "size": 14784,
+          "valid_bytes": 14784,
+          "diagnostics": [],
+          "tail_bytes": 0
+        }
+      ],
+      "gaps": [],
+      "end": "unknown, no clean-stop marker",
+      "alignment": null,
+      "clock_bound_us": 100,
+      "header": {
+        "chain_seed": 9,
+        "kind": "header",
+        "mono_us": 10000,
+        "source_id": "0000000200000001",
+        "board_profile": 7,
+        "harness_contract": 2
+      },
+      "identity": {
+        "kind": "identity",
+        "unit": "0000000000000005",
+        "boot": "0000000000000079",
+        "family": "00000001",
+        "reset": 1,
+        "segment": 0,
+        "start": "initial"
+      },
+      "boot_min": 2000000,
+      "boot_max": 15210000,
+      "unjoined": [],
+      "unconfirmed_tail": [
+        {
+          "block": 0,
+          "epoch_id": 112,
+          "reason": "unconfirmed final solution"
+        }
+      ],
+      "verified_blocks": {
+        "0": {
+          "first": {
+            "utc_us": 1797206410000000,
+            "uncertainty_us": 350,
+            "block": 0,
+            "boot_us": 4000000
+          },
+          "last": {
+            "utc_us": 1797206421000000,
+            "uncertainty_us": 350,
+            "block": 0,
+            "boot_us": 15000000
+          }
+        }
+      },
+      "first_verified": {
+        "utc_us": 1797206410000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 4000000
+      },
+      "last_verified": {
+        "utc_us": 1797206421000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 15000000
+      }
+    },
+    {
+      "decoder": "E9.6",
+      "segments": [
+        {
+          "name": "00000002.GR1",
+          "sha256": "d7bae6d206bfb3592996eb7ef2bfcea7b7cc2ecbfab5b1386686aeef7b4af7aa",
+          "size": 14784,
+          "valid_bytes": 14784,
+          "diagnostics": [],
+          "tail_bytes": 0
+        }
+      ],
+      "gaps": [],
+      "end": "unknown, no clean-stop marker",
+      "alignment": null,
+      "clock_bound_us": 100,
+      "header": {
+        "chain_seed": 9,
+        "kind": "header",
+        "mono_us": 10000,
+        "source_id": "0000000200000001",
+        "board_profile": 7,
+        "harness_contract": 2
+      },
+      "identity": {
+        "kind": "identity",
+        "unit": "0000000000000005",
+        "boot": "000000000000007a",
+        "family": "00000002",
+        "reset": 1,
+        "segment": 0,
+        "start": "initial"
+      },
+      "boot_min": 2000000,
+      "boot_max": 15210000,
+      "unjoined": [],
+      "unconfirmed_tail": [
+        {
+          "block": 0,
+          "epoch_id": 112,
+          "reason": "unconfirmed final solution"
+        }
+      ],
+      "verified_blocks": {
+        "0": {
+          "first": {
+            "utc_us": 1797206430000000,
+            "uncertainty_us": 350,
+            "block": 0,
+            "boot_us": 4000000
+          },
+          "last": {
+            "utc_us": 1797206441000000,
+            "uncertainty_us": 350,
+            "block": 0,
+            "boot_us": 15000000
+          }
+        }
+      },
+      "first_verified": {
+        "utc_us": 1797206430000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 4000000
+      },
+      "last_verified": {
+        "utc_us": 1797206441000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 15000000
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ from decimal import Decimal, InvalidOperation
 import csv,datetime,hashlib,json,math,re,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(root/'station'))
 def check(ok,msg):
     if not ok:raise ValueError(msg)
 def digest(p):
@@ -75,7 +76,7 @@ def limits(m):
     check(m['installed_error_psi']<=m['installed_limit_psi'],'installed accuracy')
     check(m['reset_delay_min_ms']<=m['reset_delay_max_ms'],'reset delay extrema')
     u=D(m['time_uncertainty_ms'])
-    check(D(m['reset_delay_min_ms'])-u>=180 and D(m['reset_delay_max_ms'])+u<=420,'reset delay uncertainty')
+    check(D(m['reset_delay_min_ms'])-2*u>=180 and D(m['reset_delay_max_ms'])+2*u<=420,'reset delay uncertainty')
     end=D(m['c206_settle_ms'])+u
     check(end<D(m['reset_delay_min_ms'])-u,'C206 still charging at reset release')
     check(end<180,'unit ordering only, misses 180 ms design guard')
@@ -109,6 +110,8 @@ def aligned(paths,m,meta):
     settles=[]
     maxima=[]
     cycles=[]
+    histories=json.loads(paths['attempts'].read_text())
+    check(set(histories)==set(meta['cycle_ids']),'missing worker history')
     for key,group in groupby(rows('reset_and_bulk'),lambda r:r['cycle']):
         check(key.strip() and key not in cycles,'repeated cycle')
         cycles.append(key)
@@ -118,17 +121,17 @@ def aligned(paths,m,meta):
         stable=None
         for r in group:
             t=D(r['t_us'])/1000
-            signals='input_good sense reset_n worker detect sd card_ready write recording_ready'.split()
+            signals='ignition gate input_good sense reset_n worker detect sd card_ready write recording_ready'.split()
             if prev is None:kind=r['kind']
             check(kind in ('cold','restored') and kind==r['kind'],'cycle type')
             kinds.add(kind)
-            check((r['input_good']=='1')==(D(r['F1_lower_V'])>=12),'F1 threshold')
+            check((r['input_good']=='1')==(D(r['F1_lower_V'])>=12 and r['ignition']=='1'),'F1 threshold')
             check(all(r[k] in ('0','1') for k in signals),'logic state')
-            if r['input_good']=='1':
+            if r['input_good']=='1' or r['gate']=='1':
                 # Include independent voltage uncertainty in each bound.
                 f1=D(r['F1_lower_V'])
                 drop=D(r['D101_upper_V'])
-                check(12<=f1<=16 and 0<drop<=(D('1.15') if f1>=D('12.5') or r['sense']=='1' else D('.75')),
+                check(0<f1<=16 and 0<drop<=(D('1.15') if f1>=D('12.5') or (prev and prev['gate']=='1' and r['sense']=='1') else D('.75')),
                       'unsupported cold path drop')
                 if r['sense']=='1':
                     check(D(r['U121_lower_V'])>=8 and D(r['U121_lower_V'])<=f1,'local input floor')
@@ -143,8 +146,10 @@ def aligned(paths,m,meta):
                 if prev and r[k]=='0' and prev[k]=='1':
                     check(k=='detect' and 'sd' not in edge,'early pulse or contact loss')
                     edge.pop(k,None)
+            if 'gate' in edge:
+                check('ignition' in edge and edge['gate']-edge['ignition']>=2*tick,'gate before ignition')
             if 'sense' in edge:
-                check('input_good' in edge and edge['sense']-edge['input_good']>=2*tick,'sense before input')
+                check('gate' in edge and edge['sense']-edge['gate']>=2*tick,'missing gate or sense history')
             if 'reset_n' in edge:
                 check('sense' in edge and edge['reset_n']-edge['sense']-2*tick>=180 and
                       edge['reset_n']-edge['sense']+2*tick<=420,'reset release')
@@ -175,11 +180,33 @@ def aligned(paths,m,meta):
                         maxima.append((b,l,c,u,total+u))
             prev,last=r,t
         check(set(edge)==set(signals) and stable is not None and last==edge['recording_ready'],'missing edge or write')
+        check(edge['input_good']<=last,'missing input crossing')
         startup.append((last-edge['input_good']+2*tick)/1000)
         check(startup[-1]<=5,'late recording')
         delays.append(edge['reset_n']-edge['sense'])
         settles.append(stable-edge['sense']+dwell+2*tick)
         check(settles[-1]+2*tick<min(180,delays[-1]),'late bulk settling')
+        # Cross-check absolute common-clock stamps. A retry never gets a
+        # fresh five seconds. Failed attempts stay present with null suffixes.
+        history=histories[key]
+        check(0<len(history)<=8,'attempt capture lost')
+        prior=edge['worker']+600
+        for i,a in enumerate(history,1):
+            check(a['attempt']==i and a['lost']==0 and D(a['worker'])==edge['worker']*1000,'worker history')
+            stages=['detect','enable','access','mount','write','sync']
+            times=[D(a[k])/1000 if a[k] is not None else None for k in stages]
+            present=[x for x in times if x is not None]
+            check(present and present==times[:len(present)] and present[0]>=prior and
+                  all(b>=a for a,b in zip(present,present[1:])),'stale attempt')
+            if len(present)>1:check(present[1]-present[0]-2*tick>=30,'attempt seating')
+            if len(present)>2:check(present[2]-present[1]-2*tick>=20,'attempt access')
+            if i<len(history):
+                check(len(present)<6 and D(a['abort'])/1000>=present[-1],'stale retry')
+                prior=D(a['abort'])/1000+(150+2*tick if len(present)>1 else 0)
+            else:
+                check(len(present)==6 and a.get('abort') is None and all(
+                    abs(edge[k]-present[j])<=2*tick for k,j in
+                    [('sd',1),('card_ready',3),('write',4),('recording_ready',5)]),'stale retry stamps')
     check(len(cycles)>=2 and cycles==meta['cycle_ids'],'cycle coverage')
     check(kinds=={'cold','restored'},'missing cold or restored cycle')
     same('sd_s',max(startup))
@@ -200,12 +227,27 @@ def aligned(paths,m,meta):
     # Synchronized, calibrated peak envelopes including bandwidth and
     # uncertainty. All of the loads must be present in the stress captures.
     peaks=[]
-    phases=set()
+    config=json.loads(paths['instruments'].read_text())['power']
+    probe=config['probe']
+    date=datetime.date.fromisoformat(meta['utc_date'])
+    check(probe.strip() and config['certificate'].strip() and
+          datetime.date.fromisoformat(config['cal'])<=date<datetime.date.fromisoformat(config['due']) and
+          D(config['bandwidth_Hz'])>=D(config['required_Hz'])>0 and
+          D(config['sample_Hz'])>=2*D(config['bandwidth_Hz']) and
+          config['clock']==meta['channels']['power_peaks'],'probe calibration or bandwidth')
+    windows=rows('sd_activity')
+    required_phases={'boot','mount','write','sync','retry','reconnect','droop','steady'}
+    check(len(windows)==8 and {w['phase'] for w in windows}==required_phases,'missing load case')
+    groups={w['phase']:[] for w in windows}
     for r in rows('power_peaks'):
-        phases.add(r['phase'])
+        check(r['phase'] in groups,'unknown phase')
+        groups[r['phase']].append(r)
+        check(r['probe']==probe and r['clock']==config['clock'] and r['clipped']=='0','probe, clock or clipping')
+        check(0<D(r['sd_u']) and D(r['sd_mA'])+D(r['sd_u'])<D(config['range_mA']) and
+              D(r['sd_u'])>=D(config['floor_mA'])>0,'probe range or uncertainty')
         levels=[D(r[k]) for k in ('esp_mA','sd_mA','u121_mA','c206_C','tj_C')]
         errors=[D(r[k]) for k in ('esp_u','sd_u','u121_u','c206_u','tj_u')]
-        check(min(errors)>0 and min(levels[:3])>=0,'power uncertainty')
+        check(min(errors)>0 and min(levels[:3])>=0 and levels[0]>errors[0] and levels[2]>errors[2],'power uncertainty')
         check(r['rf_dBm']=='0' and r['media']==meta['media'] and r['load']=='CAN+BLE+SD+display',
               'power profile')
         check(D(r['v3_floor_V'])>=D('3.28') and D(r['v3_peak_V'])<=D('3.46') and
@@ -213,7 +255,27 @@ def aligned(paths,m,meta):
         check(D(r['bulk_upper_mA'])<=5 and D(r['bulk_upper_mA'])>0 or r['phase']=='boot' and
               D(r['bulk_upper_mA'])>=0 and levels[1]==0,'write overlap')
         peaks.append([v+u for v,u in zip(levels,errors)])
-    check(phases=={'boot','mount','write','sync','retry','reconnect','droop','steady'},'missing load case')
+    prior=None
+    dt=D(1000000)/D(config['sample_Hz'])
+    u=2*D(meta['time_error_us'])
+    for w in windows:
+        phase=w['phase']
+        group=groups[phase]
+        start,end,event=map(D,[w[k] for k in ('t_us','end_us','event_us')])
+        check(w['media']==meta['media'] and w['clock']==config['clock'] and
+              (prior is None or start>prior) and start+u<=event<=end-u,'activity alignment')
+        prior=end
+        check(len(group)>=3 and D(group[0]['t_us'])==start and D(group[-1]['t_us'])==end and
+              all(D(b['t_us'])-D(a['t_us'])<=dt for a,b in zip(group,group[1:])),'power window coverage')
+        active=[r for r in group if abs(D(r['t_us'])-event)<=u+dt]
+        check(active,'unobserved event')
+        if phase=='boot':
+            check(w['enabled']=='0' and w['traffic']=='none' and int(w['bytes'])==0 and
+                  all(D(r['sd_mA'])<=D(r['sd_u']) for r in group),'boot isolation')
+        else:
+            check(w['enabled']=='1' and w['traffic']=={'mount':'init','sync':'fsync','retry':'retry'}.get(phase,'write')
+                  and int(w['bytes'])>0 and any(D(r['sd_mA'])>D(r['sd_u']) for r in active),
+                  'unresolved load or SD activity')
     for k,values in zip(('esp_ble_peak_mA','sd_peak_mA','u121_total_peak_A','c206_case_upper_C','junction_upper_C'),zip(*peaks)):
         same(k,max(values)/(1000 if k.endswith('_A') else 1))
     oil=[]
@@ -235,6 +297,12 @@ def aligned(paths,m,meta):
     check(axes[2][0]==0 and axes[2][-1]==150,'incomplete pressure span')
     steps={f'L{i}T{j}P{k}':(x,y,z) for (i,x),(j,y),(k,z) in product(*(enumerate(a) for a in axes))}
     check(plan['calibration_sha256']==meta['calibration_sha256'],'planned calibration')
+    station=json.loads(paths['station'].read_text())
+    def correct(raw,k):
+        a,z,x,y=map(D,station['fits'][k])
+        check(0<=raw<=D('5.25'),'raw ADC')
+        return x+(raw-a)*(y-x)/(z-a)
+    previous=None
     for r in rows('loom'):
         b,v,d,g,u,i,ei=[D(r[k]) for k in ('board_V','remote_V','supply_mV','return_mV','error_mV','load_mA','load_error_mA')]
         check(min(u,i,ei)>0 and min(d,g)>=0 and abs((b-v)*1000-d-g)<=4*u,'inconsistent simultaneous loom readings')
@@ -246,7 +314,23 @@ def aligned(paths,m,meta):
         # Compare digitization to board terminals and end-to-end indication
         # separately to a calibrated pressure reference at the sensor.
         electronic.append(max(abs(adc-(bs-err)/(b+err)),abs(adc-(bs+err)/(b-err))))
-        installed.append(abs((adc-D('.1'))*D('187.5')-ref)+ref_err)
+        acq=D(r['acquisition_us'])
+        age=D(r['t_us'])-acq
+        skew=2*D(meta['time_error_us'])
+        check(skew<=age<=25000-skew and (previous is None or previous<acq),'stale pressure sample')
+        previous=acq
+        sig=correct(D(r['signal_adc_V']),'SIG')
+        exc=correct(D(r['exc_adc_V']),'EXC')
+        es,ee=(D(station['bounds'][k]) for k in ('SIG','EXC'))
+        check(exc-ee>=D('4.845') and exc+ee<=D('5.25') and
+              abs(sig/exc-adc)<=D('.000002') and (es+adc*ee)/(exc-ee)<=D('.006'),'fitted ADC or excitation')
+        check(r['validity']=='1' and r['quality']=='0' and r['oil_flags']=='0'
+              and D('.08')<=adc<=D('.92') and D('.08')<=sig/exc<=D('.92'),'invalid logger pressure')
+        unclamped=(adc-D('.1'))*D('187.5')
+        psi=D(r['indicated_psi'])
+        check(0<=psi<=150 and abs(psi-max(0,min(150,unclamped)))<=D('.05')
+              and abs(D(r['unclamped_residual_psi'])-(unclamped-ref))<=D('.001'),'indication or residual')
+        installed.append(abs(psi-ref)+ref_err)
         key=r['step_id']
         check(key in steps and key not in conditions and r['calibration_sha256']==meta['calibration_sha256'],
               'duplicate, unknown step or calibration')
@@ -271,18 +355,26 @@ def display_acceptance(wires,frames,m,meta,derive=False):
     check(t1-t0>=60000000,'short camera window')
     check(meta['concurrent_load'] is True,'concurrent load')
     uncertainty=D(meta['time_error_us'])
+    check(0<uncertainty<=1000,'display time uncertainty')
     batch={}
     recent={}
-    last_src=previous_glyph=None
+    last_src=previous_glyph=last_pa=last_time=None
+    total=distinct=0
     wire_changes=[]
     for row in wires:
         key=row['id']
         src,t,pa=map(D,(row['source_us'],row['t_us'],row['pressure_Pa']))
+        repeat=src==last_src
+        check(row['validity']=='1' and row['quality']=='0','invalid pressure or quality')
+        check((last_time is None or last_time<t) and t-src+2*uncertainty<=250000,'wire age or ordering')
         check(key.strip() and key not in batch and pa==int(pa) and 0<=pa<=2**31-1 and
-              src+2*uncertainty<=t and (last_src is None or src>last_src+2*uncertainty),'batch ID or source time')
-        last_src=src
+              src+2*uncertainty<=t and (last_src is None or src>last_src+2*uncertainty or (repeat and pa==last_pa)),'batch ID or source time')
+        if t0<=t<t1:
+            total+=1
+            distinct+=int(not repeat)
+        last_src,last_pa,last_time=src,pa,t
         glyph=format(int(pa)/6894.757,'.1f')
-        check(glyph not in recent or src-recent[glyph]>250000+2*uncertainty,'ambiguous rendered stimulus')
+        check(repeat or glyph not in recent or src-recent[glyph]>250000+2*uncertainty,'ambiguous rendered stimulus')
         recent[glyph]=src
         if previous_glyph is not None and glyph!=previous_glyph and t0<=t<t1:
             wire_changes.append(t)
@@ -292,11 +384,12 @@ def display_acceptance(wires,frames,m,meta,derive=False):
     last=None
     check(D(wires[0]['t_us'])<t0,'wire pre-roll')
     check(D(frames[0]['t_us'])<t0 and D(frames[-1]['t_us'])>=t1,'camera coverage or pre-roll')
-    frame=None
+    frame=last_frame_time=None
     for row in frames:
         t=D(row['t_us'])
         n=int(row['frame'])
-        check(frame is None or n==frame+1,'camera frame sequence')
+        check(frame is None or (n==frame+1 and t>last_frame_time),'camera frame sequence')
+        last_frame_time=t
         frame=n
         src,wire,glyph=batch[row['id']]
         check(wire+2*uncertainty<=t and glyph==row['glyph_psi'].strip(),'camera does not match batch')
@@ -314,23 +407,47 @@ def display_acceptance(wires,frames,m,meta,derive=False):
     wire_bins=Counter((t-t0)//1000000 for t in wire_changes)
     check(all(wire_bins[sec]>=20 for sec in range(int((t1-t0)//1000000))),'sustained wire rate')
     for k,n in [('rs485_wire_Hz',count),('visible_Hz',len(visible))]:
+        check(n*1000000>=20*(t1-t0),'overall rate')
         if derive:m[k]=str(D(n)*1000000/(t1-t0))
         check(D(m[k])*(t1-t0)<=n*1000000 and n*1000000-D(m[k])*(t1-t0)<(t1-t0)/1000,'unreconciled '+k)
     latency=sorted(v[1] for v in visible)
     same('presentation_latency_ms',latency[-1]/1000)
     times=[t0]+[v[0] for v in visible]+[t1]
     same('max_visible_gap_ms',(max(b-a for a,b in zip(times,times[1:]))+2*uncertainty)/1000)
-    return dict(batches=count,changes=len(visible),missed=count-len(visible),
+    check(latency[-1]<=250000 and D(m['max_visible_gap_ms'])<=250,'display delay')
+    return dict(batches=total,acquisitions=distinct,wire_changes=count,repeats=total-distinct,changes=len(visible),missed=count-len(visible),
                 max_gap_us=float(D(m['max_visible_gap_ms'])*1000),
                 latency_us=[float(latency[i]) for i in (len(latency)//2,len(latency)*95//100,-1)])
 
-required='power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
+required='configuration sd_activity attempts calibration_pre power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
 def population(meta):
     refs=meta['owner_refs'].split()
     check(refs==sorted(set(refs)) and 'U401' in refs and len(refs)<=3 and
           set(refs)<={'U401','R122','R123','C407'},'invalid owner split')
     return dict(owner_refs=meta['owner_refs'],factory_qty=str(367-len(refs)),
         factory_power='PROHIBITED - feedback incomplete' if set(refs)&{'R122','R123'} else 'requires approved procedure')
+
+def artifact_paths(folder,meta,partial_run=False):
+    check(not folder.is_symlink() and not (folder/'run.json').is_symlink(),'run link')
+    items=meta['artifacts']
+    check(set(items)<=set(required) if partial_run else set(items)==set(required),'evidence scope')
+    paths={}
+    seen=set()
+    for k,obj in items.items():
+        name=Path(obj['file'])
+        why='partial evidence' if partial_run else k+' raw artifact'
+        check(not name.is_absolute() and '..' not in name.parts and name.parts,why)
+        p=folder
+        for component in name.parts:
+            p=p/component
+            check(not p.is_symlink(),why)
+        check(p.resolve().is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size>0
+              and digest(p)==obj['sha256'],why)
+        token=p.stat().st_dev,p.stat().st_ino
+        check(token not in seen,'duplicate evidence file')
+        seen.add(token)
+        paths[k]=p
+    return paths
 
 def partial(folder,meta):
     # Retain an unpowered failure even when a MAC cannot yet be read.
@@ -342,12 +459,7 @@ def partial(folder,meta):
     check(meta['partial'] in ('FAIL','BLOCKED') and meta['instrument_record']==meta['artifacts']['instruments']['file'],
           'partial disposition')
     check({'record.csv','assembly','instruments'}<=meta['artifacts'].keys()<=set(required),'missing partial evidence')
-    seen=set()
-    for k,obj in meta['artifacts'].items():
-        p=folder/obj['file']
-        check(not p.is_symlink() and p.resolve().is_relative_to(folder.resolve()) and p.is_file()
-              and p.stat().st_size>0 and digest(p)==obj['sha256'] and p.resolve() not in seen,'partial evidence')
-        seen.add(p.resolve())
+    artifact_paths(folder,meta,True)
     check(meta['artifacts']['record.csv']['file']=='record.csv','partial record')
     with Path(__file__).with_name('record.csv').open() as f:template=list(csv.DictReader(f))
     with (folder/'record.csv').open() as f:rows=list(csv.DictReader(f))
@@ -402,7 +514,10 @@ def traveler(folder,meta,station):
         if r['test_id']=='I07':
             check(r['reviewer']==meta['reviewer_id'] and
                   datetime.date.fromisoformat(meta['utc_date'])<=datetime.date.fromisoformat(r['sign_date'])<=datetime.datetime.now(datetime.timezone.utc).date() and
-                  D(r['owner_minutes'])>=0 and r['rework_cause'].strip(),'unit review')
+                  D(r['operator_minutes'])>0 and 0<=D(r['owner_minutes'])<=D(r['operator_minutes']) and
+                  0<=D(r['rework_minutes'])<=D(r['operator_minutes']) and
+                  r['first_pass'] in ('yes','no') and r['rework_cause'].strip() and
+                  (r['first_pass']=='no' or D(r['rework_minutes'])==0),'unit review')
     # A failed run is a valid ancestor. Verify its original hashes and identity,
     # without requiring the prior measurements to pass the current gates.
     ancestry(folder,meta,template)
@@ -428,7 +543,12 @@ def ancestry(folder,meta,template):
         previous=child['artifacts']['record.csv']
         check(previous['file']=='record.csv' and not (prior/'record.csv').is_symlink() and
               digest(prior/'record.csv')==previous['sha256'],'parent traveler')
+        artifact_paths(prior,child)
         with (prior/'record.csv').open() as f:history=list(csv.DictReader(f))
+        check(all(r['result']=='PENDING' if r['test_id']=='A09' else
+              r['result'] in ('PASS','FAIL') and r['scope'].strip() and r['measured'].strip() and
+              r['evidence'].split() and all(k in child['artifacts'] for k in r['evidence'].split())
+              for r in history),'parent scope')
         check([r['test_id'] for r in history]==[r['test_id'] for r in template] and
               all(all(r[k]==child[k] for k in ('serial','unit','lot','run_id','board_sha','logger_sha','display_sha','owner_refs'))
                   and r['parent_run']==(child['parent_run'] or '') and r['parent_sha256']==(child['parent_sha256'] or '')
@@ -449,6 +569,7 @@ def inspect(folder):
     for key in ('serial','lot','run_id','reviewer_id','unit','harness','operator','calibration_crc','media','environment','logger_board','backup_part','decoder','instrument_record'):
         check(isinstance(meta.get(key),str) and meta[key].strip() and not meta[key].startswith('<'),key+' missing')
     check(folder.name==meta['run_id'],'run folder identity')
+    check(meta['decoder']=='E9.6','decoder identity')
     check(meta['display_sku']=='28141','wrong display SKU')
     check(meta['logger_board']=='B3-E9' and meta['backup_part']=='FMR0H104ZF','wrong board or backup part')
     for key,file in [('logger_sha','cca_telemetry.ino.bin'),('display_sha','dash.ino.bin')]:
@@ -456,19 +577,15 @@ def inspect(folder):
     check(meta['board_sha']==digest(root/'cad/GR86_Rev1.kicad_pcb'),'wrong board hash')
     date=datetime.date.fromisoformat(meta['utc_date'])
     check(date<=datetime.datetime.now(datetime.timezone.utc).date(),'future date')
-    paths={}
-    for k in required:
-        d=meta['artifacts'][k]
-        p=(folder/d['file']).resolve()
-        check(p.is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size>0 and digest(p)==d['sha256'],k+' raw artifact')
-        check(p not in paths.values(),'duplicate evidence file')
-        paths[k]=p
+    paths=artifact_paths(folder,meta)
     check(meta['instrument_record']==meta['artifacts']['instruments']['file'],'instrument record')
     check(re.fullmatch(r'(?:[A-F0-9]{2}:){5}[A-F0-9]{2}',meta['unit']) and re.fullmatch('[0-9A-F]{8}',meta['calibration_crc']),'MAC or CRC')
     check(0<D(meta['time_error_us'])<=1000,'time uncertainty')
     check(meta['reviewer_id'].strip().casefold()!=meta['operator'].strip().casefold(),'independent reviewer')
     for k in ('power_peaks','branch_currents','loom','display_wire','presentation','first','retained','reset_and_bulk'):
         check(meta['channels'][k].strip(),'missing channel')
+    from routine import configuration
+    configuration(meta,json.loads(paths['configuration'].read_text()))
     station=json.loads(paths['station'].read_text())
     check(station['mode']=='fixture' and station['verdict']=='electrical sweep only' and station['outputs_off'] is True and
           station['unit']==meta['unit'] and station['crc']==meta['calibration_crc'] and
@@ -477,20 +594,15 @@ def inspect(folder):
           all(re.fullmatch('[A-F0-9]{16}',station[k]) and int(station[k],16) for k in ('before_boot','after_boot')) and
           station['before_boot']!=station['after_boot'],'station identity or retention')
     text=paths['calibration_readback'].read_bytes()
-    check(station['version']==3 and digest(paths['calibration_readback'])==meta['calibration_sha256']==station['readback_sha256']
-          and text==station['pre_cycle'].encode(),'calibration digest')
-    lines=text.decode().splitlines()
-    models=[s for s in lines if s.startswith('Rev1 oil model')]
-    check(len(models)==1 and re.fullmatch(r'Rev1 oil model v5: ready=yes r0=0\.1000000 r150=0\.9000000 sensor_points=0 revision=\d+ crc='+meta['calibration_crc'],models[0])
-          and 'Device base MAC: '+meta['unit'] in lines and 'Oil calibration device binding: matches' in lines,
-          'nominal calibration only')
-    for channel in ('SIG','EXC'):
-        matches=[s for s in lines if s.strip().startswith(channel+' points=')]
-        check(len(matches)==1,'missing or ambiguous fit')
-        m=re.fullmatch(r'  '+channel+r' points=3 ADC ([.0-9]+)/([.0-9]+)V -> connector ([.0-9]+)/([.0-9]+)V E=([.0-9]+)V verified=yes',matches[0])
-        check(m and list(map(D,m.groups()))==[D(x) for x in station['fits'][channel]]+[D(station['bounds'][channel])],
-              'as-run fit differs from station')
-    check(station['open_before_enable'] is True and station['open_after_shutdown'] is True,'station contacts')
+    check(station['version']==4 and station['serial']==meta['serial'] and
+          digest(paths['calibration_readback'])==meta['calibration_sha256']==station['readback_sha256'] and
+          digest(paths['calibration_pre'])==station['pre_sha256'] and
+          paths['calibration_pre'].read_bytes()==station['pre_cycle'].encode('ascii') and
+          text==station['post_cycle'].encode('ascii'),'calibration digest')
+    from calibrate import parse_final,audit
+    check(parse_final(station['pre_cycle'],meta['unit'])==parse_final(station['post_cycle'],meta['unit']),
+          'changed maps')
+    audit(station,date)
     check(re.fullmatch('[A-Za-z0-9_-]+',meta['run_id']),'run ID')
     traveler(folder,meta,station)
     for key in ('first','retained'):

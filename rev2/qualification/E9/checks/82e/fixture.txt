@@ -1,0 +1,12 @@
+Same 1145 schematic pin assignments as E9.5
+Same 366 factory parts, 356 SMT and 10 manual placements. U401 owner.
+All 462 front stencil objects match E9.5 by reference, bounds and area
+mask to copper Hausdorff mm 0.003843
+mask to copper Hausdorff mm 0.003843
+mask to copper Hausdorff mm 0.0
+mask to copper Hausdorff mm 0.0
+R1401 1 SENSOR_REG trial margins mm 0.33254 0.08254 0.31254
+R1401 2 EXC_DIV_TOP trial margins mm 0.33254 0.08254 0.29254
+R1403 1 EXC_FB trial margins mm 0.38254 0.03254 0.16754
+R1403 2 EXC_DIV_BOT trial margins mm 0.38254 0.03254 0.33754
+HOLD until dimensions, mask, reflowed fillet, force and contact resistance are measured

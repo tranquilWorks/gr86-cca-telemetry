@@ -59,6 +59,9 @@ def join(root,manifest):
     intervals=[]
     watermark=None
     boots={}
+    last_boot=anchor_boot=anchor=None
+    observed=0
+    high=None
     for item in manifest['sessions']:
         name=item['folder']
         if item['trip']!=trip or name not in available:
@@ -79,6 +82,8 @@ def join(root,manifest):
         key=(unit,identity['boot'])
         lo,hi=report.get('boot_min'),report.get('boot_max')
         if lo is None or hi is None or hi<lo:raise ValueError('missing boot bounds')
+        if key!=last_boot and key in boots:
+            raise ValueError('reused boot token')
         if key in boots:
             high,prior=boots[key]
             if lo<=high:raise ValueError('same boot overlap')
@@ -93,7 +98,22 @@ def join(root,manifest):
             raise ValueError('inconsistent verified bounds')
         if report.get('clock_reversal') or (start and watermark is not None and start['utc_us']<=watermark):
             raise ValueError('clock reversal or overlapping sessions')
-        if end:watermark=end['utc_us']
+        # Count the tail, whole intervening mounts and head once. Same-boot
+        # gaps also consume elapsed time, even if a mount was omitted.
+        if start and not lo<=start['boot_us']<=end['boot_us']<=hi:
+            raise ValueError('anchor outside boot bounds')
+        if anchor:
+            observed+=(start['boot_us'] if start else hi)-(high if key==last_boot else lo)
+            if start and key!=anchor_boot:
+                upper=(start['utc_us']-anchor['utc_us']+
+                       start['uncertainty_us']+anchor['uncertainty_us'])
+                if upper*4001<observed*4000:
+                    raise ValueError('incompatible observed elapsed ranges across boots')
+        if end:
+            anchor,anchor_boot=end,key
+            watermark=end['utc_us']
+            observed=hi-end['boot_us']
+        high,last_boot=hi,key
         if previous:
             prior,left=previous
             gap=dict(before=prior,after=name,kind='missing coverage',duration_us=None,review='missing verified time',
