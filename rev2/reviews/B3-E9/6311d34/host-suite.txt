@@ -1,0 +1,355 @@
+{
+ "lower_mV": [
+  18.3560009999999,
+  138.58624126999962
+ ],
+ "upper_mV": [
+  10.375254179999516,
+  132.71875426999992
+ ],
+ "regulated_off_slack_ns": [
+  0.00789098704578,
+  1619.97038755
+ ],
+ "ripple_mV": [
+  16.6533303738,
+  81.8552880848
+ ],
+ "whole_peak_A": [
+  1.28590907061,
+  1.8795694526
+ ],
+ "cold_peak_V": [
+  4.96521616015,
+  5.06595604497
+ ]
+}
+recording 0.6769 0.6849 116.1732 0.5489 0.8689 8.2241 4.7319 3.0736 screen only
+start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6758 3.0286 thermal
+all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6119 2.9793 current thermal main_fuse endpoints
+settled 0.9029 0.9109 132.9671 0.7414 1.7414 8.3595 4.6795 3.0315 thermal
+settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6772 3.0315 thermal
+write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6736 3.0286 thermal
+charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6689 3.0229 thermal
+charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6654 3.0229 thermal main_fuse
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+recording 0.6769 0.6849 116.1732 0.5489 0.8689 8.2241 4.73 3.0642 screen only
+start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6732 3.0147 thermal
+all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6085 2.9607 current thermal main_fuse endpoints
+settled 0.9029 0.9109 132.9671 0.7414 1.7414 8.3595 4.6769 3.018 thermal
+settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6746 3.018 thermal
+write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6709 3.0147 thermal
+charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6662 3.0085 thermal
+charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6626 3.0085 thermal main_fuse
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+cca_telemetry.ino.bin: OK
+cca_telemetry.ino.partitions.bin: OK
+dash.ino.bin: OK
+dash.ino.partitions.bin: OK
+partitions.csv: OK
+62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86
+28 firmware GPIO bindings match the SD-B board contract
+test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
+test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
+test_marker_state_and_text_validation (__main__.CommandTests.test_marker_state_and_text_validation) ... ok
+test_no_unrecognized_commands_or_arbitrary_config (__main__.CommandTests.test_no_unrecognized_commands_or_arbitrary_config) ... ok
+test_poll_requires_logger_and_sufficient_wire_time (__main__.CommandTests.test_poll_requires_logger_and_sufficient_wire_time) ... ok
+test_stopped_file_access_policy (__main__.CommandTests.test_stopped_file_access_policy) ... ok
+test_subscription_spans_batches_but_remains_bounded (__main__.CommandTests.test_subscription_spans_batches_but_remains_bounded) ... ok
+test_catalog_invalid_count_name_and_encoding (__main__.PayloadTests.test_catalog_invalid_count_name_and_encoding) ... ok
+test_catalog_pages_and_units (__main__.PayloadTests.test_catalog_pages_and_units) ... ok
+test_expanded_channels_and_diagnostic_validity (__main__.PayloadTests.test_expanded_channels_and_diagnostic_validity) ... ok
+test_file_listing_roundtrip (__main__.PayloadTests.test_file_listing_roundtrip) ... ok
+test_original_channel_contract_is_unchanged (__main__.PayloadTests.test_original_channel_contract_is_unchanged) ... ok
+test_sample_batch_exact_cap (__main__.PayloadTests.test_sample_batch_exact_cap) ... ok
+test_sample_states_and_signed_extremes (__main__.PayloadTests.test_sample_states_and_signed_extremes) ... ok
+test_samples_reject_stale_disguised_as_fresh_and_duplicates (__main__.PayloadTests.test_samples_reject_stale_disguised_as_fresh_and_duplicates) ... ok
+test_status_monitor_and_ack_roundtrips (__main__.PayloadTests.test_status_monitor_and_ack_roundtrips) ... ok
+test_typed_decoding_rejects_length_errors (__main__.PayloadTests.test_typed_decoding_rejects_length_errors) ... ok
+test_bad_cobs_and_missing_delimiter (__main__.TransportTests.test_bad_cobs_and_missing_delimiter) ... ok
+test_crc_error_and_resynchronization (__main__.TransportTests.test_crc_error_and_resynchronization) ... ok
+test_deterministic_payload_boundary_roundtrips (__main__.TransportTests.test_deterministic_payload_boundary_roundtrips) ... ok
+test_fragmented_at_every_boundary (__main__.TransportTests.test_fragmented_at_every_boundary) ... ok
+test_golden_vectors (__main__.TransportTests.test_golden_vectors) ... ok
+test_known_cobs_vectors (__main__.TransportTests.test_known_cobs_vectors) ... ok
+test_malformed_header_fields (__main__.TransportTests.test_malformed_header_fields) ... ok
+test_maximum_payload_and_sequence_timestamp_bounds (__main__.TransportTests.test_maximum_payload_and_sequence_timestamp_bounds) ... ok
+test_one_byte_chunks_and_concatenation (__main__.TransportTests.test_one_byte_chunks_and_concatenation) ... ok
+test_oversized_stream_is_bounded_and_recovers (__main__.TransportTests.test_oversized_stream_is_bounded_and_recovers) ... ok
+test_payload_cap_in_encode_and_declared_length (__main__.TransportTests.test_payload_cap_in_encode_and_declared_length) ... ok
+test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_partial_frame) ... ok
+test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.079s
+
+OK
+......................................worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,880000,1872000
+.......
+----------------------------------------------------------------------
+Ran 45 tests in 9.188s
+
+OK
+40 Rev1 ADC and oil checks passed
+analog checks passed
+edge_queue checks passed
+RaceChrono Monitor state machine checks passed
+Gen2 ASC profile, published frame examples and OEM sample age checks passed
+PASS 1876 sample batches in 60 s with 3000 us service ticks and no backlog after stall
+PASS 1876 sample batches in 60 s with 5050 us service ticks and no backlog after stall
+PASS bounded repeat, loss, alarm changes, stale data, drop, attach, resubscribe and timer wrap
+PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+PASS pressure stale at 252620 us including transport and service
+phase=50000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=125000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=200000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+PASS Monitor negotiation to dash decoder, expiry, partial, disconnect, loss and same-boot reconnect
+DC planning sweep 170 baselines, lowest/highest and min raw span 4.952371495113025 5.092780318864533 0.10165609158911906
+room internal staged alternatives meeting both 60 of 60
+room assisted staged alternatives meeting both 60 of 60
+stressed internal staged alternatives meeting both 0 of 60
+stressed assisted staged alternatives meeting both 24 of 60
+PASS simulated two-channel calibration, retention and bounds {'EXC': 0.002701, 'SIG': 0.002939} 0.0011185635183802336
+PASS rejected 50ohm fixture limits
+PASS rejected interlock fixture limits
+PASS rejected expired instrument date
+PASS rejected span meter disagreement
+PASS rejected disconnect DMM disconnected
+PASS rejected rail open baseline
+PASS rejected invalid invalid reference
+PASS rejected save saved sample mismatch
+PASS rejected stale stale ADC
+PASS rejected retention stale revision, model, or binding
+PASS rejected residual residual guard
+PASS rejected ratio paired residual EXC
+PASS rejected unconfirmed connection confirmation or unsafe output
+PASS rejected wrong identity
+PASS rejected stuck shutdown failed
+PASS rejected noop unchanged boot
+PASS rejected replay boot proof
+PASS adaptive trim 4.92 ('bottom', 118000) ('bottom', 25000)
+PASS adaptive trim 5.089 ('top', 142000) ('bottom', 3000000)
+PASS J201 allowlist, framing and refusal
+PASS guarded shutdown and substituted bounds, stale revision, identity and point failures
+PASS independent metered reference framing and rejection of legacy mixed response
+PASS intermediate reset and lost acknowledgment quarantined
+PASS both meter spreads and open contacts before and after power
+PASS rebooted stale individual channels and excessive pair skew fail closed
+Compiled SHOW 441 440 3d3219b08831922f931a687b6e99f9c85cfafd6de145b554679de8446282d4c2 3d3219b08831922f931a687b6e99f9c85cfafd6de145b554679de8446282d4c2
+PASS 170 firmware command sweeps through interlock, save, CRC reload and reboot retest, 10880 endpoint pairs, runtime guard unchanged
+PASS injected low-range residual 0.006365595143128289 guarded by 0.009067
+PASS open SIG repeat rejected 0.003433 saved 0.00273
+PASS high EXC rejected 0.003 paired residual SIG
+PASS high EXC rejected 0.04 paired residual ratio,SIG
+PASS high EXC rejected 0.003 paired residual SIG,EXC
+PASS 90 paired controls and signed fault injections before and after reboot
+PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
+Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
+baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
+wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 9.57934361999957 5.6855595299998285 0.0049444789428
+PASS 60 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried
+PASS 156 material lines at 25 and 50, 356 SMT and 10 manual matched to BOM and CPL, only U401 by owner
+PASS classified KiCad 9 plots and detected all six unprobed KiCad 10 groups across two studies
+E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
+E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
+E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
+E9 300 s on, 1800 s off, 75 uA, passing 24 of 216
+E9 300 s on, 1800 s off, 168 uA, passing 0 of 216
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 9188 per start 367.52 remaining at $150 scenario per start -271.52
+Validated fields only. Independently review supplier documents, process and allocations.
+USD cash 18363 per start 367.26 remaining at $150 scenario per start -271.26
+Seven factory and owner splits reconcile with 367 total positions
+ITP and ATP template contains 16 pending rows
+0 ohm, peak V and 5% settling ns 4.85982657 13.9175
+22 ohm, peak V and 5% settling ns 3.6123271299999997 18.052500000000002
+33 ohm, peak V and 5% settling ns 3.3000691499999997 20.107499999999998
+47 ohm, peak V and 5% settling ns 3.3000045 22.7175
+No evidence means BLOCKED
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
+PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
+PASS compiled oil model through CLI, 0.0799 invalid at 4 psi allowance, both clamps, stale, quality, ADC mismatch and NaN
+REJECT power_peaks unresolved load
+REJECT power_peaks clipping
+REJECT power_peaks window coverage
+REJECT sd_activity unresolved load
+REJECT sd_activity activity alignment
+REJECT sd_activity missing load case
+REJECT sd_activity activity alignment
+REJECT instruments bandwidth
+REJECT instruments calibration
+PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
+PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
+PASS installed vs board error, adverse harness example psi -1.9127978008551816
+REJECT routine ['substitution'] repeat affected qualification
+REJECT routine ['rework'] repeat affected qualification
+REJECT routine ['drift'] repeat affected qualification
+REJECT routine ['excursion'] repeat affected qualification
+REJECT routine ['unexpected_failure'] repeat affected qualification
+REJECT routine ['lot'] qualified configuration mismatch
+REJECT routine ['configuration', 'lot'] invalid qualification link
+REJECT routine ['configuration'] invalid qualification link
+REJECT routine ['utc_date'] expired calibration
+REJECT routine ['qualification_sha256'] invalid qualification link
+REJECT routine ['steps'] unit inspection incomplete
+REJECT routine ['files'] damaged storage
+REJECT routine ['serial'] serial or MAC
+REJECT routine [] damaged post
+REJECT routine [] signature verification failed
+PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
+Full parent and child SHA256 593ea24b2bd3dbe901f7b3211ee8db97271653c79d4cbb238554aaf995ecce7e 28bea5e250d3d1fb75011125a1ae4dde960cc133a69bc580989dfdddda4055fd
+PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
+PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
+PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
+PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
+PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
+PASS alias and cross-material pool reuse rejected, owner-all, unauthorized route and expiry rejected
+PASS signed-source document binding on 507 synthetic rows including originals, aliases, allocation reuse, pool exclusion and reconciled splits
+HOLD 507 unsigned rows, 41 unpriced lines plus 13 services per option. Historical partial A+B and pool USD 5457.5916 4864.8426
+PASS complete synthetic cash, missing inputs, excess spending and yield loss controls
+PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
+PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
+PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
+PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A
+cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
+Logger source 62b57247ef3fe8c1 at 199704
+dash program 340147 image 340288 slot 3342336 SHA256 cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4
+cold 10.8198 7.8982 11.3697 8.4482
+running dropout 8.687 7.5221 9.7507 8.6221
+partial 10.4073 7.8982 10.9572 8.4482
+F1 return 12 V, main holds 18 of 108
+F1 return 14 V, main holds 0 of 108
+PASS 108 conditional restarts at 12 and 12.5 V, minimum threshold reserve 0.074449
+Discharged -20 C adverse margin mV 49.489
+Discharged 25 C adverse margin mV 73.558
+Discharged 60 C adverse margin mV 54.843
+Discharged 85 C adverse margin mV 41.454
+PASS independent-sign ramp controls 144 unsupported 24
+U121 mA at 8 V, 80%, ESP+BLE 360 mA by ramp uF, 0 settled {0: 925.17, 304.64: 941.27, 544: 954.68, 680: 962.3, 816: 969.91, 1432.08: 1004.42}
+U121 mA at 8 V, 80%, ESP+BLE 240 mA by ramp uF, 0 settled {0: 811.1, 304.64: 827.21, 544: 840.61, 680: 848.23, 816: 855.85, 1432.08: 890.35}
+PASS 144 of 864 in-profile current and rail screens including forced overlaps, highest Tj 106.22 C, min remaining after 10 mA 29.65 mA. Overlap still fails ATP.
+PASS 48 conditional 3.28 V source screens. Minimum release and run margins mV 31.43 76.911
+REJECT original 40 ms alternate wake [5040, 0, 32, 0, 40000, 1000, 2, 0, 0, 0, 19, 39000, 11, 2, 1356, 1399, 29, 80008, 64308, 9322800, 0, 0, 0]
+loaded hold 3000 us per 100 ms, visible, wire 26 27
+loaded hold 6000 us per 100 ms, visible, wire 24 27
+loaded hold 50000 us per 100 ms, visible, wire 11 15
+PASS production A06, 4970 us, changing RPM 0 render 40000 {'batches': 1857, 'acquisitions': 1857, 'wire_changes': 1857, 'repeats': 0, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+PASS production A06, 4970 us, changing RPM 1 render 40000 {'batches': 1857, 'acquisitions': 1759, 'wire_changes': 1759, 'repeats': 98, 'changes': 1393, 'missed': 366, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+REJECT pressure_Pa batch ID or source time
+REJECT id batch ID or source time
+REJECT source_us batch ID or source time
+REJECT source_us wire age or ordering
+REJECT quality invalid pressure or quality
+REJECT validity invalid pressure or quality
+PASS production A06, 4970 us, changing RPM 1 render 30000 {'batches': 1857, 'acquisitions': 1759, 'wire_changes': 1759, 'repeats': 98, 'changes': 1628, 'missed': 131, 'max_gap_us': 90008.0, 'latency_us': [30058.0, 50058.0, 50058.0]}
+REJECT pressure_Pa batch ID or source time
+REJECT id batch ID or source time
+REJECT source_us batch ID or source time
+REJECT source_us wire age or ordering
+REJECT quality invalid pressure or quality
+REJECT validity invalid pressure or quality
+PASS fixed grid 145 + 6 controls, alternate wake and loaded sweep, 100 us phases
+live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
+live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
+index.review True first latitude  quality withdrawn by GNSS
+phase bound 100 review False num channel samples valid 303 of 303 latencies {110000}
+phase bound None review False num channel samples valid 0 of 303 latencies {None}
+GT2 101 timed 273 of 303 gap us 11000000
+GT2 101 timed 0 of 303 gap us None
+GT2 102 timed 303 of 306 gap us 10000000
+GT2 102 timed 0 of 306 gap us None
+GT2 103 timed 303 of 309 gap us 10000000
+GT2 103 timed 0 of 309 gap us None
+GT2 104 timed 303 of 312 gap us 10000000
+GT2 104 timed 0 of 312 gap us None
+GT2 105 timed 303 of 315 gap us 10000000
+GT2 105 timed 0 of 315 gap us None
+GT2 106 timed 303 of 318 gap us 10000000
+GT2 106 timed 0 of 318 gap us None
+GT2 107 timed 303 of 321 gap us 10000000
+GT2 107 timed 0 of 321 gap us None
+GT2 108 timed 303 of 324 gap us 10000000
+GT2 108 timed 0 of 324 gap us None
+GT2 109 timed 303 of 327 gap us 10000000
+GT2 109 timed 0 of 327 gap us None
+GT2 110 timed 303 of 330 gap us 10000000
+GT2 110 timed 0 of 330 gap us None
+GT2 111 timed 303 of 333 gap us 10000000
+GT2 111 timed 0 of 333 gap us None
+PASS 11 stop phases, two boots, rollover, no phase proof, cuts and remount
+insertion us 0 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 1200 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 4500 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+Counter({'success': 11, 'failed': 8})
+live valid 0 duplicates 1 backward 0
+live valid 0 duplicates 0 backward 1
+live valid 0 duplicates 0 backward 1
+live valid 0 duplicates 1 backward 0
+live valid 0 duplicates 0 backward 0
+live valid 0 duplicates 0 backward 0
+PASS delayed void 10 ms dated
+PASS delayed void 110 ms dated
+PASS delayed void 210 ms dated
+PASS delayed void 10 ms undated
+PASS delayed void 110 ms undated
+PASS delayed void 210 ms undated
+PASS midnight, wrong day and delayed withdrawal after remount
+PASS both stencil faces, all 356 SMT references once, manual and owner absent
+PASS current traveler image pins and separate simulated station report
+PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens
+PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
+PASS E9.6 fixture targets, RFQ, board, logger and display identity
+PASS version 4 and raw digests, E9.6 decoder, procedure/traveler text and 170 loaded display schedules

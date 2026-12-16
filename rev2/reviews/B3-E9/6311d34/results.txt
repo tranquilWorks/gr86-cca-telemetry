@@ -1,0 +1,173 @@
+All 1,079 E9.6 entries match at start.
+
+Running boot_overlap.py
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+
+Running withdrawal_gap.py
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+
+Running late_mount.py
+A tail + B uptime 4.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 8.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 8 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 9.21 s. First B sample at 2 s. Impossible True | first verified B uptime s 9 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 10.21 s. First B sample at 2 s. Impossible True | first verified B uptime s 10 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 35.21 s. First B sample at 27 s. Impossible True | first verified B uptime s 35 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 35.21 s. First B sample at 2 s. Impossible True | 35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+
+Running trial_time.py
+Running late_mount.py
+A tail + B uptime 4.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 8.21 s. First B sample at 2 s. Impossible False | first verified B uptime s 8 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+A tail + B uptime 9.21 s. First B sample at 2 s. Impossible True | 9 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 10.21 s. First B sample at 2 s. Impossible True | 10 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 35.21 s. First B sample at 27 s. Impossible True | 35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+A tail + B uptime 35.21 s. First B sample at 2 s. Impossible True | 35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+Running test_boots.py
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A
+Running test_late.py
+PASS delayed void 10 ms dated
+PASS delayed void 110 ms dated
+PASS delayed void 210 ms dated
+PASS delayed void 10 ms undated
+PASS delayed void 110 ms undated
+PASS delayed void 210 ms undated
+PASS midnight, wrong day and delayed withdrawal after remount
+Running test_loss.py
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+Running test_queue.py
+insertion us 0 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 1200 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 4500 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+Counter({'success': 11, 'failed': 8})
+Running test_rate.py
+phase bound 100 review False num channel samples valid 303 of 303 latencies {110000}
+phase bound None review False num channel samples valid 0 of 303 latencies {None}
+Running test_replay.py
+PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
+Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
+Running test_review.py
+PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
+PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
+PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
+PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
+Running test_stops.py
+GT2 101 timed 273 of 303 gap us 11000000
+GT2 101 timed 0 of 303 gap us None
+GT2 102 timed 303 of 306 gap us 10000000
+GT2 102 timed 0 of 306 gap us None
+GT2 103 timed 303 of 309 gap us 10000000
+GT2 103 timed 0 of 309 gap us None
+GT2 104 timed 303 of 312 gap us 10000000
+GT2 104 timed 0 of 312 gap us None
+GT2 105 timed 303 of 315 gap us 10000000
+GT2 105 timed 0 of 315 gap us None
+GT2 106 timed 303 of 318 gap us 10000000
+GT2 106 timed 0 of 318 gap us None
+GT2 107 timed 303 of 321 gap us 10000000
+GT2 107 timed 0 of 321 gap us None
+GT2 108 timed 303 of 324 gap us 10000000
+GT2 108 timed 0 of 324 gap us None
+GT2 109 timed 303 of 327 gap us 10000000
+GT2 109 timed 0 of 327 gap us None
+GT2 110 timed 303 of 330 gap us 10000000
+GT2 110 timed 0 of 330 gap us None
+GT2 111 timed 303 of 333 gap us 10000000
+GT2 111 timed 0 of 333 gap us None
+PASS 11 stop phases, two boots, rollover, no phase proof, cuts and remount
+Running test_withdraw.py
+index.review True first latitude  quality withdrawn by GNSS
+
+Running lcd_stall.py
+0 ['period 32: RESULT maxGapUs=1000 misses=0 invalid=0/1875', 'TEST 1000 1000 4 28 0 8 0 1807 1816 30']
+3000 ['period 32: RESULT maxGapUs=4000 misses=0 invalid=0/1875', 'TEST 1000 1000 45 26 0 46 0 1754 1781 27']
+6000 ['period 32: RESULT maxGapUs=7000 misses=609 invalid=754/1875', 'TEST 1000 1000 125 14 11100 0 14160 1112 1117 16']
+
+Running lcd_rejoin.py
+1000 ['period 32: REJOIN reset-to-valid=997000 lost=31', 'TEST 1000 1000 8 28 0 8 0 1803 1814 30']
+4970 ['period 32: REJOIN reset-to-valid=1003940 lost=32', 'TEST 4970 4970 96 23 6000 36 0 1589 1656 26']
+5040 ['period 32: REJOIN reset-to-valid=1008000 lost=30', 'TEST 5040 5040 93 23 5900 50 0 1537 1629 26']
+
+Running filtered.py
+Actual firmware filter applied to test model (published psi, ratio, flags, instantaneous psi)
+published 0.5 0.102586858 0 0.48503563
+published 0.4 0.101610273 0 0.30192596
+
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS instantaneous 0.3 accepted
+FAIL actual 0.4 rejected despite 0.5 installed error within 1 psi.
+
+Running power_trace.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+Claimed -20 C profile. 6 to 12 V over 1000 ms. Gate after F1 good (ms) 36
+Control, drop becomes 1.15 V at SENSE. Advanced to manual review.
+1.15 V from the tick after gate. Only two pre-SENSE samples changed. Rejected for unsupported cold path drop.
+
+Running qa_probe.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS baseline same serial, exact same MAC, station evidence and boot as representative
+PASS routine newly labeled serial with same MAC, boot, calibration, power traces as representative
+PASS swapped DMM serial with no change to scope or signed config
+PASS unit 2026-12-16 effective power due 2026-12-15 stated 2027-01-01
+
+Running qa_probe2.py
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS only SD current at 20040. Event=20050, nominal event & all remaining samples=0±5, u=8.
+Full parent and child SHA256 593ea24b2bd3dbe901f7b3211ee8db97271653c79d4cbb238554aaf995ecce7e 28bea5e250d3d1fb75011125a1ae4dde960cc133a69bc580989dfdddda4055fd
+PASS child first_pass= yes despite A01 FAIL parent
+PASS parent traveler conflicts with metadata on operator
+PASS parent traveler conflicts with metadata on utc_date
+PASS parent traveler conflicts with metadata on boot_after
+PASS parent traveler conflicts with metadata on instrument_record
+
+Running date_check.py
+Initial signed control: 180 days between A and B accepted
+With reserve and shelf life only through A+1 day: correctly rejected at 180 days
+Same returns still labelled B month 6 and pool: accepted if B need date is A+1 day
+
+Running fixture_registration.py
+R1401 1 max registration for >25um reserve <77.54um, nominal margin 82.54um, at 75um registration 27.54um
+R1401 2 max registration for >25um reserve <77.54um, nominal margin 82.54um, at 75um registration 27.54um
+R1403 1 max registration for >25um reserve <27.54um, nominal margin 32.54um, at 75um registration -22.46um
+R1403 2 max registration for >25um reserve <27.54um, nominal margin 32.54um, at 75um registration -22.46um
+
+All 1,079 entries still match. Completed the E9.6 observations including expected negative results.
