@@ -89,14 +89,14 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.033s
+Ran 30 tests in 0.032s
 
 OK
 ......................................worker,detect,enable,access,mount,write,sync
 200000,804000,839000,864000,864000,880000,1872000
 .......
 ----------------------------------------------------------------------
-Ran 45 tests in 9.346s
+Ran 45 tests in 8.105s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -205,7 +205,19 @@ PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design vers
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PROBE | C2 both rails scaled 1 percent | BLOCKED | ADC channels disagree with board terminals
+PROBE | C2 intervening revision | BLOCKED | changed pressure revision
+PROBE | P3 UART detect 2 ms before closure | BLOCKED | worker contact history
+PROBE | P3 phantom interrupted insertion | BLOCKED | interrupted contact history
+PROBE | D1 unsupported guard | BLOCKED | rs485_min_guard_us
+PROBE | P3 unsupported BLE time | BLOCKED | unreconciled ble_s
+PROBE | Q2 unresolved boot isolation | BLOCKED | boot isolation overlaps resolved traffic
+PROBE | Q2 conflicting SD sample columns | BLOCKED | ambiguous CSV headers
+PROBE | S3 contradictory worker JSON | BLOCKED | duplicate JSON key lost
+PROBE | S3 reworked first pass | BLOCKED | first-pass claim with rework cause
 PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS seated bounce and failed powered retry, missing attempt and wrong off edge rejected
+PASS actual guard at 200 us, receiver acceptance, age, oil gap 5000/5001, BLE 5 s and 1 us late, residual charge and SD uncertainty
 PASS D101 CLI, 12 V delayed SENSE, gate-only rejection, 12.5 V boundary, 14 V ramp and local input
 PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
 PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
@@ -224,6 +236,8 @@ PASS displaced and one-sided SD pulses blocked, full event brackets and between-
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PROBE | V2 storage | BLOCKED | BLOCKED storage readback
+PROBE | V2 startup | BLOCKED | BLOCKED startup or automatic sync
 REJECT routine [] reused lot serial
 REJECT routine [] reused lot MAC
 REJECT routine [] reused lot MAC
@@ -250,7 +264,8 @@ REJECT routine ['serial'] serial or MAC
 REJECT routine [] damaged post
 REJECT routine [] signature verification failed
 PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
-Full parent and child SHA256 df9c1e76dc6588ca16d7c0424dd15859e48bf3c9de08b8ab0ff299743b9472fb 09eecb14fdb85527f67bfda7ced5b8af172d11ca048eab4dd2068ffe8e1d35a3
+PASS unchanged failed evidence blocked, new A01 capture allowed
+Full parent and child SHA256 8944eab128735fbf8d5d2303f7abc6a499a76acc25435b0b59f87bb2a4503ce6 7f6a73a8f637e40cb805c98843a38f77af7939d34670677deb938d1ac5d9a130
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection
@@ -258,6 +273,10 @@ PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, s
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
 PASS calendar month boundaries, date substitution, A+1 coverage, B and pool expiry, reviewed cost and return hashes
+PROBE | S1 second ID same key lots.py | BLOCKED | ValueError: supplier key reused under different IDs
+PROBE | S1 second ID same key cost.py | BLOCKED | ValueError: supplier key reused under different IDs
+PROBE | S1 ambiguous quantity column lots.py | BLOCKED | ValueError: ambiguous CSV headers
+PROBE | S1 ambiguous quantity column cost.py | BLOCKED | ValueError: ambiguous CSV headers
 PASS lots.py and cost.py CLIs on signed synthetic returns including calendar and budget holds
 PASS alias and cross-material pool reuse rejected, owner-all, unauthorized route and expiry rejected
 PASS signed-source document binding on 507 synthetic rows including originals, aliases, allocation reuse, pool exclusion and reconciled splits
@@ -282,6 +301,9 @@ PASS boot B first sample 2 s, first verified 10 s, reject
 PASS boot B first sample 2 s, first verified 12 s, reject
 PASS boot B first sample 2 s, first verified 35 s, reject
 PASS boot B first sample 27 s, first verified 35 s, reject
+PASS three-boot equality at 7300 us plus 700 us uncertainty
+PROBE | T1 three boots span 7299 | BLOCKED | incompatible observed elapsed ranges across boots
+PROBE | T1 three boots span 7000 | BLOCKED | incompatible observed elapsed ranges across boots
 PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A
 cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
 Logger source 62b57247ef3fe8c1 at 199704
@@ -381,11 +403,14 @@ PASS delayed void 110 ms undated
 PASS delayed void 210 ms undated
 PASS midnight, wrong day and delayed withdrawal after remount
 PASS F96 registration sensitivity on four targets. R1403 clears 27 um and fails 27.54 um. Tooling on hold.
+PASS F98 Gerber and courtyard margins, R1403 12 um inward, 39.539 passes and 39.54 um fails. Trial only.
 PASS both stencil faces, all 356 SMT references once, manual and owner absent
 PASS current traveler image pins and separate simulated station report
 PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 sense screens
 PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
-PASS E9.7 fixture targets, RFQ, board, logger and display identity
-PASS station v4, E9.7 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls
+PASS E9.8 fixture targets, RFQ, board, logger and display identity
+PASS F98 coordinates, paste, mask and registration sensitivity
+PASS station v4, E9.8 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls
 PASS seven cross-boot timelines and 288 restart screens including unsupported cases
 PASS eight review items mapped to controls and evidence, F96 sensitivity limits retained
+PASS E9.8 controls, 18 paired negative cases, ten review areas and open external gates

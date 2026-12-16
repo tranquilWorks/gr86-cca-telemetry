@@ -1,0 +1,9 @@
+t_us,phase,end_us,event_us,clock,media,enabled,traffic,bytes
+0,boot,100,50,test_power_peaks,TEST,0,none,0
+10000,mount,10100,10050,test_power_peaks,TEST,1,init,512
+20000,write,20100,20050,test_power_peaks,TEST,1,write,512
+30000,sync,30100,30050,test_power_peaks,TEST,1,fsync,512
+40000,retry,40100,40050,test_power_peaks,TEST,1,retry,512
+50000,reconnect,50100,50050,test_power_peaks,TEST,1,write,512
+60000,droop,60100,60050,test_power_peaks,TEST,1,write,512
+70000,steady,70100,70050,test_power_peaks,TEST,1,write,512

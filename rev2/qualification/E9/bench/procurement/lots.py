@@ -3,6 +3,8 @@ import re,sys,csv,json,hashlib,datetime,calendar,io
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from signature import verify
+from strict_records import records
+import subprocess
 from quote import read,write,requests,audit,here,board,terms,approvals,selection
 out=board/'checks/46c'
 materials=read(board/'assembly/sourcing.csv')
@@ -45,6 +47,8 @@ def verify_source(schedule,row):
     claimed=row['signed_source_sha256']
     if not name.strip() or Path(name).is_absolute() or not re.fullmatch('[a-fA-F0-9]{64}',claimed):
         raise ValueError('missing relative source or invalid SHA-256')
+    if '..' in Path(name).parts or any((folder/p).is_symlink() for p in [Path(name),*Path(name).parents]):
+        raise ValueError('linked or indirect source')
     source=(folder/name).resolve()
     if (not source.is_relative_to(folder) or not source.is_file() or source==schedule.resolve()
         or source.stat().st_size==0 or hashlib.sha256(source.read_bytes()).hexdigest()!=claimed.lower()):
@@ -57,14 +61,21 @@ def canonical(value):
 
 def registry(path):
     result={}
+    keys={}
+    if path.is_symlink():raise ValueError('uncontrolled supplier registry')
     for r in read(path):
         supplier=r['supplier_id']
         issuer=canonical(r['approved_issuer'])
         if not re.fullmatch('[A-Z0-9_-]+',supplier) or not issuer or issuer in result:
             raise ValueError('ambiguous supplier registry')
         key=path.parent/r['public_key']
-        if not key.is_file() or any(s==supplier and k!=key for s,k in result.values()):
+        if (key.is_symlink() or not key.is_file() or not key.resolve().is_relative_to(path.parent.resolve())
+                or any(s==supplier and k!=key for s,k in result.values())):
             raise ValueError('uncontrolled verification key')
+        # Bind supplier identity to the decoded key even if the PEM is copied or rewrapped.
+        der=subprocess.check_output(['openssl','pkey','-pubin','-in',key,'-outform','DER'])
+        if keys.setdefault(der,supplier)!=supplier:
+            raise ValueError('supplier key reused under different IDs')
         result[issuer]=(supplier,key)
     return result
 
@@ -95,7 +106,7 @@ def reviewed_csv(path,plan,label):
     raw=path.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=plan[label+'_sha256'].lower():
         raise ValueError('calendar evidence mismatch for '+label)
-    return list(csv.DictReader(io.StringIO(raw.decode('utf-8'),newline='')))
+    return list(records(io.StringIO(raw.decode('utf-8'),newline='')))
 
 def returns(files,dates,approved=here/'suppliers.csv',owner=frozenset({'U401'}),exceptions=None):
     money,_=reviewed_returns(files,dates,None,approved,owner,exceptions)

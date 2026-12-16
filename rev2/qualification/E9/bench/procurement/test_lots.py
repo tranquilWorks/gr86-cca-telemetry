@@ -99,7 +99,8 @@ with tempfile.TemporaryDirectory() as d:
     app.mkdir(parents=True)
     for name in ('quote.py','cost.py','lots.py','uncoded.csv','assembler.csv'):
         shutil.copyfile(here/name,app/name)
-    shutil.copyfile(here.parent/'signature.py',app.parent/'signature.py')
+    for name in ('signature.py','strict_records.py'):
+        shutil.copyfile(here.parent/name,app.parent/name)
     for name in ('suppliers.csv','pub'):
         shutil.copyfile(root/name,app/name)
     for name in ('assembly','parts.json','../procurement.py'):
@@ -115,6 +116,9 @@ with tempfile.TemporaryDirectory() as d:
     command('cost.py',b,False,'HOLD budget')
     for f,data in zip(files,original):write(f,[dict(r,unit_usd='0.01') for r in data])
     seal()
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+    import challenge98
+    challenge98.sourcing(approved,files,seal,a,b,app,cost_file, baseline=False)
     command('lots.py',b,True,'Reviewed receipt dates')
     command('cost.py',b,True,'Independent review and funding required')
     for f,data in zip(files,original):write(f,data)

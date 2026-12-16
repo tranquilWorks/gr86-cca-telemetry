@@ -40,3 +40,49 @@ with (root/'checks/631/fixture.csv').open('w',newline='') as f:
     out.writeheader()
     out.writerows(report)
 print('PASS F96 registration sensitivity on four targets. R1403 clears 27 um and fails 27.54 um. Tooling on hold.')
+
+# At the bare extension centre each side has the same nominal clearance.
+# The mask needs >25 um reserve while paste needs >0. Maximize the smaller
+# surplus on a 1 um tooling grid. Prefer less displacement on a tie.
+outdir=root/'checks/07b'
+with (outdir/'targets.csv').open() as f:
+    revised=list(csv.DictReader(f))
+assert len(revised)==len(targets)==4
+candidates=[]
+sweep=[]
+for old,new in zip(targets,revised,strict=True):
+    ref,pad=old['ref'],old['pad']
+    assert all(new[k]==old[k] for k in ('ref','pad','net','y_mm','extension_mm','stencil_mm2',
+               'registration_mm','radius_mm','stroke_mm','shank_radius_mm'))
+    assert new['scenario']=='F98'
+    center=38.95 if ref=='R1401' else 42.70
+    shift=round(1000*(abs(float(old['x_mm'])-center)-abs(float(new['x_mm'])-center)),6)
+    assert shift==(0 if ref=='R1401' else 12)
+    baseline=limits(old)
+    if ref=='R1403':
+        choices=range(-50,51)
+        def score(x):
+            return min(baseline['mask_etch']+x,baseline['paste']-x)
+        optimum=max(choices,key=lambda x:(round(score(x),9),-abs(x)))
+        assert optimum==shift
+        for x in choices:
+            candidates.append(dict(ref=ref,pad=pad,inward_um=x,mask_limit_um=round(baseline['mask_etch']+x,6),
+                                   paste_limit_um=round(baseline['paste']-x,6),best=x==optimum))
+    bounds=dict(mask=baseline['mask_etch']+shift,paste=baseline['paste']-shift,
+                shank=20+1000*float(new['shank_margin_mm'])-75,
+                tip=20+1000*float(new['tip_margin_mm']))
+    assert abs(bounds['mask']+5-1000*float(new['mask_etch_margin_mm']))<.001
+    assert abs(bounds['paste']-20-1000*float(new['paste_margin_mm']))<.001
+    limit=min(bounds.values())
+    assert 39.539<limit<39.540 if ref=='R1403' else 77.539<limit<77.54
+    for error in (20,27.54,30,35,39,39.539,39.54,40,75):
+        sweep.append(dict(ref=ref,pad=pad,total_registration_um=error,
+                previous_pass=error<min(baseline.values()),revised_pass=error<limit,
+                mask_reserve_um=round(bounds['mask']+25-error,6),
+                paste_um=round(bounds['paste']-error,6),excess_um=round(limit-error,6)))
+for name,table in [('offsets',candidates),('fixture',sweep)]:
+    with (outdir/(name+'.csv')).open('w',newline='') as f:
+        writer=csv.DictWriter(f,list(table[0]),lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(table)
+print('PASS F98 Gerber and courtyard margins, R1403 12 um inward, 39.539 passes and 39.54 um fails. Trial only.')

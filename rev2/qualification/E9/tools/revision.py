@@ -63,9 +63,21 @@ print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 prob
 targets=rows('checks/82e/targets.csv')
 assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 for r in targets)
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
-print('PASS E9.7 fixture targets, RFQ, board, logger and display identity')
+print('PASS E9.8 fixture targets, RFQ, board, logger and display identity')
 
-assert template['decoder']=='E9.7'
+assert template['decoder']=='E9.8'
+assert {'receiver','bus_turns','ble_events'}<=template['channels'].keys()<=template['artifacts'].keys()
+approved=rows('checks/07b/targets.csv')
+assert len(approved)==4 and all(r['scenario']=='F98' for r in approved)
+for r in approved:
+    assert float(r['mask_etch_margin_mm'])>.025 and float(r['shank_margin_mm'])>.075 and float(r['paste_margin_mm'])>0
+    assert ('('+format(float(r['x_mm']),'.3f')+','+format(float(r['y_mm']),'.3f')+')') in (home/'station/README.md').read_text()
+for pad in ('1','2'):
+    samples={s['total_registration_um']:s for s in rows('checks/07b/fixture.csv')
+             if s['ref']=='R1403' and s['pad']==pad}
+    assert samples['30']['previous_pass']=='False' and samples['39.539']['revised_pass']=='True'
+    assert samples['39.54']['revised_pass']=='False'
+print('PASS F98 coordinates, paste, mask and registration sensitivity')
 assert all(json.loads(path.read_text())['decoder']==template['decoder'] for path in
     (home/'desktop/example/expected').glob('*/manifest.json'))
 for model in (sim,obj('checks/82e/host-station.json')):
@@ -96,7 +108,7 @@ assert len(rejoin)==21 and all(r['result']=='recovery' and r['lost']==r['rejecte
 stall,reset=rows('checks/631/display_controls.csv')
 assert stall['result']=='reject' and stall['invalid']==stall['rejected']=='754'
 assert reset['lost']==reset['rejected']=='32' and reset['result']=='recovery'
-print('PASS station v4, E9.7 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
+print('PASS station v4, E9.8 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
 
 cases=obj('checks/631/chronology.json')
 assert len(cases)==7 and sum(c['decision']=='retain' for c in cases)==2
@@ -122,3 +134,20 @@ for pad in ('1','2'):
              if r['ref']=='R1403' and r['pad']==pad}
     assert samples['20.0']==samples['27']=='True' and samples['27.54']==samples['75']=='False'
 print('PASS eight review items mapped to controls and evidence, F96 sensitivity limits retained')
+
+latest=rows('checks/07b/ACTIONS.csv')
+assert [r['id'] for r in latest]==[str(i) for i in range(1,11)]
+for item in latest:
+    assert item['local_result']=='PASS' and item['external_result']=='OPEN'
+    for key in ('implementation','local_control','evidence'):
+        assert (home/item[key]).is_file(),item
+
+def challenges(name,status):
+    lines=(home/'checks/07b'/(name+'.txt')).read_text().splitlines()
+    results=[s.split(' | ') for s in lines]
+    assert all(len(r)==4 and r[0]=='PROBE' and r[2]==status and r[3] for r in results)
+    labels={r[1] for r in results}
+    assert len(results)==len(labels)==18
+    return labels
+assert challenges('before','ADMITTED')==challenges('after','BLOCKED')
+print('PASS E9.8 controls, 18 paired negative cases, ten review areas and open external gates')

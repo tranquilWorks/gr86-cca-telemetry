@@ -1,6 +1,7 @@
 """User-attested ordering of separate recording families, with no clock extrapolation."""
 import json
 from html import escape
+from fractions import Fraction
 
 def coverage(root,manifest):
     for name in ('review-only.json','review-only.svg'):
@@ -62,6 +63,24 @@ def join(root,manifest):
     last_boot=anchor_boot=anchor=None
     observed=0
     high=None
+    # Propagate the feasible UTC window. A middle observation cannot be
+    # simultaneously late for one join and early for the next.
+    feasible=None
+    def advance(point,dt,cross):
+        nonlocal feasible
+        utc,error=point['utc_us'],point['uncertainty_us']
+        lower,upper=utc-error,utc+error
+        if feasible is not None:
+            if cross:
+                lower=max(lower,feasible[0]+Fraction(4000*dt,4001))
+            else:
+                # Same acceptance convention as the local PPS clock screen.
+                lower=max(lower,feasible[0]+Fraction(3999*dt,4000))
+                upper=min(upper,feasible[1]+Fraction(4001*dt,4000))
+        if lower>upper:
+            raise ValueError('incompatible observed elapsed ranges across boots' if cross
+                             else 'incompatible clock intervals within boot')
+        feasible=lower,upper
     for item in manifest['sessions']:
         name=item['folder']
         if item['trip']!=trip or name not in available:
@@ -96,7 +115,7 @@ def join(root,manifest):
             if prior and start:
                 boot=start['boot_us']-prior['boot_us']
                 elapsed=start['utc_us']-prior['utc_us']
-                if abs(elapsed-boot)>boot/4000+start['uncertainty_us']+prior['uncertainty_us']:
+                if abs(elapsed-boot)*4000>boot+4000*(start['uncertainty_us']+prior['uncertainty_us']):
                     raise ValueError('inconsistent clock across same boot')
         boots[key]=hi,end or boots.get(key,(None,None))[1]
         if bool(start)!=bool(end) or (start and (start['utc_us']>end['utc_us'] or
@@ -112,12 +131,9 @@ def join(root,manifest):
         if anchor:
             origin=high if key==last_boot else 0
             observed+=(start['boot_us'] if start else hi)-origin
-            if start and key!=anchor_boot:
-                upper=(start['utc_us']-anchor['utc_us']+
-                       start['uncertainty_us']+anchor['uncertainty_us'])
-                if upper*4001<observed*4000:
-                    raise ValueError('incompatible observed elapsed ranges across boots')
         if end:
+            advance(start,observed,key!=anchor_boot)
+            advance(end,end['boot_us']-start['boot_us'],False)
             anchor,anchor_boot=end,key
             watermark=end['utc_us']
             observed=hi-end['boot_us']

@@ -1,0 +1,18 @@
+PROBE | C2 both rails scaled 1 percent | ADMITTED | manual review or field screen
+PROBE | C2 intervening revision | ADMITTED | manual review or field screen
+PROBE | D1 unsupported guard | ADMITTED | manual review or field screen
+PROBE | P3 UART detect 2 ms before closure | ADMITTED | manual review or field screen
+PROBE | P3 phantom interrupted insertion | ADMITTED | manual review or field screen
+PROBE | P3 unsupported BLE time | ADMITTED | manual review or field screen
+PROBE | Q2 conflicting SD sample columns | ADMITTED | manual review or field screen
+PROBE | Q2 unresolved boot isolation | ADMITTED | manual review or field screen
+PROBE | S1 ambiguous quantity column cost.py | ADMITTED | manual review or field screen
+PROBE | S1 ambiguous quantity column lots.py | ADMITTED | manual review or field screen
+PROBE | S1 second ID same key cost.py | ADMITTED | manual review or field screen
+PROBE | S1 second ID same key lots.py | ADMITTED | manual review or field screen
+PROBE | S3 contradictory worker JSON | ADMITTED | manual review or field screen
+PROBE | S3 reworked first pass | ADMITTED | manual review or field screen
+PROBE | T1 three boots span 7000 | ADMITTED | manual review or field screen
+PROBE | T1 three boots span 7299 | ADMITTED | manual review or field screen
+PROBE | V2 startup | ADMITTED | manual review or field screen
+PROBE | V2 storage | ADMITTED | manual review or field screen

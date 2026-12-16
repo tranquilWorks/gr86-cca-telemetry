@@ -1,0 +1,18 @@
+PROBE | C2 both rails scaled 1 percent | BLOCKED | ADC channels disagree with board terminals
+PROBE | C2 intervening revision | BLOCKED | changed pressure revision
+PROBE | D1 unsupported guard | BLOCKED | rs485_min_guard_us
+PROBE | P3 UART detect 2 ms before closure | BLOCKED | worker contact history
+PROBE | P3 phantom interrupted insertion | BLOCKED | interrupted contact history
+PROBE | P3 unsupported BLE time | BLOCKED | unreconciled ble_s
+PROBE | Q2 conflicting SD sample columns | BLOCKED | ambiguous CSV headers
+PROBE | Q2 unresolved boot isolation | BLOCKED | boot isolation overlaps resolved traffic
+PROBE | S1 ambiguous quantity column cost.py | BLOCKED | ValueError: ambiguous CSV headers
+PROBE | S1 ambiguous quantity column lots.py | BLOCKED | ValueError: ambiguous CSV headers
+PROBE | S1 second ID same key cost.py | BLOCKED | ValueError: supplier key reused under different IDs
+PROBE | S1 second ID same key lots.py | BLOCKED | ValueError: supplier key reused under different IDs
+PROBE | S3 contradictory worker JSON | BLOCKED | duplicate JSON key lost
+PROBE | S3 reworked first pass | BLOCKED | first-pass claim with rework cause
+PROBE | T1 three boots span 7000 | BLOCKED | incompatible observed elapsed ranges across boots
+PROBE | T1 three boots span 7299 | BLOCKED | incompatible observed elapsed ranges across boots
+PROBE | V2 startup | BLOCKED | BLOCKED startup or automatic sync
+PROBE | V2 storage | BLOCKED | BLOCKED storage readback

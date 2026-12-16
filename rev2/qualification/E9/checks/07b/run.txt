@@ -1,0 +1,27 @@
+GR86 B3-E9.8 · 16 December 2026 · Engineering hold
+Branch design/asc-r2d-e9
+Reviewed implementation 964c92ccaac0d779dcd73c13ef16d42d6884d245
+Reviewed handoff 07bce86e280f257a67a24dad1c08065069d05033
+See rev2/reviews/CURRENT.md for the engineering revision.
+
+PASS Original E9.7 suite in an isolated tree with file digests verified before and after.
+PASS Eight inherited review areas replayed. The supplied controls were reproducible.
+PASS 18 additional negative cases admitted by E9.7 and blocked by E9.8. Includes both procurement commands.
+PASS Three-boot aggregate timing at 7300 us. Reject 7299 and 7000 us.
+PASS Seven original chronology cases, late mount, rollover, loss and withdrawal controls.
+PASS 322 supported timing cases including 170 loaded. Minimum 25 wire and 22 visible changes/s.
+PASS 21 modeled reset cases and negative 754/1875 oil and 32-batch receiver controls.
+PASS Matched synthetic receiver, guard, service and camera captures. Corrected guard 200 us passes and 199 fails.
+PASS Paired pressure group W 0.302 and O 0.4, independent terminal fits and intervening revision checks.
+PASS 288 rise cases including 48 modeled no-start controls. Retain all underlying failures.
+PASS Matched contact bounce and powered retry. Corrected BLE 5 s passes and one additional us fails.
+PASS Boot isolation, loaded brackets, 0.500001 mA residual charging rejection and 930 mA ceiling.
+PASS Full and partial retests, independent unit review and signed synthetic allocation and cost fixtures.
+PASS F98 R1403 combined reserve above minimum 19.539615 um versus 7.539615 um at 20 um registration.
+PASS Native regeneration, parity and refill. Single expected excluded PG conflict. Match all 15 controlled films/drills.
+PASS 1145 schematic pin assignments, 462 front paste objects and 366 factory placements unchanged.
+PASS Two clean builds for both applications and partition images match the issued bytes.
+
+Limits remain conditional. No physical data or independent acceptance was supplied.
+HOLD D101 at cold return, U121 draw, rail floor, reset, storage, RF, display, USB, thermal and fixture measurements.
+HOLD Supplier process, DFM, shelf life, allocation and cost. Issue 52 remains open. No submission or purchase.

@@ -110,4 +110,7 @@ with TemporaryDirectory() as d:
     except ValueError as exc:assert 'reused boot' in str(exc)
     else:raise AssertionError()
     assert not (root/'coverage.json').exists()
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
+    import challenge98
+    challenge98.clocks(baseline=False)
     print('PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A')

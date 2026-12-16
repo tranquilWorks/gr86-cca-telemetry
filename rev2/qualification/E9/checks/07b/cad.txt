@@ -1,0 +1,34 @@
+KiCad 9.0.9 ERC and DRC, then 10.0.6 DRC with refill. tools/native.sh
+C407 1 (41.55, -5.36) /GPS/GPS_STORE
+C407 2 (36.55, -5.36) GND
+C406 1 (46.7, 6.775) /GPS/VBACKUP
+C406 2 (46.7, 5.225) GND
+R412 1 (45.85, -3.4) /GPS/GPS_STORE
+R412 2 (47.5, -3.4) /GPS/VBACKUP
+Found 0 violations
+Report erc
+Found 1 violations
+Report all.json
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Report drc
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Report drc10
+Native CAD, change manifest and normalized electrical export match
+The all-severity ERC contains the single expected excluded U153 PG pin pair.
+Re-export by tools/cam.sh then tools/cam_review.py and tools/compare_cam.py
+original-9.json 278 0 {'C532_2_to_OIL_5V_mm': 0.14979999999999905, 'USB_DP_L4_over_L2': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L2': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L3': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L3': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}, 'USB_DP_L4_over_L5': {'trace_mm': 23.809348462417585, 'ground_mm': 22.906483369077968, 'other_mm': 0.29957479478304627, 'projected_ground_fraction': 0.962079386810405}, 'USB_DM_L4_over_L5': {'trace_mm': 23.491933743801493, 'ground_mm': 22.590654488465837, 'other_mm': 0.29998113864378134, 'projected_ground_fraction': 0.9616345225061149}}
+PASS 15 issued copper, mask, paste, legend, profile and drill files excluding two timestamp lines each
+PASS fresh CAM matches frozen report, including D-356 hash, geometry and electrical comparisons
+All 24 RGB and transparency objects extracted by pdfimages from the 20-page review packet match E9.7.
+d7db416b85082a1d21da59df3bcc9cb243a9735684c69c2cb8dec269be7cb768  E9-visual-review.pdf
+38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad  cad/GR86_Rev1.kicad_pcb
+32ba152b391032c681b7854f76632801160437c91252885382f9e6a23db6b8df  cad/GR86_Rev1.kicad_sch
+11e0dc773c82569aa4c7a5636ae8d69ff7193063ac4eaba586c67e721c696ee4  checks/plots-HOLD.zip
+ee019c04aaa461b4802174c718d433227e75d857e75bb313670bf8b4c38a6a7e  assembly/BOM.csv
+31b381ab7630047d2922a2e25d6f82ecdce396acfa543d36bd494a0e52e5e0bb  assembly/CPL.csv
+e407c727c8a4ccf380238abe843464f4a7ebecbaad654c5d58786be83737ed0d  assembly/SMT.csv
+4f79417b69e797ced96cffd3e3c2b3ad7556fb5abaa8ff03cdbc8977214872a2  assembly/manual.csv

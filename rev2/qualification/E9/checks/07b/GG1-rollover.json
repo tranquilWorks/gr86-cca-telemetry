@@ -1,0 +1,270 @@
+{
+  "rows": [
+    {
+      "block": "0",
+      "boot_us": "",
+      "utc_us": "",
+      "uncertainty_us": "",
+      "stream": "latitude",
+      "value": "",
+      "unit": "deg",
+      "quality": "GGA reports no fix",
+      "sequence": "43",
+      "segment": "0",
+      "timing_basis": "solution",
+      "signal_us": "",
+      "reference_us": "",
+      "calculation_us": "",
+      "publication_us": "",
+      "filter_latency_us": ""
+    },
+    {
+      "block": "0",
+      "boot_us": "",
+      "utc_us": "",
+      "uncertainty_us": "",
+      "stream": "longitude",
+      "value": "",
+      "unit": "deg",
+      "quality": "GGA reports no fix",
+      "sequence": "43",
+      "segment": "0",
+      "timing_basis": "solution",
+      "signal_us": "",
+      "reference_us": "",
+      "calculation_us": "",
+      "publication_us": "",
+      "filter_latency_us": ""
+    },
+    {
+      "block": "0",
+      "boot_us": "",
+      "utc_us": "",
+      "uncertainty_us": "",
+      "stream": "GNSS speed",
+      "value": "",
+      "unit": "m/s",
+      "quality": "GGA reports no fix",
+      "sequence": "44",
+      "segment": "0",
+      "timing_basis": "solution",
+      "signal_us": "",
+      "reference_us": "",
+      "calculation_us": "",
+      "publication_us": "",
+      "filter_latency_us": ""
+    }
+  ],
+  "timeline": [
+    {
+      "sequence": 42,
+      "mono_us": 5110000,
+      "provisional": true,
+      "kind": "rmc_utc",
+      "epoch_id": 11,
+      "fix_valid": false,
+      "date": "2026-12-14",
+      "utc_ms_of_day": 11000,
+      "segment": 0,
+      "block": 0,
+      "source": "00000001.GR1",
+      "source_block": 0,
+      "utc_us": null,
+      "uncertainty_us": null,
+      "time_quality": "unknown",
+      "boot_us": 5110000,
+      "timing": {
+        "solution": {
+          "boot_us": null,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "GGA reports no fix"
+        },
+        "receipt": {
+          "boot_us": 5110000,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "unknown"
+        }
+      },
+      "solution_latency_us": null
+    },
+    {
+      "sequence": 43,
+      "mono_us": 5110000,
+      "kind": "rmc_position",
+      "epoch_id": 11,
+      "fix_valid": false,
+      "latitude_deg": null,
+      "longitude_deg": null,
+      "segment": 0,
+      "block": 0,
+      "source": "00000001.GR1",
+      "source_block": 0,
+      "utc_us": null,
+      "uncertainty_us": null,
+      "time_quality": "unknown",
+      "boot_us": 5110000,
+      "timing": {
+        "solution": {
+          "boot_us": null,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "GGA reports no fix"
+        },
+        "receipt": {
+          "boot_us": 5110000,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "unknown"
+        }
+      },
+      "solution_latency_us": null
+    },
+    {
+      "sequence": 44,
+      "mono_us": 5110000,
+      "kind": "rmc_velocity",
+      "epoch_id": 11,
+      "fix_valid": false,
+      "speed_m_s": null,
+      "course_deg": null,
+      "segment": 0,
+      "block": 0,
+      "source": "00000001.GR1",
+      "source_block": 0,
+      "utc_us": null,
+      "uncertainty_us": null,
+      "time_quality": "unknown",
+      "boot_us": 5110000,
+      "timing": {
+        "solution": {
+          "boot_us": null,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "GGA reports no fix"
+        },
+        "receipt": {
+          "boot_us": 5110000,
+          "utc_us": null,
+          "uncertainty_us": null,
+          "time_quality": "unknown"
+        }
+      },
+      "solution_latency_us": null
+    }
+  ],
+  "anchors": {
+    "0": [
+      {
+        "run": 0,
+        "first_count": 6,
+        "last_count": 7,
+        "start_us": 6000000,
+        "end_us": 7000000,
+        "proposed_utc_us": 1797206412000000,
+        "drift_ppm": 0,
+        "phase_us": 110000,
+        "qualified": 100
+      },
+      {
+        "run": 0,
+        "first_count": 7,
+        "last_count": 8,
+        "start_us": 7000000,
+        "end_us": 8000000,
+        "proposed_utc_us": 1797206413000000,
+        "drift_ppm": 0,
+        "phase_us": 110000,
+        "qualified": 100
+      }
+    ]
+  },
+  "manifest": {
+    "decoder": "E9.8",
+    "segments": [
+      {
+        "name": "00000001.GR1",
+        "sha256": "8490e24074ea1649fea8f20b6f2ec4cba603c89c600988eeea9acc880e193b5c",
+        "size": 1632,
+        "valid_bytes": 1632,
+        "diagnostics": [],
+        "tail_bytes": 0
+      },
+      {
+        "name": "00000001.001",
+        "sha256": "0183c9fd14eebd3a057fdc0e65fd6b4c05c27c31e8cb725fb6527191d001f258",
+        "size": 4032,
+        "valid_bytes": 4032,
+        "diagnostics": [],
+        "tail_bytes": 0
+      }
+    ],
+    "gaps": [],
+    "end": "unknown, no clean-stop marker",
+    "alignment": null,
+    "clock_bound_us": 100,
+    "header": {
+      "chain_seed": 9,
+      "kind": "header",
+      "mono_us": 10000,
+      "source_id": "0000000200000001",
+      "board_profile": 7,
+      "harness_contract": 2
+    },
+    "identity": {
+      "kind": "identity",
+      "unit": "0000000000000005",
+      "boot": "000000000000007b",
+      "family": "00000001",
+      "reset": 1,
+      "segment": 0,
+      "start": "initial"
+    },
+    "boot_min": 4000000,
+    "boot_max": 8210000,
+    "unjoined": [],
+    "unconfirmed_tail": [
+      {
+        "block": 0,
+        "epoch_id": 42,
+        "reason": "unconfirmed final solution"
+      }
+    ],
+    "fix_conflicts": [
+      {
+        "block": 0,
+        "epoch_id": 11,
+        "reason": "GGA reports no fix"
+      }
+    ],
+    "verified_blocks": {
+      "0": {
+        "first": {
+          "utc_us": 1797206412000000,
+          "uncertainty_us": 350,
+          "block": 0,
+          "boot_us": 6000000
+        },
+        "last": {
+          "utc_us": 1797206414000000,
+          "uncertainty_us": 350,
+          "block": 0,
+          "boot_us": 8000000
+        }
+      }
+    },
+    "first_verified": {
+      "utc_us": 1797206412000000,
+      "uncertainty_us": 350,
+      "block": 0,
+      "boot_us": 6000000
+    },
+    "last_verified": {
+      "utc_us": 1797206414000000,
+      "uncertainty_us": 350,
+      "block": 0,
+      "boot_us": 8000000
+    }
+  }
+}

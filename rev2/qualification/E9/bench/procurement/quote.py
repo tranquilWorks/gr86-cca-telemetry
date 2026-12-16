@@ -6,8 +6,10 @@ here=Path(__file__).resolve().parent
 board=here.parents[1]
 sys.path.insert(0,str(board.parent))
 from procurement import estimate,catalog,prior
+sys.path.insert(0,str(here.parent))
+from strict_records import records,loads
 def read(path):
-    with path.open() as f:return list(csv.DictReader(f))
+    with path.open() as f:return list(records(f))
 def write(path,rows):
     with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
@@ -42,7 +44,7 @@ def approvals(path,extra):
     if not extra:return None
     # Purchasing stores reviewed failure and approval bytes under its own
     # directory. Never accept an approval key from a supplier schedule.
-    doc=json.loads(path.read_text())
+    doc=loads(path.read_text())
     if set(doc)!=set(extra):raise ValueError('exception scope')
     for ref,proof in doc.items():
         for label in ('failure','approval'):

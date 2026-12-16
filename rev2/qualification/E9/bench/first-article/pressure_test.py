@@ -186,6 +186,11 @@ int main(){
                      ({'reset':True},'pressure initialization'),({'wrong_flags':True},'logger fault')]:
         write('pressure',recording(station,sample,**opts))
         cli(False,why)
+    impossible=[dict(sample[0],indicated_psi=80)]+sample[1:]
+    write('pressure',recording(station,impossible))
+    write('loom',encode(impossible))
+    cli(False,'unreachable pressure filter')
+    write('loom',encode(sample))
     write('pressure',original[:-1])
     cli(False,'invalid pressure recording')
     target=evidence.parent/'631'

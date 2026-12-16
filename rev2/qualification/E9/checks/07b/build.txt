@@ -1,0 +1,24 @@
+Clean logger and display builds in two separate output directories from unchanged E9.7 sources.
+62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86
+GR1 build input SHA-256 62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86
+Sketch uses 877959 bytes (26%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 83100 bytes (25%) of dynamic memory, leaving 244580 bytes for local variables. Maximum is 327680 bytes.
+esp32:esp32 3.3.6     4.0.0  esp32
+Sketch uses 340147 bytes (10%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 24012 bytes (7%) of dynamic memory, leaving 303668 bytes for local variables. Maximum is 327680 bytes.
+Compiler diagnostics by header and build
+      8 cdc_host.h
+     23 gpspi_flash_ll.h
+     15 spimem_flash_ll.h
+      8 cdc_host.h
+     23 gpspi_flash_ll.h
+     15 spimem_flash_ll.h
+All warnings concern missing initializers in dependency headers.
+ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255  checks/images/cca_telemetry.ino.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  checks/images/cca_telemetry.ino.partitions.bin
+cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4  checks/images/dash.ino.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  checks/images/dash.ino.partitions.bin
+PASS both application and partition images byte-identical across builds and to the issued files.
+cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
+Logger source 62b57247ef3fe8c1 at 199704
+dash program 340147 image 340288 slot 3342336 SHA256 cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4

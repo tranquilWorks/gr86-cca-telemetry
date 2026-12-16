@@ -1,12 +1,28 @@
-# GR86 B3-E9.7 · Pre-hardware verification
+# GR86 B3-E9.8 · Review of E9.7
 
-**Local corrections complete. Manufacturing and physical acceptance remain on hold.** The [review of 6311d34](../../reviews/B3-E9/6311d34/README.md) identified eight issues in the desktop decoder, simulations, inspection and purchasing controls. [Follow the independent verification sequence](../../reviews/B3-E9/6311d34/CLOSURE.md) before the first-article decision.
+**The eight E9.7 fixes reproduced. The extended tests exposed 18 additional cases that passed their respective checks. E9.8 rejects all 18.** These are synthetic cases, including two purchasing commands exercised on the same input. The complete [hardware, fixture and inspection register](checks/07b/ACTIONS.csv) distinguishes local results from missing measurements and supplier decisions. Manufacturing remains on hold.
 
-[Action register](checks/631/ACTIONS.csv) · [Test summary](checks/631/run.txt) · [Host log](checks/host-tests.txt) · [External probes](checks/631/independent.txt) · [Reproduction](VERIFICATION.md#e97-reproduction) · [Current index](../../reviews/CURRENT.md)
+[Reproduce the review](VERIFICATION.md#e98-reproduction) · [Before](checks/07b/before.txt) · [After](checks/07b/after.txt) · [Summary](checks/07b/run.txt) · [Host log](checks/host-tests.txt) · [Current index](../../reviews/CURRENT.md)
 
-Keep the E9.5 board, schematic and controlled fabrication data, both [E9.6 images](checks/82e/images.txt), station v4 and F96 drawing. The desktop decoder, test definitions and inspection package are E9.7. There is no new flash requirement for an E9.6 unit. Keep any original signed records separate. Reprocess original telemetry with the revised decoder and use the new template for fresh qualification.
+Use the E9.8 desktop decoder and [new traveler](bench/first-article/CAPTURES.md) together. Retain the E9.5 board, controlled artwork, assembly and schematic. [Two builds of each E9.6 application](checks/07b/build.txt) and their partitions matched the issued files. Keep station v4 and use the F98 trial coordinates on [page 20](E9-visual-review.pdf#page=20). No reflash is needed. Preserve historical signed records under their original procedure. A missing capture needs a fresh measurement.
 
-## What changed
+## Additional challenges
+
+| Area | What E9.7 admitted | Correction and positive control |
+|---|---|---|
+| T1 | Two individually feasible gaps reused the middle observation’s uncertainty. | [Propagate one UTC interval](desktop/trip.py) through the entire trip. Two 4,001 µs counters require at least 8,000 µs. With 350 µs endpoint errors, 7,300 passes and 7,299 fails. |
+| D1 and D2 | A claimed 12,000 µs guard had no timing trace. Healthy wire records alone could not establish receiver state or oil service. | Match [poll, receiver and camera captures](bench/first-article/inspect_run.py). Require the corrected guard on both edges and within the grant, accepted data, current HELLO, valid age and measured oil service. A 200 µs guard passes. A 199 µs guard fails. |
+| C2 | Raising both terminal voltages by 1% preserved the ratio. A calibration revision could change between selected steps. | Compare each fitted terminal independently and inspect intervening [binary groups](bench/first-article/pressure.py). Bound a 50% filter update against every possible prior valid value. Retain the compiled 0.4 psi case. |
+| P3 | An 804 ms detect preceded actual contact at 806 ms. An interruption was claimed without opening the contact. A 1 ms BLE assertion relied on a summary. | [Join contact closures, enable pulses, off edges, attempts and radio events](bench/first-article/test.py). Accept measured bounce and discharged retry controls. Enforce the original five seconds including error. |
+| Q2 | Boot current of 80 ±90 mA overlapped the traffic measurement. A duplicate SD column could hide 900 mA. | Require separated off and loaded intervals, unique columns and residual charging ≤0.5 mA during traffic, even with the whole branch below 5 mA. Preserve the two event brackets. |
+| S3 and V2 | Contradictory loss counts, rework with first-pass credit, fractional storage counts and sync inside timing error could pass. | [Strict record parsing](bench/strict_records.py), honest yield, fresh evidence after failure, dated approval, integer byte counts and ordered edges. [Routine checks](bench/first-article/routine.py) preserve independently acquired second and third units. |
+| S1 and S4 | One signing key could represent two supplier IDs. Conflicting allocation columns passed both entry points. | [Decode keys and validate identities](bench/procurement/lots.py). Permit approved names under one identity. Keep signatures, calendar, quantity and cost checks. |
+
+[Reproducible inputs](tools/challenge98.py) and [extended acceptance tests](bench/first-article/tests.txt) cover both the adversarial cases and valid controls. The first-article CLI returns manual review on complete synthetic controls. No test produces a release.
+
+## Inherited controls
+
+The [E9.7 handoff](../../reviews/B3-E9/6311d34/CLOSURE.md) addressed the [E9.6 review](../../reviews/B3-E9/6311d34/README.md). The [original register](checks/631/ACTIONS.csv) and the evidence below remain available. The current replays include the separate [withdrawal and late-mount probes](checks/07b/independent.txt).
 
 | E9.6 review item | E9.7 result | Boundary of the evidence |
 |---|---|---|
@@ -27,9 +43,9 @@ The [transition sweep](checks/631/restart.csv) applies an illustrative 3 ms gate
 
 ### Manufacturing decision
 
-Keep the [F96 fixture](HARDWARE.md#e96-fixture-f96) provisional. Its [registration sweep](checks/631/fixture.csv) leaves 7.54 µm excess at R1403 for 20 µm registration. A total error of 27.54 µm loses the required reserve under those assumptions. Verify on finished lands before freezing tooling. The RFQ requests the datum and combined capability. No stack, DFM, quote, procurement or acceptance decision follows from a software pass. Historical material alone is $5,457.59 for two 25-start orders or $4,864.84 pooled against $4,800 before 41 material prices and 13 service charges.
+Keep the [F98 trial fixture](HARDWARE.md#e98-fixture-f98) provisional. Moving the R1403 targets 12 µm inward increases modeled minimum excess from 7.54 to 19.54 µm. Verify the reduced paste clearance and finished fillets before freezing the nest. No stack, DFM, quote, procurement or acceptance decision follows from a software pass. Historical material alone is $5,457.59 for two 25-start orders or $4,864.84 pooled against $4,800 before 41 material prices and 13 service charges.
 
-The following board, component and power evidence is carried forward. Earlier [E9.6 checks](checks/82e/ACTIONS.csv) describe the original controls. Where the new display, chronology, power-transition or acceptance evidence differs, use E9.7.
+The following board, component and power evidence is carried forward. Earlier [E9.6 checks](checks/82e/ACTIONS.csv) describe the original controls. Where the new display, chronology, power-transition or acceptance evidence differs, use E9.8.
 
 ## Board, process and drawings
 
@@ -43,9 +59,9 @@ The following board, component and power evidence is carried forward. Earlier [E
 * **USB.** The [100-section sweep](checks/46c/coupons.csv) includes front launch cross sections, L6 and L4, both stacks, nearby and absent pours, constant pitch with ±5% and ±10% etch and dielectric stresses, and L3, deeper or absent upper returns. [Plotted L4 projections](checks/routing/original-9.json) show roughly 96% GND coverage. Nominal L6 gives 90.73 Ω, L4 about 88.42–88.87 Ω. These are quasi-static rectangular models. The supplier calculator uses different assumptions. Twenty-six corners miss 81–99 Ω. Full 3D launches, via discontinuity, registration, solder mask and material dispersion need supplier modeling, layer-specific coupon TDR and assembled checks before acceptance. No width change is selected.
 * **Fit.** The [31 missing body screens](checks/46c/envelopes.csv) use native courtyard boxes plus 0.15 mm per side as an exploratory assembly allowance. Negative residuals flag an investigation, including rectangular overestimates around the concave U201 keepout. They are not verified parts or enclosure dimensions. The [nest study](checks/46c/probes.csv) uses actual courtyard outlines for neighbors. The 0.10 mm tip and 0.10 mm registration case is a bare-land study only. A 0.30 mm radius tip loses margin on J201. Verify ends on populated resistors, alignment, support and compression. Check rear C407 standoff, polarity and post-reflow processing, U401 antenna and owner access, J705 latch, mating faces, motion, airflow and tool clearance. [Harness details](HARDWARE.md) apply.
 
-**H1 fixture.** R1403 has ±0.20 mm body tolerance. The old shank margin falls to 50.6 µm against a strict >75 µm screen. Moving both points outward 25 µm yields only 75.6 µm with 25.6 µm at the mask edge. The [F96 trial](checks/82e/trials.csv) instead uses the bare extension center, 30 µm tip radius, 20 µm registration, 0.50 mm maximum stroke, 2° tilt and a 0.20 mm insulated shank radius. Worst tip-to-fillet, mask/etch and shank margins are 332.5, 32.5 and 167.5 µm. Minimum modeled clearance to the original paste including registration allowance is 32.5 µm. See [drawings and assumptions](HARDWARE.md#e96-fixture-f96), [four targets](checks/82e/targets.csv) and [overlay](E9-visual-review.pdf#page=20). Hold fixture release for real dimensions, fillets, tooling capability and repeatability.
+**H1 fixture.** [F98](checks/07b/targets.csv) keeps the 30 µm tip radius, 20 µm total radial registration, 0.50 mm stroke, 2° tilt and 0.20 mm insulated shank radius. [Plotted and native geometry](checks/07b/contacts.txt) gives 44.54 µm minimum mask reserve, 20.54 µm minimum paste clearance and 179.54 µm minimum shank clearance. [Registration trials](checks/07b/fixture.csv) reject 39.54 µm total error at R1403. The [earlier study](checks/82e/trials.csv) remains a control. The [fixture drawing](E9-visual-review.pdf#page=20) and [station procedure](station/README.md) use the same four centres. Confirm the exact suffix, reflowed shape, support, force and contact repeatability on hardware.
 
-**H2 artwork.** The [fresh comparison](checks/82e/cam.txt) matches the controlled KiCad 9 films, electrical test and netlist. The two alternate export controls remain on hold. Freeze an approved process, coupon geometry and land rules before any reroute. See the [unsent process request](bench/procurement/RFQ.md).
+**H2 artwork.** The [fresh comparison](checks/07b/cad.txt) matches the controlled KiCad 9 films, electrical test and netlist. The two alternate export controls remain on hold. Freeze an approved process, coupon geometry and land rules before any reroute. See the [unsent process request](bench/procurement/RFQ.md).
 
 ## Power and recovery
 

@@ -1,7 +1,7 @@
 """Read-only serialized review. Public key must come from independent quality."""
 import datetime,json,sys,hashlib,re
 from pathlib import Path
-from inspect_run import inspect,check,digest,D,population,root
+from inspect_run import loads,inspect,check,digest,D,population,root
 from calibrate import audit
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from signature import verify
@@ -11,8 +11,8 @@ steps={'I02','I03','I04','I05','I07'}
 artifacts=steps|{'instruments','station','pre','post','power_cycle','startup','storage','display'}
 
 def instrument_set(paths):
-    return (json.loads(paths['instruments'].read_bytes()),
-            json.loads(paths['station'].read_bytes())['equipment']['instruments'])
+    return (loads(paths['instruments'].read_bytes()),
+            loads(paths['station'].read_bytes())['equipment']['instruments'])
 
 def calibration(day,config,controlled):
     """Apply each instrument's own [cal, due) interval and bind the signed minimum."""
@@ -40,14 +40,19 @@ def configuration(meta,config,paths=None):
 
 def review(first,approval,folder,key):
     verify(approval,key)
-    grant=json.loads(approval.read_bytes())
-    ref=json.loads((first/'run.json').read_bytes())
+    grant=loads(approval.read_bytes())
+    ref=loads((first/'run.json').read_bytes())
     check(grant['run_sha256']==digest(first/'run.json') and grant['decision']=='A09 PASS' and
           grant['reviewer']==ref['reviewer_id'] and ref['operator'].casefold()!=grant['reviewer'].casefold(),
           'missing qualification or independent disposition')
     check(inspect(first)['status']=='MANUAL REVIEW REQUIRED','first article incomplete')
     paths={k:first/v['file'] for k,v in ref['artifacts'].items()}
-    cfg=json.loads(paths['configuration'].read_bytes())
+    with paths['record.csv'].open() as f:
+        from strict_records import records
+        signed,=[r['sign_date'] for r in records(f) if r['test_id']=='I07']
+    check(datetime.date.fromisoformat(signed)<=datetime.date.fromisoformat(grant['signed_on']),
+          'A09 predates independent inspection')
+    cfg=loads(paths['configuration'].read_bytes())
     configuration(ref,cfg,paths)
     check(cfg==grant['configuration'],'unqualified configuration')
     controlled=instrument_set(paths)
@@ -65,7 +70,7 @@ def review(first,approval,folder,key):
             check(seen[k].isdisjoint(items),'reused lot '+k)
             seen[k].update(items)
         inventory.append((meta['serial'],meta['unit'],sha))
-    register(ref,json.loads(paths['station'].read_bytes()),paths['power_cycle'],grant['run_sha256'])
+    register(ref,loads(paths['station'].read_bytes()),paths['power_cycle'],grant['run_sha256'])
     check(not folder.parent.is_symlink(),'linked lot directory')
     result=None
     approval_sha=digest(approval)
@@ -84,7 +89,7 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
     cfg=grant['configuration']
     path=folder/'unit.json'
     check(not folder.is_symlink() and not path.is_symlink(),'linked unit record')
-    record=json.loads(path.read_bytes())
+    record=loads(path.read_bytes())
     check(record['qualification_sha256']==approval_sha and record['configuration']==cfg,'invalid qualification link')
     configuration(record,cfg)
     day=datetime.date.fromisoformat(record['utc_date'])
@@ -102,11 +107,11 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
         p=folder/name
         check(p.is_file() and not p.is_symlink() and p.stat().st_size>0 and digest(p)==expected,'damaged '+name)
     for step in steps:
-        evidence=json.loads((folder/step).read_bytes())
+        evidence=loads((folder/step).read_bytes())
         check(evidence['serial']==record['serial'] and evidence['unit']==record['unit'] and
               evidence['lot']==cfg['lot'] and evidence['step']==step and evidence['measured'].strip()
               and evidence['result']=='PASS','unit step identity or scope')
-    station=json.loads((folder/'station').read_bytes())
+    station=loads((folder/'station').read_bytes())
     check(station['serial']==record['serial'] and station['unit']==record['unit'] and
           station['power_trace']=='power_cycle' and station['pre_sha256']==digest(folder/'pre') and
           station['readback_sha256']==digest(folder/'post'),'unit calibration')
@@ -117,20 +122,21 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
     calibration(day,cfg,actual)
     audit(station,day)
     for k in ('startup','storage','display'):
-        r=json.loads((folder/k).read_bytes())
+        r=loads((folder/k).read_bytes())
         check(r['serial']==record['serial'] and r['unit']==record['unit'] and r['lot']==cfg['lot'] and r['media']==cfg['media']
               and r['boot']==station['after_boot'],'functional trace identity')
         if k=='startup':
-            check(0<D(r['edge_error_us']) and 0<D(r['sync_us'])-D(r['good_us'])<=5000000-2*D(r['edge_error_us'])
+            check(0<D(r['edge_error_us']) and 2*D(r['edge_error_us'])<D(r['sync_us'])-D(r['good_us'])<=5000000-2*D(r['edge_error_us'])
                   and r['automatic'] is True,'startup or automatic sync')
         if k=='storage':
-            check(int(r['bytes_read'])==int(r['bytes_written'])>0 and r['synced'] is True and
+            check(type(r['bytes_read']) is type(r['bytes_written']) is int and
+                  r['bytes_read']==r['bytes_written']>0 and r['synced'] is True and
                   re.fullmatch('[a-f0-9]{64}',r['read_sha']) and r['read_sha']==r['write_sha'],'storage readback')
         if k=='display':
             check(r['sku']=='28141' and r['live'] is True and r['expired'] is True and
                   0<D(r['max_age_upper_ms'])<=250,'installed display')
     check(D(record['operator_minutes'])>0 and 0<=D(record['owner_minutes'])<=D(record['operator_minutes']) and
-          record['rework_minutes']==0 and record['first_pass'] is True,'unit labor or yield')
+          type(record['rework_minutes']) in (int,float) and record['rework_minutes']==0 and record['first_pass'] is True,'unit labor or yield')
     result=dict(status='INDEPENDENT UNIT REVIEW REQUIRED',automatic_release=False,serial=folder.name,
                 unit_sha256=digest(path),qualification_sha256=approval_sha,operator_minutes=record['operator_minutes'])
     return result,record,station

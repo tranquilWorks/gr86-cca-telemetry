@@ -75,6 +75,9 @@ def exercise(folder,run,cli):
     assert first['registered_count']==2 and first['serial']=='SECOND'
     cmd=[sys.executable,str(Path(__file__).with_name('routine.py')),folder,grant,unit,key]
     assert json.loads(subprocess.check_output(cmd))==first
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
+    import challenge98
+    challenge98.routine(unit,r,cmd, baseline=False)
     third,_=build('THIRD','02:00:00:00:00:0B',200,2000)
     batch=trial(True)
     assert batch['registered_count']==3 and batch['register_sha256']!=first['register_sha256']

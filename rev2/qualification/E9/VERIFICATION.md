@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.7 response to 6311d34 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.8 review of E9.7 and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -112,11 +112,53 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
+## E9.8 reproduction
+
+[Current results](checks/07b/run.txt) · [Action register](checks/07b/ACTIONS.csv) · [Baseline](checks/07b/baseline.txt) · [Negative cases](checks/07b/after.txt) · [Inspection transcript](bench/first-article/tests.txt)
+
+The [handoff](../../reviews/B3-E9/6311d34/CLOSURE.md) at 07bce86 contains the E9.7 engineering tree from 964c92c. Use a disposable checkout of E9.8 and a second trusted checkout of the pinned handoff. Retain rev2/ASC-R2C and rev2/qualification/procurement.py in each. Start at the E9.8 repository root. Host replay used Python 3.11.2, GCC 12.2, OpenSSL 3.0.18 and assertions enabled.
+
+~~~sh
+set -eu
+scratch=$(mktemp -d)
+git worktree add --detach "$scratch/handoff" 07bce86e280f257a67a24dad1c08065069d05033
+old="$scratch/handoff/rev2/qualification/E9"
+cd rev2/qualification/E9
+export PYTHONDONTWRITEBYTECODE=1
+( cd "$old" && sha256sum --quiet -c SHA256SUMS && bash tools/test.sh && sha256sum --quiet -c SHA256SUMS )
+python3 tools/replay97.py "$old" > "$scratch/reproduction"
+grep '^PROBE' "$scratch/reproduction" | LC_ALL=C sort | diff -u checks/07b/before.txt -
+sha256sum --quiet -c SHA256SUMS
+bash tools/test.sh > "$scratch/current" 2>&1
+grep '^PROBE' "$scratch/current" | LC_ALL=C sort | diff -u checks/07b/after.txt -
+sha256sum --quiet -c SHA256SUMS
+~~~
+
+[Replay helper](tools/replay97.py) checks the baseline manifest, copies that tree and adds calls to the same [synthetic input generator](tools/challenge98.py) in the four test drivers. It leaves the validators and source checkout unchanged. An admitted case means only that its old gate returned success. The E9.8 tests require the specific failure reason. Additional checks cover actual retry histories, changes in filtered pressure, turnarounds, power and evidence reuse. Temporary signing keys and runtime durations may vary.
+
+Repeat the independent probes in the next section on E9.8. The last external script models F96 centred contacts only. Use the new sweep for F98. For native geometry use the KiCad and CAM setup above with KiCad 9.0.9 and 10.0.6. Save fresh exports outside the checkout.
+
+~~~sh
+bash tools/native.sh
+sh tools/cam.sh "$scratch/cam"
+"$CAM" tools/cam_review.py "$scratch/cam" "$scratch/cam/geometry.json" "$scratch/cam/original-9.json"
+python3 tools/compare_cam.py "$scratch/cam" "$scratch/cam/original-9.json"
+"$PY" tools/fit46.py
+"$CAM" tools/toes.py "$old"
+python3 tools/fixture_budget.py
+python3 tools/revision.py
+sha256sum --quiet -c SHA256SUMS
+~~~
+
+[CAD checks](checks/07b/cad.txt) cover the single agreed ERC exclusion and both rule checks. The 20-page visual packet uses the original assembly and layer images. All 24 embedded image and transparency streams matched by extraction. Page 20 uses the [F98 targets](checks/07b/targets.csv) and freshly computed margins. [Build evidence](checks/07b/build.txt) covers two independent output directories per target using the [software recipe](SOFTWARE.md). Compare the application and partition binaries with checks/images. The build reported missing-initializer warnings in dependency headers. No program changes or replacement image set.
+
 ## E9.7 reproduction
+
+This section describes the historical E9.7 tree only. Use 07bce86 for the original checks and the original visual packet. The independent commands below can also be run on E9.8.
 
 [Pre-hardware closure](../../reviews/B3-E9/6311d34/CLOSURE.md) · [Eight actions](checks/631/ACTIONS.csv) · [Summary](checks/631/run.txt) · [Log](checks/host-tests.txt)
 
-Use a disposable clean checkout of the engineering commit linked in the [review index](../../reviews/CURRENT.md). The run used Linux, Python 3.12.16 with assertions enabled, C++ 14.2.0, OpenSSL 3.5.10 and the host dependencies above. Run from the repository root. Keep the adjacent procurement module and ASC-R2C production references. No equipment or network connection is required for these tests.
+Use a disposable clean checkout of 964c92c. The run used Linux, Python 3.12.16 with assertions enabled, C++ 14.2.0, OpenSSL 3.5.10 and the host dependencies above. Run from the repository root. Keep the adjacent procurement module and ASC-R2C production references. No equipment or network connection is required for these tests.
 
 ~~~sh
 set -eu

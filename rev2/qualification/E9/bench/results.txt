@@ -49,7 +49,19 @@ PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design vers
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PROBE | C2 both rails scaled 1 percent | BLOCKED | ADC channels disagree with board terminals
+PROBE | C2 intervening revision | BLOCKED | changed pressure revision
+PROBE | P3 UART detect 2 ms before closure | BLOCKED | worker contact history
+PROBE | P3 phantom interrupted insertion | BLOCKED | interrupted contact history
+PROBE | D1 unsupported guard | BLOCKED | rs485_min_guard_us
+PROBE | P3 unsupported BLE time | BLOCKED | unreconciled ble_s
+PROBE | Q2 unresolved boot isolation | BLOCKED | boot isolation overlaps resolved traffic
+PROBE | Q2 conflicting SD sample columns | BLOCKED | ambiguous CSV headers
+PROBE | S3 contradictory worker JSON | BLOCKED | duplicate JSON key lost
+PROBE | S3 reworked first pass | BLOCKED | first-pass claim with rework cause
 PASS reset uncertainty at both limits, missing prehistory, missing dwell, post-write recharge
+PASS seated bounce and failed powered retry, missing attempt and wrong off edge rejected
+PASS actual guard at 200 us, receiver acceptance, age, oil gap 5000/5001, BLE 5 s and 1 us late, residual charge and SD uncertainty
 PASS D101 CLI, 12 V delayed SENSE, gate-only rejection, 12.5 V boundary, 14 V ramp and local input
 PASS cold worker, restored worker + delayed sync, early stable SENSE, 630/20 ms negatives, stale retry and lost attempt rejection
 PASS compiled SHOW bytes through adapter, persisted station, paired arithmetic and inspector. Missing command, reading, residual, retest, changed nonce or truncated raw rejected.
@@ -68,6 +80,8 @@ PASS displaced and one-sided SD pulses blocked, full event brackets and between-
 PASS cold and restored startup including 7085 ms rejection, 21/19 wire rejection, power margins, nominal calibration and 72.99 mA measured step
 PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
 PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PROBE | V2 storage | BLOCKED | BLOCKED storage readback
+PROBE | V2 startup | BLOCKED | BLOCKED startup or automatic sync
 REJECT routine [] reused lot serial
 REJECT routine [] reused lot MAC
 REJECT routine [] reused lot MAC
@@ -94,7 +108,8 @@ REJECT routine ['serial'] serial or MAC
 REJECT routine [] damaged post
 REJECT routine [] signature verification failed
 PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.
-Full parent and child SHA256 df9c1e76dc6588ca16d7c0424dd15859e48bf3c9de08b8ab0ff299743b9472fb 09eecb14fdb85527f67bfda7ced5b8af172d11ca048eab4dd2068ffe8e1d35a3
+PASS unchanged failed evidence blocked, new A01 capture allowed
+Full parent and child SHA256 8944eab128735fbf8d5d2303f7abc6a499a76acc25435b0b59f87bb2a4503ce6 7f6a73a8f637e40cb805c98843a38f77af7939d34670677deb938d1ac5d9a130
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
 PASS sealed I03 FAIL and BLOCKED, unperformed scope, immutable retests and evidence tamper detection

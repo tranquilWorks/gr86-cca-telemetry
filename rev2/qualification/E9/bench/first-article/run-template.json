@@ -23,7 +23,10 @@
     "presentation": "",
     "first": "",
     "retained": "",
-    "reset_and_bulk": ""
+    "reset_and_bulk": "",
+    "receiver": "",
+    "bus_turns": "",
+    "ble_events": ""
   },
   "kind": "physical",
   "display_sku": "28141",
@@ -35,7 +38,7 @@
   "calibration_crc": "",
   "media": "",
   "environment": "",
-  "decoder": "E9.7",
+  "decoder": "E9.8",
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
@@ -103,6 +106,14 @@
     "ratio_error": null
   },
   "artifacts": {
+    "ble_events": {
+      "file": "",
+      "sha256": ""
+    },
+    "bus_turns": {
+      "file": "",
+      "sha256": ""
+    },
     "configuration": {
       "file": "",
       "sha256": ""
@@ -196,6 +207,10 @@
       "sha256": ""
     },
     "display_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "receiver": {
       "file": "",
       "sha256": ""
     },

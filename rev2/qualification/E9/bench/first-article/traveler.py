@@ -1,7 +1,7 @@
 """Open a new traveler or bind raw hashes to an immutable review copy."""
 import argparse,json,re,csv
 from pathlib import Path
-from inspect_run import digest,required,check,population,partial,ancestry,artifact_paths
+from inspect_run import loads,digest,required,check,population,partial,ancestry,artifact_paths
 here=Path(__file__).resolve().parent
 p=argparse.ArgumentParser()
 p.add_argument('directory',type=Path)
@@ -23,10 +23,10 @@ if args.start:
         old=d.parent/args.retest_of/'run.json'
         check(not old.parent.is_symlink() and not old.is_symlink(),'parent location')
         prior=digest(old)
-        parent=json.loads(old.read_text())
+        parent=loads(old.read_text())
         check((parent['lot'],parent['serial'],parent['run_id'])==(lot,serial,args.retest_of),'parent identity')
         if 'partial' in parent:check(parent['completion']==partial(old.parent,parent),'partial parent')
-    doc=json.loads((here/'run-template.json').read_text())
+    doc=loads((here/'run-template.json').read_text())
     doc.update(lot=lot,serial=serial,run_id=run,parent_run=args.retest_of)
     doc.update(parent_sha256=prior,owner_refs=' '.join(sorted(args.owner)))
     split=population(doc)
@@ -43,7 +43,7 @@ if args.start:
     (d/'draft.json').write_text(json.dumps(doc,indent=2)+'\n')
     print('BLOCKED. Record per-unit evidence in draft.json.')
 else:
-    doc=json.loads((d/'draft.json').read_text())
+    doc=loads((d/'draft.json').read_text())
     check(doc['run_id']==d.name,'directory name must match run ID')
     if args.partial:
         check(args.reason and args.reason.strip(),'reason required')
@@ -59,7 +59,7 @@ else:
         obj['sha256']=actual
     if args.partial:
         for k in ('board_sha','display_sha','logger_sha'):
-            check(doc[k]==json.loads((here/'run-template.json').read_text())[k],'partial design')
+            check(doc[k]==loads((here/'run-template.json').read_text())[k],'partial design')
         doc['completion']=partial(d,doc)
         with (here/'record.csv').open() as f:ancestry(d,doc,list(csv.DictReader(f)))
         print('Sealed partial',doc['partial'],doc['completion'])

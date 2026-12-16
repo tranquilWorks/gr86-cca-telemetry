@@ -97,3 +97,21 @@ with (root/'checks/82e/keepouts.csv').open('w') as f:
                 return probe_space(ref,k.VECTOR2I(round(tx*1e6),round(y*1e6)))[0]
             w.writerow([ref,p.GetNumber(),target,y,dist,n,
                         at(1.325 if ref=='R1401' else 1.375),at(1.325 if ref=='R1401' else 1.4)])
+
+# Re-evaluate the shifted probe positions against actual courtyards.
+with (root/'checks/07b/keepouts.csv').open('w') as f:
+    w=csv.writer(f)
+    w.writerow('ref pad x_mm y_mm distance_mm neighbor old_dist_mm trial_dist_mm'.split())
+    for ref,span in [('R1401',1.425),('R1403',1.538)]:
+        fp=board.FindFootprintByReference(ref)
+        for p in fp.Pads():
+            if not p.GetNumber():continue
+            x,y=[i/1e6 for i in p.GetPosition()]
+            mid=fp.GetPosition().x/1e6
+            target=round(mid+math.copysign(span,x-mid),3)
+            dist,n=probe_space(ref,k.VECTOR2I(round(target*1e6),round(y*1e6)))
+            def at(delta):
+                tx=mid+math.copysign(delta,x-mid)
+                return probe_space(ref,k.VECTOR2I(round(tx*1e6),round(y*1e6)))[0]
+            w.writerow([ref,p.GetNumber(),target,y,dist,n,
+                        at(1.325 if ref=='R1401' else 1.375),at(1.325 if ref=='R1401' else 1.4)])

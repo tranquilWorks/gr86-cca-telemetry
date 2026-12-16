@@ -15,11 +15,23 @@ class Observations:
         self.times = times
         self.groups = {}
         self.snapshot = None
+        self.revision = None
 
     def observe(self, row):
         if row['kind'] == 'oil_calibration':
+            if self.snapshot is not None:
+                raise ValueError('changed pressure revision or duplicate calibration')
             self.snapshot = row
-        elif row['kind'] == 'oil' and row['mono_us'] in self.times:
+        elif row['kind'] == 'oil':
+            # The acquisition plan selects only steady steps. A calibration
+            # change between them invalidates the entire uninterrupted run.
+            if 'inputs' in row:
+                rev=row['inputs']['calibration_revision']
+                if not rev or self.revision not in (None,rev):
+                    raise ValueError('changed pressure revision')
+                self.revision=rev
+            if row['mono_us'] not in self.times:
+                return
             stamp = row['mono_us']
             if stamp in self.groups:
                 raise ValueError('ambiguous pressure publication')
@@ -73,6 +85,10 @@ def read_pressure(path, times, station):
         # The first valid sample initializes the filter. Allow rounding
         # of W to millipsi and O to tenths. Subsequent intermediate 10 ms
         # calculations need not have been published at the 20 ms rate.
+        # Even without an intermediate history a 50% update from any
+        # valid previous state (0..150 psi) must lie in this interval.
+        if not .5*w['raw_psi']-.050501 <= oil['psi'] <= .5*w['raw_psi']+75.050501:
+            raise ValueError('unreachable pressure filter output')
         if j['filter_reset'] and abs(w['raw_psi']-oil['psi']) > .050501:
             raise ValueError('pressure initialization')
     return {stamp: group[1] for stamp, group in selected.groups.items()}
