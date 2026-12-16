@@ -1,0 +1,30 @@
+Checking sd_worker
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,3964000,3979000,4972000
+Cycle B aligned us {'worker': 2405000, 'detect': 3009000, 'enable': 3044000, 'access': 3069000, 'mount': 6169000, 'write': 6184000, 'sync': 7177000}
+F1 good to durable sync plus both errors, us 5178020
+Checking sd_sync
+E99 | Restored sync normal | REVIEW | manual only
+E99 | Restored sync 40 ms following mount | REVIEW | manual only
+E99 | Restored sync 25 ms following mount | REVIEW | manual only
+E99 | Late mount, sync after 25 ms | REVIEW | manual only
+E99 | Late mount, sync after 1008 ms | REJECT | late recording
+Checking display
+PASS 3564 wire packets, same public trace SHA ca2ef9717e79330c03c187e78b6022ff08f6043f68aee44fb12f6eb54aacb472 first age_us 15960
+PASS 3564 wire packets, same public trace SHA ca2ef9717e79330c03c187e78b6022ff08f6043f68aee44fb12f6eb54aacb472 first age_us 16060
+Differing ages 1914
+Checking reviewer
+reused I07 file and receipt: 2026-12-14T08:00:00Z
+A01 rerun: 2026-12-14T12:00:00Z
+reused review hours before retest: MANUAL REVIEW REQUIRED
+new review 2026-12-14T11:00:00Z MANUAL REVIEW REQUIRED
+new review 2026-12-14T13:00:00Z MANUAL REVIEW REQUIRED
+Checking stationday
+Phoenix time 2026-12-16T18:30:00-07:00 UTC 2026-12-17T01:30:00+00:00 saved date 2026-12-16
+station 2026-12-16 accepted
+phase 2026-12-16 accepted
+station 2026-12-17 rejected station replay or evidence mismatch
+phase 2026-12-17 rejected phase station identity
+Checking pps
+64 randomized chained split-family, two boot tests pass. rejected/accepted [46, 18]
+E9.9 baseline reproduced. This is a diagnostic, not an acceptance result.

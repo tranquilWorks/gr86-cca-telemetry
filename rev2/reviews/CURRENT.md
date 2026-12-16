@@ -1,5 +1,7 @@
 # GR86 Rev 2 · B3-E9.9
 
+**Next local task** — [Finish the four E9.9 verification findings](B3-E9/0192b7f/PERSISTENT.md). The [independent review](B3-E9/0192b7f/README.md) covers first durable SD sync, dashboard instrumentation, retest approval order and UTC calibration dates. [Replay the baseline](B3-E9/0192b7f/baseline.py) before implementing the fixes. Keep the PCB and issued firmware frozen. Ordering and physical acceptance remain on hold.
+
 **All seven E9.8 findings and five follow-up groups passed local verification. Ordering remains on hold.** Use branch `design/asc-r2d-e9` at [tested engineering commit `8b52ebaef3b15c189dbb528908d01982dbb28f7e`](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/8b52ebaef3b15c189dbb528908d01982dbb28f7e). The subsequent handoff changes only review records. The [original task](B3-E9/f450351/PERSISTENT.md) is complete.
 
 [Closure by finding](B3-E9/f450351/CLOSURE.md) · [Action register](../qualification/E9/checks/f45/ACTIONS.csv) · [Results](../qualification/E9/checks/f45/run.txt) · [Integrated pass](B3-E9/f450351/pass1.txt) · [Challenge pass](B3-E9/f450351/pass2.txt) · [Engineering diff](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/32ff2e81df576b6a79eec14bca906d4794d88a4d...8b52ebaef3b15c189dbb528908d01982dbb28f7e)

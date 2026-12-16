@@ -1,0 +1,4 @@
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,3964000,3979000,4972000
+Cycle B aligned us {'worker': 2405000, 'detect': 3009000, 'enable': 3044000, 'access': 3069000, 'mount': 6169000, 'write': 6184000, 'sync': 7177000}
+F1 good to durable sync plus both errors, us 5178020

@@ -1,0 +1,11 @@
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E99 | Restored sync normal | REVIEW | manual only
+E99 | Restored sync 40 ms following mount | REVIEW | manual only
+E99 | Restored sync 25 ms following mount | REVIEW | manual only
+E99 | Late mount, sync after 25 ms | REVIEW | manual only
+E99 | Late mount, sync after 1008 ms | REJECT | late recording
