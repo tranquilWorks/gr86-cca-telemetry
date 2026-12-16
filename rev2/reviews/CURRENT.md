@@ -1,24 +1,46 @@
-# GR86 Rev 2 · B3-E9.8
+# GR86 Rev 2 · B3-E9.9
 
-**Next local task** — [Persistent repair, verification and push](B3-E9/f450351/PERSISTENT.md). The independent [E9.8 review](B3-E9/f450351/README.md) found seven additional issues in the host decoder and inspection procedures. [Reproduce the baseline](B3-E9/f450351/replay.py) before implementing the fixes. Keep the PCB and embedded images as the quotation baseline. Manufacturing remains on hold.
+**All seven E9.8 findings and five follow-up groups passed local verification. Ordering remains on hold.** Use branch `design/asc-r2d-e9` at [tested engineering commit `8b52ebaef3b15c189dbb528908d01982dbb28f7e`](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/8b52ebaef3b15c189dbb528908d01982dbb28f7e). The subsequent handoff changes only review records. The [original task](B3-E9/f450351/PERSISTENT.md) is complete.
 
-**All eight E9.7 checks reproduced. E9.8 blocks all 18 additional negative cases and revises the R1403 fixture targets.** Use [engineering commit e1be1ca](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/e1be1ca3493b9b4d774c4eeeaf235d43a8f06111) on `design/asc-r2d-e9`. Independent approval, supplier decisions and physical testing remain open.
+[Closure by finding](B3-E9/f450351/CLOSURE.md) · [Action register](../qualification/E9/checks/f45/ACTIONS.csv) · [Results](../qualification/E9/checks/f45/run.txt) · [Integrated pass](B3-E9/f450351/pass1.txt) · [Challenge pass](B3-E9/f450351/pass2.txt) · [Engineering diff](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/32ff2e81df576b6a79eec14bca906d4794d88a4d...8b52ebaef3b15c189dbb528908d01982dbb28f7e)
 
-[Action register](../qualification/E9/checks/07b/ACTIONS.csv) · [Design decisions](../qualification/E9/REVISION.md) · [Test summary](../qualification/E9/checks/07b/run.txt) · [Reproduce](../qualification/E9/VERIFICATION.md#e98-reproduction) · [Host log](../qualification/E9/checks/host-tests.txt) · [Compare with E9.7](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/07bce86e280f257a67a24dad1c08065069d05033...e1be1ca3493b9b4d774c4eeeaf235d43a8f06111)
+## What changed
 
-Read the [E9.7 handoff](B3-E9/6311d34/CLOSURE.md) with the [baseline admissions](../qualification/E9/checks/07b/before.txt) and [corrected outcomes](../qualification/E9/checks/07b/after.txt). These are deliberate synthetic faults. The 18 outcomes include both purchasing commands.
+- The [installed and routine checks](../qualification/E9/bench/first-article/CAPTURES.md) verify a fresh boot after safe power-off and unchanged calibration. The procedure now checks actual SD recovery, the BLE response in the same powered cycle, measured display transport and current isolation. A failed step needs fresh, relevant measurements across its full history. Use the [current routine](../qualification/E9/bench/first-article/ROUTINE.md) and station v4. Keep earlier sealed records under their original procedures.
+- The [desktop decoder](../qualification/E9/desktop/reconstruct.py) reconciles retained PPS observations across remounts and boots. Conflicting evidence invalidates the time claim. Unmeasured gaps stay unknown.
+- The [board](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/), quotation films and [F98 targets](../qualification/E9/checks/07b/targets.csv) remain unchanged. [Native checks](../qualification/E9/checks/f45/native.txt) found zero DRC, connectivity or parity issues on KiCad 9 and 10. The existing PG exclusion remains visible in full ERC. [Two builds per target](../qualification/E9/checks/f45/build.txt) matched the issued applications and partitions byte for byte.
 
-## Configuration to use
+## Reproduce from the repository root
 
-| Item | Current scope |
-|---|---|
-| PCB and factory data | Unchanged [E9.5 CAD](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/) and controlled KiCad 9 quotation artwork. Keep alternate plots and the wide trial separate. |
-| Logger and 28141 BOX | [Two fresh builds per target](../qualification/E9/checks/07b/build.txt) match the E9.6 applications and partitions. Keep the original flash set. |
-| Desktop and inspection | Use [E9.8 reconstruction](../qualification/E9/desktop/reconstruct.py), [capture instructions](../qualification/E9/bench/first-article/CAPTURES.md), [lot procedure](../qualification/E9/bench/first-article/ROUTINE.md) and station v4. Use the new template with measured turnarounds, receiver, BLE and charge data. Preserve the actual A07 GR1 recording. |
-| Fixture and sourcing | Use the [F98 targets](../qualification/E9/checks/07b/targets.csv) and drawing on [page 20](../qualification/E9/E9-visual-review.pdf#page=20). Keep 356 SMT and 10 manual placements at the factory and U401 with the owner. Retain [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52). |
+Use a full clone with the pinned E9.8 history and the [host prerequisites and comparison procedure](../qualification/E9/VERIFICATION.md#e99-reproduction). The first command after setup reproduces the [seven old problems](B3-E9/f450351/README.md). It expects four erroneous PPS acceptances on E9.8. Both fresh worktrees below test the same E9.9 engineering commit.
 
-## Next decisions
+~~~bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+engineering=8b52ebaef3b15c189dbb528908d01982dbb28f7e
+scratch=$(mktemp -d)
+e=rev2/qualification/E9
+python3 rev2/reviews/B3-E9/f450351/replay.py
+git worktree add --detach "$scratch/one" "$engineering"
+git worktree add --detach "$scratch/two" "$engineering"
+(cd "$scratch/one/$e" && bash tools/verify99.sh integrated "$scratch/first")
+(cd "$scratch/two/$e" && bash tools/verify99.sh challenge "$scratch/second")
+diff -u "$scratch/first/host.log" "$scratch/second/host.log" || test "$?" -eq 1
+for run in first second; do
+  sed -E 's/^(Ran [0-9]+ tests in )[0-9.]+s$/\1<elapsed>/' "$scratch/$run/host.log" > "$scratch/$run/normalized"
+done
+diff -u "$scratch/first/normalized" "$scratch/second/normalized"
+~~~
 
-1. Independently replay the [current controls](../qualification/E9/checks/07b/) and check the [returned results](../qualification/E9/checks/07b/independent.txt). The [original E9.6 observations](B3-E9/6311d34/README.md) and [replay](B3-E9/6311d34/replay.py) are preserved for comparison. Run the original replay on [dafe4bf](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/dafe4bfeefd77c9059a1248c9c37a1cc0375d435) only.
-2. Before a prototype order, review the [unsent RFQ](../qualification/E9/bench/procurement/RFQ.md), stack, films, coupons, tooling and assembly with the supplier. Confirm allocations, complete cost, funding and independent I01 disposition. The two-lot [purchase calendar](../qualification/E9/bench/procurement/README.md#purchase-calendar) and actual approvals remain blank. Historical materials alone exceed the $96 per-start limit.
-3. On authorized hardware, prioritize the 12 V cold-start path, automatic recording recovery, current and settling, actual oil service during storage and dash rejoin. Keep the remaining [ITP](../qualification/E9/bench/first-article/ITP.md) and [ATP](../qualification/E9/bench/first-article/ATP.md) tests. The tentative 49.49 mV cold margin and 19.54 µm fixture excess remain modeled. No unit or lot has been approved.
+The [host suite](../qualification/E9/checks/host-tests.txt) reproduced all eight inherited areas and the [18 earlier decisions](../qualification/E9/checks/07b/after.txt) with exact reasons. All [nine PPS cases](../qualification/E9/checks/f45/pps.txt) and [34 additional challenges](../qualification/E9/checks/f45/challenge.txt) matched. Both checkouts stayed clean and verified 1,171 entries before and after. Only two unittest durations differed. The source archive here lacked usable Git objects, so verification used [a scoped mirror and GitHub content checks](B3-E9/f450351/CLOSURE.md#verification-on-the-same-candidate). No physical acceptance follows from these results.
+
+## Before a prototype order
+
+1. Obtain independent I01 disposition for the exact prototype lot. Review the [design decisions](../qualification/E9/REVISION.md), stack, PG exclusion, films, coupons, finish, fixture fit and sourcing with the supplier. Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open. Use [page 20](../qualification/E9/E9-visual-review.pdf#page=20) for the fixture trial. Its modeled excess is 19.54 µm at 20 µm registration. Keep 356 SMT and 10 manual placements at the factory and only U401 with the owner.
+2. Confirm allocation, complete prices and funding for [two 25-start lots per year](../qualification/E9/bench/procurement/README.md#purchase-calendar). The [historical partial materials](../qualification/E9/checks/234/cost.txt) are $109.15 per start at 25 or $97.30 pooled at 50 against $96 allowed, before 41 missing prices and 13 services. The [RFQ](../qualification/E9/bench/procurement/RFQ.md) is unsent.
+
+## First articles after authorization
+
+Prioritize 12 V cold return at D101 and SENSE, automatic recording and BLE recovery, regulator timing and current under combined load. The [power model](../qualification/E9/REVISION.md#power-and-recovery) gives 49.49 mV cold reserve at −20 °C under the assumed starting drop. The higher-drop 12 V cases miss. Verify the 240 mA module, 180 mA SD and 930 mA total bounds. The severe model leaves 29.65 mA after the instrument allowance. Renewed charging during writing still fails acceptance. If these limits cannot be demonstrated, stop and revisit the supply or load sequencing. A crank reset is permitted. Report the measured gap or mark its duration unknown.
+
+Check the installed sensor after a de-energized changeover. Measure retention, receiver waveforms, oil service under load and actual panel updates. Complete the [ITP](../qualification/E9/bench/first-article/ITP.md), [ATP](../qualification/E9/bench/first-article/ATP.md) and independent A09 review before any release. No order, hardware operation or release is authorized.
