@@ -1,40 +1,37 @@
-# GR86 Rev 2 · B3-E9.9
+# GR86 Rev 2 · B3-E9.10
 
-**Next local task** — [Finish the four E9.9 verification findings](B3-E9/0192b7f/PERSISTENT.md). The [independent review](B3-E9/0192b7f/README.md) covers first durable SD sync, dashboard instrumentation, retest approval order and UTC calibration dates. [Replay the baseline](B3-E9/0192b7f/baseline.py) before implementing the fixes. Keep the PCB and issued firmware frozen. Ordering and physical acceptance remain on hold.
+**All four verification findings passed locally. Ordering and release remain on hold.** The [assignment](B3-E9/0192b7f/PERSISTENT.md) on `design/asc-r2d-e9` is complete. The [engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/b6453ea8239eed36d42f84e810bb4f9b973106d3) is `b6453ea8239eed36d42f84e810bb4f9b973106d3`. The following commit adds the review handoff only.
 
-**All seven E9.8 findings and five follow-up groups passed local verification. Ordering remains on hold.** Use branch `design/asc-r2d-e9` at [tested engineering commit `8b52ebaef3b15c189dbb528908d01982dbb28f7e`](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/8b52ebaef3b15c189dbb528908d01982dbb28f7e). The subsequent handoff changes only review records. The [original task](B3-E9/f450351/PERSISTENT.md) is complete.
-
-[Closure by finding](B3-E9/f450351/CLOSURE.md) · [Action register](../qualification/E9/checks/f45/ACTIONS.csv) · [Results](../qualification/E9/checks/f45/run.txt) · [Integrated pass](B3-E9/f450351/pass1.txt) · [Challenge pass](B3-E9/f450351/pass2.txt) · [Engineering diff](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/32ff2e81df576b6a79eec14bca906d4794d88a4d...8b52ebaef3b15c189dbb528908d01982dbb28f7e)
+[Findings and closure](B3-E9/0192b7f/CLOSURE.md) · [Action register](../qualification/E9/checks/019/ACTIONS.csv) · [Local results](../qualification/E9/checks/019/run.txt) · [Integrated pass](B3-E9/0192b7f/pass1.txt) · [Challenge pass](B3-E9/0192b7f/pass2.txt) · [Engineering diff](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/5494a4450293d844e5bd84ce9a42b5263bb07f12...b6453ea8239eed36d42f84e810bb4f9b973106d3)
 
 ## What changed
 
-- The [installed and routine checks](../qualification/E9/bench/first-article/CAPTURES.md) verify a fresh boot after safe power-off and unchanged calibration. The procedure now checks actual SD recovery, the BLE response in the same powered cycle, measured display transport and current isolation. A failed step needs fresh, relevant measurements across its full history. Use the [current routine](../qualification/E9/bench/first-article/ROUTINE.md) and station v4. Keep earlier sealed records under their original procedures.
-- The [desktop decoder](../qualification/E9/desktop/reconstruct.py) reconciles retained PPS observations across remounts and boots. Conflicting evidence invalidates the time claim. Unmeasured gaps stay unknown.
-- The [board](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/), quotation films and [F98 targets](../qualification/E9/checks/07b/targets.csv) remain unchanged. [Native checks](../qualification/E9/checks/f45/native.txt) found zero DRC, connectivity or parity issues on KiCad 9 and 10. The existing PG exclusion remains visible in full ERC. [Two builds per target](../qualification/E9/checks/f45/build.txt) matched the issued applications and partitions byte for byte.
+1. [SD capture](../qualification/E9/bench/first-article/SD-CAPTURE.md) checks the actual first successful telemetry sync against the worker timer, attempt history, UART and card bus. The 5 s deadline starts at the original F1 crossing and includes capture error through retries.
+2. [Dashboard acquisition](../qualification/E9/bench/first-article/trace/README.md) measures public behavior on the issued image and internal timing on the separate GR86RX10 bench target. Keep both acquisitions. Verify the physical time alignment and observer effect before using the result.
+3. [Retest approval](../qualification/E9/bench/first-article/CAPTURES.md) requires fresh qualification and independent review of the current evidence in order. Both approvals bind the observations. The [routine procedure](../qualification/E9/bench/first-article/ROUTINE.md) keeps A09 separate.
+4. [Station v5](../qualification/E9/station/README.md), installed phase v2 and the E9.10 traveler use UTC. Preserve a failed run across midnight. Start again with valid certificates. Keep earlier records under their [original procedures](B3-E9/f450351/CLOSURE.md).
+
+The [board](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/), [F98 targets](../qualification/E9/checks/07b/targets.csv), films, production sources, [issued images](../qualification/E9/checks/images/) and E9.9 desktop decoder are unchanged. The existing PG exclusion remains visible in [full ERC](../qualification/E9/checks/f45/native.txt).
 
 ## Reproduce from the repository root
 
-Use a full clone with the pinned E9.8 history and the [host prerequisites and comparison procedure](../qualification/E9/VERIFICATION.md#e99-reproduction). The first command after setup reproduces the [seven old problems](B3-E9/f450351/README.md). It expects four erroneous PPS acceptances on E9.8. Both fresh worktrees below test the same E9.9 engineering commit.
+Use a full clone with both historical references and the [host prerequisites](../qualification/E9/VERIFICATION.md#e910-reproduction). The [E9.9 baseline](../qualification/E9/checks/019/baseline.txt) records the original false admissions. The two commands below run the independent passes on the same candidate.
 
 ~~~bash
 set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
-engineering=8b52ebaef3b15c189dbb528908d01982dbb28f7e
+engineering=b6453ea8239eed36d42f84e810bb4f9b973106d3
 scratch=$(mktemp -d)
 e=rev2/qualification/E9
-python3 rev2/reviews/B3-E9/f450351/replay.py
 git worktree add --detach "$scratch/one" "$engineering"
 git worktree add --detach "$scratch/two" "$engineering"
-(cd "$scratch/one/$e" && bash tools/verify99.sh integrated "$scratch/first")
-(cd "$scratch/two/$e" && bash tools/verify99.sh challenge "$scratch/second")
+(cd "$scratch/one/$e" && bash tools/verify910.sh integrated "$scratch/first")
+(cd "$scratch/two/$e" && bash tools/verify910.sh challenge "$scratch/second")
 diff -u "$scratch/first/host.log" "$scratch/second/host.log" || test "$?" -eq 1
-for run in first second; do
-  sed -E 's/^(Ran [0-9]+ tests in )[0-9.]+s$/\1<elapsed>/' "$scratch/$run/host.log" > "$scratch/$run/normalized"
-done
 diff -u "$scratch/first/normalized" "$scratch/second/normalized"
 ~~~
 
-The [host suite](../qualification/E9/checks/host-tests.txt) reproduced all eight inherited areas and the [18 earlier decisions](../qualification/E9/checks/07b/after.txt) with exact reasons. All [nine PPS cases](../qualification/E9/checks/f45/pps.txt) and [34 additional challenges](../qualification/E9/checks/f45/challenge.txt) matched. Both checkouts stayed clean and verified 1,171 entries before and after. Only two unittest durations differed. The source archive here lacked usable Git objects, so verification used [a scoped mirror and GitHub content checks](B3-E9/f450351/CLOSURE.md#verification-on-the-same-candidate). No physical acceptance follows from these results.
+Both checkouts verified all 1,205 hashes before and after, stayed clean and matched the [host report](../qualification/E9/checks/host-tests.txt) after normalizing only unittest durations. Both retained the [18 exact reasons](../qualification/E9/checks/07b/after.txt), [nine PPS outcomes](../qualification/E9/checks/f45/pps.txt), [64 clock trials](../qualification/E9/checks/019/pps.txt) and [67 new observations](../qualification/E9/checks/019/integrated.txt). The challenge pass also matched the [34 earlier challenges](../qualification/E9/checks/f45/challenge.txt) and [35 new ones](../qualification/E9/checks/019/challenge.txt). See the [scoped mirror verification](B3-E9/0192b7f/CLOSURE.md#verification-on-the-same-candidate) for the mapping between local and GitHub commits. Synthetic acceptance stops at manual review.
 
 ## Before a prototype order
 
