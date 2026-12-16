@@ -1,15 +1,20 @@
-# GR86 Rev 2 · B3-E9.6
+# GR86 Rev 2 · B3-E9.7
 
-**Ready for independent engineering review. Orders remain on hold.** The [tested engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/378258cdc098440ee0ae0adb3ab7bb9f732af92f) implements the [82e1431 handoff](B3-E9/82e1431/CLOSURE.md). All 19 [local checks](../qualification/E9/checks/82e/ACTIONS.csv) passed. The register records supplier, hardware and independent decisions separately. No RFQ or order was submitted.
+**All eight pre-hardware corrections passed local checks. Independent review, supplier confirmation and physical acceptance remain open.** Use [engineering commit 964c92c](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/964c92ccaac0d779dcd73c13ef16d42d6884d245) on `design/asc-r2d-e9`. Start with the [eight checks and closure criteria](B3-E9/6311d34/CLOSURE.md).
 
-[Design decisions](../qualification/E9/REVISION.md) · [Before and after](../qualification/E9/checks/82e/run.txt) · [Host log](../qualification/E9/checks/host-tests.txt) · [Reproduction](../qualification/E9/VERIFICATION.md#e96-reproduction) · [Changed files](../qualification/E9/checks/82e/delta.csv)
+[Action register](../qualification/E9/checks/631/ACTIONS.csv) · [Design decisions](../qualification/E9/REVISION.md) · [Test summary](../qualification/E9/checks/631/run.txt) · [Reproduce](../qualification/E9/VERIFICATION.md#e97-reproduction) · [Host log](../qualification/E9/checks/host-tests.txt) · [Compare with 6311d34](https://github.com/tranquilWorks/gr86-cca-telemetry/compare/6311d344da386272392efb4046358f2cb6e07169...964c92ccaac0d779dcd73c13ef16d42d6884d245)
 
-Use the [E9.6 images](../qualification/E9/checks/82e/images.txt), desktop decoder E9.6, station version 4 and [F96 drawing on page 20](../qualification/E9/E9-visual-review.pdf#page=20) with the unchanged [board](../qualification/E9/cad/GR86_Rev1.kicad_pcb) and [schematic](../qualification/E9/E9-schematics.pdf). The controlled [KiCad 9 artwork](../qualification/E9/checks/82e/cam.txt) passed comparison. Keep alternate exports and the wide trial out of production. Verify fixture capability, reflow, stack and coupons with the supplier.
+## Configuration to use
 
-The 0 dBm profile depends on actual ESP plus BLE ≤240 mA, SD ≤180 mA, both efficiencies ≥80% and the provisional thermal limits. The conditional 12 V restart screen leaves only 49.49 mV at −20 °C. The fixed 1.15 V cold-drop stress still misses restarts. Measure installed power, recovery and display timing under simultaneous loads. Require the [physical capture contract](../qualification/E9/bench/first-article/CAPTURES.md) and [independent qualification](../qualification/E9/bench/first-article/ROUTINE.md).
+| Item | Current scope |
+|---|---|
+| PCB and factory data | Unchanged [E9.5 CAD](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/) and controlled KiCad 9 quotation artwork. Keep alternate plots and the wide trial separate. |
+| Logger and 28141 BOX | Same [E9.6 images](../qualification/E9/checks/82e/images.txt) and firmware sources. No target code or hardware changes. Existing identities checked without a fresh target rebuild. |
+| Desktop and inspection | Use [E9.7 reconstruction](../qualification/E9/desktop/reconstruct.py), [capture instructions](../qualification/E9/bench/first-article/CAPTURES.md), [lot procedure](../qualification/E9/bench/first-article/ROUTINE.md) and station v4. A07 needs the actual GR1 pressure recording. |
+| Fixture and sourcing | Use the F96 drawing on [page 20](../qualification/E9/E9-visual-review.pdf#page=20). Keep 356 SMT and 10 manual placements at the factory and U401 with the owner. Retain [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52). |
 
-[Purchasing issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) stays open. [Partial material costs](../qualification/E9/checks/82e/economics.csv) exceed $96 per start before 41 lines and services. No signed price or allocation evidence has been received.
+## Next decisions
 
-## Preserved independent review
-
-[Findings](B3-E9/82e1431/README.md) · [Original requests](B3-E9/82e1431/ACTIONS.csv) · [Baseline replay](B3-E9/82e1431/replay.py) · [Original results](B3-E9/82e1431/results.txt) · [Matched pre-edit log](../qualification/E9/checks/82e/baseline.log)
+1. Independently replay the [current controls](../qualification/E9/checks/631/) and check the [returned results](../qualification/E9/checks/631/independent.txt). The [original E9.6 observations](B3-E9/6311d34/README.md) and [replay](B3-E9/6311d34/replay.py) are preserved for comparison. Run the original replay on [dafe4bf](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/dafe4bfeefd77c9059a1248c9c37a1cc0375d435) only.
+2. Before a prototype order, review the [unsent RFQ](../qualification/E9/bench/procurement/RFQ.md), stack, films, coupons, tooling and assembly with the supplier. Confirm allocations, complete cost, funding and independent I01 disposition. The two-lot [purchase calendar](../qualification/E9/bench/procurement/README.md#purchase-calendar) and actual approvals remain blank. Historical materials alone exceed the $96 per-start limit.
+3. On authorized hardware, prioritize the 12 V cold-start path, automatic recording recovery, current and settling, actual oil service during storage and dash rejoin. Keep the remaining [ITP](../qualification/E9/bench/first-article/ITP.md) and [ATP](../qualification/E9/bench/first-article/ATP.md) tests. The tentative 49.49 mV cold margin and 7.54 µm fixture excess remain modeled. No unit or lot has been approved.
