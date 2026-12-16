@@ -1,14 +1,16 @@
-# GR86 Rev 2 · B3-E9
+# GR86 Rev 2 · B3-E9.4
 
-**Engineering hold • E9.3.** [Current candidate and decisions](../qualification/E9/REVISION.md) · [20 dispositions](../qualification/E9/checks/46c/ACTIONS.csv) · [Tested revision](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/37ba1f17f105da73a85d26cb33c4d1f087963d59) · [Schematic](../qualification/E9/E9-schematics.pdf) · [Artwork](../qualification/E9/E9-visual-review.pdf)
+**Engineering hold.** [Current candidate](../qualification/E9/REVISION.md) · [Response to 8820b5a](../qualification/E9/checks/882/ACTIONS.csv) · [Tested commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/290ff76cb084faa5dfa21dee832b00ed5a87cc41) · [Verification](../qualification/E9/checks/882/run.txt) · [Regression log](../qualification/E9/checks/host-tests.txt)
 
-The corrected baseline grounds U153.7 and keeps U152.7 on 3V3_ENABLE. Use the matching firmware, decoder and station. Supplier geometry and stack, verified fit, cost, qualified loads and serialized hardware testing remain open. No prototype or batch order is approved.
+The E9.3 PCB and controlled films are unchanged. E9.4 fixes GPS stop handling and withdrawals, lap visibility, displayed sample age and calibration checks. Use the new [logger and display images](../qualification/E9/checks/882/images.txt) with the matching decoder and [first-article instructions](../qualification/E9/bench/first-article/CAPTURES.md). [Schematic](../qualification/E9/E9-schematics.pdf) · [Assembly and film packet](../qualification/E9/E9-visual-review.pdf)
+
+Keep prototype and production orders on hold. A write with renewed bulk charging models above 1 A. Verify the actual load limits and restart behavior, C206 temperature, finished geometry and stack, tooling, fit, exact supply and cost. No hardware pass, live quote or supplier acceptance is recorded.
 
 ## Independent E9.3 review at 9a9f76d
 
-**Start the next revision with the [findings and remediation instructions](B3-E9/9a9f76d/README.md).** The independent review reopens GNSS trip coverage and withdrawals, lap visibility and sample age, calibration bounds, and first-article evidence checks. Preserve the verified U153 correction. Reconcile the power assumptions, manufacturing limits, fixture access and purchasing evidence before any order.
+**[Findings and remediation instructions](B3-E9/9a9f76d/README.md) for the E9.3 baseline.** The independent review reopens GNSS trip coverage and withdrawals, lap visibility and sample age, calibration bounds, and first-article evidence checks. Preserve the verified U153 correction. Reconcile the power assumptions, manufacturing limits, fixture access and purchasing evidence before any order.
 
-Run the [baseline replay](B3-E9/9a9f76d/replay.py) from the repository root before editing the candidate. Compare with the [recorded results](B3-E9/9a9f76d/results.txt). A successful replay reproduces the defects on the reviewed version. Add tests for the corrected behavior to the successor and record any pending supplier or physical verification separately.
+Run the [baseline replay](B3-E9/9a9f76d/replay.py) against a checkout of 9a9f76d. Compare with the [recorded results](B3-E9/9a9f76d/results.txt). A successful replay reproduces the defects on the reviewed version. Add tests for the corrected behavior to the successor and record any pending supplier or physical verification separately.
 
 ```sh
 python3 rev2/reviews/B3-E9/9a9f76d/replay.py .
