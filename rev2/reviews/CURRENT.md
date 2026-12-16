@@ -6,6 +6,16 @@ E9.5 catches paired calibration errors, preserves chronological GPS endpoints, w
 
 The 0 dBm profile requires measured ESP plus BLE ≤240 mA and SD ≤180 mA. Under those assumptions [modeled U121](../qualification/E9/checks/234/load.csv) reaches 811.10 mA settled, 855.85 mA with a renewed 816 µF ramp and 890.35 mA in the wider stress case. The earlier 360 mA assumption can still exceed 1 A. Reject charging during writes. Verify actual current, cold restart, thermal behavior, mount, antenna, fixture, USB coupons, screen and receiver on hardware. [Supplier acceptance, allocation and cost](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) are outstanding. No orders are authorized.
 
+## Independent E9.5 review at 82e1431
+
+**[Start the next revision here](B3-E9/82e1431/CLOSURE.md).** Copy the [action register](B3-E9/82e1431/ACTIONS.csv) into the successor evidence directory. It separates local tests, supplier responses, bench results and independent disposition for each finding. Keep the board as the comparison baseline and resolve the telemetry, calibration and acceptance issues first.
+
+The [review](B3-E9/82e1431/README.md) includes the measured-data requirements, fixture alternatives and cost constraints for 25 starts twice a year. Run the [baseline replay](B3-E9/82e1431/replay.py) before editing and compare the [recorded output](B3-E9/82e1431/results.txt). The replay intentionally reproduces adverse cases. The temporary GPS and display trials have not been applied to the product.
+
+```sh
+python3 rev2/reviews/B3-E9/82e1431/replay.py .
+```
+
 ## Archived E9.4 handoff
 
 **Engineering hold.** [E9.4 candidate](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/5bf72eda438553f1762a90cd3c196a8eb4dda58b/rev2/qualification/E9/REVISION.md) · [Response to 8820b5a](../qualification/E9/checks/882/ACTIONS.csv) · [Tested commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/290ff76cb084faa5dfa21dee832b00ed5a87cc41) · [Verification](../qualification/E9/checks/882/run.txt) · [Regression log](../qualification/E9/checks/host-tests.txt)

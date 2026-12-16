@@ -1,0 +1,223 @@
+All 1,029 E9.5 manifest entries match.
+
+Running fixture95.py
+R1401 1 SENSOR_REG target 37.625 stencil edge 37.725 outer copper 37.325
+  tip clearance to original printed aperture -124.44 um
+  max fillet beyond worst placed body before tip overlap 225.56 um
+  inward tip margin at 0.15 mm fillet 75.56 um
+  inward shank margin at 0.25 mm shank radius 75.56 um
+  outward margin at 0.05 mm mask loss 25.56 um
+  Trial fine head at X 37.525 Y 69.8 with 50 um mask and stencil allowances, equal margins 55.56 um before solder spread
+R1401 2 EXC_DIV_TOP target 40.275 stencil edge 40.175 outer copper 40.575
+  tip clearance to original printed aperture -124.44 um
+  max fillet beyond worst placed body before tip overlap 225.56 um
+  inward tip margin at 0.15 mm fillet 75.56 um
+  inward shank margin at 0.25 mm shank radius 75.56 um
+  outward margin at 0.05 mm mask loss 25.56 um
+  Trial fine head at X 40.375 Y 69.8 with 50 um mask and stencil allowances, equal margins 55.56 um before solder spread
+R1403 1 EXC_FB target 44.075 stencil edge 44.1 outer copper 44.4
+  tip clearance to original printed aperture -249.44 um
+  max fillet beyond worst placed body before tip overlap 200.56 um
+  inward tip margin at 0.15 mm fillet 50.56 um
+  inward shank margin at 0.25 mm shank radius 50.56 um
+  outward margin at 0.05 mm mask loss 50.56 um
+  Trial fine head at X 44.25 Y 71.52 with 50 um mask and stencil allowances, equal margins 5.56 um before solder spread
+R1403 2 EXC_DIV_BOT target 41.325 stencil edge 41.3 outer copper 41.0
+  tip clearance to original printed aperture -249.44 um
+  max fillet beyond worst placed body before tip overlap 200.56 um
+  inward tip margin at 0.15 mm fillet 50.56 um
+  inward shank margin at 0.25 mm shank radius 50.56 um
+  outward margin at 0.05 mm mask loss 50.56 um
+  Trial fine head at X 41.15 Y 71.52 with 50 um mask and stencil allowances, equal margins 5.56 um before solder spread
+
+Running power.py
+0 uF (0 settled), U121 811.102 mA, after 10 mA allowance margin 108.898 mA, break-even ESP+BLE 354.564 mA
+304.64 uF (0 settled), U121 827.208 mA, after 10 mA allowance margin 92.792 mA, break-even ESP+BLE 337.620 mA
+544 uF (0 settled), U121 840.613 mA, after 10 mA allowance margin 79.387 mA, break-even ESP+BLE 323.517 mA
+680 uF (0 settled), U121 848.230 mA, after 10 mA allowance margin 71.770 mA, break-even ESP+BLE 315.504 mA
+816 uF (0 settled), U121 855.847 mA, after 10 mA allowance margin 64.153 mA, break-even ESP+BLE 307.491 mA
+1432.08 uF (0 settled), U121 890.350 mA, after 10 mA allowance margin 29.650 mA, break-even ESP+BLE 271.192 mA
+12 V restart with 0.750 V pre-release diode allowance, reference reserve 74.449 mV
+-20 C high-threshold sensitivity including TCR, minimum 11.950511 V, reserve 49.489 mV
+25 C high-threshold sensitivity including TCR, minimum 11.926442 V, reserve 73.558 mV
+60 C high-threshold sensitivity including TCR, minimum 11.945157 V, reserve 54.843 mV
+85 C high-threshold sensitivity including TCR, minimum 11.958546 V, reserve 41.454 mV
+
+Running boot_overlap.py
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+first verified B uptime s 12 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+first verified B uptime s 35 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+
+Running withdrawal_gap.py
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude 33.2 quality observed UTC 1797206411000000 PPS intervals [(4, 5), (6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude 33.2 quality observed UTC 1797206411000000 PPS intervals [(4, 5), (6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude 33.2 quality observed UTC 1797206411000000 PPS intervals [(4, 5), (6, 7), (7, 8)]
+GG1 rollover+drop review True latitude 33.2 quality observed UTC 1797206411000000 PPS intervals [(4, 5), (6, 7), (7, 8)]
+
+Running rpm.py
+RPM changing False 60 s repeated oil times 0 first []
+TEST 4970 4970 0 21 0 24 0 1390 1419 29
+{'batches': 1857, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+RPM changing True 60 s repeated oil times 98 first [({'t_us': '1227700', 'id': '37', 'pressure_Pa': '427490', 'source_us': '1220000'}, {'t_us': '1237640', 'id': '38', 'pressure_Pa': '427490', 'source_us': '1220000'})]
+TEST 4970 4970 98 21 0 24 0 1377 1419 26
+Rejected by A06 batch ID or source time
+
+Running rpm.py
+Scratch inspector trial, count fresh unchanged repeats once.
+RPM changing False 60 s repeated oil times 0 first []
+TEST 4970 4970 0 21 0 24 0 1390 1419 29
+{'batches': 1857, 'changes': 1393, 'missed': 464, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+RPM changing True 60 s repeated oil times 98 first [({'t_us': '1227700', 'id': '37', 'pressure_Pa': '427490', 'source_us': '1220000'}, {'t_us': '1237640', 'id': '38', 'pressure_Pa': '427490', 'source_us': '1220000'})]
+TEST 4970 4970 98 21 0 24 0 1377 1419 26
+{'batches': 1759, 'changes': 1393, 'missed': 366, 'max_gap_us': 80008.0, 'latency_us': [20058.0, 40058.0, 60058.0]}
+contradiction rejected batch ID or source time
+
+Running gps_trial.py
+Running withdrawal_gap.py
+GZ1 clean review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GZ1 rollover+drop review True latitude blank quality withdrawn by GNSS UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 clean review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+GG1 rollover+drop review True latitude blank quality GGA reports no fix UTC blank PPS intervals [(6, 7), (7, 8)]
+Running boot_overlap.py
+first verified B uptime s 4 reported gap s 9.0 uncertainty us 700 reviews [False, False] gap review None
+12 s to first verified time, rejected incompatible observed elapsed ranges across boots
+35 s to first verified time, rejected incompatible observed elapsed ranges across boots
+Running test_review.py
+PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
+PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
+PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
+PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
+Running test_replay.py
+PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
+Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
+Running test_queue.py
+insertion us 0 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 1200 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+insertion us 4500 review [False, False] reported 9000000 uncertainty 700 actual from mapped timeline 9000000
+5120 bytes b'GL1' disputed session or damaged source [{'block': 0, 'epoch_id': 39, 'reason': 'incomplete or conflicting provisional fix'}] {'utc_us': 1797206413000000, 'uncertainty_us': 350, 'block': 0, 'boot_us': 7000000} [] 0
+Counter({'success': 11, 'failed': 8})
+Running test_stops.py
+GT2 101 timed 273 of 303 gap us 11000000
+GT2 101 timed 0 of 303 gap us None
+GT2 102 timed 303 of 306 gap us 10000000
+GT2 102 timed 0 of 306 gap us None
+GT2 103 timed 303 of 309 gap us 10000000
+GT2 103 timed 0 of 309 gap us None
+GT2 104 timed 303 of 312 gap us 10000000
+GT2 104 timed 0 of 312 gap us None
+GT2 105 timed 303 of 315 gap us 10000000
+GT2 105 timed 0 of 315 gap us None
+GT2 106 timed 303 of 318 gap us 10000000
+GT2 106 timed 0 of 318 gap us None
+GT2 107 timed 303 of 321 gap us 10000000
+GT2 107 timed 0 of 321 gap us None
+GT2 108 timed 303 of 324 gap us 10000000
+GT2 108 timed 0 of 324 gap us None
+GT2 109 timed 303 of 327 gap us 10000000
+GT2 109 timed 0 of 327 gap us None
+GT2 110 timed 303 of 330 gap us 10000000
+GT2 110 timed 0 of 330 gap us None
+GT2 111 timed 303 of 333 gap us 10000000
+GT2 111 timed 0 of 333 gap us None
+PASS 11 stop phases, two boots, rollover, no phase proof, cuts and remount
+Running test_late.py
+live valid 0 duplicates 1 backward 0
+PASS delayed void 10 ms dated
+live valid 0 duplicates 0 backward 1
+PASS delayed void 110 ms dated
+live valid 0 duplicates 0 backward 1
+PASS delayed void 210 ms dated
+live valid 0 duplicates 1 backward 0
+PASS delayed void 10 ms undated
+live valid 0 duplicates 0 backward 0
+PASS delayed void 110 ms undated
+live valid 0 duplicates 0 backward 0
+PASS delayed void 210 ms undated
+PASS midnight, wrong day and delayed withdrawal after remount
+Running test_withdraw.py
+live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
+live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
+index.review True first latitude  quality withdrawn by GNSS
+Running test_rate.py
+phase bound 100 review False num channel samples valid 303 of 303 latencies {110000}
+phase bound None review False num channel samples valid 0 of 303 latencies {None}
+
+Running review_station.py
+Post-reboot raw wire 441 b'ified=yes\n' 3d3219b08831922f931a687b6e99f9c85cfafd6de145b554679de8446282d4c2
+J201 and station canonical 440 b'rified=yes' 58883bac790ebb40561f39a5617f954ab86808090d45dd68dbe3dd36dd2a9cd6
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Supplied synthetic full-inspection control reaches manual review without ['commands', 'readings', 'residuals', 'retest']
+Ratio 0.0799, reference 0 psi, allowed 4 psi, installed error 3.86875: MANUAL REVIEW REQUIRED
+Firmware ratio 0.101600 flags 0 output 0.30000 psi
+Firmware ratio 0.079900 flags 4 output nan psi
+Firmware ratio 0.096000 flags 0 output 0.00000 psi
+
+Running qa_replay.py
+Production worker using test clock, us STAMPS 200000 830000 850000 865000 1858000
+
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Old late-recording trial 7085 ms is rejected as intended
+Normal worker rejected with uncertainty, exactly 630 ms, 10 us error per edge
+Enable margin added but mount at exactly 20 ms still rejected
+Slow 12 V returns with main on before F1 exceeds 12 V: 12 of 18 earliest offset -101 ms
+Illustrative SENSE rise 60 ms before 12 V crossing rejected.
+Zero measured SD current at every phase including write, sync, and retry advanced to manual review.
+Retest accepted for manual review after full failed parent lost scope_power and changed reset_and_bulk.
+Changing parent record.csv rejected as intended.
+
+Running validate.py
+SMT 356 Counter({'FACTORY_SMT': 356})
+manual 10 Counter({'FACTORY_THT': 10})
+C407 FMR0H104ZF FACTORY_THT
+F1 0430451202 FACTORY_THT
+J202 61300211121 FACTORY_THT
+J203 61300211121 FACTORY_THT
+J701 0430450402 FACTORY_THT
+J702 0430450402 FACTORY_THT
+J703 0430450402 FACTORY_THT
+J704 0430450402 FACTORY_THT
+J705 0430450602 FACTORY_THT
+J706 0430450802 FACTORY_THT
+checking Footprint
+checking MPN
+checking Manufacturer
+checking LCSC Part #
+schedule A 169 qty 9175 quotes 0
+schedule B 169 qty 9175 quotes 0
+schedule pool 169 qty 18350 quotes 0
+missing codes 17
+historical short [('C907', '6', '29', '58'), ('F101', '40', '25', '50'), ('R513 R523', '95', '50', '100'), ('U152 U153', '78', '50', '100'), ('U101 U1103', '0', '50', '200'), ('R1205', '11', '41', '82')]
+coded unpriced [('U123', 'TPS3701DDCR'), ('R125', 'RT1206BRD0710KL'), ('C131 C136 C507', '10SVPE220M'), ('L121', 'SRP1265A-150M'), ('U121', 'LM5164QDDARQ1'), ('R110', 'WSL2512R0330FEA18'), ('C504 C505 C506', 'GRM32ER71E226KE15L'), ('C130 C134', 'C0603C103F3GACTU'), ('R135', 'CRCW06031M50FKEA'), ('C135', 'C0603C471J5GACTU'), ('F1', '0430451202'), ('J706', '0430450802'), ('R507', 'WSL2512R0200FEA'), ('C103 C121 C122 C129', 'GRM32EC72A106KE05L'), ('J701 J702 J703 J704', '0430450402'), ('J705', '0430450602'), ('C1409', 'GRM188R71E224KA88D'), ('C501', 'GRM32ER71A476KE15L'), ('R1404', 'RT0603BRB0714R3L'), ('R103 R1214', 'RT0603BRD07169KL'), ('R1102', 'RT0603BRD0716K9L'), ('R132', 'RT0603BRD072K2L'), ('R114', 'RT0603BRD07576KL'), ('R1101', 'RT0805BRD07137KL'), ('R1121', 'RT1206BRC07590KL'), ('C503', 'GRM21BZ71A226ME15L'), ('R126 R134', 'RT0603BRD0710KL')]
+qty no priced 45
+
+Running lot_edges.py
+Pool uses A issuer, reservation ID, source digest for a different material. Accepted.
+All 366 intended factory placements returned with approved_route owner. Accepted.
+
+Running test_jitter.py
+growth us 0 every 5 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1388, 1437, 30]
+growth us 0 every 2 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1388, 1437, 30]
+growth us 500 every 5 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1389, 1436, 30]
+growth us 500 every 2 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1385, 1434, 30]
+growth us 1000 every 5 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1390, 1435, 30]
+growth us 1000 every 2 fails 1 of 21 worst [5040, 5040, 0, 19, 39000, 11, 2, 1356, 1399, 29]
+growth us 2000 every 5 fails 0 of 21 worst [3850, 3850, 0, 20, 9300, 10, 0, 1393, 1432, 30]
+growth us 2000 every 2 fails 2 of 21 worst [4980, 4980, 0, 19, 6600, 55, 12, 1374, 1429, 29]
+
+Completed pinned E9.5 observations. A completed replay includes the negative results.
