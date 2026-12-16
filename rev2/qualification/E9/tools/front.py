@@ -24,7 +24,7 @@ def sweep():
         dt=590*hi
         db=(24.3+14.7+3.01)*lo
         gate={-1:13.1,0:11,1:7.2}[e]
-        for mode,retained,run in [('cold',0,False),('running dropout',0,True),('partial',5,False),('recovery',0,False)]:
+        for mode,retained,run in [('cold',0,False),('running dropout',0,True),('partial',5,False)]:
             v=fall if run else rise
             # KCL at UV. In operation VG = Vrect - IQ*RQ + boost.
             main=.80 if run else .01
@@ -63,10 +63,64 @@ with (home/'checks/46c/front.csv').open('w') as f:
     w=csv.DictWriter(f,list(rows[0]))
     w.writeheader()
     for r in rows:w.writerow({k:round(v,7) if type(v)==float else v for k,v in r.items()})
-for mode in ('cold','running dropout','partial','recovery'):
+for mode in ('cold','running dropout','partial'):
     r=next(r for r in rows if r['mode']==mode and r['temp_C']==25 and r['corner']==0 and not r['stress'])
     print(mode,*(round(r[k],4) for k in ('main_uv_V','display_uv_V','main_transition_F1_V','display_transition_F1_V')))
     if mode=='cold':
         assert abs(r['main_uv_V']-10.81979)<.0001 and abs(r['display_uv_V']-7.90)<.01
 assert not any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']<9)
 assert any(r['main_static'] for r in rows if r['mode']=='cold' and r['F1_V']==14)
+
+# Time-ordered return from a discharged gate. Use loaded dropout after
+# qualification and reset the timers independently on each loss. The 1 A
+# screen table deliberately stresses protection. This is a threshold model.
+def replay(cold,loaded,target,rise_ms,repeat):
+    main=screen=False
+    good=display_good=0
+    starts=losses=0
+    steps=[(14,650),(6,100)]
+    if repeat:steps.extend([(14,80),(7,120),(14,700),(6,100)])
+    steps.extend([(target,rise_ms),(target,1200)])
+    old=14
+    last_main=last_display=None
+    time=0
+    for j,(volts,span) in enumerate(steps):
+        for step in range(1,span+1):
+            time+=1
+            supply=old+(volts-old)*step/span
+            gate=loaded if main else cold
+            if supply<gate['main_transition_F1_V']:
+                losses+=int(main)
+                good=display_good=0
+                main=screen=False
+            elif not main:
+                good+=1
+                if good>=cold['gate_delay_ms']:
+                    main=True
+                    starts+=1
+                    last_main=time
+            if main and supply>=loaded['display_transition_F1_V']:
+                display_good+=1
+                if not screen and display_good>=500:
+                    screen=True
+                    last_display=time
+            else:display_good=0;screen=False
+        old=volts
+    return dict(corner=cold['corner'],temp_C=cold['temp_C'],fixed_diode=cold['stress'],
+        return_V=target,rise_ms=rise_ms,repeated=repeat,starts=starts,dropouts=losses,
+        main_on=main,display_qualified=screen,main_ms_from_ramp_end=last_main-time+1200 if main else '',
+        display_ms_from_ramp_end=last_display-time+1200 if screen else '')
+cases=[]
+for c,r in zip([x for x in rows if x['mode']=='cold' and x['F1_V']==12],
+               [x for x in rows if x['mode']=='running dropout' and x['F1_V']==12],strict=True):
+    for v,ms,repeat in product([10,12,14],[1,100,1000],[False,True]):
+        cases.append(replay(c,r,v,ms,repeat))
+assert len(cases)==324
+for v,miss in [(12,3),(14,0)]:
+    at=[x for x in cases if x['return_V']==v]
+    assert sum(not x['main_on'] for x in at)==6*miss
+    print('F1 return',v,'V, main holds',6*miss,'of',len(at))
+with (home/'checks/882/recovery.csv').open('w') as f:
+    w=csv.DictWriter(f,list(cases[0]))
+    w.writeheader()
+    w.writerows(cases)

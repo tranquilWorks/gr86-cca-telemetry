@@ -11,7 +11,15 @@ enum class EpochResult : uint8_t { Missing, First, Advanced, Duplicate, Backward
 class SolutionEpoch {
  public:
   EpochResult observe(const RmcData& rmc, uint64_t arrivalUs, bool ggaNoFix = false) {
-    if (!rmc.has_time || !rmc.has_date) return EpochResult::Missing;
+    if (!rmc.has_time) return EpochResult::Missing;
+    if (!rmc.has_date) {
+      // A second talker can withdraw the current solution without a date.
+      // Never advance the clock, infer a day or renew the receipt timestamp.
+      const uint32_t tod = ((rmc.hour * 60 + rmc.minute) * 60 + rmc.second) * 1000 + rmc.millis;
+      if (!rmc.valid && fresh(arrivalUs) && lastEpoch_ % 86400000u == tod)
+        return EpochResult::Duplicate;
+      return EpochResult::Missing;
+    }
     const uint32_t years = static_cast<uint32_t>(rmc.year - 2000);
     const uint16_t precedingMonthDays[] = {0,31,59,90,120,151,181,212,243,273,304,334};
     const uint32_t days = 365u * years + (years + 3u) / 4u +

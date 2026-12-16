@@ -162,7 +162,7 @@ def test_discontinuities(root):
     print('PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split')
 
 def test_disposition(root):
-    for variant in ('withdraw','confirm','lost','torn','bad_date','void','wrong_id','duplicate'):
+    for variant in ('withdraw','confirm','lost','omitted','torn','bad_date','void','wrong_id','duplicate'):
         src=root/variant
         src.mkdir()
         w=Writer(src,1)
@@ -176,6 +176,7 @@ def test_disposition(root):
             if i==1:
                 w.start(1)
                 if variant=='lost':w.seq+=1;continue
+                if variant=='omitted':continue
                 if variant=='void':continue
             for _ in range(2 if i==1 and variant=='duplicate' else 1):
                 w.add('GZ1',t+110000,int(variant!='withdraw' or i>1),

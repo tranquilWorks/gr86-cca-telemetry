@@ -92,7 +92,7 @@ void loop(){
  previous=t;
  while(Serial1.available()){
    auto byte=Serial1.read();wired::FrameView msg{};
-   if(decoder.feed(byte,msg) && !skip && dash.frame(msg,millis(),response,late)){
+   if(decoder.feed(byte,msg) && !skip && dash.frame(msg,millis(),response,micros()-t+late)){
      delayMicroseconds(240);
      if(Serial1.available()==0 && micros()-t+response.length*40+400<rev1_get_u32(msg.payload+8)){
        Serial1.write(response.bytes,response.length);Serial1.flush();

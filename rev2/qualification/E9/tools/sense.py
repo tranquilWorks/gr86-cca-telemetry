@@ -4,6 +4,7 @@ from pathlib import Path
 home=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(home.parent))
 import rails
+from bulk import caps,branch
 geo=json.load(open(sys.argv[1]))
 out=home/'checks/46c'
 # The shared solver inherits its pad library from E6. Check all +3V3
@@ -35,7 +36,7 @@ with (out/'sense.csv').open('w') as f:
     w.writerow('stack phase distribution total_A path_mOhm common_mV shared_mV ripple_mV return_mV sense_floor_V falling_mV rising_mV minimum_required_source_mV feedback_floor_mV feedback_fall_margin_mV feedback_rise_margin_mV'.split())
     for stack,kwargs in [('E9',{}),('7628B',dict(inner_scale=30/35,z=[0,.253,.433,1.087,1.267,1.520]))]:
         for phase,amps,ripple,ret in [('review',loads,30,0),('write',dict(loads,**{'U153.1':.005}),30,5),
-            ('pre-release',dict(loads,**{'U201.2':.02,'U801.1':0,'U153.1':.054,'U1102.8':.005}),30,5),
+            *[(f'pre-release-{cap}uF',dict(loads,**{'U201.2':.02,'U801.1':0,'U153.1':branch(cap)/1000,'U1102.8':.005}),30,5) for cap in caps],
             ('pre-release-clean',dict(loads,**{'U201.2':.02,'U801.1':0,'U153.1':.005,'U1102.8':.005}),2,1)]:
             total=sum(amps.values())
             rails.LOADS={'3V3_SOURCE':('L151.2',{'R153.1':total}),'+3V3':('R153.2',amps)}

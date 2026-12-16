@@ -32,7 +32,11 @@ settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6772 3.0315 therm
 write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6736 3.0286 thermal
 charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6689 3.0229 thermal
 charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6654 3.0229 thermal main_fuse
-Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 1, 'F1_A': 1.7540004488140533, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
 recording 0.6769 0.6849 116.1732 0.5489 0.8689 8.2241 4.73 3.0642 screen only
 start_write 0.9184 0.9264 134.3085 0.7551 1.7551 8.3643 4.6732 3.0147 thermal
 all_peaks 1.2053 1.2133 163.8433 1.023 2.023 8.4581 4.6085 2.9607 current thermal main_fuse endpoints
@@ -41,13 +45,17 @@ settled_active20 0.9229 0.9309 134.7062 0.7591 1.7591 8.3657 4.6746 3.018 therma
 write_active20 0.9384 0.9464 136.0801 0.773 1.773 8.3705 4.6709 3.0147 thermal
 charge_overlap 0.9478 0.9558 136.9305 0.7814 1.7814 8.3735 4.6662 3.0085 thermal
 charge_active31 0.9788 0.9868 139.7911 0.8094 1.8094 8.3833 4.6626 3.0085 thermal main_fuse
-Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 1, 'F1_A': 1.7540004488140533, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
+Stacked bulk maximum mA 88.37144087806925 delayed ramp + dwell ms 528.16825
+charging 0.8333174322660556
+renewed charging 1.0044163333649565
+display stress 0.925167656046792
+Conditional write at 8V {'phase': 'write and reconnect', 'window': 'continuous worst allocation', 'rail_V': 3.46, 'local_V': 8, 'esp_mA': 360, 'sd_mA': 180, 'bulk_mA': 5, 'antenna_mA': 0, 'eta': 0.8, 'theta': 43.4, 'U121_A': 0.925167656046792, 'main_A': 0.7540004488140533, 'display_A': 0.9, 'F1_A': 1.6540004488140534, 'Tj_C': 109.2003468388424, 'within_conditional_limits': True}
 cca_telemetry.ino.bin: OK
 cca_telemetry.ino.partitions.bin: OK
 dash.ino.bin: OK
 dash.ino.partitions.bin: OK
 partitions.csv: OK
-38f0dff04a83336b0f2e2e187377a42e4220dece267a43b09cdb75c14ed82969
+782342751c81f02d3d3796ee9605e856e2b4bdb9cea6ac2f45d02d8f544b3cfe
 28 firmware GPIO bindings match the SD-B board contract
 test_c11_layout_endianness_and_independent_crc (__main__.CHeaderTests.test_c11_layout_endianness_and_independent_crc) ... ok
 test_all_commands_roundtrip (__main__.CommandTests.test_all_commands_roundtrip) ... ok
@@ -81,12 +89,12 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.031s
+Ran 30 tests in 0.029s
 
 OK
 .............................................
 ----------------------------------------------------------------------
-Ran 45 tests in 7.974s
+Ran 45 tests in 7.999s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -97,6 +105,10 @@ Gen2 ASC profile, published frame examples and OEM sample age checks passed
 PASS 1715 sample batches in 60 s with 3000 us service ticks and no backlog after stall
 PASS 1715 sample batches in 60 s with 5050 us service ticks and no backlog after stall
 PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+PASS pressure stale at 252620 us including transport and service
+phase=50000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=125000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=200000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
 PASS Monitor negotiation to dash decoder, expiry, partial, disconnect, loss and same-boot reconnect
 DC planning sweep 170 baselines, lowest/highest and min raw span 4.952371495113025 5.092780318864533 0.10165609158911906
 room internal staged alternatives meeting both 60 of 60
@@ -118,7 +130,7 @@ PASS rejected residual residual guard
 PASS rejected ratio reboot drift
 PASS rejected unconfirmed connection confirmation or unsafe output
 PASS rejected wrong identity
-PASS rejected stuck relay feedback
+PASS rejected stuck shutdown failed
 PASS rejected noop unchanged boot
 PASS rejected replay boot proof
 PASS adaptive trim 4.92 ('bottom', 118000) ('bottom', 25000)
@@ -127,8 +139,10 @@ PASS J201 allowlist, framing and refusal
 PASS guarded shutdown and substituted bounds, stale revision, identity and point failures
 PASS independent metered reference framing and rejection of legacy mixed response
 PASS intermediate reset and lost acknowledgment quarantined
+PASS both meter spreads and open contacts before and after power
 PASS 170 firmware command sweeps through interlock, save, CRC reload and reboot retest, 10880 endpoint pairs, runtime guard unchanged
 PASS injected low-range residual 0.006365595143128289 guarded by 0.009067
+PASS open SIG repeat rejected 0.003433 saved 0.00273
 PASS GR1 boot/chain, midnight, rollover, 8 ambiguous time cases, intervening ADC, gaps, torn tail, missing segment, plots, comparisons, withheld fixes, USB CRC and partial preservation
 Withheld points 48 worst straight-line smoother error (m) 0.049153749965320535
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
@@ -149,23 +163,28 @@ ITP and ATP template contains 16 pending rows
 47 ohm, peak V and 5% settling ns 3.3000045 22.7175
 No evidence means BLOCKED
 PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
-PASS empty and synthetic evidence blocked and all 55 limit breaches rejected
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
+PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
+PASS signed-source document binding on 507 synthetic rows and eight rejection controls
 PASS three segment reopen and identity faults, ADC skew and wrap, bounded trip coverage and invalid joins
 PASS 110 ms receipt offset removed for position and speed, fractional solution, GGA retractions, inconsistent fragments, disputed joins and unverified phase
 PASS reference 7 s ±700 us, jumps, reversal, torn tails, same-boot overlap, drift and monotone split
 PASS GT2 rollover withdrawal, confirmed, lost and torn correction, wrong epoch/date, void, duplicate and fresh recovery
-cca_telemetry program 873147 image 873296 slot 3342336 SHA256 0e6137bd2ad94e187968ad62ce4178f94f55b19dfb9765b0bd5904b7699de03c
-Logger source 38f0dff04a83336b at 199664
-dash program 340071 image 340224 slot 3342336 SHA256 acb408bb2f63f0dc67244337c133c0fece8c2a812a1e9e5f7c4b9ce55157ce5c
+cca_telemetry program 873359 image 873504 slot 3342336 SHA256 87b990197f708e8882514319d9b231d203ad08d9df2e552f9ff556e96fadea22
+Logger source 782342751c81f02d at 199668
+dash program 340147 image 340288 slot 3342336 SHA256 46dacbc18bf88b6439b624df82f6eb337f9c3f6a9e44e9a1a0c36446017d8c2d
 cold 10.8198 7.8982 11.3697 8.4482
 running dropout 8.687 7.5221 9.7507 8.6221
 partial 10.4073 7.8982 10.9572 8.4482
-recovery 10.8198 7.8982 11.3697 8.4482
+F1 return 12 V, main holds 18 of 108
+F1 return 14 V, main holds 0 of 108
 period 50: AT TARGET  1000-1000 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 59000 us
 40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1200-1200, 20.000-20.000 Hz
 period 50: AT TARGET  950-1050 us service, 1200 batches in 60 s, 20.0000 Hz, max gap 71148 us
@@ -191,9 +210,34 @@ period 35: AT TARGET  5050-5050 us service, 1707 batches in 60 s, 28.4500 Hz, ma
 period 35: AT TARGET  1000-5050 us service, 1713 batches in 60 s, 28.5500 Hz, max gap 64778 us
 40 ms ideal renderer, distinct pressure updates in 60 s across 400 phase choices: 1410-1438, 23.500-23.967 Hz
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
+live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 index.review True first latitude  quality withdrawn by GNSS
 phase bound 100 review False num channel samples valid 303 of 303 latencies {110000}
 phase bound None review False num channel samples valid 0 of 303 latencies {None}
+GT2 101 timed 273 of 303 gap us 11000000
+GT2 101 timed 0 of 303 gap us None
+GT2 102 timed 303 of 306 gap us 10000000
+GT2 102 timed 0 of 306 gap us None
+GT2 103 timed 303 of 309 gap us 10000000
+GT2 103 timed 0 of 309 gap us None
+GT2 104 timed 303 of 312 gap us 10000000
+GT2 104 timed 0 of 312 gap us None
+GT2 105 timed 303 of 315 gap us 10000000
+GT2 105 timed 0 of 315 gap us None
+GT2 106 timed 303 of 318 gap us 10000000
+GT2 106 timed 0 of 318 gap us None
+GT2 107 timed 303 of 321 gap us 10000000
+GT2 107 timed 0 of 321 gap us None
+GT2 108 timed 303 of 324 gap us 10000000
+GT2 108 timed 0 of 324 gap us None
+GT2 109 timed 303 of 327 gap us 10000000
+GT2 109 timed 0 of 327 gap us None
+GT2 110 timed 303 of 330 gap us 10000000
+GT2 110 timed 0 of 330 gap us None
+GT2 111 timed 303 of 333 gap us 10000000
+GT2 111 timed 0 of 333 gap us None
+PASS 11 stop phases, two boots, rollover, no phase proof, cuts and remount
 PASS both stencil faces, all 356 SMT references once, manual and owner absent
 PASS current traveler image pins and separate simulated station report
-PASS all 25 path destinations, 768 local power rows, 108 bulk, 100 USB and 16 sense screens
+PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 32 sense screens
+PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens

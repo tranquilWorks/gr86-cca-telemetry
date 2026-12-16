@@ -1,0 +1,23 @@
+B3-E9.4   2026-12-15 Arizona   engineering hold
+Review commit     8820b5a1eb2e2a24479171555ce33d745033192d
+Reviewed E9.3     9a9f76da6fc36ab5e6d534f4558243b014995f5f
+
+PASS Independent replay against E9.3 including stderr identical to review results.txt.
+PASS KiCad 9.0.9 regeneration, complete native comparison and scoped ERC exclusion.
+PASS KiCad 9.0.9 and 10.0.6 active DRC, connectivity and parity.
+PASS Fresh 9.0.9 CAM against issued ZIP and D-356, see cam.txt.
+PASS Two separate logger and two display builds. Arduino CLI 1.3.1,
+     ESP32 3.3.6, NimBLE 2.3.6. TinyUSB initialization warnings retained
+     in compiler output during build. Both pairs of apps and partitions
+     compared byte for byte. Source and slots verified in images.txt.
+PASS Full tools/test.sh and bench/verify.py with assertions enabled.
+     See ../host-tests.txt and ../../bench/results.txt.
+PASS 180 C206 cases, 32 SENSE rows, 132 load phases, 270 static input
+     cases and 324 return profiles computed. Negative outcomes retained.
+PASS RFQ drafts refreshed, actual document-byte comparison tested with
+     synthetic sources. Historical partial costing repeated. No live quotes.
+HOLD Supplier stack, C532, mask, paste, exact sourcing and complete cost.
+HOLD Toleranced fit, tool access, pressure plan and qualified load measurements.
+HOLD Verify crank recovery, actual card, radio, thermal and coincident peaks.
+HOLD Independent authorization before prototype. Serialized ITP and ATP
+     and signed acceptance before any production lot. No hardware tested.

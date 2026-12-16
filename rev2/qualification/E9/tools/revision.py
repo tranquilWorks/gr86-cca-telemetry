@@ -32,6 +32,24 @@ for path in ['checks/concurrent.csv','checks/routing/catalog-concurrent.csv']:
     data=rows(path)
     assert len(data)==384 and 'required_feed_V' not in data[0]
 assert len(rows('checks/46c/coupons.csv'))==100
-assert len(rows('checks/46c/sense.csv'))==16
-assert len(rows('checks/bulk-timing.csv'))==108
-print('PASS all 25 path destinations, 768 local power rows, 108 bulk, 100 USB and 16 sense screens')
+assert len(rows('checks/46c/sense.csv'))==32
+assert len(rows('checks/bulk-timing.csv'))==180
+print('PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 32 sense screens')
+
+timing=rows('checks/bulk-timing.csv')
+phases=rows('checks/46c/phases.csv')
+sense=rows('checks/46c/sense.csv')
+assert len(phases)==132
+assert all(r['within_conditional_limits']=='False' for r in phases
+           if r['phase'] in ('renewed charging','display stress'))
+from bulk import caps,branch
+assert {float(r['cap_uF']) for r in timing}==set(caps)
+for cap in caps:
+    chosen=[r for r in sense if r['phase']==f'pre-release-{cap}uF']
+    assert len(chosen)==4 and all(abs(float(r['total_A'])-.190-branch(cap)/1000)<1e-8 and
+                                 float(r['feedback_rise_margin_mV'])>0 for r in chosen)
+assert len(rows('checks/882/recovery.csv'))==324
+access=rows('checks/882/contacts.csv')
+assert len(access)==64 and all(r['disposition']=='reject screen' for r in access if r['surface']=='top')
+assert len([r for r in access if r['disposition']=='trial only' and r['profile']=='fine'])==16
+print('PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens')

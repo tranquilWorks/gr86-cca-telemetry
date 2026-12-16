@@ -21,6 +21,7 @@ class Clock:
         self.sentences=defaultdict(list)
         self.retractions=defaultdict(list)
         self.disputed={}
+        self.pending={}
         self.by_epoch={}
         self.utc_starts=[]
         self.intervals=[]
@@ -65,13 +66,19 @@ class Clock:
             if not f or not f.get('provisional') or not f['fix_valid']:
                 if z:self.disputed[epoch]='orphan disposition'
                 continue
+            complete={'rmc_position','rmc_velocity'}<={x['kind'] for x in self.sentences[epoch]}
+            if (not z and complete and epoch not in self.disputed and f is self.fixes[-1]
+                and epoch==next(reversed(self.sentences))):
+                self.pending[epoch]='unconfirmed final solution'
+                continue
             if (len(z)!=1 or self.utc(f)!=self.utc(z[0]) or z[0]['mono_us']<f['mono_us']
-                or not {'rmc_position','rmc_velocity'}<={x['kind'] for x in self.sentences[epoch]}):
+                or not complete):
                 self.disputed[epoch]='incomplete or conflicting provisional fix'
             elif not z[0]['confirmed']:
                 self.disputed[epoch]='withdrawn by GNSS'
         observations=defaultdict(list)
         for f in self.fixes:
+            if f['epoch_id'] in self.pending:continue
             if f['epoch_id'] in self.disputed:
                 f=dict(f,fix_valid=False)
             if f['utc_ms_of_day']%1000==0 or not f['fix_valid']:
@@ -128,7 +135,7 @@ class Clock:
 
     def solution(self,r):
         epoch=r['epoch_id']
-        reason=self.disputed.get(epoch)
+        reason=self.disputed.get(epoch) or self.pending.get(epoch)
         f=self.by_epoch.get(epoch)
         unknown=dict(boot_us=None,utc_us=None,uncertainty_us=None)
         if reason or not f or not r['fix_valid']:
@@ -171,7 +178,7 @@ def sha(path):
 
 def decode(parts,root,phase,alignment,windows):
     state=gr.FamilyState(filename_family=parts[0][0].stem.upper() if parts.get(0) else None)
-    report=dict(decoder='E9.3',segments=[],gaps=[],end='unknown, no clean-stop marker',
+    report=dict(decoder='E9.4',segments=[],gaps=[],end='unknown, no clean-stop marker',
                 alignment=alignment,clock_bound_us=phase)
     clocks=defaultdict(lambda:Clock(phase))
     block=0
@@ -223,6 +230,9 @@ def decode(parts,root,phase,alignment,windows):
         if c.conflicts:
             report['review']='clock discontinuity'
             report.setdefault('clock_conflicts',[]).extend(dict(block=number,identity=report.get('identity'),**x) for x in c.conflicts)
+        if c.pending:
+            report.setdefault('unconfirmed_tail',[]).extend(dict(block=number,epoch_id=e,reason=v)
+                                                            for e,v in c.pending.items())
         if c.disputed:
             report.setdefault('fix_conflicts',[]).extend(dict(block=number,epoch_id=e,reason=v)
                                                          for e,v in c.disputed.items())
@@ -251,7 +261,7 @@ def decode(parts,root,phase,alignment,windows):
             r.update(utc_us=utc,uncertainty_us=error,time_quality=q,boot_us=r['mono_us'])
             if r['kind'].startswith('rmc_'):
                 stamp=clock.solution(r)
-                if r['epoch_id'] in clock.disputed:
+                if r['epoch_id'] in clock.disputed or r['epoch_id'] in clock.pending:
                     r['fix_valid']=False
                     for key in ('latitude_deg','longitude_deg','speed_m_s','course_deg'):
                         if key in r:r[key]=None

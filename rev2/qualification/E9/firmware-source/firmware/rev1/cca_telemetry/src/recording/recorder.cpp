@@ -492,6 +492,16 @@ bool enqueueGroup(Record* records, unsigned count, uint32_t current) {
 }
 }
 
+uint32_t captureFix(Record (&group)[3]) {
+  const uint32_t current = session.load();
+  return enqueueGroup(group, 3, current) ? current : 0;
+}
+
+void captureDisposition(Record decision, uint32_t mount) {
+  // Keep the snapshot token through enqueue even if the worker remounts.
+  if (mount && session.load() == mount) enqueueGroup(&decision, 1, mount);
+}
+
 void captureCan2Group(Record* records, unsigned count) {
   if (count && count <= 7) enqueueGroup(records, count, session.load());
 }

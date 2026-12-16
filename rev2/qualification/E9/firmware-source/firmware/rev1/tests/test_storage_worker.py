@@ -309,7 +309,18 @@ int main(int argc,char** argv){
  twai_message_t offlineCan{};capture(offlineCan);assert(offline==1);
  if(scenario=="capacity" || scenario=="psram"){
    assert(queueDepth==(scenario=="psram"?16384u:256u));
+   Record fix[3]{};
+   assert(!captureFix(fix));
+   session.store(6);
+   assert(captureFix(fix)==6 && fifo.size()==3);
    session.store(7);
+   captureDisposition(fix[0],6);
+   captureDisposition(fix[0],0);
+   assert(fifo.size()==3);
+   assert(captureFix(fix)==7);
+   captureDisposition(fix[0],7);
+   assert(fifo.size()==7 && fifo.back().session==7);
+   fifo.clear();
    Record group[7]{};for(unsigned i=0;i<capacity-6;++i)capture(event('P',0,1));
    captureCan2Group(group,7);
    assert(overflow==7&&fifo.size()==capacity-6);

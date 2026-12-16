@@ -1,0 +1,19 @@
+review,local_result,change,evidence_relative_to_E9,remaining_external_work
+T1,PASS,Two boots and 11 stop phases yield bounded or unknown gaps,desktop/test_stops.py,Physical cuts and PPS phase
+T2,PASS,Pending key confined to mount and same-time void withdrawn,desktop/test_withdraw.py,Receiver traces
+D1,PASS,720 of 720 snapshots in the three steady sweeps,checks/host-tests.txt,Phone and rollover capture
+D2,PASS,Transmission plus service age invalidates stale RPM and pressure,display/age.cpp,BOX camera under load
+C1/C2,PASS,"Two meter spreads, contacts and open SIG residual enforced",station/corners.py,Commission fixture and actual reboot
+Q1/Q2,PASS,"Reset edges, worker, contact, enable, write, dwell and recharging checked",bench/first-article/test.py,Common clock capture
+A06,PASS,"Frame sequence, glyph, unique time, rate, latency and gap enforced",bench/first-article/inspect_run.py,Synchronized video and bus
+A07,PASS,Electronics and installed pressure independently evaluated,bench/first-article/CAPTURES.md,Approved target and physical grid
+S3,PASS,"Record, population, boot and prior digest bound",bench/first-article/traveler.py,Independent signed disposition
+H1/H3,PASS,Preserved U153.7 and compared controlled CAM,checks/882/cam.txt,Independent issue approval
+H2,HOLD,Separated trace-to-land and other process exceptions,bench/procurement/RFQ.md,"Written DFM, field solution and two measured coupons"
+P1,CONDITIONAL,"0.90 A trial screen limit, 1 A stress, reject overlap",checks/46c/phases.csv,Enforce 930 mA trial ceiling with uncertainty
+P2,CONDITIONAL,Time-ordered dropout and restart with 12 V failures retained,checks/882/recovery.csv,Actual recovery waveform and recording gap
+P3,CONDITIONAL,"Full C206 range at 3.46 V, 105 C case ceiling",checks/bulk-timing.csv,Scope leakage and ramp. Reconcile legacy CAD annotation
+P4,CONDITIONAL,Both stacks and all five capacitances,checks/46c/sense.csv,"Local return, VDD, SENSE, MR and reset waveforms"
+S1,HOLD,Three schedules and signed document digests checked,checks/882/cost.txt,"Allocation, life cycle, full price and funding"
+S2,HOLD,"Fitted termination, fillet, sweep and compression screen",checks/882/contacts.csv,"Verify tolerances, force, rear fit, connectors and tools"
+V1/V2,READY FOR REVIEW,"Reproducible builds, regression log and release decisions",checks/882/run.txt,Human review

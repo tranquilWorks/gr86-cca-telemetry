@@ -18,6 +18,8 @@ bool wireStatus(uint8_t& logging, uint8_t& sd, uint32_t& dropped, uint32_t& free
 // Return the dequeue timestamp used by both GR1 and live vehicle channels.
 uint64_t capture(const twai_message_t& frame);
 void capture(Record sample);
+uint32_t captureFix(Record (&group)[3]);
+void captureDisposition(Record decision, uint32_t mount);
 void captureCan1Diagnostics(uint64_t observedUs, uint64_t missed, uint64_t overrun,
                             uint64_t restartDiscarded, uint32_t statusReadFailures);
 void captureOil(Record sample, const oil::Calibration& calibration, uint32_t revision, const OilInputs* inputs=nullptr, float alpha=0);

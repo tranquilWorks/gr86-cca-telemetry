@@ -55,9 +55,13 @@ struct Dash {
     if(!known || now-lastHello>1800)return false;
     if(m.type==REV1_SAMPLE_BATCH && !m.flags && m.length>=4 && !rev1_get_u16(b+2) &&
        m.length==4u+12u*rev1_get_u16(b)){
+      // COBS upper bound including delimiter, 8N1 at 250 kbaud.
+      const uint32_t raw=REV1_HEADER_SIZE+m.length+REV1_CRC_SIZE;
+      const uint64_t transit=uint64_t(elapsedUs)+40u*(raw+raw/254+2);
       for(unsigned i=4;i<m.length;i+=12){
         auto id=rev1_get_u16(b+i);if(id>32 || !id)continue;
-        data[id]={rev1_get_i32(b+i+4),now,rev1_get_u32(b+i+8),b[i+2]};
+        const uint64_t age=transit+rev1_get_u32(b+i+8);
+        data[id]={rev1_get_i32(b+i+4),now,age>=REV1_AGE_UNKNOWN?REV1_AGE_UNKNOWN:uint32_t(age),b[i+2]};
       }
     }
     if(m.type==0x30 && !m.flags && m.length==32 && b[0]==1){

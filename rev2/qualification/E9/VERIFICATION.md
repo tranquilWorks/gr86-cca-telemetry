@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[46c response and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.4 response to 8820b5a and current decision](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -88,7 +88,7 @@ bash tools/cam_replay.sh "$scratch/audit" "$w" "$scratch/outer"
 
 Run the last two commands separately. Inspect the reports and the hold message. A missing input, unexpected violation count or failed assertion needs investigation. The comparison uses the same absolute IPC test coordinates for the two plot generators. Compare geometry and counts across runs because Gerber headers carry timestamps. The [unclassified polygon records](checks/routing/original-10.json) use Gerber coordinates, with Y inverted from KiCad. The board manifest covers E9. The shared copper6.py and rails.py are tracked in the parent directory by Git.
 
-## E9.3 reproduction
+## E9.3 baseline and shared reproduction steps
 
 Use the order above in an isolated checkout. Preserve checks/native.xml from 4add210 as BEFORE_XML. The trial must use the new PCB and project hashes. A clean helper run requires an unmodified copy of the independent review under rev2/reviews/B3-E9/4add210. Run after the native, CAM, models and power steps, with the same shell variables.
 
@@ -111,3 +111,25 @@ sha256sum -c SHA256SUMS
 ```
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
+
+## E9.4 replay
+
+The [independent reproducer](../../reviews/B3-E9/9a9f76d/replay.py) expects the exact 9a9f76d tree. Run it against that checkout only. Keep its negative results. The [E9.4 log](checks/host-tests.txt) uses the successor harnesses. Run with Python assertions enabled.
+
+1. Follow [the pinned build recipes](SOFTWARE.md) twice in distinct output directories. Compare each application and partition binary. Verify the source digest, image checksums and slots with tools/images.py.
+2. Use the original controlled artwork. For a fresh comparison run the following after tools/native.sh, with the environment above.
+
+```sh
+w=$(mktemp -d)
+sh tools/cam.sh "$w"
+"$CAM" tools/cam_review.py "$w" "$w/geometry.json" "$w/report.json"
+python3 tools/compare_cam.py "$w" "$w/report.json"
+"$CAM" tools/sense.py "$w/geometry.json"
+"$PY" tools/fit46.py
+python3 bench/procurement/lots.py
+python3 bench/first-article/test.py --template
+bash tools/test.sh
+sha256sum -c SHA256SUMS
+```
+
+Only creation timestamps may differ in these Gerber and drill comparisons. Preserve both export controls and the supplier hold. The station simulation artifact contains fresh challenges when regenerated. Keep it separate from hardware records. The [verification summary](checks/882/run.txt) distinguishes the reruns from archived results.

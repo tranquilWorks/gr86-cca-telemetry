@@ -36,17 +36,19 @@ assert pins['C206']['1']==pins['R158']['2']==pins['R168']['1']=='3V3_BULK_DAMPED
 assert pins['U153']['6']==pins['C166']['1']=='3V3_BULK_CT'
 assert pins['U202']['4']==pins['R204']['2']=='SUP_RESET_DELAY'
 assert pins['U401']['11']==pins['L406']['1'] and pins['L406']['2']==pins['J401']['1']
+from bulk import caps,branch,rail
 bulk=[]
-for ct,cap,scale,enable in itertools.product((64600,68000,71400),(544,680,816),(.75,1,1.25),(0,100,200,400)):
+for ct,cap,scale,enable in itertools.product((64600,68000,71400),caps,(.75,1,1.25),(0,100,200,400)):
     slope=(.35*ct+20)*scale
-    finish=enable+3.4*slope/1000
+    finish=enable+rail*slope/1000
     bulk.append(dict(ct_pF=ct,cap_uF=cap,slope_scale=scale,enable_offset_ms=enable,
-                     charge_mA=1000*cap/slope,bleed_mA=3.4/.99,finish_ms=finish,
-                     overlaps_earliest_reset=finish>180,overlaps_earliest_sd=finish>360))
+                     charge_mA=1000*cap/slope,bleed_mA=rail/.99,rail_V=rail,leak_mA=.5,finish_ms=finish,
+                     overlaps_earliest_reset=finish>180,misses_worker_guard=finish+20>=600,overlaps_legacy_sd=finish>360))
 save('bulk-timing.csv',bulk)
 # Keep the original 20 mA allocation for comparison. Explicitly replace
 # it in the physically separated and overlapping scenarios, without adding it twice.
-peak_bulk=max(x['charge_mA']+x['bleed_mA'] for x in bulk)
+# Keep the published 3.4 V / 816 uF historical comparison unchanged.
+peak_bulk=max(x['charge_mA']+3.4/.99 for x in bulk if x['cap_uF']<=816)
 for case,bulk_ma,ant in [('settled',3.44,0),('settled_active20',3.44,20),('write_active20',20,20),
                          ('charge_overlap',peak_bulk,0),('charge_active31',peak_bulk,31)]:
     loads.append((case,*loads[1][1:8],bulk_ma,45,ant,10,10,1.0))
@@ -103,7 +105,7 @@ assert abs(corner['write_active20']['total_A']-corner['start_write']['total_A']-
 assert corner['settled']['total_A']<.93<corner['settled_active20']['total_A']
 assert corner['charge_overlap']['total_A']>.93 and not corner['charge_overlap']['historical_local_screen']
 assert all(not x['overlaps_earliest_reset'] for x in bulk if x['enable_offset_ms']==0)
-assert any(x['overlaps_earliest_sd'] for x in bulk)
+assert any(x['overlaps_legacy_sd'] for x in bulk)
 assert all(not x['historical_local_screen'] for x in budget if x['case'] not in ('recording','settled'))
 assert sum(x['historical_local_screen'] for x in budget)==18
 assert not any(x['historical_local_screen'] for x in budget if x['ambient_C']>=85 or x['case']=='all_peaks')
@@ -114,34 +116,39 @@ for k,v in [('recording',684.87),('settled',910.94),('charge_overlap',955.84),('
 assert corner['all_peaks']['total_A']-.02>1 and max(x['finish_ms'] for x in bulk)+20<600
 assert 3.44-3.4/.99<.006
 # Include 30 mV positive ripple on top of the upper feedback bound in sense.py.
-rail=3.46
 peak_bulk=max(x['charge_mA']+rail/.99 for x in bulk)
-assert max(x['enable_offset_ms']+(x['finish_ms']-x['enable_offset_ms'])*rail/3.4 for x in bulk)+20<600
+assert abs(peak_bulk+.5-branch(max(caps)))<1e-9
+assert len(bulk)==180 and not any(x['misses_worker_guard'] for x in bulk)
+print('Stacked bulk maximum mA',branch(max(caps)),'delayed ramp + dwell ms',max(x['finish_ms'] for x in bulk)+20)
 phases=[]
-for name,window,cpu,sd,branch,display,antenna in [
+for name,window,cpu,sd,bulk_ma,display,antenna in [
     ('charging','until settled, SD isolated',360,0,peak_bulk+.5,0,0),
-    ('BLE initial','first 600 ms of worker guard',360,0,5,1,0),
-    ('mount','after guard and 30 ms detect',360,180,5,1,0),
-    ('recording','sustained',240,100,5,1,0),
-    ('write and reconnect','continuous worst allocation',360,180,5,1,0),
-    ('retry','every remount after discharge',360,180,5,1,0),
-    ('active antenna excluded','accessory',360,180,5,1,20),
-    ('card outside allocation','fault',360,250,5,1,0),
-    ('radio outside allocation','fault',500,180,5,1,0)]:
+    ('BLE initial','first 600 ms of worker guard',360,0,5,.90,0),
+    ('mount','after guard and 30 ms detect',360,180,5,.90,0),
+    ('recording','sustained',240,100,5,.90,0),
+    ('write and reconnect','continuous worst allocation',360,180,5,.90,0),
+    ('retry','every remount after discharge',360,180,5,.90,0),
+    ('display stress','protection only',360,180,5,1,0),
+    ('renewed charging','reject during write',360,180,branch(max(caps)),.90,0),
+    ('active antenna excluded','accessory',360,180,5,.90,20),
+    ('card outside allocation','fault',360,250,5,.90,0),
+    ('radio outside allocation','fault',500,180,5,.90,0)]:
     # Include C407 from empty, both CAN PHYs, MCP, terminated driver,
     # remaining digital, GNSS acquisition, U403, analog and four sensors.
-    digital=(cpu+sd+branch+40+40+40+65+45)/1000
+    digital=(cpu+sd+bulk_ma+40+40+40+65+45)/1000
     fixed=.045+.002+peak/1000+antenna/1000+.010+.010+.008+sensor
     for eta,theta,vin in itertools.product([.8,.75],[43.4,70],[8,12,16]):
         i=fixed+digital*rail/(eta*4.55)
         loss=(i*i+.65**2/12)*(.6+.6*(5+.60*i)/(vin-.60*i))+.20
         main=(5.1*i+loss+.1)/vin+.010
         tj=60+theta*loss
-        limit=i<=.93 and main<=.8 and main+display<=1.8 and tj<=125 and eta>=.80 and theta<=43.4 and not antenna
-        phases.append(dict(phase=name,window=window,rail_V=rail,local_V=vin,esp_mA=cpu,sd_mA=sd,bulk_mA=branch,
+        limit=i<=.93 and main<=.8 and main+display<=1.8 and tj<=125 and eta>=.80 and theta<=43.4 and not antenna and display<=.90
+        phases.append(dict(phase=name,window=window,rail_V=rail,local_V=vin,esp_mA=cpu,sd_mA=sd,bulk_mA=bulk_ma,
             antenna_mA=antenna,eta=eta,theta=theta,U121_A=i,main_A=main,display_A=display,F1_A=main+display,
             Tj_C=tj,within_conditional_limits=limit))
 save('46c/phases.csv',phases)
-assert all(r['within_conditional_limits']==(r['esp_mA']<=360 and r['sd_mA']<=180 and not r['antenna_mA'])
+assert all(r['within_conditional_limits']==(r['esp_mA']<=360 and r['sd_mA']<=180 and not r['antenna_mA'] and r['phase'] not in ('display stress','renewed charging'))
            for r in phases if r['theta']==43.4 and r['eta']==.8)
+for phase in ('charging','renewed charging','display stress'):
+    print(phase,next(r['U121_A'] for r in phases if r['phase']==phase))
 print('Conditional write at 8V',next(r for r in phases if r['phase']=='write and reconnect'))

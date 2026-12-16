@@ -14,10 +14,12 @@ python3 station/test.py
 python3 station/corners.py
 python3 desktop/test_replay.py
 python3 bench/verify.py
+python3 bench/procurement/test_lots.py
 python3 desktop/test_review.py
 python3 tools/images.py
 python3 tools/front.py
 python3 display/rate.py .
 python3 desktop/test_withdraw.py .
 python3 desktop/test_rate.py .
+python3 desktop/test_stops.py
 python3 tools/revision.py

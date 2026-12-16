@@ -9,7 +9,7 @@ for mode in ['','50ohm','interlock','expired','span','disconnect','rail','invali
     else:
         assert not mode and report['ratio']<.006
         print('PASS simulated two-channel calibration, retention and bounds',report['bounds'],report['ratio'])
-    assert report['outputs_off']
+    assert report['outputs_off']==(mode!='stuck') and fixture.is_off()
 
 for v in [4.92,5.089]:
     fixture=Simulation()
@@ -82,3 +82,31 @@ for fault in ('lost','mid-reset'):
     except (IOError,ValueError):assert adapter.is_off() and adapter.revision==2 and report['verdict']=='abort'
     else:raise AssertionError(fault)
 print('PASS intermediate reset and lost acknowledgment quarantined')
+
+class Interlock(Simulation):
+    enabled=False
+    count=0
+    def power_on(self):
+        self.enabled=True
+        super().power_on()
+    def contacts(self):
+        if not self.powered and self.fault==('end' if self.enabled else 'begin'):
+            return True,False
+        return super().contacts()
+    def observe(self):
+        sig,exc,i,stable=super().observe()
+        self.count+=1
+        if self.fault=='sig' and self.count==2:sig+=.0011
+        if self.fault=='exc' and self.signal==.4 and self.count%3==1:exc+=.0011
+        return sig,exc,i,stable
+for fault in ('sig','exc','begin','end'):
+    fixture=Interlock(fault)
+    report={}
+    try:run(fixture.device,fixture,report,True)
+    except ValueError as e:
+        assert fixture.is_off() and report['verdict']=='abort'
+        if fault in ('sig','exc'):assert str(e)=='unstable meter',e
+        if fault=='begin':assert not fixture.enabled
+        if fault=='end':assert not report['outputs_off']
+    else:raise AssertionError(fault)
+print('PASS both meter spreads and open contacts before and after power')

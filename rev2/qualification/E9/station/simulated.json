@@ -5,8 +5,8 @@
   "verdict": "electrical sweep only",
   "commands": [
     [
-      "CAL BOOT 38C41E732FAE35AB",
-      "BOOT 38C41E732FAE35AB 0000090000000002 0000000000000001"
+      "CAL BOOT B9CC9030494338FD",
+      "BOOT B9CC9030494338FD 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -89,8 +89,8 @@
       "ADC point saved raw=3.9879224"
     ],
     [
-      "CAL BOOT 810603AD1223B19A",
-      "BOOT 810603AD1223B19A 0000090000000002 0000000000000001"
+      "CAL BOOT EA036BD139C17A0E",
+      "BOOT EA036BD139C17A0E 0000090000000002 0000000000000001"
     ],
     [
       "CAL REF 5.088979",
@@ -109,8 +109,8 @@
       "ADC point saved raw=4.0955326"
     ],
     [
-      "CAL BOOT 14C398FF160AFA39",
-      "BOOT 14C398FF160AFA39 0000090000000002 0000000000000001"
+      "CAL BOOT E9019A13A2A6FC1F",
+      "BOOT E9019A13A2A6FC1F 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -133,8 +133,8 @@
       "ADC point saved raw=0.3219139"
     ],
     [
-      "CAL BOOT 6D22E8EEF1834121",
-      "BOOT 6D22E8EEF1834121 0000090000000002 0000000000000001"
+      "CAL BOOT 25CB46C2041CD291",
+      "BOOT 25CB46C2041CD291 0000090000000002 0000000000000001"
     ],
     [
       "CAL RAW",
@@ -153,8 +153,8 @@
       "ADC point saved raw=3.7020099"
     ],
     [
-      "CAL BOOT 8D97ABDE799AF639",
-      "BOOT 8D97ABDE799AF639 0000090000000002 0000000000000001"
+      "CAL BOOT B9F3FFC77BBAE7A4",
+      "BOOT B9F3FFC77BBAE7A4 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -417,28 +417,28 @@
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 6228C0F05103FF0D",
-      "BOOT 6228C0F05103FF0D 0000090000000002 0000000000000001"
+      "CAL BOOT 5BCAAE48E7940D43",
+      "BOOT 5BCAAE48E7940D43 0000090000000002 0000000000000001"
     ],
     [
       "CAL VERIFY SIG 0.002939",
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 6A25E643098DB029",
-      "BOOT 6A25E643098DB029 0000090000000002 0000000000000001"
+      "CAL BOOT 6607FE5994EA80E2",
+      "BOOT 6607FE5994EA80E2 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
       "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ],
     [
-      "CAL BOOT DA1F0BCF2C482910",
-      "BOOT DA1F0BCF2C482910 0000090000000002 0000000000000001"
+      "CAL BOOT 9B29DF093C4B8A30",
+      "BOOT 9B29DF093C4B8A30 0000090000000002 0000000000000001"
     ],
     [
-      "CAL BOOT FA906F3E15AD6816",
-      "BOOT FA906F3E15AD6816 0000090000000002 0000000000000002"
+      "CAL BOOT 22C747F502A71990",
+      "BOOT 22C747F502A71990 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
@@ -697,8 +697,8 @@
       "RAW 1260000 1261000 0.3220130 4.0408610"
     ],
     [
-      "CAL BOOT 1A70CD2D5DEDA7C0",
-      "BOOT 1A70CD2D5DEDA7C0 0000090000000002 0000000000000002"
+      "CAL BOOT 306025425613625F",
+      "BOOT 306025425613625F 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
@@ -2549,7 +2549,7 @@
     "watchdog_ms": 500,
     "unit": "02:00:00:00:00:09",
     "profile": 7,
-    "firmware_sha256": "0e6137bd2ad94e187968ad62ce4178f94f55b19dfb9765b0bd5904b7699de03c",
+    "firmware_sha256": "87b990197f708e8882514319d9b231d203ad08d9df2e552f9ff556e96fadea22",
     "high_z": true,
     "current_limit_mA": 1,
     "range_V": 6,
@@ -2578,6 +2578,7 @@
       }
     }
   },
+  "open_before_enable": true,
   "before_boot": "0000000000000001",
   "baseline_V": 5.0196588780439715,
   "passive_shunts": {
@@ -3110,6 +3111,18 @@
       ],
       "spread_V": 9.940546067321865e-05,
       "uncertainty_V": 0.0006
+    },
+    {
+      "channel": "SIG",
+      "setting": "open",
+      "post_cycle": true,
+      "errors_V": [
+        4.9081446207299706e-05,
+        0.00010623958609423667,
+        0.000123759798537737
+      ],
+      "spread_V": 7.467835233043729e-05,
+      "uncertainty_V": 0.0006
     }
   ],
   "fits": {
@@ -3172,5 +3185,6 @@
     "EXC": 0.002201,
     "SIG": 0.002439
   },
+  "open_after_shutdown": true,
   "outputs_off": true
 }

@@ -1603,13 +1603,14 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         g_ggaEpoch = gps::GgaEpoch{};  // GGA on the previous clock has no date.
       }
       static recording::PendingFix pendingFix;
+      static uint32_t fixMount = 0;
       recording::Record disposition{};
       wired::updateRmc(rmc, epoch, arrivalUs, ggaNoFix);
       if (epoch == gps::EpochResult::Duplicate) {
         diagnostics::saturatingAdd(g_gpsDuplicateRmcEpochs, 1);
         if (!rmc.valid || ggaNoFix) {
           g_gpsValidFix = false;
-          if (pendingFix.finish(arrivalUs,false,disposition)) recording::capture(disposition);
+          if (pendingFix.finish(arrivalUs,false,disposition)) recording::captureDisposition(disposition, fixMount);
         }
         // A duplicate talker/sentence is not a new solution. In particular it
         // cannot renew the 500 ms age of an otherwise stale position.
@@ -1621,14 +1622,16 @@ static void parseGpsSentence(const char* line, uint32_t now) {
         g_gps10HzIntervals = 0;
       } else {
         if (pendingFix.finish(arrivalUs,epoch!=gps::EpochResult::Reacquired,disposition))
-          recording::capture(disposition);
+          recording::captureDisposition(disposition, fixMount);
         ++g_gpsRmcSequence;
         const auto provisional=recording::utcRecord(arrivalUs, rmc, g_gpsRmcSequence);
+        recording::Record group[] = {provisional,
+            recording::positionRecord(arrivalUs, rmc, g_gpsRmcSequence),
+            recording::velocityRecord(arrivalUs, rmc, g_gpsRmcSequence)};
+        fixMount = recording::captureFix(group);
         pendingFix.begin(provisional);
-        recording::capture(provisional);
-        if (ggaNoFix && pendingFix.finish(arrivalUs,false,disposition)) recording::capture(disposition);
-        recording::capture(recording::positionRecord(arrivalUs, rmc, g_gpsRmcSequence));
-        recording::capture(recording::velocityRecord(arrivalUs, rmc, g_gpsRmcSequence));
+        if (ggaNoFix && pendingFix.finish(arrivalUs,false,disposition))
+          recording::captureDisposition(disposition, fixMount);
         if (rmc.has_time) {
           if (g_gpsHaveRmcCadence) {
             const uint32_t step = (utc + MILLIS_PER_DAY - g_gpsLastRmcUtc) % MILLIS_PER_DAY;

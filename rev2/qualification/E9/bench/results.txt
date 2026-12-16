@@ -1,7 +1,8 @@
 baseline 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 18.3560009999999 10.375254179999516 0.00789098704578
 wide 13632 passing, 32 controls rejected, minimum lower/upper mV and off-time ns 9.57934361999957 5.6855595299998285 0.0049444789428
-PASS 45 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried
-RFQ populations validated, no supplier allocation assumed
+PASS 60 hot timestep trials, 708 narrow segments and 31 unresolved bodies inventoried
+PASS 156 material lines at 25 and 50, 356 SMT and 10 manual matched to BOM and CPL, only U401 by owner
+PASS classified KiCad 9 plots and detected all six unprobed KiCad 10 groups across two studies
 E9 300 s on, 1800 s off, 18 uA, passing 216 of 216
 E9 300 s on, 1800 s off, 28 uA, passing 192 of 216
 E9 300 s on, 1800 s off, 45 uA, passing 102 of 216
@@ -15,8 +16,12 @@ ITP and ATP template contains 16 pending rows
 47 ohm, peak V and 5% settling ns 3.3000045 22.7175
 No evidence means BLOCKED
 PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
-PASS empty and synthetic evidence blocked and all 35 limit breaches rejected
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+PASS reset edges, worker, detect, settling, write, pre-roll, duplicate source, same glyph, 1200 real changes in synthetic frames
+PASS installed vs board error, adverse harness example psi -1.9127978008551816
+PASS pinned record, failed and missing rows, lot, serial, boot, split, retest, self-reference and altered parent
 PASS scratch manifest, no automatic approval, rejected wrong hardware and altered evidence
 PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected

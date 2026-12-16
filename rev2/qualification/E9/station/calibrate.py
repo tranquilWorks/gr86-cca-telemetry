@@ -141,6 +141,8 @@ def run(dut,fixture,report,connected=False):
             require(answer.splitlines()[0]=='Device base MAC: '+dut and
                     answer.count('Rev1 oil model v5:')==1,'wrong device or model')
             return answer
+        require(tuple(fixture.contacts())==(False,False),'contacts closed before power')
+        report['open_before_enable']=True
         fixture.power_on()
         guard()
         def contacts(mode):
@@ -179,9 +181,11 @@ def run(dut,fixture,report,connected=False):
             fixture.set(setting if k=='SIG' else 2.5,mode)
             contacts(mode)
             values=[]
+            meters=[]
             for _ in range(3):
                 sig,exc,amps,stable=fixture.observe()
                 contacts(mode)
+                meters.append((sig,exc))
                 if mode=='open':require(abs(exc-base)<=.001 and abs(sig-2.5)<.025,'open baseline')
                 uncertainty=meta['uncertainty_V']
                 require(stable and .3<=sig<=4.7 and 4.90+uncertainty<=exc<=5.10-uncertainty and 0<=amps<=.075,'DMM or interlock')
@@ -212,7 +216,7 @@ def run(dut,fixture,report,connected=False):
                     report.setdefault('open_signal',[]).append([t,sig,float(match[3]),err,uncertainty])
                 values.append((raw,known))
                 report['readings'].append([k,setting,t,sig,exc,amps,raw])
-            require(max(x[1] for x in values)-min(x[1] for x in values)<=.001,'unstable meter')
+            require(all(max(v)-min(v)<=.001 for v in zip(*meters)),'unstable meter')
             return values
         fits={}
         levels={'EXC':LEVELS['EXC'],'SIG':LEVELS['SIG']}
@@ -255,6 +259,13 @@ def run(dut,fixture,report,connected=False):
                     worst=max(worst,max(map(abs,errors))+max(errors)-min(errors))
                 result[k]=math.ceil((worst+2*meta['uncertainty_V']+.001)*1e6)/1e6
                 require(.001<=result[k]<=.025,'residual outside bounds')
+            if verified:
+                errors=[row[3] for row in report['open_signal']]
+                spread=max(errors)-min(errors)
+                report['residuals'].append(dict(channel='SIG',setting='open',post_cycle=True,
+                    errors_V=errors,spread_V=spread,uncertainty_V=meta['uncertainty_V']))
+                bound=max(map(abs,errors))+spread+2*meta['uncertainty_V']+.001
+                result['SIG']=max(result['SIG'],math.ceil(bound*1e6)/1e6)
             return result
         bounds=sweep()
         # Include repeat and post-reboot guard, always round up.
@@ -279,10 +290,12 @@ def run(dut,fixture,report,connected=False):
             return rev,crc
         fixture.disable_stimulus()
         require(fixture.stimulus_off(),'stimulus stuck on')
+        contacts('open')
         before=confirm()
         require(identity()==original,'unexpected reset')
         report['pre_cycle']=report['commands'][-2][1]
         trace=fixture.reboot()
+        contacts('open')
         after=identity()
         require(after!=original,'unchanged boot')
         require(isinstance(trace,str) and trace.strip(),'power trace')
@@ -298,7 +311,9 @@ def run(dut,fixture,report,connected=False):
         report['verdict']='electrical sweep only'
     finally:
         fixture.off()
-        report['outputs_off']=fixture.is_off()
+        report['open_after_shutdown']=tuple(fixture.contacts())==(False,False)
+        report['outputs_off']=fixture.is_off() and report['open_after_shutdown']
+        if not report['outputs_off']:report['verdict']='abort'
         require(report['outputs_off'],'shutdown failed')
 
 if __name__=='__main__':

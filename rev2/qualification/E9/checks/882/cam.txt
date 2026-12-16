@@ -1,0 +1,6 @@
+PASS 15 issued copper, mask, paste, legend, profile and drill files excluding two timestamp lines each
+PASS fresh CAM matches frozen report, including D-356 hash, geometry and electrical comparisons
+5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd  cad/GR86_Rev1.kicad_pcb
+98db0918599946e7fff2fd37068645ef943990f44c91ce503d0e950aeb76153e  checks/plots-HOLD.zip
+378f5363f68a3fb65608042e88ecf6a060d276b9112f60aafb59a004a7d62c9a  checks/native.xml
+d2b4f866ca88b62f5b238884d736688d7dc719e056cf3d5b890ccda8dbaf7b47  checks/routing/original-9.json

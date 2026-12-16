@@ -1,36 +1,28 @@
-"""Production parser, epoch tracker, INO branch through first three SD captures and live.cpp. Capture sealed by synthetic GR1 writer."""
+"""Check withdrawal and re-acquisition on live channels and captured data."""
+import tempfile,subprocess,csv
 from pathlib import Path
-import csv,sys,tempfile,subprocess
-sys.dont_write_bytecode=True
-root=Path(sys.argv[1]).resolve()
-sys.path.insert(0,str(root/'desktop'))
-from test_replay import Writer,run
-src=root/'firmware-source/firmware/rev1/cca_telemetry/src'
-ino=(src.parent/'cca_telemetry.ino').read_text()
-def between(start,end):
-    s=ino.index(start)
-    return ino[s:ino.index(end,s)]
-nmea=(src.parents[1]/'tests/test_gga_quality.py').read_text().split('PROGRAM = r"""')[1].split('int main()')[0]
-code=nmea+r'''
-#include <cstring>
-gps::SolutionEpoch g_gpsSolutionEpoch; gps::GgaEpoch g_ggaEpoch;
-bool g_gpsHaveRmcCadence=false, g_gpsConfigured=false,g_gpsValidFix=false;
-int g_gps10HzIntervals=0,g_gpsDuplicateRmcEpochs=0,g_gpsReacquiredClocks=0,g_gpsBackwardRmcEpochs=0,g_gpsRmcSequence=0;
-namespace diagnostics {void saturatingAdd(int& a,int b){a+=b;}}
-namespace recording {void capture(const Record& r){assert(std::fwrite(r.data(),1,r.size(),stdout)==r.size());}}
-uint64_t instant;
-uint64_t esp_timer_get_time(){return instant;}
-uint32_t millisSinceMidnight(int h,int m,int s,int ms){return (((h*60+m)*60+s)*1000+ms);}
-void sentence(const char* body,uint64_t stamp){
- instant=stamp;
- std::string text=nmea(body); char* work=text.data(); bool parsed=false;
-''' + between('  if (strstr(work, "GPRMC")','        if (rmc.has_time) {')+r'''
-      }
-    }
-  }
- assert(parsed);
-}
+from rmc_probe import src,code,Writer,run
+code+=r'''
 int main() {
+ // An undated void cannot create a new epoch or cross a stale day boundary.
+ gps::SolutionEpoch clock;
+ gps::RmcData fix;
+ fix.has_time=fix.has_date=fix.valid=true;
+ fix.year=2026;fix.month=12;fix.day=14;fix.hour=23;fix.minute=59;fix.second=59;
+ assert(clock.observe(fix,100)==gps::EpochResult::First);
+ auto v=fix;v.valid=v.has_date=false;
+ assert(clock.observe(v,500100)==gps::EpochResult::Duplicate);
+ assert(clock.observe(v,500101)==gps::EpochResult::Missing);
+ v.hour=v.minute=v.second=0;
+ assert(clock.observe(v,500102)==gps::EpochResult::Missing);
+ ++fix.day;fix.hour=fix.minute=fix.second=0;
+ assert(clock.observe(fix,500110)==gps::EpochResult::Advanced);
+ assert(clock.observe(v,500111)==gps::EpochResult::Duplicate);
+ v.second=1;
+ assert(clock.observe(v,500112)==gps::EpochResult::Missing);
+ v.has_time=false;
+ assert(clock.observe(v,500113)==gps::EpochResult::Missing);
+ assert(clock.arrivalUs()==500110);
  sentence("GPRMC,000010.00,A,3345.0,N,11200.0,W,10,0,141226,,,A",1110000);
  uint8_t m[12]; wired::sample(REV1_CH_LATITUDE,1110001,m);
  assert(m[2]==REV1_VALID);
@@ -55,7 +47,13 @@ int main() {
 with tempfile.TemporaryDirectory() as tmp:
     p=Path(tmp)
     subprocess.run(['c++','-std=c++17','-I',str(src),str(src/'gps_nmea.cpp'),str(src/'protocol/live.cpp'),'-x','c++','-','-o',str(p/'probe')],input=code,text=True,check=True)
-    output=subprocess.check_output([p/'probe'])
+    for variant in ('dated','undated'):
+        if variant=='undated':
+            source=code.replace('GNRMC,000010.00,V,,,,,,,141226,,,N','GNRMC,000010.00,V,,,,,,,,,,N')
+            subprocess.run(['c++','-std=c++17','-I',str(src),str(src/'gps_nmea.cpp'),str(src/'protocol/live.cpp'),'-x','c++','-','-o',str(p/'probe')],input=source,text=True,check=True)
+        output=subprocess.check_output([p/'probe'])
+        if variant=='dated':first=output
+        else:assert first==output
     w=Writer(p,1,123)
     for i in range(0,len(output),32):
         raw=output[i:i+32]

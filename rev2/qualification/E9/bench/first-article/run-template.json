@@ -1,4 +1,9 @@
 {
+  "parent_run": null,
+  "parent_sha256": null,
+  "owner_refs": "U401",
+  "cycle_ids": [],
+  "concurrent_load": false,
   "serial": "",
   "board_sha": "5d36dbe2abd73b13bf3adcf0351e5d1d0725ce015c654124d39df4109270a7fd",
   "lot": "",
@@ -32,9 +37,13 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "0e6137bd2ad94e187968ad62ce4178f94f55b19dfb9765b0bd5904b7699de03c",
-  "display_sha": "acb408bb2f63f0dc67244337c133c0fece8c2a812a1e9e5f7c4b9ce55157ce5c",
+  "logger_sha": "87b990197f708e8882514319d9b231d203ad08d9df2e552f9ff556e96fadea22",
+  "display_sha": "46dacbc18bf88b6439b624df82f6eb337f9c3f6a9e44e9a1a0c36446017d8c2d",
   "measured_bounds": {
+    "c206_case_upper_C": null,
+    "installed_error_psi": null,
+    "installed_limit_psi": null,
+    "max_visible_gap_ms": null,
     "manual_restarts": null,
     "unmarked_reboots": null,
     "loaded_j401": null,
@@ -92,6 +101,10 @@
     "ratio_error": null
   },
   "artifacts": {
+    "record.csv": {
+      "file": "record.csv",
+      "sha256": ""
+    },
     "instruments": {
       "file": "",
       "sha256": ""
@@ -181,6 +194,10 @@
       "sha256": ""
     },
     "loom": {
+      "file": "",
+      "sha256": ""
+    },
+    "pressure_plan": {
       "file": "",
       "sha256": ""
     },

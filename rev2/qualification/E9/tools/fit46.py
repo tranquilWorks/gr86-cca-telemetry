@@ -43,3 +43,36 @@ with open(out/'lands.csv','w') as f:
     for ref in ('U1301','U1401'):
         for p in board.FindFootprintByReference(ref).Pads():
             if p.GetNumber():w.writerow([ref,p.GetNumber(),*[i/1e6 for i in p.GetPosition()],p.GetSolderMaskExpansion(k.F_Mask)/1e6])
+
+# Fitted access, board X axis. Separate a direct end contact from a
+# flat outer toe. Never assume the entire pad remains exposed after reflow.
+from itertools import product
+import math
+with (root/'checks/882/contacts.csv').open('w') as f:
+    w=csv.writer(f)
+    w.writerow('ref pad surface profile radius_mm registration_mm placement_mm fillet_mm compression_mm sweep_mm required_width_mm target_x_mm target_y_mm x_reserve_mm y_reserve_mm neighbor_mm disposition'.split())
+    for ref,length,width,terminal in [('R1401',1.55,.80,.10),('R1403',1.60,.80,.10)]:
+        fp=board.FindFootprintByReference(ref)
+        center=fp.GetPosition().x/1e6
+        for p in fp.Pads():
+            x,y=[i/1e6 for i in p.GetPosition()]
+            a,b,c,d=bounds(p.GetBoundingBox())
+            sign=1 if x>center else -1
+            toe=abs((c if sign>0 else a)-center)
+            for (profile,r,reg),fillet,compression in product(
+                    [('standard',.10,.10),('fine',.04,.03)],[.05,.15],[.30,.70]):
+                # 2 degree tilt, ±0.10 body length/width, ±0.05 placement.
+                sweep=compression*math.tan(math.radians(2))
+                outer=r+reg+sweep
+                # Intersection of end metallization over placement + length.
+                top=length/2
+                for face,left,right,half in [
+                    ('top',top+.10-terminal,top-.10,(width-.10)/2-.05),
+                    ('flat toe',top+.10+fillet,toe,min(y-b,d-y))]:
+                    target=center+sign*(left+right)/2
+                    tx=k.VECTOR2I(round(target*1e6),round(y*1e6))
+                    clearance,_=probe_space(ref,tx)
+                    margins=[(right-left)/2-outer,half-outer,clearance-.15-outer]
+                    w.writerow([ref,p.GetNumber(),face,profile,r,reg,.05,fillet,compression,
+                        *[round(v,6) for v in (sweep,2*outer,target,y,*margins)],
+                        'trial only' if min(margins)>0 else 'reject screen'])

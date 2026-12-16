@@ -147,7 +147,9 @@ void Monitor::values(const uint8_t* data, size_t len, uint64_t nowUs) {
     const bool valid = value != INT32_MAX && value != INT32_MIN && (field == 2 || value >= 0);
     if (!refreshing_) {
       if (bit & 5) {
-        if (!valid || fields_[field] != value) valid_ &= ~5u;
+        // Hold the last acknowledged pair through valid delta-only changes.
+        // Neither its value nor its age is refreshed by this write.
+        if (!valid || (field == 0 && fields_[field] != value)) valid_ &= ~5u;
         continue; // unsolicited duplicates cannot renew a pair
       }
       fields_[field]=value;
