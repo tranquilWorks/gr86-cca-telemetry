@@ -12,7 +12,13 @@ import phase
 from calibrate import Simulation
 
 
-def proof_for(folder, meta, purpose, token):
+def instant(day,purpose,stage,hour=None):
+    t=('10:22','10:24') if purpose=='functional' else ('07:32','07:33')
+    if hour is not None:t=(f'{hour:02d}:13',f'{hour:02d}:14')
+    return day+'T'+t[phase.STAGES.index(stage)]+':00.000000Z'
+
+
+def proof_for(folder, meta, purpose, token, hour=None):
     station = json.loads((folder/'station').read_bytes())
     context = phase.identity(folder/'station', station, meta, purpose)
     fixture = Simulation()
@@ -21,8 +27,9 @@ def proof_for(folder, meta, purpose, token):
     proof = dict(context=context)
     for stage in phase.STAGES:
         salt = hashlib.sha256(f'synthetic {stage} {token}'.encode()).hexdigest()[:32]
-        command = 'CAL BOOT '+phase.nonce(context,stage,salt,proof.get('begin'))
-        proof[stage] = dict(salt=salt, command=command,
+        started=instant(meta['utc_date'],purpose,stage,hour)
+        command = 'CAL BOOT '+phase.nonce(context,stage,salt,started,proof.get('begin'))
+        proof[stage] = dict(salt=salt, command=command,started_utc=started,finished_utc=started,
                             reply=fixture.command(command)+'\n', show=station['post_cycle'])
     fixture.off()
     return json.dumps(proof)
@@ -38,7 +45,14 @@ def acquire(folder, run, purpose):
     fixture.power_on()
     fixture.reboot()
     for stage in phase.STAGES:
-        args = [sys.executable, str(Path(phase.__file__)), stage, str(folder)]
+        # Keep clock injection confined to this synthetic subprocess. The
+        # production entry point has no override for the acquisition clock.
+        start=instant(run['utc_date'],purpose,stage)
+        runner=('import runpy,sys;sys.path.insert(0,sys.argv[1]);sys.path.insert(0,sys.argv[2]);'
+                'import utc_time;now=utc_time.parse(sys.argv[3]);utc_time.now=lambda:now;'
+                'sys.argv=sys.argv[4:];runpy.run_path(sys.argv[0],run_name="__main__")')
+        args = [sys.executable,'-c',runner,Path(phase.__file__).parent,phase.root/'station',
+                start,str(Path(phase.__file__)), stage, str(folder)]
         if stage == 'begin':
             args.extend(['--purpose',purpose,'--lot',run['lot'],'--harness',run['harness'],
                          '--media',run['media'],'--image-sha256',run['logger_sha']])

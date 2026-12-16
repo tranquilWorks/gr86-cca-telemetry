@@ -1,0 +1,5 @@
+id,prior,work,implementation,local_control,evidence,local_result,external_evidence,external_result
+1,P3 SD,Bind first telemetry fsync to the original F1 clock and successful attempt,bench/first-article/sd_start.py,bench/first-article/sd_test.py,checks/019/integrated.txt,PASS,"Power and UART originals, calibrated mapping, card bus and post-cut readback",OPEN
+2,D1,Measure internal receiver timing separately from issued BOX behavior,bench/first-article/trace/recorder.h,bench/first-article/box_test.py,checks/019/build.txt,PASS,"BOX identity, both image readbacks, CDC, perturbation, loaded timing and camera",OPEN
+3,S3,Bind I06 then I07 to current evidence in chronological order,bench/first-article/dispositions.py,bench/first-article/review_test.py,checks/019/challenge.txt,PASS,"Independent custody, roles, actual signatures and A09",OPEN
+4,UTC,Use the UTC acquisition day and preserve stopped records,station/calibrate.py,bench/first-article/utc_test.py,checks/019/integrated.txt,PASS,"Commissioned station, trusted UTC reference, valid certificates and shutdown",OPEN

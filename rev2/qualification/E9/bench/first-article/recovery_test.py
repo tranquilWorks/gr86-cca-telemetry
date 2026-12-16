@@ -53,7 +53,7 @@ def powered_case(trial, trace, attempts):
     for key in 'worker detect enable access mount write sync'.split():
         records['B'][0][key] += 2000000
     radio = trial.rows('ble_events')
-    radio[1]['t_us'] = 5998980
+    radio[1]['t_us'] = 6998980
     rows = list(csv.DictReader(trace(sd=1036,wr=1076)))
     for row in rows:
         t = int(row['t_us'])
@@ -113,19 +113,19 @@ def check_recovery(trial, trace):
         changes = dict(ble_events=radio)
         if rows is not None:
             changes['reset_and_bulk'] = rows
-        upper = max(int(r['t_us'])-origin+20 for r,origin in zip(radio,[-1000,1999000]))
+        upper = max(int(r['t_us'])-origin+20 for r,origin in zip(radio,[-1000,2999000]))
         trial('P3 BLE '+label,reason,changes,ble_s=upper/1e6)
     radio_case('before sync',1100000)
     radio_case('after sync with power held',1872600)
     radio_case('last covered microsecond',1872980)
     radio_case('capture edge ambiguous',1872981,'powered BLE')
-    radio_case('A in B',2030000,'powered BLE')
-    radio_case('next reset before',2394999,'powered BLE')
-    radio_case('next reset after',2395001,'powered BLE')
+    radio_case('A in B',3030000,'powered BLE')
+    radio_case('next reset before',3394999,'powered BLE')
+    radio_case('next reset after',3395001,'powered BLE')
     radio_case('overlapping own reset',190020,'unsupported BLE')
     radio_case('own reset cleared',190021)
     rows = list(csv.DictReader(trace(extend=2922)))
-    radio_case('post-sync exactly 5 seconds',6998980,rows=rows,cycle=1)
+    radio_case('post-sync exactly 5 seconds',7998980,rows=rows,cycle=1)
     for signal in ('ignition','sense','reset_n','gate','input_good'):
         altered = [dict(row) for row in rows]
         for row in altered:
@@ -133,7 +133,7 @@ def check_recovery(trial, trace):
                 row[signal]='0'
                 if signal=='input_good':
                     row.update(F1_lower_V=11)
-        radio_case('loss of '+signal,6998980,'F1 threshold' if signal=='ignition' else 'early pulse',
+        radio_case('loss of '+signal,7998980,'F1 threshold' if signal=='ignition' else 'early pulse',
                    altered,1)
 
 
@@ -156,7 +156,7 @@ def media_case(trial,trace,*,repeated=False,detected=1375020):
     for key in 'worker detect enable access mount write sync'.split():
         records['B'][0][key]+=2000000
     radio=trial.rows('ble_events')
-    radio[1]['t_us']=5998980
+    radio[1]['t_us']=6998980
     rows=list(csv.DictReader(trace(sd=enable//1000,wr=enable//1000+40)))
     for row in rows:
         t=int(row['t_us'])

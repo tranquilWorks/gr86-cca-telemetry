@@ -74,24 +74,26 @@ def recovery(trial,trace):
         trial(f'2 P3 SD slow retry failed, removal at {t}',why,changes,sd_s=2.66902)
     # The recording deadline ends at the first durable data sync even
     # if the phone has been responding for several seconds already.
-    for edge,why in [(6998980,''),(6998981,'late recording')]:
+    for edge,why in [(7998980,''),(7998981,'late recording')]:
         rows=list(csv.DictReader(trace(lag=3915)))
-        assert rows[-2]['t_us']=='6999000' and rows[-2]['recording_ready']=='1'
+        assert rows[-2]['t_us']=='7999000' and rows[-2]['recording_ready']=='1'
         rows[-2]['t_us']=edge
         rows[-1]['t_us']=edge+1000
         history=trial.doc('attempts')
         history['B'][0]['sync']=edge
-        trial(f'2 P3 SD durable sync {edge-1999000+20} us corrected',why,
+        trial(f'2 P3 SD durable sync {edge-2999000+20} us corrected',why,
               dict(attempts=history,reset_and_bulk=rows),sd_s=5)
     for t,why in [(2395020,'unsupported BLE'),(2395021,'')]:
         rows=trial.rows('ble_events')
-        rows[1]['t_us']=t
+        # Keep the archived stimulus label. The restored trigger moves one
+        # second in every channel to leave space for the cold UART readout.
+        rows[1]['t_us']=t+1000000
         trial(f'2 P3 BLE restored response {t}',why,dict(ble_events=rows),ble_s=1.00102)
     # Independently extend only B. With the F1 crossing 57 ms after
     # SENSE, both timers must still start at measured F1 good.
     for elapsed,why in [(4999980,''),(4999981,'unsupported BLE')]:
         radio=trial.rows('ble_events')
-        radio[1]['t_us']=2057000+elapsed
+        radio[1]['t_us']=3057000+elapsed
         trial(f'2 P3 BLE slow ramp {elapsed} us',why,
               dict(ble_events=radio,reset_and_bulk=list(csv.DictReader(trace(slow=57,extend=3000)))),
               sd_s=2.02002,ble_s=5)
@@ -111,7 +113,11 @@ def display(trial):
         modify(rows[i+1],12,struct.pack('<Q',(rx+ORIGIN)//1000*1000))
         rows[i+1].update(start_us=start,t_us=stop)
         turns[1].update(start_us=start,end_us=stop)
-        trial(f'2 D1 grant use {service+3120} us',why,dict(analyzer=rows,bus_turns=turns))
+        changes=dict(analyzer=rows,bus_turns=turns)
+        if not why:
+            from box_test import with_observer
+            with_observer(trial,changes)
+        trial(f'2 D1 grant use {service+3120} us',why,changes)
     rows=trial.rows('analyzer')
     turns=trial.rows('bus_turns')
     next(r for r in rows if r['t_us']=='60000')['start_us']=59900
@@ -171,7 +177,8 @@ def recovery_traveler(trial):
     do(script,current,'--start',lot,serial,current.name,'--retest-of',failed.name)
     started=read(current/'draft.json')
     assert started['parent_sha256']==pin
-    now=dict(trial.run,parent_run=failed.name,parent_sha256=pin)
+    import copy
+    now=dict(copy.deepcopy(trial.run),parent_run=failed.name,parent_sha256=pin)
     for key in now['artifacts']:
         shutil.copyfile(trial.folder/key,current/key)
     rows=trial.rows('record.csv')
@@ -189,6 +196,11 @@ def recovery_traveler(trial):
     fresh=read(current/'continuity')
     fresh['observations']['continuity']='DMM after repair recorded 0.08 ohm'
     save(current/'continuity',fresh)
+    from review_test import reviews
+    for k,item in now['artifacts'].items():
+        item['sha256']=digest(current/item['file'])
+    reviews(current,now)
+    save(current/'draft.json',now)
     do(script,current)
     inspect(current,'MANUAL REVIEW REQUIRED')
     assert digest(failed/'run.json')==pin

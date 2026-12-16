@@ -108,7 +108,14 @@ with tempfile.TemporaryDirectory() as tmp:
     f=Corner()
     report={}
     run(f.device,f,report,True,'TEST',nonces=iter(f'{i:016X}' for i in range(1,20)))
-    path=here.parent/'checks/82e/host-station.json'
+    # Compare the original compiled acquisition, then save the new format separately.
+    previous=json.loads((here.parent/'checks/82e/host-station.json').read_bytes())
+    legacy=json.loads(json.dumps(report))
+    legacy['version']=4
+    for k in ('started_utc','finished_utc'):del legacy[k]
+    for row in legacy['readings']:del row['captured_utc']
+    assert legacy==previous
+    path=here.parent/'checks/019/host-station.json'
     path.write_text(json.dumps(report,indent=2)+'\n')
     for suffix in ('.pre_cycle.uart','.post_cycle.uart'):Path(str(path)+suffix).unlink(missing_ok=True)
     persist(path,report)

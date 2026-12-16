@@ -1,0 +1,30 @@
+GR86RX10. Characterization only. No upload or connection to a board.
+From rev2/qualification/E9 with DISPLAY_CONFIG and DISPLAY_CLI set as in SOFTWARE.md
+arduino-cli  Version: 1.3.1 Commit: 08ff7e2b Date: 2025-08-28T13:51:45Z
+bash bench/first-article/trace/build.sh <fresh-directory-char3>
+esp32:esp32 3.3.6     4.0.0  esp32
+Sketch uses 370051 bytes (11%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 24728 bytes (7%) of dynamic memory, leaving 302952 bytes for local variables. Maximum is 327680 bytes.
+69a0d06e37728ed34528a1a573c27859ac6f203d5cd46f1c9e4b0862a461518f  observe.ino.bin
+4b5f67c277baecabfc4ae907f4b282bb1530076dee32d94396b4752ad505d766  observe.ino.elf
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  observe.ino.partitions.bin
+acbe60e4018f156e2bf4abbfa0572ebf34f6e7abec5ce0351313998fe2f0bcaa  profile.json
+bash bench/first-article/trace/build.sh <fresh-directory-char4>
+esp32:esp32 3.3.6     4.0.0  esp32
+Sketch uses 370051 bytes (11%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 24728 bytes (7%) of dynamic memory, leaving 302952 bytes for local variables. Maximum is 327680 bytes.
+69a0d06e37728ed34528a1a573c27859ac6f203d5cd46f1c9e4b0862a461518f  observe.ino.bin
+4b5f67c277baecabfc4ae907f4b282bb1530076dee32d94396b4752ad505d766  observe.ino.elf
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  observe.ino.partitions.bin
+acbe60e4018f156e2bf4abbfa0572ebf34f6e7abec5ce0351313998fe2f0bcaa  profile.json
+bash bench/first-article/trace/build.sh <fresh-directory-char5>
+esp32:esp32 3.3.6     4.0.0  esp32
+Sketch uses 370051 bytes (11%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 24728 bytes (7%) of dynamic memory, leaving 302952 bytes for local variables. Maximum is 327680 bytes.
+69a0d06e37728ed34528a1a573c27859ac6f203d5cd46f1c9e4b0862a461518f  observe.ino.bin
+4b5f67c277baecabfc4ae907f4b282bb1530076dee32d94396b4752ad505d766  observe.ino.elf
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c  observe.ino.partitions.bin
+acbe60e4018f156e2bf4abbfa0572ebf34f6e7abec5ce0351313998fe2f0bcaa  profile.json
+PASS three independent temporary staging and build directories match byte for byte.
+First two checked with cmp after each build. Final driver also checks the pinned profile and application directly.
+Bench hardware, USB access, drop counters, oscillator alignment, probe effect and optical behavior await measurement.

@@ -169,12 +169,14 @@ def check_link(trial):
         if reply['direction']=='display':
             ms=(int(reply['start_us'])-240+ORIGIN)//1000
             modify(reply,12,struct.pack('<Q',(ms-1975)%2**32*1000))
-    trial('D1 continuous dashboard millis wrap',changes=dict(analyzer=altered))
+    from box_test import with_observer
+    trial('D1 continuous dashboard millis wrap',
+          changes=with_observer(trial,dict(analyzer=altered),(2**32)*1000+ORIGIN-1975000))
     row=trial.rows('analyzer')
     row[batch]['service_us']=1350
     rx=trial.rows('receiver')
     rx[2]['age_us']=12850
-    trial('D1 valid longer service and poll wrap',changes=dict(analyzer=row,receiver=rx))
+    trial('D1 valid longer service and poll wrap',changes=with_observer(trial,dict(analyzer=row,receiver=rx)))
     # The logger cannot resume during a grant, even when the nominal
     # turn log and reply still leave the minimum guard on both sides.
     trial('D1 early logger even with reply finished','bus turnaround',

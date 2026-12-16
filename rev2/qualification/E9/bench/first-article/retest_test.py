@@ -11,10 +11,16 @@ from acquisitions import TOPICS
 from inspect_run import digest
 
 
-def receipt(meta,step,hour=8):
-    token=hashlib.sha256(f'test {step} {hour}'.encode()).hexdigest()[:32]
-    return dict(acquisition_id=token,recorder='test-'+step,
-                captured_utc=f"{meta['utc_date']}T{hour:02d}:00:00Z")
+def receipt(meta,step,hour=None,minute=0):
+    from dispositions import ORDER
+    if hour is None:
+        t=ORDER.index(step if step!='A06-observer' else 'A06')
+        hour,minute=(7,1+3*t) if step!='I07' else (8,0)
+    when=f"{meta['utc_date']}T{hour:02d}:{minute:02d}:00Z"
+    stage={'I06':'qualification_lead','I07':'reviewer_id'}.get(step)
+    ident=meta['run_id'] if stage else ''
+    token=hashlib.sha256(f'test {step} {ident} {when}'.encode()).hexdigest()[:32]
+    return dict(acquisition_id=token,recorder=meta[stage] if stage else 'test-'+step,captured_utc=when)
 
 
 def observation(meta,step):
@@ -31,16 +37,18 @@ def fresh_a01(folder,meta,rows,original,hour):
     assert text.encode()!=original
     (folder/'reset_and_bulk').write_text(text)
     (folder/'scope_power').write_text('t_us,U121_V\n0,0\n100,10.'+str(hour)+'\n')
+    from sd_test import refresh
+    refresh(folder,meta)
     for k in ('reset_and_bulk','scope_power'):
         meta['artifacts'][k]['sha256']=digest(folder/k)
 
 
-def separate_boot(folder,meta,token):
+def separate_boot(folder,meta,token,hour=None):
     from phase_test import proof_for
     from pressure_test import grid,recording
     station=json.loads((folder/'station').read_bytes())
     station['installed_boot']=meta['installed_boot']=f'{token:016X}'
-    (folder/'phase').write_text(proof_for(folder,meta,'installed',token))
+    (folder/'phase').write_text(proof_for(folder,meta,'installed',token,hour))
     (folder/'pressure').write_bytes(recording(station,grid(station,meta)))
     for k in ('phase','pressure'):
         meta['artifacts'][k]['sha256']=digest(folder/k)
@@ -54,17 +62,17 @@ def retest_checks(folder,prior,run,rows,bind,cli,replace_file,parent):
         cli(not reason,reason or 'MANUAL REVIEW REQUIRED')
     why='reused failed evidence A01'
     # A cited old file, an unrelated addition and a different filename.
-    row['evidence']='scope_power reset_and_bulk'
-    assert all((folder/k).read_bytes()==(prior/k).read_bytes() for k in run['artifacts'] if k!='record.csv')
+    row['evidence']='scope_power reset_and_bulk startup_uart'
+    assert all((folder/k).read_bytes()==(prior/k).read_bytes() for k in run['artifacts'] if k not in ('record.csv','qualification','reviewer','phase','pressure'))
     attempt(why)
     row['evidence']='assembly'
     attempt('missing step evidence A01')
-    row['evidence']='scope_power reset_and_bulk assembly'
+    row['evidence']='scope_power reset_and_bulk startup_uart assembly'
     original=(folder/'assembly').read_text()
     replace_file('assembly','unrelated new attachment')
     attempt(why)
     replace_file('assembly',original)
-    row['evidence']='scope_power reset_and_bulk'
+    row['evidence']='scope_power reset_and_bulk startup_uart'
     prior_trace=(prior/'reset_and_bulk').read_bytes()
     fresh_a01(folder,run,rows,prior_trace,12)
     raw=(folder/'reset_and_bulk').read_text()
@@ -130,7 +138,9 @@ def retest_checks(folder,prior,run,rows,bind,cli,replace_file,parent):
             writer=csv.DictWriter(f,list(history[0]))
             writer.writeheader()
             writer.writerows(dict(r,installed_boot=value) for r in history)
+        from review_test import reviews
         parent['artifacts']['record.csv']['sha256']=digest(prior/'record.csv')
+        reviews(prior,parent)
         (prior/'run.json').write_text(json.dumps(parent))
     boot(3)
     attempt('reused or mismatched installed boot')

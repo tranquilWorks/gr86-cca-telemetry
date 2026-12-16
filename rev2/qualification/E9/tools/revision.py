@@ -25,7 +25,7 @@ sim=obj('station/simulated.json')
 assert template['board_sha']==sha('cad/GR86_Rev1.kicad_pcb')
 rfq=(home/'bench/procurement/RFQ.md').read_text()
 assert template['board_sha'] in rfq and sha('checks/plots-HOLD.zip') in rfq
-assert sim['version']==4 and all('ratio_upper' in r for r in sim['readings'] if r['raw_V'][0] is not None)
+assert sim['version']==5 and all('ratio_upper' in r for r in sim['readings'] if r['raw_V'][0] is not None)
 assert sim['mode']=='simulated' and sim['equipment']['firmware_sha256']==template['logger_sha']
 assert sim['before_boot']!=sim['after_boot'] and sim['outputs_off']
 print('PASS current traveler image pins and separate simulated station report')
@@ -65,7 +65,7 @@ assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r[
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
 print('PASS historical F96 fixture targets, RFQ, board, logger and display identity')
 
-assert template['decoder']=='E9.9'
+assert template['decoder']=='E9.9' and template['inspection']=='E9.10' and not template['qualification_lead']
 assert {'receiver','bus_turns','ble_events'}<=template['channels'].keys()<=template['artifacts'].keys()
 approved=rows('checks/07b/targets.csv')
 assert len(approved)==4 and all(r['scenario']=='F98' for r in approved)
@@ -80,9 +80,11 @@ for pad in ('1','2'):
 print('PASS F98 coordinates, paste, mask and registration sensitivity')
 assert all(json.loads(path.read_text())['decoder']==template['decoder'] for path in
     (home/'desktop/example/expected').glob('*/manifest.json'))
-for model in (sim,obj('checks/82e/host-station.json')):
-    assert model['version']==4 and model['parsed']['crc']==model['crc']
+for model in (sim,obj('checks/019/host-station.json')):
+    assert model['version']==5 and model['parsed']['crc']==model['crc']
     assert model['equipment']['firmware_sha256']==template['logger_sha']
+    dates=[model['started_utc'],*(r['captured_utc'] for r in model['readings']),model['finished_utc']]
+    assert dates==sorted(dates) and all(t[:10]==model['date'] and t.endswith('Z') for t in dates)
     for key,digest in [('pre_cycle','pre_sha256'),('post_cycle','readback_sha256')]:
         assert hashlib.sha256(model[key].encode()).hexdigest()==model[digest]
 assert {r['scenario'] for r in targets}=={'F96'}
@@ -108,7 +110,7 @@ assert len(rejoin)==21 and all(r['result']=='recovery' and r['lost']==r['rejecte
 stall,reset=rows('checks/631/display_controls.csv')
 assert stall['result']=='reject' and stall['invalid']==stall['rejected']=='754'
 assert reset['lost']==reset['rejected']=='32' and reset['result']=='recovery'
-print('PASS station v4, E9.9 decoder, procedure and traveler, 322 display schedules and separate reset and stall controls')
+print('PASS station v5, E9.9 decoder, E9.10 inspection, procedure and traveler, 322 display schedules and separate reset and stall controls')
 
 cases=obj('checks/631/chronology.json')
 assert len(cases)==7 and sum(c['decision']=='retain' for c in cases)==2
@@ -162,7 +164,7 @@ assert set(SOURCES)=={r['test_id'] for r in forms if r['test_id']!='A09'}
 assert all(not r[k] for k in ('acquisition_id','captured_utc','recorder','installed_boot') for r in forms)
 assert template['installed_boot']=='' and template['bus_edge_error_us'] is template['display_epoch_us'] is None
 assert {'phase','analyzer','probe_zero','sd_activity'}<=template['artifacts'].keys()
-assert {k for k,v in template['artifacts'].items() if 'acquisition_id' in v}=={v[0] for v in SOURCES.values()}
+assert {k for k,v in template['artifacts'].items() if 'acquisition_id' in v}=={v[0] for v in SOURCES.values()}|{'presentation'}
 guide=(home/'bench/first-article/CAPTURES.md').read_text()
 for key,keys in SOURCES.items():
     assert set(keys)<=template['artifacts'].keys()
@@ -174,7 +176,7 @@ for key in ('probe_zero','sd_activity','power_peaks'):
 for entry in obj('desktop/example/expected/index.json'):
     assert entry['manifest_sha256']==sha('desktop/example/expected/'+entry['folder']+'/manifest.json')
     assert isinstance(obj('desktop/example/expected/'+entry['folder']+'/manifest.json')['clock_points'],list)
-print('PASS E9.9 blank inputs, 15 step receipts, observation keys and desktop manifest pins')
+print('PASS E9.10 blank inputs, 15 step receipts plus observer, observation keys and desktop manifest pins')
 
 current=rows('checks/f45/ACTIONS.csv')
 assert [r['id'] for r in current]==list(map(str,range(1,13)))
@@ -183,3 +185,29 @@ for item in current:
     assert item['local_result']=='PASS' and item['external_result']=='OPEN'
     assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
 print('PASS E9.9 seven host issues and five follow-up areas, external evidence pending')
+
+# E9.10 keeps the desktop reader independent of the traveler revision.
+import subprocess,tempfile
+base=home/'bench/first-article'
+observer=base/'trace'
+profile=obj('bench/first-article/trace/profile.json')
+assert profile['role']=='characterization only'
+bench_app=observer/'GR86RX10-bench-only.bin'
+assert sha(bench_app)==profile['application_sha256']!=template['display_sha']
+assert bench_app.read_bytes()[176:208].hex()==profile['elf_sha256']
+with tempfile.TemporaryDirectory() as tmp:
+    directory=Path(tmp)/'observe'
+    subprocess.run([sys.executable,observer/'stage.py',directory],check=True)
+    assert {p.name:sha(p) for p in directory.iterdir()}==profile['sources']
+for filename in ('examples','routine-example'):
+    example=obj('checks/019/'+filename+'.json')
+    assert example['kind']=='synthetic' and example['automatic_release'] is False
+assert {'startup_uart','display_runs','issued_presentation','trace_binary'}<=template['artifacts'].keys()
+for step in ('I05','I06','I07','A01','A06','A07','A08'):
+    assert next(r['acceptance'] for r in forms if r['test_id']==step)
+register=rows('checks/019/ACTIONS.csv')
+assert [r['prior'] for r in register]==['P3 SD','D1','S3','UTC']
+for item in register:
+    assert item['local_result']=='PASS' and item['external_result']=='OPEN'
+    assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
+print('PASS E9.10 four local controls and open measurements, staged observer source, ELF descriptor and application')

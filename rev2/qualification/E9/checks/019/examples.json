@@ -1,0 +1,376 @@
+{
+  "kind": "synthetic",
+  "automatic_release": false,
+  "note": "Abbreviated software fixtures. Never submit as evidence.",
+  "startup_uart": {
+    "A": {
+      "context": {
+        "version": 1,
+        "cycle": "A",
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "clock": "test_reset_and_bulk",
+        "serial": "TEST",
+        "lot": "TEST",
+        "unit": "02:00:00:00:00:09",
+        "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+        "media": "TEST",
+        "run_id": "TEST",
+        "utc_date": "2026-12-14"
+      },
+      "salt": "b47a545d533da95c69d39e0ea723b9f2",
+      "commands": [
+        "CAL BOOT 93404D1C182E06E7\n",
+        "SHOW STATS\n"
+      ],
+      "lost": 0,
+      "boot_reply": "BOOT 93404D1C182E06E7 0000090000000002 B47A545D533DA95C\n",
+      "stats_reply": "=== CCA Stats ===\nIO budget: log_queued=1400 log_high=3400 log_dropped_bytes=0 max_loop_gap_us=1333 cli_commands=2\nUptime:         1691 ms\nSD start us worker=9000 enable=648000 card=673000 data=688000 synced_data=1681000\nSD attempts=1 lost=0\nSD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000\nSD I/O: max_write_us=965 max_sync_us=7751\nSD queue: depth=16384 pending=0 memory=PSRAM\nSD recovery: seated_retries=0 last_errno=0 backoff_ms=500\nSD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0\nSession SD: active=1 events=499 offline=3 queue_full=0 written=490 abandoned=0 errors=0 interrupted_insertions=0\n=================\n",
+      "opening_end_us": 1880000,
+      "closing_end_us": 2357000,
+      "request_end_us": 1882000,
+      "response_start_us": 1882500,
+      "response_end_us": 2332000,
+      "mapping": {
+        "epoch_us": 191000,
+        "ppm": 0,
+        "residual_us": 2,
+        "rate_error_ppm": 0.5
+      },
+      "bus": {
+        "cycle": "A",
+        "clock": "test_reset_and_bulk",
+        "attempt": 1,
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "prefix_hex": "47483201c8b13939e8440a0000000000c1e83fef4772b56207000200a03d8ec447423101040000005ca93d535d547ab4020000000009000000000100fcbe0b9f474b310300000000d0480a00000000000100000005000000030300042c66c8f5",
+        "header_complete_us": 866500,
+        "first_data_complete_us": 878990
+      },
+      "close_command": "CAL BOOT 02BB83207CDAAF30\n",
+      "close_reply": "BOOT 02BB83207CDAAF30 0000090000000002 B47A545D533DA95C\n"
+    },
+    "B": {
+      "context": {
+        "version": 1,
+        "cycle": "B",
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "clock": "test_reset_and_bulk",
+        "serial": "TEST",
+        "lot": "TEST",
+        "unit": "02:00:00:00:00:09",
+        "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+        "media": "TEST",
+        "run_id": "TEST",
+        "utc_date": "2026-12-14"
+      },
+      "salt": "4858c4d85499fb884d3765ed6025a732",
+      "commands": [
+        "CAL BOOT 8C2568AFDADECC10\n",
+        "SHOW STATS\n"
+      ],
+      "lost": 0,
+      "boot_reply": "BOOT 8C2568AFDADECC10 0000090000000002 4858C4D85499FB88\n",
+      "stats_reply": "=== CCA Stats ===\nIO budget: log_queued=1400 log_high=3400 log_dropped_bytes=0 max_loop_gap_us=1333 cli_commands=2\nUptime:         1691 ms\nSD start us worker=9000 enable=648000 card=673000 data=688000 synced_data=1681000\nSD attempts=1 lost=0\nSD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000\nSD I/O: max_write_us=965 max_sync_us=7751\nSD queue: depth=16384 pending=0 memory=PSRAM\nSD recovery: seated_retries=0 last_errno=0 backoff_ms=500\nSD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0\nSession SD: active=1 events=499 offline=3 queue_full=0 written=490 abandoned=0 errors=0 interrupted_insertions=0\n=================\n",
+      "opening_end_us": 5085000,
+      "closing_end_us": 5562000,
+      "request_end_us": 5087000,
+      "response_start_us": 5087500,
+      "response_end_us": 5537000,
+      "mapping": {
+        "epoch_us": 3396000,
+        "ppm": 0,
+        "residual_us": 2,
+        "rate_error_ppm": 0.5
+      },
+      "bus": {
+        "cycle": "B",
+        "clock": "test_reset_and_bulk",
+        "attempt": 1,
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "prefix_hex": "47483201c8b13939e8440a0000000000c1e83fef4772b56207000200a03d8ec4474231010400000088fb9954d8c458480200000000090000000001009e39af1d474b310300000000d0480a00000000000100000005000000030300042c66c8f5",
+        "header_complete_us": 4071500,
+        "first_data_complete_us": 4083990
+      },
+      "close_command": "CAL BOOT D2DF2DDC84F710F3\n",
+      "close_reply": "BOOT D2DF2DDC84F710F3 0000090000000002 4858C4D85499FB88\n"
+    }
+  },
+  "display_runs": {
+    "schema": "GR86-BOX-1",
+    "identity": {
+      "box": "00004567891234AB",
+      "configuration_sha256": "c41eeb92930091a7fc08b70e9f09f0c84cf132e67c457ba6fa2d96a2945cce89",
+      "serial": "TEST",
+      "unit": "02:00:00:00:00:09",
+      "lot": "TEST",
+      "run_id": "TEST",
+      "utc_date": "2026-12-14",
+      "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+      "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+      "display_sku": "28141",
+      "harness": "TEST",
+      "media": "TEST"
+    },
+    "issued": {
+      "role": "issued",
+      "image_sha256": "cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4",
+      "capture_id": "2c46928be45e9910519be8136b35c06c",
+      "window_us": [
+        0,
+        60000000
+      ],
+      "concurrent_load": true,
+      "display_epoch_us": 2000000,
+      "bus_edge_error_us": 14,
+      "time_error_us": 4,
+      "logger_boot": "000000000000002A",
+      "oil_reply": "Oil timing: acquisition=10ms publish=20ms max_service_or_acquisition_us=4990 violations=0 (fault bit7)\n",
+      "oil_error_us": 10,
+      "metrics": {
+        "rs485_min_guard_us": 220,
+        "rs485_wire_Hz": 20,
+        "visible_Hz": 20,
+        "presentation_latency_ms": 30.008,
+        "max_visible_gap_ms": 50.008
+      },
+      "sha256": {
+        "issued_analyzer": "fc79e3139c614aa6fa530fda42815b51aab6832ffe6ebadf7f6c639a90df4219",
+        "issued_bus_turns": "0de3060c6a951536b9b8a738bb5d2fe7c071d9d6dbb0ec94549bd338d928dd5a",
+        "issued_display_wire": "06b2f6e55fd5815120446b1520072e58d421f5b9bf708a0f004558b21cae9642",
+        "issued_presentation": "3aa0135dff863a96e907168ff2f00b213e25db6877f148d74e92126d98f3ef11",
+        "issued_camera": "ecd9dc23c8c18d831dce138ee6cfce77c6381e103673ff1aeb41ce17c2d007ab",
+        "issued_recovery": "9fc1351d72c20de37ad2c89ee6be2a1c2b80ea5fb25a33f5f231bc3a265244aa"
+      }
+    },
+    "characterization": {
+      "role": "characterization",
+      "image_sha256": "69a0d06e37728ed34528a1a573c27859ac6f203d5cd46f1c9e4b0862a461518f",
+      "capture_id": "1701ddd5e28a9adb92419ffa10fdc0a3",
+      "span_us": 60097008,
+      "logger_boot": "0000000000000001",
+      "oil_reply": "Oil timing: acquisition=10ms publish=20ms max_service_or_acquisition_us=4990 violations=0 (fault bit7)\n",
+      "oil_error_us": 10,
+      "extra_cost_upper_us": 4,
+      "ab_shift_us": 8,
+      "mapping": {
+        "common_epoch_us": -2000000,
+        "ppm": 0,
+        "error_us": 4,
+        "units": "us",
+        "clock": "test_analyzer"
+      },
+      "sha256": {
+        "trace_binary": "1ec656d24a1ae4e62216be402ab37feeee5c9edbafe669841bc38f7b759a68f4",
+        "trace_wire": "18a0b4d489e3f70f4f4e8ea264e6ee14b04013c5c4bbc371369b89208f6dfd66",
+        "trace_oil": "d0f8399f86aeec6f463f1b533da2a7b8517360d10459f054f1087ec3c0d51d50",
+        "analyzer": "7a49088a13874b3c632eedef38c6037b35b8cda7b123359a5f17311b7a4e098e",
+        "receiver": "6d0f288a580e6e2bc2e06af9c4948db21664a8c010745d496438722b534f9704",
+        "bus_turns": "0de3060c6a951536b9b8a738bb5d2fe7c071d9d6dbb0ec94549bd338d928dd5a",
+        "display_wire": "06b2f6e55fd5815120446b1520072e58d421f5b9bf708a0f004558b21cae9642",
+        "presentation": "3aa0135dff863a96e907168ff2f00b213e25db6877f148d74e92126d98f3ef11",
+        "camera": "98b7f5c0f3959d321f8fac46087248833ad8fb6318d72bf4bc770d85e26ea8bb"
+      }
+    }
+  },
+  "issued_recovery": {
+    "cycles": [
+      {
+        "case": "at_hello",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "automatic": true,
+        "previous_hello_us": 100000,
+        "old_source_us": 50000,
+        "cut_us": 100000,
+        "last_live_us": 285000,
+        "expired_us": 299992,
+        "expired_glyph": "STALE",
+        "good_us": 1000000,
+        "fresh_visible_us": 3999992,
+        "hello": {
+          "t_us": "2900000",
+          "start_us": "2898320",
+          "direction": "logger",
+          "byte_count": "42",
+          "frame_hex": "0653860101100101020101010490940d010101010232010101010101030186010201021f0559b66ae200"
+        },
+        "sample": {
+          "t_us": "3965000",
+          "start_us": "3961880",
+          "direction": "logger",
+          "byte_count": "78",
+          "frame_hex": "06538601033401010202010104b8d41d01010101020401010202020104fb2703038813010209020104fb270303881301021b020104fb270303881301021f020104fb27030388130105f72c4f5400"
+        },
+        "source_us": 3950000,
+        "logger_epoch_us": -2000000,
+        "clean_us": [
+          3910000,
+          3920000,
+          3930000
+        ],
+        "glyph_psi": "30.0"
+      },
+      {
+        "case": "after_hello",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "automatic": true,
+        "previous_hello_us": 50000,
+        "old_source_us": 50000,
+        "cut_us": 100000,
+        "last_live_us": 285000,
+        "expired_us": 299992,
+        "expired_glyph": "STALE",
+        "good_us": 1000000,
+        "fresh_visible_us": 3999992,
+        "hello": {
+          "t_us": "2900000",
+          "start_us": "2898320",
+          "direction": "logger",
+          "byte_count": "42",
+          "frame_hex": "0653860101100101020101010490940d010101010233010101010101030186010201021f05c827024c00"
+        },
+        "sample": {
+          "t_us": "3965000",
+          "start_us": "3961880",
+          "direction": "logger",
+          "byte_count": "78",
+          "frame_hex": "06538601033401010202010104b8d41d01010101020401010202020104fb2703038813010209020104fb270303881301021b020104fb270303881301021f020104fb27030388130105f72c4f5400"
+        },
+        "source_us": 3950000,
+        "logger_epoch_us": -2000000,
+        "clean_us": [
+          3910000,
+          3920000,
+          3930000
+        ],
+        "glyph_psi": "30.0"
+      }
+    ]
+  },
+  "phase": {
+    "context": {
+      "version": 2,
+      "purpose": "installed",
+      "connected_while_off": true,
+      "station_sha256": "a0a356a5d35e1b0d562932c377ce17423ec16c834e75117b48ebbefe5c7d9479",
+      "lot": "TEST",
+      "serial": "TEST",
+      "unit": "02:00:00:00:00:09",
+      "utc_date": "2026-12-14",
+      "media": "TEST",
+      "harness": "TEST",
+      "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+      "run_id": "TEST"
+    },
+    "begin": {
+      "salt": "48f2772a9b452b95f170cddbc759cab1",
+      "command": "CAL BOOT D6CF19DDF643E009",
+      "started_utc": "2026-12-14T07:32:00.000000Z",
+      "finished_utc": "2026-12-14T07:32:00.000000Z",
+      "reply": "BOOT D6CF19DDF643E009 0000090000000002 0000000000000003\n",
+      "show": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=7CF7F595\n  SIG points=3 ADC 0.321973/3.702007V -> connector 0.400000/4.600000V E=0.002730V verified=yes\n  EXC points=3 ADC 3.988000/4.095500V -> connector 4.955266/5.088979V E=0.002867V verified=yes\n"
+    },
+    "finish": {
+      "salt": "fa5b024f3c2ca1a6bc2c8dacce55d578",
+      "command": "CAL BOOT B9485E5470E3EDF4",
+      "started_utc": "2026-12-14T07:33:00.000000Z",
+      "finished_utc": "2026-12-14T07:33:00.000000Z",
+      "reply": "BOOT B9485E5470E3EDF4 0000090000000002 0000000000000003\n",
+      "show": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=7CF7F595\n  SIG points=3 ADC 0.321973/3.702007V -> connector 0.400000/4.600000V E=0.002730V verified=yes\n  EXC points=3 ADC 3.988000/4.095500V -> connector 4.955266/5.088979V E=0.002867V verified=yes\n"
+    }
+  },
+  "qualification": {
+    "acquisition_id": "9d3f522bf2fc1bb6d0c64888afa82227",
+    "captured_utc": "2026-12-14T07:40:00Z",
+    "evidence_sha256": "b817569bff1f6d1e47ca4aef214eb9bce42e8d6591b3ddcb7394f92803cab1d4",
+    "lot": "TEST",
+    "observations": {
+      "deviations": "synthetic TEST deviations",
+      "disposition": "synthetic TEST disposition",
+      "matrix": "synthetic TEST matrix",
+      "scope": "synthetic TEST scope"
+    },
+    "recorder": "qualifier",
+    "result": "PASS",
+    "run_id": "TEST",
+    "serial": "TEST",
+    "step": "I06",
+    "unit": "02:00:00:00:00:09"
+  },
+  "reviewer": {
+    "acquisition_id": "1c08d78173a2388f07457b53a0f57a4c",
+    "captured_utc": "2026-12-14T08:00:00Z",
+    "evidence_sha256": "fc76168ab03e98c5a6341723551ed5266f602511bbb2345b644d3aa3958a9596",
+    "lot": "TEST",
+    "observations": {
+      "custody": "synthetic TEST custody",
+      "disposition": "synthetic TEST disposition",
+      "exceptions": "synthetic TEST exceptions",
+      "yield": "synthetic TEST yield"
+    },
+    "recorder": "independent",
+    "result": "PASS",
+    "run_id": "TEST",
+    "serial": "TEST",
+    "step": "I07",
+    "unit": "02:00:00:00:00:09"
+  },
+  "csv_first_rows": {
+    "display_wire": {
+      "t_us": "-40000",
+      "id": "-1",
+      "pressure_Pa": "275101",
+      "source_us": "-50000",
+      "validity": "1",
+      "quality": "0",
+      "sequence": "4294967293"
+    },
+    "issued_analyzer": {
+      "t_us": "-82080",
+      "start_us": "-83760",
+      "direction": "logger",
+      "byte_count": "42",
+      "frame_hex": "065386010110010108faffffff503d1d01010101022a010101010101030186010201021f057eb92f5e00"
+    },
+    "analyzer": {
+      "t_us": "-82080",
+      "start_us": "-83760",
+      "direction": "logger",
+      "byte_count": "42",
+      "frame_hex": "065386010110010108faffffff503d1d010101010201010101010101030186010201021f05bee9cb1300",
+      "rx_us": "-82000",
+      "late_us": "200",
+      "service_us": "80"
+    },
+    "trace_oil": {
+      "t_us": "-40000",
+      "sequence": "4294967293",
+      "oil_gap_upper_us": "5000"
+    },
+    "bus_turns": {
+      "t_us": "-75000",
+      "poll": "4294967294",
+      "start_us": "-74752",
+      "end_us": "-72752",
+      "resume_us": "-62000"
+    },
+    "receiver": {
+      "t_us": "-38000",
+      "id": "-1",
+      "pressure_Pa": "275101",
+      "boot": "0000000000000001",
+      "accepted": "1",
+      "validity": "1",
+      "quality": "0",
+      "hello_us": "-82000",
+      "age_us": "12000",
+      "oil_gap_upper_us": "5000",
+      "sequence": "4294967293",
+      "frame_sha256": "a4165c7b91f139f340645eb8d477bf575fbbd1c65ab3d377f556348cf04f3afe"
+    },
+    "presentation": {
+      "t_us": "-20000",
+      "frame": "0",
+      "id": "-1",
+      "glyph_psi": "39.9"
+    }
+  }
+}

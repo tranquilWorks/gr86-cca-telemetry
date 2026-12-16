@@ -24,12 +24,14 @@ SOURCES = {
     'I05': ('station','power_cycle'),
     'I06': ('qualification',),
     'I07': ('reviewer',),
-    'A01': ('reset_and_bulk','scope_power'),
+    'A01': ('reset_and_bulk','scope_power','startup_uart'),
     'A02': ('first','cold_recovery'),
     'A03': ('retained','leakage','repeated_crank','pps'),
     'A04': ('interface_review','tdr_both_usb','scope_spi'),
     'A05': ('can_review','canalyzer'),
-    'A06': ('presentation','display_wire','bus_turns','receiver','analyzer','camera'),
+    'A06': ('issued_presentation','issued_display_wire','issued_bus_turns','issued_analyzer',
+            'issued_camera','issued_recovery','display_runs','presentation','display_wire',
+            'bus_turns','receiver','analyzer','camera','trace_binary','trace_wire','trace_oil'),
     'A07': ('loom','pressure','phase','reference'),
     'A08': ('interruption_review','power_cuts','restart_timeline'),
 }
@@ -63,6 +65,8 @@ SIGNALS = {
     'receiver': 't_us pressure_Pa accepted validity quality age_us oil_gap_upper_us',
 }
 SIGNALS['retained'] = SIGNALS['first']
+for name in ('presentation','bus_turns','display_wire'):
+    SIGNALS['issued_'+name]=SIGNALS[name]
 
 
 def check(condition, message):
@@ -107,7 +111,10 @@ def fingerprint(obj):
 def typed_capture(path, step, item, meta, row):
     obj=loads(path.read_bytes())
     why='observation record '+step
-    check(set(obj)=={'step','lot','serial','acquisition_id','observations','result'} and
+    fields={'step','lot','serial','acquisition_id','observations','result'}
+    if step in ('I06','I07'):
+        fields.update(('run_id','unit','recorder','captured_utc','evidence_sha256'))
+    check(set(obj)==fields and
           obj['step']==step and obj['lot']==meta['lot'] and obj['serial']==meta['serial']
           and obj['acquisition_id']==item['acquisition_id'] and obj['result']==row['result'],why)
     fields=obj['observations']
@@ -134,8 +141,11 @@ def validate(meta, rows, paths):
         check(re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z',stamp),
               'capture UTC '+step)
         when=datetime.datetime.fromisoformat(stamp.replace('Z','+00:00'))
-        day=datetime.date.fromisoformat(row['sign_date'] if step=='I07' and row['sign_date'] else meta['utc_date'])
-        check(when.date()==day or (step=='I01' and when.date()<=day),'capture date '+step)
+        day=datetime.date.fromisoformat(row['sign_date'] if step in ('I06','I07') and row['sign_date'] else meta['utc_date'])
+        # A failed midnight acquisition retains its real stop timestamp.
+        rollover=(meta.get('partial')=='FAIL' and step==meta.get('stop_step') and
+                  when.date()==day+datetime.timedelta(days=1))
+        check(when.date()==day or (step=='I01' and when.date()<=day) or rollover,'capture date '+step)
         times[step]=when
         # A stop can predate production of a complete waveform. Keep every
         # available file and the failure observation even in that case.
@@ -148,6 +158,10 @@ def validate(meta, rows, paths):
         check(item.get('acquisition_id')==token,'acquisition identity '+step)
         if step in TOPICS:
             typed_capture(paths[key],step,item,meta,row)
+    observer=meta['artifacts'].get('presentation',{}).get('acquisition_id')
+    if observer or any(row['test_id']=='A06' and row['result']=='PASS' for row in rows):
+        check(isinstance(observer,str) and observer not in ids and re.fullmatch('[a-f0-9]{32}',observer) and int(observer,16),
+              'duplicate or missing observer receipt')
     ids.update(a.get('acquisition_id') for a in meta['artifacts'].values() if a.get('acquisition_id'))
     return ids,times
 

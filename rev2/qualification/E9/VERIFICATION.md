@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.9 inspection and timing decisions](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.10 first-article verification](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -33,10 +33,10 @@ Record each run with board serial and revision, loom version, both firmware hash
 | Power lab | Repeated ignition ramps, crank and steady threshold dwells. Scope F1, U121, 3V3, TP505, interlock, SD rail, reset, display and reservoir. At most one clean reset per dip, no repeated resets at steady input. Verify actual feedback, transient, ripple and timing margins. Derate and measure enclosure temperature at sustained load and recharge. Require junction estimate ≤125 °C for the approved envelope. |
 | Interface lab | Both USB cable orientations and launch TDR versus approved coupon, host-only power, VBUS removal and backfeed. Scope SCK/MOSI/MISO at receivers under simultaneous SD, CAN, display, BLE and USB. Measure overshoot and settling against device limits. |
 | Vehicle and CAN | Independent analyzer with an acknowledging peer. No CAN1 ACK, active errors or TX during boot, reset, faults, upgrade or normal operation. Verify acquisition ≤2 s with traffic, Gen2 decode, opt-in CAN2 GJP, flex independence, failure isolation, actual phone filtering, loss and reconnect. |
-| Display | Correlate encoded bus intervals, receiver service and age with the camera. Verify received 28141 BOX, automatic start, idle/turnaround ≥200 µs at each grant edge, 20 Hz full view, contrast day/night, cable loss, empty socket, reboot, threshold commissioning and independent phone expiry. Check reset with retained MCP GPIO and stalled SPI. Measure fuse, SOA, fault currents and logger immunity on protected loads. |
-| Calibration | Complete the station reboot and shutdown. Connect the 15 ft loom while off, challenge the new installed boot at both ends of the uninterrupted recording, then test hot drops, concurrent loads and open/short recovery separately. Check calibrated oil ≤3 s with valid stimulus. Measure physical endpoints, step/ramp delay, multiplexer skew and rejection rates. Check IMU bias, six orientations, installation and antenna lever arm. |
+| Display | Use [two distinct image runs](bench/first-article/trace/README.md). Correlate external data with camera timing and check receiver service and age on the bench build. Verify received 28141 BOX, automatic start, idle/turnaround ≥200 µs at each grant edge, 20 Hz full view, contrast day/night, cable loss, empty socket, reboot, threshold commissioning and independent phone expiry. Check reset with retained MCP GPIO and stalled SPI. Measure fuse, SOA, fault currents and logger immunity on protected loads. |
+| Calibration | Complete [station v5](station/README.md#utc-acquisition-day) reboot and shutdown within the UTC day. Connect the 15 ft loom while off, challenge the new installed boot at both ends of the uninterrupted recording, then test hot drops, concurrent loads and open/short recovery separately. Check calibrated oil ≤3 s with valid stimulus. Measure physical endpoints, step/ramp delay, multiplexer skew and rejection rates. Check IMU bias, six orientations, installation and antenna lever arm. |
 | Navigation | Capture TP403 and MCU edge against dated RMC, polarity and buffering. Measure retained and discharged startup, no-sky restart, rail leakage and repeated outages. Under good reception target cold fix ≤60 s, retained hot fix ≤5 s when prior data exists. Record actual cadence and time to trustworthy UTC separately. Compare to E8 and independent trajectory reference. |
-| Storage and performance | Require first successful telemetry sync and automatic BLE service response each within 5 s including both timing errors with healthy media. Retain continuous powered evidence beyond both. Interrupt expendable cards at mount/write/sync/rollover. Verify discharge, limited retries, new family, full/damaged media, no stale healthy state, interrupted USB and previous-file integrity. Capture SD stalls, FIFO gaps/generations, CAN delay and clock mapping, CPU, memory and queue peaks. Review measured gaps and unknown durations. |
+| Storage and performance | Match [UART, bus and power](bench/first-article/SD-CAPTURE.md). Require first successful telemetry sync and automatic BLE service response each within 5 s including both timing errors with healthy media. Retain continuous powered evidence beyond both. Interrupt expendable cards at mount/write/sync/rollover. Verify discharge, limited retries, new family, full/damaged media, no stale healthy state, interrupted USB and previous-file integrity. Capture SD stalls, FIFO gaps/generations, CAN delay and clock mapping, CPU, memory and queue peaks. Review measured gaps and unknown durations. |
 
 ## Review follow-up
 
@@ -112,6 +112,18 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
+## E9.10 reproduction
+
+[Independent findings](../../reviews/B3-E9/0192b7f/README.md) · [Closure](../../reviews/B3-E9/0192b7f/CLOSURE.md) · [Four controls](checks/019/ACTIONS.csv) · [Results](checks/019/run.txt) · [Integrated](checks/019/integrated.txt) · [Challenge](checks/019/challenge.txt)
+
+Use the Linux tools and adjacent Rev 2 inputs listed in [E9.9 reproduction](#e99-reproduction), plus zoneinfo data for America/Phoenix. The trace host test needs a pseudoterminal. It never opens a hardware port. The [separate Arduino rebuild](bench/first-article/trace/README.md#rebuild-without-device-access) is available with the pinned toolchain. The normal host checks compare the staged sources, running ELF identifier and exact binary digest to the [profile](bench/first-article/trace/profile.json).
+
+The one-time baseline ran `python3 rev2/reviews/B3-E9/0192b7f/baseline.py` from the repository root. Its [result](checks/019/baseline.txt) includes the four earlier defects. Historical probes run only on their original inputs. To reproduce the completed candidate, follow the [two-worktree commands](../../reviews/CURRENT.md#reproduce-from-the-repository-root) with the engineering SHA there.
+
+[verify910.sh](tools/verify910.sh) checks the E9.9 tree and protected paths, then runs the original [verify99.sh](tools/verify99.sh) integrated or challenge mode. Both verify every file before and after, require the exact 18 earlier reasons and nine PPS decisions, compare 67 new diagnostic lines and repeat the [64 additional clock cases](checks/019/pps.txt). The challenge worktree also repeats the original 34 cases and runs `python3 bench/first-article/test.py --challenge-910`. Its 35 independent observations include the operator CLI retest through a new I06 and I07. Both full host transcripts must match the archive after normalizing only unittest durations. A scoped Git mirror may set `E98_REF` and `E99_REF` only with matching pinned engineering trees.
+
+For a focused developer check run `python3 bench/first-article/test.py --only sd`, substituting `box`, `review`, `routine` or `utc` for the other paths. Use the full passes for the candidate. A successful simulated inspection ends at manual review. No physical observations or signatures have been supplied.
+
 ## E9.9 reproduction
 
 [Review](../../reviews/B3-E9/f450351/README.md) · [Closure and tested revision](../../reviews/B3-E9/f450351/CLOSURE.md) · [Action register](checks/f45/ACTIONS.csv) · [Results](checks/f45/run.txt) · [Integrated transcript](checks/host-tests.txt) · [Second challenge](checks/f45/challenge.txt)
@@ -152,6 +164,8 @@ set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
 tmp=$(mktemp -d)
 python3 desktop/test_replay.py --examples
+python3 station/test.py
+python3 station/corners.py
 python3 bench/first-article/test.py --template > "$tmp/tests.txt"
 python3 bench/verify.py > "$tmp/results.txt"
 PYTHONPATH=desktop python3 ../../reviews/B3-E9/f450351/pps_chain.py > "$tmp/pps.txt"
@@ -159,11 +173,15 @@ PYTHONPATH=desktop python3 ../../reviews/B3-E9/f450351/pps_chain.py > "$tmp/pps.
   python3 bench/first-article/test.py --challenge
   python3 desktop/test_clock.py --challenge
 } > "$tmp/challenge.txt"
+diff -u checks/f45/pps.txt "$tmp/pps.txt"
+diff -u checks/f45/challenge.txt "$tmp/challenge.txt"
+python3 bench/first-article/test.py --challenge-910 > "$tmp/new.log"
+PYTHONPATH=desktop python3 ../../reviews/B3-E9/0192b7f/pps.py > "$tmp/pps64.txt"
 bash tools/test.sh > "$tmp/host.log" 2>&1
 grep '^PROBE | ' "$tmp/host.log" | LC_ALL=C sort | diff -u checks/07b/after.txt -
 ~~~
 
-After review archive tests.txt in bench/first-article, results.txt in bench, pps.txt and challenge.txt in checks/f45 and host.log as checks/host-tests.txt. Update the register, run `python3 tools/inventory.py` and `sha256sum --quiet -c SHA256SUMS` from E9, then repeat both clean passes. Historical correction records retain their original revision and templates.
+After review archive tests.txt in bench/first-article, results.txt in bench and host.log as checks/host-tests.txt. Keep checks/f45 unchanged. Archive the `E910 | ` lines of tests.txt, new.log and pps64.txt as integrated.txt, challenge.txt and pps.txt in checks/019. The template command also refreshes the synthetic [example packet](checks/019/examples.json) and [routine example](checks/019/routine-example.json). The station corner script checks historical readings before generating the new v5 example. Update the register, run `python3 tools/inventory.py` and `sha256sum --quiet -c SHA256SUMS` from E9, then repeat both clean passes. Historical correction records retain their original revision and templates.
 
 ## E9.8 reproduction
 

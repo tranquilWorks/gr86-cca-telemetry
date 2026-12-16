@@ -1,13 +1,13 @@
 {
-  "version": 4,
+  "version": 5,
   "serial": "SIM",
   "unit": "02:00:00:00:00:09",
   "mode": "simulated",
   "verdict": "electrical sweep only",
   "commands": [
     [
-      "CAL BOOT 04136FE7CECAF5E7",
-      "BOOT 04136FE7CECAF5E7 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000001",
+      "BOOT 0000000000000001 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -90,8 +90,8 @@
       "ADC point saved raw=3.9879224"
     ],
     [
-      "CAL BOOT 7A86C26CA6382AAE",
-      "BOOT 7A86C26CA6382AAE 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000002",
+      "BOOT 0000000000000002 0000090000000002 0000000000000001"
     ],
     [
       "CAL REF 5.088979",
@@ -110,8 +110,8 @@
       "ADC point saved raw=4.0955326"
     ],
     [
-      "CAL BOOT D6DAA0EE3D601AC7",
-      "BOOT D6DAA0EE3D601AC7 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000003",
+      "BOOT 0000000000000003 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -134,8 +134,8 @@
       "ADC point saved raw=0.3219139"
     ],
     [
-      "CAL BOOT FEDE667AE840E362",
-      "BOOT FEDE667AE840E362 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000004",
+      "BOOT 0000000000000004 0000090000000002 0000000000000001"
     ],
     [
       "CAL RAW",
@@ -154,8 +154,8 @@
       "ADC point saved raw=3.7020099"
     ],
     [
-      "CAL BOOT 080DDBCF865F49A9",
-      "BOOT 080DDBCF865F49A9 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000005",
+      "BOOT 0000000000000005 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -418,16 +418,16 @@
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 4A72C9E0B50FE980",
-      "BOOT 4A72C9E0B50FE980 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000006",
+      "BOOT 0000000000000006 0000090000000002 0000000000000001"
     ],
     [
       "CAL VERIFY SIG 0.002939",
       "ADC measured error bound saved"
     ],
     [
-      "CAL BOOT 212612A5D443AA8C",
-      "BOOT 212612A5D443AA8C 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000007",
+      "BOOT 0000000000000007 0000090000000002 0000000000000001"
     ],
     [
       "CAL SHOW",
@@ -690,12 +690,12 @@
       "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=00000006\n  SIG points=3 ADC 0.321914/3.702010V -> connector 0.400000/4.600000V E=0.002939V verified=yes\n  EXC points=3 ADC 3.987922/4.095533V -> connector 4.955266/5.088979V E=0.002701V verified=yes\n"
     ],
     [
-      "CAL BOOT E61F0A1B52E4108B",
-      "BOOT E61F0A1B52E4108B 0000090000000002 0000000000000001"
+      "CAL BOOT 0000000000000008",
+      "BOOT 0000000000000008 0000090000000002 0000000000000001"
     ],
     [
-      "CAL BOOT EC3C8305868D2CEA",
-      "BOOT EC3C8305868D2CEA 0000090000000002 0000000000000002"
+      "CAL BOOT 0000000000000009",
+      "BOOT 0000000000000009 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
@@ -954,8 +954,8 @@
       "RAW 1260000 1261000 0.3220130 4.0408610"
     ],
     [
-      "CAL BOOT 19548B6DD10F03CD",
-      "BOOT 19548B6DD10F03CD 0000090000000002 0000000000000002"
+      "CAL BOOT 000000000000000A",
+      "BOOT 000000000000000A 0000090000000002 0000000000000002"
     ],
     [
       "CAL SHOW",
@@ -968,6 +968,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.100000Z",
       "timestamp_us": [
         null,
         21000
@@ -988,6 +989,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.140000Z",
       "timestamp_us": [
         null,
         41000
@@ -1008,6 +1010,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.180000Z",
       "timestamp_us": [
         null,
         61000
@@ -1028,6 +1031,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.240000Z",
       "timestamp_us": [
         null,
         81000
@@ -1048,6 +1052,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.280000Z",
       "timestamp_us": [
         null,
         101000
@@ -1068,6 +1073,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.320000Z",
       "timestamp_us": [
         null,
         121000
@@ -1088,6 +1094,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.380000Z",
       "timestamp_us": [
         null,
         141000
@@ -1108,6 +1115,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.420000Z",
       "timestamp_us": [
         null,
         161000
@@ -1128,6 +1136,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.460000Z",
       "timestamp_us": [
         null,
         181000
@@ -1148,6 +1157,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.520000Z",
       "timestamp_us": [
         200000,
         201000
@@ -1178,6 +1188,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.560000Z",
       "timestamp_us": [
         220000,
         221000
@@ -1208,6 +1219,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.600000Z",
       "timestamp_us": [
         240000,
         241000
@@ -1238,6 +1250,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.660000Z",
       "timestamp_us": [
         260000,
         261000
@@ -1268,6 +1281,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.700000Z",
       "timestamp_us": [
         280000,
         281000
@@ -1298,6 +1312,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.740000Z",
       "timestamp_us": [
         300000,
         301000
@@ -1328,6 +1343,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.800000Z",
       "timestamp_us": [
         null,
         321000
@@ -1348,6 +1364,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.840000Z",
       "timestamp_us": [
         null,
         341000
@@ -1368,6 +1385,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.880000Z",
       "timestamp_us": [
         null,
         361000
@@ -1388,6 +1406,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:00.980000Z",
       "timestamp_us": [
         null,
         381000
@@ -1408,6 +1427,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.020000Z",
       "timestamp_us": [
         null,
         401000
@@ -1428,6 +1448,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.060000Z",
       "timestamp_us": [
         null,
         421000
@@ -1448,6 +1469,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.180000Z",
       "timestamp_us": [
         440000,
         441000
@@ -1478,6 +1500,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.220000Z",
       "timestamp_us": [
         460000,
         461000
@@ -1508,6 +1531,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.260000Z",
       "timestamp_us": [
         480000,
         481000
@@ -1538,6 +1562,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.360000Z",
       "timestamp_us": [
         500000,
         501000
@@ -1568,6 +1593,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.400000Z",
       "timestamp_us": [
         520000,
         521000
@@ -1598,6 +1624,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "setup",
+      "captured_utc": "2026-12-14T07:11:01.440000Z",
       "timestamp_us": [
         540000,
         541000
@@ -1628,6 +1655,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.560000Z",
       "timestamp_us": [
         null,
         561000
@@ -1648,6 +1676,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.600000Z",
       "timestamp_us": [
         null,
         581000
@@ -1668,6 +1697,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.640000Z",
       "timestamp_us": [
         null,
         601000
@@ -1688,6 +1718,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.700000Z",
       "timestamp_us": [
         null,
         621000
@@ -1708,6 +1739,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.740000Z",
       "timestamp_us": [
         null,
         641000
@@ -1728,6 +1760,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.780000Z",
       "timestamp_us": [
         null,
         661000
@@ -1748,6 +1781,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.840000Z",
       "timestamp_us": [
         null,
         681000
@@ -1768,6 +1802,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.880000Z",
       "timestamp_us": [
         null,
         701000
@@ -1788,6 +1823,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.920000Z",
       "timestamp_us": [
         null,
         721000
@@ -1808,6 +1844,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:01.980000Z",
       "timestamp_us": [
         null,
         741000
@@ -1828,6 +1865,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.020000Z",
       "timestamp_us": [
         null,
         761000
@@ -1848,6 +1886,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.060000Z",
       "timestamp_us": [
         null,
         781000
@@ -1868,6 +1907,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.120000Z",
       "timestamp_us": [
         null,
         801000
@@ -1888,6 +1928,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.160000Z",
       "timestamp_us": [
         null,
         821000
@@ -1908,6 +1949,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.200000Z",
       "timestamp_us": [
         null,
         841000
@@ -1928,6 +1970,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.260000Z",
       "timestamp_us": [
         null,
         861000
@@ -1948,6 +1991,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.300000Z",
       "timestamp_us": [
         null,
         881000
@@ -1968,6 +2012,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.340000Z",
       "timestamp_us": [
         null,
         901000
@@ -1988,6 +2033,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.400000Z",
       "timestamp_us": [
         null,
         921000
@@ -2008,6 +2054,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.440000Z",
       "timestamp_us": [
         null,
         941000
@@ -2028,6 +2075,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.480000Z",
       "timestamp_us": [
         null,
         961000
@@ -2048,6 +2096,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.540000Z",
       "timestamp_us": [
         null,
         981000
@@ -2068,6 +2117,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.580000Z",
       "timestamp_us": [
         null,
         1001000
@@ -2088,6 +2138,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.620000Z",
       "timestamp_us": [
         null,
         1021000
@@ -2108,6 +2159,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.680000Z",
       "timestamp_us": [
         null,
         1041000
@@ -2128,6 +2180,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.720000Z",
       "timestamp_us": [
         null,
         1061000
@@ -2148,6 +2201,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.760000Z",
       "timestamp_us": [
         null,
         1081000
@@ -2168,6 +2222,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.820000Z",
       "timestamp_us": [
         null,
         1101000
@@ -2188,6 +2243,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.860000Z",
       "timestamp_us": [
         null,
         1121000
@@ -2208,6 +2264,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.900000Z",
       "timestamp_us": [
         null,
         1141000
@@ -2228,6 +2285,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:02.960000Z",
       "timestamp_us": [
         null,
         1161000
@@ -2248,6 +2306,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.000000Z",
       "timestamp_us": [
         null,
         1181000
@@ -2268,6 +2327,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.040000Z",
       "timestamp_us": [
         null,
         1201000
@@ -2288,6 +2348,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.100000Z",
       "timestamp_us": [
         1220000,
         1221000
@@ -2318,6 +2379,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.140000Z",
       "timestamp_us": [
         1240000,
         1241000
@@ -2348,6 +2410,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.180000Z",
       "timestamp_us": [
         1260000,
         1261000
@@ -2378,6 +2441,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.240000Z",
       "timestamp_us": [
         1280000,
         1281000
@@ -2408,6 +2472,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.280000Z",
       "timestamp_us": [
         1300000,
         1301000
@@ -2438,6 +2503,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.320000Z",
       "timestamp_us": [
         1320000,
         1321000
@@ -2468,6 +2534,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.380000Z",
       "timestamp_us": [
         1340000,
         1341000
@@ -2498,6 +2565,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.420000Z",
       "timestamp_us": [
         1360000,
         1361000
@@ -2528,6 +2596,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.460000Z",
       "timestamp_us": [
         1380000,
         1381000
@@ -2558,6 +2627,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.520000Z",
       "timestamp_us": [
         1400000,
         1401000
@@ -2588,6 +2658,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.560000Z",
       "timestamp_us": [
         1420000,
         1421000
@@ -2618,6 +2689,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.600000Z",
       "timestamp_us": [
         1440000,
         1441000
@@ -2648,6 +2720,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.660000Z",
       "timestamp_us": [
         1460000,
         1461000
@@ -2678,6 +2751,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.700000Z",
       "timestamp_us": [
         1480000,
         1481000
@@ -2708,6 +2782,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.740000Z",
       "timestamp_us": [
         1500000,
         1501000
@@ -2738,6 +2813,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.800000Z",
       "timestamp_us": [
         1520000,
         1521000
@@ -2768,6 +2844,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.840000Z",
       "timestamp_us": [
         1540000,
         1541000
@@ -2798,6 +2875,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.880000Z",
       "timestamp_us": [
         1560000,
         1561000
@@ -2828,6 +2906,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.940000Z",
       "timestamp_us": [
         1580000,
         1581000
@@ -2858,6 +2937,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:03.980000Z",
       "timestamp_us": [
         1600000,
         1601000
@@ -2888,6 +2968,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.020000Z",
       "timestamp_us": [
         1620000,
         1621000
@@ -2918,6 +2999,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.080000Z",
       "timestamp_us": [
         1640000,
         1641000
@@ -2948,6 +3030,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.120000Z",
       "timestamp_us": [
         1660000,
         1661000
@@ -2978,6 +3061,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.160000Z",
       "timestamp_us": [
         1680000,
         1681000
@@ -3008,6 +3092,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.220000Z",
       "timestamp_us": [
         1700000,
         1701000
@@ -3038,6 +3123,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.260000Z",
       "timestamp_us": [
         1720000,
         1721000
@@ -3068,6 +3154,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.300000Z",
       "timestamp_us": [
         1740000,
         1741000
@@ -3098,6 +3185,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.360000Z",
       "timestamp_us": [
         1760000,
         1761000
@@ -3128,6 +3216,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.400000Z",
       "timestamp_us": [
         1780000,
         1781000
@@ -3158,6 +3247,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "fit check",
+      "captured_utc": "2026-12-14T07:11:04.440000Z",
       "timestamp_us": [
         1800000,
         1801000
@@ -3188,6 +3278,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.600000Z",
       "timestamp_us": [
         1820000,
         1821000
@@ -3218,6 +3309,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.640000Z",
       "timestamp_us": [
         1840000,
         1841000
@@ -3248,6 +3340,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.680000Z",
       "timestamp_us": [
         1860000,
         1861000
@@ -3278,6 +3371,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.740000Z",
       "timestamp_us": [
         1880000,
         1881000
@@ -3308,6 +3402,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.780000Z",
       "timestamp_us": [
         1900000,
         1901000
@@ -3338,6 +3433,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.820000Z",
       "timestamp_us": [
         1920000,
         1921000
@@ -3368,6 +3464,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.880000Z",
       "timestamp_us": [
         1940000,
         1941000
@@ -3398,6 +3495,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.920000Z",
       "timestamp_us": [
         1960000,
         1961000
@@ -3428,6 +3526,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:04.960000Z",
       "timestamp_us": [
         1980000,
         1981000
@@ -3458,6 +3557,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.020000Z",
       "timestamp_us": [
         2000000,
         2001000
@@ -3488,6 +3588,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.060000Z",
       "timestamp_us": [
         2020000,
         2021000
@@ -3518,6 +3619,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.100000Z",
       "timestamp_us": [
         2040000,
         2041000
@@ -3548,6 +3650,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.160000Z",
       "timestamp_us": [
         2060000,
         2061000
@@ -3578,6 +3681,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.200000Z",
       "timestamp_us": [
         2080000,
         2081000
@@ -3608,6 +3712,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.240000Z",
       "timestamp_us": [
         2100000,
         2101000
@@ -3638,6 +3743,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.300000Z",
       "timestamp_us": [
         2120000,
         2121000
@@ -3668,6 +3774,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.340000Z",
       "timestamp_us": [
         2140000,
         2141000
@@ -3698,6 +3805,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.380000Z",
       "timestamp_us": [
         2160000,
         2161000
@@ -3728,6 +3836,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.440000Z",
       "timestamp_us": [
         2180000,
         2181000
@@ -3758,6 +3867,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.480000Z",
       "timestamp_us": [
         2200000,
         2201000
@@ -3788,6 +3898,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.520000Z",
       "timestamp_us": [
         2220000,
         2221000
@@ -3818,6 +3929,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.580000Z",
       "timestamp_us": [
         2240000,
         2241000
@@ -3848,6 +3960,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.620000Z",
       "timestamp_us": [
         2260000,
         2261000
@@ -3878,6 +3991,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.660000Z",
       "timestamp_us": [
         2280000,
         2281000
@@ -3908,6 +4022,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.720000Z",
       "timestamp_us": [
         2300000,
         2301000
@@ -3938,6 +4053,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.760000Z",
       "timestamp_us": [
         2320000,
         2321000
@@ -3968,6 +4084,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.800000Z",
       "timestamp_us": [
         2340000,
         2341000
@@ -3998,6 +4115,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.860000Z",
       "timestamp_us": [
         2360000,
         2361000
@@ -4028,6 +4146,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.900000Z",
       "timestamp_us": [
         2380000,
         2381000
@@ -4058,6 +4177,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:05.940000Z",
       "timestamp_us": [
         2400000,
         2401000
@@ -4088,6 +4208,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.000000Z",
       "timestamp_us": [
         2420000,
         2421000
@@ -4118,6 +4239,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.040000Z",
       "timestamp_us": [
         2440000,
         2441000
@@ -4148,6 +4270,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.080000Z",
       "timestamp_us": [
         2460000,
         2461000
@@ -4178,6 +4301,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.140000Z",
       "timestamp_us": [
         2480000,
         2481000
@@ -4208,6 +4332,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.180000Z",
       "timestamp_us": [
         2500000,
         2501000
@@ -4238,6 +4363,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.220000Z",
       "timestamp_us": [
         2520000,
         2521000
@@ -4268,6 +4394,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.280000Z",
       "timestamp_us": [
         2540000,
         2541000
@@ -4298,6 +4425,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.320000Z",
       "timestamp_us": [
         2560000,
         2561000
@@ -4328,6 +4456,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.360000Z",
       "timestamp_us": [
         2580000,
         2581000
@@ -4358,6 +4487,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.420000Z",
       "timestamp_us": [
         2600000,
         2601000
@@ -4388,6 +4518,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.460000Z",
       "timestamp_us": [
         2620000,
         2621000
@@ -4418,6 +4549,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.500000Z",
       "timestamp_us": [
         2640000,
         2641000
@@ -4448,6 +4580,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.560000Z",
       "timestamp_us": [
         2660000,
         2661000
@@ -4478,6 +4611,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.600000Z",
       "timestamp_us": [
         2680000,
         2681000
@@ -4508,6 +4642,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.640000Z",
       "timestamp_us": [
         2700000,
         2701000
@@ -4538,6 +4673,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.700000Z",
       "timestamp_us": [
         2720000,
         2721000
@@ -4568,6 +4704,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.740000Z",
       "timestamp_us": [
         2740000,
         2741000
@@ -4598,6 +4735,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.780000Z",
       "timestamp_us": [
         2760000,
         2761000
@@ -4628,6 +4766,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.840000Z",
       "timestamp_us": [
         2780000,
         2781000
@@ -4658,6 +4797,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.880000Z",
       "timestamp_us": [
         2800000,
         2801000
@@ -4688,6 +4828,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.920000Z",
       "timestamp_us": [
         2820000,
         2821000
@@ -4718,6 +4859,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:06.980000Z",
       "timestamp_us": [
         2840000,
         2841000
@@ -4748,6 +4890,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.020000Z",
       "timestamp_us": [
         2860000,
         2861000
@@ -4778,6 +4921,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.060000Z",
       "timestamp_us": [
         2880000,
         2881000
@@ -4808,6 +4952,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.120000Z",
       "timestamp_us": [
         2900000,
         2901000
@@ -4838,6 +4983,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.160000Z",
       "timestamp_us": [
         2920000,
         2921000
@@ -4868,6 +5014,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.200000Z",
       "timestamp_us": [
         2940000,
         2941000
@@ -4898,6 +5045,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.260000Z",
       "timestamp_us": [
         2960000,
         2961000
@@ -4928,6 +5076,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.300000Z",
       "timestamp_us": [
         2980000,
         2981000
@@ -4958,6 +5107,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.340000Z",
       "timestamp_us": [
         3000000,
         3001000
@@ -4988,6 +5138,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.400000Z",
       "timestamp_us": [
         3020000,
         3021000
@@ -5018,6 +5169,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.440000Z",
       "timestamp_us": [
         3040000,
         3041000
@@ -5048,6 +5200,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "calibrated",
+      "captured_utc": "2026-12-14T07:11:07.480000Z",
       "timestamp_us": [
         3060000,
         3061000
@@ -5078,6 +5231,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.630000Z",
       "timestamp_us": [
         20000,
         21000
@@ -5108,6 +5262,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.670000Z",
       "timestamp_us": [
         40000,
         41000
@@ -5138,6 +5293,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.710000Z",
       "timestamp_us": [
         60000,
         61000
@@ -5168,6 +5324,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.770000Z",
       "timestamp_us": [
         80000,
         81000
@@ -5198,6 +5355,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.810000Z",
       "timestamp_us": [
         100000,
         101000
@@ -5228,6 +5386,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.850000Z",
       "timestamp_us": [
         120000,
         121000
@@ -5258,6 +5417,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.910000Z",
       "timestamp_us": [
         140000,
         141000
@@ -5288,6 +5448,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.950000Z",
       "timestamp_us": [
         160000,
         161000
@@ -5318,6 +5479,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:07.990000Z",
       "timestamp_us": [
         180000,
         181000
@@ -5348,6 +5510,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.050000Z",
       "timestamp_us": [
         200000,
         201000
@@ -5378,6 +5541,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.090000Z",
       "timestamp_us": [
         220000,
         221000
@@ -5408,6 +5572,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.130000Z",
       "timestamp_us": [
         240000,
         241000
@@ -5438,6 +5603,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.190000Z",
       "timestamp_us": [
         260000,
         261000
@@ -5468,6 +5634,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.230000Z",
       "timestamp_us": [
         280000,
         281000
@@ -5498,6 +5665,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.270000Z",
       "timestamp_us": [
         300000,
         301000
@@ -5528,6 +5696,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.330000Z",
       "timestamp_us": [
         320000,
         321000
@@ -5558,6 +5727,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.370000Z",
       "timestamp_us": [
         340000,
         341000
@@ -5588,6 +5758,7 @@
       "setting": "high",
       "mode": "high",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.410000Z",
       "timestamp_us": [
         360000,
         361000
@@ -5618,6 +5789,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.470000Z",
       "timestamp_us": [
         380000,
         381000
@@ -5648,6 +5820,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.510000Z",
       "timestamp_us": [
         400000,
         401000
@@ -5678,6 +5851,7 @@
       "setting": "plus",
       "mode": "plus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.550000Z",
       "timestamp_us": [
         420000,
         421000
@@ -5708,6 +5882,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.610000Z",
       "timestamp_us": [
         440000,
         441000
@@ -5738,6 +5913,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.650000Z",
       "timestamp_us": [
         460000,
         461000
@@ -5768,6 +5944,7 @@
       "setting": "normal",
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.690000Z",
       "timestamp_us": [
         480000,
         481000
@@ -5798,6 +5975,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.750000Z",
       "timestamp_us": [
         500000,
         501000
@@ -5828,6 +6006,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.790000Z",
       "timestamp_us": [
         520000,
         521000
@@ -5858,6 +6037,7 @@
       "setting": "minus",
       "mode": "minus",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.830000Z",
       "timestamp_us": [
         540000,
         541000
@@ -5888,6 +6068,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.890000Z",
       "timestamp_us": [
         560000,
         561000
@@ -5918,6 +6099,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.930000Z",
       "timestamp_us": [
         580000,
         581000
@@ -5948,6 +6130,7 @@
       "setting": "low",
       "mode": "low",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:08.970000Z",
       "timestamp_us": [
         600000,
         601000
@@ -5978,6 +6161,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.030000Z",
       "timestamp_us": [
         620000,
         621000
@@ -6008,6 +6192,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.070000Z",
       "timestamp_us": [
         640000,
         641000
@@ -6038,6 +6223,7 @@
       "setting": "open",
       "mode": "open",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.110000Z",
       "timestamp_us": [
         660000,
         661000
@@ -6068,6 +6254,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.170000Z",
       "timestamp_us": [
         680000,
         681000
@@ -6098,6 +6285,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.210000Z",
       "timestamp_us": [
         700000,
         701000
@@ -6128,6 +6316,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.250000Z",
       "timestamp_us": [
         720000,
         721000
@@ -6158,6 +6347,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.310000Z",
       "timestamp_us": [
         740000,
         741000
@@ -6188,6 +6378,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.350000Z",
       "timestamp_us": [
         760000,
         761000
@@ -6218,6 +6409,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.390000Z",
       "timestamp_us": [
         780000,
         781000
@@ -6248,6 +6440,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.450000Z",
       "timestamp_us": [
         800000,
         801000
@@ -6278,6 +6471,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.490000Z",
       "timestamp_us": [
         820000,
         821000
@@ -6308,6 +6502,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.530000Z",
       "timestamp_us": [
         840000,
         841000
@@ -6338,6 +6533,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.590000Z",
       "timestamp_us": [
         860000,
         861000
@@ -6368,6 +6564,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.630000Z",
       "timestamp_us": [
         880000,
         881000
@@ -6398,6 +6595,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.670000Z",
       "timestamp_us": [
         900000,
         901000
@@ -6428,6 +6626,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.730000Z",
       "timestamp_us": [
         920000,
         921000
@@ -6458,6 +6657,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.770000Z",
       "timestamp_us": [
         940000,
         941000
@@ -6488,6 +6688,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.810000Z",
       "timestamp_us": [
         960000,
         961000
@@ -6518,6 +6719,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.870000Z",
       "timestamp_us": [
         980000,
         981000
@@ -6548,6 +6750,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.910000Z",
       "timestamp_us": [
         1000000,
         1001000
@@ -6578,6 +6781,7 @@
       "setting": 4.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:09.950000Z",
       "timestamp_us": [
         1020000,
         1021000
@@ -6608,6 +6812,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.010000Z",
       "timestamp_us": [
         1040000,
         1041000
@@ -6638,6 +6843,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.050000Z",
       "timestamp_us": [
         1060000,
         1061000
@@ -6668,6 +6874,7 @@
       "setting": 3.6,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.090000Z",
       "timestamp_us": [
         1080000,
         1081000
@@ -6698,6 +6905,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.150000Z",
       "timestamp_us": [
         1100000,
         1101000
@@ -6728,6 +6936,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.190000Z",
       "timestamp_us": [
         1120000,
         1121000
@@ -6758,6 +6967,7 @@
       "setting": 2.5,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.230000Z",
       "timestamp_us": [
         1140000,
         1141000
@@ -6788,6 +6998,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.290000Z",
       "timestamp_us": [
         1160000,
         1161000
@@ -6818,6 +7029,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.330000Z",
       "timestamp_us": [
         1180000,
         1181000
@@ -6848,6 +7060,7 @@
       "setting": 1.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.370000Z",
       "timestamp_us": [
         1200000,
         1201000
@@ -6878,6 +7091,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.430000Z",
       "timestamp_us": [
         1220000,
         1221000
@@ -6908,6 +7122,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.470000Z",
       "timestamp_us": [
         1240000,
         1241000
@@ -6938,6 +7153,7 @@
       "setting": 0.4,
       "mode": "normal",
       "phase": "rebooted",
+      "captured_utc": "2026-12-14T07:11:10.510000Z",
       "timestamp_us": [
         1260000,
         1261000
@@ -6964,6 +7180,8 @@
       "ratio_upper": 0.00015349740401195133
     }
   ],
+  "started_utc": "2026-12-14T07:11:00.000000Z",
+  "date": "2026-12-14",
   "equipment": {
     "ports_unloaded": true,
     "hardware_trip": true,
@@ -6999,7 +7217,6 @@
       }
     }
   },
-  "date": "2026-12-14",
   "open_before_enable": true,
   "before_boot": "0000000000000001",
   "baseline_V": 5.0196588780439715,
@@ -7931,5 +8148,6 @@
   },
   "readback_sha256": "bc1ad9e3fc000a2285bb9b0ca8c6173c99415d5324930e585891ce9a2c7f754b",
   "open_after_shutdown": true,
-  "outputs_off": true
+  "outputs_off": true,
+  "finished_utc": "2026-12-14T07:11:10.580000Z"
 }

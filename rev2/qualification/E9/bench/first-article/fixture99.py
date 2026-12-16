@@ -17,11 +17,14 @@ class Trial:
     def doc(self, key):
         return json.loads((self.folder/key).read_bytes())
 
-    def __call__(self, label, reason='', changes=None, **bounds):
+    def __call__(self, label, reason='', changes=None, *, prefix='E99', **bounds):
         original = copy.deepcopy(self.run)
-        saved = {}
+        saved = {self.folder/k:(self.folder/k).read_bytes() for k in ('qualification','reviewer')}
         try:
             self.run['measured_bounds'].update(bounds)
+            if changes and 'attempts' in changes and 'startup_uart' not in changes:
+                from sd_test import capture
+                changes=dict(changes,startup_uart=capture(self.run,changes['attempts']))
             for k, value in (changes or {}).items():
                 p = self.folder/k
                 saved[p] = p.read_bytes()
@@ -32,7 +35,7 @@ class Trial:
                 p.write_bytes(value if isinstance(value, bytes) else value.encode())
                 self.run['artifacts'][k]['sha256'] = digest(p)
             self.cli(not reason, reason or 'MANUAL REVIEW REQUIRED')
-            print('E99', label, 'REJECT' if reason else 'REVIEW', reason or 'manual only',
+            print(prefix, label, 'REJECT' if reason else 'REVIEW', reason or 'manual only',
                   sep=' | ', flush=True)
         finally:
             for path, raw in saved.items():

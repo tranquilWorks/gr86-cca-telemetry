@@ -1,9 +1,16 @@
-import copy,datetime,sys,tempfile
+import argparse,copy,datetime,sys,tempfile
 from pathlib import Path
 from inspect_run import *
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'procurement'))
 import quote
 
+parser=argparse.ArgumentParser(description='Disposable first-article inspection controls. No equipment.')
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument('--template',action='store_true',help='regenerate the blank draft and run the full suite')
+mode.add_argument('--challenge',action='store_true',help='original independent E9.9 cases only')
+mode.add_argument('--challenge-910',action='store_true',help='independent SD, display, review and UTC cases')
+mode.add_argument('--only',choices=['setup','sd','box','review','routine','utc'],help='one focused group')
+options=parser.parse_args()
 def reject(call):
     try:call()
     except (ValueError,KeyError):return
@@ -67,15 +74,16 @@ reject(lambda:retention(cross,'retained',.01))
 assert retention(a[:-1]+[dict(a[-1],backup_min_V=2.01)],'retained',.01)==2
 reject(lambda:retention(a[:-1]+[dict(a[-1],backup_min_V=2.0099999)],'retained',.01))
 print('PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard')
-template=dict(display_epoch_us=None,bus_edge_error_us=None,installed_boot='',calibration_sha256='',parent_run=None,parent_sha256=None,owner_refs='U401',cycle_ids=[],concurrent_load=False,serial='',board_sha=digest(root/'cad/GR86_Rev1.kicad_pcb'),lot='',run_id='',reviewer_id='',time_error_us=None,window_us=[None,None],
+template=dict(display_epoch_us=None,bus_edge_error_us=None,installed_boot='',calibration_sha256='',parent_run=None,parent_sha256=None,owner_refs='U401',cycle_ids=[],concurrent_load=False,serial='',board_sha=digest(root/'cad/GR86_Rev1.kicad_pcb'),lot='',run_id='',reviewer_id='',qualification_lead='',time_error_us=None,window_us=[None,None],
               channels=dict.fromkeys('analyzer power_peaks branch_currents loom display_wire presentation first retained reset_and_bulk receiver bus_turns ble_events'.split(),''),
               kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
-              media='',environment='',decoder='E9.9',utc_date='',instrument_record='',uncertainty_V=None,
+              media='',environment='',decoder='E9.9',inspection='E9.10',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
 template['artifacts']['record.csv']['file']='record.csv'
 for keys in acquisitions.SOURCES.values():template['artifacts'][keys[0]]['acquisition_id']=''
-if '--template' in sys.argv:Path(__file__).with_name('run-template.json').write_text(json.dumps(template,indent=2)+'\n')
+template['artifacts']['presentation']['acquisition_id']=''
+if options.template:Path(__file__).with_name('run-template.json').write_text(json.dumps(template,indent=2)+'\n')
 for n in (25,50):
     r=quote.requests(n)
     t=datetime.date(2026,12,14)
@@ -101,7 +109,7 @@ with tempfile.TemporaryDirectory() as d:
     run=copy.deepcopy(template)
     for key,v in run.items():
         if v=='':run[key]='TEST'
-    run.update(cycle_ids=['A','B'],concurrent_load=True,unit='02:00:00:00:00:09',calibration_crc='ABCDEF12',instrument_record='instruments',reviewer_id='independent',time_error_us=4,window_us=[0,60000000],
+    run.update(cycle_ids=['A','B'],concurrent_load=True,unit='02:00:00:00:00:09',calibration_crc='ABCDEF12',instrument_record='instruments',reviewer_id='independent',qualification_lead='qualifier',time_error_us=4,window_us=[0,60000000],
                channels={k:'test_'+k for k in template['channels']},utc_date='2026-01-01',uncertainty_V=.01,measured_bounds=m)
     evidence=root/'checks/82e'
     import subprocess
@@ -116,14 +124,15 @@ with tempfile.TemporaryDirectory() as d:
     stamps,=csv.DictReader(worker.splitlines())
     def history(lag=993):
         attempts={}
-        for key,offset in [('A',0),('B',2205000)]:
+        for key,offset in [('A',0),('B',3205000)]:
             item={k:int(v)+offset for k,v in stamps.items()}
             if key=='B':item['sync']=item['write']+lag*1000
             attempts[key]=[dict(item,attempt=1,lost=0)]
         return json.dumps(attempts)
     print('Compiled clock fixture us',stamps)
+    evidence=root/'checks/019'
     sim=json.loads((evidence/'host-station.json').read_text())
-    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.9')
+    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.9',inspection='E9.10')
     readback=(evidence/'host-station.json.post_cycle.uart').read_bytes().decode('ascii')
     def raw_adc(channel,v):
         a,b,c,d=sim['fits'][channel]
@@ -159,6 +168,7 @@ with tempfile.TemporaryDirectory() as d:
                 if r['test_id']=='A09':r['result']='PENDING'
                 else:r.update(result='PASS',measured='test',uncertainty='test',scope='test',
                     evidence=' '.join(acquisitions.SOURCES[r['test_id']]),**receipt(run,r['test_id']))
+                if r['test_id']=='I06':r.update(reviewer=run['qualification_lead'],sign_date=run['utc_date'])
                 if r['test_id']=='I07':r.update(reviewer=run['reviewer_id'],sign_date=run['utc_date'],operator_minutes=25,owner_minutes=10,rework_minutes=0,first_pass='yes',rework_cause='none')
             def write_record(target,items):
                 with target.open('w',newline='') as f:
@@ -191,15 +201,15 @@ with tempfile.TemporaryDirectory() as d:
                 path.write_text('t_us,phase,end_us,event_us,clock,media,enabled,traffic,bytes\n'+
                     ''.join(f'{j*10000},{phase},{j*10000+100},{j*10000+50},test_power_peaks,TEST,{int(j>0)},{action},{512 if j else 0}\n'
                             for j,(phase,action) in enumerate(zip(phases,['none','init','write','fsync','retry','write','write','write']))))
-            (evidence.parent/'f45'/('synthetic-'+key+'.csv')).write_bytes(path.read_bytes())
+            assert (evidence.parent/'f45'/('synthetic-'+key+'.csv')).read_bytes()==path.read_bytes()
         elif key=='ble_events':
-            path.write_text('t_us,cycle,automatic\n1000000,A,1\n3998980,B,1\n')
+            path.write_text('t_us,cycle,automatic\n1000000,A,1\n4998980,B,1\n')
         elif key=='attempts':path.write_text(history())
         elif key=='reset_and_bulk':
             def trace(sd=int(stamps['enable'])//1000,wr=int(stamps['write'])//1000,detect=100,
                       bs=int(stamps['enable'])//1000+205,bw=int(stamps['write'])//1000+205,lag=993,ready=25,slow=0,extend=0):
                 yield 't_us,cycle,sense,reset_n,worker,detect,sd,write,bleed_mA,leak_mA,residual_mA,error_mA,total_mA,kind,input_good,F1_lower_V,card_ready,recording_ready,D101_upper_V,U121_lower_V,ignition,gate,io_seen'
-                for cycle,base,reset,start,end in [('A',0,190,sd,wr),('B',2000,395,bs,bw)]:
+                for cycle,base,reset,start,end in [('A',0,190,sd,wr),('B',3000,395,bs,bw)]:
                     limit=lag if cycle=='B' else (int(stamps['sync'])-int(stamps['write']))//1000
                     crossing=slow if slow and cycle=='B' else -1
                     for i in range(-3,end+limit+2+(extend if cycle=='B' else 0)):
@@ -231,6 +241,12 @@ with tempfile.TemporaryDirectory() as d:
             path.write_bytes((evidence/'host-station.json.pre_cycle.uart').read_bytes())
         else:path.write_text('synthetic test '+key)
         meta.update(file=key,sha256=digest(path))
+    from sd_test import refresh
+    refresh(folder,run)
+    from box_test import setup as setup_box
+    setup_box(folder,run,link_rows)
+    from review_test import reviews, retime
+    reviews(folder,run)
     def review():
         (folder/'run.json').write_text(json.dumps(run))
         return inspect(folder)
@@ -239,6 +255,8 @@ with tempfile.TemporaryDirectory() as d:
     assert result['results']['first_lower_V']==.078
     import subprocess
     def cli(accepted,why=''):
+        if accepted and not run['parent_run']:
+            reviews(folder,run)
         (folder/'run.json').write_text(json.dumps(run))
         p=subprocess.run([sys.executable,str(Path(__file__).with_name('inspect_run.py')),str(folder)],capture_output=True,text=True)
         report=json.loads(p.stdout)
@@ -249,10 +267,37 @@ with tempfile.TemporaryDirectory() as d:
     from fixture99 import Trial
     from phase_test import check_phase
     trial=Trial(folder,run,cli)
-    if '--challenge' in sys.argv:
+    if options.template:
+        # A schema illustration only. No unit manifest, raw files or signature.
+        examples=dict(kind='synthetic',automatic_release=False,
+                      note='Abbreviated software fixtures. Never submit as evidence.',
+                      startup_uart=trial.doc('startup_uart'),display_runs=trial.doc('display_runs'),
+                      issued_recovery=trial.doc('issued_recovery'),phase=trial.doc('phase'),
+                      qualification=trial.doc('qualification'),reviewer=trial.doc('reviewer'),
+                      csv_first_rows={k:trial.rows(k)[0] for k in
+                          ('display_wire','issued_analyzer','analyzer','trace_oil','bus_turns','receiver','presentation')})
+        (evidence/'examples.json').write_text(json.dumps(examples,indent=2)+'\n')
+    if options.challenge:
         from challenge99 import challenge
         challenge(trial,trace)
         sys.exit(0)
+    extra=options.challenge_910
+    if options.only in (None,'sd'):
+        from sd_test import sd_checks
+        sd_checks(trial,trace,extra)
+    if options.only in (None,'box'):
+        from box_test import box_checks
+        box_checks(trial,extra)
+    if options.only in (None,'review'):
+        from review_test import review_checks
+        review_checks(trial,link_rows,extra)
+    if options.only in (None,'utc'):
+        from utc_test import checks
+        checks(extra)
+    if options.only=='routine':
+        from routine_test import exercise
+        exercise(folder,run,cli)
+    if options.only or extra:sys.exit(0)
     from retest_test import late_stop
     late_stop(trial)
     from isolation_test import check_isolation
@@ -284,7 +329,7 @@ with tempfile.TemporaryDirectory() as d:
         for i in range(1,len(lines)):
             fields=lines[i].split(',')
             if fields[1]==cycle:
-                t=int(fields[0])//1000-(2000 if cycle=='B' else 0)
+                t=int(fields[0])//1000-(3000 if cycle=='B' else 0)
                 fields[3]=str(int(t>=edge))
                 if cycle=='B' and t<edge:fields[4]='0'
                 lines[i]=','.join(fields)
@@ -300,6 +345,7 @@ with tempfile.TemporaryDirectory() as d:
     def replace_file(k,raw):
         (folder/k).write_text(raw)
         run['artifacts'][k]['sha256']=digest(folder/k)
+        if k=='attempts':refresh(folder,run)
     # A short contact bounce that the worker saw must be corroborated by
     # an open interval. A powered retry must show an off edge and discharge.
     saved_trace=(folder/'reset_and_bulk').read_text()
@@ -312,8 +358,10 @@ with tempfile.TemporaryDirectory() as d:
     replace_file('reset_and_bulk',encode([dict(r,detect=0) if r['t_us']=='802000' else r for r in raw]))
     cli(True,'MANUAL REVIEW')
     entries['A']=[dict(good,mount=None,write=None,sync=None,abort=870000),
-                  dict(good,attempt=2,detect=1024000,enable=1059000,access=1084000,mount=1084000,write=1099000)]
+                  dict(good,attempt=2,detect=1024000,enable=1059000,access=1084000,mount=1084000,write=1099000,sync=2092000)]
     replace_file('attempts',json.dumps(entries))
+    raw=list(csv.DictReader(trace(sd=1059,wr=1099)))
+    m['sd_s']=2.09302
     for row in raw:
         if row['cycle']=='A':
             t=int(row['t_us'])
@@ -326,6 +374,7 @@ with tempfile.TemporaryDirectory() as d:
     replace_file('attempts',json.dumps(entries))
     cli(False,'missing attempt')
     replace_file('attempts',history())
+    m['sd_s']=2.07802
     replace_file('reset_and_bulk',saved_trace)
     print('PASS seated bounce and failed powered retry, missing attempt and wrong off edge rejected')
     def change_row(text,index=0,**values):
@@ -350,10 +399,10 @@ with tempfile.TemporaryDirectory() as d:
     m['rs485_min_guard_us']=220
     radio=(folder/'ble_events').read_text()
     replace_file('reset_and_bulk','\n'.join(trace(extend=2922))+'\n')
-    replace_file('ble_events',change_row(radio,1,t_us=6998980))
+    replace_file('ble_events',change_row(radio,1,t_us=7998980))
     m['ble_s']=5
     cli(True,'MANUAL REVIEW')
-    bad_file('ble_events',lambda s:change_row(s,1,t_us=6998981),'late or unsupported BLE')
+    bad_file('ble_events',lambda s:change_row(s,1,t_us=7998981),'late or unsupported BLE')
     bad_file('ble_events',lambda s:change_row(s,1,automatic=0),'late or unsupported BLE')
     replace_file('ble_events',radio)
     replace_file('reset_and_bulk',saved_trace)
@@ -518,6 +567,9 @@ with tempfile.TemporaryDirectory() as d:
     # A prior failure can be superseded, never silently replaced.
     prior=folder.parent/'old'
     prior.mkdir()
+    base_meta=copy.deepcopy(run)
+    base_records=copy.deepcopy(records)
+    original_inputs={k:(folder/k).read_bytes() for k in ('reset_and_bulk','scope_power','startup_uart','phase','pressure')}
     parent=copy.deepcopy(run)
     parent.update(run_id='old')
     import shutil
@@ -525,15 +577,23 @@ with tempfile.TemporaryDirectory() as d:
     write_record(prior/'record.csv',[dict(r,run_id='old',first_pass='no' if r['test_id']=='I07' else '',result='FAIL' if r['test_id']=='A01' else r['result']) for r in records])
     with (prior/'record.csv').open() as f:failed=list(csv.DictReader(f))
     next(r for r in failed if r['test_id']=='A01')['evidence']='scope_power'
+    for k in ('I06','I07'):
+        retime(parent,failed,k)['result']='FAIL'
     write_record(prior/'record.csv',failed)
     parent['artifacts']['record.csv']['sha256']=digest(prior/'record.csv')
+    reviews(prior,parent)
     (prior/'run.json').write_text(json.dumps(parent))
+    separate_boot(folder,run,3,12)
+    retime(run,records,'A07',12,15)
+    retime(run,records,'I06',12,30)
+    retime(run,records,'I07',13)
     here=folder
     def bind(name,sha,first='no'):
         run.update(parent_run=name,parent_sha256=sha)
         write_record(folder/'record.csv',[dict(r,parent_run=name or '',parent_sha256=sha or '',
                     first_pass=first if r['test_id']=='I07' else '') for r in records])
         run['artifacts']['record.csv']['sha256']=digest(folder/'record.csv')
+        reviews(folder,run)
     bind('old',digest(prior/'run.json'),'yes')
     cli(False,'first-pass claim')
     bind('old',digest(prior/'run.json'))
@@ -585,13 +645,17 @@ with tempfile.TemporaryDirectory() as d:
         write_record(grand/'record.csv',[dict(r,run_id='middle',parent_run='old',parent_sha256=mid['parent_sha256'],
                      first_pass=first if r['test_id']=='I07' else '') for r in mid_rows])
         mid['artifacts']['record.csv']['sha256']=digest(grand/'record.csv')
+        reviews(grand,mid)
         (grand/'run.json').write_text(json.dumps(mid))
         bind('middle',digest(grand/'run.json'))
     mid=copy.deepcopy(mid)
     mid_rows=copy.deepcopy(records)
-    middle_boot=separate_boot(grand,mid,5)
+    middle_boot=separate_boot(grand,mid,5,10)
     for row in mid_rows:row['installed_boot']=middle_boot
     fresh_a01(grand,mid,mid_rows,original_trace,10)
+    retime(mid,mid_rows,'A07',10,15)
+    retime(mid,mid_rows,'I06',10,30)
+    retime(mid,mid_rows,'I07',11)
     middle('yes')
     cli(False,'first-pass claim')
     middle('no')
@@ -616,6 +680,11 @@ with tempfile.TemporaryDirectory() as d:
     assert draft['parent_sha256']==run['parent_sha256'] and draft['owner_refs']=='R122 U401'
     with (child/'record.csv').open() as f:
         assert all(r['factory_qty']=='365' and 'PROHIBITED' in r['factory_power'] for r in csv.DictReader(f))
+    # Start again from the original morning schedule after an early stop.
+    records=base_records
+    run.clear()
+    run.update(base_meta)
+    for k,data in original_inputs.items():(folder/k).write_bytes(data)
     for result in ('FAIL','BLOCKED'):
         tr=Path(__file__).with_name('traveler.py')
         key='early'+result

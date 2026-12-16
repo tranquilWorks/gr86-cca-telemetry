@@ -1,0 +1,17 @@
+{
+  "target": "GR86RX10",
+  "role": "characterization only",
+  "application_sha256": "69a0d06e37728ed34528a1a573c27859ac6f203d5cd46f1c9e4b0862a461518f",
+  "elf_sha256": "4b5f67c277baecabfc4ae907f4b282bb1530076dee32d94396b4752ad505d766",
+  "partition_sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+  "sources": {
+    "dash.h": "5df0da5f80ba29abc50b929a930315e5e84906c3d102c7cf45838be74870c7c8",
+    "frame.cpp": "e8780a89837c2fb1e623454ec69d912b4af4a1c3bdf1f5076518abd9a842b7cd",
+    "frame.h": "649b5b26aebb6197ece039c357b6bca43598c609a4477b232e89a9c56db064fe",
+    "glyphs.h": "ebe42aaa7ad76df849507846e6d6d7eb9b1cc13420a9be20ad57d94cde3bb9e6",
+    "observe.ino": "a2c23cb26cb31ef54ca820df01833616449ba757dfa221d1394a2b92bc582333",
+    "recorder.h": "b52311567b4a68fdd67b0839e6a16b6812333bf448b14c98cb6ef49d1e12d3b3",
+    "rev1_wire.h": "f63ffe9cd3ca5367378c88121056d85b03cd0a7e07dfa5c7ea672baca638b0c2",
+    "target.h": "bb3320df69fe2a8aea4dea42b62e0de75aa46fbf677c2cc34bc2d6cb9b0d310a"
+  }
+}

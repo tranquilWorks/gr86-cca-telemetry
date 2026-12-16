@@ -48,7 +48,7 @@ class Packet:
         return self.late+self.service
 
 
-def decode(row, error):
+def decode(row, error, *, external=False):
     """Decode the actual COBS bytes including the terminating zero."""
     text=row['frame_hex']
     size=uint(row['byte_count'],'analyzer byte count')
@@ -73,7 +73,12 @@ def decode(row, error):
     check(start<end and abs((end-start)-BYTE_US*size)<=error,'encoded frame duration')
     owner=row['direction']
     check(owner in ('logger','display'),'analyzer direction')
-    if owner=='logger':
+    if external:
+        check(set(row)=={'start_us','t_us','direction','byte_count','frame_hex'},
+              'issued run cannot supply receiver internals')
+        received=None
+        late=service=0
+    elif owner=='logger':
         check(row['rx_us'] and row['late_us'] and row['service_us'],'missing receiver service or wrong direction')
         received=D(row['rx_us'])
         late,service=(uint(row[k],'receiver service') for k in ('late_us','service_us'))
@@ -135,6 +140,8 @@ def grant(poll, reply, resume, turn, error, origin):
     check(all(abs(a-b)<=error for a,b in zip(actual,observed)),
           'analyzer turn or logger resume mismatch')
     check(abs(observed[2]-observed[1]-BYTE_US*reply.size)<=error,'reply encoded length')
+    if poll.received is None:
+        return request,min(guards),subscribe
     check(poll.elapsed+BYTE_US*reply.size+600<=duration and
           reply.start>=poll.received+240-error and
           reply.start-poll.received+poll.service+BYTE_US*reply.size+400+error<duration,
@@ -150,8 +157,9 @@ def receiver_evidence(wires, frames, received, turns, analyzer, meta, m):
           'analyzer uncertainty or logger time alignment')
     error=2*edge
     common=2*D(meta['time_error_us'])
-    check(len(wires)==len(received),'receiver coverage')
-    packets=[decode(r,error) for r in analyzer]
+    external=received is None
+    check(external or len(wires)==len(received),'receiver coverage')
+    packets=[decode(r,error,external=external) for r in analyzer]
     check(D(turns[0]['t_us'])<=t0 and D(turns[-1]['t_us'])>=t1,'incomplete bus capture')
     check(packets[0].kind==1 and packets[0].direction=='logger','missing initial HELLO')
     previous={}
@@ -177,15 +185,16 @@ def receiver_evidence(wires, frames, received, turns, analyzer, meta, m):
                   'dashboard reply clock')
             continue
         check(p.stamp<=p.start+origin+error and
-              (not prior or p.stamp>prior.stamp and p.received>prior.received),'logger clock or receiver order')
+              (not prior or p.stamp>prior.stamp and (external or p.received>prior.received)),'logger clock or receiver order')
+        observed=p.end if external else p.received
         if p.kind==1:
             check(not p.flags and len(p.payload)==16,'HELLO header')
             token,schema,revision,_=struct.unpack('<QIHH',p.payload)
             check(token and (schema,revision)==(0x8601,1) and boot in (None,token)
-                  and (hello is None or p.received-hello+error<=1800000),'HELLO expiry, schema or reboot')
-            boot,hello=token,p.received
+                  and (hello is None or observed-hello+error<=1800000),'HELLO expiry, schema or reboot')
+            boot,hello=token,observed
             continue
-        check(hello is not None and p.received-hello+error<=1800000,'HELLO expiry')
+        check(hello is not None and observed-hello+error<=1800000,'HELLO expiry')
         if p.kind==0x20:
             check(i+2<len(packets) and len(guards)<len(turns) and pending is None,
                   'incomplete grant or missing reply')
@@ -210,11 +219,19 @@ def receiver_evidence(wires, frames, received, turns, analyzer, meta, m):
             check(not p.flags and len(p.payload)==28,'lap frame')
         elif p.kind==3:
             check(samples<len(wires) and pending is None,'unmatched analyzer batch')
-            wire,rx=wires[samples],received[samples]
+            wire=wires[samples]
             samples+=1
             channels,value,tx_age,expected=pressure(p)
             check(channels==SUBSCRIBED or (not subscribed and p.end<t0),'negotiated batch layout')
             end,src=D(wire['t_us']),D(wire['source_us'])
+            if external:
+                check(wire['sequence']==str(p.seq) and wire['pressure_Pa']==str(value)
+                      and wire['validity']=='1' and wire['quality']=='0' and abs(end-p.end)<=error
+                      and abs(src+origin-(p.stamp-tx_age))<=common,
+                      'issued wire sample or acquisition mismatch')
+                states[wire['id']]=(p.end,hello)
+                continue
+            rx=received[samples-1]
             t,observed_hello,gap=map(D,(rx['t_us'],rx['hello_us'],rx['oil_gap_upper_us']))
             check(rx['id']==wire['id'] and rx['pressure_Pa']==wire['pressure_Pa']==str(value)
                   and rx['boot']==f'{boot:016X}' and rx['accepted']=='1'
@@ -237,10 +254,18 @@ def receiver_evidence(wires, frames, received, turns, analyzer, meta, m):
     check(samples==len(wires) and len(turns)==len(guards) and pending is None,
           'analyzer batches or poll coverage')
     for frame in frames:
+        if external:
+            packet_end,hello=states[frame['id']]
+            at=D(frame['t_us'])
+            check(at>=packet_end+common and at-hello+common<=1800000,'issued frame or HELLO expiry')
+            continue
         t,age,hello=states[frame['id']]
         at=D(frame['t_us'])
         check(at-t>=common and age+at-t+common<=250000 and at-hello+common<=1800000,
               'frame before receiver or expired')
     check(D(m['rs485_min_guard_us'])==min(guards),'rs485_min_guard_us')
-    return dict(receiver_batches=len(states),max_oil_service_us=float(maximum),
+    if external:
+        return dict(logger_boot=f'{boot:016X}',turns=len(turns),analyzer_frames=len(packets),
+                    min_guard_us=float(min(guards)),receiver_internals='unobserved')
+    return dict(logger_boot=f'{boot:016X}',receiver_batches=len(states),max_oil_service_us=float(maximum),
                 turns=len(turns),analyzer_frames=len(packets),min_guard_us=float(min(guards)))

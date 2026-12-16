@@ -1,0 +1,55 @@
+GR86 B3-E9.10 · 16 December 2026 · First-article verification
+Branch design/asc-r2d-e9
+Original 0192b7ff40c137b9eee9db5f14eca1620d07cc29
+Assignment 5494a4450293d844e5bd84ce9a42b5263bb07f12
+Engineering SHA and both worktree records in rev2/reviews/B3-E9/0192b7f/CLOSURE.md
+
+Scope and method
+  Replayed the six E9.9 diagnostics on the original engineering tree (baseline.txt).
+  Host evidence and synthetic originals only. REVIEW requires manual review.
+  No board, production source, manufacturing or issued image changes.
+  See ACTIONS.csv for the physical measurements that remain open.
+
+SD · PASS locally
+  The compiled worker reached first telemetry sync in 2,078,020 us including uncertainty.
+  A 3.1 s delay produced 5,178,020 us from the same F1 origin and failed the deadline.
+  Reject 25 ms and 40 ms, early header, first write, unrelated boot, lost records,
+  clock errors, changed UART and mismatched attempts. Allow a late first write.
+  At half a native tick, 999,500 us was eligible and 999,499 us was too early.
+  Corrected 5,000,000 us met the limit. One microsecond more failed it.
+
+Dashboard · PASS locally
+  Three clean bench builds matched (build.txt). No instrumentation on the issued target.
+  The bench decoder, recorder, binary stream, host collector and inspector retained
+  2,166 events and 602 clock anchors. Issued-only collection left characterization pending.
+  Identical public traces hid 1,914 different ages. First ages were 15,960 and 16,060 us.
+  Rejected swapped images, loss, substituted observations and an age-preserving service guess.
+  Verified expiry at 250,000 us versus 250,001 us including the capture error.
+  Observer effect is a screening allowance. Measure it on the actual equipment.
+
+Retest · PASS locally
+  Both sealing and inspection rejected the original 08:00 I07 and a fresh 11:00
+  I07 after noon A01. Fresh 12:30 I06 and 13:00 I07 allowed manual review only.
+  Rejected replaced files, stale digests, overlapping times and non-independent identities.
+  Retained failed A01, I03, partial stops, multigeneration history and the separate A09 gate.
+
+UTC · PASS locally
+  Phoenix 18:30 on December 16 and UTC 01:30 on December 17 produced the same record.
+  A certificate expiring at midnight passed 1 us before, failed at and 1 us after.
+  Rollover through final shutdown retained the failed acquisition and stopped the run.
+  Historical audit dates and deterministic simulation remained reproducible.
+
+Additional checks
+  The first draft admitted three more impossible histories (challenge-before.txt).
+  The final challenge rejects bus completion before record generation, a clean
+  conversion before logger boot and an ancestor observer ID on a new A06.
+  See integrated.txt for 67 normal diagnostic lines, challenge.txt for the separate
+  35 challenges, and pps.txt for 64 two-boot clock trials (46 rejects and 18 accepts).
+  The E9.8 and E9.9 golden decisions remain in checks/07b and checks/f45.
+
+Reproduction from E9 in separate clean worktrees with fresh absolute output paths
+  bash tools/verify910.sh integrated "$scratch/first"
+  bash tools/verify910.sh challenge "$scratch/second"
+  See VERIFICATION.md for prerequisites, report generation and comparison.
+  Each driver invokes the unchanged tools/verify99.sh mode and checks the protected paths.
+  I01, real captures, A09 and release remain open. No order or physical operation.

@@ -2,6 +2,7 @@
 import secrets,time,argparse,datetime as dt,hashlib,importlib,json,math,re,sys
 from pathlib import Path
 from trim import choose,predict,OPEN
+import utc_time as utc
 
 HERE=Path(__file__).resolve().parent
 IMAGE=hashlib.sha256((HERE.parent/'checks/images/cca_telemetry.ino.bin').read_bytes()).hexdigest()
@@ -20,6 +21,7 @@ def voltage(level):
 
 class Simulation:
     simulated=True
+    simulated_start=dt.time(7,11)
     def __init__(self,fault=''):
         self.boot=1
         self.fault=fault
@@ -131,20 +133,42 @@ def parse_final(raw,unit):
     return parsed
 
 def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces=None):
-    report.update(version=4,serial=serial,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
+    report.update(version=5,serial=serial,unit=dut,mode='simulated' if fixture.simulated else 'fixture',verdict='abort',commands=[],readings=[])
     deadline=time.monotonic()+180
+    started=previous=None
+    def sample():
+        if not fixture.simulated:
+            return utc.now()
+        # Only simulations and read-only transcript replay use a fixed date.
+        if previous is None:
+            return dt.datetime.combine(audit_date or dt.date(2026,12,14),
+                                       fixture.simulated_start,dt.timezone.utc)
+        return previous+dt.timedelta(milliseconds=10)
+    def time_check():
+        nonlocal previous
+        t=sample()
+        if t<previous or t.date()!=started.date() or t-started>dt.timedelta(seconds=180):
+            report.update(verdict='abort',clock_fault_utc=utc.stamp(t))
+            raise ValueError('UTC rollover, clock reversal or timeout')
+        previous=t
+        return utc.stamp(t)
     def guard():
+        time_check()
         require(time.monotonic()<deadline and fixture.guarded(),'fixture timeout or trip')
     def cmd(s):
         guard()
         report['attempted_command']=s
         answer=fixture.command(s)
-        guard()
         report['commands'].append([s,answer])
         del report['attempted_command']
+        guard()
         return answer
     try:
         fixture.off()
+        require(fixture.simulated or audit_date is None,'physical clock override')
+        started=previous=sample()
+        today=started.date()
+        report.update(started_utc=utc.stamp(started),date=today.isoformat())
         require(serial.strip() and (fixture.simulated or serial!='SIM'),'unit serial required')
         require(fixture.is_off() and connected,'connection confirmation or unsafe output')
         meta=fixture.metadata()
@@ -154,9 +178,6 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
                 5.25<=meta['range_V']<=10 and 0<meta['uncertainty_V']<=.003,'fixture limits')
         require(meta.get('ports_unloaded') is True and meta.get('hardware_trip') is True and
                 0<meta.get('watchdog_ms',0)<=1000,'unloaded ports, hardware cutoff and watchdog required')
-        today=dt.date(2026,12,14) if fixture.simulated else dt.date.today()
-        if audit_date:today=audit_date
-        report["date"]=today.isoformat()
         for k in ['DAC','DMM','relay','supply']:
             m=meta['instruments'][k]
             require(m['serial'] and dt.date.fromisoformat(m['cal'])<=today<dt.date.fromisoformat(m['due']),'instrument date')
@@ -167,6 +188,7 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
             return answer
         require(tuple(fixture.contacts())==(False,False),'contacts closed before power')
         report['open_before_enable']=True
+        time_check()
         fixture.power_on()
         guard()
         def contacts(mode):
@@ -205,12 +227,15 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
             mode=setting if k=='EXC' else 'normal'
             fixture.disable_stimulus()
             contacts('open')
+            guard()
             fixture.set(setting if k=='SIG' else 2.5,mode)
             contacts(mode)
             values=[]
             meters=[]
             for _ in range(3):
+                guard()
                 sig,exc,amps,stable=fixture.observe()
+                captured=time_check()
                 contacts(mode)
                 meters.append((sig,exc))
                 if mode=='open':require(abs(exc-base)<=.001 and abs(sig-2.5)<.025,'open baseline')
@@ -245,7 +270,7 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
                     report.setdefault('open_signal',[]).append([t,sig,float(match[3]),err,uncertainty])
                 values.append((raw,known))
                 report['readings'].append(dict(channel=k,setting=setting,mode=mode,phase=phase,
-                    timestamp_us=t,meter_V=[sig,exc],amps=amps,uncertainty_V=uncertainty,
+                    captured_utc=captured,timestamp_us=t,meter_V=[sig,exc],amps=amps,uncertainty_V=uncertainty,
                     raw_V=[None if probe else float(match[3]),raw if probe else float(match[4])]))
             require(all(max(v)-min(v)<=.001 for v in zip(*meters)),'unstable meter')
             return values
@@ -366,6 +391,7 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
         report['pre_cycle']=report['commands'][-2][1]
         report['parsed']=parse_final(report['pre_cycle'],dut)
         report['pre_sha256']=hashlib.sha256(report['pre_cycle'].encode()).hexdigest()
+        guard()
         trace=fixture.reboot()
         contacts('open')
         after=identity()
@@ -391,15 +417,34 @@ def run(dut,fixture,report,connected=False,serial='SIM',*,audit_date=None,nonces
         fixture.off()
         report['open_after_shutdown']=tuple(fixture.contacts())==(False,False)
         report['outputs_off']=fixture.is_off() and report['open_after_shutdown']
+        if started is not None:
+            # Preserve both dates even on a failed run. Shutdown always comes first.
+            stopped=sample()
+            report['finished_utc']=utc.stamp(stopped)
+            if (stopped<previous or stopped.date()!=today or stopped-started>dt.timedelta(seconds=180)
+                    or time.monotonic()>=deadline):
+                report['verdict']='abort'
+                require(report['outputs_off'],'shutdown failed')
+                raise ValueError('UTC rollover, clock reversal or timeout')
         if not report['outputs_off']:report['verdict']='abort'
         require(report['outputs_off'],'shutdown failed')
 
 def audit(record,date):
     """Run the exact acceptance arithmetic against a read-only transcript."""
+    require(record['version']==5 and record['mode']=='fixture' and record['date']==date.isoformat(),
+            'station version, mode or UTC date')
+    start=utc.observed(record['started_utc'])
+    finish=utc.observed(record['finished_utc'])
+    require(start.date()==date==finish.date() and start<=finish<=start+dt.timedelta(seconds=180),
+            'station UTC span')
+    previous=start
+    for r in record['readings']:
+        observed=utc.observed(r['captured_utc'])
+        require(previous<=observed<=finish,'station UTC reading order')
+        previous=observed
     commands=iter(record['commands'])
     observations=iter(record['readings'])
     class Transcript(Simulation):
-        simulated=False
         def command(self,s):
             item=next(commands,None)
             require(item and len(item)==2 and item[0]==s,'missing or out-of-order command')
@@ -414,6 +459,11 @@ def audit(record,date):
     expected={}
     tokens=(s[9:] for s,_ in record['commands'] if s.startswith('CAL BOOT '))
     run(record['unit'],Transcript(),expected,True,record['serial'],audit_date=date,nonces=tokens)
+    # Clock values are observations, validated above. Recompute every
+    # electrical, identity and instrument result for the original UTC date.
+    expected.update(mode='fixture',started_utc=record['started_utc'],finished_utc=record['finished_utc'])
+    for dst,src in zip(expected['readings'],record['readings'],strict=True):
+        dst['captured_utc']=src['captured_utc']
     require(json.loads(json.dumps(expected,allow_nan=False))==record,'station replay or evidence mismatch')
 
 def persist(path,report):
@@ -422,7 +472,7 @@ def persist(path,report):
             with Path(str(path)+'.'+key+'.uart').open('xb') as f:f.write(report[key].encode('ascii'))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser()
+    p=argparse.ArgumentParser(description='Station v5. One UTC acquisition day, abort and retain the run on rollover.')
     p.add_argument('report',type=Path)
     p.add_argument('--adapter',help='commissioned Python module providing open_fixture()')
     p.add_argument('--unit',default='02:00:00:00:00:09')

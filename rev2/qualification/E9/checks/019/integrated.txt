@@ -1,0 +1,67 @@
+E910 | SD CLI nonce, original CRLF readout and closing proof | REVIEW | manual only
+E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000 | elapsed from F1 with errors 2078020 us
+E910 | SD compiled 0 ms delay | REVIEW | manual only
+E910 | SD worker delay 3100 ms | SD attempt 1 us detect=613000 enable=648000 access=673000 mount=3773000 data=3788000 sync=4781000 | elapsed from F1 with errors 5178020 us
+E910 | SD compiled 3100 ms delay | REJECT | late recording
+E910 | SD mount +0 ms claimed sync after 25 ms | REJECT | durable sync timer
+E910 | SD mount +0 ms claimed sync after 40 ms | REJECT | durable sync timer
+E910 | SD mount +3100 ms claimed sync after 25 ms | REJECT | durable sync timer
+E910 | SD late first write, sync 1 ms later | REVIEW | manual only
+E910 | SD same stamps, replaced status bytes | REJECT | closing proof
+E910 | SD copied summary | REJECT | summary disagrees
+E910 | SD early header | REJECT | SD UART attempt sync
+E910 | SD write stamp | REJECT | SD UART attempt sync
+E910 | SD lost records | REJECT | UART attempt loss
+E910 | SD saturated | REJECT | saturated
+E910 | SD attempt reorder | REJECT | attempt index
+E910 | SD loss on console | REJECT | console loss
+E910 | SD queue overflow | REJECT | SD queue overflow
+E910 | SD missing data | REJECT | inactive or no durable
+E910 | SD missing active session | REJECT | inactive or no durable
+E910 | SD other cycle | REJECT | cycle or capture
+E910 | SD other boot on bus | REJECT | recording identity
+E910 | SD bad alignment | REJECT | worker alignment
+E910 | SD status outside uptime | REJECT | response timing
+E910 | D1 prepare, CDC, oil, export, index, inspect | REVIEW | manual only
+E910 | D1 issued-only PENDING | observer CLI events 2166 clock anchors 602
+E910 | D1 schedule 300 us, first age 15960 us | REVIEW | manual only
+E910 | D1 schedule 400 us, first age 16060 us | REVIEW | manual only
+E910 | D1 identical public trace ca2ef9717e79330c03c187e78b6022ff08f6043f68aee44fb12f6eb54aacb472 | 1914 observed ages differ
+E910 | D1 issued wrong app | REJECT | issued or characterization image
+E910 | D1 characterization wrong app | REJECT | issued or characterization image
+E910 | D1 other unit | REJECT | display unit
+E910 | D1 other configuration | REJECT | display unit
+E910 | D1 truncated raw | REJECT | short or trailing
+E910 | D1 issued as characterization | REJECT | trace version
+E910 | D1 cross-run challenge | REJECT | trace setup
+E910 | D1 overflow | REJECT | trace loss
+E910 | D1 dropped record | REJECT | trace loss
+E910 | D1 skipped receive | REJECT | trace loss
+E910 | D1 wire mismatch | REJECT | frame CRC
+E910 | D1 raw age substitution | REJECT | measured decoder
+E910 | D1 clock drift | REJECT | clock uncertainty
+E910 | D1 common clock shifted | REJECT | clock alignment
+E910 | D1 missing oil service | REJECT | external coverage
+E910 | D1 understated oil service | REJECT | oil service evidence
+E910 | D1 issued oil service uncertainty | REJECT | logger oil service
+E910 | D1 guessed service | REJECT | guessed receiver
+E910 | D1 incorrect production glyph | REJECT | camera does not match
+E910 | D1 characterization camera substituted | REJECT | substituted display
+E910 | D1 issued last_live_us | REJECT | stale display
+E910 | D1 issued automatic | REJECT | manual restart
+E910 | D1 issued glyph_psi | REJECT | automatic display rejoin
+E910 | S3 reused 08:00 | REJECT | I07 reused review
+E910 | S3 fresh 11:00 | REJECT | I07 precedes or overlaps
+E910 | S3 replaced original | REJECT | I06 stale evidence digest
+E910 | S3 same signer | REJECT | I06 and I07 independence
+E910 | S3 lead recorded a measurement | REJECT | I06 recorded measurements
+E910 | S3 early I06 | REJECT | I06 precedes or overlaps
+E910 | S3 ambiguous I07 | REJECT | I07 precedes or overlaps
+E910 | S3 changed A01 before prior approval | REJECT | acquisition order or overlap A01
+E910 | S3 12:00 A01 -> 12:30 qualification -> 13:00 review | REVIEW | manual only
+E910 | UTC Phoenix 2026-12-16 18:30 = 2026-12-17 01:30Z | PASS | same station, phase and traveler date
+E910 | UTC certificate due 17th, midnight -1 / 0 / +1 us | PASS / REJECT / REJECT
+E910 | UTC future report rejected and rollover shutdown retained | FAIL | sealed I05 stop
+E910 | S3 signed A09 overlapping I07 and unit starting during A09 | REJECT | routine order
+E910 | SD routine typed 25 ms and matching forged UART | REJECT | edge and worker timer
+E910 | S3 routine measurement replacement, early or self-review, repeated receipt | REJECT | independent review

@@ -159,6 +159,8 @@ def check_loaded(trial):
         rates={k:float(v) for k,v in bounds.items()}
         for key in ('visible_Hz','rs485_wire_Hz'):
             rates[key]=float(Decimal(bounds[key]).quantize(Decimal('.001'),rounding=ROUND_FLOOR))
+        from box_test import with_observer
+        with_observer(trial,case)
         trial('D1 compiled loaded sender, receiver, service and camera schedule',changes=case,
               rs485_min_guard_us=312,**rates)
         print('E99 | D1 compiled 60 s',len(case['analyzer']),'frames',len(case['bus_turns']),

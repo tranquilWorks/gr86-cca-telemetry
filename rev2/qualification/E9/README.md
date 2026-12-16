@@ -1,10 +1,12 @@
 # GR86 B3-E9 · Profile 7 · Engineering hold
 
-**[E9.9 inspection and timing decisions](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.10 first-article verification](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
-[Seven review findings and corrections](../../reviews/B3-E9/f450351/CLOSURE.md) · [Current register](checks/f45/ACTIONS.csv) · [Reproduction results](checks/f45/run.txt) · [Earlier routing review](ROUTING-RESPONSE.md)
+[Four verification findings](../../reviews/B3-E9/0192b7f/CLOSURE.md) · [Current register](checks/019/ACTIONS.csv) · [Reproduction results](checks/019/run.txt) · [Previous verification](../../reviews/B3-E9/f450351/CLOSURE.md) · [Earlier routing review](ROUTING-RESPONSE.md)
 
-Pair E9.6 firmware, the E9.9 desktop decoder and [new traveler](bench/first-article/CAPTURES.md), and version 4 station records with the unchanged E9.5 PCB. The unchanged E9.8 quotation packet and F98 contact drawing remain current for supplier review. Keep sealed earlier evidence with its original procedure. Confirm the proposed 0 dBm profile, ≤240 mA module and ≤180 mA card on hardware. The 930 mA ceiling remains. A 12 V return depends on the actual cold path drop. See the [operating conditions and failure controls](REVISION.md#power-and-recovery).
+Pair E9.6 firmware, the E9.9 desktop decoder and [E9.10 traveler](bench/first-article/CAPTURES.md), and version 5 station records with the unchanged E9.5 PCB. The unchanged E9.8 quotation packet and F98 contact drawing remain current for supplier review. Keep sealed earlier evidence with its original procedure. Confirm the proposed 0 dBm profile, ≤240 mA module and ≤180 mA card on hardware. The 930 mA ceiling remains. A 12 V return depends on the actual cold path drop. See the [operating conditions and failure controls](REVISION.md#power-and-recovery).
+
+Use [first-sync evidence](bench/first-article/SD-CAPTURE.md) and the [two-run display procedure](bench/first-article/trace/README.md). GR86RX10 is a separate characterization build. Keep the issued logger and dash images unchanged. Obtain fresh qualification and independent review on each representative. No synthetic result authorizes release.
 
 [Factory sourcing](bench/procurement/README.md) · [Onboard GPS backup](bench/retention/README.md) · [Inspection and test plan](bench/first-article/ITP.md) · [Acceptance procedure](bench/first-article/ATP.md) · [Regression results](bench/results.txt)
 

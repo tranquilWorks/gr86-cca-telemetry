@@ -10,13 +10,14 @@ import sys
 
 from inspect_run import check, digest, loads, root
 from calibrate import audit, canonical, parse_final
+import utc_time as utc
 
 STAGES = ('begin', 'finish')
 
 
 def identity(station_path, station, meta, purpose):
     """Bind both challenges to one exact station file, setup and acquisition."""
-    check(station['version'] == 4 and station['mode'] == 'fixture'
+    check(station['version'] == 5 and station['mode'] == 'fixture'
           and station['verdict'] == 'electrical sweep only'
           and station['outputs_off'] is True and station['open_after_shutdown'] is True,
           'station shutdown required')
@@ -27,15 +28,15 @@ def identity(station_path, station, meta, purpose):
     keys = ('lot', 'serial', 'unit', 'utc_date', 'media', 'harness', 'logger_sha', 'run_id')
     check(all(isinstance(meta[k], str) and meta[k].strip() and not meta[k].startswith('<')
               for k in keys), 'phase identifiers')
-    return dict(version=1, purpose=purpose, connected_while_off=True,
+    return dict(version=2, purpose=purpose, connected_while_off=True,
                 station_sha256=digest(station_path), **{k:meta[k] for k in keys})
 
 
-def nonce(context, stage, salt, begin=None):
+def nonce(context, stage, salt, started, begin=None):
     # A new random salt on each call. The finish challenge commits to the
     # actual opening exchange. A stale transcript cannot be relabelled.
     check(re.fullmatch('[0-9a-f]{32}', salt), 'phase challenge salt')
-    data = json.dumps([context, stage, salt, begin], sort_keys=True,
+    data = json.dumps([context, stage, salt, started, begin], sort_keys=True,
                       separators=(',', ':')).encode('ascii')
     return hashlib.sha256(data).hexdigest()[:16].upper()
 
@@ -49,10 +50,15 @@ def validate(proof, context, station, *, opening=False):
     used = {cmd for cmd,_ in station['commands'] if cmd.startswith('CAL BOOT ')}
     salts = set()
     boot = None
+    after = utc.end(station['finished_utc'])
     for stage in stages:
         item = proof[stage]
-        check(set(item) == {'salt','command','reply','show'}, 'phase exchange fields')
-        command = 'CAL BOOT ' + nonce(context, stage, item['salt'],
+        check(set(item) == {'salt','command','reply','show','started_utc','finished_utc'}, 'phase exchange fields')
+        start,stop = item['started_utc'],item['finished_utc']
+        check(after<=utc.observed(start)<=utc.observed(stop) and
+              start[:10]==stop[:10]==context['utc_date'], 'phase UTC order or rollover')
+        after=utc.end(stop)
+        command = 'CAL BOOT ' + nonce(context, stage, item['salt'], start,
                                       None if stage == 'begin' else proof['begin'])
         check(item['command'] == command and command not in used and item['salt'] not in salts,
               'stale phase challenge')
@@ -157,15 +163,26 @@ def capture(args):
               binding['run_id'] == folder.name, 'phase directory')
         context = identity(path, station, binding, binding['purpose'])
         validate(proof, context, station, opening=True)
+    started=utc.stamp(utc.now())
+    previous=station if args.stage=='begin' else proof['begin']
+    check(started[:10]==context['utc_date'] and utc.parse(started)>=utc.end(previous['finished_utc']),
+          'phase UTC order or rollover')
     salt = secrets.token_hex(16)
-    command = 'CAL BOOT ' + nonce(context, args.stage, salt, proof.get('begin'))
+    command = 'CAL BOOT ' + nonce(context, args.stage, salt, started, proof.get('begin'))
     print(command, flush=True)
     reply = sys.stdin.buffer.readline(256).decode('ascii')
     print('CAL SHOW', flush=True)
     show = b''.join(sys.stdin.buffer.readline(512) for _ in range(6)).decode('ascii')
-    proof[args.stage] = dict(salt=salt, command=command, reply=reply, show=show)
+    proof[args.stage] = dict(salt=salt, command=command, reply=reply, show=show,
+                             started_utc=started, finished_utc=utc.stamp(utc.now()))
     opening = args.stage == 'begin'
-    boot = validate(proof, context, station, opening=opening)
+    try:
+        boot = validate(proof, context, station, opening=opening)
+    except (ValueError, KeyError, TypeError, IndexError):
+        # Preserve both clocks and the original exchange, with no credit.
+        with (folder/('phase-'+args.stage+'-abort.json')).open('x') as stream:
+            json.dump(proof,stream,indent=2)
+        raise
     with (part if opening else target).open('x') as stream:
         json.dump(proof, stream, indent=2)
         stream.write('\n')

@@ -15,6 +15,10 @@ bash tools/test.sh
 
 [Source inventory](firmware-source/firmware/rev1/SOURCE_MANIFEST.json) and [image digests](checks/images/SHA256SUMS) bind the run. The [two clean builds](checks/f45/build.txt) matched the issued application and partition files. The logger uses 877,959 bytes in a 3,342,336 byte slot. Screen uses 340,147 bytes. The logger and screen files are 878,112 and 340,288 bytes including headers and alignment. Static RAM use is 83,100 and 24,012 bytes respectively. The logger [8 MB layout](checks/images/partitions.csv) has NVS, OTA metadata and two 0x330000 slots starting at 0x10000 and 0x340000. Capacity alone does not qualify OTA. Signed updates remain deferred. Require authenticated hardware match, idle vehicle, interrupted-update tests, rollback on failed health, retained calibration and a tested wired rescue path.
 
+## E9.10 bench tools
+
+The issued applications and E9.9 desktop format stay fixed. Use [the inspection schema](bench/first-article/CAPTURES.md) and [station v5](station/README.md#utc-acquisition-day) for new evidence. The [separate dashboard build](bench/first-article/trace/README.md) stages the original receiver with RAM recording hooks outside the product sources. Only the [characterization profile](bench/first-article/trace/profile.json) identifies its binary. It has no product or quotation role. [The SD reader](bench/first-article/SD-CAPTURE.md) uses existing CAL BOOT and SHOW STATS output. No logger replacement is required.
+
 ## Runtime contract
 
 * Logger requests the powered interface after 500 ms of qualified upstream health and MCP initialization. Downstream faults latch. Recovery attempts are capped at two following detected upstream loss. Manual off remains available. Keep the screen absent during the first logger-only test. CAN1 remains Classical 500 kbit/s listen-only with no TX queue. Hardware R301 is fitted. Separate CAN2 passive reception and the opt-in GJP Gen2 3.3.4 0x70A decoder have no bridge to CAN1. No defined active accessory or cluster receiver has been qualified. No active publication enabled.

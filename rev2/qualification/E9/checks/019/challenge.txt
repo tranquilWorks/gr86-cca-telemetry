@@ -1,0 +1,41 @@
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E910 | SD tick floor 1000000 | REVIEW | manual only
+E910 | SD tick floor 999999 | REJECT | durable sync timer
+E910 | SD half tick phase, elapsed 999500 | REVIEW | manual only
+E910 | SD half tick phase, elapsed 999499 | REJECT | durable sync timer
+E910 | SD header completion 4078019 | REVIEW | manual only
+E910 | SD header completion 4078020 | REJECT | header timer
+E910 | SD mount deadline 5000000 | REVIEW | manual only
+E910 | SD mount deadline 5000001 | REJECT | late recording
+E910 | SD calibrated clock 249.5 ppm + 0.5 ppm uncertainty | REVIEW | manual only
+E910 | SD calibrated clock -249.5 ppm + 0.5 ppm uncertainty | REVIEW | manual only
+E910 | SD calibrated clock 249.501 ppm + 0.5 ppm uncertainty | REJECT | clock drift
+E910 | SD bus transfer predates first record | REJECT | SD header or data bus order
+E910 | SD closing reply from other boot | REJECT | closing proof
+E910 | SD uncertainty dominates | REJECT | clock uncertainty
+E910 | D1 paired shift 36 | REVIEW | manual only
+E910 | D1 paired shift 36.001 | REJECT | observer effect
+E910 | D1 repeated frame ordinal | REJECT | trace sequence
+E910 | D1 wrong ELF fingerprint | REJECT | running image
+E910 | D1 inferred issued service | REJECT | cannot supply receiver
+E910 | D1 conversion before reboot | REJECT | recovery source
+E910 | D1 rejoin after only two conversions | REJECT | recovery source
+E910 | D1 confirmed invalid age 250000 us | REVIEW | manual only
+E910 | D1 confirmed invalid age 250001 us | REJECT | stale display
+E910 | D1 age-preserving guess | REJECT | guessed receiver
+E910 | S3 new A06 with ancestor observer | REJECT | A06 reused observer receipt
+E910 | S3 ancestor I06 receipt | REJECT | I06 reused review
+E910 | S3 decision spacing 000000 us | REJECT | I07 precedes or overlaps
+E910 | S3 decision spacing 000001 us | REVIEW | manual only
+E910 | S3 rounded qualification second | REJECT | I07 precedes or overlaps
+E910 | S3 A06 before new A01 | REJECT | acquisition order or overlap A06
+E910 | S3 replaced qualification bytes | REJECT | I07 stale evidence digest
+E910 | S3 12:00 A01 -> 12:30 qualification -> 13:00 review | REVIEW | manual only
+E910 | UTC last guard before midnight, shutdown at midnight | ABORT | retained full sweep
+E910 | UTC physical override, future phase, rollover phase and out-of-range reading | REJECT
+E910 | UTC deterministic simulation and explicit historical date | PASS

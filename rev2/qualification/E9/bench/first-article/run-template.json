@@ -13,6 +13,7 @@
   "lot": "",
   "run_id": "",
   "reviewer_id": "",
+  "qualification_lead": "",
   "time_error_us": null,
   "window_us": [
     null,
@@ -43,6 +44,7 @@
   "media": "",
   "environment": "",
   "decoder": "E9.9",
+  "inspection": "E9.10",
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
@@ -110,6 +112,51 @@
     "ratio_error": null
   },
   "artifacts": {
+    "display_runs": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_binary": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_oil": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_analyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_bus_turns": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_display_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_presentation": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "issued_camera": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_recovery": {
+      "file": "",
+      "sha256": ""
+    },
+    "startup_uart": {
+      "file": "",
+      "sha256": ""
+    },
     "probe_zero": {
       "file": "",
       "sha256": ""

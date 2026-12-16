@@ -7,6 +7,7 @@ sys.path.insert(0,str(root/'station'))
 sys.path.insert(0,str(root/'bench'))
 from strict_records import loads,records
 import acquisitions
+import utc_time as utc
 def check(ok,msg):
     if not ok:raise ValueError(msg)
 def digest(p):
@@ -119,6 +120,11 @@ def aligned(paths,m,meta):
     cycles=[]
     histories=loads(paths['attempts'].read_text())
     check(set(histories)==set(meta['cycle_ids']),'missing worker history')
+    from sd_start import verify_cycle
+    startup_uart=loads(paths['startup_uart'].read_bytes())
+    check(set(startup_uart)==set(meta['cycle_ids']),'SD UART cycle coverage')
+    station=loads(paths['station'].read_bytes())
+    seen={station['before_boot'],station['after_boot'],meta['installed_boot']}
     previous_end=None
     for key,group in groupby(rows('reset_and_bulk'),lambda r:r['cycle']):
         check(key.strip() and key not in cycles,'repeated cycle')
@@ -235,6 +241,7 @@ def aligned(paths,m,meta):
         history=histories[key]
         check(0<len(history)<=8,'attempt capture lost')
         prior=edge['worker']+600+2*tick
+        retry=dict(slower=0,seated=0,ceiling=20000,interrupted=0,errno=None)
         seated_retry=False
         mounted_retry=False
         failures=iter(aborted)
@@ -255,6 +262,11 @@ def aligned(paths,m,meta):
                     (end is None or end>=present[-1]+2*tick)]
             check(len(closed)==1,'worker contact history')
             closure,opening=closed[0]
+            if len(present)<3:
+                retry['interrupted']+=1
+            else:
+                retry['ceiling']=10000 if seated_retry else 20000
+                retry['slower']+=int(seated_retry)
             if i<len(history):
                 check(len(present)<6 and D(a['abort'])/1000>=present[-1],'stale retry')
                 abort=D(a['abort'])/1000
@@ -306,6 +318,8 @@ def aligned(paths,m,meta):
                         if not removed:
                             check(recoverable,'unauthorized seated media retry')
                             prior=max(off,abort)+500+2*tick
+                            retry['seated']+=1
+                            retry['errno']=cause
                             mounted_retry=seated_retry=True
                         elif not recoverable:
                             prior=max(prior,opening+150+2*tick)
@@ -318,6 +332,11 @@ def aligned(paths,m,meta):
                     [('sd',1),('card_ready',3),('write',4),('recording_ready',5)]),'stale retry stamps')
                 check(present[2]-2*tick<=edge['io_seen']<=present[3]+2*tick,'SD access or missing bus activity')
                 check(max(present[5],synced)-edge['input_good']+2*tick<=5000,'late recording')
+        projected,console_end=verify_cycle(startup_uart[key],meta,key,history,
+            {k:t*1000 for k,t in edge.items()},tick*1000,seen,retry)
+        check(last*1000>=projected+2*tick*1000,'missing power coverage of UART sync')
+        previous_end=max(previous_end,console_end/1000)
+        startup[-1]=(projected-edge['input_good']*1000+2*tick*1000)/1000000
     check(len(cycles)>=2 and cycles==meta['cycle_ids'],'cycle coverage')
     check(kinds=={'cold','restored'},'missing cold or restored cycle')
     same('sd_s',max(startup))
@@ -511,7 +530,8 @@ def aligned(paths,m,meta):
     result=display_acceptance(wires,frames,m,meta)
     from rs485 import receiver_evidence
     result.update(receiver_evidence(wires,frames,rows('receiver'),rows('bus_turns'),rows('analyzer'),meta,m))
-    return result
+    from box_runs import assess
+    return assess(paths,rows,meta,result)
 
 def display_acceptance(wires,frames,m,meta,derive=False):
     def same(k,x):
@@ -585,7 +605,7 @@ def display_acceptance(wires,frames,m,meta,derive=False):
                 max_gap_us=float(D(m['max_visible_gap_ms'])*1000),
                 latency_us=[float(latency[i]) for i in (len(latency)//2,len(latency)*95//100,-1)])
 
-required='probe_zero analyzer lot_review receiving continuity rails qualification interface_review can_review interruption_review phase ble_events bus_turns configuration sd_activity attempts calibration_pre power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire receiver presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
+required='display_runs trace_binary trace_wire trace_oil issued_analyzer issued_bus_turns issued_display_wire issued_presentation issued_camera issued_recovery startup_uart probe_zero analyzer lot_review receiving continuity rails qualification interface_review can_review interruption_review phase ble_events bus_turns configuration sd_activity attempts calibration_pre power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire receiver presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
 def population(meta):
     refs=meta['owner_refs'].split()
     check(refs==sorted(set(refs)) and 'U401' in refs and len(refs)<=3 and
@@ -617,6 +637,7 @@ def artifact_paths(folder,meta,partial_run=False):
 
 def traveler_rows(folder,meta,station,template,partial_run=False):
     """Check the same record identity and instructions at every generation."""
+    check(meta['inspection']=='E9.10' and meta['decoder']=='E9.9','inspection or decoder identity')
     record=folder/'record.csv'
     doc=meta['artifacts']['record.csv']
     check(doc['file']=='record.csv' and digest(record)==doc['sha256'],'traveler digest')
@@ -655,7 +676,7 @@ def partial(folder,meta):
           re.fullmatch('[A-Za-z0-9_-]+',folder.name),'partial identity')
     check(all(meta[k].strip() and not meta[k].startswith('<') for k in
           ('serial','lot','operator','instrument_record','reason')),'partial metadata')
-    check(datetime.date.fromisoformat(meta['utc_date'])<=datetime.datetime.now(datetime.timezone.utc).date(),'partial date')
+    check(datetime.date.fromisoformat(meta['utc_date'])<=utc.now().date(),'partial date')
     check(meta['partial'] in ('FAIL','BLOCKED') and meta['instrument_record']==meta['artifacts']['instruments']['file'],
           'partial disposition')
     check({'record.csv','assembly','instruments'}<=meta['artifacts'].keys()<=set(required),'missing partial evidence')
@@ -669,10 +690,13 @@ def partial(folder,meta):
     performed=[]
     # Form order groups ITP and ATP. Physical order completes ATP
     # before the lot qualification and independent unit dispositions.
-    order=[*('I%02d'%i for i in range(1,6)),*('A%02d'%i for i in range(1,9)),
-           'I06','I07','A09']
+    from dispositions import ORDER as order
     for r in sorted(rows,key=lambda row:order.index(row['test_id'])):
         step=r['test_id']
+        if step=='A09':
+            check(r['result']=='PENDING' and not any(r[k] for k in
+                  ('sign_date','reviewer','acquisition_id','captured_utc','recorder','measured')),
+                  'independent disposition required separately')
         if step=='I07':
             check(r['first_pass'] in ('','no'),'partial first-pass claim')
         if step==meta['stop_step']:
@@ -695,10 +719,11 @@ def full_traveler(folder,meta,station,template,*,retest_date=None):
     # Failures remain part of the history. Do not require an old run to
     # pass today's measurements, or silently drop its identity checks.
     allowed=('PASS','FAIL') if retest_date is not None else ('PASS',)
-    last_date=retest_date or datetime.datetime.now(datetime.timezone.utc).date()
+    last_date=retest_date or utc.now().date()
     for r in rows:
         if r['test_id']=='A09':
-            check(r['result']=='PENDING' and not r['sign_date'] and not r['reviewer'],'independent disposition required separately')
+            check(r['result']=='PENDING' and not any(r[k] for k in
+                  ('sign_date','reviewer','acquisition_id','captured_utc','recorder','measured')),'independent disposition required separately')
             continue
         check(r['result'] in allowed and all(r[k].strip() and not r[k].startswith('<') for k in
               ('measured','uncertainty','scope','evidence')),'failed or incomplete traveler')
@@ -715,12 +740,12 @@ def full_traveler(folder,meta,station,template,*,retest_date=None):
                   (r['first_pass']=='no' or D(r['rework_minutes'])==0),'unit review')
     return rows
 
-def traveler(folder,meta,station):
+def traveler(folder,meta,station,*,defer_reviews=False):
     with Path(__file__).with_name('record.csv').open() as f:template=list(csv.DictReader(f))
     rows=full_traveler(folder,meta,station,template)
-    ancestry(folder,meta,template,rows)
+    return ancestry(folder,meta,template,rows,defer_reviews=defer_reviews)
 
-def ancestry(folder,meta,template,rows=None):
+def ancestry(folder,meta,template,rows=None,*,defer_reviews=False):
     seen={meta['run_id']}
     child=meta
     paths=artifact_paths(folder,meta,'partial' in meta)
@@ -730,7 +755,7 @@ def ancestry(folder,meta,template,rows=None):
         else:
             station=loads(paths['station'].read_bytes())
             rows=full_traveler(folder,meta,station,template,
-                               retest_date=datetime.datetime.now(datetime.timezone.utc).date())
+                               retest_date=utc.now().date())
     generations=[(meta,rows,paths)]
     def first_claim(items):
         return next(r for r in items if r['test_id']=='I07')['first_pass']=='yes'
@@ -767,6 +792,10 @@ def ancestry(folder,meta,template,rows=None):
     if len(generations)>1 or 'partial' in meta:
         from phase import verify_history
         verify_history(generations)
+    if not defer_reviews:
+        from dispositions import chronology
+        chronology(generations)
+    return generations
 
 def inspect(folder):
     f=folder/'run.json'
@@ -779,7 +808,7 @@ def inspect(folder):
         with Path(__file__).with_name('record.csv').open() as f:template=list(csv.DictReader(f))
         ancestry(folder,meta,template)
         return dict(report,status=meta['partial'],reason=meta['reason'],**meta['completion'])
-    for key in ('serial','lot','run_id','reviewer_id','unit','harness','operator','calibration_crc','media','environment','logger_board','backup_part','decoder','instrument_record'):
+    for key in ('serial','lot','run_id','reviewer_id','qualification_lead','unit','harness','operator','calibration_crc','media','environment','logger_board','backup_part','decoder','instrument_record'):
         check(isinstance(meta.get(key),str) and meta[key].strip() and not meta[key].startswith('<'),key+' missing')
     check(meta['serial']==meta['serial'].strip() and folder.name==meta['run_id'],'run folder identity')
     check(meta['decoder']=='E9.9','decoder identity')
@@ -789,7 +818,7 @@ def inspect(folder):
         check(meta[key]==digest(root/'checks/images'/file),'wrong image '+key)
     check(meta['board_sha']==digest(root/'cad/GR86_Rev1.kicad_pcb'),'wrong board hash')
     date=datetime.date.fromisoformat(meta['utc_date'])
-    check(date<=datetime.datetime.now(datetime.timezone.utc).date(),'future date')
+    check(date<=utc.now().date(),'future date')
     paths=artifact_paths(folder,meta)
     check(meta['instrument_record']==meta['artifacts']['instruments']['file'],'instrument record')
     check(re.fullmatch(r'(?:[A-F0-9]{2}:){5}[A-F0-9]{2}',meta['unit']) and re.fullmatch('[0-9A-F]{8}',meta['calibration_crc']),'MAC or CRC')
@@ -807,7 +836,7 @@ def inspect(folder):
           all(re.fullmatch('[A-F0-9]{16}',station[k]) and int(station[k],16) for k in ('before_boot','after_boot')) and
           station['before_boot']!=station['after_boot'],'station identity or retention')
     text=paths['calibration_readback'].read_bytes()
-    check(station['version']==4 and station['serial']==meta['serial'] and
+    check(station['version']==5 and station['serial']==meta['serial'] and
           digest(paths['calibration_readback'])==meta['calibration_sha256']==station['readback_sha256'] and
           digest(paths['calibration_pre'])==station['pre_sha256'] and
           paths['calibration_pre'].read_bytes()==station['pre_cycle'].encode('ascii') and
@@ -821,16 +850,23 @@ def inspect(folder):
     check(meta['installed_boot']==installed,'installed boot mismatch')
     report['results']['installed_boot']=installed
     check(re.fullmatch('[A-Za-z0-9_-]+',meta['run_id']),'run ID')
-    traveler(folder,meta,station)
+    generations=traveler(folder,meta,station,defer_reviews=True)
     for key in ('first','retained'):
         with paths[key].open() as f:
             report['results'][key+'_lower_V']=retention(records(f),key,meta['uncertainty_V'])
     report['results']['first_crank']='characterization only'
     limits(meta['measured_bounds'])
     report['results']['display']=aligned(paths,meta['measured_bounds'],meta)
+    # Preserve specific acquisition faults before reporting a stale approval.
+    from dispositions import chronology
+    chronology(generations)
     return dict(report,status='MANUAL REVIEW REQUIRED',unit=meta['unit'])
 if __name__=='__main__':
-    try:report=inspect(Path(sys.argv[1]))
+    import argparse
+    parser=argparse.ArgumentParser(description='Read-only E9.10 first-article inspection. Never grants release.')
+    parser.add_argument('folder',type=Path,help='sealed traveler directory containing run.json')
+    args=parser.parse_args()
+    try:report=inspect(args.folder)
     except (OSError,ValueError,TypeError,KeyError,csv.Error,ArithmeticError,AttributeError,IndexError) as e:
         report=dict(status='REJECT',reason=str(e),automatic_release=False)
     print(json.dumps(report,indent=2))

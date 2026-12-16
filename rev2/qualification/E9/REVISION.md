@@ -1,8 +1,25 @@
-# GR86 B3-E9.9 · Inspection and timing corrections
+# GR86 B3-E9.10 · First-article verification
 
-**Engineering hold.** The [seven E9.8 findings](../../reviews/B3-E9/f450351/README.md) reproduced. This revision corrects the desktop timing decision and host inspection procedures. The board, BOM, placement files, F98 coordinates, issued images, embedded sources and quotation films remain unchanged. No reflash or new purchasing authority follows from this review.
+**Engineering hold.** This inspection revision addresses the [four E9.9 findings](../../reviews/B3-E9/0192b7f/README.md). Keep the same board, F98 tooling, quotation packet, product firmware and issued images. Use the E9.9 desktop decoder with the [E9.10 traveler](bench/first-article/CAPTURES.md), [station v5](station/README.md) and phase v2. Read sealed earlier records with their original tools and forms.
 
-[Current register](checks/f45/ACTIONS.csv) · [Replay instructions](VERIFICATION.md#e99-reproduction) · [Results](checks/f45/run.txt) · [Additional challenges](checks/f45/challenge.txt) · [Closure](../../reviews/B3-E9/f450351/CLOSURE.md)
+[Register](checks/019/ACTIONS.csv) · [Commands](VERIFICATION.md#e910-reproduction) · [Evidence](checks/019/run.txt) · [Independent controls](checks/019/challenge.txt) · [Closure](../../reviews/B3-E9/0192b7f/CLOSURE.md)
+
+| Finding | Current decision |
+|---|---|
+| SD recovery | [Match the worker](bench/first-article/SD-CAPTURE.md) to a boot, original F1 crossing, card traffic, attempt history and successful telemetry sync. A reset during crank is still allowed. The corrected five-second deadline survives retries. |
+| Display | [Measure the issued BOX](bench/first-article/trace/README.md) for observable behavior. Use the separate GR86RX10 target for actual loop and decoder times. Require both records, independent time alignment and a measured observer bound. |
+| Retest | [Bind both decisions](bench/first-article/CAPTURES.md#qualification-and-review) to the current measurements and parent history. I06 follows A08, I07 follows I06. A09 requires separate authority. Check the signed representative and each [routine unit](bench/first-article/ROUTINE.md). |
+| UTC | Validate certificates and acquisition on the actual UTC day. Retain original timestamps and safe shutdown on rollover. Withhold credit for future, expired or mismatched evidence. |
+
+### Before ordering
+
+Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open for supplier DFM, controlled stack, fine features, coupons, fixture, parts, assembly and funding. Obtain independent I01 disposition on the exact lot. Retain the factory split of 356 SMT and 10 manual placements with U401 installed by the owner. Model two lots of 25 starts per year. The historical partial prices of $109.15 per start for 25 and $97.30 pooled for 50 both exceed the $96 per-start allowance before the remaining 41 prices and 13 services. The [RFQ](bench/procurement/RFQ.md) remains unsent. No order, test operation or production release.
+
+## E9.9 control history
+
+**Engineering hold.** The [seven E9.8 findings](../../reviews/B3-E9/f450351/README.md) reproduced. E9.9 corrected the desktop timing decision and host inspection procedures. The board, BOM, placement files, F98 coordinates, issued images, embedded sources and quotation films remain unchanged. No reflash or new purchasing authority follows from this review.
+
+[E9.9 register](checks/f45/ACTIONS.csv) · [Replay instructions](VERIFICATION.md#e99-reproduction) · [Results](checks/f45/run.txt) · [Additional challenges](checks/f45/challenge.txt) · [Closure](../../reviews/B3-E9/f450351/CLOSURE.md)
 
 | Finding | Required behavior and evidence |
 |---|---|
@@ -13,12 +30,6 @@
 | S3 · Retest | [Check receipt and measurement history](bench/first-article/acquisitions.py) for every failed step, including grandparents and uncited files. Changing metadata or adding unrelated files earns no credit. Verify originals independently. Keep A09 separate. |
 | D1 · Display | [Decode full RS-485 packets](bench/first-article/rs485.py) and compare actual direction, timing, receiver service, transport age and camera evidence. A corrected 200 µs guard passes, 199 fails. Zero age and a 100 µs batch fail. |
 | Q2 · Isolation | [Test switch, probe zero, traffic and uncertainty](bench/first-article/isolation_test.py). ±0.1 mA readings with 5 mA uncertainty can qualify during isolated charging. Touching off and loaded bounds fail. Keep the 0.5 mA charging ceiling during traffic. |
-
-Use the [new capture sequence](bench/first-article/CAPTURES.md), [routine path](bench/first-article/ROUTINE.md) and E9.9 decoder for new records. Keep station v4 and the E9.6 target applications. Preserve earlier sealed records under their original procedures. The [native replay](checks/f45/native.txt) and [fresh builds](checks/f45/build.txt) verify engineering files. No operating point, timing claim, tooling or supplier process has been qualified on hardware.
-
-### Before ordering
-
-Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open for supplier DFM, controlled stack, fine features, coupons, fixture, parts, assembly and funding. Obtain independent I01 disposition on the exact lot. Retain the factory split of 356 SMT and 10 manual placements with U401 installed by the owner. Model two lots of 25 starts per year. The historical partial prices of $109.15 per start for 25 and $97.30 pooled for 50 both exceed the $96 per-start allowance before the remaining 41 prices and 13 services. The [RFQ](bench/procurement/RFQ.md) remains unsent. No order, test operation or production release.
 
 ## E9.8 control history
 
