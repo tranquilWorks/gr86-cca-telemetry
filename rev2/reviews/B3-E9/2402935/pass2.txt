@@ -1,0 +1,26 @@
+Pass challenge, initial PYTHONUNBUFFERED=1
+Candidate abb122b32ff4e8d0988468aa4c18c7fad0e2c2e8, E9 tree a576d0bf82674cf92384fe4c27f157e2b2beba29
+E9.10 606c0a5a30e03296e1d0e11f4bf47e6c757c7b0b, E9 tree df57ad0b23aa43ac29aba136e0addc989c912bec
+PASS E9.10 tree, manifest digest and all 1205 historical hashes
+PASS reviewed delta of 44 edits and 27 additions, 1232 hashes 9e871c72aa24b7dbaab1cf33db1dad3afc6db28422aaa85f488a19a80d0b9f56
+PASS injected display, partition, logger, PCB, assembly, history and driver drift rejected
+PASS complete host transcript in order, normalizing only unittest durations
+PASS 18 inherited labels, decisions and exact reasons and 3 complete embedded reports
+PASS 67 integrated E9.10 observations
+PASS 41 integrated E9.11 observations and complete phase log
+PASS 9 original and 64 additional PPS controls
+PASS 34 E9.9 and 35 E9.10 independent challenges
+PASS 80 E9.11 challenges including signed rejection, corrected retest, I06, I07 and manual review
+33f0912dd6b4276282c11bba666e799abaf47cb3dd5113d634f90d8e24108d89  legacy.log
+c415a0e3061d1deeba27085a46c1cc09ca8fdc2ec97475f5e2748de2791e29ed  e910.log
+f09aa943ddcd600f93aee3bbf4fed31d98052872d05b7277bff6e12b5bda1687  challenge.txt
+PASS E9.10 tree, manifest digest and all 1205 historical hashes
+PASS reviewed delta of 44 edits and 27 additions, 1232 hashes 9e871c72aa24b7dbaab1cf33db1dad3afc6db28422aaa85f488a19a80d0b9f56
+PASS injected display, partition, logger, PCB, assembly, history and driver drift rejected
+5efc651b6b5755da54c1c0c52768bc172673ddd88c2c53cf6c0baa977786f5bd  paths.txt
+962a1e890c0c31028cc2ec2eaf0d49e00c821f8aa21a454b8b1d2d5074045768  host.log
+67e79aca60059d318f4ec6d14ef6e28a584c5c02e64a4da80fd63c82c78739ed  normalized
+f2dd14a6649dfcffc2a6c4f980d7e934b2bcb6297e5784187eeb64f043f19a42  integrated.txt
+22d41221bfb3f5cc6bd6416de677475b70e553130a439b1b3f6b6e25956b8b74  pps.txt
+02c0c0c2e4aee504daa113c98e33d3e337672d2f8efafad56c293132c564dc90  pps64.txt
+PASS challenge, verified inventories and clean checkout
