@@ -89,14 +89,14 @@ test_reset_discards_partial_frame (__main__.TransportTests.test_reset_discards_p
 test_sizes_and_crc_check_value (__main__.TransportTests.test_sizes_and_crc_check_value) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.032s
+Ran 30 tests in 0.031s
 
 OK
 ......................................worker,detect,enable,access,mount,write,sync
 200000,804000,839000,864000,864000,880000,1872000
 .......
 ----------------------------------------------------------------------
-Ran 45 tests in 8.240s
+Ran 45 tests in 8.157s
 
 OK
 40 Rev1 ADC and oil checks passed
@@ -205,6 +205,45 @@ PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design vers
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E911 | BOX retained at_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX retained after_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX power at_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX power after_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX traffic at_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX traffic after_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX retained screen black | REJECT | powered darkness
+E911 | BOX retained logger reused boot | REJECT | reboot identity
+E911 | BOX power camera coverage gap | REJECT | camera gap
+E911 | BOX power stale numeric redisplay | REJECT | stale display
+E911 | BOX traffic powered black | REJECT | powered darkness
+E911 | BOX traffic manual rejoin | REJECT | manual restart
+E911 | BOX traffic pre-cut source | REJECT | recovery source
+E911 | BOX traffic boot changed | REJECT | return or boot
+E911 | BOX power retained voltage | REJECT | ambiguous rail
+E911 | BOX crossed raw cycle | REJECT | outage binding
+E911 | BOX different BOX image | REJECT | outage binding
+E911 | BOX missing camera original | REJECT | outage original
+E911 | BOX disputed clock | REJECT | outage clock windows
+E911 | BOX replacement DARK summary | REJECT | outage summary
+E911 | BOX absent originals | REJECT | damaged outage archive
+E911 | SD 875 off, open [900,950), detect 1027, sync 2095 ms, contact HOLD | REVIEW | manual only
+E911 | SD only count changed to zero | REJECT | SD retry counters
+E911 | compiled ETIMEDOUT open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD ETIMEDOUT open 25-75 ms | REVIEW | manual only
+E911 | compiled ETIMEDOUT stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 110, 1, 0)
+E911 | SD ETIMEDOUT stable | REVIEW | manual only
+E911 | compiled EAGAIN open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 11, 1, 0)
+E911 | SD EAGAIN open 25-75 ms | REVIEW | manual only
+E911 | compiled EAGAIN stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 11, 1, 0)
+E911 | SD EAGAIN stable | REVIEW | manual only
+E911 | compiled EIO removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 5, 1, 0)
+E911 | SD EIO removed and reinserted | REVIEW | manual only
+E911 | compiled ENOSPC removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 28, 1, 0)
+E911 | SD ENOSPC removed and reinserted | REVIEW | manual only
+E911 | compiled second mounted timeout then removal | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 110, 2, 0)
+E911 | SD second mounted timeout then removal | REVIEW | manual only
+E911 | compiled slower init failed, removal clears errno | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 0, 2, 0)
+E911 | SD slower init failed, removal clears errno | REVIEW | manual only
 E910 | SD CLI nonce, original CRLF readout and closing proof | REVIEW | manual only
 E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000 | elapsed from F1 with errors 2078020 us
 E910 | SD compiled 0 ms delay | REVIEW | manual only
@@ -488,7 +527,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 1f6f02525eee7fe78e3aded3aaf4419e0e187bbb46cec76d7bf66c8562e0c16e 4314be2e0f262dfe74e161270466e863068dd4716c867fc7e826173d9e00163d
+Full parent and child SHA256 eb7e8ad8b79b12e91fefe1e1875b5f5d65d63554e4885fa563aca5c73092bb66 2193925af89ac0c4cf701f0785dfe24c5b44f7bb830f6860c8594956508d4cc5
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
@@ -547,7 +586,7 @@ E99 | T1 tight cross-boot head 1790826 | REJECT | all-pairs oracle | CLI 2
 E99 | T1 drift reversals and counter wrap | COVERAGE | all-pairs oracle | CLI 0
 cca_telemetry program 877959 image 878112 slot 3342336 SHA256 ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255
 Logger source 62b57247ef3fe8c1 at 199704
-dash program 340147 image 340288 slot 3342336 SHA256 cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4
+dash program 341403 image 341552 slot 3342336 SHA256 16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0
 cold 10.8198 7.8982 11.3697 8.4482
 running dropout 8.687 7.5221 9.7507 8.6221
 partial 10.4073 7.8982 10.9572 8.4482
@@ -565,7 +604,7 @@ U121 mA at 8 V, 80%, ESP+BLE 360 mA by ramp uF, 0 settled {0: 925.17, 304.64: 94
 U121 mA at 8 V, 80%, ESP+BLE 240 mA by ramp uF, 0 settled {0: 811.1, 304.64: 827.21, 544: 840.61, 680: 848.23, 816: 855.85, 1432.08: 890.35}
 PASS 144 of 864 in-profile current and rail screens including forced overlaps, highest Tj 106.22 C, min remaining after 10 mA 29.65 mA. Overlap still fails ATP.
 PASS 48 conditional 3.28 V source screens. Minimum release and run margins mV 31.43 76.911
-REJECT original 40 ms alternate wake {'service_us': 5040, 'jitter_us': 0, 'subscription_ms': 32, 'hold_us': 0, 'render_us': 40000, 'delay_us': 1000, 'every': 2, 'adc_age_us': 0, 'rpm': 0, 'repeats': 0, 'visible_min': 19, 'phase_us': 39000, 'second': 11, 'sub20_bins': 2, 'min_changes': 1356, 'max_changes': 1399, 'wire_min': 29, 'max_gap_us': 80008, 'max_latency_us': 64308, 'logger_bus_us': 9322800, 'reply_bus_us': 0, 'guard_lower_us': 0, 'loaded': 0, 'oil_gap_us': 1000, 'violations': 0, 'cleared': 0, 'batches': 1818, 'invalid': 0, 'stale': 0, 'rejected': 0, 'lost': 0, 'reset_to_valid_us': 0, 'reset_to_draw_upper_us': 0, 'oil_task': 'independent', 'freeze_ms': 0, 'initially_paired': 1, 'reset_phase_ms': -2, 'result': 'reject'}
+REJECT original 40 ms alternate wake {'service_us': 5040, 'jitter_us': 0, 'subscription_ms': 32, 'hold_us': 0, 'render_us': 40000, 'delay_us': 1000, 'every': 2, 'adc_age_us': 0, 'rpm': 0, 'repeats': 0, 'visible_min': 19, 'phase_us': 39000, 'second': 11, 'sub20_bins': 2, 'min_changes': 1356, 'max_changes': 1399, 'wire_min': 29, 'max_gap_us': 80008, 'max_latency_us': 64308, 'logger_bus_us': 9322800, 'reply_bus_us': 0, 'guard_lower_us': 0, 'loaded': 0, 'oil_gap_us': 1000, 'violations': 0, 'cleared': 0, 'batches': 1818, 'invalid': 0, 'stale': 0, 'rejected': 0, 'lost': 0, 'reset_to_valid_us': 0, 'reset_to_draw_upper_us': 0, 'draw_limit_us': 106000, 'peak_draw_age_us': 89300, 'suppressed_draws': 0, 'peak_request_age_us': 89300, 'span20_us': 1001000, 'min_spacing_us': 39000, 'oil_task': 'independent', 'freeze_ms': 0, 'initially_paired': 1, 'reset_phase_ms': -2, 'result': 'reject'}
 port hold 3000 us per 100 ms, visible, wire 26 28
 port hold 6000 us per 100 ms, visible, wire 25 28
 port hold 50000 us per 100 ms, visible, wire 11 15
@@ -596,6 +635,42 @@ First-sample reset, service 4970 lost 31 valid 1038730 draw 1069708
 First-sample reset, service 5040 lost 31 valid 1008000 draw 1036948
 PASS separate CPU faults, stale source and 21 reset cases
 PASS previous unpaired controls, 754 invalid and 32 unaccepted batches excluded
+phase 0 last_numeric_us 90000 first_stale_us 120000
+phase 1 last_numeric_us 91000 first_stale_us 121000
+phase 2 last_numeric_us 92000 first_stale_us 122000
+phase 3 last_numeric_us 93000 first_stale_us 123000
+phase 4 last_numeric_us 94000 first_stale_us 124000
+phase 5 last_numeric_us 95000 first_stale_us 125000
+phase 6 last_numeric_us 96000 first_stale_us 126000
+phase 7 last_numeric_us 97000 first_stale_us 127000
+phase 8 last_numeric_us 98000 first_stale_us 128000
+phase 9 last_numeric_us 99000 first_stale_us 129000
+phase 10 last_numeric_us 100000 first_stale_us 130000
+phase 11 last_numeric_us 101000 first_stale_us 131000
+phase 12 last_numeric_us 102000 first_stale_us 132000
+phase 13 last_numeric_us 103000 first_stale_us 133000
+phase 14 last_numeric_us 104000 first_stale_us 134000
+phase 15 last_numeric_us 105000 first_stale_us 135000
+phase 16 last_numeric_us 76000 first_stale_us 106000
+phase 17 last_numeric_us 77000 first_stale_us 107000
+phase 18 last_numeric_us 78000 first_stale_us 108000
+phase 19 last_numeric_us 79000 first_stale_us 109000
+phase 20 last_numeric_us 80000 first_stale_us 110000
+phase 21 last_numeric_us 81000 first_stale_us 111000
+phase 22 last_numeric_us 82000 first_stale_us 112000
+phase 23 last_numeric_us 83000 first_stale_us 113000
+phase 24 last_numeric_us 84000 first_stale_us 114000
+phase 25 last_numeric_us 85000 first_stale_us 115000
+phase 26 last_numeric_us 86000 first_stale_us 116000
+phase 27 last_numeric_us 87000 first_stale_us 117000
+phase 28 last_numeric_us 88000 first_stale_us 118000
+phase 29 last_numeric_us 89000 first_stale_us 119000
+sweeps 30 earliest 106000 latest 135000
+cutoff 106000 native_us protocol 250000 sub_ticks 1000
+faults invalid unknown saturated replay silence overwrite wrap reset rejoin PASS
+serial CRC corruption, skipped delivery and valid recovery PASS
+E911 | expiry | compiled queue, number and LOW | 30 sweeps | first STALE us 106000 135000
+E911 | expiry | provisional optical upper us 246008 reserve 3992
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 live channel after duplicate = unavailable, duplicate count 1, RMC epochs saved 1
 index.review True first latitude  quality withdrawn by GNSS
@@ -650,10 +725,10 @@ PASS all 25 path destinations, 768 local power rows, 180 bulk, 100 USB and 56 se
 PASS common C206 corners, 132 load cases, 324 return profiles and 64 probe screens
 PASS historical F96 fixture targets, RFQ, board, logger and display identity
 PASS F98 coordinates, paste, mask and registration sensitivity
-PASS station v5, E9.9 decoder, E9.10 inspection, procedure and traveler, 322 display schedules and separate reset and stall controls
+PASS station v5, E9.9 decoder, E9.11 inspection, procedure and traveler, 322 display schedules and separate reset and stall controls
 PASS seven cross-boot timelines and 288 restart screens including unsupported cases
 PASS eight review items mapped to controls and evidence, F96 sensitivity limits retained
 PASS E9.8 controls, 18 paired negative cases, ten review areas and open external gates
-PASS E9.10 blank inputs, 15 step receipts plus observer, observation keys and desktop manifest pins
+PASS E9.11 blank inputs, 15 step receipts plus observer, observation keys and desktop manifest pins
 PASS E9.9 seven host issues and five follow-up areas, external evidence pending
-PASS E9.10 four local controls and open measurements, staged observer source, ELF descriptor and application
+PASS E9.11 four local controls and open measurements, staged observer source, ELF descriptor and application

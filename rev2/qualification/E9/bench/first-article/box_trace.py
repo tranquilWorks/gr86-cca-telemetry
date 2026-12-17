@@ -18,7 +18,7 @@ HEAD=struct.Struct('<8s32s32sQ8I')
 ROW=struct.Struct('<QQ9Ii6I')
 MASK=2**32-1
 CHAR_FILES='trace_binary trace_wire trace_oil analyzer receiver bus_turns display_wire presentation camera'.split()
-PUBLIC_FILES='issued_analyzer issued_bus_turns issued_display_wire issued_presentation issued_camera issued_recovery'.split()
+PUBLIC_FILES='issued_analyzer issued_bus_turns issued_display_wire issued_presentation issued_camera issued_recovery issued_outages'.split()
 PUBLIC_KEYS=('t_us','start_us','direction','byte_count','frame_hex')
 
 
@@ -189,7 +189,7 @@ def export(plan,blob,rows,wires,oil,meta):
 
 def verify(plan,paths,read,meta,char_result):
     expected=identity(meta,paths['configuration'],plan['identity']['box'])
-    check(plan['schema']=='GR86-BOX-1' and plan['identity']==expected, 'display unit or configuration')
+    check(plan['schema']=='GR86-BOX-2' and plan['identity']==expected, 'display unit or configuration')
     issued,char=plan['issued'],plan['characterization']
     check(issued['image_sha256']==meta['display_sha'] and
           issued['image_sha256']!=PROFILE['application_sha256'] and

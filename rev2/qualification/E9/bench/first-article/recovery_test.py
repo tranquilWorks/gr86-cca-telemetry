@@ -149,7 +149,7 @@ def media_case(trial,trace,*,repeated=False,detected=1375020):
         enable=1635000
     else:
         failed=[dict(good,write=None,sync=None,abort=875000)]
-        enable=1410000
+        enable=(detected//1000+35)*1000
     final=dict(good,attempt=len(failed)+1,detect=detected,enable=enable,
                access=enable+25000,mount=enable+25000,write=enable+40000,sync=enable+1033000)
     records['A']=failed+[final]

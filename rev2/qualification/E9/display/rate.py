@@ -5,7 +5,7 @@ blackouts and screen resets have separate reports. All conversion values,
 UART, frame timing and draw times are synthetic, including resets with zero
 boot time. A06 on the assembled pair is still required.
 
-In checks/631, display.csv exercises port delays without obstructing oil,
+In checks/240, display.csv exercises port delays without obstructing oil,
 oil_stalls.csv compares blocked CPU and frozen publication, rejoin.csv
 contains the phase sweep, and display_controls.csv preserves the two
 originally unpaired E9.6 counterexamples. reset_phase_ms is -2 for no
@@ -13,7 +13,10 @@ reset, -1 at HELLO, 0 on the first following sample or a positive offset
 from HELLO. wire_min counts distinct changes in accepted batches only.
 reset_to_valid_us measures decoded receipt. reset_to_draw_upper_us is
 the worst scheduled draw over the phase grid plus timing uncertainty.
-Neither models actual LCD light output.
+span20_us covers every sliding second. Require the slowest 20 changes
+to fit even after a 26 ms scan phase allowance and paired edge error.
+The rate model assumes fixed draw cost and panel response. Neither
+test models actual LCD light output.
 """
 from pathlib import Path
 import subprocess
@@ -237,11 +240,15 @@ int main(int argc, char**argv){
       (unsigned long long)monitor.violations(),clears,count,invalid,stale,rejected);
  printf("WIRE_GAP %d\n",maxgap);
  int worst=9999,best=0;
- unsigned gap=0,latency=0,maxRecovery=0;
+ unsigned gap=0,latency=0,maxRecovery=0,peakDrawAge=0,suppressed=0,peakRequestAge=0;
+ // For any sliding window use the longest span to the 20th change,
+ // including both ends of the observation, independent of bin alignment.
+ unsigned span20=0,minSpacing=61000000;
  int low=100,wphase=-1,wsec=-1,below=0;
  auto wake=[&](unsigned t){return t+((t/period)%every==0?late:0);};
  for(unsigned phase=0;phase<period;phase+=100){
    int bins[60]={};int changes=0;
+   unsigned history[20]={};
    unsigned first=1000000+phase;
    if(wake(first-period)>=1000000)first-=period;
    auto previous=std::upper_bound(batches.begin(),batches.end(),wake(first-period));
@@ -254,9 +261,19 @@ int main(int argc, char**argv){
      auto last=std::upper_bound(previous,batches.end(),render);
      size_t i=last-batches.begin()-1;
      bool preReset=resetAt && render>=resetAt && batches[i]<resetAt;
-     if(!preReset && accepted[i] && render-sources[i]+8<=250000 && received[i].valid(2,render/1000)){
+     if(!preReset && accepted[i] && received[i].valid(2,render/1000)){
+       const auto& oil=received[i].data[2];
+       peakRequestAge=std::max(peakRequestAge,unsigned(std::max(oil.age,received[i].pressureAge)+(render/1000-oil.at)*1000));
+       if(!received[i].pressureVisible(render/1000))++suppressed;
+     }
+     if(!preReset && accepted[i] && render-sources[i]+8<=250000 && received[i].pressureVisible(render/1000)){
+       const auto& oil=received[i].data[2];
+       peakDrawAge=std::max(peakDrawAge,unsigned(std::max(oil.age,received[i].pressureAge)+(render/1000-oil.at)*1000));
        if(resetAt && render>=resetAt && !firstValid)firstValid=render;
        if(shown<batches.size() && sources[i]!=sources[shown] && pressures[i]!=pressures[shown] && batches[i]>=1000000){
+         if(changes)minSpacing=std::min(minSpacing,render-prior);
+         if(changes>=19)span20=std::max(span20,render-(changes==19 ? 1000000u : history[changes%20]));
+         history[changes%20]=render;
          changes++;bins[render/1000000-1]++;
          gap=std::max(gap,render-prior+8);prior=render;
          latency=std::max(latency,unsigned(render-sources[i]+8));
@@ -269,6 +286,7 @@ int main(int argc, char**argv){
      assert(firstValid>=restored);
      maxRecovery=std::max(maxRecovery,unsigned(firstValid-resetAt+8));
    }
+   span20=std::max(span20,changes>=20 ? 61000000-history[changes%20] : 60000000u);
    gap=std::max(gap,61000000-prior+8);
    for(int i=0;i<60;++i){
      if(bins[i]<low){low=bins[i];wphase=phase;wsec=i;}
@@ -277,6 +295,7 @@ int main(int argc, char**argv){
    worst=std::min(worst,changes);best=std::max(best,changes);
  }
  printf("RECOVERY %u %llu %u\n",lost,(unsigned long long)(restored-resetAt),maxRecovery);
+ printf("POLICY %u %u %u %u %u %u\n",Dash::pressureDrawUs,peakDrawAge,suppressed,peakRequestAge,span20,minSpacing);
  printf("BOUND %u %u\n",gap,latency);
  printf("TEST %d %d %d %d %d %d %d %d %d %d\n",base,base+jitter,duplicates,low,wphase,wsec,below,worst,best,*std::min_element(wire_bins,wire_bins+60));
  if(testPeriod==32 && base==4970 && !loaded){
@@ -299,16 +318,16 @@ int main(int argc, char**argv){
     scenarios=[(1000,1000),(950,1050),(1000,1300),(3000,3000),(5050,5050),(1000,5050)]
     grid=[(i,i) for i in range(3600,5050,10)]
     data=[]
-    evidence=e9/'checks/631'
+    evidence=e9/'checks/240'
     evidence.mkdir(parents=True,exist_ok=True)
     columns=('service_us jitter_us subscription_ms hold_us render_us delay_us every adc_age_us rpm '
              'repeats visible_min phase_us second sub20_bins min_changes max_changes wire_min '
              'max_gap_us max_latency_us logger_bus_us reply_bus_us guard_lower_us loaded '
              'oil_gap_us violations cleared batches invalid stale rejected '
-             'lost reset_to_valid_us reset_to_draw_upper_us').split()
+             'lost reset_to_valid_us reset_to_draw_upper_us draw_limit_us peak_draw_age_us suppressed_draws peak_request_age_us span20_us min_spacing_us').split()
     sketch=(e9/'display/dash/dash.ino').read_text()
     assert all(x in sketch for x in ('pdMS_TO_TICKS(30)','delayMicroseconds(240)','response.length*40+400',
-                                      'late>1500','if(dash.valid(2,t))','NO PRESSURE DATA','SENSOR FAULT'))
+                                      'late>1500','if(dash.pressureVisible(t))','NO PRESSURE DATA','SENSOR FAULT'))
     def test(a,b,sub=32,hold=0,period=30000,late=0,every=2,age=0,rpm=0,negative=False,
              cpu=False,reset=-2,freeze=False,unpaired=False):
         args=[a,b-a,sub,hold,period,late,every,age,rpm]
@@ -318,11 +337,15 @@ int main(int argc, char**argv){
             return row
         stats=line('TEST')
         gap,latency=line('BOUND')
-        values=[*args,*stats[2:],gap,latency,line('LOAD')[1],*line('LINK'),*line('OIL'),*line('RECOVERY')]
+        values=[*args,*stats[2:],gap,latency,line('LOAD')[1],*line('LINK'),*line('OIL'),*line('RECOVERY'),*line('POLICY')]
         r=dict(zip(columns,values,strict=True))
+        assert r['peak_draw_age_us']<=r['draw_limit_us']==106000
         ok=(not r['violations'] and not r['rejected'] and min(r['visible_min'],r['wire_min'])>=20 and
             not r['sub20_bins'] and r['min_changes']>=1200 and max(latency,gap)<=250000)
         if sub==32 and (reset==-2 or negative):assert ok!=negative,r
+        if sub==32 and period==30000 and reset==-2 and not negative:
+            assert not r['suppressed_draws'] and r['peak_draw_age_us']==r['peak_request_age_us'],r
+            assert r['min_spacing_us']>=28000 and r['span20_us']+26000+8<=1000000,r
         r.update(oil_task='shared' if cpu else 'independent',freeze_ms=500*int(freeze),
                  initially_paired=int(not unpaired),reset_phase_ms=reset,
                  result='reject' if negative else 'recovery' if reset!=-2 else 'legacy' if sub!=32 else 'pass')

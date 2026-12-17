@@ -1,0 +1,79 @@
+{
+  "kind": "synthetic",
+  "automatic_release": false,
+  "note": "Abbreviated functional example only",
+  "startup": {
+    "serial": "SECOND",
+    "unit": "02:00:00:00:00:0A",
+    "lot": "TEST",
+    "media": "TEST",
+    "boot": "0000000000000066",
+    "automatic": true,
+    "good_us": 1000,
+    "reset_n_us": 190000,
+    "worker_us": 200000,
+    "io_seen_us": 864000,
+    "sync_us": 1872000,
+    "edge_error_us": 10,
+    "clock": "trigger",
+    "attempt": {
+      "worker": 200000,
+      "detect": 804000,
+      "enable": 839000,
+      "access": 864000,
+      "mount": 864000,
+      "write": 879000,
+      "sync": 1872000,
+      "attempt": 1,
+      "lost": 0
+    },
+    "uart": {
+      "context": {
+        "version": 1,
+        "cycle": "functional",
+        "acquisition_id": "fa2bb71ab71bff3189d38f1abdbf73d0",
+        "clock": "trigger",
+        "serial": "SECOND",
+        "lot": "TEST",
+        "unit": "02:00:00:00:00:0A",
+        "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+        "media": "TEST",
+        "run_id": "SECOND",
+        "utc_date": "2026-12-14"
+      },
+      "salt": "24d33b6946c03d6f14271f836a678d4d",
+      "commands": [
+        "CAL BOOT 119D10D2BF5EE187\n",
+        "SHOW STATS\n"
+      ],
+      "lost": 0,
+      "boot_reply": "BOOT 119D10D2BF5EE187 00000A0000000002 0000000000000066\n",
+      "stats_reply": "=== CCA Stats ===\nIO budget: log_queued=1400 log_high=3400 log_dropped_bytes=0 max_loop_gap_us=1333 cli_commands=2\nUptime:         1691 ms\nSD start us worker=9000 enable=648000 card=673000 data=688000 synced_data=1681000\nSD attempts=1 lost=0\nSD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000\nSD I/O: max_write_us=965 max_sync_us=7751\nSD queue: depth=16384 pending=0 memory=PSRAM\nSD recovery: seated_retries=0 last_errno=0 backoff_ms=500\nSD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0\nSession SD: active=1 events=499 offline=3 queue_full=0 written=490 abandoned=0 errors=0 interrupted_insertions=0\n=================\n",
+      "opening_end_us": 1880000,
+      "closing_end_us": 2357000,
+      "request_end_us": 1882000,
+      "response_start_us": 1882500,
+      "response_end_us": 2332000,
+      "mapping": {
+        "epoch_us": 191000,
+        "ppm": 0,
+        "residual_us": 2,
+        "rate_error_ppm": 0.5
+      },
+      "bus": {
+        "cycle": "functional",
+        "clock": "trigger",
+        "attempt": 1,
+        "acquisition_id": "fa2bb71ab71bff3189d38f1abdbf73d0",
+        "prefix_hex": "47483201c8b13939e8440a0000000000c1e83fef4772b56207000200a03d8ec44742310104000000660000000000000002000000000a0000000001003a80dd62474b310300000000d0480a00000000000100000005000000030300042c66c8f5",
+        "header_complete_us": 866500,
+        "first_data_complete_us": 878990
+      },
+      "close_command": "CAL BOOT 5E89EFF383BD74C4\n",
+      "close_reply": "BOOT 5E89EFF383BD74C4 00000A0000000002 0000000000000066\n"
+    },
+    "acquisition_id": "fa2bb71ab71bff3189d38f1abdbf73d0",
+    "captured_utc": "2026-12-14T10:25:00Z",
+    "recorder": "technician"
+  }
+}

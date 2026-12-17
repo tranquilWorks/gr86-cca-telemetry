@@ -1,0 +1,41 @@
+E911 | BOX retained at_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX retained after_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX power at_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX power after_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX traffic at_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX traffic after_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX retained screen black | REJECT | powered darkness
+E911 | BOX retained logger reused boot | REJECT | reboot identity
+E911 | BOX power camera coverage gap | REJECT | camera gap
+E911 | BOX power stale numeric redisplay | REJECT | stale display
+E911 | BOX traffic powered black | REJECT | powered darkness
+E911 | BOX traffic manual rejoin | REJECT | manual restart
+E911 | BOX traffic pre-cut source | REJECT | recovery source
+E911 | BOX traffic boot changed | REJECT | return or boot
+E911 | BOX power retained voltage | REJECT | ambiguous rail
+E911 | BOX crossed raw cycle | REJECT | outage binding
+E911 | BOX different BOX image | REJECT | outage binding
+E911 | BOX missing camera original | REJECT | outage original
+E911 | BOX disputed clock | REJECT | outage clock windows
+E911 | BOX replacement DARK summary | REJECT | outage summary
+E911 | BOX absent originals | REJECT | damaged outage archive
+E911 | SD 875 off, open [900,950), detect 1027, sync 2095 ms, contact HOLD | REVIEW | manual only
+E911 | SD only count changed to zero | REJECT | SD retry counters
+E911 | compiled ETIMEDOUT open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD ETIMEDOUT open 25-75 ms | REVIEW | manual only
+E911 | compiled ETIMEDOUT stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 110, 1, 0)
+E911 | SD ETIMEDOUT stable | REVIEW | manual only
+E911 | compiled EAGAIN open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 11, 1, 0)
+E911 | SD EAGAIN open 25-75 ms | REVIEW | manual only
+E911 | compiled EAGAIN stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 11, 1, 0)
+E911 | SD EAGAIN stable | REVIEW | manual only
+E911 | compiled EIO removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 5, 1, 0)
+E911 | SD EIO removed and reinserted | REVIEW | manual only
+E911 | compiled ENOSPC removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 28, 1, 0)
+E911 | SD ENOSPC removed and reinserted | REVIEW | manual only
+E911 | compiled second mounted timeout then removal | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 110, 2, 0)
+E911 | SD second mounted timeout then removal | REVIEW | manual only
+E911 | compiled slower init failed, removal clears errno | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 0, 2, 0)
+E911 | SD slower init failed, removal clears errno | REVIEW | manual only
+E911 | expiry | compiled queue, number and LOW | 30 sweeps | first STALE us 106000 135000
+E911 | expiry | provisional optical upper us 246008 reserve 3992

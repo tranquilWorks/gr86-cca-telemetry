@@ -59,7 +59,7 @@ int uart_write_bytes(int,unsigned char* data,size_t n) {
  if(msg.type==REV1_HELLO)hello=rx;
  if(msg.type==REV1_SAMPLE_BATCH) {
    const auto* oil=msg.payload+4;
-   assert(rev1_get_u16(oil)==2 && dash.valid(2,rx/1000) && dash.data[2].at==rx/1000);
+   assert(rev1_get_u16(oil)==2 && dash.valid(2,rx/1000) && dash.pressureVisible(rx/1000) && dash.data[2].at==rx/1000);
    printf("sample %u %u %u %u %d %u %u %u %u %u\n",msg.sequence,
      unsigned(msg.timeUs-rev1_get_u32(oil+8)),rx,unsigned(hello),dash.data[2].value,
      dash.data[2].age,unsigned(oil[2]),unsigned(oil[3]),unsigned(dash.boot),rev1_get_u16(msg.payload));

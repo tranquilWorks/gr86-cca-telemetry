@@ -143,7 +143,7 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
     check(not folder.is_symlink() and not path.is_symlink(),'linked unit record')
     record=loads(path.read_bytes())
     check(record['qualification_sha256']==approval_sha and record['configuration']==cfg,'invalid qualification link')
-    check(cfg['inspection']==record['inspection']=='E9.10','routine inspection version')
+    check(cfg['inspection']==record['inspection']=='E9.11','routine inspection version')
     configuration(record,cfg)
     day=datetime.date.fromisoformat(record['utc_date'])
     check(datetime.date.fromisoformat(ref['utc_date'])<=datetime.date.fromisoformat(grant['signed_on'])<=day
@@ -201,7 +201,7 @@ def _review_unit(folder,ref,grant,approval_sha,controlled):
 
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser(description='Check the complete E9.10 lot and detached A09. Never grants release.')
+    parser=argparse.ArgumentParser(description='Check the complete E9.11 lot and detached A09. Never grants release.')
     for arg in ('representative','approval','unit','quality_key'):parser.add_argument(arg,type=Path)
     args=parser.parse_args()
     try:

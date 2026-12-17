@@ -13,6 +13,7 @@ import time
 import tty
 
 import box_trace as trace
+import outages
 from inspect_run import check, digest, loads, records, root
 from box_runs import public
 
@@ -40,7 +41,7 @@ def plan_for(meta,configuration,box,capture,span):
     check(all(re.fullmatch('[0-9a-f]{32}',k) and int(k,16) for k in (capture,public_id)) and
           public_id!=capture, 'assign distinct A06 receipts')
     check(60000000<=span<=120000000,'capture span')
-    return dict(schema='GR86-BOX-1',identity=trace.identity(meta,configuration,box),
+    return dict(schema='GR86-BOX-2',identity=trace.identity(meta,configuration,box),
         issued=dict(role='issued',image_sha256=meta['display_sha'],capture_id=public_id,
             window_us=[None,None],concurrent_load=False,display_epoch_us=None,
             bus_edge_error_us=None,time_error_us=None,logger_boot='',oil_reply='',oil_error_us=None,
@@ -90,6 +91,9 @@ def main():
     prepare.add_argument('folder',type=Path)
     prepare.add_argument('box',help='16 uppercase hex digits of ESP.getEfuseMac() for this BOX')
     prepare.add_argument('--span-us',type=int,default=61200000)
+    gap=modes.add_parser('recovery',help='preserve and verify six issued outage captures on a common trigger')
+    gap.add_argument('folder',type=Path)
+    gap.add_argument('originals',type=Path,help='directory containing six bound capture folders')
     arm=modes.add_parser('collect',help='arm a bench observer already waiting on native USB CDC')
     arm.add_argument('folder',type=Path)
     arm.add_argument('--port',required=True)
@@ -109,12 +113,24 @@ def main():
         return path_for(folder,draft,k)
     if args.action=='prepare':
         plan=plan_for(draft,path('configuration'),args.box,secrets.token_hex(16),args.span_us)
+        setup=dict(outages.bindings(plan,draft['channels']['analyzer']))
         save(doc,plan)
+        save(folder/'outage-plan.json',setup)
         print('Set presentation acquisition_id to',plan['characterization']['capture_id'])
         return
     plan=loads(doc.read_bytes())
     check(plan['identity']==trace.identity(draft,path('configuration'),plan['identity']['box']),
           'changed configuration since arm')
+    check(plan['schema']=='GR86-BOX-2' and plan['issued']['capture_id']==draft['artifacts']['issued_presentation']['acquisition_id']
+          and plan['issued']['image_sha256']==draft['display_sha'] and plan['issued']['role']=='issued'
+          and plan['characterization']['image_sha256']==trace.PROFILE['application_sha256']
+          and plan['characterization']['role']=='characterization','capture identity since preparation')
+    if args.action=='recovery':
+        check(loads((folder/'outage-plan.json').read_bytes())==
+              dict(outages.bindings(plan,draft['channels']['analyzer'])),'changed outage plan')
+        result=outages.export(plan,folder,args.originals,draft)
+        print(json.dumps(result))
+        return
     if args.action=='collect':
         check(args.observed_sha256==trace.PROFILE['application_sha256'],'identify the bench image first')
         output=folder/'trace_binary'

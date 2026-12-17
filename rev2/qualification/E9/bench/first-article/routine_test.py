@@ -36,7 +36,7 @@ def exercise(folder,run,cli):
         unit=parent/'routine'/serial
         unit.mkdir(parents=True)
         identity=dict(serial=serial,unit=mac,lot=run['lot'])
-        r=dict(identity,kind='physical',inspection='E9.10',configuration=cfg,qualification_sha256=digest(grant),
+        r=dict(identity,kind='physical',inspection='E9.11',configuration=cfg,qualification_sha256=digest(grant),
                owner_refs=run['owner_refs'],operator='technician',reviewer='independent',
                owner_minutes=3,operator_minutes=25,rework_minutes=0,first_pass=True,utc_date=run['utc_date'],
                steps=dict.fromkeys(steps,'PASS'),substitution=False,rework=False,drift=False,excursion=False,unexpected_failure=False)
@@ -92,7 +92,7 @@ def exercise(folder,run,cli):
     if '--template' in sys.argv:
         data=dict(kind='synthetic',automatic_release=False,note='Abbreviated functional example only',
                   startup=json.loads((unit/'startup').read_bytes()))
-        (root/'checks/019/routine-example.json').write_text(json.dumps(data,indent=2)+'\n')
+        (root/'checks/240/routine-example.json').write_text(json.dumps(data,indent=2)+'\n')
     def trial(ok=False,why='',**changes):
         (unit/'unit.json').write_text(json.dumps(dict(r,**changes)))
         try:result=review(folder,grant,unit,key)

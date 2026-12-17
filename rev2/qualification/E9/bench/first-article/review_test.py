@@ -35,7 +35,7 @@ def reviews(folder,meta,steps=DECISIONS):
         meta['artifacts'][key]['sha256']=digest(folder/key)
 
 
-def review_checks(trial,case,extra):
+def review_checks(trial,case,extra,*,outage=False):
     """Exercise an elective repeat after a fully reviewed morning run.
 
     The failed-A01 and I03 fixtures separately cover mandatory rework.
@@ -44,7 +44,7 @@ def review_checks(trial,case,extra):
     from box_test import setup
     from pressure_test import encode
     here=Path(__file__).parent
-    home=trial.folder.parent/'review-tests'
+    home=trial.folder.parent/('outage-retest' if outage else 'review-tests')
     home.mkdir()
     def invoke(script,*args,fault=''):
         p=subprocess.run([sys.executable,here/script,*args],text=True,capture_output=True)
@@ -66,7 +66,7 @@ def review_checks(trial,case,extra):
     invoke('traveler.py',current,'--start',trial.run['lot'],trial.run['serial'],
            current.name,'--retest-of',original.name)
     doc=json.loads((current/'draft.json').read_bytes())
-    assert doc['parent_sha256']==pin and doc['inspection']=='E9.10' and doc['decoder']=='E9.9'
+    assert doc['parent_sha256']==pin and doc['inspection']=='E9.11' and doc['decoder']=='E9.9'
     for k in trial.run['artifacts']:
         shutil.copyfile(original/k,current/k)
     meta=dict(copy.deepcopy(trial.run),run_id=current.name,parent_run=original.name,parent_sha256=pin)
@@ -77,9 +77,9 @@ def review_checks(trial,case,extra):
     boot=separate_boot(current,meta,4,12)
     for r in rows:
         r.update(run_id=current.name,parent_run=original.name,parent_sha256=pin,installed_boot=boot)
-    retime(meta,rows,'A06',12,10)
+    retime(meta,rows,'A06',12,5 if outage else 10)
     retime(meta,rows,'A07',12,15)
-    observer=receipt(meta,'A06-observer',12,11)['acquisition_id']
+    observer=receipt(meta,'A06-observer',12,4 if outage else 11)['acquisition_id']
     setup(current,meta,case,observer)
     retime(meta,rows,'I06',12,30)
     retime(meta,rows,'I07',13).update(first_pass='no',rework_cause='repeat startup')
@@ -125,8 +125,33 @@ def review_checks(trial,case,extra):
         inspect(current,why)
         if not leave:sealed.unlink()
         if change:target.write_bytes(old_bytes)
-        print('E910 | S3',label,'|',('REJECT | '+why) if why else 'REVIEW | manual only')
-    if extra:
+        print('E911 | BOX retest' if outage else 'E910 | S3',label,'|',('REJECT | '+why) if why else 'REVIEW | manual only')
+    if outage:
+        from outage_test import synthetic, exports
+        import hashlib,zipfile
+        plan=json.loads((current/'display_runs').read_bytes())
+        def replace(raw,valid):
+            for key,obj in exports(plan,meta,raw,valid).items():
+                if isinstance(obj,bytes):(current/key).write_bytes(obj)
+                else:write(current/key,obj)
+                plan['issued']['sha256'][key]=digest(current/key)
+            write(current/'display_runs',plan)
+        raw=synthetic(plan,meta)
+        # Preserve a rejected attempt even with repaired integrity digests.
+        first=raw['traffic-at_hello/camera.json']['data']['frames']
+        next(p for p in first if p[2]=='STALE')[2]='DARK'
+        replace(raw,False)
+        attempt('powered blank at sealing and inspection','powered darkness')
+        raw=synthetic(plan,meta)
+        key='retained-at_hello/camera'
+        with zipfile.ZipFile(original/'issued_outages') as z:
+            raw[key+'.bin']=z.read(key+'.bin')
+        raw[key+'.json']['raw_sha256']=hashlib.sha256(raw[key+'.bin']).hexdigest()
+        replace(raw,True)
+        attempt('prior video in newly bound archive','A06 reused outage original')
+        retime(meta,rows,'A06',12,11)
+        setup(current,meta,case,receipt(meta,'A06-observer',12,10)['acquisition_id'])
+    elif extra:
         setup(current,meta,case,trial.run['artifacts']['presentation']['acquisition_id'])
         attempt('new A06 with ancestor observer','A06 reused observer receipt')
         setup(current,meta,case,observer)

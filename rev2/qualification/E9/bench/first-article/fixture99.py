@@ -17,7 +17,7 @@ class Trial:
     def doc(self, key):
         return json.loads((self.folder/key).read_bytes())
 
-    def __call__(self, label, reason='', changes=None, *, prefix='E99', **bounds):
+    def __call__(self, label, reason='', changes=None, *, prefix='E99', renew=False, **bounds):
         original = copy.deepcopy(self.run)
         saved = {self.folder/k:(self.folder/k).read_bytes() for k in ('qualification','reviewer')}
         try:
@@ -34,9 +34,13 @@ class Trial:
                     value = json.dumps(value)
                 p.write_bytes(value if isinstance(value, bytes) else value.encode())
                 self.run['artifacts'][k]['sha256'] = digest(p)
-            self.cli(not reason, reason or 'MANUAL REVIEW REQUIRED')
+            if renew:
+                from review_test import reviews
+                reviews(self.folder,self.run)
+            report=self.cli(not reason, reason or 'MANUAL REVIEW REQUIRED')
             print(prefix, label, 'REJECT' if reason else 'REVIEW', reason or 'manual only',
                   sep=' | ', flush=True)
+            return report
         finally:
             for path, raw in saved.items():
                 path.write_bytes(raw)

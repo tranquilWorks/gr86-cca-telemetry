@@ -6,7 +6,7 @@
 
 Use the [test matrix](../../VERIFICATION.md) and [station procedure](../../station/README.md). Begin on isolated supplies with known loads. Verify startup, both display fault channels, SD recovery, passive CAN1, calibration and branch currents before connecting a vehicle. Use E9 with C407 fitted. No separate retention fixture is required.
 
-Use the [E9.10 traveler and evidence procedure](CAPTURES.md) for new runs. Review I01–I05, then the acceptance tests, then I06 and I07. Keep the station's two boot IDs separate from the new installed or routine boot after shutdown. The [capture helper](phase.py) reads ASCII replies and never controls hardware. Retain all originals with [step receipts](CAPTURES.md#acquisition-records). Each failed measurement requires fresh traceable evidence on retest.
+Use the [E9.11 traveler and evidence procedure](CAPTURES.md) for new runs. Review I01–I05, then the acceptance tests, then I06 and I07. Keep the station's two boot IDs separate from the new installed or routine boot after shutdown. The [capture helper](phase.py) reads ASCII replies and never controls hardware. Retain all originals with [step receipts](CAPTURES.md#acquisition-records). Each failed measurement requires fresh traceable evidence on retest.
 
 ## Thermal and signal integrity priorities
 
@@ -33,7 +33,7 @@ Run python3 inspect_run.py PATH_TO_UNIT. Missing files, invalid data or missed l
 
 ## Boxed display and load captures
 
-Use the [two-run procedure](trace/README.md). The issued BOX can support external checks alone. Retain a separate GR86RX10 trace on the same identified BOX and configuration for receiver timing. Missing evidence keeps the requirement pending.
+Use the [two-run procedure](trace/README.md). The issued BOX can support external checks alone. Retain a separate GR86RX10 trace on the same identified BOX and configuration for receiver timing. Missing evidence keeps the requirement pending. Collect both phases of each [interruption mode](trace/OUTAGES.md) on the issued application. Reconcile [SD backoff](SD-CAPTURE.md#backoff-and-contact-timing) on the same original power timeline and keep any contact HOLD for independent disposition.
 
 Use the purchased SKU 28141 with the installed harness. Attach complete RS-485 analyzer frames, receiver service measurements, decoded batches, grant intervals, camera presentation trace and synchronized branch-current captures separately. Use changing test data. Report the minimum sustained rate of new data batches and distinct visible values separately over the same interval, with dropped frames and presentation latency from acquisition to visible change. Require 20 Hz for both. Manually review the latency distribution, brightness and readability. The checker uses the existing 250 ms pressure freshness limit for observed age and worst gap. Count distinct rendered values every full second.
 

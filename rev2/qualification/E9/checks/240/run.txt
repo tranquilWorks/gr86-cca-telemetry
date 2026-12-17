@@ -1,0 +1,55 @@
+B3-E9.11   Local engineering evidence only
+Reviewed commit 2402935af858844291e6a80098c7eb924db0ef34
+E9.10 tree df57ad0b23aa43ac29aba136e0addc989c912bec
+Handoff 87c650df1f93b2881ce53517139fdc7e490db8cb
+The local historical replay used the same 1,205-hash E9.10 tree in a scoped mirror.
+See baseline.txt and ../../../../reviews/B3-E9/2402935/CLOSURE.md for the mapping.
+
+1   Pressure expiry
+Previously 29 of 30 phases exceeded 250 ms before optical delay. All 30 failed with 8 us added.
+The compiled view now requests STALE at 106 to 135 ms. The 12,976 additional cases,
+1,000 sub-tick boundaries, queue overwrite, corrupt frame, unknown age, equal values,
+wrap, late packet and same-boot replay cases pass. LOW defaults off.
+At the last numeric draw allow 106,000 us charged age plus 1,000 us quantization,
+30,000 us period, 2,000 us jitter, 24,000 us render, 52,000 us scanout, 25,000 us
+optical response, 5,000 us camera, 1,000 us clock reserve and 8 us paired edge error.
+Conditional upper bound 246,008 us. Margin 3,992 us. All optical terms await measurement.
+The initial 100 ms cutoff suppressed 352 healthy draws. The 106 ms policy suppressed zero.
+The 322 supported schedules include 170 under load. Peak charged draw age 103,880 us.
+Minimum 22 distinct visible and 25 wire changes in full one-second bins. Maximum span
+to 20 changes 930,000 us. Minimum loaded guard 232 us. Maximum normal oil gap 1,000 us.
+Earlier schedules, separate fault controls and protocol equality tests remain in place.
+See build.txt for two matched builds per role, application, ELF and partition identities.
+
+2   Issued BOX recovery
+At and after HELLO, separate powered silence, F1 interruption with retained BOX power
+and actual BOX power loss. All six signed synthetic captures reach manual review only.
+Their maximum corrected invalidation is 135,008 us. Explicit edge tests admit 250,000 us
+and reject 250,001 us. Camera spacing admits 5,000 us and rejects 5,001 us.
+Reject unsubstantiated darkness, stale redisplay, incorrect message, inconsistent clocks,
+early or reversed conversions, clock or boot change during traffic loss, crossed receipt,
+image, cycle or original, missing power or video evidence and manual recovery.
+Reject a faulty acquisition at both seal and inspection. Block reuse of the old video.
+Require fresh A06 evidence, I06, then I07. No automatic disposition or release.
+
+3   SD worker
+The unchanged recorder reports one seated entry, no slower access, final 20,000 kHz
+after a 25 to 75 ms opening. Retain ESP32 ETIMEDOUT 116. At 875 ms off, contact open
+900 to 950 ms, detect 1,027 ms and enable 1,062 ms, corrected sync is 2.096020 s.
+Correct evidence reconciles with contact HOLD. False zero and host timeout 110 fail.
+Tested stable, interrupted and repeated errors, initialization, removal, EAGAIN,
+ENOSPC and EIO, a 10 MHz attempt, the final reported error and uncertainty boundaries.
+Original F1, separate 5 s sync and BLE deadlines and accepted crank reset remain in force.
+
+4   Reproducibility
+The host archive contains 734 lines. The 381-line bench, 336-line first-article
+and complete phase outputs each occur once. Only unittest durations are normalized.
+A changed duration matches. Seven mutations to ordering, content, count and line endings fail.
+Normalized SHA-256 67e79aca60059d318f4ec6d14ef6e28a584c5c02e64a4da80fd63c82c78739ed
+Retain all 18 paired dispositions, 9 and 64 PPS controls, 34 E9.9 and 35 E9.10
+challenges and 67 E9.10 integrated observations. New evidence includes 41 integrated
+and 80 challenge observations. The detached worktree receipts identify the tested revision.
+
+The PCB, schematic, F98, production configuration, logger sources, logger binary,
+partitions and desktop decoder remain frozen. No board operation, supplier request,
+order or release. Issue 52, I01, A09 and physical qualification remain open.

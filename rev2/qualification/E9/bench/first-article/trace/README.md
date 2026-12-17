@@ -1,6 +1,6 @@
 # A06 · Two measurements on one BOX
 
-**Characterization equipment only.** Keep the [issued display application](../../../checks/images/dash.ino.bin) and its identity unchanged. The [bench application](GR86RX10-bench-only.bin) is a separate build for a controlled test. No board operation, upload or acceptance is authorized by this document.
+**Characterization equipment only.** Check the [issued display application](../../../checks/images/dash.ino.bin) against the E9.11 traveler before starting. The [bench application](GR86RX10-bench-only.bin) is a separate build for a controlled test. No board operation, upload or acceptance is authorized by this document.
 
 The [issued sketch](../../../display/dash/dash.ino) reads `micros()` inside its receiver loop. The wire carries neither previous loop entry nor frame-call time. The [two-schedule replay](../box_test.py) found 1,914 different decoder ages with identical bus and simulated camera observations. No independently validated, nonintrusive method for reading those locals is available here.
 
@@ -25,7 +25,7 @@ cmp "$build/a/profile.json" "$build/b/profile.json"
 sha256sum trace/GR86RX10-bench-only.bin ../../checks/images/dash.ino.bin
 ~~~
 
-The script requires ESP32 core 3.3.6, stages copies of the pinned sketch, `Dash` and shared decoder, then verifies [profile.json](profile.json) and the exact application. The profile pins every staged source, partitions, binary SHA-256 and the ELF digest embedded in the running descriptor. A mismatch requires review. [Build evidence](../../../checks/019/build.txt) records three builds. Leave the issued image pins and both firmware trees alone.
+The script requires ESP32 core 3.3.6, stages copies of the pinned sketch, `Dash` and shared decoder, then verifies [profile.json](profile.json) and the exact application. The profile pins every staged source, partitions, binary SHA-256 and the ELF digest embedded in the running descriptor. A mismatch requires review. [Build evidence](../../../checks/240/build.txt) records two clean builds per role, including the revised [expiry policy](../../../display/EXPIRY.md). Confirm the application and ELF for the selected role. GR86RX10 identifies the bench transport. The [E9.11 profile](profile.json) identifies the actual build.
 
 ## Prepare before either run
 
@@ -35,7 +35,7 @@ Use an open `RUN_ID/draft.json` and an immutable configuration file. Fill the lo
 python3 box_capture.py prepare RUN_ID BOX_EFUSE_HEX --span-us 61200000
 ~~~
 
-Copy the printed second ID to `artifacts.presentation.acquisition_id`. Keep the two distinct IDs in `box-plan.json`. Do not change the identity, role, capture IDs, span or images after arming. The setup token covers them. Use a separate logger boot and camera original for each run. Preserve raw analyzer, console, trigger, load and video originals in quality custody. Use the [example packet](../../../checks/019/examples.json) only to see field names and units.
+Copy the printed second ID to `artifacts.presentation.acquisition_id`. Keep the two distinct IDs in `box-plan.json`. Do not change the identity, role, capture IDs, span or images after arming. The setup token covers them. Use a separate logger boot and camera original for each run. Preserve raw analyzer, console, trigger, load and video originals in quality custody. Use the [example packet](../../../checks/240/examples.json) only to see field names and units.
 
 Both runs require the [full healthy-load measurement](../CAPTURES.md#complete-display-capture). Use a 60 s or longer common window, pre-roll, camera through the end and poll grants on either side. Start the analyzer at the complete opening HELLO. Timestamp first start and final stop bits, preserve COBS bytes including `00` and log turns independently. Record actual visible glyphs and independent source times. Verify concurrent CAN, BLE, SD and display traffic. Use separate `window_us`, `time_error_us`, `bus_edge_error_us`, `display_epoch_us`, `concurrent_load` and measured metrics for each run. Enter issued values under `issued` in the plan, bench values in the run draft.
 
@@ -45,10 +45,7 @@ On each boot, after the timed workload, save the unedited logger `SHOW STATS` an
 
 Use `issued_analyzer` with exactly `t_us,start_us,direction,byte_count,frame_hex`. Use the [shared CSV columns](../CAPTURES.md#time-series) for `issued_display_wire`, `issued_bus_turns` and `issued_presentation`. Retain `issued_camera`. Enter measured `rs485_min_guard_us`, `rs485_wire_Hz`, `visible_Hz`, `presentation_latency_ms` and `max_visible_gap_ms` under `issued.metrics`.
 
-Collect two independent power interruption captures in `issued_recovery.cycles`, first `at_hello` then `after_hello`. For each use the A06 `capture_id`, actual `automatic` status and the following synchronized observations. Preserve the outage on the external timeline.
-
-* Record `previous_hello_us`, `old_source_us`, `cut_us`, `last_live_us`, `expired_us` and `expired_glyph`. Bound expiry at the first confirmed invalid optical result. Include measurement error. A final live pixel before 250 ms alone cannot demonstrate timely invalidation.
-* Record restored F1 `good_us`, new `logger_epoch_us`, the new HELLO and first usable pressure packet as `hello` and `sample` with the five analyzer fields. Preserve three fresh conversion times as `clean_us`, the matching `source_us`, `fresh_visible_us` and `glyph_psi`. Verify boot change, no manual action, correct text and pressure and HELLO freshness. Retain both actual reset-to-valid and reset-to-visible times. Enter the maximum visible interval from restored good plus two timing errors as `measured_bounds.display_recovery_s`.
+Use the [six-capture recovery procedure](OUTAGES.md) with the generated `outage-plan.json` before checking the issued application. Keep the original clock through loss and restoration. Prove powered traffic expiry and recovery without a reboot, then F1 interruption with both lost and retained BOX power. At each phase retain the supply, resets, analyzer, logger and optical evidence. A DARK annotation alone cannot establish loss of power. Archive both `issued_outages` and `issued_recovery`.
 
 ~~~sh
 python3 box_capture.py issued RUN_ID

@@ -30,7 +30,7 @@ SOURCES = {
     'A04': ('interface_review','tdr_both_usb','scope_spi'),
     'A05': ('can_review','canalyzer'),
     'A06': ('issued_presentation','issued_display_wire','issued_bus_turns','issued_analyzer',
-            'issued_camera','issued_recovery','display_runs','presentation','display_wire',
+            'issued_camera','issued_recovery','issued_outages','display_runs','presentation','display_wire',
             'bus_turns','receiver','analyzer','camera','trace_binary','trace_wire','trace_oil'),
     'A07': ('loom','pressure','phase','reference'),
     'A08': ('interruption_review','power_cuts','restart_timeline'),

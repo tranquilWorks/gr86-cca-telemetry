@@ -1,0 +1,67 @@
+Historical diagnostics only 606c0a5a30e03296e1d0e11f4bf47e6c757c7b0b
+Checking identity
+Bench source hashes match: 8
+Bench application, embedded ELF digest and partition match profile.
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c checks/images/cca_telemetry.ino.partitions.bin
+1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c checks/images/dash.ino.partitions.bin
+cb4cf6da6e9a52280a6aee1be08e15f999ab7c36791b7869e8dc60b12a0ef4c4 checks/images/dash.ino.bin
+ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255 checks/images/cca_telemetry.ino.bin
+Issued applications and partitions match predecessor build record.
+Checking expiry
+Sample bytes 102, RX 9160 us after source, decoded age 9460 us
+Synthetic reference row ADMIT same row with DARK REJECT
+Cut at 100000 us, last live at 99980, first invalid at 100100. STALE ADMIT DARK REJECT
+phase_ms last_numeric_draw_ms first_stale_draw_ms A06_decision
+0 240 270 REJECT
+1 241 271 REJECT
+2 242 272 REJECT
+3 243 273 REJECT
+4 244 274 REJECT
+5 245 275 REJECT
+6 246 276 REJECT
+7 247 277 REJECT
+8 248 278 REJECT
+9 249 279 REJECT
+10 220 250 REJECT
+11 221 251 REJECT
+12 222 252 REJECT
+13 223 253 REJECT
+14 224 254 REJECT
+15 225 255 REJECT
+16 226 256 REJECT
+17 227 257 REJECT
+18 228 258 REJECT
+19 229 259 REJECT
+20 230 260 REJECT
+21 231 261 REJECT
+22 232 262 REJECT
+23 233 263 REJECT
+24 234 264 REJECT
+25 235 265 REJECT
+26 236 266 REJECT
+27 237 267 REJECT
+28 238 268 REJECT
+29 239 269 REJECT
+First STALE draw 250 to 279 ms after source. 29/30 strictly later than 250 ms.
+0/30 admitted by A06 with 8 us combined uncertainty. No render or scanout delay included.
+Checking sd_bounce
+Compiled E9 worker seated_retries=1 slower_attempts=0 last_ceiling_kHz=20000 attempts=2 host_errno=110
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+Synthetic A off=875ms contact_open=[900,950)ms detect=1027ms enable=1062ms
+SD recovery: seated_retries=1 last_errno=116 backoff_ms=500
+SD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0
+E9.10 | worker counters | REJECT | SD retry counters
+E9.10 | only seated_retries changed to 0 | REVIEW | manual only
+Mismatch reproduced. Manual review is not an automatic release.
+Checking utc
+America/Phoenix 16 passed
+UTC 16 passed
+Asia/Tokyo 16 passed
+Default redirected output matches archive: False
+Unbuffered redirected output matches archive: True
+E9.10 diagnostic replay complete. No successor or physical acceptance implied.

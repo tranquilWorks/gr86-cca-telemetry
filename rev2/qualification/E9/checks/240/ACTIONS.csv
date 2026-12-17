@@ -1,0 +1,5 @@
+id,prior,work,implementation,local_control,evidence,local_result,external_evidence,external_result
+1,D1 expiry,Separate optical expiry from protocol age and test healthy loaded rate,display/dash/dash.h,display/expiry.cpp,checks/240/expiry.txt,PASS,"Measure acquisition to optical invalidation, scheduler, panel and loaded rate on the issued BOX",OPEN
+2,A06,Distinguish traffic loss from retained and lost BOX power on the global timeline,bench/first-article/outages.py,bench/first-article/outage_test.py,checks/240/integrated.txt,PASS,"Capture all six interruptions, read back both applications and measure observer perturbation",OPEN
+3,P3 SD,Reconstruct backoff entry independently of actual lower-clock access,bench/first-article/sd_backoff.py,bench/first-article/backoff_test.py,checks/240/challenge.txt,PASS,"Verify switch, contact, bus, UART, persistent files and original F1 through sync and BLE",OPEN
+4,Host report,Compare ordered transcripts with default and unbuffered callers,tools/verify911.sh,tools/report911.py,checks/240/challenge.txt,PASS,Local reproducibility only,N/A

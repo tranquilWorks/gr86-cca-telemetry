@@ -1,0 +1,19 @@
+{
+  "role": "issued",
+  "files": {
+    "bin": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+    "elf": "426de9f6be932ceaa9b8dfa208e38b7e268d8b09db448d6042c69e4b46cc127c",
+    "bootloader.bin": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
+    "partitions.bin": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+    "merged.bin": "dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8"
+  },
+  "sources": {
+    "display/build.sh": "271aea61479e8faff931feccf607497e8daed00a1b6e958ad8ff81cbba8796bb",
+    "display/dash/dash.h": "f57156f2695add4384fdb8bb4999721f7ac7f24dcc38aec9202ca77b1a28b22c",
+    "display/dash/dash.ino": "0d81f0d50e61859773e92ab43141744089edb01fd89309103152073563d5fa5d",
+    "display/dash/glyphs.h": "ebe42aaa7ad76df849507846e6d6d7eb9b1cc13420a9be20ad57d94cde3bb9e6",
+    "firmware-source/firmware/rev1/cca_telemetry/src/protocol/frame.h": "649b5b26aebb6197ece039c357b6bca43598c609a4477b232e89a9c56db064fe",
+    "firmware-source/firmware/rev1/cca_telemetry/src/protocol/frame.cpp": "e8780a89837c2fb1e623454ec69d912b4af4a1c3bdf1f5076518abd9a842b7cd",
+    "firmware-source/firmware/rev1/cca_telemetry/src/protocol/rev1_wire.h": "f63ffe9cd3ca5367378c88121056d85b03cd0a7e07dfa5c7ea672baca638b0c2"
+  }
+}

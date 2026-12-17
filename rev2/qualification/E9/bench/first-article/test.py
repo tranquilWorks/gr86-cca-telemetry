@@ -9,7 +9,8 @@ mode=parser.add_mutually_exclusive_group()
 mode.add_argument('--template',action='store_true',help='regenerate the blank draft and run the full suite')
 mode.add_argument('--challenge',action='store_true',help='original independent E9.9 cases only')
 mode.add_argument('--challenge-910',action='store_true',help='independent SD, display, review and UTC cases')
-mode.add_argument('--only',choices=['setup','sd','box','review','routine','utc'],help='one focused group')
+mode.add_argument('--challenge-911',action='store_true',help='independent E9.11 power, SD and retest challenges')
+mode.add_argument('--only',choices=['outage','backoff','setup','sd','box','review','routine','utc'],help='one focused group')
 options=parser.parse_args()
 def reject(call):
     try:call()
@@ -77,7 +78,7 @@ print('PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, desi
 template=dict(display_epoch_us=None,bus_edge_error_us=None,installed_boot='',calibration_sha256='',parent_run=None,parent_sha256=None,owner_refs='U401',cycle_ids=[],concurrent_load=False,serial='',board_sha=digest(root/'cad/GR86_Rev1.kicad_pcb'),lot='',run_id='',reviewer_id='',qualification_lead='',time_error_us=None,window_us=[None,None],
               channels=dict.fromkeys('analyzer power_peaks branch_currents loom display_wire presentation first retained reset_and_bulk receiver bus_turns ble_events'.split(),''),
               kind='physical',display_sku='28141',logger_board='B3-E9',backup_part='FMR0H104ZF',unit='',harness='',operator='',calibration_crc='',
-              media='',environment='',decoder='E9.9',inspection='E9.10',utc_date='',instrument_record='',uncertainty_V=None,
+              media='',environment='',decoder='E9.9',inspection='E9.11',utc_date='',instrument_record='',uncertainty_V=None,
               logger_sha=digest(root/'checks/images/cca_telemetry.ino.bin'),display_sha=digest(root/'checks/images/dash.ino.bin'),
               measured_bounds=dict.fromkeys(m),artifacts={k:dict(file='',sha256='') for k in required})
 template['artifacts']['record.csv']['file']='record.csv'
@@ -132,7 +133,7 @@ with tempfile.TemporaryDirectory() as d:
     print('Compiled clock fixture us',stamps)
     evidence=root/'checks/019'
     sim=json.loads((evidence/'host-station.json').read_text())
-    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.9',inspection='E9.10')
+    run.update(utc_date=sim['date'],calibration_crc=sim['crc'],decoder='E9.9',inspection='E9.11')
     readback=(evidence/'host-station.json.post_cycle.uart').read_bytes().decode('ascii')
     def raw_adc(channel,v):
         a,b,c,d=sim['fits'][channel]
@@ -262,6 +263,7 @@ with tempfile.TemporaryDirectory() as d:
         report=json.loads(p.stdout)
         assert not report['automatic_release'] and report['status']==('MANUAL REVIEW REQUIRED' if accepted else 'REJECT'),(p.stdout,p.stderr)
         assert p.returncode==int(not accepted) and why in (report['status'] if accepted else report['reason']),(p.stdout,p.stderr)
+        return report
     cli(True,'MANUAL REVIEW REQUIRED')
     sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
     from fixture99 import Trial
@@ -276,11 +278,28 @@ with tempfile.TemporaryDirectory() as d:
                       qualification=trial.doc('qualification'),reviewer=trial.doc('reviewer'),
                       csv_first_rows={k:trial.rows(k)[0] for k in
                           ('display_wire','issued_analyzer','analyzer','trace_oil','bus_turns','receiver','presentation')})
-        (evidence/'examples.json').write_text(json.dumps(examples,indent=2)+'\n')
+        from outage_test import synthetic
+        native=synthetic(examples['display_runs'],run)
+        examples['first_interruption']={k:v for k,v in native.items()
+            if k.startswith('retained-at_hello/') and k.endswith('.json')}
+        camera=examples['first_interruption']['retained-at_hello/camera.json']['data']
+        camera['frames']=camera['frames'][:2]+camera['frames'][-2:]
+        (root/'checks/240/examples.json').write_text(json.dumps(examples,indent=2)+'\n')
     if options.challenge:
         from challenge99 import challenge
         challenge(trial,trace)
         sys.exit(0)
+    if options.challenge_911 or (not options.challenge_910 and options.only in (None,'outage','backoff')):
+        if options.only!='backoff':
+            from outage_test import checks as check_outages
+            check_outages(trial,options.challenge_911)
+            if options.challenge_911:
+                from review_test import review_checks
+                review_checks(trial,link_rows,False,outage=True)
+        if options.only!='outage':
+            from backoff_test import checks as check_backoff
+            check_backoff(trial,trace,options.challenge_911)
+        if options.challenge_911 or options.only:sys.exit(0)
     extra=options.challenge_910
     if options.only in (None,'sd'):
         from sd_test import sd_checks

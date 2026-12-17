@@ -121,6 +121,8 @@ def aligned(paths,m,meta):
     histories=loads(paths['attempts'].read_text())
     check(set(histories)==set(meta['cycle_ids']),'missing worker history')
     from sd_start import verify_cycle
+    from sd_backoff import Recovery
+    storage={}
     startup_uart=loads(paths['startup_uart'].read_bytes())
     check(set(startup_uart)==set(meta['cycle_ids']),'SD UART cycle coverage')
     station=loads(paths['station'].read_bytes())
@@ -241,9 +243,7 @@ def aligned(paths,m,meta):
         history=histories[key]
         check(0<len(history)<=8,'attempt capture lost')
         prior=edge['worker']+600+2*tick
-        retry=dict(slower=0,seated=0,ceiling=20000,interrupted=0,errno=None)
-        seated_retry=False
-        mounted_retry=False
+        retry=Recovery(tick)
         failures=iter(aborted)
         for i,a in enumerate(history,1):
             check(type(a['attempt']) is type(a['lost']) is int and a['attempt']==i and a['lost']==0 and D(a['worker'])==edge['worker']*1000,'worker history')
@@ -262,11 +262,7 @@ def aligned(paths,m,meta):
                     (end is None or end>=present[-1]+2*tick)]
             check(len(closed)==1,'worker contact history')
             closure,opening=closed[0]
-            if len(present)<3:
-                retry['interrupted']+=1
-            else:
-                retry['ceiling']=10000 if seated_retry else 20000
-                retry['slower']+=int(seated_retry)
+            retry.attempt(len(present))
             if i<len(history):
                 check(len(present)<6 and D(a['abort'])/1000>=present[-1],'stale retry')
                 abort=D(a['abort'])/1000
@@ -274,7 +270,6 @@ def aligned(paths,m,meta):
                     check(opening is not None and abs(abort-opening)<=2*tick,
                           'interrupted contact history')
                     prior=max(abort,opening)
-                    seated_retry=False
                     continue
                 else:
                     failed,off,loss=next(failures,({},None,None))
@@ -291,7 +286,6 @@ def aligned(paths,m,meta):
                           loss-max(failed['sd'],present[1])>=2*tick and
                           off-loss>=2*tick and off-loss+2*tick<=5,
                           'pre-access opening, response or I/O')
-                    seated_retry=False
                 else:
                     check(loss is None and (opening is None or opening>=off+2*tick)
                           and off>=present[-1]+2*tick,'failed mount contact or shutdown')
@@ -299,32 +293,7 @@ def aligned(paths,m,meta):
                     check(io is not None and io+2*tick>=present[2] and
                           (len(present)<4 or io<=present[3]+2*tick),'failed mount bus activity')
                     next_detect=D(history[i]['detect'])/1000
-                    removed=opening is not None and opening<next_detect
-                    if len(present)==3:
-                        # SD_MMC.begin failed. The normal clock can get one
-                        # slower retry. Failure at the slower clock reaches
-                        # the removal loop with fd=-1 and cleared errno.
-                        if seated_retry:
-                            check(removed,'second mount failure needs removal')
-                            prior=max(prior,opening+150+2*tick)
-                        seated_retry=not removed
-                    else:
-                        # Only a mounted file operation can claim the separate
-                        # 500 ms timeout/busy recovery. UART retains last_errno.
-                        cause=a.get('media_error')
-                        check(isinstance(cause,str) and re.fullmatch('E[A-Z0-9]+',cause),
-                              'missing media error')
-                        recoverable=not mounted_retry and cause in ('ETIMEDOUT','EAGAIN')
-                        if not removed:
-                            check(recoverable,'unauthorized seated media retry')
-                            prior=max(off,abort)+500+2*tick
-                            retry['seated']+=1
-                            retry['errno']=cause
-                            mounted_retry=seated_retry=True
-                        elif not recoverable:
-                            prior=max(prior,opening+150+2*tick)
-                    if removed:
-                        seated_retry=mounted_retry=False
+                    prior=retry.failed(a,len(present),off,abort,opening,contacts,next_detect)
             else:
                 check(opening is None and next(failures,None) is None,'worker contact history or missing attempt')
                 check(len(present)==6 and a.get('abort') is None and all(
@@ -333,7 +302,10 @@ def aligned(paths,m,meta):
                 check(present[2]-2*tick<=edge['io_seen']<=present[3]+2*tick,'SD access or missing bus activity')
                 check(max(present[5],synced)-edge['input_good']+2*tick<=5000,'late recording')
         projected,console_end=verify_cycle(startup_uart[key],meta,key,history,
-            {k:t*1000 for k,t in edge.items()},tick*1000,seen,retry)
+            {k:t*1000 for k,t in edge.items()},tick*1000,seen,retry.expected)
+        storage[key]=dict(**retry.expected,contact_disposition=(
+            'HOLD' if any(end is not None and end>=edge['worker']-2*tick
+                          for _,end in contacts) else 'no interruption observed'))
         check(last*1000>=projected+2*tick*1000,'missing power coverage of UART sync')
         previous_end=max(previous_end,console_end/1000)
         startup[-1]=(projected-edge['input_good']*1000+2*tick*1000)/1000000
@@ -531,7 +503,7 @@ def aligned(paths,m,meta):
     from rs485 import receiver_evidence
     result.update(receiver_evidence(wires,frames,rows('receiver'),rows('bus_turns'),rows('analyzer'),meta,m))
     from box_runs import assess
-    return assess(paths,rows,meta,result)
+    return assess(paths,rows,meta,result),storage
 
 def display_acceptance(wires,frames,m,meta,derive=False):
     def same(k,x):
@@ -605,7 +577,7 @@ def display_acceptance(wires,frames,m,meta,derive=False):
                 max_gap_us=float(D(m['max_visible_gap_ms'])*1000),
                 latency_us=[float(latency[i]) for i in (len(latency)//2,len(latency)*95//100,-1)])
 
-required='display_runs trace_binary trace_wire trace_oil issued_analyzer issued_bus_turns issued_display_wire issued_presentation issued_camera issued_recovery startup_uart probe_zero analyzer lot_review receiving continuity rails qualification interface_review can_review interruption_review phase ble_events bus_turns configuration sd_activity attempts calibration_pre power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire receiver presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
+required='display_runs trace_binary trace_wire trace_oil issued_analyzer issued_bus_turns issued_display_wire issued_presentation issued_camera issued_recovery issued_outages startup_uart probe_zero analyzer lot_review receiving continuity rails qualification interface_review can_review interruption_review phase ble_events bus_turns configuration sd_activity attempts calibration_pre power_peaks calibration_readback record.csv instruments station power_cycle first retained cold_recovery repeated_crank leakage canalyzer scope_power scope_spi tdr_both_usb power_cuts thermal phone lcd display_wire receiver presentation branch_currents reset_and_bulk restart_timeline antenna_current loom pressure_plan pressure imu pps reference camera assembly reviewer'.split()
 def population(meta):
     refs=meta['owner_refs'].split()
     check(refs==sorted(set(refs)) and 'U401' in refs and len(refs)<=3 and
@@ -637,7 +609,7 @@ def artifact_paths(folder,meta,partial_run=False):
 
 def traveler_rows(folder,meta,station,template,partial_run=False):
     """Check the same record identity and instructions at every generation."""
-    check(meta['inspection']=='E9.10' and meta['decoder']=='E9.9','inspection or decoder identity')
+    check(meta['inspection']=='E9.11' and meta['decoder']=='E9.9','inspection or decoder identity')
     record=folder/'record.csv'
     doc=meta['artifacts']['record.csv']
     check(doc['file']=='record.csv' and digest(record)==doc['sha256'],'traveler digest')
@@ -789,6 +761,9 @@ def ancestry(folder,meta,template,rows=None,*,defer_reviews=False):
         claimed=claimed or first_claim(history)
     check(child['parent_sha256'] is None,'unexpected parent digest')
     acquisitions.history(generations)
+    if len(generations)>1:
+        from outages import history as outage_history
+        outage_history(generations)
     if len(generations)>1 or 'partial' in meta:
         from phase import verify_history
         verify_history(generations)
@@ -856,14 +831,14 @@ def inspect(folder):
             report['results'][key+'_lower_V']=retention(records(f),key,meta['uncertainty_V'])
     report['results']['first_crank']='characterization only'
     limits(meta['measured_bounds'])
-    report['results']['display']=aligned(paths,meta['measured_bounds'],meta)
+    report['results']['display'],report['results']['sd_recovery']=aligned(paths,meta['measured_bounds'],meta)
     # Preserve specific acquisition faults before reporting a stale approval.
     from dispositions import chronology
     chronology(generations)
     return dict(report,status='MANUAL REVIEW REQUIRED',unit=meta['unit'])
 if __name__=='__main__':
     import argparse
-    parser=argparse.ArgumentParser(description='Read-only E9.10 first-article inspection. Never grants release.')
+    parser=argparse.ArgumentParser(description='Read-only E9.11 first-article inspection. Never grants release.')
     parser.add_argument('folder',type=Path,help='sealed traveler directory containing run.json')
     args=parser.parse_args()
     try:report=inspect(args.folder)

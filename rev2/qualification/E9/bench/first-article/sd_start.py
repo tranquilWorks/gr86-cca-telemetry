@@ -21,7 +21,7 @@ MAX = (1 << 32) - 1
 N = r'(0|[1-9]\d{0,9})'
 START = 'SD start us worker={} enable={} card={} data={} synced_data={}'
 ATTEMPT = 'SD attempt {} us detect={} enable={} access={} mount={} data={} sync={}'
-ERRORS = {'EAGAIN': 11, 'ETIMEDOUT': 116}  # Pinned ESP32 newlib, not Linux errno.
+ERRORS = {'EIO': 5, 'EAGAIN': 11, 'ENOSPC': 28, 'ETIMEDOUT': 116}  # Pinned ESP32 newlib, not Linux errno.
 
 
 def context(meta, cycle):
@@ -168,10 +168,10 @@ def verify_cycle(packet, meta, key, history, edge, tick, seen, retry):
               'SD summary disagrees with successful attempt')
     check(result['failures']==sum(bool(a['access'] and not a['mount']) for a in attempts)
           and result['slower']==retry['slower'] and result['retries']==retry['seated']
-          and result['ceiling']==retry['ceiling'] and result['interrupted']>=retry['interrupted'],
+          and result['ceiling']==retry['ceiling'] and result['interrupted']==retry['interrupted']
+          and result['errors']==retry['errors'],
           'SD retry counters')
-    if retry['errno'] is not None:
-        check(result['errno']==ERRORS[retry['errno']] and result['errors']>0, 'SD retry errno')
+    check(result['errno']==(ERRORS[retry['errno']] if retry['errno'] else 0), 'SD retry errno')
     # Arduino ESP32 3.3.6 millis() truncates esp_timer_get_time()/1000.
     # lastSync cannot start before mount, or before the header has finished.
     # A late first data write does not start a second one-second timer.
@@ -239,7 +239,7 @@ def functional(record,startup):
     seen=set()
     verify_cycle(startup['uart'],meta,'functional',[a],dict(input_good=start,reset_n=reset,
                  worker=worker,io_seen=io,recording_ready=sync),error,seen,
-                 dict(slower=0,ceiling=20000,seated=0,interrupted=0,errno=None))
+                 dict(slower=0,ceiling=20000,seated=0,interrupted=0,errno=None,errors=0))
     check(startup['boot'] in seen,'functional SD boot mismatch')
 
 

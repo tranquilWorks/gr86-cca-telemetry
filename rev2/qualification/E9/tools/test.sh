@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
 python3 -c "import sys; sys.exit(0 if __debug__ else 1)"
@@ -25,6 +26,7 @@ python3 tools/images.py
 python3 tools/front.py
 python3 tools/power95.py
 python3 display/rate.py .
+python3 display/expiry.py
 python3 desktop/test_withdraw.py .
 python3 desktop/test_rate.py .
 python3 desktop/test_stops.py

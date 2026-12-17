@@ -1,4 +1,4 @@
-"""Generate the bench sketch from the frozen dashboard. No source-tree writes."""
+"""Generate the bench sketch from the pinned dashboard. No source-tree writes."""
 from pathlib import Path
 import hashlib
 import shutil
@@ -16,7 +16,7 @@ def stage(destination):
               protocol/'rev1_wire.h',here/'recorder.h',here/'target.h'):
         shutil.copyfile(p,destination/p.name)
     raw=(src/'dash.ino').read_bytes()
-    if hashlib.sha256(raw).hexdigest()!='66f5fb0e5c45d0d6367dde936ca49a54f4b04f4064a41d2f6bb5b667ec291119':
+    if hashlib.sha256(raw).hexdigest()!='0d81f0d50e61859773e92ab43141744089edb01fd89309103152073563d5fa5d':
         raise ValueError('re-review observer hooks for this dashboard')
     code=raw.decode()
     for old,new in [
@@ -25,9 +25,8 @@ def stage(destination):
         ('void loop(){', '''void loop(){
  if(!bench::armed){delay(100);return;}
  if(bench::capture.complete){bench::exportAfterStop(decoder.errors());return;}'''),
-        ('if(decoder.feed(byte,msg) && !skip && dash.frame(msg,millis(),response,micros()-t+late)){',
-         '''const bool decoded=decoder.feed(byte,msg);
-   if(decoded && skip)++bench::capture.header.skipped;
+        ('if(decoded && !skip && dash.frame(msg,millis(),response,micros()-t+late)){',
+         '''if(decoded && skip)++bench::capture.header.skipped;
    if(decoded && !skip){
      const uint64_t call=esp_timer_get_time();
      const uint32_t now=millis();

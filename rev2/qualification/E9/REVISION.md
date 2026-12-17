@@ -1,19 +1,32 @@
-# GR86 B3-E9.10 · First-article verification
+# GR86 B3-E9.11 · Dashboard and first-article verification
 
-**Engineering hold.** This inspection revision addresses the [four E9.9 findings](../../reviews/B3-E9/0192b7f/README.md). Keep the same board, F98 tooling, quotation packet, product firmware and issued images. Use the E9.9 desktop decoder with the [E9.10 traveler](bench/first-article/CAPTURES.md), [station v5](station/README.md) and phase v2. Read sealed earlier records with their original tools and forms.
+**Engineering hold.** This successor addresses the [four E9.10 findings](../../reviews/B3-E9/2402935/README.md). Pair the E9.11 issued BOX, inspection tools and traveler with the frozen logger, E9.9 desktop decoder, station v5 and phase v2. F98 tooling, PCB, assembly, artwork, sourcing and partition layouts are unchanged. Verify historical records under their original procedure.
+
+[Register](checks/240/ACTIONS.csv) · [Commands](VERIFICATION.md#e911-reproduction) · [Evidence](checks/240/run.txt) · [Independent controls](checks/240/challenge.txt) · [Closure](../../reviews/B3-E9/2402935/CLOSURE.md)
+
+| Finding | Current decision |
+|---|---|
+| Pressure expiry | The [106 ms presentation cutoff](display/EXPIRY.md) applies to the number and LOW. The protocol still includes equality at 250 ms. Measure first optical invalidation no later than 250 ms after acquisition with all error included. The advisory remains off by default. |
+| Power and traffic | Bind [six interruptions](bench/first-article/trace/OUTAGES.md) across both HELLO phases to original A06 evidence. Powered silence requires STALE. Darkness requires actual power loss. Reboot requires three fresh clean conversions. Traffic alone keeps the original boot. |
+| SD contact | [Reconstruct entry and access](bench/first-article/SD-CAPTURE.md#backoff-and-contact-timing) separately. Check counters and ESP32 errno. Contact faults remain on quality hold. Keep independent five-second SD and BLE clocks from restored F1 good, including all retries. A crank reset remains permitted. |
+| Report | Compare the entire redirected [host transcript](checks/host-tests.txt) in order, normalizing only unittest duration. Use [both clean passes](../../reviews/CURRENT.md#reproduce-from-the-repository-root) on the same revision. |
+
+### Before ordering
+
+Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open for supplier DFM, controlled stack, fine features, coupons, fixture, parts, assembly and funding. Obtain independent I01 disposition on the exact lot. Retain the factory split of 356 SMT and 10 manual placements with U401 installed by the owner. Model two lots of 25 starts per year. The historical partial prices of $109.15 per start for 25 and $97.30 pooled for 50 both exceed the $96 per-start allowance before the remaining 41 prices and 13 services. The [RFQ](bench/procurement/RFQ.md) remains unsent. No order, test operation or production release.
+
+## E9.10 control history
+
+The [earlier revision](../../reviews/B3-E9/0192b7f/CLOSURE.md) kept the older dashboard. Its SD timer, receiver characterization, retest and UTC controls carry forward with the changes above.
 
 [Register](checks/019/ACTIONS.csv) · [Commands](VERIFICATION.md#e910-reproduction) · [Evidence](checks/019/run.txt) · [Independent controls](checks/019/challenge.txt) · [Closure](../../reviews/B3-E9/0192b7f/CLOSURE.md)
 
-| Finding | Current decision |
+| Finding | E9.10 decision |
 |---|---|
 | SD recovery | [Match the worker](bench/first-article/SD-CAPTURE.md) to a boot, original F1 crossing, card traffic, attempt history and successful telemetry sync. A reset during crank is still allowed. The corrected five-second deadline survives retries. |
 | Display | [Measure the issued BOX](bench/first-article/trace/README.md) for observable behavior. Use the separate GR86RX10 target for actual loop and decoder times. Require both records, independent time alignment and a measured observer bound. |
 | Retest | [Bind both decisions](bench/first-article/CAPTURES.md#qualification-and-review) to the current measurements and parent history. I06 follows A08, I07 follows I06. A09 requires separate authority. Check the signed representative and each [routine unit](bench/first-article/ROUTINE.md). |
 | UTC | Validate certificates and acquisition on the actual UTC day. Retain original timestamps and safe shutdown on rollover. Withhold credit for future, expired or mismatched evidence. |
-
-### Before ordering
-
-Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open for supplier DFM, controlled stack, fine features, coupons, fixture, parts, assembly and funding. Obtain independent I01 disposition on the exact lot. Retain the factory split of 356 SMT and 10 manual placements with U401 installed by the owner. Model two lots of 25 starts per year. The historical partial prices of $109.15 per start for 25 and $97.30 pooled for 50 both exceed the $96 per-start allowance before the remaining 41 prices and 13 services. The [RFQ](bench/procurement/RFQ.md) remains unsent. No order, test operation or production release.
 
 ## E9.9 control history
 
@@ -78,7 +91,7 @@ The [transition sweep](checks/631/restart.csv) applies an illustrative 3 ms gate
 
 Keep the [F98 trial fixture](HARDWARE.md#e98-fixture-f98) provisional. Moving the R1403 targets 12 µm inward increases modeled minimum excess from 7.54 to 19.54 µm. Verify the reduced paste clearance and finished fillets before freezing the nest. No stack, DFM, quote, procurement or acceptance decision follows from a software pass. Historical material alone is $5,457.59 for two 25-start orders or $4,864.84 pooled against $4,800 before 41 material prices and 13 service charges.
 
-The following board, component and power evidence is carried forward. Earlier [E9.6 checks](checks/82e/ACTIONS.csv) describe the original controls. Where the new display, chronology, power-transition or acceptance evidence differs, use E9.8.
+The following board, component and power evidence is carried forward. Earlier [E9.6 checks](checks/82e/ACTIONS.csv) describe the original controls. Use the latest applicable procedure above for current display, chronology, power-transition and acceptance evidence.
 
 ## Board, process and drawings
 

@@ -3,7 +3,7 @@ import argparse,json,re,csv
 from pathlib import Path
 from inspect_run import loads,digest,required,check,population,partial,ancestry,artifact_paths
 here=Path(__file__).resolve().parent
-p=argparse.ArgumentParser(description='Start a new E9.10 traveler or seal its original evidence. Keep A09 separate.',
+p=argparse.ArgumentParser(description='Start a new E9.11 traveler or seal its original evidence. Keep A09 separate.',
     epilog='Before a full seal use dispositions.py for I06 and then I07. Use --partial to preserve a stop.')
 p.add_argument('directory',type=Path)
 p.add_argument('--start',nargs=3,metavar=('LOT','SERIAL','RUN_ID'))
@@ -65,7 +65,10 @@ else:
         with (here/'record.csv').open() as f:ancestry(d,doc,list(csv.DictReader(f)))
         print('Sealed partial',doc['partial'],doc['completion'])
     else:
-        artifact_paths(d,doc)
+        paths=artifact_paths(d,doc)
         with (here/'record.csv').open() as f:ancestry(d,doc,list(csv.DictReader(f)))
+        from box_capture import read_csv
+        from box_runs import public
+        public(loads(paths['display_runs'].read_bytes()),paths,lambda k:read_csv(paths[k]),doc)
     with (d/'run.json').open('x') as f:json.dump(doc,f,indent=2)
     print('Evidence hashes recorded. Run inspect_run.py and retain for independent disposition.')

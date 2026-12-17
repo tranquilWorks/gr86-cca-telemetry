@@ -1,6 +1,6 @@
 # B3-E9 evidence and release gates
 
-**[E9.10 first-article verification](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
+**[E9.11 dashboard and first-article verification](REVISION.md) · Engineering hold.** The unused U153 PG is grounded. U152 still drives 3V3_ENABLE.
 
 [Sourcing and RFQ](bench/procurement/README.md) · [E9 retention](bench/retention/README.md) · [ITP](bench/first-article/ITP.md) · [ATP](bench/first-article/ATP.md) · [Traveler](bench/first-article/record.csv). Run python3 bench/verify.py for numerical and negative controls. Physical testing follows the first build. Purchasing and stack confirmation remain open.
 
@@ -112,13 +112,29 @@ sha256sum -c SHA256SUMS
 
 For a new issue, copy the matching native XML, IPC, section files and plots together. Run tools/margins.py with the CAM directory to replace the ZIP. Regenerate the matching trial and both export controls. Rebuild both applications, bind station and traveler to the images, and refresh the draft RFQ hashes. Synthetic station challenges are random. Paths, report times and Gerber metadata may vary. Preserve the issued data separately from reruns.
 
+## E9.11 reproduction
+
+[Assignment](../../reviews/B3-E9/2402935/PERSISTENT.md) · [Pinned failures](checks/240/baseline.txt) · [Register](checks/240/ACTIONS.csv) · [Results](checks/240/run.txt) · [Integrated](checks/240/integrated.txt) · [Independent](checks/240/challenge.txt) · [Closure](../../reviews/B3-E9/2402935/CLOSURE.md)
+
+Use the [Linux prerequisites](#e99-reproduction) and [E9.10 additions](#e910-reproduction) with Python 3.11 or newer, Bash, Git and GNU tar. The [pinned BOX builds](SOFTWARE.md#build-and-regression) use Arduino CLI 1.3.1 and esp32:esp32 3.3.6. Host testing uses simulated adapters, a pseudoterminal and the real worker and display sources. It requires no connected device. Physical qualification and procurement remain pending.
+
+The [baseline diagnostic](../../reviews/B3-E9/2402935/baseline.py) runs from the repository root with `python3 rev2/reviews/B3-E9/2402935/baseline.py`. Run the historical probes only against their original tree. The pinned E9.10 commit is `2402935af858844291e6a80098c7eb924db0ef34`, E9 tree `df57ad0b23aa43ac29aba136e0addc989c912bec`. The [successor driver](tools/verify911.sh) extracts and verifies all 1,205 baseline hashes. A scoped mirror may identify an ancestor via `E910_REF` only with that exact tree, manifest digest and historical content.
+
+Follow the [two detached worktree recipe](../../reviews/CURRENT.md#reproduce-from-the-repository-root) on the tested engineering commit. Begin integrated with `PYTHONUNBUFFERED` unset and challenge with it set. The driver and [host entry point](tools/test.sh) set it before any Python child. Each pass requires an empty Git status before and after, the [exact permitted file delta](tools/freeze911.py), complete inventories, equality to the entire [host archive](checks/host-tests.txt) in order, 18 original reasons, 9 and 64 PPS controls, 67 E9.10 and 41 E9.11 observations. Require identical normalized files between worktrees. [Only unittest durations](tools/report911.py) are normalized.
+
+Challenge also replays the 34 E9.9 and 35 E9.10 cases unchanged, then 80 E9.11 observations. These include compiled pressure and LOW, sub-tick timing, independent power and traffic interruptions, age at 250,000 and 250,001 µs, re-signed SD counter substitutions, a failed A06, independent correction through fresh I06 then I07, manual review and transcript corruption. Earlier positive and negative results remain pinned. GR86-BOX-2 supersedes the [two unqualified power summaries](../../reviews/B3-E9/2402935/README.md) with [six bound captures](bench/first-article/trace/OUTAGES.md). The old optical and SD failures are paired with [new view](display/expiry.cpp) and [worker](bench/first-article/backoff_test.py) assertions. The earlier [timing grids](checks/631/display.csv) remain intact beside the [current presentation sweep](checks/240/display.csv).
+
+For a focused check from E9 use `python3 display/expiry.py --challenge` or `python3 bench/first-article/test.py --only outage`. Substitute `backoff` for the SD fixture. Use both full passes for verification. No synthetic record can authorize a release.
+
 ## E9.10 reproduction
+
+This section applies to the [E9.10 snapshot](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/2402935af858844291e6a80098c7eb924db0ef34/rev2/qualification/E9). Its older dashboard and pins remain part of that replay.
 
 [Independent findings](../../reviews/B3-E9/0192b7f/README.md) · [Closure](../../reviews/B3-E9/0192b7f/CLOSURE.md) · [Four controls](checks/019/ACTIONS.csv) · [Results](checks/019/run.txt) · [Integrated](checks/019/integrated.txt) · [Challenge](checks/019/challenge.txt)
 
 Use the Linux tools and adjacent Rev 2 inputs listed in [E9.9 reproduction](#e99-reproduction), plus zoneinfo data for America/Phoenix. The trace host test needs a pseudoterminal. It never opens a hardware port. The [separate Arduino rebuild](bench/first-article/trace/README.md#rebuild-without-device-access) is available with the pinned toolchain. The normal host checks compare the staged sources, running ELF identifier and exact binary digest to the [profile](bench/first-article/trace/profile.json).
 
-The one-time baseline ran `python3 rev2/reviews/B3-E9/0192b7f/baseline.py` from the repository root. Its [result](checks/019/baseline.txt) includes the four earlier defects. Historical probes run only on their original inputs. To reproduce the completed candidate, follow the [two-worktree commands](../../reviews/CURRENT.md#reproduce-from-the-repository-root) with the engineering SHA there.
+The one-time baseline ran `python3 rev2/reviews/B3-E9/0192b7f/baseline.py` from the repository root. Its [result](checks/019/baseline.txt) includes the four earlier defects. Historical probes run only on their original inputs. To reproduce the completed candidate, follow the [two-worktree commands](../../reviews/CURRENT.md#reproduce-from-the-repository-root) using the historical E9.10 engineering SHA and driver in its own checkout.
 
 [verify910.sh](tools/verify910.sh) checks the E9.9 tree and protected paths, then runs the original [verify99.sh](tools/verify99.sh) integrated or challenge mode. Both verify every file before and after, require the exact 18 earlier reasons and nine PPS decisions, compare 67 new diagnostic lines and repeat the [64 additional clock cases](checks/019/pps.txt). The challenge worktree also repeats the original 34 cases and runs `python3 bench/first-article/test.py --challenge-910`. Its 35 independent observations include the operator CLI retest through a new I06 and I07. Both full host transcripts must match the archive after normalizing only unittest durations. A scoped Git mirror may set `E98_REF` and `E99_REF` only with matching pinned engineering trees.
 
@@ -161,7 +177,7 @@ For a new host revision regenerate only the current evidence in a disposable cop
 
 ~~~bash
 set -euo pipefail
-export PYTHONDONTWRITEBYTECODE=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 tmp=$(mktemp -d)
 python3 desktop/test_replay.py --examples
 python3 station/test.py
@@ -177,11 +193,21 @@ diff -u checks/f45/pps.txt "$tmp/pps.txt"
 diff -u checks/f45/challenge.txt "$tmp/challenge.txt"
 python3 bench/first-article/test.py --challenge-910 > "$tmp/new.log"
 PYTHONPATH=desktop python3 ../../reviews/B3-E9/0192b7f/pps.py > "$tmp/pps64.txt"
-bash tools/test.sh > "$tmp/host.log" 2>&1
-grep '^PROBE | ' "$tmp/host.log" | LC_ALL=C sort | diff -u checks/07b/after.txt -
+diff -u checks/019/challenge.txt "$tmp/new.log"
+diff -u checks/019/pps.txt "$tmp/pps64.txt"
+python3 display/expiry.py > "$tmp/expiry.txt"
+{
+  python3 display/expiry.py --challenge
+  python3 bench/first-article/test.py --challenge-911
+  python3 tools/report911.py --challenge
+} > "$tmp/independent.txt" 2>&1
+env -u PYTHONUNBUFFERED bash tools/test.sh > "$tmp/host.log" 2>&1
+python3 tools/report911.py --inherited "$tmp/host.log"
+grep '^E910 | ' "$tmp/host.log" | diff -u checks/019/integrated.txt -
+grep '^E911 | ' "$tmp/host.log" > "$tmp/integrated.txt"
 ~~~
 
-After review archive tests.txt in bench/first-article, results.txt in bench and host.log as checks/host-tests.txt. Keep checks/f45 unchanged. Archive the `E910 | ` lines of tests.txt, new.log and pps64.txt as integrated.txt, challenge.txt and pps.txt in checks/019. The template command also refreshes the synthetic [example packet](checks/019/examples.json) and [routine example](checks/019/routine-example.json). The station corner script checks historical readings before generating the new v5 example. Update the register, run `python3 tools/inventory.py` and `sha256sum --quiet -c SHA256SUMS` from E9, then repeat both clean passes. Historical correction records retain their original revision and templates.
+After review archive tests.txt in bench/first-article, results.txt in bench and host.log as checks/host-tests.txt. Verify the complete test and bench logs occur in the same order in the host transcript. Preserve checks/019, checks/f45 and all earlier records. In checks/240 retain expiry.txt and integrated.txt and use independent.txt as challenge.txt. The template refreshes the synthetic [example packet](checks/240/examples.json) and [routine example](checks/240/routine-example.json). Check that the station, desktop, E8 inputs and older files did not change. Refresh the register, run `python3 tools/inventory.py` and `sha256sum --quiet -c SHA256SUMS` from E9, then repeat both clean passes.
 
 ## E9.8 reproduction
 

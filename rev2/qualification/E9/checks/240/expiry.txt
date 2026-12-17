@@ -1,0 +1,36 @@
+phase 0 last_numeric_us 90000 first_stale_us 120000
+phase 1 last_numeric_us 91000 first_stale_us 121000
+phase 2 last_numeric_us 92000 first_stale_us 122000
+phase 3 last_numeric_us 93000 first_stale_us 123000
+phase 4 last_numeric_us 94000 first_stale_us 124000
+phase 5 last_numeric_us 95000 first_stale_us 125000
+phase 6 last_numeric_us 96000 first_stale_us 126000
+phase 7 last_numeric_us 97000 first_stale_us 127000
+phase 8 last_numeric_us 98000 first_stale_us 128000
+phase 9 last_numeric_us 99000 first_stale_us 129000
+phase 10 last_numeric_us 100000 first_stale_us 130000
+phase 11 last_numeric_us 101000 first_stale_us 131000
+phase 12 last_numeric_us 102000 first_stale_us 132000
+phase 13 last_numeric_us 103000 first_stale_us 133000
+phase 14 last_numeric_us 104000 first_stale_us 134000
+phase 15 last_numeric_us 105000 first_stale_us 135000
+phase 16 last_numeric_us 76000 first_stale_us 106000
+phase 17 last_numeric_us 77000 first_stale_us 107000
+phase 18 last_numeric_us 78000 first_stale_us 108000
+phase 19 last_numeric_us 79000 first_stale_us 109000
+phase 20 last_numeric_us 80000 first_stale_us 110000
+phase 21 last_numeric_us 81000 first_stale_us 111000
+phase 22 last_numeric_us 82000 first_stale_us 112000
+phase 23 last_numeric_us 83000 first_stale_us 113000
+phase 24 last_numeric_us 84000 first_stale_us 114000
+phase 25 last_numeric_us 85000 first_stale_us 115000
+phase 26 last_numeric_us 86000 first_stale_us 116000
+phase 27 last_numeric_us 87000 first_stale_us 117000
+phase 28 last_numeric_us 88000 first_stale_us 118000
+phase 29 last_numeric_us 89000 first_stale_us 119000
+sweeps 30 earliest 106000 latest 135000
+cutoff 106000 native_us protocol 250000 sub_ticks 1000
+faults invalid unknown saturated replay silence overwrite wrap reset rejoin PASS
+serial CRC corruption, skipped delivery and valid recovery PASS
+E911 | expiry | compiled queue, number and LOW | 30 sweeps | first STALE us 106000 135000
+E911 | expiry | provisional optical upper us 246008 reserve 3992

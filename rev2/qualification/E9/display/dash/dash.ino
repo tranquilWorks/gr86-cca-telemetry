@@ -18,19 +18,26 @@ void draw(int x,int y,int size,const char* str,uint16_t color){
  }
 }
 QueueHandle_t frames;
-void view(uint32_t t){
+void view(){
  static Dash dash;
  Dash next;
  if(xQueueReceive(frames,&next,0)==pdTRUE){
-   if(next.boot==dash.boot){next.low=dash.low;next.since=dash.since;next.pending=dash.pending;}
+   if(next.boot==dash.boot && next.pressureEpoch==dash.pressureEpoch){
+     next.low=dash.low;next.since=dash.since;next.pending=dash.pending;
+     if(next.pressureFrameUs==dash.pressureFrameUs)next.pressureBlocked|=dash.pressureBlocked;
+   }
    dash=next;
  }
+ // Sample after the queue copy so a just-arrived frame cannot be in the
+ // future. Latch expiry across silence, repeated snapshots and tick wrap.
+ const uint32_t t=millis();
+ if(!dash.pressureVisible(t))dash.pressureBlocked=true;
  memset(pixels,0,800*480*2);
  char txt[52];
  const uint16_t white=0xffff,teal=0x37dc,amber=0xfde0;
  const bool alarm=dash.pressureAlarm(t);
  draw(30,24,4,"GR86  /  OIL PRESSURE    PSI",teal);
- if(dash.valid(2,t)){
+ if(dash.pressureVisible(t)){
   snprintf(txt,sizeof txt,"%5.1f",dash.data[2].value/6894.757);
   draw(25,82,16,txt,alarm?0xf800:white);
   if(alarm)draw(550,112,6,"LOW",0xf800);
@@ -78,7 +85,7 @@ void setup(){
  frames=xQueueCreate(1,sizeof(Dash));if(!frames)return;
  xTaskCreatePinnedToCore([](void*){TickType_t wake=xTaskGetTickCount();
    for(;;){
-     view(millis());
+     view();
      const auto period=pdMS_TO_TICKS(30);
      if(xTaskGetTickCount()-wake>=period)wake=xTaskGetTickCount();
      vTaskDelayUntil(&wake,period);
@@ -92,7 +99,9 @@ void loop(){
  previous=t;
  while(Serial1.available()){
    auto byte=Serial1.read();wired::FrameView msg{};
-   if(decoder.feed(byte,msg) && !skip && dash.frame(msg,millis(),response,micros()-t+late)){
+   const bool decoded=decoder.feed(byte,msg);
+   if(byte==0 && (!decoded || skip))dash.suppressPressure();
+   if(decoded && !skip && dash.frame(msg,millis(),response,micros()-t+late)){
      delayMicroseconds(240);
      if(Serial1.available()==0 && micros()-t+response.length*40+400<rev1_get_u32(msg.payload+8)){
        Serial1.write(response.bytes,response.length);Serial1.flush();

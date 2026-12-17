@@ -1,0 +1,909 @@
+{
+  "kind": "synthetic",
+  "automatic_release": false,
+  "note": "Abbreviated software fixtures. Never submit as evidence.",
+  "startup_uart": {
+    "A": {
+      "context": {
+        "version": 1,
+        "cycle": "A",
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "clock": "test_reset_and_bulk",
+        "serial": "TEST",
+        "lot": "TEST",
+        "unit": "02:00:00:00:00:09",
+        "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+        "media": "TEST",
+        "run_id": "TEST",
+        "utc_date": "2026-12-14"
+      },
+      "salt": "b47a545d533da95c69d39e0ea723b9f2",
+      "commands": [
+        "CAL BOOT 93404D1C182E06E7\n",
+        "SHOW STATS\n"
+      ],
+      "lost": 0,
+      "boot_reply": "BOOT 93404D1C182E06E7 0000090000000002 B47A545D533DA95C\n",
+      "stats_reply": "=== CCA Stats ===\nIO budget: log_queued=1400 log_high=3400 log_dropped_bytes=0 max_loop_gap_us=1333 cli_commands=2\nUptime:         1691 ms\nSD start us worker=9000 enable=648000 card=673000 data=688000 synced_data=1681000\nSD attempts=1 lost=0\nSD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000\nSD I/O: max_write_us=965 max_sync_us=7751\nSD queue: depth=16384 pending=0 memory=PSRAM\nSD recovery: seated_retries=0 last_errno=0 backoff_ms=500\nSD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0\nSession SD: active=1 events=499 offline=3 queue_full=0 written=490 abandoned=0 errors=0 interrupted_insertions=0\n=================\n",
+      "opening_end_us": 1880000,
+      "closing_end_us": 2357000,
+      "request_end_us": 1882000,
+      "response_start_us": 1882500,
+      "response_end_us": 2332000,
+      "mapping": {
+        "epoch_us": 191000,
+        "ppm": 0,
+        "residual_us": 2,
+        "rate_error_ppm": 0.5
+      },
+      "bus": {
+        "cycle": "A",
+        "clock": "test_reset_and_bulk",
+        "attempt": 1,
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "prefix_hex": "47483201c8b13939e8440a0000000000c1e83fef4772b56207000200a03d8ec447423101040000005ca93d535d547ab4020000000009000000000100fcbe0b9f474b310300000000d0480a00000000000100000005000000030300042c66c8f5",
+        "header_complete_us": 866500,
+        "first_data_complete_us": 878990
+      },
+      "close_command": "CAL BOOT 02BB83207CDAAF30\n",
+      "close_reply": "BOOT 02BB83207CDAAF30 0000090000000002 B47A545D533DA95C\n"
+    },
+    "B": {
+      "context": {
+        "version": 1,
+        "cycle": "B",
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "clock": "test_reset_and_bulk",
+        "serial": "TEST",
+        "lot": "TEST",
+        "unit": "02:00:00:00:00:09",
+        "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+        "media": "TEST",
+        "run_id": "TEST",
+        "utc_date": "2026-12-14"
+      },
+      "salt": "4858c4d85499fb884d3765ed6025a732",
+      "commands": [
+        "CAL BOOT 8C2568AFDADECC10\n",
+        "SHOW STATS\n"
+      ],
+      "lost": 0,
+      "boot_reply": "BOOT 8C2568AFDADECC10 0000090000000002 4858C4D85499FB88\n",
+      "stats_reply": "=== CCA Stats ===\nIO budget: log_queued=1400 log_high=3400 log_dropped_bytes=0 max_loop_gap_us=1333 cli_commands=2\nUptime:         1691 ms\nSD start us worker=9000 enable=648000 card=673000 data=688000 synced_data=1681000\nSD attempts=1 lost=0\nSD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000\nSD I/O: max_write_us=965 max_sync_us=7751\nSD queue: depth=16384 pending=0 memory=PSRAM\nSD recovery: seated_retries=0 last_errno=0 backoff_ms=500\nSD mount: last_ceiling_kHz=20000 mount_failures=0 slower_attempts=0\nSession SD: active=1 events=499 offline=3 queue_full=0 written=490 abandoned=0 errors=0 interrupted_insertions=0\n=================\n",
+      "opening_end_us": 5085000,
+      "closing_end_us": 5562000,
+      "request_end_us": 5087000,
+      "response_start_us": 5087500,
+      "response_end_us": 5537000,
+      "mapping": {
+        "epoch_us": 3396000,
+        "ppm": 0,
+        "residual_us": 2,
+        "rate_error_ppm": 0.5
+      },
+      "bus": {
+        "cycle": "B",
+        "clock": "test_reset_and_bulk",
+        "attempt": 1,
+        "acquisition_id": "1a4bf990db1fa0378eca43345422adf4",
+        "prefix_hex": "47483201c8b13939e8440a0000000000c1e83fef4772b56207000200a03d8ec4474231010400000088fb9954d8c458480200000000090000000001009e39af1d474b310300000000d0480a00000000000100000005000000030300042c66c8f5",
+        "header_complete_us": 4071500,
+        "first_data_complete_us": 4083990
+      },
+      "close_command": "CAL BOOT D2DF2DDC84F710F3\n",
+      "close_reply": "BOOT D2DF2DDC84F710F3 0000090000000002 4858C4D85499FB88\n"
+    }
+  },
+  "display_runs": {
+    "schema": "GR86-BOX-2",
+    "identity": {
+      "box": "00004567891234AB",
+      "configuration_sha256": "a8285e09f2911742697fc4ab9e4f66c3fbee36621f68c3f4534d837947e21aad",
+      "serial": "TEST",
+      "unit": "02:00:00:00:00:09",
+      "lot": "TEST",
+      "run_id": "TEST",
+      "utc_date": "2026-12-14",
+      "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+      "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+      "display_sku": "28141",
+      "harness": "TEST",
+      "media": "TEST"
+    },
+    "issued": {
+      "role": "issued",
+      "image_sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+      "capture_id": "2c46928be45e9910519be8136b35c06c",
+      "window_us": [
+        0,
+        60000000
+      ],
+      "concurrent_load": true,
+      "display_epoch_us": 2000000,
+      "bus_edge_error_us": 14,
+      "time_error_us": 4,
+      "logger_boot": "000000000000002A",
+      "oil_reply": "Oil timing: acquisition=10ms publish=20ms max_service_or_acquisition_us=4990 violations=0 (fault bit7)\n",
+      "oil_error_us": 10,
+      "metrics": {
+        "rs485_min_guard_us": 220,
+        "rs485_wire_Hz": 20,
+        "visible_Hz": 20,
+        "presentation_latency_ms": 30.008,
+        "max_visible_gap_ms": 50.008
+      },
+      "sha256": {
+        "issued_analyzer": "fc79e3139c614aa6fa530fda42815b51aab6832ffe6ebadf7f6c639a90df4219",
+        "issued_bus_turns": "0de3060c6a951536b9b8a738bb5d2fe7c071d9d6dbb0ec94549bd338d928dd5a",
+        "issued_display_wire": "06b2f6e55fd5815120446b1520072e58d421f5b9bf708a0f004558b21cae9642",
+        "issued_presentation": "3aa0135dff863a96e907168ff2f00b213e25db6877f148d74e92126d98f3ef11",
+        "issued_camera": "ecd9dc23c8c18d831dce138ee6cfce77c6381e103673ff1aeb41ce17c2d007ab",
+        "issued_recovery": "4ad4732cceb07e14d274ea7199c6e6071b1d03119cc551ad81e53ee7d7fcc7ba",
+        "issued_outages": "8fc7f955f03a40b01b62f05e42beb879fb6e9b8fd21b77fb445d7ec54d79fb3d"
+      }
+    },
+    "characterization": {
+      "role": "characterization",
+      "image_sha256": "46ad185dee89fbe7c45601a66254e38d366b955dfc85762c542f6ce7aa1b42d6",
+      "capture_id": "1701ddd5e28a9adb92419ffa10fdc0a3",
+      "span_us": 60097008,
+      "logger_boot": "0000000000000001",
+      "oil_reply": "Oil timing: acquisition=10ms publish=20ms max_service_or_acquisition_us=4990 violations=0 (fault bit7)\n",
+      "oil_error_us": 10,
+      "extra_cost_upper_us": 4,
+      "ab_shift_us": 8,
+      "mapping": {
+        "common_epoch_us": -2000000,
+        "ppm": 0,
+        "error_us": 4,
+        "units": "us",
+        "clock": "test_analyzer"
+      },
+      "sha256": {
+        "trace_binary": "4fa6a90e811c958b341ac93f848e6dc29eee7a00460f67361eda3b23e31a598f",
+        "trace_wire": "18a0b4d489e3f70f4f4e8ea264e6ee14b04013c5c4bbc371369b89208f6dfd66",
+        "trace_oil": "d0f8399f86aeec6f463f1b533da2a7b8517360d10459f054f1087ec3c0d51d50",
+        "analyzer": "7a49088a13874b3c632eedef38c6037b35b8cda7b123359a5f17311b7a4e098e",
+        "receiver": "6d0f288a580e6e2bc2e06af9c4948db21664a8c010745d496438722b534f9704",
+        "bus_turns": "0de3060c6a951536b9b8a738bb5d2fe7c071d9d6dbb0ec94549bd338d928dd5a",
+        "display_wire": "06b2f6e55fd5815120446b1520072e58d421f5b9bf708a0f004558b21cae9642",
+        "presentation": "3aa0135dff863a96e907168ff2f00b213e25db6877f148d74e92126d98f3ef11",
+        "camera": "98b7f5c0f3959d321f8fac46087248833ad8fb6318d72bf4bc770d85e26ea8bb"
+      }
+    }
+  },
+  "issued_recovery": {
+    "schema": "GR86-RETURN-2",
+    "archive_sha256": "8fc7f955f03a40b01b62f05e42beb879fb6e9b8fd21b77fb445d7ec54d79fb3d",
+    "cycles": [
+      {
+        "last_live_us": 63181034,
+        "expired_us": 63185000,
+        "expired_glyph": "STALE",
+        "dark_us": null,
+        "fresh_visible_us": 66999992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 135008.0,
+        "previous_hello_us": 63100000,
+        "old_source_us": 63050000,
+        "cut_us": 63100000,
+        "good_us": 64000000,
+        "clean_us": [
+          66930000,
+          66940000,
+          66950000
+        ],
+        "source_us": 66950000,
+        "first_data_us": 66958120,
+        "hello_us": 65900000,
+        "boot": "0000000000000032",
+        "automatic": true,
+        "mode": "retained",
+        "case": "at_hello",
+        "cycle_id": "1d24739ba66f4e5cf199a3b91c244066",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          62000000,
+          67100000
+        ],
+        "previous_boot": "000000000000002A",
+        "logger_reset_n_us": [
+          63130000,
+          64900000
+        ],
+        "box_reset_n_us": [],
+        "j705_edges_us": [
+          63115000,
+          64100000
+        ],
+        "box_rail_edges_us": [],
+        "originals": {
+          "scope": "1ee74cee80cb4b2e4c3ad34d2e4ef0817bbe37e671181bc789c78f3d0f373a52",
+          "camera": "74a6845407c3c0dae3e90118de22c326817620bfe4b686bd6e62d80c9d1d8878",
+          "analyzer": "1b17337cc99605f37d032f8f5f4e9db863590548d5c52ae83660756ce6ce6dc1",
+          "logger": "144a306149bd448cf7362df7900f79cf9bbf2fcee2f19e9af757e1fb2280986a"
+        }
+      },
+      {
+        "last_live_us": 69181034,
+        "expired_us": 69185000,
+        "expired_glyph": "STALE",
+        "dark_us": null,
+        "fresh_visible_us": 72999992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 135008.0,
+        "previous_hello_us": 69043000,
+        "old_source_us": 69050000,
+        "cut_us": 69100000,
+        "good_us": 70000000,
+        "clean_us": [
+          72930000,
+          72940000,
+          72950000
+        ],
+        "source_us": 72950000,
+        "first_data_us": 72958120,
+        "hello_us": 71900000,
+        "boot": "0000000000000033",
+        "automatic": true,
+        "mode": "retained",
+        "case": "after_hello",
+        "cycle_id": "f97bed2d0fc952ca244e7af55c9cf39c",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          68000000,
+          73100000
+        ],
+        "previous_boot": "0000000000000032",
+        "logger_reset_n_us": [
+          69130000,
+          70900000
+        ],
+        "box_reset_n_us": [],
+        "j705_edges_us": [
+          69115000,
+          70100000
+        ],
+        "box_rail_edges_us": [],
+        "originals": {
+          "scope": "7b36922fade4395e80703cfcd8b02e099adafd16b9dd07fd601c518bcf265768",
+          "camera": "b3c6366114b887b10a8eac4b97bcd81635cf274accce02ee529c7c9b72216254",
+          "analyzer": "d272cd3dd6d6e5732b961eecdfe278ee667a32a5ab9741cdddc4eb19b37b7f87",
+          "logger": "25ed3e3220376711049e3e19b76699f658b1164dec8fc3799fa17b9f6e5156c6"
+        }
+      },
+      {
+        "last_live_us": 75176071,
+        "expired_us": 75180000,
+        "expired_glyph": "DARK",
+        "dark_us": 75180000,
+        "fresh_visible_us": 78999992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 130008.0,
+        "previous_hello_us": 75100000,
+        "old_source_us": 75050000,
+        "cut_us": 75100000,
+        "good_us": 76000000,
+        "clean_us": [
+          78930000,
+          78940000,
+          78950000
+        ],
+        "source_us": 78950000,
+        "first_data_us": 78958120,
+        "hello_us": 77900000,
+        "boot": "0000000000000034",
+        "automatic": true,
+        "mode": "power",
+        "case": "at_hello",
+        "cycle_id": "02d6485d5ecfaea2bc1c3b91b6a01af0",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          74000000,
+          79100000
+        ],
+        "previous_boot": "0000000000000033",
+        "logger_reset_n_us": [
+          75130000,
+          76900000
+        ],
+        "box_reset_n_us": [
+          75140000,
+          76300000
+        ],
+        "j705_edges_us": [
+          75115000,
+          76100000
+        ],
+        "box_rail_edges_us": [
+          75150000,
+          76200000
+        ],
+        "originals": {
+          "scope": "ff0ddf4ca9d2a58e4830d8a2873be96360adce2c2cb8830a15a7a1c8ec5f9f3a",
+          "camera": "b700e16042352ae57f46e0c062f7ff2cf5ba515000eb1e76da2b09932208563b",
+          "analyzer": "04fe253f57c8c61683d17135ac97e4257bb1656ee5cd149c43b164d0519dc935",
+          "logger": "ce4eb3eb3860d76c8ca3ef9a88b9498f60660e6bbdfdc94f66cfe22983bbf567"
+        }
+      },
+      {
+        "last_live_us": 81176071,
+        "expired_us": 81180000,
+        "expired_glyph": "DARK",
+        "dark_us": 81180000,
+        "fresh_visible_us": 84999992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 130008.0,
+        "previous_hello_us": 81043000,
+        "old_source_us": 81050000,
+        "cut_us": 81100000,
+        "good_us": 82000000,
+        "clean_us": [
+          84930000,
+          84940000,
+          84950000
+        ],
+        "source_us": 84950000,
+        "first_data_us": 84958120,
+        "hello_us": 83900000,
+        "boot": "0000000000000035",
+        "automatic": true,
+        "mode": "power",
+        "case": "after_hello",
+        "cycle_id": "2010709eb10b9ee426e8a0bc2d378fc6",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          80000000,
+          85100000
+        ],
+        "previous_boot": "0000000000000034",
+        "logger_reset_n_us": [
+          81130000,
+          82900000
+        ],
+        "box_reset_n_us": [
+          81140000,
+          82300000
+        ],
+        "j705_edges_us": [
+          81115000,
+          82100000
+        ],
+        "box_rail_edges_us": [
+          81150000,
+          82200000
+        ],
+        "originals": {
+          "scope": "76f8c2595dec1da4758660ef525ff90e723fef29356fca0627fc1a394eb9cfd3",
+          "camera": "90c42f6b48467b65c117bb6b744dada5cb6feaf8b3fd556fe24a08b3c2483deb",
+          "analyzer": "964e6425f42e8706d14ff7fb40c4e28385147059bf231fce862c63ea85816d07",
+          "logger": "61471ad5c4e4e7f0d9a451239747e3c414f8885da3a8a7c1f5412fa1fe77241f"
+        }
+      },
+      {
+        "last_live_us": 87181034,
+        "expired_us": 87185000,
+        "expired_glyph": "STALE",
+        "dark_us": null,
+        "fresh_visible_us": 88199992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 135008.0,
+        "previous_hello_us": 87100000,
+        "old_source_us": 87050000,
+        "cut_us": 87100000,
+        "good_us": 88000000,
+        "clean_us": [
+          88150000
+        ],
+        "source_us": 88150000,
+        "first_data_us": 88158120,
+        "hello_us": 88100000,
+        "boot": "0000000000000035",
+        "automatic": true,
+        "mode": "traffic",
+        "case": "at_hello",
+        "cycle_id": "05d86bd357ee403e527b48dacac3a84d",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          86000000,
+          91100000
+        ],
+        "previous_boot": "0000000000000035",
+        "logger_reset_n_us": [],
+        "box_reset_n_us": [],
+        "j705_edges_us": [],
+        "box_rail_edges_us": [],
+        "originals": {
+          "scope": "399fd8987672f6c11cdc512a58057ca706d8ec11ec2d75bb3372d7db8a861ad7",
+          "camera": "9fe7ac23305375da913ee68369f0f7b3776e97f2d12f3a86560f1d35171c6b83",
+          "analyzer": "b06258a45446ec8c117cfc676264637e65a7cb6d78ecafa7beb61ef3b6583cd3",
+          "logger": "15bf9b6c7ba6aef07728b04a31c29597b908e642697d992cc27475cbc9f10f27"
+        }
+      },
+      {
+        "last_live_us": 93181034,
+        "expired_us": 93185000,
+        "expired_glyph": "STALE",
+        "dark_us": null,
+        "fresh_visible_us": 94199992,
+        "glyph_psi": "30.0",
+        "expiry_upper_us": 135008.0,
+        "previous_hello_us": 93043000,
+        "old_source_us": 93050000,
+        "cut_us": 93100000,
+        "good_us": 94000000,
+        "clean_us": [
+          94150000
+        ],
+        "source_us": 94150000,
+        "first_data_us": 94158120,
+        "hello_us": 94100000,
+        "boot": "0000000000000035",
+        "automatic": true,
+        "mode": "traffic",
+        "case": "after_hello",
+        "cycle_id": "91e92740314e8dd6381e35270c3cfdaa",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "window_us": [
+          92000000,
+          97100000
+        ],
+        "previous_boot": "0000000000000035",
+        "logger_reset_n_us": [],
+        "box_reset_n_us": [],
+        "j705_edges_us": [],
+        "box_rail_edges_us": [],
+        "originals": {
+          "scope": "060aebf4a88e91faa44cb9ecb8d176db5c7597694321c58385ab653244fcda5f",
+          "camera": "8b8ef3c1906095471ef2d313657368fb55e9bc8ca25b0fdb87cb32dbdbee2cc7",
+          "analyzer": "61a4d3ce0c2be28ec66ab4c761a6982955c29595db1a1b4394ec3ea156049149",
+          "logger": "b5005d67423bd90125842b010ed8065c9cba71a567753b07da0f4a2452d0acec"
+        }
+      }
+    ]
+  },
+  "phase": {
+    "context": {
+      "version": 2,
+      "purpose": "installed",
+      "connected_while_off": true,
+      "station_sha256": "a0a356a5d35e1b0d562932c377ce17423ec16c834e75117b48ebbefe5c7d9479",
+      "lot": "TEST",
+      "serial": "TEST",
+      "unit": "02:00:00:00:00:09",
+      "utc_date": "2026-12-14",
+      "media": "TEST",
+      "harness": "TEST",
+      "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+      "run_id": "TEST"
+    },
+    "begin": {
+      "salt": "48f2772a9b452b95f170cddbc759cab1",
+      "command": "CAL BOOT D6CF19DDF643E009",
+      "started_utc": "2026-12-14T07:32:00.000000Z",
+      "finished_utc": "2026-12-14T07:32:00.000000Z",
+      "reply": "BOOT D6CF19DDF643E009 0000090000000002 0000000000000003\n",
+      "show": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=7CF7F595\n  SIG points=3 ADC 0.321973/3.702007V -> connector 0.400000/4.600000V E=0.002730V verified=yes\n  EXC points=3 ADC 3.988000/4.095500V -> connector 4.955266/5.088979V E=0.002867V verified=yes\n"
+    },
+    "finish": {
+      "salt": "fa5b024f3c2ca1a6bc2c8dacce55d578",
+      "command": "CAL BOOT B9485E5470E3EDF4",
+      "started_utc": "2026-12-14T07:33:00.000000Z",
+      "finished_utc": "2026-12-14T07:33:00.000000Z",
+      "reply": "BOOT B9485E5470E3EDF4 0000090000000002 0000000000000003\n",
+      "show": "Device base MAC: 02:00:00:00:00:09\nOil calibration device binding: matches\nPressure reference: Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains\nRev1 oil model v5: ready=yes r0=0.1000000 r150=0.9000000 sensor_points=0 revision=6 crc=7CF7F595\n  SIG points=3 ADC 0.321973/3.702007V -> connector 0.400000/4.600000V E=0.002730V verified=yes\n  EXC points=3 ADC 3.988000/4.095500V -> connector 4.955266/5.088979V E=0.002867V verified=yes\n"
+    }
+  },
+  "qualification": {
+    "acquisition_id": "9d3f522bf2fc1bb6d0c64888afa82227",
+    "captured_utc": "2026-12-14T07:40:00Z",
+    "evidence_sha256": "d4dcd24fc8b7a1aed455fd0a196ce54abaf4e8822ebca813bf0d6f6bfd338d77",
+    "lot": "TEST",
+    "observations": {
+      "deviations": "synthetic TEST deviations",
+      "disposition": "synthetic TEST disposition",
+      "matrix": "synthetic TEST matrix",
+      "scope": "synthetic TEST scope"
+    },
+    "recorder": "qualifier",
+    "result": "PASS",
+    "run_id": "TEST",
+    "serial": "TEST",
+    "step": "I06",
+    "unit": "02:00:00:00:00:09"
+  },
+  "reviewer": {
+    "acquisition_id": "1c08d78173a2388f07457b53a0f57a4c",
+    "captured_utc": "2026-12-14T08:00:00Z",
+    "evidence_sha256": "0388320aab9a509cfb72ff5bba329f543cb9872c9b5e50f8365cddd7095086ec",
+    "lot": "TEST",
+    "observations": {
+      "custody": "synthetic TEST custody",
+      "disposition": "synthetic TEST disposition",
+      "exceptions": "synthetic TEST exceptions",
+      "yield": "synthetic TEST yield"
+    },
+    "recorder": "independent",
+    "result": "PASS",
+    "run_id": "TEST",
+    "serial": "TEST",
+    "step": "I07",
+    "unit": "02:00:00:00:00:09"
+  },
+  "csv_first_rows": {
+    "display_wire": {
+      "t_us": "-40000",
+      "id": "-1",
+      "pressure_Pa": "275101",
+      "source_us": "-50000",
+      "validity": "1",
+      "quality": "0",
+      "sequence": "4294967293"
+    },
+    "issued_analyzer": {
+      "t_us": "-82080",
+      "start_us": "-83760",
+      "direction": "logger",
+      "byte_count": "42",
+      "frame_hex": "065386010110010108faffffff503d1d01010101022a010101010101030186010201021f057eb92f5e00"
+    },
+    "analyzer": {
+      "t_us": "-82080",
+      "start_us": "-83760",
+      "direction": "logger",
+      "byte_count": "42",
+      "frame_hex": "065386010110010108faffffff503d1d010101010201010101010101030186010201021f05bee9cb1300",
+      "rx_us": "-82000",
+      "late_us": "200",
+      "service_us": "80"
+    },
+    "trace_oil": {
+      "t_us": "-40000",
+      "sequence": "4294967293",
+      "oil_gap_upper_us": "5000"
+    },
+    "bus_turns": {
+      "t_us": "-75000",
+      "poll": "4294967294",
+      "start_us": "-74752",
+      "end_us": "-72752",
+      "resume_us": "-62000"
+    },
+    "receiver": {
+      "t_us": "-38000",
+      "id": "-1",
+      "pressure_Pa": "275101",
+      "boot": "0000000000000001",
+      "accepted": "1",
+      "validity": "1",
+      "quality": "0",
+      "hello_us": "-82000",
+      "age_us": "12000",
+      "oil_gap_upper_us": "5000",
+      "sequence": "4294967293",
+      "frame_sha256": "a4165c7b91f139f340645eb8d477bf575fbbd1c65ab3d377f556348cf04f3afe"
+    },
+    "presentation": {
+      "t_us": "-20000",
+      "frame": "0",
+      "id": "-1",
+      "glyph_psi": "39.9"
+    }
+  },
+  "first_interruption": {
+    "retained-at_hello/scope.json": {
+      "channel": "scope",
+      "binding": {
+        "schema": "GR86-OUTAGE-1",
+        "identity": {
+          "box": "00004567891234AB",
+          "configuration_sha256": "a8285e09f2911742697fc4ab9e4f66c3fbee36621f68c3f4534d837947e21aad",
+          "serial": "TEST",
+          "unit": "02:00:00:00:00:09",
+          "lot": "TEST",
+          "run_id": "TEST",
+          "utc_date": "2026-12-14",
+          "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+          "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+          "display_sku": "28141",
+          "harness": "TEST",
+          "media": "TEST"
+        },
+        "mode": "retained",
+        "case": "at_hello",
+        "clock": "test_analyzer",
+        "role": "issued",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "image_sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+        "cycle_id": "1d24739ba66f4e5cf199a3b91c244066"
+      },
+      "lost": 0,
+      "window_us": [
+        62000000,
+        67100000
+      ],
+      "error_us": 4,
+      "raw_sha256": "1ee74cee80cb4b2e4c3ad34d2e4ef0817bbe37e671181bc789c78f3d0f373a52",
+      "data": {
+        "automatic": true,
+        "voltage_error_v": 0.02,
+        "f1": [
+          [
+            62000000,
+            63100000,
+            12.1,
+            12.5
+          ],
+          [
+            63100000,
+            64000000,
+            0,
+            0.02
+          ],
+          [
+            64000000,
+            67100000,
+            12.1,
+            12.5
+          ]
+        ],
+        "j705": [
+          [
+            62000000,
+            63115000,
+            10.9,
+            12.3
+          ],
+          [
+            63115000,
+            64100000,
+            0,
+            0.02
+          ],
+          [
+            64100000,
+            67100000,
+            10.9,
+            12.3
+          ]
+        ],
+        "box_3v3": [
+          [
+            62000000,
+            67100000,
+            3.28,
+            3.34
+          ]
+        ],
+        "logger_reset_n": [
+          [
+            62000000,
+            63130000,
+            1
+          ],
+          [
+            63130000,
+            64900000,
+            0
+          ],
+          [
+            64900000,
+            67100000,
+            1
+          ]
+        ],
+        "box_reset_n": [
+          [
+            62000000,
+            67100000,
+            1
+          ]
+        ],
+        "link_enabled": [
+          [
+            62000000,
+            67100000,
+            1
+          ]
+        ],
+        "manual_control": [
+          [
+            62000000,
+            67100000,
+            0
+          ]
+        ]
+      }
+    },
+    "retained-at_hello/camera.json": {
+      "channel": "camera",
+      "binding": {
+        "schema": "GR86-OUTAGE-1",
+        "identity": {
+          "box": "00004567891234AB",
+          "configuration_sha256": "a8285e09f2911742697fc4ab9e4f66c3fbee36621f68c3f4534d837947e21aad",
+          "serial": "TEST",
+          "unit": "02:00:00:00:00:09",
+          "lot": "TEST",
+          "run_id": "TEST",
+          "utc_date": "2026-12-14",
+          "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+          "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+          "display_sku": "28141",
+          "harness": "TEST",
+          "media": "TEST"
+        },
+        "mode": "retained",
+        "case": "at_hello",
+        "clock": "test_analyzer",
+        "role": "issued",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "image_sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+        "cycle_id": "1d24739ba66f4e5cf199a3b91c244066"
+      },
+      "lost": 0,
+      "window_us": [
+        62000000,
+        67100000
+      ],
+      "error_us": 4,
+      "raw_sha256": "74a6845407c3c0dae3e90118de22c326817620bfe4b686bd6e62d80c9d1d8878",
+      "data": {
+        "frames": [
+          [
+            0,
+            63070000,
+            "20.0",
+            false
+          ],
+          [
+            1,
+            63073965,
+            "20.0",
+            false
+          ],
+          [
+            991,
+            67031992,
+            "30.0",
+            false
+          ],
+          [
+            992,
+            67035992,
+            "30.0",
+            false
+          ]
+        ]
+      }
+    },
+    "retained-at_hello/analyzer.json": {
+      "channel": "analyzer",
+      "binding": {
+        "schema": "GR86-OUTAGE-1",
+        "identity": {
+          "box": "00004567891234AB",
+          "configuration_sha256": "a8285e09f2911742697fc4ab9e4f66c3fbee36621f68c3f4534d837947e21aad",
+          "serial": "TEST",
+          "unit": "02:00:00:00:00:09",
+          "lot": "TEST",
+          "run_id": "TEST",
+          "utc_date": "2026-12-14",
+          "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+          "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+          "display_sku": "28141",
+          "harness": "TEST",
+          "media": "TEST"
+        },
+        "mode": "retained",
+        "case": "at_hello",
+        "clock": "test_analyzer",
+        "role": "issued",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "image_sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+        "cycle_id": "1d24739ba66f4e5cf199a3b91c244066"
+      },
+      "lost": 0,
+      "window_us": [
+        62000000,
+        67100000
+      ],
+      "error_us": 14,
+      "raw_sha256": "1b17337cc99605f37d032f8f5f4e9db863590548d5c52ae83660756ce6ce6dc1",
+      "data": {
+        "previous_hello": {
+          "t_us": "63100000",
+          "start_us": "63098320",
+          "direction": "logger",
+          "byte_count": "42",
+          "frame_hex": "065386010110010103a10f01055052e103010101022a010101010101030186010201021f05793b799000"
+        },
+        "old_sample": {
+          "t_us": "63058120",
+          "start_us": "63055000",
+          "direction": "logger",
+          "byte_count": "78",
+          "frame_hex": "065386010334010103a00f010518a9e003010101020401010202020104a71a02038813010209020104a71a0203881301021b020104a71a0203881301021f020104a71a020388130105e149e7be00"
+        },
+        "hello": {
+          "t_us": "65900000",
+          "start_us": "65898320",
+          "direction": "logger",
+          "byte_count": "42",
+          "frame_hex": "0653860101100101020101010410b50d010101010232010101010101030186010201021f057fa5453600"
+        },
+        "sample": {
+          "t_us": "66958120",
+          "start_us": "66955000",
+          "direction": "logger",
+          "byte_count": "78",
+          "frame_hex": "06538601033401010202010104b8d41d01010101020401010202020104fb2703038813010209020104fb270303881301021b020104fb270303881301021f020104fb27030388130105f72c4f5400"
+        },
+        "silent_us": [
+          63100000,
+          64000000
+        ],
+        "gap_edges": 0
+      }
+    },
+    "retained-at_hello/logger.json": {
+      "channel": "logger",
+      "binding": {
+        "schema": "GR86-OUTAGE-1",
+        "identity": {
+          "box": "00004567891234AB",
+          "configuration_sha256": "a8285e09f2911742697fc4ab9e4f66c3fbee36621f68c3f4534d837947e21aad",
+          "serial": "TEST",
+          "unit": "02:00:00:00:00:09",
+          "lot": "TEST",
+          "run_id": "TEST",
+          "utc_date": "2026-12-14",
+          "board_sha": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+          "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+          "display_sku": "28141",
+          "harness": "TEST",
+          "media": "TEST"
+        },
+        "mode": "retained",
+        "case": "at_hello",
+        "clock": "test_analyzer",
+        "role": "issued",
+        "capture_id": "2c46928be45e9910519be8136b35c06c",
+        "image_sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+        "cycle_id": "1d24739ba66f4e5cf199a3b91c244066"
+      },
+      "lost": 0,
+      "window_us": [
+        62000000,
+        67100000
+      ],
+      "error_us": 4,
+      "raw_sha256": "144a306149bd448cf7362df7900f79cf9bbf2fcee2f19e9af757e1fb2280986a",
+      "data": {
+        "previous_epoch_us": 2000000,
+        "logger_epoch_us": -65000000,
+        "previous_boot": "000000000000002A",
+        "logger_boot": "0000000000000032",
+        "old_source_us": 63050000,
+        "source_us": 66950000,
+        "clean": [
+          [
+            66930000,
+            1930000,
+            0
+          ],
+          [
+            66940000,
+            1940000,
+            0
+          ],
+          [
+            66950000,
+            1950000,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

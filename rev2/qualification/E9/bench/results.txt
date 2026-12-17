@@ -49,6 +49,45 @@ PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design vers
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
 Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E911 | BOX retained at_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX retained after_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
+E911 | BOX power at_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX power after_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
+E911 | BOX traffic at_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX traffic after_hello | REVIEW | 135008 us expiry 200000 us recovery | manual only
+E911 | BOX retained screen black | REJECT | powered darkness
+E911 | BOX retained logger reused boot | REJECT | reboot identity
+E911 | BOX power camera coverage gap | REJECT | camera gap
+E911 | BOX power stale numeric redisplay | REJECT | stale display
+E911 | BOX traffic powered black | REJECT | powered darkness
+E911 | BOX traffic manual rejoin | REJECT | manual restart
+E911 | BOX traffic pre-cut source | REJECT | recovery source
+E911 | BOX traffic boot changed | REJECT | return or boot
+E911 | BOX power retained voltage | REJECT | ambiguous rail
+E911 | BOX crossed raw cycle | REJECT | outage binding
+E911 | BOX different BOX image | REJECT | outage binding
+E911 | BOX missing camera original | REJECT | outage original
+E911 | BOX disputed clock | REJECT | outage clock windows
+E911 | BOX replacement DARK summary | REJECT | outage summary
+E911 | BOX absent originals | REJECT | damaged outage archive
+E911 | SD 875 off, open [900,950), detect 1027, sync 2095 ms, contact HOLD | REVIEW | manual only
+E911 | SD only count changed to zero | REJECT | SD retry counters
+E911 | compiled ETIMEDOUT open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD ETIMEDOUT open 25-75 ms | REVIEW | manual only
+E911 | compiled ETIMEDOUT stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 110, 1, 0)
+E911 | SD ETIMEDOUT stable | REVIEW | manual only
+E911 | compiled EAGAIN open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 11, 1, 0)
+E911 | SD EAGAIN open 25-75 ms | REVIEW | manual only
+E911 | compiled EAGAIN stable | clocks [20000, 10000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 10000, 11, 1, 0)
+E911 | SD EAGAIN stable | REVIEW | manual only
+E911 | compiled EIO removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 5, 1, 0)
+E911 | SD EIO removed and reinserted | REVIEW | manual only
+E911 | compiled ENOSPC removed and reinserted | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 28, 1, 0)
+E911 | SD ENOSPC removed and reinserted | REVIEW | manual only
+E911 | compiled second mounted timeout then removal | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 110, 2, 0)
+E911 | SD second mounted timeout then removal | REVIEW | manual only
+E911 | compiled slower init failed, removal clears errno | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 0, 2, 0)
+E911 | SD slower init failed, removal clears errno | REVIEW | manual only
 E910 | SD CLI nonce, original CRLF readout and closing proof | REVIEW | manual only
 E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=673000 mount=673000 data=688000 sync=1681000 | elapsed from F1 with errors 2078020 us
 E910 | SD compiled 0 ms delay | REVIEW | manual only
@@ -332,7 +371,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 1f6f02525eee7fe78e3aded3aaf4419e0e187bbb46cec76d7bf66c8562e0c16e 4314be2e0f262dfe74e161270466e863068dd4716c867fc7e826173d9e00163d
+Full parent and child SHA256 eb7e8ad8b79b12e91fefe1e1875b5f5d65d63554e4885fa563aca5c73092bb66 2193925af89ac0c4cf701f0785dfe24c5b44f7bb830f6860c8594956508d4cc5
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked

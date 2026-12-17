@@ -65,7 +65,7 @@ assert len(targets)==4 and all(float(r['mask_etch_margin_mm'])>.025 and float(r[
 assert {r['net'] for r in targets}=={'SENSOR_REG','EXC_DIV_TOP','EXC_FB','EXC_DIV_BOT'}
 print('PASS historical F96 fixture targets, RFQ, board, logger and display identity')
 
-assert template['decoder']=='E9.9' and template['inspection']=='E9.10' and not template['qualification_lead']
+assert template['decoder']=='E9.9' and template['inspection']=='E9.11' and not template['qualification_lead']
 assert {'receiver','bus_turns','ble_events'}<=template['channels'].keys()<=template['artifacts'].keys()
 approved=rows('checks/07b/targets.csv')
 assert len(approved)==4 and all(r['scenario']=='F98' for r in approved)
@@ -94,23 +94,26 @@ for r in rows('bench/first-article/record.csv'):
     step,=[x for x in (home/f'bench/first-article/{plan}.md').read_text().splitlines()
            if x.startswith('| '+r['test_id']+' |')]
     assert [x.strip() for x in step.split('|')[2:4]]==[r['step'],r['acceptance']]
-grid=rows('checks/631/display.csv')
+grid=rows('checks/240/display.csv')
 supported=[r for r in grid if r['result']=='pass' and r['render_us']=='30000']
 assert len(supported)==322 and all(min(int(r[k]) for k in ('visible_min','wire_min'))>=20 and
     int(r['max_latency_us'])<=250000 and int(r['max_gap_us'])<=250000 and
-    int(r['oil_gap_us'])<=5000 and not int(r['rejected']) for r in supported)
+    int(r['oil_gap_us'])<=5000 and not int(r['rejected']) and not int(r['suppressed_draws']) and
+    int(r['min_spacing_us'])>=28000 and int(r['span20_us'])+26000+8<=1000000 and
+    int(r['peak_draw_age_us'])==int(r['peak_request_age_us']) and
+    0<int(r['peak_draw_age_us'])<=int(r['draw_limit_us'])==106000 for r in supported)
 loaded=[r for r in supported if r['loaded']=='1']
 assert len(loaded)==170 and all(int(r['guard_lower_us'])>=200 for r in loaded)
-faults=rows('checks/631/oil_stalls.csv')
+faults=rows('checks/240/oil_stalls.csv')
 assert len(faults)==7 and all((r['result']=='pass')==(int(r['oil_gap_us'])<=5000 and
     not int(r['stale'])) for r in faults)
-rejoin=rows('checks/631/rejoin.csv')
+rejoin=rows('checks/240/rejoin.csv')
 assert len(rejoin)==21 and all(r['result']=='recovery' and r['lost']==r['rejected'] and
     int(r['reset_to_draw_upper_us'])>=int(r['reset_to_valid_us'])>0 for r in rejoin)
-stall,reset=rows('checks/631/display_controls.csv')
+stall,reset=rows('checks/240/display_controls.csv')
 assert stall['result']=='reject' and stall['invalid']==stall['rejected']=='754'
 assert reset['lost']==reset['rejected']=='32' and reset['result']=='recovery'
-print('PASS station v5, E9.9 decoder, E9.10 inspection, procedure and traveler, 322 display schedules and separate reset and stall controls')
+print('PASS station v5, E9.9 decoder, E9.11 inspection, procedure and traveler, 322 display schedules and separate reset and stall controls')
 
 cases=obj('checks/631/chronology.json')
 assert len(cases)==7 and sum(c['decision']=='retain' for c in cases)==2
@@ -176,7 +179,7 @@ for key in ('probe_zero','sd_activity','power_peaks'):
 for entry in obj('desktop/example/expected/index.json'):
     assert entry['manifest_sha256']==sha('desktop/example/expected/'+entry['folder']+'/manifest.json')
     assert isinstance(obj('desktop/example/expected/'+entry['folder']+'/manifest.json')['clock_points'],list)
-print('PASS E9.10 blank inputs, 15 step receipts plus observer, observation keys and desktop manifest pins')
+print('PASS E9.11 blank inputs, 15 step receipts plus observer, observation keys and desktop manifest pins')
 
 current=rows('checks/f45/ACTIONS.csv')
 assert [r['id'] for r in current]==list(map(str,range(1,13)))
@@ -186,12 +189,22 @@ for item in current:
     assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
 print('PASS E9.9 seven host issues and five follow-up areas, external evidence pending')
 
-# E9.10 keeps the desktop reader independent of the traveler revision.
+# E9.11 keeps the desktop reader independent of the traveler revision.
 import subprocess,tempfile
 base=home/'bench/first-article'
 observer=base/'trace'
 profile=obj('bench/first-article/trace/profile.json')
 assert profile['role']=='characterization only'
+import importlib.util
+spec=importlib.util.spec_from_file_location('display_build',home/'display/check_build.py')
+display_build=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(display_build)
+issued=obj('checks/240/issued.json')
+assert issued['role']=='issued' and issued['sources']==display_build.sources()
+screen=home/'checks/images/dash.ino.bin'
+assert issued['files']['bin']==sha(screen)==template['display_sha']
+assert screen.read_bytes()[176:208].hex()==issued['files']['elf']
+assert issued['files']['partitions.bin']==sha(home/'checks/images/dash.ino.partitions.bin')==profile['partition_sha256']
 bench_app=observer/'GR86RX10-bench-only.bin'
 assert sha(bench_app)==profile['application_sha256']!=template['display_sha']
 assert bench_app.read_bytes()[176:208].hex()==profile['elf_sha256']
@@ -200,9 +213,22 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable,observer/'stage.py',directory],check=True)
     assert {p.name:sha(p) for p in directory.iterdir()}==profile['sources']
 for filename in ('examples','routine-example'):
-    example=obj('checks/019/'+filename+'.json')
+    example=obj('checks/240/'+filename+'.json')
     assert example['kind']=='synthetic' and example['automatic_release'] is False
-assert {'startup_uart','display_runs','issued_presentation','trace_binary'}<=template['artifacts'].keys()
+assert {'startup_uart','display_runs','issued_presentation','issued_outages','issued_recovery','trace_binary'}<=template['artifacts'].keys()
+illustration=obj('checks/240/examples.json')
+runs=illustration['display_runs']
+assert runs['schema']=='GR86-BOX-2'
+assert runs['issued']['image_sha256']==template['display_sha']
+assert runs['characterization']['image_sha256']==profile['application_sha256']
+assert runs['identity']['logger_sha']==template['logger_sha']
+assert runs['issued']['capture_id']!=runs['characterization']['capture_id']
+assert 'issued_outages' in runs['issued']['sha256']
+import outages
+cycles=illustration['issued_recovery']['cycles']
+assert [(r['mode'],r['case']) for r in cycles]==[(m,p) for m in outages.MODES for p in outages.PHASES]
+assert all(len(r['originals'])==4 and r['expiry_upper_us']<=250000 for r in cycles)
+assert len({r['cycle_id'] for r in cycles})==6
 for step in ('I05','I06','I07','A01','A06','A07','A08'):
     assert next(r['acceptance'] for r in forms if r['test_id']==step)
 register=rows('checks/019/ACTIONS.csv')
@@ -210,4 +236,10 @@ assert [r['prior'] for r in register]==['P3 SD','D1','S3','UTC']
 for item in register:
     assert item['local_result']=='PASS' and item['external_result']=='OPEN'
     assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
-print('PASS E9.10 four local controls and open measurements, staged observer source, ELF descriptor and application')
+register=rows('checks/240/ACTIONS.csv')
+assert [r['prior'] for r in register]==['D1 expiry','A06','P3 SD','Host report']
+assert [r['external_result'] for r in register]==['OPEN','OPEN','OPEN','N/A']
+for item in register:
+    assert item['local_result']=='PASS'
+    assert all((home/item[key]).is_file() for key in ('implementation','local_control','evidence'))
+print('PASS E9.11 four local controls and open measurements, staged observer source, ELF descriptor and application')

@@ -16,6 +16,7 @@ from link_test import link, modify, packet, uncobs
 from box_capture import plan_for
 from box_trace import PROFILE, CHAR_FILES, PUBLIC_FILES, PUBLIC_KEYS, HEAD, ROW, token
 from retest_test import receipt
+from outage_test import exports, legacy, cli_recovery
 
 tools=Path(__file__).parent
 _cache=None
@@ -96,21 +97,6 @@ def with_observer(trial,changes,offset=None):
     return changes
 
 
-def return_run(id,n):
-    def wire(end,kind,seq,stamp,payload):
-        data=packet(kind,0,seq,stamp,payload)
-        return dict(t_us=str(end),start_us=str(end-len(data)*40),direction='logger',
-                    byte_count=str(len(data)),frame_hex=data.hex())
-    hello=wire(2900000,1,1,890000,struct.pack('<QIHH',50+n,0x8601,1,31))
-    data=struct.pack('<HH',4,0)+b''.join(struct.pack('<HBBiI',k,1,0,206843,5000) for k in (2,9,27,31))
-    sample=wire(3965000,3,2,1955000,data)
-    return dict(case=['at_hello','after_hello'][n],capture_id=id,automatic=True,
-                previous_hello_us=100000-50000*n,old_source_us=50000,cut_us=100000,last_live_us=285000,
-                expired_us=299992,expired_glyph='STALE',good_us=1000000,fresh_visible_us=3999992,
-                hello=hello,sample=sample,source_us=3950000,logger_epoch_us=-2000000,
-                clean_us=[3910000,3920000,3930000],glyph_psi='30.0')
-
-
 def setup(folder,run,case,observer_id=None):
     """One issued workload and a distinct characterization boot."""
     capture=observer_id or receipt(run,'A06-observer')['acquisition_id']
@@ -130,7 +116,7 @@ def setup(folder,run,case,observer_id=None):
     changes=dict(issued_analyzer=public_bus(issued['analyzer']),issued_display_wire=issued['display_wire'],
                  issued_bus_turns=issued['bus_turns'],issued_presentation=(folder/'presentation').read_bytes(),
                  issued_camera=b'issued camera original, synthetic A06',
-                 issued_recovery=dict(cycles=[return_run(public['capture_id'],n) for n in range(2)]))
+                 **exports(plan,run))
     instrument(folder,plan,case['analyzer'],case['receiver'],changes,run['display_epoch_us'])
     for k,v in changes.items():
         (folder/k).write_bytes(binary(v))
@@ -164,6 +150,7 @@ def cli_round_trip(trial):
         write()
         (d/'box-plan.json').write_text(json.dumps(plan))
         # The issued-only command works with no observer files present.
+        cli_recovery(d,draft,plan,cli)
         external=loads(cli('issued'))
         assert external['characterization']=='PENDING' and not external['automatic_release']
         raw=produce(trial.rows('analyzer'),plan,trial.run['display_epoch_us'])
@@ -194,7 +181,7 @@ def cli_round_trip(trial):
         assert (d/'trace_oil').read_bytes()==(trial.folder/'trace_oil').read_bytes()
         stats=loads(cli('export'))
         cli('index')
-        changes={k:(d/k).read_bytes() for k in ('analyzer','receiver','display_runs','trace_binary')}
+        changes={k:(d/k).read_bytes() for k in ('analyzer','receiver','display_runs','trace_binary','issued_recovery','issued_outages')}
         try:
             trial.run['artifacts']['presentation']['acquisition_id']=capture
             trial('D1 prepare, CDC, oil, export, index, inspect',changes=changes,prefix='E910')
@@ -262,16 +249,10 @@ def box_checks(trial,extra=False):
         altered[0]['rx_us']='1'
         for r in altered[1:]:r['rx_us']=''
         case('inferred issued service','cannot supply receiver',dict(issued_analyzer=altered))
-        rec=trial.doc('issued_recovery')
-        rec['cycles'][0]['clean_us'][0]=1500000
-        case('conversion before reboot','recovery source',dict(issued_recovery=rec))
-        rec=trial.doc('issued_recovery')
-        rec['cycles'][1]['clean_us'].pop()
-        case('rejoin after only two conversions','recovery source',dict(issued_recovery=rec))
+        case('conversion before reboot','recovery source',legacy(trial,'clean_early'))
+        case('rejoin after only two conversions','recovery source',legacy(trial,'clean_missing'))
         for stamp,why in [(299992,''),(299993,'stale display')]:
-            rec=trial.doc('issued_recovery')
-            rec['cycles'][0]['expired_us']=stamp
-            case(f'confirmed invalid age {stamp-50000+8} us',why,dict(issued_recovery=rec))
+            case(f'confirmed invalid age {stamp-50000+8} us',why,legacy(trial,'expired_us',stamp))
         # Swap late against service with the sum and reported age unchanged.
         rows=trial.rows('analyzer')
         rows[0].update(late_us='190',service_us='90')
@@ -313,6 +294,4 @@ def box_checks(trial,extra=False):
     for field,value,reason in [('last_live_us',310000,'stale display'),
                                ('automatic',False,'manual restart'),
                                ('glyph_psi','9.9','automatic display rejoin')]:
-        rec=trial.doc('issued_recovery')
-        rec['cycles'][0][field]=value
-        case('issued '+field,reason,dict(issued_recovery=rec))
+        case('issued '+field,reason,legacy(trial,field,value))
