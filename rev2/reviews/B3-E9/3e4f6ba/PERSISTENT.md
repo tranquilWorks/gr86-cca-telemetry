@@ -1,6 +1,8 @@
 # Validation assignment · GR86 25-board sourcing trial
 
-**Use the [JLCPCB-only sourcing plan](jlc/README.md) as the controlling population and procurement scope.** Start with `python3 jlc/plan.py` and `python3 jlc/test_plan.py`. Keep the original MPNs at R110, R160, R503, R131, R136 and R1205 when reading the earlier overlay. The rest of the engineering checks still apply.
+**Start with [the 17 December supplier evidence and BOMs](jlc/offers/README.md).** Run `python3 jlc/offers/reconcile.py` and `python3 jlc/offers/test_offers.py`. Keep the original L151, J1201, U1102 and R165 in addition to the six sites below. Treat the previous substitutes as alternatives. Reconcile the selected population with the new schedule. Prioritize C127/C128 procurement and land checks, then C407 assembly acceptance. No selections are released.
+
+For the [16 December baseline](jlc/README.md), use `python3 jlc/plan.py` and `python3 jlc/test_plan.py`. Keep the original MPNs at R110, R160, R503, R131, R136 and R1205 when reading the earlier overlay. The rest of the engineering checks still apply.
 
 ## Starting point
 

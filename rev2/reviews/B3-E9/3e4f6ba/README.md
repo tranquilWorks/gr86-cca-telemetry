@@ -1,8 +1,10 @@
 # GR86 telemetry · factory sourcing trial
 
+**Current review · [17 December JLCPCB offers and revised comparison BOMs](jlc/offers/README.md).** See that directory for the current part selections and both assembly options.
+
 **B3-E9.11 · 16 December 2026 · Engineering hold**
 
-**Start with the [JLCPCB-only trial](jlc/README.md).** It supersedes the purchasing and population decisions below. The earlier screen is retained for engineering traceability. Outside sellers are leads for JLCPCB only.
+Outside sellers in this historical screen are leads for JLCPCB only.
 
 [Candidate BOM](BOM-CANDIDATE-HOLD.csv) · [All decisions and alternate leads](selection.json) · [Reference-by-reference changes with original pin nets](overlay.json) · [Validation assignment](PERSISTENT.md)
 

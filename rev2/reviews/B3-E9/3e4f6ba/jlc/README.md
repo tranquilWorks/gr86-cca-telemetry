@@ -1,5 +1,7 @@
 # E9.11 · JLCPCB assembly plan for two runs of 25
 
+**Use the [17 December authenticated supplier review](offers/README.md) for the current trial.** The tables and BOMs below preserve the 16 December comparison. The newer schedule restores four additional original MPNs and accounts for orderable quantity and assembly loss.
+
 **Engineering hold · Public inventory screen on 16 December 2026.** The goal is a repeat order from JLCPCB with no customer shipment to the factory. Use JLCPCB stock, including purchased stock received in the private library, or JLCPCB Global Sourcing for every factory placement. Stock at a distributor is useful only if JLCPCB can obtain that exact part.
 
 ## Select one population
