@@ -2,6 +2,8 @@
 
 **B3-E9.11 · 16 December 2026 · Engineering hold**
 
+**Start with the [JLCPCB-only trial](jlc/README.md).** It supersedes the purchasing and population decisions below. The earlier screen is retained for engineering traceability. Outside sellers are leads for JLCPCB only.
+
 [Candidate BOM](BOM-CANDIDATE-HOLD.csv) · [All decisions and alternate leads](selection.json) · [Reference-by-reference changes with original pin nets](overlay.json) · [Validation assignment](PERSISTENT.md)
 
 Use this BOM to evaluate replacements with the existing board. The original [design](../../../qualification/E9/) and [release status](../../CURRENT.md) remain unchanged. The trial includes 31 substitute MPNs across 39 placements. Manufacturing still owns 356 SMT and ten manual placements. U401 PA1616D remains the only owner-installed part. No CAD, paste, Gerber or supplier import changes accompany this trial.

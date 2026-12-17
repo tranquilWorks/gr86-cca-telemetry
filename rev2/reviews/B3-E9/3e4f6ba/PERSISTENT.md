@@ -1,5 +1,7 @@
 # Validation assignment · GR86 25-board sourcing trial
 
+**Use the [JLCPCB-only sourcing plan](jlc/README.md) as the controlling population and procurement scope.** Start with `python3 jlc/plan.py` and `python3 jlc/test_plan.py`. Keep the original MPNs at R110, R160, R503, R131, R136 and R1205 when reading the earlier overlay. The rest of the engineering checks still apply.
+
 ## Starting point
 
 Use the E9.11 review base `3e4f6ba72c013d93ba5253bddfec05f274996b39`, engineering `e4aad1ae2f2ed83d41227777c4aeb2936906b233`. Review this directory first. On a newer design, diff changes to parts, footprints, model assumptions and assembly outputs before applying anything. The sealed E9 files are the control. Use a new working revision for evaluation.
@@ -8,8 +10,8 @@ Start with `python3 build.py`, `python3 test_review.py` and `python3 margins.py`
 
 ## Selection rules
 
-1. Preserve electrical behavior and the PA1616D-only owner process. U401 stays clear of factory paste. C407 and the nine top-side manual parts stay with the assembler. Keep 366 factory positions unless an explicit redesign has separate approval.
-2. Prefer exact, current, traceable parts in JLC inventory. Compare supplier procurement of the original whenever the trial also needs an outside source. Quote two separate lots of 25 six months apart and a pooled buy. Refresh actual stock, availability dates, manufacturer status, loss, packaging, minimums, price and allocation for the exact suffix. Use the prior three-times-annual stock screen as a preference. Escalate weak supply even when assembly could fill one lot. Do not add distributor and JLC quantities together.
+1. Prefer U401 as the sole owner install. If JLCPCB cannot supply, assemble and ship C407 acceptably, use the documented U401 + C407 population with 365 factory positions. Keep the nine top-side through-hole placements with the assembler. No third owner fit or customer consignment. Preserve the approval and inspection record for the selected split.
+2. Prefer exact, current, traceable parts in JLC inventory. Compare JLCPCB Global Sourcing of the incumbent and candidate if stock is inadequate. Only JLCPCB may procure factory parts. Quote two separate lots of 25 six months apart and a pooled buy. Refresh actual stock, availability dates, manufacturer status, loss, packaging, minimums, price and allocation for the exact suffix. Use the prior three-times-annual stock screen as a preference. Escalate weak supply even when assembly could fill one lot. Do not add distributor and JLC quantities together.
 3. For each row capture the manufacturer drawing and revision, datasheet, pin mapping and full part limits. Verify land, mask, stencil, height, placement origin, polarity, reel direction, reflow limits and inspection access on every site. A shared package name cannot establish fit.
 4. Automotive qualification may be relaxed for this dash installation. Bound operating and parked temperature, actual enclosure, local heat, thermal path, vibration, aging and voltage transients. Preserve current, SOA, reverse battery, load dump, fusing, connector and insulation limits. Document who owns any temperature restriction.
 5. Record each outcome as accepted for prototype analysis, retained original, revised candidate, redesign required or waiting for external evidence. Include before/after limiting margin, evidence path and remaining risk. When a row fails, try the exact source or next supported lead. Re-run coupled corners after each affected group and once on the final combined choice. Stop iterating when all local work has evidence and unresolved supplier or physical items have concrete acceptance criteria.
