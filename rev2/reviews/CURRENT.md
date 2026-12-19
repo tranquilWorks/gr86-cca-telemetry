@@ -4,6 +4,10 @@
 
 [17 December offers](B3-E9/3e4f6ba/jlc/offers/README.md) · [Closure and receipts](B3-E9/3e4f6ba/E912/CLOSURE.md) · [Independent readback](B3-E9/3e4f6ba/E912/READBACK.md) · [How to reproduce](../qualification/E912/VERIFICATION.md) · [Previous E9.11 index](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/09695a99caf568877d6b26acf7d9ded55ee1a14d/rev2/reviews/CURRENT.md)
 
+## Focused follow-up
+
+[Run the E9.13 persistent assignment](B3-E9/918be7e/PERSISTENT.md) on `design/asc-r2d-e913-finalize`. The 90-minute limit applies to this follow-up only. E9.12 remains the review baseline and both orders remain on hold.
+
 ## Review first
 
 1. Compare [21 schematics](../qualification/E912/E912-schematics.pdf), the [22-page assembly and routing guide](../qualification/E912/E912-visual-review.pdf), [sheet overlays](../qualification/E912/checks/review/schematic-overlays.pdf) and [copper differences](../qualification/E912/checks/review/copper-and-films.pdf). Download the [offline locator](../qualification/E912/checks/review/locator.html) to search all 420 references. The bottom view is mirrored. Use the [native project](../qualification/E912/cad/) for dimensions.
