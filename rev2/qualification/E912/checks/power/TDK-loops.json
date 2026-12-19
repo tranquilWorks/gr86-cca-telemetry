@@ -1,0 +1,20 @@
+{
+  "controls": "Three exact strips and three open strips",
+  "largest_etched_mesh_delta_fraction": 0.012154318894536775,
+  "limitation": "Cropped L2 only. Excludes solder, component impedance, via transition and EP spreading beyond barrels. Model only.",
+  "nominal_mOhm": {
+    "E911": {
+      "C127": 4.623078338247663,
+      "C128": 3.8363948895597204
+    },
+    "E912": {
+      "C127": 4.475141294626006,
+      "C128": 3.384945512167892
+    }
+  },
+  "solves": 140,
+  "worst_screen_mOhm": {
+    "C127": 7.519340564811672,
+    "C128": 5.645190541937314
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "bounded_cases": 2560,
+  "bulk_30min_no_margin": 512,
+  "disposition": "HOLD. Require real module charge limits, repeated EDLC charging approval, steady current and uninterrupted captures.",
+  "max_EDLC_ESR_mW": 3.719860305470865,
+  "max_EDLC_charge_mA": 5.834727368978295,
+  "max_R412_mW": 3.4362440404083228,
+  "max_charge_step_mA": 7.053191489361701,
+  "min_precharged_V": 2.0561694443091234,
+  "pit_stop_misses": 1560,
+  "slowest_ideal_precharge_s": 277.80611738562584,
+  "total": 9856
+}

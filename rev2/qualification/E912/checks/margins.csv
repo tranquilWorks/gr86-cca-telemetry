@@ -1,0 +1,93 @@
+quantity,units,condition,source,samples,columns,min_observed,max_observed,floor,ceiling,reserve,worst,record,column,authorization
+C127 and C128 effective pair,µF,"Combined pair, including tolerances and aging",power/TDK-corners.csv,390,uF,19.008000000000006,102.168,13.2,102.96,0.792,102.168,175,uF,HOLD
+U121 with voltage-dependent ceramics,V,"Q(V) pair, shared and opposing curves",power/TDK-dynamic.csv,336,loP loA loS loT hiP hiA hiS hiT,4.99802479245,5.09142298717,4.9005,5.0995,0.00807701283,5.09142298717,105,hiP,HOLD
+U121 FB ripple with voltage-dependent ceramics,mV,"Q(V) pair, shared and opposing curves",power/TDK-dynamic.csv,336,ripple_mV,14.4473407604,61.9070007721,13,,1.4473407604,14.4473407604,76,ripple_mV,HOLD
+Differential pair capacitance,µF,Individual curve pairs and voltage sweeps,power/TDK-charge.csv,70,pair_uF,19.008,102.168,13.2,102.96,0.792,102.168,23,pair_uF,HOLD
+C127 and C128 terminal contact,mm²,Minima on all four pads,power/TDK-fit.csv,4,terminal_on_paste_mm2,0.424097,0.424097,0.39,,0.034097,0.424097,2,terminal_on_paste_mm2,HOLD
+C128 to C127 return,mm,Selected return,power/TDK-options.csv,1,ground_to_positive_mm,0.245,0.245,0.2,,0.045,0.245,7,ground_to_positive_mm,HOLD
+C127 and C128 PA,mm,"Selected lands, ±40 µm at each edge",power/TDK-etch.csv,256,gap,2.0,2.16,2,2.4,0.0,2.0,866,gap,HOLD
+C127 and C128 PB,mm,"Selected lands, ±40 µm at each edge",power/TDK-etch.csv,256,L1 L2,1.0,1.16,1,1.2,0.0,1.0,770,L1,HOLD
+C127 and C128 PC,mm,"Selected lands, ±40 µm at each edge",power/TDK-etch.csv,256,W1 W2,2.22,2.38,1.9,2.5,0.12,2.38,1025,W2,HOLD
+Trim probe,mm,"60 µm tip diameter, 20 µm registration allowance",fixture.csv,4,reserve_mask_mm paste_space_mm shaft_mm tip_after_fillet_mm,0.02054,0.37054,0,,0.02054,0.02054,4,paste_space_mm,HOLD
+C407 insertion on grid,mm,Plated slot grid,FMR-fit.csv,264,reserve_mm,0.0636457838774572,0.13500000000000004,0.03,,0.0336457838774572,0.0636457838774572,936,reserve_mm,HOLD
+USB differential,Ω,L4 design request,lines/process.csv,192,Zdiff,85.33069534,92.72450836,81,99,4.33069534,85.33069534,14,Zdiff,HOLD
+USB differential,Ω,L4 design critical sections on finer mesh,lines/mesh.csv,4,mesh3,85.59603036,93.02417284,81,99,4.59603036,85.59603036,42,mesh3,HOLD
+USB differential,Ω,L4 alternative request,lines/process.csv,192,Zdiff,85.46470636,92.69054814,81,99,4.46470636,85.46470636,434,Zdiff,HOLD
+USB differential,Ω,L4 alternative critical sections on finer mesh,lines/mesh.csv,4,mesh3,85.7354069,93.02385438,81,99,4.7354069,85.7354069,26,mesh3,HOLD
+USB differential,Ω,L6 request,lines/process.csv,192,Zdiff,82.3465237,95.5033506,81,99,1.3465237,82.3465237,2429,Zdiff,HOLD
+USB differential,Ω,L6 critical sections on finer mesh,lines/mesh.csv,4,mesh3,82.55458612,95.72578768,81,99,1.55458612,82.55458612,36,mesh3,HOLD
+USB differential,Ω,L1 precision,lines/process.csv,144,Zdiff,84.14262388,97.80620466,81,99,1.19379534,97.80620466,2825,Zdiff,HOLD
+USB differential,Ω,L1 critical sections on finer mesh,lines/mesh.csv,4,mesh3,84.35352852,98.01084238,81,99,0.98915762,98.01084238,57,mesh3,HOLD
+Display differential sample,V,Matched harness with both terminations,display/differential.csv,160,eye_min_V,1.53795969,2.89557205,0.3,,1.23795969,1.53795969,482,eye_min_V,HOLD
+USB through life,V,Characterized USB detector,inputs/service.csv,10,low_V high_V,4.363651002954516,4.737381957736477,4.35,4.75,0.012618042263523,4.737381957736477,72,high_V,HOLD
+Flex level headroom,mV,"169 kΩ, high at least 3 V, leakage up to 100 nA",inputs/flex-DC.csv,120,rise_mV fall_mV,42.99480415944357,485.65962816209526,0,,42.99480415944357,42.99480415944357,1148,rise_mV,HOLD
+F1 required at startup,V,Pickup with 0.75 V diode stress,protection/inlet-main.csv,8,cold_source_V,11.766971706347208,11.970995264519646,,12,0.029004735480354,11.970995264519646,42,cold_source_V,HOLD
+Local floor before shutdown,V,Pickup with 0.75 V diode stress,protection/inlet-main.csv,8,local_floor_V,8.230424355364809,8.334594334314888,8,,0.230424355364809,8.230424355364809,38,local_floor_V,HOLD
+UV sequencing,V,Loaded cable and local offsets,protection/inlet-display.csv,12,uv_on_reserve_V,1.0773691979955142,1.58227550717132,0,,1.0773691979955142,1.0773691979955142,13,uv_on_reserve_V,HOLD
+OV sequencing,V,Loaded cable and local offsets,protection/inlet-display.csv,12,ov_priority_V,0.1501639096195146,0.2249546696195172,0,,0.1501639096195146,0.1501639096195146,8,ov_priority_V,HOLD
+F101 peak,A,Worst at each stage including error and legacy stress,protection/D101-phases.csv,10,total_A,0.11881316835537985,0.798898505564,,0.8,0.001101494436,0.798898505564,4,total_A,HOLD
+F101 sustained proxy,A,"10–16 V local, 250 mV intervals",protection/D101-supply.csv,24,F101_A,0.3625990821063523,0.5561060837225078,,0.6,0.0438939162774922,0.5561060837225078,10,F101_A,HOLD
+U121 load with allowance,A,"3V3 rise ≥1 ms, C multiplier ≤1.56",power/startup.csv,1080,U121_incl_error_A,0.37030666856395067,0.9130703915318956,,0.93,0.0169296084681044,0.9130703915318956,9889,U121_incl_error_A,HOLD
+U121 load with allowance,A,Sensor reference ramp ≥400 µs,power/oil-start.csv,180,U121_incl_error_A,0.7489771849758691,0.850763743552094,,0.93,0.079236256447906,0.850763743552094,241,U121_incl_error_A,HOLD
+U121 load headroom,mA,"Permitted sequence, 60 °C maximum",power/load.csv,168,reserve_incl_10_mA,90.8578518255938,288.5162228663177,0,,90.8578518255938,90.8578518255938,458,reserve_incl_10_mA,HOLD
+U121 junction estimate,°C,"Permitted sequence, 60 °C maximum",power/load.csv,168,Tj_C,94.23527321529008,110.80464678416197,,125,14.19535321583803,110.80464678416197,469,Tj_C,HOLD
+SD supply,V,"Permitted sequence, 60 °C maximum",power/load.csv,168,card_V,3.020264215301448,3.087303513059064,3,,0.020264215301448,3.020264215301448,460,card_V,HOLD
+Module supply,V,"Permitted sequence, 60 °C maximum",power/load.csv,168,esp_V,3.096154338535802,3.1183759585435467,3,,0.096154338535802,3.096154338535802,460,esp_V,HOLD
+Downstream buck input,V,"Permitted sequence, 60 °C maximum",power/load.csv,168,U151_V,4.631006594929646,4.700891737690594,4.55,,0.081006594929646,4.631006594929646,459,U151_V,HOLD
+Excitation input,V,"Permitted sequence, 60 °C maximum",power/load.csv,168,U1401_V,4.749537935800268,4.779848340188566,4.65,,0.099537935800268,4.749537935800268,459,U1401_V,HOLD
+U121 load headroom in fault test,mA,"Forced recharge while writing, prohibited in service",power/load.csv,120,reserve_incl_10_mA,11.185191597949284,112.23839845168182,0,,11.185191597949284,11.185191597949284,818,reserve_incl_10_mA,HOLD
+3V3_SOURCE steady,V,"4.70 kΩ and 2.00 kΩ, DC",power/feedback.csv,2,source_DC_V,3.2932994229352377,3.4068921602363886,3.28,,0.0132994229352377,3.2932994229352377,20,source_DC_V,HOLD
+3V3_SOURCE with ripple,V,"4.70 kΩ and 2.00 kΩ, ±30 mV",power/feedback.csv,2,source_with_ripple_V,3.263299422935238,3.4368921602363884,3.25,3.46,0.013299422935238,3.263299422935238,20,source_with_ripple_V,HOLD
+3V3 at release,V,"First release at R153, 50m, input through 5.10 V",power/shed-50m.csv.gz,57864,source_peak_V remote_peak_V,3.301651,3.457477,,3.46,0.002523,3.457477,30781,source_peak_V,HOLD
+3V3 at release,V,"First release at R153, 50m-line, input through 5.10 V",power/shed-50m-line.csv.gz,12096,source_peak_V remote_peak_V,3.367763,3.45747,,3.46,0.00253,3.45747,511,source_peak_V,HOLD
+3V3 at release,V,"R153, high supply stress through 5.50 V",power/shed-50m-line.csv.gz,24192,source_peak_V remote_peak_V,3.367859,3.458333,,3.46,0.001667,3.458333,523,source_peak_V,HOLD
+U202 release and reset margin,mV,Both trips in the operating and stress states,power/sense.csv,104,feedback_margin_mV,36.354746672614965,91.0095168226485,0,,36.354746672614965,36.354746672614965,82,feedback_margin_mV,HOLD
+U202 release and reset margin at threshold,mV,"Measured DC floor 3.28 V, non-historical states",power/sense.csv,104,margin3280_mV,23.05532373737742,77.71009388741095,0,,23.05532373737742,23.05532373737742,82,margin3280_mV,HOLD
+R165 energy-only discharge bound,ms,"Isolated, 5.10 V upper stimulus",power/CRM-release.csv,24,energy_only_ms,2.0161091110352354,4.157483432348376,,4.2,0.042516567651624,4.157483432348376,182,energy_only_ms,HOLD
+R160.1 during switching,V,"At R160, normal loading",power/PWM-floor.csv,168,SNS_feed_floor_V,4.630687781935474,4.700572924696422,4.6,,0.030687781935474,4.630687781935474,147,SNS_feed_floor_V,HOLD
+R160.1 during switching stress,V,"At R160, forced recharge and write",power/PWM-floor.csv,120,SNS_feed_floor_V,4.603352887828039,4.640735070817622,4.6,,0.003352887828039,4.603352887828039,267,SNS_feed_floor_V,HOLD
+SNS detection,mV,Operating and conditional edges,power/PWM-pickup.csv,4,reserve_mV,24.131722118638343,537.8945506676041,0,,24.131722118638343,24.131722118638343,5,reserve_mV,HOLD
+U403.3 limits,V,AC excursions with 36 mV allowance,power/PWM-ports.csv,1,low_V high_V,4.405596367968221,5.380689533620076,0.9,6.5,1.119310466379924,5.380689533620076,2,high_V,HOLD
+U151.12 limits,V,AC excursions with 36 mV allowance,power/PWM-ports.csv,1,low_V high_V,3.703016784572107,6.874488868716484,3.5,36,0.203016784572107,3.703016784572107,6,low_V,HOLD
+U151.13 limits,V,AC excursions with 36 mV allowance,power/PWM-ports.csv,1,low_V high_V,3.873416979060997,6.501030176721558,3.5,36,0.373416979060997,3.873416979060997,7,low_V,HOLD
+U152.10 limits,V,AC excursions with 36 mV allowance,power/PWM-ports.csv,1,low_V high_V,4.405604062161383,5.327020287228555,0,5.7,0.372979712771445,5.327020287228555,3,high_V,HOLD
+U403 input,V,Receiver and charge with onboard antenna,power/GNSS-dc.csv,384,VIN_min_V,4.804236826843624,4.819416449215341,4.8,,0.004236826843624,4.804236826843624,1274,VIN_min_V,HOLD
+GNSS precharged retention,V,"Charged crank, envelope of 128 cases",retention-summary.csv,1,minimum_V,2.193458,2.193458,2,,0.193458,2.193458,36,minimum_V,HOLD
+C407 periodic pin voltage,V,Recurring 300 s ON and 10 s OFF,power/FMR-cycles.csv,2560,periodic_pin_min_V,2.4647946955468294,3.3037436425943674,2,4.3,0.4647946955468294,2.4647946955468294,3720,periodic_pin_min_V,HOLD
+U121 regulation,V,Issued timestep,regulator/fullIssued.csv.gz,13632,min_V pre_min_V max_V pre_max_V,4.90601541982,5.09040648748,4.9005,5.0995,0.00551541982,4.90601541982,9606,min_V,HOLD
+U121 FB ripple,mV,Issued timestep,regulator/fullIssued.csv.gz,13632,ripple_mV,13.7281781076,65.6746329242,13,,0.7281781076,13.7281781076,2778,ripple_mV,HOLD
+U121 numerical off-time residual,ns,Issued timestep,regulator/fullIssued.csv.gz,13632,regulated_off_slack_ns,1.81781347584,1352.34718905,0,,1.81781347584,1.81781347584,2746,regulated_off_slack_ns,HOLD
+U121 settled frequency,Hz,Issued timestep,regulator/fullIssued.csv.gz,13632,settled_max_Hz,476447.860989,940442.007744,,1000000,59557.992256,940442.007744,8340,settled_max_Hz,HOLD
+U121 minimum period,ns,Issued timestep,regulator/fullIssued.csv.gz,13632,short_ns,1045.0,2095.0,1000,,45.0,1045.0,8340,short_ns,HOLD
+U122 operating current,mA,Issued timestep,regulator/fullIssued.csv.gz,13632,min_shunt_mA max_shunt_mA,1.2776590008200002,1.7189853085400002,0.13,30,1.1476590008200002,1.2776590008200002,9606,min_shunt_mA,HOLD
+"L121 peak, saturation screen",A,Issued timestep,regulator/fullIssued.csv.gz,13632,whole_peak_A,1.16374170417,2.08003235455,,14,11.91996764545,2.08003235455,335,whole_peak_A,HOLD
+"L121 loaded RMS, winding rating",A,Issued timestep,regulator/fullIssued.csv.gz,13632,loaded_rms_A,0.848890537751,1.12442646622,,12,10.87557353378,1.12442646622,6075,loaded_rms_A,HOLD
+U121 regulation,V,Half timestep,regulator/fullHalf.csv.gz,13632,min_V pre_min_V max_V pre_max_V,4.90546684595,5.09019942051,4.9005,5.0995,0.00496684595,4.90546684595,9582,min_V,HOLD
+U121 FB ripple,mV,Half timestep,regulator/fullHalf.csv.gz,13632,ripple_mV,13.695889133,65.7198403926,13,,0.695889133,13.695889133,2774,ripple_mV,HOLD
+U121 numerical off-time residual,ns,Half timestep,regulator/fullHalf.csv.gz,13632,regulated_off_slack_ns,1.80399693158,1352.34655426,0,,1.80399693158,1.80399693158,3002,regulated_off_slack_ns,HOLD
+U121 settled frequency,Hz,Half timestep,regulator/fullHalf.csv.gz,13632,settled_max_Hz,476474.689163,952943.41398,,1000000,47056.58602,952943.41398,8338,settled_max_Hz,HOLD
+U121 minimum period,ns,Half timestep,regulator/fullHalf.csv.gz,13632,short_ns,1045.0,2097.5,1000,,45.0,1045.0,8338,short_ns,HOLD
+U122 operating current,mA,Half timestep,regulator/fullHalf.csv.gz,13632,min_shunt_mA max_shunt_mA,1.27624106838,1.7183928694600001,0.13,30,1.14624106838,1.27624106838,9582,min_shunt_mA,HOLD
+"L121 peak, saturation screen",A,Half timestep,regulator/fullHalf.csv.gz,13632,whole_peak_A,1.16631391371,2.06577847587,,14,11.93422152413,2.06577847587,351,whole_peak_A,HOLD
+"L121 loaded RMS, winding rating",A,Half timestep,regulator/fullHalf.csv.gz,13632,loaded_rms_A,0.848849206838,1.12426452334,,12,10.87573547666,1.12426452334,6075,loaded_rms_A,HOLD
+U121 regulation,V,Wider ceramic range,regulator/fullCap.csv.gz,13632,min_V pre_min_V max_V pre_max_V,4.90591707027,5.09188270622,4.9005,5.0995,0.00541707027,4.90591707027,9582,min_V,HOLD
+U121 FB ripple,mV,Wider ceramic range,regulator/fullCap.csv.gz,13632,ripple_mV,13.7259049457,68.1888140152,13,,0.7259049457,13.7259049457,142,ripple_mV,HOLD
+U121 numerical off-time residual,ns,Wider ceramic range,regulator/fullCap.csv.gz,13632,regulated_off_slack_ns,1.74441091056,1352.34653062,0,,1.74441091056,1.74441091056,3504,regulated_off_slack_ns,HOLD
+U121 settled frequency,Hz,Wider ceramic range,regulator/fullCap.csv.gz,13632,settled_max_Hz,476443.624181,940442.007744,,1000000,59557.992256,940442.007744,8340,settled_max_Hz,HOLD
+U121 minimum period,ns,Wider ceramic range,regulator/fullCap.csv.gz,13632,short_ns,1045.0,2095.0,1000,,45.0,1045.0,8340,short_ns,HOLD
+U122 operating current,mA,Wider ceramic range,regulator/fullCap.csv.gz,13632,min_shunt_mA max_shunt_mA,1.27742232792,1.72272992707,0.13,30,1.14742232792,1.27742232792,9582,min_shunt_mA,HOLD
+"L121 peak, saturation screen",A,Wider ceramic range,regulator/fullCap.csv.gz,13632,whole_peak_A,1.16217679363,2.08041713017,,14,11.91958286983,2.08041713017,367,whole_peak_A,HOLD
+"L121 loaded RMS, winding rating",A,Wider ceramic range,regulator/fullCap.csv.gz,13632,loaded_rms_A,0.848884596487,1.12442646622,,12,10.87557353378,1.12442646622,6075,loaded_rms_A,HOLD
+"L121, C127, sense and junction",V,"Coupled, installed",regulator/split.csv.gz,9213,loP loA loS loT hiP hiA hiS hiT,4.91898625406,5.0947998557,4.9005,5.0995,0.0047001443,5.0947998557,8220,hiA,HOLD
+U121 start peak,V,"Coupled, installed",regulator/split.csv.gz,9213,cold_P cold_C127 cold_T cold_peak_V,4.94590140784,5.07502463984,,5.0995,0.02447536016,5.07502463984,8077,cold_C127,HOLD
+U121 FB ripple with load interaction,mV,"Coupled, installed",regulator/split.csv.gz,9213,ripple_mV,13.1674333566,71.8784003475,13,,0.1674333566,13.1674333566,2050,ripple_mV,HOLD
+GNSS feed before return allowance,V,"Coupled, installed",regulator/split.csv.gz,9213,loG,4.86889815011,5.01038110381,4.83,,0.03889815011,4.86889815011,5261,loG,HOLD
+Excitation feed before return allowance,V,"Coupled, installed",regulator/split.csv.gz,9213,loO,4.89207296603,5.0197199635,4.68,,0.21207296603,4.89207296603,5239,loO,HOLD
+U151 local DC window,V,"Coupled, installed",regulator/split.csv.gz,9213,dcXmin dcXmax,4.66222558675,4.90879025818,4.58,5.07,0.08222558675,4.66222558675,1791,dcXmin,HOLD
+Supervisor and switch input,V,"Coupled, installed",regulator/split.csv.gz,9213,loZ hiZ loW hiW,4.6813087522,5.11721260411,4.53,5.67,0.1513087522,4.6813087522,4961,loZ,HOLD
+Excitation rail,V,"U1401 steps with fitted, dense and mismatched load cases",sensors/port.csv,17648,low_V high_V,4.906898,5.090971,4.905,5.095,0.001898,4.906898,16803,low_V,HOLD
+Sensor reservoir,µF,Bounded bank and 0–100 µF accessory,sensors/endurance.csv,768,combined_uF,120.67000000000002,460.41271300000005,,470,9.58728699999995,460.41271300000005,6569,combined_uF,HOLD
+Oil UV and OV margin,V,Startup edges,sensors/oil-trips.csv,96,margin_to_reg_V,0.24308958019544225,0.7356892166816147,0,,0.24308958019544225,0.24308958019544225,110,margin_to_reg_V,HOLD
+Wired electronics pressure error,V/V,"15 ft 20 AWG, 10 mA oil branch, through 10 Ω added source resistance",sensors/drive.csv,432,conservative,0.003565274908029082,0.005315389827339057,,0.0057,0.000384610172660943,0.005315389827339057,1950,conservative,HOLD
+Pressure ratio,V/V,Calibrated station and embedded trim path,sensors/station.csv,340,ratio max_pair,0.0002289327816247244,0.0011490949902379383,,0.006,0.0048509050097620617,0.0011490949902379383,74,ratio,HOLD
+Pressure ratio allocation at 0.76 span,V/V,"E9.12, matched or drift, ≤60 K from calibration",sensors/thermal-ratio.csv,14,allocated_ratio,0.0016763734539119862,0.0031646400810592655,,0.0057,0.0025353599189407345,0.0031646400810592655,237,allocated_ratio,HOLD

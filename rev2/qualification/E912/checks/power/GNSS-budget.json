@@ -1,0 +1,16 @@
+{
+  "EN_source_sensitivity_V": 0.0022031129999999996,
+  "R410_R411_min_idle_V": 2.5704600112118094,
+  "high_V": 3.427999999999999,
+  "hold": "Bound VIN, VOUT, effective C, ESR, branch transients, idle levels and reverse current with the production parts. J401 installed without external antenna.",
+  "in_profile": 384,
+  "local_cap_min_fraction": 0.3191489361702127,
+  "low_V": 3.170907414421507,
+  "max_Tj_C": 83.22187455,
+  "max_reverse_residual_uJ": 12.383280000000001,
+  "min_headroom_mV": 4.236826843624364,
+  "min_link_control_mV": -20.87317315637538,
+  "raw_pin_sensitivity_V": 0.5165,
+  "runs": 2880,
+  "stacks": 4
+}

@@ -1,0 +1,36 @@
+{
+  "ceiling_C": 125,
+  "conditions_mm2": 300,
+  "gross_all_layers_mm2": 107.31228626689834,
+  "gross_component_face_mm2": 26.845730116744527,
+  "max_L_uH": 8.16,
+  "measurement_reserve_K": 5,
+  "peak_A_screen": 2.8408722409213385,
+  "previous_5V1_peak_A": 2.7700793615192745,
+  "residual_mJ": 0.03391080655944748,
+  "status": "HOLD. Qualify board pulse and repetition with manufacturer, thermal transient and endurance tests. No sustained drive. At 5.35 and 5.50 V stress the isolated energy-only screen misses 4.2 ms. Require the actual freewheel waveform and 0.30 V crossing including rebound.",
+  "steady_rating_credited": false,
+  "upper_bounds": {
+    "failed isolation": {
+      "above_300mV_ms": 24.33447052209507,
+      "cap_above_300mV_ms": 22.174728930997816,
+      "cap_screen_mJ": 9.470285437291082,
+      "energy_mJ": 9.503925270559447,
+      "freewheel_ms": 22.252000655950877,
+      "peak_A": 0.7831598008148483,
+      "peak_W": 2.7097329108193753,
+      "tail_W": 0.020371208691715707
+    },
+    "isolated": {
+      "above_300mV_ms": 4.262260141138766,
+      "cap_above_300mV_ms": 2.1025185500415104,
+      "cap_screen_mJ": 0.898140973291082,
+      "energy_mJ": 0.9317808065594475,
+      "freewheel_ms": 2.179790274994571,
+      "peak_A": 0.7831598008148483,
+      "peak_W": 2.7097329108193753,
+      "tail_W": 0.020371208691715707
+    }
+  },
+  "watts_with_drive_min": 2.4029706945002007
+}

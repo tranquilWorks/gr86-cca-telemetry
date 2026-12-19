@@ -1,0 +1,84 @@
+side,net,x_mm,y_mm,drill_mm,annulus_OD_mm,drill_to_mask_mm,open_mm2,annulus_to_mask_mm,action
+Top,+3V3,53.18,59.0675,0.3,0.6,0.243196,0.0,0.093196,check tent registration or cap
+Top,3V3_SOURCE,35.5,44.0,0.3,0.6,0.13,0.0,-0.02,filled and copper capped
+Top,5V_SOURCE,55.48,39.16,0.3,0.6,0.226128,0.0,0.076128,check tent registration or cap
+Top,5V_SW,50.95,24.88,0.3,0.6,0.229468,0.0,0.079468,check tent registration or cap
+Top,5V_VIN,43.2,25.8,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,5V_VIN,43.1,25.2,0.3,0.6,0.163391,0.0,0.013391,filled and copper capped
+Top,GND,43.0,6.525,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,45.3,12.75,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,40.5,12.0,0.3,0.6,0.103611,0.0,-0.046389,filled and copper capped
+Top,GND,79.719766,21.275,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,45.7,39.7,0.3,0.6,0.103611,0.0,-0.046389,filled and copper capped
+Top,GND,78.819766,20.825,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,47.6,35.975,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,41.7737,24.7,0.3,0.6,0.2,0.0,0.05,filled and copper capped
+Top,GND,59.25,19.85,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,86.3,10.025,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,20.0,38.8,0.3,0.6,0.103611,0.0,-0.046389,filled and copper capped
+Top,GND,39.8485,19.0,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Top,GND,47.65,28.5,0.2,0.6,0.2,0.0,-0.0,filled and copper capped
+Top,GND,78.369766,21.275,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,45.3,5.25,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,64.55,20.35,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,28.2125,3.8,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,60.475,38.0,0.3,0.6,0.245,0.0,0.095,check tent registration or cap
+Top,GND,86.275,5.8,0.3,0.6,0.15,0.0,0.0,filled and copper capped
+Top,GND,61.2617,65.8108,0.3,0.6,0.149331,0.0,-0.000669,filled and copper capped
+Top,GND,79.269766,22.175,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,87.5648,14.25,0.3,0.6,0.200034,0.0,0.050034,check tent registration or cap
+Top,GND,32.25,-4.0,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Top,GND,77.469766,20.825,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,67.65,19.35,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,77.469766,22.175,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,79.719766,20.375,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,44.6,1.625,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,79.719766,22.625,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,62.35,20.35,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,78.369766,22.175,0.2,0.6,0.218198,0.0,0.018198,filled and copper capped
+Top,GND,57.375,21.5,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Top,GND,47.65,24.5,0.2,0.6,0.2,0.0,-0.0,filled and copper capped
+Top,GND,80.169766,20.825,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,44.88,72.1,0.3,0.6,0.197536,0.0,0.047536,filled and copper capped
+Top,GND,64.55,18.85,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,63.7,3.75,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,62.35,18.85,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Top,GND,16.2125,2.2,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,46.35,28.5,0.2,0.6,0.2,0.0,-0.0,filled and copper capped
+Top,GND,67.8,15.525,0.3,0.6,0.175,0.0,0.025,filled and copper capped
+Top,GND,78.369766,20.375,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,80.169766,22.175,0.2,0.6,0.125,0.0,-0.075,filled and copper capped
+Top,GND,46.35,24.5,0.2,0.6,0.2,0.0,-0.0,filled and copper capped
+Top,SD_3V3,78.73,64.64,0.3,0.6,0.23,0.0,0.08,check tent registration or cap
+Top,DISPLAY_EFUSE_RTN,27.14,66.459999,0.2,0.6,0.209999,0.0,0.009999,filled and copper capped
+Top,DISPLAY_EFUSE_RTN,28.66,66.459999,0.2,0.6,0.209999,0.0,0.009999,filled and copper capped
+Bottom,+3V3,20.35,60.79,0.3,0.6,0.225183,0.0,0.075183,check tent registration or cap
+Bottom,3V3_SOURCE,35.55,23.35,0.3,0.6,0.160154,0.0,0.010154,filled and copper capped
+Bottom,3V3_VIN,43.9,12.9,0.3,0.6,0.2,0.0,0.05,filled and copper capped
+Bottom,GND,69.09,77.835,0.3,0.6,0.135,0.0,-0.015,filled and copper capped
+Bottom,GND,38.6,21.6,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Bottom,GND,26.55,20.9,0.3,0.6,0.2,0.0,0.05,filled and copper capped
+Bottom,GND,15.23,62.57,0.3,0.6,0.195,0.0,0.045,filled and copper capped
+Bottom,GND,14.71,9.5,0.3,0.6,0.16,0.0,0.01,filled and copper capped
+Bottom,GND,24.45,29.5,0.3,0.6,0.15,0.0,0.0,filled and copper capped
+Bottom,GND,85.125,36.5,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Bottom,GND,27.85,29.5,0.3,0.6,0.225,0.0,0.075,check tent registration or cap
+Bottom,GND,41.7737,24.7,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Bottom,GND,74.239659,34.910943,0.3,0.6,0.202622,0.0,0.052622,check tent registration or cap
+Bottom,GND,66.425,18.0,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Bottom,GND,65.775,11.075,0.3,0.6,0.125,0.0,-0.025,filled and copper capped
+Bottom,GND,65.775,6.525,0.3,0.6,0.125,0.0,-0.025,filled and copper capped
+Bottom,GND,45.625,19.0,0.3,0.6,0.25,0.0,0.1,check tent registration or cap
+Bottom,GND,69.7071,39.9071,0.3,0.6,0.103602,0.0,-0.046398,filled and copper capped
+Bottom,GND,77.575,26.4,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Bottom,GND,64.2,12.8,0.3,0.6,0.203568,0.0,0.053568,check tent registration or cap
+Bottom,GND,42.3515,15.895,0.3,0.6,0.155,0.0,0.005,filled and copper capped
+Bottom,GPS_TX_MCU,61.69,21.0,0.3,0.6,0.16601,0.0,0.01601,filled and copper capped
+Bottom,OIL_EFUSE_RTN,19.6,27.5,0.2,0.6,0.25,0.0,0.05,check tent registration or cap
+Bottom,OIL_EFUSE_RTN,19.6,23.5,0.2,0.6,0.25,0.0,0.05,check tent registration or cap
+Bottom,OIL_EFUSE_RTN,17.4,27.5,0.2,0.6,0.25,0.0,0.05,check tent registration or cap
+Bottom,OIL_EFUSE_RTN,17.4,23.5,0.2,0.6,0.25,0.0,0.05,check tent registration or cap
+Bottom,OIL_EFUSE_OUT,21.6,28.3,0.2,0.6,0.2,0.0,-0.0,filled and copper capped
+Bottom,OIL_EFUSE_OUT,22.277309,28.301764,0.3,0.6,0.200363,0.0,0.050363,check tent registration or cap
+Bottom,3V3_VSEL_ADJ,31.0,12.0,0.3,0.6,0.2,0.0,0.05,check tent registration or cap
+Bottom,SUP_RESET_DELAY,75.3,6.8,0.3,0.6,0.175976,0.0,0.025976,filled and copper capped

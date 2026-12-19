@@ -1,0 +1,7 @@
+on_s,off_s,cases,first,periodic,shortest_repeated_off_limit_s,longest_repeated_off_limit_s,restart_peak_mA,charge_mean_max_uA,retained_over_average,basis,status
+2,10,2560,0,2384,6.259076649219408,253.3363120357684,1.016747032519907,165.0,848,Retained periodic cases only for all current statistics,HOLD
+300,10,2560,2560,2560,164.46351779494213,12358.894126992229,0.20294221505126273,150.58064516129033,512,Retained periodic cases only for all current statistics,HOLD
+300,300,2560,2254,2300,164.46351779494213,12358.894126992229,1.7382664515378878,159.0,382,Retained periodic cases only for all current statistics,HOLD
+300,1800,2560,1000,1065,164.46351779494213,12358.894126992229,1.598266451537887,72.42857142857143,0,Retained periodic cases only for all current statistics,HOLD
+1200,600,2560,1760,1760,164.96186665292691,13047.892492662966,1.9287189000202423,156.0,128,Retained periodic cases only for all current statistics,HOLD
+1800,1800,2560,1074,1074,164.96186666666668,13047.993716877569,1.5981418740074111,66.0,0,Retained periodic cases only for all current statistics,HOLD

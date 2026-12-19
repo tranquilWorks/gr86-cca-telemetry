@@ -1,0 +1,27 @@
+{
+  "VBUS": {
+    "all_max_V": 4.841243981665621,
+    "all_min_V": 4.278337474234933,
+    "bounded_removal_ms": 1.077920933885122,
+    "initial_max_V": 4.741796950118127,
+    "initial_min_V": 4.372402176900343,
+    "n": 280,
+    "removal_stress_misses": 1070,
+    "removals": 2160,
+    "stress_invalid": 145
+  },
+  "edges": {
+    "active": 1728,
+    "missed_controls": 36,
+    "retained": 864,
+    "short_width_us": 14.673499809681793,
+    "worst_width_us": 55.57545656186268
+  },
+  "flex": {
+    "fall_mV": 254.2441528255833,
+    "levels": 1200,
+    "rise_mV": 42.99480415944357,
+    "threshold_max": 2.7659390522418783,
+    "threshold_min": 2.059701006603102
+  }
+}

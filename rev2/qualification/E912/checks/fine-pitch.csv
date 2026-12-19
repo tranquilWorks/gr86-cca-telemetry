@@ -1,0 +1,10 @@
+ref,first,second,mask_mm,stencil_mm,copper_mm,process
+U1301,3,4,0.0,0.185,0.15,"common mask, separate paste"
+U1301,5,6,0.0,0.185,0.15,"common mask, separate paste"
+U1301,8,9,0.0,0.185,0.15,"common mask, separate paste"
+U1301,9,10,0.0,0.185,0.15,"common mask, separate paste"
+U1301,10,11,0.0,0.185,0.15,"common mask, separate paste"
+U1301,12,13,0.0,0.185,0.15,"common mask, separate paste"
+U1301,13,14,0.0,0.185,0.15,"common mask, separate paste"
+U1401,9,10,0.25,0.25,0.15,separate mask and paste
+U1401,10,11,0.25,0.25,0.15,separate mask and paste

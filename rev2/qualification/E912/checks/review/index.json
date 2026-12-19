@@ -1,0 +1,67 @@
+{
+  "boundary": "Drawing comparisons, 3100 pixel schematic overlays and plot area checks only. Fit and process acceptance require physical records.",
+  "candidate_board": "47a58c4d443af9c35d8a807fb25356628cd42eb8ef19091025d2c4cd660c705a",
+  "changes": 109,
+  "control_board": "38d688d84fc5fd6a5f78334933b105d93b2c180347ee456b30bd76555c5f81ad",
+  "locator": {
+    "bare": 48,
+    "manual": 10,
+    "omit": 5,
+    "owner": 1,
+    "smt": 356
+  },
+  "net_entries": [
+    1145,
+    1147
+  ],
+  "pin_rows": 15,
+  "poses": [
+    "C103",
+    "C124",
+    "C125",
+    "C127",
+    "C128",
+    "C134",
+    "C136",
+    "C1401",
+    "C1402",
+    "C1405",
+    "C1406",
+    "C159",
+    "C204",
+    "C401",
+    "C402",
+    "C407",
+    "C506",
+    "C532",
+    "C907",
+    "D103",
+    "L121",
+    "Q153",
+    "R110",
+    "R122",
+    "R128",
+    "R136",
+    "R151",
+    "R159",
+    "R166",
+    "R167",
+    "R401",
+    "TP121"
+  ],
+  "rule_deck": {
+    "GR86_Rev1.kicad_dru": "bd9906d3adee94d613ebc8c6d48caef7b096903cf19c28a6432312b925fa5e17"
+  },
+  "track": {
+    "E911": 5301,
+    "E912": 5004,
+    "kept": 4756
+  },
+  "via": {
+    "E911": 808,
+    "E912": 808,
+    "kept": 786
+  },
+  "views": 37,
+  "zones": 79
+}

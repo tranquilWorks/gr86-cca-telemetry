@@ -1,0 +1,65 @@
+{
+  "approval": "HOLD. Confirm exact straight leads, finished slots, plated fill, polarity, solder process, actual case, charge and logistics.",
+  "blade_total_twist_limit_deg": 5,
+  "continuous_margin_mm": 0.043771732162718034,
+  "footprint": "RevB:E912_FMR_5mm_PTH",
+  "grid": {
+    "E911": {
+      "minimum_mm": -0.24299601933826045,
+      "misses": 264,
+      "n": 264
+    },
+    "E912": {
+      "minimum_mm": 0.0636457838774572,
+      "misses": 0,
+      "n": 264
+    },
+    "round trial": {
+      "minimum_mm": -0.14299601933826053,
+      "misses": 176,
+      "n": 264
+    },
+    "slot trial": {
+      "minimum_mm": 0.007251209132508117,
+      "misses": 0,
+      "n": 264
+    }
+  },
+  "layers": {
+    "Bottom pad 1": {
+      "exposed_mm": 0.18928932188134523,
+      "finished_model_mm": 0.21428932188134525,
+      "ring_mm": 0.375
+    },
+    "Bottom pad 2": {
+      "exposed_mm": 0.1850757665633906,
+      "finished_model_mm": 0.21422343599059396,
+      "ring_mm": 0.3749341141092487
+    },
+    "Top pad 1": {
+      "axis_to_courtyard_mm": 2.036179019634568,
+      "exposed_mm": 0.18928932188134523,
+      "finished_model_mm": 0.21428932188134525,
+      "nearest_component": "R167",
+      "ring_mm": 0.375,
+      "upright_tool_r1_after_placement_lead_and_alignment_mm": 0.48617901963456794
+    },
+    "Top pad 2": {
+      "axis_to_courtyard_mm": 1.692933843952563,
+      "exposed_mm": 0.1850757665633906,
+      "finished_model_mm": 0.21422343599059396,
+      "nearest_component": "R166",
+      "ring_mm": 0.3749341141092487,
+      "upright_tool_r1_after_placement_lead_and_alignment_mm": 0.14293384395256298
+    }
+  },
+  "maximum_installed_height_at_0p25mm_standoff": 12.25,
+  "minimum_tail_at_0p25mm_standoff": 1.9900000000000002,
+  "negative_control_round_pitch_play_mm": 0.3160254037844386,
+  "paired_lead_yaw_limit_deg": 0.5,
+  "pose_minimum_mm": 0.020867970292060688,
+  "rear_body_reserve_after_displacements_and_yaw_mm": 0.16810940723247997,
+  "rear_neighbour": "R412",
+  "residual_disk_including_tilt_mm": 0.025,
+  "rotationally_free_centered_mm": 0.019487516204667307
+}

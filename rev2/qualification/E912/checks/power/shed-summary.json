@@ -1,0 +1,16 @@
+{
+  "disposition": "First release sensitivity only. Measure ripple, interconnect impedance, bias, actual on-time, recovery and all later cycles.",
+  "max_remote_peak_ripple_mV": 2.3425913509079836,
+  "max_source_peak_ripple_mV": 7.978150988983801,
+  "min_fitted_orbit_mV": 5.656293869110041,
+  "minimum_40m_margin_mV": 0.6800000000000139,
+  "minimum_orbit_margin_mV": 3.8715609067354606,
+  "minimum_selected_margin_mV": 2.523000000000053,
+  "periodic": 53760,
+  "release_phases": 13,
+  "selected": 69960,
+  "spice_cases": 337503,
+  "sustained_high_input_margin_mV": 1.666999999999863,
+  "timestep_repeats": 99,
+  "trial_40m": 61320
+}

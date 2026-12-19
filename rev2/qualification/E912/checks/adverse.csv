@@ -1,0 +1,32 @@
+test,condition,source,samples,flagged,first_record,resolution,authorization
+Below additional 13.2 µF challenge,Age-rate hypotheses through ten years,power/TDK-life-stress.csv,20,5,17,Measure capacitance and loss versus use and reflow history. Retire or requalify out-of-envelope lots.,HOLD
+TDK finished dimensions,"Selected lands, ±50 µm at each edge",power/TDK-etch.csv,256,176,1282,"Require finished land dimensions within the drawing, including measurement error.",HOLD
+Aging factor below 0.80,"1 h to ten years, log-law sensitivity",power/TDK-aging.csv,30,4,19,Verify actual aging and reflow history. Recheck the envelope for unmapped service life.,HOLD
+C407 fit,E9.11 round holes,FMR-fit.csv,264,264,2,Use the new slots and inspect leads and finished gaps. Check the continuous fit bound too.,HOLD
+USB on L4,203um-unchanged at ordinary tolerance,lines/process.csv,192,18,882,Keep stack on hold pending process and TDR. Do not use uncontrolled geometry.,HOLD
+USB on L4,203um-unchanged at precision on finer mesh,lines/mesh.csv,4,2,23,"Require signed stack, finished dimensions, coupon and launch evidence.",HOLD
+USB on L1,top at ordinary tolerance,lines/process.csv,144,1,2807,Keep stack on hold pending process and TDR. Do not use uncontrolled geometry.,HOLD
+USB on L1,top at request on finer mesh,lines/mesh.csv,4,1,53,"Require signed stack, finished dimensions, coupon and launch evidence.",HOLD
+USB thresholds,"Wider reference, temperature and leakage",inputs/service.csv,96,77,2,Bound USB_REF and leakage. Test both trip edges and removal on each unit.,HOLD
+Hot F101 sustained limit,8–10 V local,protection/D101-supply.csv,8,6,2,"Transient screen only. Verify actual RMS, temperature and pulse life.",HOLD
+Activation sequence,Faster reference ramps,power/oil-start.csv,180,180,2,"Measure the real U1401 turn-on, sequencing and peak input.",HOLD
+Unrestricted RF load,"360 mA processor, 80% efficiency, writing, settled",power/load.csv,12,12,1322,Hold the actual module to 240 mA with card and radio active. Verify the radio configuration and workload.,HOLD
+Source DC low,"Higher drift, both legs",power/feedback.csv,2,1,24,"Verify individual grade, lot drift, bias current and temperature of both legs.",HOLD
+Release overshoot,40 mΩ pilot at 5.50 V,power/shed-high-input.csv.gz,2880,3,301,"Use 50 mΩ. Bound effective capacitance, current, delay and interconnect before release testing.",HOLD
+Discharge without freewheel bound,"Isolated, extended 5.10–5.50 V",power/CRM-release.csv,96,2,184,"Require scope proof of current decay, no backfeed or retrigger, resistor pulse duty and case temperature.",HOLD
+Restart before isolation,Attempt pickup at 4.55 V while switching,power/PWM-pickup.csv,1,1,3,Require startup before switching and the 4.60 V loaded floor at R160.,HOLD
+30 minute retention,"Pit, all parameter variations",retention.csv,1214,609,14,No guaranteed pit retention. Verify 2 V at the pin over the full timed outage on the installed unit.,HOLD
+Mean charge above 150 µA,Recurring 300 s ON and 10 s OFF,power/FMR-cycles.csv,2560,512,2565,Bound charge and duty independently of retention. Require written pulse approval.,HOLD
+Long crank train,"2 s ON and 10 s OFF, sustained",power/FMR-cycles.csv,2560,176,675,Do not extend a finite precharged test to unlimited restarts.,HOLD
+C407 duty against continuous rating,Repeated empty starts on a 300 s cycle,power/FMR-surge.csv,2560,2560,2,Require supplier pulse approval and actual duty evidence. Moving installation cannot waive this limit.,HOLD
+Hard connection,Issued timestep with hard start,regulator/fullIssued.csv.gz,32,32,5806,Exclude uncontrolled bank connection. Confirm precharge and timing.,HOLD
+Hard connection,Half timestep with hard start,regulator/fullHalf.csv.gz,32,32,5806,Exclude uncontrolled bank connection. Confirm precharge and timing.,HOLD
+Hard connection,Wider ceramic range with hard start,regulator/fullCap.csv.gz,32,32,5806,Exclude uncontrolled bank connection. Confirm precharge and timing.,HOLD
+L121.2 versus sense tap,Prior L121 tap,regulator/split.csv.gz,224,26,947,Use the new branch and record every terminal simultaneously. A reading at TP122 alone can miss this fault.,HOLD
+Bank handoff,fast precharge control,regulator/split.csv.gz,72,30,6586,Capture actual edges and terminal extrema. Faster operation needs a new analysis.,HOLD
+Branch slew,fast step control,regulator/split.csv.gz,204,133,1685,Capture actual edges and terminal extrema. Faster operation needs a new analysis.,HOLD
+5 mV excitation guard,"Earlier bank, leakage and controller trials",sensors/port.csv,3680,683,2,Reject earlier banks. Verify full load step and unloading on both sides of U501.,HOLD
+Loop guard including crossover,"Hypothetical controller, 2.1 MHz minimum switching frequency",sensors/loop.csv,19584,8213,2,Measure return ratio on the real assembly at load corners. Delay and internal gain are unverified.,HOLD
+Trip recovery overlap,Falling edges after a fault,sensors/oil-trips.csv,96,17,146,Test fault latch and restart. Never promise automatic recovery from a protected fault.,HOLD
+Installed pressure ratio,"15 ft 20 AWG, 10 mA oil branch, 22 Ω added source resistance",sensors/drive.csv,144,72,1098,"Confirm the loaded output, temperature, harness drops and leakage. Check sensor accuracy separately.",HOLD
+Pressure ratio and span,"E9.12, full endurance and step stresses",sensors/thermal-ratio.csv,66,41,202,"Verify drift, harness, installed gain and after-soak recalibration. Reject unbounded terms.",HOLD

@@ -1,0 +1,21 @@
+pad,net,x_mm,y_up_mm,exposed_toe_mm,accessible_width_mm,owner,paste_mm2
+1,GPS_3V3,46.7,-2.25,0.5,0.9,U401 only,0
+2,unconnected-(U401-NRESET-Pad2),46.7,-3.75,0.5,0.9,U401 only,0
+3,GND,46.7,-5.25,0.5,0.9,U401 only,0
+4,/GPS/VBACKUP,46.7,-6.75,0.5,0.9,U401 only,0
+5,GPS_FIX_RAW,46.7,-8.25,0.5,0.9,U401 only,0
+6,unconnected-(U401-NC-Pad6),46.7,-9.75,0.5,0.9,U401 only,0
+7,unconnected-(U401-NC-Pad7),46.7,-11.25,0.5,0.9,U401 only,0
+8,GND,46.7,-12.75,0.5,0.9,U401 only,0
+9,GPS_TX_RAW,46.7,-14.25,0.5,0.9,U401 only,0
+10,GPS_RX_MODULE,46.7,-15.75,0.5,0.9,U401 only,0
+11,GPS_ANT_RF_BIASED,62.3,-15.75,0.5,0.9,U401 only,0
+12,GND,62.3,-14.25,0.5,0.9,U401 only,0
+13,GPS_PPS_RAW,62.3,-12.75,0.5,0.9,U401 only,0
+14,unconnected-(U401-RX1_SCL-Pad14),62.3,-11.25,0.5,0.9,U401 only,0
+15,unconnected-(U401-TX1_SDA-Pad15),62.3,-9.75,0.5,0.9,U401 only,0
+16,unconnected-(U401-NC-Pad16),62.3,-8.25,0.5,0.9,U401 only,0
+17,unconnected-(U401-NC-Pad17),62.3,-6.75,0.5,0.9,U401 only,0
+18,unconnected-(U401-NC-Pad18),62.3,-5.25,0.5,0.9,U401 only,0
+19,GND,62.3,-3.75,0.5,0.9,U401 only,0
+20,unconnected-(U401-NC-Pad20),62.3,-2.25,0.5,0.9,U401 only,0

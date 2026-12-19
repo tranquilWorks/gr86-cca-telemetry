@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GR86 · B3-E9.12 · Board locator</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.47 system-ui,sans-serif;color:#142d40;margin:0;background:#f3f7f8}
+main{max-width:1500px;margin:auto;padding:20px clamp(14px,2.9vw,40px)}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #bdcdd4;margin-bottom:14px;padding-bottom:12px}
+h1{font-size:22px;margin:0}b{font-weight:660}strong{color:#a3341d}button,input,select{font:inherit;font-size:14px;color:#163447;background:#fff;min-height:38px;border:1px solid #9ab1be;border-radius:5px;padding:.48em .8em}
+button{cursor:pointer}button:hover,button:focus,input:focus,select:focus{border-color:#007670;outline:2px solid #0a928c;outline-offset:1px}
+button[aria-pressed=true]{background:#123647;color:white} label,small{font-size:13px;color:#405e6b} input{min-width:230px;flex:1}
+.workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:18px;margin:14px 0}
+.board,aside{background:white;border:1px solid #cddbe0;border-radius:7px;padding:16px;min-width:0}
+.board>svg{display:block;width:100%;max-height:73vh;margin:10px auto;touch-action:auto;background:#f7fafa}
+.pcb{fill:#e7f0f1;stroke:#40616d;stroke-width:.18}g.item{cursor:pointer}
+.item .body{fill:#fff;stroke:#5c7581;stroke-width:.1}.item.manual .body{fill:#bde7e0;stroke:#00746e}
+.item.owner .body{stroke:#295d96;fill:#d1e2fa}.item.bare .body{fill:#ebf1f5;stroke:#9eb1bd}.item.omit .body{stroke-dasharray:.28 .18}
+.item .pad{fill:#a8bdc4;stroke:none;pointer-events:visiblePainted}.item.omit .pad{fill:#ced5d8}
+.item .first{fill:#b44a19}.item.active .body,.item:hover .body{fill:#fbd077;stroke:#9d3409;stroke-width:.18}
+.item.active .pad{fill:#426574}.item.active .pad.first{fill:#ae300c}.item.dim{opacity:.17}
+#mark{fill:none;stroke:#bf441b;stroke-width:.38;pointer-events:none}
+#matches{height:30vh;min-height:160px;overflow:auto;border-top:1px solid #cddbe0}
+#matches button{display:grid;width:100%;grid-template-columns:62px minmax(0,1fr) 33px;align-items:center;gap:6px;text-align:left;border:0;border-bottom:1px solid #dbe5e9;border-radius:0;padding:8px}
+#matches button[aria-pressed=true] small{color:#e2eff2}#matches button span{overflow-wrap:anywhere;font:13px ui-monospace,monospace}
+#matches button:hover{outline-offset:-2px}#part{font-size:26px;margin:6px 0;color:#00645f}#mpn{font:16px ui-monospace,monospace;overflow-wrap:anywhere}
+#info{min-height:176px;padding:5px 0 15px;overflow-wrap:anywhere}#info p{margin:8px 0}
+#hits{display:block;margin-bottom:10px;font-size:14px;font-weight:650}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;margin:0;gap:14px}
+li{font-size:12px;display:flex;align-items:center;gap:6px}li i{width:12px;height:12px;border:1px solid #94abb9}
+table{width:100%;border-collapse:collapse;font:13px ui-monospace,monospace}td{border-top:1px solid #dce5e9;padding:5px;overflow-wrap:anywhere}
+td:first-child{width:60px}details{padding-bottom:12px;max-height:195px;overflow:auto}summary{cursor:pointer;color:#005d58;font-weight:600}
+p.note{font-size:13px;color:#435f6e}footer{border-top:1px solid #c5d6dc; padding-top:12px}
+@media(max-width:820px){.workspace{grid-template-columns:1fr}.board,aside{padding:11px}main{padding:12px}header,nav,.row{gap:8px}#matches{height:34vh}}
+</style>
+<main>
+<header><h1>GR86 &nbsp;/&nbsp; Rev 2 &nbsp;·&nbsp; Board locator</h1><strong>B3-E9.12 &nbsp; / &nbsp; Engineering hold</strong></header>
+<nav aria-label="Find parts">
+<input id="q" type="search" aria-label="Find a reference, MPN, code or net" placeholder="Reference, MPN, code, net or value">
+<select id="group" aria-label="Installation category">
+<option value="">All positions</option><option value="delta">Changes on this revision</option><option value="smt">Factory SMT</option><option value="manual">Factory through-hole</option><option value="owner">Owner fit</option><option value="bare">Board features</option><option value="omit">Do not fit</option></select>
+<select id="split" aria-label="Population"><option value="one">Preferred · U401</option><option value="two">Exception · U401 + C407</option></select>
+<button id="reset">Clear filters</button>
+</nav>
+<noscript>Open this offline file in a browser with JavaScript enabled or use E912-visual-review.pdf and checks/population.csv.</noscript>
+<div class="workspace">
+<section class="board">
+<div class="row">
+<button id="top" aria-pressed="true">Top</button><button id="bottom" aria-pressed="false">Bottom</button>
+<button id="zoom" aria-pressed="false">Zoom to part</button><small id="face"></small>
+</div>
+<svg id="map" viewBox="-30 -16 135 112" role="img" aria-label="Board shown from the fitted side">
+<g id="art"><path class="pcb" d="@@OUTLINE@@"/>
+<g id="locations"></g><rect id="mark" x="0" y="0" width="0" height="0" rx=".4"/></g>
+</svg>
+<ul><li><i style="background:#fbd077"></i>Selection</li><li><i style="background:#bde7e0"></i>Factory through-hole</li><li><i style="background:#d1e2fa"></i>Owner fit</li><li><i style="background:#b44a19"></i>Locator contact</li></ul>
+<p class="note">Click a footprint or choose a search result. The rear view reverses X. Positions use board coordinates with Y down. Coordinates in the placement file use Y up. Contact marks identify the listed pad and do not establish polarity.</p></section>
+<aside><div id="info" aria-live="polite"></div><details><summary>Pad assignments</summary><table><tbody id="pins"></tbody></table></details><span id="hits"></span><div id="matches" aria-label="Matching references"></div></aside>
+</div>
+<footer><small>PCB SHA-256 &nbsp; <code style="overflow-wrap:anywhere">@@DIGEST@@</code></small>
+<p class="note">For inspection only. Check orientation against the assembly drawings and the actual manufacturer package. The exception requires written approval. Neither population is released for purchase or assembly.</p></footer>
+</main>
+<script id="data" type="application/json">@@ITEMS@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), records=JSON.parse($('data').textContent);
+const ns="http://www.w3.org/2000/svg";
+function node(tag,str="",place=null){
+  const x=document.createElement(tag);
+  x.textContent=str;
+  if(place)place.appendChild(x);
+  return x;
+}
+function svg(tag,attr,place){
+  const x=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attr))x.setAttribute(k,v);
+  place.appendChild(x);return x;
+}
+const labels={smt:"Factory SMT",manual:"Factory through-hole",owner:"Owner fit",bare:"Board feature",omit:"Do not fit"};
+function role(r,fallback){return fallback&&r.ref==="C407"?"owner":r.role}
+function find(query,group,fallback){
+  const key=query.trim().toUpperCase();
+  const results=records.filter(r=>(!group||(group==="delta"?r.changed:role(r,fallback)===group))&&
+    (!key||[r.ref,r.value,r.code,r.mpn,...Object.values(r.pins)].join(" ").toUpperCase().includes(key)));
+  const rank=r=>r.ref===key?0:r.ref.startsWith(key)?1:2;
+  return results.sort((a,b)=>rank(a)-rank(b)||a.ref.localeCompare(b.ref,"en",{numeric:true}));
+}
+let view="Top",selected="C127",zoom=false,results=[],fallback=false;
+const elements=new Map();
+for(const r of records){
+  const g=svg("g",{"data-ref":r.ref},$("locations"));
+  elements.set(r.ref,g);
+  svg("title",{},g).textContent=r.ref+" · "+(r.mpn||r.value);
+  svg("path",{class:"body",d:r.path},g);
+  for(const [num,poly] of r.shapes)svg("path",{class:"pad"+(num===r.contact&&num?" first":""),d:poly},g);
+  g.addEventListener("click",()=>{
+    if(!results.includes(r)){$("q").value="";$("group").value="";results=find("","",fallback)}
+    choose(r);
+  });
+}
+function pressed(el,t){el.setAttribute("aria-pressed",String(t))}
+function choose(r){
+  selected=r.ref;view=r.face;render();
+  const button=$("row-"+r.ref);
+  if(button)$("matches").scrollTop=button.offsetTop-button.parentElement.offsetTop-28;
+}
+function showInfo(r){
+  const panel=$("info");panel.replaceChildren();$("pins").replaceChildren();
+  if(!r){node("b","No matches on this face",panel);node("p","Change the search or select a result from the other side.",panel);return}
+  node("h2",r.ref+" · "+r.face,panel).id="part";
+  node("div",r.mpn||r.package,panel).id="mpn";
+  node("p",r.value+" · "+labels[role(r,fallback)]+(r.code?" · "+r.code:""),panel);
+  const pose="X "+r.x.toFixed(3)+"   Y "+r.y.toFixed(3)+" mm   ·   "+r.deg+"°";
+  node("b",pose,panel);
+  node("p",r.package+(r.contact?" · locator pad "+r.contact:""),panel).className="note";
+  if(r.changed)node("small","Changed from E9.11 · see positions.csv",panel);
+  if(r.ref==="C407")node("p","Underside · positive lead at pad 1 · controlled hand solder only",panel);
+  for(const [n,s] of Object.entries(r.pins)){
+    const tr=node("tr","",$("pins"));node("td",n,tr);node("td",s,tr);
+  }
+}
+function render(){
+  const rear=view==="Bottom", row=results.find(t=>t.ref===selected);
+  pressed($("top"),!rear);pressed($("bottom"),rear);pressed($("zoom"),zoom);
+  $("art").setAttribute("transform",rear?"translate(75.2 0) scale(-1 1)":"translate(0 0)");
+  $("face").textContent=rear?"Bottom · X reversed":"Top · X right";
+  $("hits").textContent=results.length+" matches · "+results.filter(r=>r.face===view).length+" on this face";
+  const pool=new Set(results);$("matches").replaceChildren();
+  for(const r of records){
+    const g=elements.get(r.ref);
+    g.style.display=r.face===view?"":"none";
+    g.setAttribute("class","item "+role(r,fallback)+(r===row?" active":"")+(pool.has(r)?"":" dim"));
+  }
+  for(const r of results){
+    const b=node("button","",$("matches"));b.id="row-"+r.ref;pressed(b,r===row);
+    node("b",r.ref,b);node("span",r.mpn||r.value,b);node("small",r.face==="Top"?"Top":"Bot",b);
+    b.addEventListener("click",()=>choose(r));
+  }
+  const mark=$("mark");mark.style.display=row?"":"none";
+  let box="-30 -16 135 112";
+  if(row){
+    const [x,y,w,h]=row.box;
+    for(const [k,v] of Object.entries({x:x-.45,y:y-.45,width:w+.9,height:h+.9}))mark.setAttribute(k,v);
+    if(zoom){
+      const edge=Math.max(14,2.05*Math.max(w,h)),cx=x+w/2,cy=y+h/2;
+      box=[(rear?75.2-cx:cx)-edge*.625,cy-edge/2,1.25*edge,edge].join(" ");
+    }
+  }
+  $("map").setAttribute("viewBox",box);showInfo(row);
+}
+function search(keep){
+  fallback=$("split").value==="two";results=find($("q").value,$("group").value,fallback);
+  const r=(keep&&results.find(t=>t.ref===selected))||results[0];
+  selected=r?r.ref:"";if(r)view=r.face;render();$("matches").scrollTop=0;
+}
+for(const side of ["Top","Bottom"])$(side.toLowerCase()).onclick=()=>{
+  view=side;const r=results.find(t=>t.face===side&&t.ref===selected)||results.find(t=>t.face===side);
+  if(r)choose(r);else{selected="";render()}
+};
+$("zoom").onclick=()=>{zoom=!zoom;render()};
+$("q").oninput=()=>search(false);$("group").onchange=()=>search(false);$("split").onchange=()=>search(true);
+$("reset").onclick=()=>{$("q").value="";$("group").value="";selected="C127";zoom=false;search(true)};
+search(true);
+</script>
+</html>

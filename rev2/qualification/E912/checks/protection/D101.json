@@ -1,0 +1,18 @@
+{
+  "active_slots": 24,
+  "display_hot_limit_A": 0.75,
+  "earliest_PG_to_full_margin_ms": 109.78165626626443,
+  "guard_V": 0.72,
+  "guard_margin_mV": 30,
+  "hold": "Verify the actual VF, leakage, SR, time curves, repetitive and fault energy and thermal paths. RMS and single-pulse screens do not clear the fuses.",
+  "hot_local_min_V": 10.250598418668964,
+  "latest_reset_budget_ms": 1296.0361409539423,
+  "main_hot_limit_A": 0.6000000000000001,
+  "max_U121_C": 110.94337949687406,
+  "min_peak_margin_mA": 1.10149443600005,
+  "min_sustained_headroom_mA": 43.89391627749228,
+  "peak_including_error_A": 0.798898505564,
+  "phases": 10,
+  "spice_cases": 784,
+  "sustained_F101_A": 0.5561060837225078
+}

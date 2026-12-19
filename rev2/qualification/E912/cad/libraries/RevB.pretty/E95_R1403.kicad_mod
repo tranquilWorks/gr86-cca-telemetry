@@ -1,0 +1,174 @@
+(footprint "E95_R1403"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "RNCF0603TKW1K00. Retain the F98 extended copper, mask exposure and original 0603 paste.")
+	(tags "RNCF0603TKW1K00 C2601959")
+	(property "Reference" "R**"
+		(at -3.2 1.400001 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "06c2c6e1-ac12-42ae-b203-04a831e1c5f5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "1k /0.01% 2ppm"
+		(at 0 1.43 0)
+		(layer "F.Fab")
+		(uuid "b4e5830d-fdfb-40c5-bdb6-0adb6d43687a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://seielect.com/Catalog/SEI-RNCF.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4070016b-71f4-4d64-bb11-9a42acd3d656")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "1k RNCF 2 ppm/K. Keep both toe extensions and F98 calibration probe positions."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5bda0c31-8da8-4485-92fb-7d962d5f9844")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "RNCF0603TKW1K00"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80891737-7ea5-4791-aa53-7fad5096aa0a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "SEI(Stackpole Elec)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b77c3718-6e6d-4e7a-926e-29b6cfb030fc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Assembly" "FACTORY_SMT"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "00d0d19a-3930-42da-8288-e1edd61af1b7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Qualification" "E9.12 engineering HOLD. Verify exact suffix, allocation, assembly and first article."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "20ed7a42-cb5c-41f6-8a38-04ad2f8f8ccb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C2601959"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a43222cc-31e5-4fdb-aa23-1b783c284d2d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -1.95 -0.9)
+		(end 1.95 0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f9c4ec2b-4034-4ea4-8d36-5849943ccd73")
+	)
+	(fp_rect
+		(start -0.8 -0.4)
+		(end 0.8 0.4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "644d0bc2-429e-4840-b6cd-478ca353ad9a")
+	)
+	(pad "" smd rect
+		(at -0.95 0)
+		(size 0.9 1.2)
+		(layers "F.Paste")
+		(uuid "869605dd-ef93-4e39-94b4-b11ff47830ae")
+	)
+	(pad "" smd rect
+		(at 0.95 0)
+		(size 0.9 1.2)
+		(layers "F.Paste")
+		(uuid "4d1379c8-4984-47d1-a78c-943a6857b4bb")
+	)
+	(pad "1" smd rect
+		(at -1.1 0)
+		(size 1.2 1.2)
+		(layers "F.Cu" "F.Mask")
+		(uuid "a5d76655-76f2-490c-9104-8ec76ca07144")
+	)
+	(pad "2" smd rect
+		(at 1.1 0)
+		(size 1.2 1.2)
+		(layers "F.Cu" "F.Mask")
+		(uuid "60aa86a1-265e-4220-9f53-cbe77c3f25c5")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_R1403.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

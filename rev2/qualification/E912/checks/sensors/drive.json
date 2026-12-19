@@ -1,0 +1,16 @@
+{
+  "TEB_psi": 1.5,
+  "additional_output_resistance_ohm": 10,
+  "conditions": "15 ft each way, 10 mA sensor branch, at most 75 mA shared, 60 K from trim",
+  "external_leakage_uA": 1,
+  "minimum_divider_load_ohm": 2000,
+  "psi_equivalent": 1.0490900975011295,
+  "reserve": 0.0003846101726609425,
+  "selected": 1296,
+  "sensor_AA_max_mA": 7.5,
+  "series_min_ohm": 12674.6,
+  "status": "HOLD. Characterize effective source resistance, actual loaded signal, hot leakage, transducer error and uncertainty independently.",
+  "steady_input_min_ohm": 13672.6,
+  "total": 4032,
+  "worst_guard": 0.005315389827339057
+}

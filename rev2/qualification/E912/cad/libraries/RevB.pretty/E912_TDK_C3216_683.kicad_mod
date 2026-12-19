@@ -1,0 +1,180 @@
+(footprint "E912_TDK_C3216_683"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TDK_C3216_683 reflow gap 2.1 mm, lands 1.1 x 1.45 mm. Pin 1 at local -X.")
+	(tags "E9.12 TDK_C3216_683")
+	(property "Reference" "C**"
+		(at 4.399999 -0.6 180)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "0b82d3ac-f9c2-5cd0-89cb-cb49a79d3fba")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "68n /100V C0G 5% ISO CT"
+		(at 0 1.68 180)
+		(layer "F.Fab")
+		(uuid "0dc315e3-8aef-58d9-8ab4-d819c13329b6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/product-detail/C2991821.html"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f38514e8-28cc-5741-a2d1-39e119942029")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "68 nF 100 V C0G. Set U152 ramp. Confirm JT000E cross reference and CT timing at both switches. Verify C3216C0G2A683JT000E tape and height against the TDK drawing before approval."
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c6f41a6c-4e0f-5b3d-b81a-adcf99873d5f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "C3216C0G2A683JT000E"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe7b3abe-6fa3-5d3a-81ec-80d0da8f86ac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Manufacturer" "TDK"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7aa2f48c-8b24-5189-a260-6e736cbcecf1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Assembly" "FACTORY_SMT"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4cc31382-028e-541d-916b-d4103b2f8fb7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Qualification" "E9.12 engineering HOLD. Verify exact suffix, allocation, assembly and first article."
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9f28b2f7-55c8-5e4d-ab50-df86a9d00e1b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Height" "1.90mm maximum"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "803aada5-e4e3-53e2-b993-ad75850f3910")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -2.35 -1.2)
+		(end 2.35 1.2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a063b696-3062-5fc9-912f-f812bd3425b8")
+	)
+	(fp_rect
+		(start -1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "649d81e1-4c6b-5e52-b19d-589f784bed3c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "b49f0ece-67a9-5255-adb6-52d418e6be00")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.6 0)
+		(size 1.1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "e2b9b81e-b481-5ff3-bfc3-311c38bc3912")
+	)
+	(pad "2" smd roundrect
+		(at 1.6 0)
+		(size 1.1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "7f6e1aa2-ae6b-5743-a14f-e48b60cece00")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_TDK_C3216_683.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

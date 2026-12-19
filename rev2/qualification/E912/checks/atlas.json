@@ -1,0 +1,53 @@
+{
+  "board": "47a58c4d443af9c35d8a807fb25356628cd42eb8ef19091025d2c4cd660c705a",
+  "counts": {
+    "Bottom": 212,
+    "Top": 155
+  },
+  "models": {
+    "envelope": 140,
+    "local": 2,
+    "visual": 225
+  },
+  "pages": [
+    "Top assembly",
+    "Bottom assembly",
+    "Top component map",
+    "Bottom component map",
+    "C127 and C128   /   5 V ceramic pair",
+    "U121   /   switcher and ripple injection",
+    "D101   /   main reverse protection",
+    "C407   /   soldering side",
+    "C407   /   insertion side",
+    "U154   /   3.3 V startup interlock",
+    "J1201   /   USB shell and signals",
+    "C504 to C506   /   ceramic bank",
+    "U1401   /   sensor excitation",
+    "C1401   /   source capacitance",
+    "R511 and R521   /   input conditioning",
+    "U401   /   owner installation",
+    "Copper layers 1 and 2",
+    "Copper layers 3 and 4",
+    "Copper layers 5 and 6",
+    "Solder mask",
+    "Stencil apertures",
+    "Component legends"
+  ],
+  "plots": "918ff6cafd47abad01eaa10c69141fb317dd1f69452998d5f4b82fde91759467",
+  "preview_png": {
+    "B.Cu": "8432e2b35f69ec0a8b2a984564a6b9b25d33ae29b5527a528c18018b38e2fe4d",
+    "B.Mask": "d71eb4e0580c1bdf59d958960209b5e756b3de78a9ac88abc04c1bc234a406d8",
+    "B.Paste": "a205d5ca5a2fbc50a40c3440b19613a0ef04f59a14304819af33d7215b134747",
+    "B.Silkscreen": "6369fd9c2a4bb41ab58e2c8ca42d1d7b091a467f3ad6de725035d219e49bfa20",
+    "F.Cu": "480dc1ed263f1c85b75ee1a0ce052f86b3d9088650165b5c0ce93a1b85ffc1cd",
+    "F.Mask": "555c58bf5a4ffd27145df9a641c10488104efdc40a1d2baa4af609f05c9f60c6",
+    "F.Paste": "0c669fbde8ed3af273d9d5d9bc0d9d413f59777da88c411729499f51498f1866",
+    "F.Silkscreen": "24ea86f919225973bdd885eeb285f9bddfbae5ac3d1fb7b814c86daa7242c811",
+    "In1.Cu": "c05ef55e871d5756eb1ec3ca65b8a2d85c80b8977a7c2ea3e036c4f1e83492ab",
+    "In2.Cu": "80ff2e0450912e14e80c3eca67473bb233a7ae9cc84589ff8c1788191fb4a888",
+    "In3.Cu": "1a45d6a187412a68bc683272f28d23d6e3f3e84d26e38ff42e4bc8ce6f37d2a7",
+    "In4.Cu": "e51650aa50586a8bdf5620c83c5e6dd294df2b6217bbfa2976f3a271f58ce47b",
+    "bottom": "de1e79571ae550793eb353992fb70655eb46848f117166df551bde3bfa958519",
+    "top": "df22e7131702fdc6ab6b4567bce9fcd0ce0cb74183808bdde1ed3d17e994623e"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "channels": 576,
+  "continuous_60C_margin_W": 0.021832126852809372,
+  "fitted_hypotheses": 160,
+  "fw": {
+    "files": {
+      "bench/first-article/rs485.py": "d99cf393d9dd02c5199a6c04dac12b52ed5a29186117bce995d43ec6a5c9c512",
+      "display/dash/dash.h": "f57156f2695add4384fdb8bb4999721f7ac7f24dcc38aec9202ca77b1a28b22c",
+      "display/dash/dash.ino": "0d81f0d50e61859773e92ab43141744089edb01fd89309103152073563d5fa5d",
+      "firmware-source/firmware/rev1/cca_telemetry/src/protocol/ports.cpp": "8437c72ad20a4ff0ba6778e302d37c3f8c4ccc634fca157dc2783d31911c3e9d",
+      "firmware-source/firmware/rev1/cca_telemetry/src/protocol/rev1_wire.h": "f63ffe9cd3ca5367378c88121056d85b03cd0a7e07dfa5c7ea672baca638b0c2"
+    },
+    "legacy": 6,
+    "min_visible": 21,
+    "min_wire": 25,
+    "passed": 324,
+    "rejected": 2,
+    "responding_guard_us": 232,
+    "trace_report": "bbad72fded33a3483aa6041728948c3f9f6770852c4874662766d94ffff6f1ae"
+  },
+  "guessed_4k7_max_V": 0.020926076902717385,
+  "latest_ns": 498.5,
+  "mesh_sensitivity": {
+    "peak_mV": 178.92454000000058,
+    "rise_ns": 1.3494489999999928,
+    "sample_mV": 32.3473700000001
+  },
+  "min_sample_V": 1.53795969,
+  "peak_V": 4.57529813
+}

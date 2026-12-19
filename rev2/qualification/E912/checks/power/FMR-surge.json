@@ -1,0 +1,49 @@
+{
+  "authority": "S6012_FM p7 matched RC comparison. Supplier duty and actual PA1616D waveform pending.",
+  "cases": 2560,
+  "limits": {
+    "I2t300_fraction": {
+      "high": 0.2137267120297819,
+      "low": 0.03641338838843298
+    },
+    "I2t30_fraction": {
+      "high": 0.10165458133938378,
+      "low": 0.014993582272444936
+    },
+    "average300_uA": {
+      "high": 1980.8382112100867,
+      "low": 491.0953747833492
+    },
+    "charge300_fraction": {
+      "high": 1.2898192805059174,
+      "low": 0.4307190779772218
+    },
+    "charge30_fraction": {
+      "high": 0.3413247959152615,
+      "low": 0.12821085639092197
+    },
+    "modeled_s_to_pin2V": {
+      "high": 187.28289086841676,
+      "low": 18.646420124111614
+    },
+    "peak_fraction": {
+      "high": 0.23959393069866528,
+      "low": 0.08631405002205501
+    },
+    "pin_loss_V": {
+      "high": 3.3045400476808586,
+      "low": 2.082345043707726
+    },
+    "rms300_mA": {
+      "high": 2.45977478104026,
+      "low": 0.8389924396447301
+    },
+    "s_150uA_floor": {
+      "high": 2400.0,
+      "low": 746.6666666666667
+    }
+  },
+  "no_source_control_V": 0,
+  "operational": "No guaranteed retention from empty. Verify cold boot even while VBACKUP is below 2 V. Test the actual duty.",
+  "over_150uA_if_repeated_empty_300s": 2560
+}

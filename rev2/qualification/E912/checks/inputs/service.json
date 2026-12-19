@@ -1,0 +1,22 @@
+{
+  "change_mV": 45.49223692367654,
+  "direct_initial": [
+    4.4,
+    4.7
+  ],
+  "disposition": "HOLD until serial limits, temperature coverage, leakage, removal and drift are verified",
+  "extreme_misses": 77,
+  "max_board_leak_nA": 10,
+  "max_unplug_ms": 3,
+  "min_guard_mV": 12.618042263523144,
+  "over_temperature_reference": [
+    1.225,
+    1.254
+  ],
+  "reserve_mV": 50,
+  "retained_drift_and_unplug_failures": true,
+  "through_life": [
+    4.35,
+    4.75
+  ]
+}

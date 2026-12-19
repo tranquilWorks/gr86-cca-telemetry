@@ -1,0 +1,128 @@
+(footprint "E912_FMR_5mm_PTH"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "FMR0H104ZF, upright on underside. 5 +/-0.5 mm pitch. Positive pad 1 beside +. Solder from top after SMT.")
+	(tags "E9.12 FMR_5mm_PTH")
+	(property "Reference" "C**"
+		(at 0 -6.8 0)
+		(layer "F.Fab")
+		(uuid "9d2c8150-4dc0-54e6-9d4b-f282d066c3c9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "E912_FMR_5mm_PTH"
+		(at 0 6.8 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a595a67c-8667-546d-84e8-d747583e40ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "610f6f31-ad92-54cb-a941-658cb077b5bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d11763e-5425-53c3-a83e-2fb63cfac01f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 3.8 -2.1)
+		(end 5 -2.1)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "dde4db52-e72c-57b1-a49b-f204005d5ab8")
+	)
+	(fp_line
+		(start 4.4 -1.5)
+		(end 4.4 -2.7)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4f8266dd-ee2d-5367-9d39-1af4b0399296")
+	)
+	(fp_rect
+		(start -5.8 -3.8)
+		(end 5.8 3.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b44537d7-5e9b-579b-a722-96c8bc89397c")
+	)
+	(fp_rect
+		(start -5.5 -3.5)
+		(end 5.5 3.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3d02cb39-bc2d-5de8-ba8a-dc3f2a3222c7")
+	)
+	(pad "1" thru_hole roundrect
+		(at 2.5 0)
+		(size 2.75 1.75)
+		(drill oval 2 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.2285714286)
+		(uuid "7edc822f-1ec7-5e3e-8cdc-1aef0b8c4b0b")
+	)
+	(pad "2" thru_hole oval
+		(at -2.5 0)
+		(size 2.75 1.75)
+		(drill oval 2 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "fa5e61fa-3b3e-534a-aa59-79550bc2ced7")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_FMR_5mm_PTH.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

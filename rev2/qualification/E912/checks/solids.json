@@ -1,0 +1,47 @@
+{
+  "C205_U202_extra_250um_flash_mm": 0.475,
+  "C205_U202_gap_mm": 0.725,
+  "DBV_extra_250um": {
+    "U1201": {
+      "neighbor": "C1201",
+      "remaining_50um_1deg_mm": 0.563159
+    },
+    "U1202": {
+      "neighbor": "D1202",
+      "remaining_50um_1deg_mm": 0.488083
+    },
+    "U122": {
+      "neighbor": "C130",
+      "remaining_50um_1deg_mm": 0.5258
+    },
+    "U202": {
+      "neighbor": "C205",
+      "remaining_50um_1deg_mm": 0.276983
+    }
+  },
+  "legacy_C205_U202_overlap_mm2": 1.185275,
+  "loose_before_refinement": [
+    "C127",
+    "C128",
+    "L121"
+  ],
+  "meshed_solids": 377,
+  "min_gap_mm": [
+    0.555,
+    "C155",
+    "L151"
+  ],
+  "models": {
+    "envelope": 4,
+    "local": 2,
+    "studied": 136,
+    "visual": 225
+  },
+  "placements": 367,
+  "refined_100um_2deg_mm": {
+    "C127_L121": 0.147788,
+    "C128_L121": 0.147788
+  },
+  "screen": "Pairwise chord plus XY sensitivity. Include real tolerances and fixture, mating and enclosure at FAI.",
+  "tight_unproven": []
+}

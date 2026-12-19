@@ -1,0 +1,154 @@
+(footprint "E912_MAX811M_U4"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "MAX811MEUS+T. U4+1 per 21-0052J, land 90-0183D. Wide GND pad 1, RESET 2, MR 3, VCC 4.")
+	(tags "E9.12 MAX811M_U4")
+	(property "Reference" "U**"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "fedc84fa-2308-502b-acb7-23c988bb70cd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "E912_MAX811M_U4"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "dce3a565-a517-5ace-b320-dca14246617b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac74dfa8-dbe9-56ad-a659-db030b2e7004")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dd8b42cd-f483-569b-a92d-9f7c02353ce5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.5 -0.38)
+		(end -1.5 0.38)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6f366cf2-18c1-5981-b9ee-b04c0241cb1f")
+	)
+	(fp_line
+		(start 1.5 -0.38)
+		(end 1.5 0.38)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "65dcbbb2-1490-58c5-bebd-7d1d2f82ffe6")
+	)
+	(fp_circle
+		(center -1.54 1.28)
+		(end -1.43 1.28)
+		(stroke
+			(width 0.08)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "e4b1ca5f-d060-53b6-a86f-29eb700418f9")
+	)
+	(fp_rect
+		(start -1.77 -1.91)
+		(end 1.77 1.91)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "22e0142f-1e0e-54ba-9304-1e14dd1aba11")
+	)
+	(fp_line
+		(start -1.5 0.18)
+		(end -0.98 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "80807c2a-f735-55e7-834a-7781da0455a2")
+	)
+	(fp_rect
+		(start -1.5 -0.7)
+		(end 1.5 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "70c35644-020c-58aa-a1c8-a2c996e68c78")
+	)
+	(pad "1" smd rect
+		(at -0.76 1)
+		(size 0.94 1.31)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8439ba35-a680-5e9d-a0d7-3fefe4ece192")
+	)
+	(pad "2" smd rect
+		(at 0.96 1)
+		(size 0.55 1.31)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "cb218daf-db2b-56a9-b8f1-b311e22b0a4b")
+	)
+	(pad "3" smd rect
+		(at 0.96 -1)
+		(size 0.55 1.31)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e4aa8332-6eaf-5eec-bc61-d66234786d4c")
+	)
+	(pad "4" smd rect
+		(at -0.96 -1)
+		(size 0.55 1.31)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6e621f60-accd-51c4-98ea-1401c6d88df9")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_MAX811M_U4.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

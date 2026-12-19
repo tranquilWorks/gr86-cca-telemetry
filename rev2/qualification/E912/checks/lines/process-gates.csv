@@ -1,0 +1,9 @@
+section,width_held,tolerance,sections,mesh_checks,max_change_ohm,minimum_ohm,maximum_ohm,rejections,within_model,signed_process_required
+design,True,request,192,4,0.2996644800000041,85.33069534,93.02417284,0,True,True
+7628B,True,request,192,4,0.33330623999999887,85.46470636,93.02385438,0,True,True
+bottom,True,request,192,4,0.22243707999999174,82.3465237,95.72578768,0,True,True
+top,True,precision,144,4,0.21090463999999542,84.14262388,98.01084238,0,True,True
+203um-trial180,False,request,192,4,0.2953729999999979,84.27394454,91.912841,0,True,True
+203um-trial175,False,request,192,4,0.300342179999987,85.5999808,93.3630384,0,True,True
+203um-unchanged,True,precision,192,4,0.33406897999999785,94.3547012,99.256441,2,False,True
+top,True,request,144,4,0.21532964000000732,82.43732074,99.99361404,2,False,True

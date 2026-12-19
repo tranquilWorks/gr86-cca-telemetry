@@ -1,0 +1,58 @@
+{
+  "probes": 40,
+  "rejected": [
+    [
+      "Test_Points",
+      "39.05",
+      "39.50"
+    ],
+    [
+      "Test_Points",
+      "U101.6",
+      "U101.7"
+    ],
+    [
+      "Oil_Pressure",
+      "104.35 mA.",
+      "100 mA."
+    ],
+    [
+      "Analog_Acquisition",
+      "0.8029 V/V.",
+      "0.805 V/V."
+    ],
+    [
+      "GR86_Rev1",
+      "366 factory",
+      "315 factory"
+    ],
+    [
+      "Power_5V",
+      "Never bridge",
+      "Bridge"
+    ]
+  ],
+  "sheets": {
+    "01": "GR86_Rev1",
+    "02": "Vehicle_Interconnect",
+    "03": "Input_Protection",
+    "04": "Power_5V",
+    "05": "Power_3V3",
+    "06": "ESP32",
+    "07": "Programming_Debug",
+    "08": "CAN",
+    "09": "GPS",
+    "10": "Oil_Pressure",
+    "11": "LEDs_Status",
+    "12": "Test_Points",
+    "13": "Storage",
+    "14": "Analog_Acquisition",
+    "15": "Expansion_CAN",
+    "16": "Display_Interface",
+    "17": "Host_and_Flex",
+    "18": "Motion",
+    "19": "Sensor_Supply",
+    "20": "Status_IO",
+    "21": "Display_Cutoff"
+  }
+}
