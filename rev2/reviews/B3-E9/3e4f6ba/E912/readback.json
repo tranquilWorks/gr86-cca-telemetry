@@ -1,0 +1,238 @@
+{
+  "ceramic": {
+    "additional_high_interaction_points": 1.0,
+    "pair_interval_uF": {
+      "0_to_6V3": [
+        19.008,
+        102.168
+      ],
+      "4V90_to_5V10": [
+        22.127262,
+        89.1792
+      ],
+      "half_rated_trace": [
+        24.4992,
+        62.172
+      ]
+    },
+    "selected_trials_by_uF": {
+      "102.96": 1107,
+      "13.2": 1561,
+      "16.5": 693,
+      "39.6": 1447,
+      "97.02": 306
+    }
+  },
+  "films": {
+    "continuous_contained_band_mm2": 0.4,
+    "excessive_offset_control_um": -65.43,
+    "finished_nominal_mm": [
+      2.08,
+      1.08,
+      2.3
+    ],
+    "land_limit_per_edge_um": 40.0,
+    "max_equal_edge_error_for_200um_separation_um": 22.5,
+    "minimum_nominal_mask_mm2": 2.473053,
+    "minimum_strip_residual_um": 3.92,
+    "pair_pitch_mm": 3.16,
+    "plated_hits": 854,
+    "plated_slots": 6,
+    "rejected_mutations": 6,
+    "return_to_C128_nominal_mm": 0.245,
+    "return_to_C128_two_25um_errors_mm": 0.195
+  },
+  "gnss": {
+    "checked": 15360,
+    "repeated_mean_over_limit": 1870,
+    "signed_boundaries_before_measurement_margin": [
+      {
+        "first_boundary_uA": -29653.022,
+        "mean_charge_boundary_uA": 135.0,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 10,
+        "on_s": 2,
+        "periodic_boundary_uA": 97.4599,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": -29801.5105,
+        "mean_charge_boundary_uA": 112.5,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 10,
+        "on_s": 2,
+        "periodic_boundary_uA": 70.4599,
+        "rtc_uA": 45
+      },
+      {
+        "first_boundary_uA": 239.9119,
+        "mean_charge_boundary_uA": 149.4194,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 10,
+        "on_s": 300,
+        "periodic_boundary_uA": 571.6159,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": 211.2835,
+        "mean_charge_boundary_uA": 148.5484,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 10,
+        "on_s": 300,
+        "periodic_boundary_uA": 544.6159,
+        "rtc_uA": 45
+      },
+      {
+        "first_boundary_uA": 69.484,
+        "mean_charge_boundary_uA": 141.0,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 300,
+        "on_s": 300,
+        "periodic_boundary_uA": 85.2291,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": 41.9316,
+        "mean_charge_boundary_uA": 127.5,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 300,
+        "on_s": 300,
+        "periodic_boundary_uA": 58.2291,
+        "rtc_uA": 45
+      },
+      {
+        "first_boundary_uA": 1.4166,
+        "mean_charge_boundary_uA": 134.5714,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 1800,
+        "on_s": 300,
+        "periodic_boundary_uA": 1.5998,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": -25.5842,
+        "mean_charge_boundary_uA": 111.4286,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 1800,
+        "on_s": 300,
+        "periodic_boundary_uA": -25.4002,
+        "rtc_uA": 45
+      },
+      {
+        "first_boundary_uA": 37.8535,
+        "mean_charge_boundary_uA": 144.0,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 600,
+        "on_s": 1200,
+        "periodic_boundary_uA": 37.8535,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": 10.8535,
+        "mean_charge_boundary_uA": 135.0,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 600,
+        "on_s": 1200,
+        "periodic_boundary_uA": 10.8535,
+        "rtc_uA": 45
+      },
+      {
+        "first_boundary_uA": 1.6576,
+        "mean_charge_boundary_uA": 141.0,
+        "modeled_total_drain_boundary_uA": 150,
+        "off_s": 1800,
+        "on_s": 1800,
+        "periodic_boundary_uA": 1.6576,
+        "rtc_uA": 18
+      },
+      {
+        "first_boundary_uA": -25.3424,
+        "mean_charge_boundary_uA": 127.5,
+        "modeled_total_drain_boundary_uA": 123,
+        "off_s": 1800,
+        "on_s": 1800,
+        "periodic_boundary_uA": -25.3424,
+        "rtc_uA": 45
+      }
+    ]
+  },
+  "pcb_sha256": "47a58c4d443af9c35d8a807fb25356628cd42eb8ef19091025d2c4cd660c705a",
+  "plots_sha256": "918ff6cafd47abad01eaa10c69141fb317dd1f69452998d5f4b82fde91759467",
+  "product_tree": "9a0c5783ab2cbd8fff2ad932e291db378d6af21d",
+  "sourcing": {
+    "accepted_as_offered": [
+      "C124",
+      "C1402",
+      "C907",
+      "D103",
+      "D1101",
+      "R1101",
+      "R1213",
+      "R133",
+      "R1404",
+      "R169",
+      "R501",
+      "U121",
+      "U152",
+      "U153"
+    ],
+    "contingency": {
+      "additional_legacy": "3223.9086",
+      "dated_display": "1415.99",
+      "factory": 365,
+      "layers": {
+        "Bottom": 211,
+        "Top": 154
+      },
+      "owner": [
+        "C407",
+        "U401"
+      ],
+      "remaining_factory_mpns": 60
+    },
+    "distinct": 22,
+    "preferred": {
+      "additional_legacy": "3223.9086",
+      "dated_display": "1646.36",
+      "factory": 366,
+      "layers": {
+        "Bottom": 212,
+        "Top": 154
+      },
+      "owner": [
+        "U401"
+      ],
+      "remaining_factory_mpns": 60
+    },
+    "proposed": 29,
+    "protected": 12,
+    "revised": [
+      "C102",
+      "C125",
+      "C126",
+      "C1401",
+      "C504",
+      "C505",
+      "C506",
+      "R1121",
+      "R1131",
+      "R121",
+      "R122",
+      "R123",
+      "R155",
+      "R513",
+      "R523"
+    ],
+    "unresolved_codes": [
+      "C407",
+      "L121",
+      "R128",
+      "R151",
+      "R153",
+      "R155",
+      "R511",
+      "R521"
+    ]
+  },
+  "status": "HOLD"
+}

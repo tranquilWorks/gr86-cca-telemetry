@@ -1,43 +1,24 @@
-# GR86 Rev 2 · B3-E9.11
+# GR86 Rev 2 • B3-E9.12
 
-**The four [verification findings](B3-E9/2402935/README.md) passed locally. Ordering and release remain on hold.** The [engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/e4aad1ae2f2ed83d41227777c4aeb2936906b233) is `e4aad1ae2f2ed83d41227777c4aeb2936906b233` on `design/asc-r2d-e9`. Its E9 tree is `a576d0bf82674cf92384fe4c27f157e2b2beba29`. The following commit adds only this index and the review receipts.
+**Ready for human engineering review. Keep purchasing, fabrication and vehicle use on hold.** The [E9.12 candidate](../qualification/E912/README.md) is on `design/asc-r2d-e912-bom`. Its [engineering commit](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/b6e9ac530c073067a3dee8e9c0df5f4e54c2a35c) contains the new product directory. The following commit adds this index and the review record. Use the product files together.
 
-[Assignment](B3-E9/2402935/PERSISTENT.md) · [Closure](B3-E9/2402935/CLOSURE.md) · [Register](../qualification/E9/checks/240/ACTIONS.csv) · [Results](../qualification/E9/checks/240/run.txt) · [Integrated pass](B3-E9/2402935/pass1.txt) · [Challenge pass](B3-E9/2402935/pass2.txt) · [E9.10 history](B3-E9/0192b7f/CLOSURE.md)
+[17 December offers](B3-E9/3e4f6ba/jlc/offers/README.md) · [Closure and receipts](B3-E9/3e4f6ba/E912/CLOSURE.md) · [Independent readback](B3-E9/3e4f6ba/E912/READBACK.md) · [How to reproduce](../qualification/E912/VERIFICATION.md) · [Previous E9.11 index](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/09695a99caf568877d6b26acf7d9ded55ee1a14d/rev2/reviews/CURRENT.md)
 
-## What changed
+## Review first
 
-1. The [issued BOX](../qualification/E9/display/EXPIRY.md) now stops requesting a pressure number or LOW after 106 ms of charged age. The protocol still accepts equality at 250 ms. The provisional optical budget totals 246,008 µs with 3,992 µs spare. All 322 supported schedules achieved at least 22 modeled visible changes in each full second. Measure every term on the installed panel.
-2. The [A06 procedure](../qualification/E9/bench/first-article/trace/OUTAGES.md) requires traffic loss, F1 loss with retained BOX power and actual BOX power loss at both HELLO phases. Correlate the rails, resets, packets, conversions and video. Require fresh recovery on the same logger boot for traffic alone. Use [distinct images](../qualification/E9/checks/240/build.txt) for external behavior and receiver instrumentation.
-3. The [SD inspector](../qualification/E9/bench/first-article/SD-CAPTURE.md#backoff-and-contact-timing) verifies entry into backoff independently from a slower mount. The reproduced contact opening gives one seated entry, zero slower attempts and a 20 MHz ceiling. Contact faults still require investigation. A crank reset is allowed. Keep separate five-second recording and BLE deadlines from the original restored F1 crossing.
-4. The [verification driver](../qualification/E9/tools/verify911.sh) sets deterministic output before running child processes. It compares the complete report in order and rejects changes beyond unittest durations.
+1. Compare [21 schematics](../qualification/E912/E912-schematics.pdf), the [22-page assembly and routing guide](../qualification/E912/E912-visual-review.pdf), [sheet overlays](../qualification/E912/checks/review/schematic-overlays.pdf) and [copper differences](../qualification/E912/checks/review/copper-and-films.pdf). Download the [offline locator](../qualification/E912/checks/review/locator.html) to search all 420 references. The bottom view is mirrored. Use the [native project](../qualification/E912/cad/) for dimensions.
+2. Read the [design limits](../qualification/E912/REVISION.md) and [limiting results](../qualification/E912/checks/limits.md). C127 and C128 retain TDK CGA6M1X7S1A336M200AC, C3833292. Their new lands have 2.08 mm gap, 1.08 mm length and 2.30 mm width. Verify the new 5 V sense branch at L121.2 as well as TP122. Never power a board before confirming R122 and R123.
+3. Check [all 29 proposed placements](B3-E9/3e4f6ba/E912/CLOSURE.md#offer-decisions) and [related changes](../qualification/E912/checks/related.csv). Fourteen placements use the offer as proposed. Fifteen changed during engineering. All ten protected incumbents remain. Both software images and the sealed E9.11 control remain unchanged.
+4. Follow the [purchasing review](../qualification/E912/sourcing/README.md). Use JLCPCB only for factory parts. Prefer [366 factory placements](../qualification/E912/assembly/CPL.csv) and owner-installed [U401](../qualification/E912/assembly/owner.csv). C407 may move to the owner only after a documented, approved supply, assembly or shipping exception. Keep 356 SMT sites and the nine top through-hole sites at the factory. No third owner item, consignment or planned production repair.
 
-The [PCB](../qualification/E9/cad/), [schematic](../qualification/E9/E9-schematics.pdf), [assembly](../qualification/E9/assembly/), [F98 targets](../qualification/E9/checks/07b/targets.csv), films, supplier configuration, logger firmware and image, partition layouts and desktop decoder stay frozen. Pair the [E9.11 inspection procedure](../qualification/E9/bench/first-article/CAPTURES.md) with the E9.9 decoder, station v5 and phase v2. Use the original tools for sealed earlier evidence.
+## What passed locally
 
-## Reproduce from the repository root
+Both clean runs on product tree `9a0c5783ab2cbd8fff2ad932e291db378d6af21d` rebuilt the same 330 machine outputs. [Integrated receipt](B3-E9/3e4f6ba/E912/verification/integrated.json) · [Challenge receipt](B3-E9/3e4f6ba/E912/verification/challenge.json) · [Comparison](B3-E9/3e4f6ba/E912/verification/comparison.txt) · [Additional regulator run](B3-E9/3e4f6ba/E912/extra.json).
 
-Use a full clone with the [host prerequisites](../qualification/E9/VERIFICATION.md#e911-reproduction). The [historical diagnostic](B3-E9/2402935/baseline.py) and [recorded defects](B3-E9/2402935/baseline.txt) apply only to E9.10.
+KiCad 9 and 10 reported zero DRC violations and zero unconnected pads. Both film reconstructions have 279 nets and no opens or shorts. Review the [U153 PG exclusion](../qualification/E912/checks/all-erc.json), [ignored categories](../qualification/E912/checks/drc10.txt) and separate manufacturing checks. The assurance selection was tested in plan mode. Native review files came from the KiCad runs.
 
-~~~bash
-set -euo pipefail
-engineering=e4aad1ae2f2ed83d41227777c4aeb2936906b233
-scratch=$(mktemp -d)
-e=rev2/qualification/E9
-git worktree add --detach "$scratch/one" "$engineering"
-git worktree add --detach "$scratch/two" "$engineering"
-(cd "$scratch/one/$e" && env -u PYTHONUNBUFFERED bash tools/verify911.sh integrated "$scratch/first")
-(cd "$scratch/two/$e" && PYTHONUNBUFFERED=1 bash tools/verify911.sh challenge "$scratch/second")
-cmp "$scratch/first/normalized" "$scratch/second/normalized"
-~~~
+## What remains open
 
-Both clean passes verified the 1,205 historical and 1,232 current hashes before and after. Each preserved the 18 reasons, nine original and 64 additional PPS controls, 67 E9.10 and [41 E9.11 observations](../qualification/E9/checks/240/integrated.txt). The challenge pass reproduced the 34 and 35 earlier challenges and [80 new observations](../qualification/E9/checks/240/challenge.txt). The [commit mapping](B3-E9/2402935/CLOSURE.md#verification-on-the-same-candidate) records the scoped checkout and GitHub identities. Synthetic evidence reaches manual review only.
-
-## Before a prototype order
-
-1. Obtain independent I01 disposition for the exact prototype lot. Review the [design decisions](../qualification/E9/REVISION.md), stack, PG exclusion, films, coupons, finish, fixture fit and sourcing with the supplier. Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open. Use [page 20](../qualification/E9/E9-visual-review.pdf#page=20) for the fixture trial. Its modeled excess is 19.54 µm at 20 µm registration. Keep 356 SMT and 10 manual placements at the factory and only U401 with the owner.
-2. Confirm allocation, complete prices and funding for [two 25-start lots per year](../qualification/E9/bench/procurement/README.md#purchase-calendar). The [historical partial materials](../qualification/E9/checks/234/cost.txt) are $109.15 per start at 25 or $97.30 pooled at 50 against $96 allowed, before 41 missing prices and 13 services. The [RFQ](../qualification/E9/bench/procurement/RFQ.md) is unsent.
-
-## First articles after authorization
-
-Prioritize 12 V cold return at D101 and SENSE, automatic recording and BLE recovery, regulator timing and current under combined load. The [power model](../qualification/E9/REVISION.md#power-and-recovery) gives 49.49 mV cold reserve at −20 °C under the assumed starting drop. The higher-drop 12 V cases miss. Verify the 240 mA module, 180 mA SD and 930 mA total bounds. The severe model leaves 29.65 mA after the instrument allowance. Renewed charging during writing still fails acceptance. If these limits cannot be demonstrated, stop and revisit the supply or load sequencing. A crank reset is permitted. Report the measured gap or mark its duration unknown.
-
-Check the installed sensor after a de-energized changeover. Measure retention, receiver waveforms, oil service under load and actual panel updates. Retain both original A06 runs and all six interruption histories. Repeat affected work after any change, then obtain fresh I06 followed by I07. Complete the [ITP](../qualification/E9/bench/first-article/ITP.md), [ATP](../qualification/E9/bench/first-article/ATP.md) and independent A09 review before any release. No order, hardware operation or release is authorized.
+* **Supply and cost.** Obtain exact suffix confirmations, seven outstanding JLCPCB part IDs, loss and allocation terms for two lots of 25 six months apart. The mixed-date partial material estimate is $97.41 per start before 60 factory lines, PA1616D and 13 services. The illustrative $150 retail case allows $96 per start for the entire build. Obtain complete pricing and funding before an order.
+* **Build approval.** Require a signed compensated six-layer 2 oz / 1 oz stack and 81–99 Ω USB results, process and stencil acceptance, actual enclosure and fixture checks, C407 charge-duty and shipment approval, and independent I01 disposition. Keep [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) open. The stricter E9.12 owner limit above supersedes the earlier three-position allowance.
+* **Hardware.** Follow the [ITP](../qualification/E912/bench/first-article/ITP.md) and [ATP](../qualification/E912/bench/first-article/ATP.md) only after authorization. Prioritize protection, thermal and current limits, 5 V ripple, sequencing, U1401 stability, paired calibration, GNSS cold starts, recording, the installed harness and display. A precharged crank result gives no 30-minute retention guarantee. All [physical rows](../qualification/E912/bench/first-article/record.csv) remain blocked. No supplier approval, allocation, order or qualification is recorded.

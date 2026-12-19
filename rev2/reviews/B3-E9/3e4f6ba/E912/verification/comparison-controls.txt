@@ -1,0 +1,16 @@
+REJECT independent passes
+REJECT independent passes
+REJECT revision
+REJECT tree
+REJECT seal_sha256
+REJECT products
+REJECT ('verification input', 'host_normalized')
+REJECT ('verification input', 'support_sha256')
+REJECT export inventory
+REJECT staged sources
+REJECT staged dependency integrity
+REJECT recheck staged output
+REJECT recheck staged output
+REJECT recheck staged output
+REJECT recheck staged output
+PASS 15 comparison controls. Original pass directories unchanged.
