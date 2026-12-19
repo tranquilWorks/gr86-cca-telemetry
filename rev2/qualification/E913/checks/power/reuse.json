@@ -1,0 +1,55 @@
+{
+  "added_drill_mm": [
+    [
+      "PTH",
+      0.3,
+      69.69,
+      -77.75,
+      69.69,
+      -77.75
+    ]
+  ],
+  "component_and_net_changes": 0,
+  "copied_input_sha256": {
+    "TDK-loops.csv": "c51572570f6ce7ab98bdd70662d4a2a6a23506cf973a1017f13cee55ab1d53ee",
+    "TDK-sheet.csv": "e55c1f775d9143d28a0fc811e05f7c9bf4f49cea061378c87a551f0aa9c77582"
+  },
+  "layers": [
+    "gtl",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "gbl",
+    "gts",
+    "gbs",
+    "gtp",
+    "gbp",
+    "gm1"
+  ],
+  "pins_sha256": "1f7cffb07304c8b46f3903f6af9b4d61c8cd32d3cdb1a43c6f18593cf1715221",
+  "plot_delta": "checks/film-delta.csv",
+  "scope": "Unchanged forward path, F.Cu ground and In1.Cu sheet electrodes and holes only. No prior pass is carried forward.",
+  "sheet_window_gerber_mm": [
+    41.0,
+    -43.0,
+    70.0,
+    -20.0
+  ],
+  "source": "E912 / 918be7e",
+  "unmodified_model_sha256": {
+    "critical.csv": "a01bc5114062ddf64a43181deb898cee32ac32bcee978d5b287b50f373b39676",
+    "heat121.py": "ef3c22fed64b36fd8ebd77bd29d1fb51b810209e8ca9b26d45367b8c379b1145",
+    "isolation.py": "c53c6af0cb7b3178ebde6a4e4eb2517ab6ebde981a769e9ae534df08ca7c334f",
+    "kernel.hpp": "f6db9669e1b80e3ab110629d08e3136c948fc0867b7d6b428762cfd4a8f360a8",
+    "remote_caps.py": "2247f06e5b8b97b211644a70c7d5d4667c0f771e39ded0abe02e3904a5076cea",
+    "sheet.cpp": "0ce380da52e5654ceeb15cad6df86ea9ac52f8a189b076dc7a5f27600b6e7994",
+    "sheet.py": "882242081dba7f5ac87f103d1154d887ac18298a91baaca3608eec4381151bd1",
+    "split_pair.py": "0ca5a54ff5c0d2f9038419813dd47b87ea23b6efe85b2b5a64a51b46637a8955"
+  },
+  "upstream_files_sha256": {
+    "E912": "918ff6cafd47abad01eaa10c69141fb317dd1f69452998d5f4b82fde91759467",
+    "E913": "0e7020f6b7c2ce9825afd01bd5358b503c1cec13347bc48c0e70878dc3ae64c9"
+  },
+  "via_C128_1_mm": 0.245
+}

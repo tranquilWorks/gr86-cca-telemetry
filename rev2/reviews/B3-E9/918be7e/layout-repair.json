@@ -1,0 +1,52 @@
+{
+  "final_candidate_sha256": {
+    "assembly/BOM.csv": "769be67eb0bdaf373c676b1eccd3dc12405724e09023942c910a6c04d1c95bf8",
+    "assembly/CPL.csv": "342e904dc0dff432e83f1687420030ab27ab1f3c999614cfff004fd7d5e827f8",
+    "assembly/fallback/BOM.csv": "53136f9946af86bae5387e725a3d1d97b96014c856927e8060eb6a23377df83d",
+    "assembly/fallback/CPL.csv": "4a476da8950785806e75f84b1f6b8b047a97843690911ced74afa93a4f56a3f6",
+    "cad/GR86_Rev1.kicad_pcb": "4ccea7685a29d970b7bd8790f4d8f46f35624d0ebdffa6034cc4f5894863bb6d",
+    "checks/pins.json": "1f7cffb07304c8b46f3903f6af9b4d61c8cd32d3cdb1a43c6f18593cf1715221",
+    "checks/plots-HOLD.zip": "0e7020f6b7c2ce9825afd01bd5358b503c1cec13347bc48c0e70878dc3ae64c9",
+    "parts.json": "1d4d5f0bdf3176b2a268822c467a2dc2c9c1fe1887a70cc910f00c402c8cf713"
+  },
+  "final_grid_mm": 1e-06,
+  "final_xor": "rev2/qualification/E913/checks/film-delta.csv",
+  "first_raw_unrounded_xor_outside_mm2": {
+    "g1": 0.0,
+    "g2": 5.1439898545240875e-15,
+    "g3": 0.0,
+    "g4": 0.0,
+    "gbl": 3.82170900576087e-07,
+    "gbp": 0.0,
+    "gbs": 0.0,
+    "gm1": 0.0,
+    "gtl": 0.00025318065436866075,
+    "gtp": 0.0,
+    "gts": 0.0
+  },
+  "initial_unissued_sha256": {
+    "assembly/BOM.csv": "769be67eb0bdaf373c676b1eccd3dc12405724e09023942c910a6c04d1c95bf8",
+    "assembly/CPL.csv": "342e904dc0dff432e83f1687420030ab27ab1f3c999614cfff004fd7d5e827f8",
+    "assembly/fallback/BOM.csv": "53136f9946af86bae5387e725a3d1d97b96014c856927e8060eb6a23377df83d",
+    "assembly/fallback/CPL.csv": "4a476da8950785806e75f84b1f6b8b047a97843690911ced74afa93a4f56a3f6",
+    "cad/GR86_Rev1.kicad_pcb": "a15b68b018135b0fa3e3db6a562ab3f45ecdbb2443a6049f646469f19cc8e69b",
+    "checks/pins.json": "1f7cffb07304c8b46f3903f6af9b4d61c8cd32d3cdb1a43c6f18593cf1715221",
+    "checks/plots-HOLD.zip": "94f68ef1606d6bf9997f4b7c19f5f163cb6c2602a4782ff1dc99095d325c786a",
+    "parts.json": "1d4d5f0bdf3176b2a268822c467a2dc2c9c1fe1887a70cc910f00c402c8cf713"
+  },
+  "note": "The rejected full refill and scratch comparison are diagnostic history. The final generator checks both original fingerprints before anchoring the issued vertices. Other differences fail.",
+  "remote_chords": [
+    {
+      "edits": 24,
+      "fingerprint_sha256": "35d0def0f10c74de3c3be20977ba6e701df19e333c284a57be2bf52c343a76ab",
+      "layer": "F.Cu",
+      "max_vertex_to_segment_nm": 4720.0
+    },
+    {
+      "edits": 13,
+      "fingerprint_sha256": "22a394dbb0ffe150af27cdab7efb4b335ee7db7a89c448c1e3fbe1672ba41ebc",
+      "layer": "B.Cu",
+      "max_vertex_to_segment_nm": 0.6117
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "C407": {
+    "body_H_mm": 12.0,
+    "body_L_mm": 11.0,
+    "body_W_mm": 7.0,
+    "body_minus_2x150um_mm": 0.225,
+    "body_to_nearest_court_mm": 0.525,
+    "court_gap_mm": 0.23,
+    "court_minus_2x150um_mm": -0.07,
+    "mpn": "FMR0H104ZF",
+    "nearest_court": "R412",
+    "neighbor": "R412",
+    "own_court_covers": true,
+    "reference": "C407",
+    "rotation_deg": 0.0,
+    "side": "Bottom",
+    "x_mm": 39.175,
+    "y_mm": -5.63
+  },
+  "IMU_interior_track_pad_via": [],
+  "TP504": {
+    "action": "filled and copper capped",
+    "annulus_OD_mm": 0.6,
+    "annulus_to_mask_mm": -0.046398,
+    "drill_mm": 0.3,
+    "drill_to_mask_mm": 0.103602,
+    "net": "GND",
+    "open_mm2": 0.0,
+    "side": "Bottom",
+    "x_mm": 69.7071,
+    "y_mm": 39.9071
+  },
+  "USB_drills": [
+    [
+      [
+        15.18,
+        -7.4
+      ],
+      [
+        0.6,
+        1.4
+      ]
+    ],
+    [
+      [
+        15.18,
+        -3.22
+      ],
+      [
+        0.6,
+        1.7
+      ]
+    ],
+    [
+      [
+        16.61,
+        -3.72
+      ],
+      [
+        0.65,
+        0.65
+      ]
+    ],
+    [
+      [
+        22.39,
+        -3.72
+      ],
+      [
+        0.65,
+        0.65
+      ]
+    ],
+    [
+      [
+        23.82,
+        -7.4
+      ],
+      [
+        0.6,
+        1.4
+      ]
+    ],
+    [
+      [
+        23.82,
+        -3.22
+      ],
+      [
+        0.6,
+        1.7
+      ]
+    ]
+  ],
+  "all_vias": 809,
+  "bodies": 136,
+  "cap_review_sides": 47,
+  "contact_min_mm": {
+    "paste_space_mm": 0.02054,
+    "reserve_mask_mm": 0.04454,
+    "shaft_mm": 0.17954
+  },
+  "critical": 103,
+  "pad_groups": 1020,
+  "plots": {
+    "Bottom": {
+      "copper_objects": 3699,
+      "mask_objects": 701,
+      "openings": 701,
+      "paste_objects": 610,
+      "paste_sites": 211
+    },
+    "Top": {
+      "copper_objects": 3162,
+      "mask_objects": 537,
+      "openings": 537,
+      "paste_objects": 464,
+      "paste_sites": 145
+    }
+  }
+}

@@ -1,0 +1,25 @@
+** Drc report for GR86_Rev1.kicad_pcb **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(69.0000 mm, 79.2500 mm): PTH pad 1 [OIL_5V] of J701
+    @(71.0500 mm, 77.7500 mm): Footprint D501
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(69.0000 mm, 76.2500 mm): PTH pad 3 [OIL_SIG] of J701
+    @(71.0500 mm, 77.7500 mm): Footprint D501
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

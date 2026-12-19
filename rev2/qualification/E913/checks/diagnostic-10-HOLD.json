@@ -1,0 +1,61 @@
+{
+ "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+ "layers": {
+  "1": 496,
+  "2": 496,
+  "3": 455,
+  "4": 404,
+  "5": 498,
+  "6": 520
+ },
+ "records": {
+  "317": 861,
+  "327": 1113,
+  "367": 21
+ },
+ "nets": 279,
+ "plated_barrels": 861,
+ "unprobed_conductive_groups": 0,
+ "unprobed_islands": [],
+ "unmatched": [],
+ "shorts": [],
+ "opens": {},
+ "test_sha256": "bcbe919a28cf14c95d475c8408b68c815e99c8ec27b4b73d2f249bace22d889d",
+ "C532_2_to_OIL_5V_mm": 0.2997999999999976,
+ "USB_DP_L4_over_L2": {
+  "trace_mm": 23.809348462417585,
+  "ground_mm": 22.90648355141149,
+  "other_mm": 0.29957479478304627,
+  "projected_ground_fraction": 0.9620793944684692
+ },
+ "USB_DM_L4_over_L2": {
+  "trace_mm": 23.491933743801493,
+  "ground_mm": 22.590654000373174,
+  "other_mm": 0.29998113864378134,
+  "projected_ground_fraction": 0.9616345017290827
+ },
+ "USB_DP_L4_over_L3": {
+  "trace_mm": 23.809348462417585,
+  "ground_mm": 22.90648355141149,
+  "other_mm": 0.29957479478304627,
+  "projected_ground_fraction": 0.9620793944684692
+ },
+ "USB_DM_L4_over_L3": {
+  "trace_mm": 23.491933743801493,
+  "ground_mm": 22.590654000373174,
+  "other_mm": 0.29998113864378134,
+  "projected_ground_fraction": 0.9616345017290827
+ },
+ "USB_DP_L4_over_L5": {
+  "trace_mm": 23.809348462417585,
+  "ground_mm": 22.90648355141149,
+  "other_mm": 0.29957479478304627,
+  "projected_ground_fraction": 0.9620793944684692
+ },
+ "USB_DM_L4_over_L5": {
+  "trace_mm": 23.491933743801493,
+  "ground_mm": 22.590654000373174,
+  "other_mm": 0.29998113864378134,
+  "projected_ground_fraction": 0.9616345017290827
+ }
+}

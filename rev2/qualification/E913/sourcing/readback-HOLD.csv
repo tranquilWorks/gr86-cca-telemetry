@@ -1,0 +1,7 @@
+population,option,month,starts,factory_mpn,factory_net,owner_sites,owner_net,public_or_prior_codes,missing_ids,recorded_loss_groups,observed_orderable_groups,floor_known_groups,price_complete,firm_allocation,receipt_confirmed,status
+preferred,A,0,25,162,9150,U401,25,160,C407 R155,23,11,28,False,False,False,HOLD
+preferred,B,6,25,162,9150,U401,25,160,C407 R155,23,11,28,False,False,False,HOLD
+preferred,pool,0,50,162,18300,U401,50,160,C407 R155,23,11,28,False,False,False,HOLD
+contingency,A,0,25,161,9125,C407 U401,50,160,R155,22,11,27,False,False,False,HOLD
+contingency,B,6,25,161,9125,C407 U401,50,160,R155,22,11,27,False,False,False,HOLD
+contingency,pool,0,50,161,18250,C407 U401,100,160,R155,22,11,27,False,False,False,HOLD
