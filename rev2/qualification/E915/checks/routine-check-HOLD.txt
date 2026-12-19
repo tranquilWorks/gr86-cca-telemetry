@@ -1,0 +1,68 @@
+Disposable host fixtures only. HOLD. No physical approvals.
+python3 -B tools/bench.py routine-check
+PASS external traveler entry, 4 drafts and 8 invalid owner groups
+PASS two exact E9.15 populations and 29 refused identity, owner, part and stencil cases
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+REJECT routine ['qualification_sha256'] A09 predates independent inspection
+REJECT routine ['qualification_sha256'] routine order I02
+E910 | S3 signed A09 overlapping I07 and unit starting during A09 | REJECT | routine order
+E99 | A07 routine phase and lot CLI accepted boot 102 after shutdown on 101, independent review only
+PROBE | V2 storage | BLOCKED | BLOCKED storage readback
+PROBE | V2 startup | BLOCKED | BLOCKED startup or automatic sync
+REJECT routine [] reused lot serial
+REJECT routine [] reused lot MAC
+REJECT routine [] reused lot MAC
+REJECT routine [] reused lot boot
+REJECT routine [] reused lot nonce
+REJECT routine ['files'] routine BLE or sync deadline
+REJECT routine ['files'] routine BLE or sync deadline
+REJECT routine ['files'] routine BLE or sync deadline
+REJECT routine ['files'] routine BLE or sync deadline
+REJECT routine ['files'] routine BLE or sync deadline
+REJECT routine ['files'] startup or automatic sync
+REJECT routine ['files'] startup or automatic sync
+REJECT routine ['files'] missing postflash observation
+REJECT routine ['files'] missing postflash setup or capture
+REJECT routine ['files'] premature receipt
+REJECT routine ['files'] functional boot chronology
+PASS 11 routine BLE, failed or late sync, receipt, charge and setup refusals
+REJECT routine ['files'] SD sync edge mismatch
+REJECT routine ['files'] SD impossible durable sync timer
+E910 | SD routine typed 25 ms and matching forged UART | REJECT | edge and worker timer
+REJECT routine ['files'] stale routine review
+REJECT routine ['files'] routine order I07
+REJECT routine ['files'] routine reviewer identity
+REJECT routine ['files'] duplicate routine acquisition I05
+REJECT routine ['files'] routine order storage
+E910 | S3 routine measurement replacement, early or self-review, repeated receipt | REJECT | independent review
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] functional trace identity
+REJECT routine ['files'] phase challenge echo or MAC
+E99 | A07 routine boot 102 verified, old station boot on all three functions and stale echo rejected
+REJECT routine ['files'] reused lot power trace
+REJECT routine ['files'] unit calibration
+REJECT routine ['files'] changed instrument set or certificate
+REJECT routine ['files'] changed instrument set or certificate
+PASS distinct station CLI, lot identity, boot, nonce, UART, power trace and instrument controls
+REJECT routine ['substitution'] repeat affected qualification
+REJECT routine ['rework'] repeat affected qualification
+REJECT routine ['drift'] repeat affected qualification
+REJECT routine ['excursion'] repeat affected qualification
+REJECT routine ['unexpected_failure'] repeat affected qualification
+REJECT routine ['lot'] qualified configuration mismatch
+REJECT routine ['configuration', 'lot'] invalid qualification link
+REJECT routine ['configuration'] invalid qualification link
+REJECT routine ['utc_date'] expired calibration
+REJECT routine ['qualification_sha256'] invalid qualification link
+REJECT routine ['steps'] unit inspection incomplete
+REJECT routine ['files'] damaged storage
+REJECT routine ['serial'] serial or MAC
+REJECT routine [] damaged post
+REJECT routine [] signature verification failed
+PASS temporary signed representative, valid serial, invalidations and broken signatures. No automatic release.

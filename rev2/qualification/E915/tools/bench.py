@@ -1,0 +1,166 @@
+"""Generate E9.15 travelers and stage the offline operator tools on the exact E9.13 board."""
+from pathlib import Path
+import importlib.util
+import json
+import shutil
+import sys
+
+HOME = Path(__file__).resolve().parents[1]
+F = HOME.with_name("E914")
+sys.path.insert(0,str(F/"tools"))
+from windings import check, digest
+
+source = F/"tools/bench.py"
+check(__debug__ and digest(source)=="4f519d94378a98364402073eac10ed5248c89e5195d18bdbfa41e395bfe35a89"
+      and digest(F/"operator/flash_check.py")=="398249cb2214b148526a880a2b857aa3d2c7fe80c67fe15037c03fdc5efcc37b",
+      "wrong inspection or programmer reference")
+spec=importlib.util.spec_from_file_location("held14",source)
+base=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base)
+text=base.text.replace("b3-914-","b3-915-").replace('Path(scratch)/"E914"','Path(scratch)/"E915"')
+text=text.replace("meta[\"inspection\"]==\"E9.14\"","meta[\"inspection\"]==\"E9.15\"")
+text=text.replace("'E9.12','E9.13'):bad","'E9.12','E9.13','E9.14'):bad").replace("27 refused","29 refused")
+text=text.replace('"challenge","routine-check")','"challenge","routine-check","sequence")').replace(
+    '"routine-check":["--only","routine"]','"routine-check":["--only","routine"],"sequence":["--only","sequence"]')
+text=text.replace("PASS two exact E9.14","PASS two exact E9.15").replace("PASS D101 E9.14","PASS D101 E9.15")
+NEW = ("blank_currents","provision","postflash")
+
+
+def patch(f, a, b, count=1):
+    s=f.read_text()
+    check(s.count(a)==count,(f.name,a,s.count(a)))
+    f.write_text(s.replace(a,b))
+
+
+def stage_code(p):
+    for f in ("inspect_run","test","review_test","routine","traveler","routine_test"):
+        path=p/(f+".py")
+        path.write_text(path.read_text().replace("E9.14","E9.15"))
+    shutil.copyfile(HOME/"operator/sequence.py",p/"sequence.py")
+    shutil.copyfile(F/"operator/flash_check.py",p/"flash_check.py")
+    shutil.copyfile(HOME/"tools/dry_unit.py",p/"dry_unit.py")
+    for k in ("logger","display"):
+        shutil.copyfile(F/"operator"/(k+"-blank-HOLD.zip"),p/(k+"-blank-HOLD.zip"))
+    shutil.copyfile(HOME/"tools/sequence_test.py",p/"sequence_test.py")
+    patch(p/"test.py","'setup','sd'","'setup','sequence','sd'")
+    patch(p/"test.py","    trial=Trial(folder,run,cli)", """    if options.only=='sequence':
+        from sequence_test import challenge as blank_controls
+        blank_controls(folder,run,cli)
+        sys.exit(0)
+    trial=Trial(folder,run,cli)""")
+    patch(p/"routine_test.py","    original=json.loads((unit/'startup').read_bytes())",
+          "    from sequence_test import routine_cases\n    routine_cases(unit,changed)\n    original=json.loads((unit/'startup').read_bytes())")
+    patch(p/"inspect_run.py", "required='display_runs", "required='blank_currents provision postflash display_runs")
+    patch(p/"acquisitions.py","('rails','branch_currents')","('rails','blank_currents')")
+    patch(p/"acquisitions.py","('station','power_cycle')","('station','power_cycle','provision')")
+    patch(p/"acquisitions.py","'scope_power','startup_uart')","'scope_power','startup_uart','postflash','branch_currents')")
+    patch(p/"dispositions.py","\ndef routine_digest(meta):",
+          "    from sequence import review_history\n    review_history(generations)\n\n\ndef routine_digest(meta):")
+    r=p/"routine.py"
+    patch(r,"artifacts=steps|{","artifacts=steps|{'blank_currents','provision','postflash',")
+    patch(r,"    read('I07',latest)",
+          "    from sequence import serial\n    display=serial(folder,record,phase)\n    read('I07',latest)\n    return display")
+    patch(r,"    for member in sorted(", """    from sequence import unpack_verified
+    display_macs={loads(unpack_verified(paths['provision'].read_bytes()))['targets']['display']['mac']}
+    for member in sorted(""")
+    patch(r,"        routine_order(member,record,grant,receipts)", """        display=routine_order(member,record,grant,receipts)
+        check(display not in display_macs and display not in seen['MAC'] and display_macs.isdisjoint(seen['MAC']),
+              'lot display identity reuse')
+        startup=loads((member/'startup').read_bytes())['uart']
+        commands={startup['commands'][0].strip(),startup['close_command'].strip()}
+        check(len(commands)==2 and seen['nonce'].isdisjoint(commands),'functional challenge replay')
+        seen['nonce'].update(commands)
+        display_macs.add(display)""")
+    patch(r,"    # inspect(first)", """    for pkt in loads(paths['startup_uart'].read_bytes()).values():
+        seen['boot'].add(pkt['boot_reply'].split()[-1])
+        seen['nonce'].update((pkt['commands'][0].strip(),pkt['close_command'].strip()))
+    # inspect(first)""")
+    # Extend the synthetic test fixtures only. Never derive missing fields when validating evidence.
+    patch(p/"test.py","    refresh(folder,run)\n    from box_test",
+          "    refresh(folder,run)\n    import dry_unit\n    dry_unit.representative(folder,run,records,True)\n    from box_test")
+    patch(p/"test.py","('reset_and_bulk','scope_power','startup_uart','phase','pressure')",
+          "('reset_and_bulk','scope_power','startup_uart','postflash','branch_currents','phase','pressure')")
+    patch(p/"routine_test.py","        r['files']={k:digest(unit/k)",
+          "        import dry_unit\n        dry_unit.serial(unit,r,station)\n        r['files']={k:digest(unit/k)")
+    patch(p/"utc_test.py","        if not failed:\n            next", """        if not failed:
+            import dry_unit
+            dry_unit.utc_partial(folder,meta,rows,station)
+            next""")
+    patch(p/"retest_test.py","scope_power reset_and_bulk startup_uart",
+          "scope_power reset_and_bulk startup_uart postflash branch_currents",3)
+    patch(p/"retest_test.py","    refresh(folder,meta)", """    refresh(folder,meta)
+    import dry_unit
+    dry_unit.representative(folder,meta,rows)
+    branch=folder/"branch_currents"
+    lines=branch.read_text().splitlines()
+    lines[1]=str(-hour)+","+lines[1].split(",",1)[1]
+    branch.write_text("\\n".join(lines)+"\\n")
+    meta["artifacts"]["branch_currents"]["sha256"]=digest(branch)""")
+
+
+def finish(p):
+    base.finish(p)
+    stage_code(p)
+    d=p/"run-template.json"
+    doc=json.loads(d.read_text())
+    doc["inspection"]="E9.15"
+    for k in NEW:
+        doc["artifacts"][k]=dict(file="",sha256="")
+    d.write_text(json.dumps(doc,indent=2)+"\n")
+    rows=scope["read"](p/"record.csv")
+    edits={}
+    for r in rows:
+        old=r["acceptance"]
+        s=old.replace("E9.14 RFQ","E9.15 RFQ").replace("E9.14 inspection","E9.15 inspection").replace("../../sourcing/README.md","../../manufacturing/README.md")
+        if r["test_id"]=="I04":
+            s=s.replace("and first SD enable against CAPTURES.md","without card, BOX or application firmware")
+            i=s.index("Capture reset, worker")
+            j=s.index("Capture F101",i)
+            s=s[:i]+"Record the unpowered zero and blank current upper bounds in blank_currents. "+s[j:]
+            s=s.replace("Hold on any evidence of write limiting","Hold on any evidence of limiting")
+            s+=" Verify shutdown and receipt I04 before provisioning."
+        if r["test_id"]=="I05":
+            s=("After I04 verify each S3 MAC, SKU, writable policy and full erased flash. Program logger and BOX separately. "
+               "Hold ROM through complete pre-boot readback of each target and compare all bytes before release. Quarantine unexpected nonblank targets. "
+               "Retain the [provision archive](../../operator/SEQUENCE.md). Power off, then boot the logger for the sweep. "+s)
+            s=s.replace("Remove the stimulus and connect the sensor or functional setup while off. ","")
+            s=s.replace("Check IMU orientation, storage, passive CAN, screen, phone and navigation startup in their approved configurations. ","")
+            s=s.replace("Challenge the fresh boot at each end of the [separate phase](CAPTURES.md#station-shutdown-and-fresh-phase). ","")
+            s=s.replace("Record time to first sync and BLE from the original F1 crossing.",
+                        "Receipt only after power removal and verified K1/K2 open. Next run A01 or the routine functional phase.")
+        if r["test_id"]=="A01":
+            s=("After I05 connect required loads and media while off. Trigger before fresh power. Record postflash, off-state zeros before and after, "
+               "loaded currents, reset, worker, detect, enable, independent SD traffic, ready, first write, durable telemetry sync and BLE for cold and restored cycles. "
+               "Both deadlines are 5 s from each F1 crossing including retries and uncertainty. Verify IMU orientation, storage, passive CAN, navigation, pressure, screen and phone. "+s)
+        if r["test_id"]=="I07":
+            s+=" Reject incomplete postflash evidence, stale challenges or a failed deadline."
+        edits[old]=s
+        r["acceptance"]=s
+    scope["table"](p/"record.csv",rows)
+    for name in ("ITP","ATP","CAPTURES","ROUTINE","README"):
+        f=p/(name+".md")
+        s=f.read_text()
+        for old,new in edits.items():
+            s=s.replace(old,new)
+        s=s.replace("E9.14 RFQ","E9.15 RFQ").replace("E9.14","E9.15")
+        s=s.replace("rails branch_currents","rails blank_currents").replace("`station power_cycle`","`station power_cycle provision`")
+        s=s.replace("`reset_and_bulk scope_power startup_uart`","`reset_and_bulk scope_power startup_uart postflash branch_currents`")
+        s=s.replace("I05 calibration and functional tests","I05 programming and calibration, fresh functional tests")
+        s=s.replace("I07, instruments, station, pre, post","I07, blank_currents, provision, postflash, instruments, station, pre, post")
+        s=s.replace("E9.13 board only. No physical passes.",
+            "E9.13 board only. No physical passes.\n\nFollow the [blank and postflash evidence contract](../../operator/SEQUENCE.md). "
+            "I04 is electrical only. Program and read back before first boot at I05. Receipt after station shutdown. "
+            "Use a fresh powered cycle for A01 or the routine functional run. Keep A06, installed phase and A07 in that order.")
+        s=s.replace("../../sourcing/README.md","../../manufacturing/README.md#purchase-gates")
+        s=s.replace("E9.15 has no dedicated series footprint","E9.13 has no dedicated series footprint")
+        s=s.replace("1. Approve the pressure plan and instrument ranges.","1. For a representative, first complete the fresh A01 cycles and A02 through A06. Start a separate installed boot after A06. Approve the pressure plan and instrument ranges.")
+        s=s.replace("Use [routine.py](../../../E9/bench/first-article/routine.py)","Use [the E9.15 adapter](../../tools/bench.py) as python3 -B ../../tools/bench.py routine")
+        s=s.replace("successful telemetry sync_us and edge_error_us.","successful telemetry sync_us and edge_error_us. Include ble_us, ble_clock, ble_boot, ble_automatic and synced using the [powered evidence contract](../../operator/SEQUENCE.md).")
+        s=s.replace("Nonnegative simultaneous branches.","A01 after I05. Record nonnegative simultaneous loaded branches.")
+        f.write_text(s)
+
+
+scope=dict(forms_home=HOME,finish=finish,__name__="e915_inspection")
+exec(compile(text,"E915/inspection-adapter","exec"),scope)
+if __name__=="__main__":
+    scope["main"](sys.argv[1:])

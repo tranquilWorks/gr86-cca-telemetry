@@ -1,0 +1,48 @@
+Disposable host fixtures only. HOLD. No physical approvals.
+python3 -B tools/bench.py sequence
+PASS external traveler entry, 4 drafts and 8 invalid owner groups
+PASS two exact E9.15 populations and 29 refused identity, owner, part and stencil cases
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+REFUSED provision missing or ambiguous readback
+REFUSED provision pre-boot readback mismatch
+REFUSED provision nonblank flash, segregate and preserve
+REFUSED provision missing or ambiguous readback
+REFUSED provision pre-boot readback mismatch
+REFUSED provision nonblank flash, segregate and preserve
+REFUSED provision wrong target, capacity or image
+REFUSED provision target MAC
+REFUSED provision wrong target, capacity or image
+REFUSED provision wrong target, capacity or image
+REFUSED provision sequence clock order or UTC day
+REFUSED provision sequence clock order or UTC day
+REFUSED provision unapproved target state or ROM release
+REFUSED provision unapproved target state or ROM release
+REFUSED provision unapproved target state or ROM release
+REFUSED provision unapproved target state or ROM release
+REFUSED provision unapproved target state or ROM release
+REFUSED provision premature receipt
+REFUSED blank_currents blank branch limits
+REFUSED blank_currents blank interlocks or shutdown
+REFUSED blank_currents blank shutdown receipt
+REFUSED postflash postflash identity
+REFUSED postflash postflash identity
+REFUSED postflash postflash identity
+REFUSED postflash missing postflash observation
+REFUSED postflash missing postflash setup or capture
+REFUSED postflash sequence clock order or UTC day
+REFUSED postflash capture exceeds powered interval
+REFUSED postflash premature receipt
+REFUSED startup_uart SD boot identity or replay
+REFUSED startup_uart SD boot identity or replay
+REFUSED startup_uart SD boot identity or replay
+REFUSED startup_uart SD boot identity or replay
+REFUSED startup_uart SD UART cycle coverage
+REFUSED ble_events missing BLE cycle
+REFUSED ble_events late or unsupported BLE recovery
+REFUSED missing postflash artifact
+PASS representative blank -> two targets -> station -> A01 -> installed phase, 37 refusals, automatic release False

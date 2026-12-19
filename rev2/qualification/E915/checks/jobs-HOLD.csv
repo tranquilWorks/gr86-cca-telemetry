@@ -1,0 +1,44 @@
+job,start_UTC,end_UTC,seconds,exit,scope,disposition
+baseline,22:26:41,22:26:49,8,0,E914 verify,host check only HOLD
+a1,22:32:37,22:32:37,0,1,match,string literal corrected before control run a2
+a2,22:32:55,22:33:34,39,0,match,host check only HOLD
+c1,22:33:34,22:35:37,123,0,corners,host check only HOLD
+r1,22:35:37,22:36:54,77,0,reserve,host check only HOLD
+setup1,22:37:11,22:37:17,6,0,setup,host check only HOLD
+routine1,22:37:25,22:37:48,23,0,routine,host check only HOLD
+p1,22:36:54,22:37:59,65,0,poly,host check only HOLD
+int1,22:37:48,22:39:49,121,1,int,duplicate synthetic retest observation corrected and rechecked in int2
+g1,22:40:22,22:41:23,61,0,isolate,host check only HOLD
+s1,22:41:23,22:42:35,72,0,small,host check only HOLD
+seq1,22:42:25,22:42:43,18,1,seq,BLE mutation had invalid timestamp order first. Preserve order and target cycle coverage in seq2
+int2,22:40:43,22:42:58,135,0,int,host check only HOLD
+seq2,22:42:59,22:43:18,19,0,seq,host check only HOLD
+routine2,22:43:18,22:43:44,26,0,routine,host check only HOLD
+h1,22:45:17,22:45:18,1,1,headers,allow three plot coordinate units for edge alignment. Recheck finite segment in h2
+h2,22:45:32,22:45:33,1,0,headers,host check only HOLD
+t1,22:44:02,22:46:04,122,0,challenge,host check only HOLD
+f1,22:47:13,22:48:39,86,0,refine,host check only HOLD
+forms3,22:51:45,22:51:45,0,0,forms,host check only HOLD
+seq3,22:51:49,22:52:09,20,0,seq,host check only HOLD
+int3,22:51:45,22:52:26,41,1,int,required I03 missing from partial UTC fixture. Add I03 and recheck in int4
+routine3,22:52:09,22:52:35,26,0,routine,host check only HOLD
+more3,22:52:35,22:53:03,28,0,more,host check only HOLD
+l1,22:54:28,22:54:35,7,1,legs,legacy matched family omitted terminal fields. Keep split family and set physical leg inputs in l2
+int4,22:52:45,22:55:04,139,0,int,host check only HOLD
+seq4,22:55:08,22:55:28,20,0,seq,host check only HOLD
+routine4,22:55:28,22:55:54,26,0,routine,host check only HOLD
+challenge4,22:55:54,22:56:22,28,0,challenge,host check only HOLD
+l2,22:54:49,22:56:28,99,0,legs,host check only HOLD
+pr1,22:56:37,22:56:37,0,0,pr,host check only HOLD
+fac1,22:59:45,22:59:45,0,0,fac,host check only HOLD
+forms4,23:00:49,23:00:49,0,0,evidence helper,host check only HOLD
+gauges1,23:03:12,23:03:12,0,0,gauges,host check only HOLD
+header3,23:03:12,23:03:12,0,0,header,host check only HOLD
+forms5,23:09:21,23:09:21,0,0,forms,host check only HOLD
+seq5,23:09:25,23:09:47,22,0,seq,host check only HOLD
+routine5,23:09:47,23:10:13,26,0,routine,host check only HOLD
+challenge5,23:10:13,23:10:41,28,0,challenge,host check only HOLD
+int5,23:09:21,23:11:40,139,0,int,host check only HOLD
+verify1,23:11:53,23:12:03,10,0,verify,host check only HOLD
+pr2,23:13:38,23:13:38,0,0,pr,host check only HOLD
+fac2,23:13:38,23:13:38,0,0,fac,host check only HOLD

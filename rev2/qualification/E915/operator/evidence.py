@@ -1,0 +1,134 @@
+"""Offline evidence stationery and provision ZIP. No device communication or signatures."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import zipfile
+
+E=Path(__file__).resolve().parents[1]
+S=E.with_name("E9")
+sys.path[:0]=[str(E.with_name("E914")/"operator"),str(S/"bench"),str(S/"station")]
+from flash_check import PROFILES, read_bundle, validate, check, ROOT
+from sequence import BLANK, LOADED, LIMITS, TARGETS, FLAGS, FUNCTIONS, unpack_verified, read, loads
+
+
+def fresh(p):
+    p=p.absolute()
+    check(not p.exists() and not p.is_symlink() and not p.resolve().is_relative_to(E.parents[2]),
+          "use an unused external destination")
+    return p
+
+
+def draft(folder,cycles):
+    check(len(set(cycles))==len(cycles) and all(k.strip() for k in cycles)
+          and (cycles==["functional"] or len(cycles)>=2 and "functional" not in cycles),"cycle names")
+    fresh(folder).mkdir()
+    base=dict(lot="",serial="",acquisition_id="")
+    blank=dict(base,checks=dict.fromkeys(BLANK),upper=dict.fromkeys(LIMITS),trace_id="",off_utc="")
+    targets={k:dict(identity="",capacity_MiB=None,mac="",app_sha256="",probe_id="",
+               first_read_utc="",write_utc="",readback_utc="",verified_utc="",released_utc="",
+               checks=dict.fromkeys(FLAGS)) for k in TARGETS}
+    journal=dict(base,unit="",after_i04="",targets=targets,power_removed_utc="")
+    post=dict(base,unit="",media="",harness="",after_i05="",display_mac="",trigger_utc="",power_on_utc="",
+              finished_utc="",boots=dict.fromkeys(cycles),checks=dict.fromkeys(LOADED),observations=dict.fromkeys(FUNCTIONS))
+    for k,data in (("blank_currents",blank),("journal.json",journal),("postflash",post)):
+        with (folder/k).open("x") as stream:
+            json.dump(data,stream,indent=2)
+            stream.write("\n")
+
+
+def pack(folder,output):
+    fresh(output)
+    journal=read(folder/"journal.json")
+    check(set(journal["targets"])==set(TARGETS) and
+          all(journal[k] for k in ("unit","serial","lot","after_i04","acquisition_id","power_removed_utc")),
+          "incomplete journal")
+    files={}
+    for k in TARGETS:
+        identity,mb,_,app,_,_=PROFILES[k]
+        a=journal["targets"][k]
+        check((a["identity"],a["capacity_MiB"],a["app_sha256"])==(identity,mb,app)
+              and set(a["checks"])==set(FLAGS) and all(v is True for v in a["checks"].values()),
+              "target or state")
+        for phase in ("initial","readback"):
+            path=folder/f"{k}-{phase}.bin"
+            check(path.is_file() and not path.is_symlink() and path.stat().st_size==mb<<20,"raw dump required")
+            files[path.name]=path.read_bytes()
+        validate(k,identity,mb,read_bundle(ROOT/(k+"-blank-HOLD.zip")),files[k+"-readback.bin"])
+    blob=io.BytesIO()
+    with zipfile.ZipFile(blob,"w",compression=zipfile.ZIP_DEFLATED) as z:
+        for k,b in files.items():
+            z.writestr(k,b)
+        z.writestr("journal.json",(folder/"journal.json").read_bytes())
+    raw=blob.getvalue()
+    check(loads(unpack_verified(raw))==journal,"journal changed")
+    with output.open("xb") as out:
+        out.write(raw)
+    check(output.read_bytes()==raw,"archive write")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def exercise():
+    from dry_unit import blank
+    from utc_time import now, stamp
+    from datetime import timedelta
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        folder=root/"forms"
+        draft(folder,["cold","restored"])
+        check(not any(read(folder/"postflash")["checks"].values()),"pre-filled disposition")
+        for cycles in (["functional","functional"],["cold"]):
+            try:
+                draft(root/"invalid",cycles)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("cycle identity")
+        meta=dict(lot="example",serial="synthetic",unit="02:22:33:44:55:66")
+        blank(root,meta,dict(captured_utc=stamp(now()-timedelta(minutes=3)),acquisition_id="a"*32),
+              dict(acquisition_id="b"*32),dict(started_utc=stamp(now()-timedelta(minutes=1))))
+        with zipfile.ZipFile(root/"provision") as z:
+            for name in z.namelist():
+                (folder/name).write_bytes(z.read(name))
+        output=root/"packed"
+        pack(folder,output)
+        try:
+            pack(folder,output)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("overwrote evidence")
+        with (folder/"display-initial.bin").open("r+b") as f:
+            f.write(b"\x01")
+        try:
+            pack(folder,root/"bad")
+        except ValueError as error:
+            check("nonblank" in str(error) and not (root/"bad").exists(),"unexpected failure")
+        else:
+            raise AssertionError("nonblank accepted")
+        print("PASS unfilled forms and raw packer. Refused duplicate or short cycles, overwrite and nonblank media.")
+
+
+if __name__=="__main__":
+    check(__debug__,"assertions required")
+    ap=argparse.ArgumentParser(description=__doc__)
+    sub=ap.add_subparsers(required=True,dest="operation")
+    d=sub.add_parser("draft")
+    d.add_argument("folder",type=Path)
+    d.add_argument("cycles",nargs="+")
+    p=sub.add_parser("pack")
+    p.add_argument("folder",type=Path)
+    p.add_argument("destination",type=Path)
+    sub.add_parser("test")
+    args=ap.parse_args()
+    if args.operation=="draft":
+        draft(args.folder,args.cycles)
+        print("Empty forms only. All gates open.")
+    elif args.operation=="pack":
+        print(pack(args.folder,args.destination),"provision. Full inspection and chronology still required.")
+    else:
+        sys.path.append(str(E/"tools"))
+        exercise()

@@ -1,0 +1,132 @@
+{
+  "status": "HOLD",
+  "order": "835ea0dba9e1f5492a1632689fced7099fd87a1a55992becd88219dc9834a7f3",
+  "fab": "b2bdd61c8b79e77604c823f2919817cc9d675d52c8597371109aae01f0e07aaf",
+  "headers": {
+    "pins": 42,
+    "latches": 9,
+    "min_land_gap_mm": 0.150499,
+    "min_expanded_land_gap_mm": 0.075499,
+    "expanded_below_150um": 37,
+    "nominal_PTH_guide_mm": 0.115499,
+    "nominal_NPTH_guide_mm": 0.050499,
+    "general_PTH_guide_mm": -0.055567,
+    "general_NPTH_guide_mm": -0.120567,
+    "general_PTH_negative": 36,
+    "general_NPTH_negative": 9,
+    "proposed_PTH_guide_mm": 0.095499,
+    "proposed_NPTH_guide_mm": 0.017999,
+    "nominal_diagonal_mm": 0.90509668,
+    "drawing_min_centered_mm": 0.06490332,
+    "proposed_diametral_mm": 0.01,
+    "proposed_ring_spare_mm": 0.001,
+    "CNC_spare_mm": 0.135,
+    "scored_spare_mm": -0.065,
+    "courtyard_spare_mm": -0.1975,
+    "physical_fit": null
+  },
+  "lots": {
+    "preferred_ledger": "9ef13dc5a019f38e5416ae1aae2ac76edebb160a8cce31e05178e8f94d362997",
+    "factory_MPN": 162,
+    "net_each": 9150,
+    "known_floor_each": 9194,
+    "known_moq_floor_each": 9311,
+    "two_setup_floor": 18622,
+    "pooled_floor": 18451,
+    "missing_pack": 162,
+    "missing_loss": 139,
+    "missing_moq": 137,
+    "missing_price": 60,
+    "missing_stock": 28,
+    "historical_short_net25": {
+      "F1101": 25,
+      "L121": 25,
+      "C127 C128": 50,
+      "R1404": 25,
+      "R115 R116": 50,
+      "U122": 25,
+      "U101 U1103": 50,
+      "R511 R521": 50,
+      "R1205": 14,
+      "R1121": 25,
+      "U1102": 25,
+      "J1201": 25,
+      "R131 R136": 50
+    },
+    "historical_short_net50": {
+      "F1101": 50,
+      "L121": 50,
+      "C127 C128": 100,
+      "R1404": 50,
+      "R115 R116": 100,
+      "U122": 50,
+      "U101 U1103": 100,
+      "R511 R521": 100,
+      "R1205": 39,
+      "R1121": 50,
+      "U1102": 50,
+      "J1201": 50,
+      "R131 R136": 100,
+      "F101": 16,
+      "R165": 22
+    },
+    "short25": 439,
+    "short50": 927,
+    "partial_50_USD": "4870.2686",
+    "live_receipts": 0,
+    "landed_USD": null,
+    "orders": null
+  },
+  "features": {
+    "vias": {
+      "check tent registration or cap": 35,
+      "filled and copper capped": 47
+    },
+    "paste": {
+      "Top": {
+        "regions": 464,
+        "area_mm2": 711.9875732735851,
+        "unmatched": 0
+      },
+      "Bottom": {
+        "regions": 606,
+        "area_mm2": 674.5596303329213,
+        "unmatched": 0
+      }
+    },
+    "mask_pairs": 9,
+    "tee": {
+      "layer": "1",
+      "overlap_mm": "0.025",
+      "first": "seg4383",
+      "second": "seg4385",
+      "net_first": "USB_DM",
+      "net_second": "USB_DM",
+      "gap_mm": "0.22",
+      "guide_mm": "0.25",
+      "first_X": "20.1",
+      "first_Y": "-3.05",
+      "second_X": "20.5",
+      "second_Y": "-3.05",
+      "gap_area_mm2": "0.0048805",
+      "actual_fraction": "0.88737"
+    },
+    "charge_300_10_above_150uA": 512,
+    "C6_and_C65_gap_length_width_mm": [
+      2.1,
+      3.5,
+      1.6
+    ],
+    "R121_gap_length_width_mm": [
+      0.85,
+      0.8,
+      0.95
+    ],
+    "empty_average_range_uA": [
+      491.0953747833492,
+      1980.8382112100867
+    ],
+    "empty_initial_max_mA": 5.834727368978295,
+    "empty_rms_max_mA": 2.45977478104026
+  }
+}
