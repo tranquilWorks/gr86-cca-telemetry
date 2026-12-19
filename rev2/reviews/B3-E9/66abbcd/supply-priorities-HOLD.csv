@@ -1,0 +1,48 @@
+refs,mpn,catalog_lead,issue,route_to_check,stock_date,dated_stock,net25,net50,known_loss_per_lot,source_lead,status
+C407,FMR0H104ZF,,missing ID | unknown stock,global,2026-12-17,,25,50,0,https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1,HOLD
+R155,RNCF0603TKY4K70,,missing ID | unknown stock,global,,,25,50,,https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1,HOLD
+L121,7443551600,C6089378,below 25 net | preorder | pending design decision,preorder,2026-12-18,0,25,50,,https://jlcpcb.com/partdetail/WurthElektronik-7443551600/C6089378,HOLD
+C127 C128,CGA6M1X7S1A336M200AC,C3833292,below 25 net | preorder,preorder,2026-12-17,0,50,100,0,https://jlcpcb.com/partdetail/C3833292,HOLD
+F1101,08851.25DR,C3163938,below 25 net | preorder,preorder,2026-12-17,0,25,50,0,https://jlcpcb.com/partdetail/C3163938,HOLD
+J1201,USB4105-GF-A,C3020560,below 25 net | 4 shell stakes,global,2026-12-17,0,25,50,0,https://jlcpcb.com/partdetail/C3020560,HOLD
+R1121,RT1206BRC07590KL,C870221,below 25 net | preorder,preorder,2026-12-17,0,25,50,0,https://jlcpcb.com/partdetail/C870221,HOLD
+R115 R116,HVCB0603FDD20M0,C2479394,below 25 net | preorder,preorder,2026-12-17,0,50,100,0,https://jlcpcb.com/partdetail/C2479394,HOLD
+R1205,RT0603BRD07267KL,C705753,below 25 net,global,2026-12-17,11,25,50,16,https://jlcpcb.com/partdetail/C705753,HOLD
+R131 R136,WSLP0603R0330FEA,C1517467,below 25 net | preorder,preorder,2026-12-17,0,50,100,0,https://jlcpcb.com/partdetail/C1517467,HOLD
+R1404,CPF0603B14R3E1,C1696796,below 25 net | preorder,preorder,2026-12-17,0,25,50,4,https://jlcpcb.com/partdetail/C1696796,HOLD
+R511 R521,RNCF0805TKY12K7,C4231814,below 25 net | preorder,preorder,2026-12-18,0,50,100,,https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0805TKY12K7/C4231814,HOLD
+U101 U1103,LTC4367HMS8#TRPBF,C688371,below 25 net | preorder,preorder,2026-12-17,0,50,100,0,https://jlcpcb.com/partdetail/C688371,HOLD
+U1102,THVD2410DR,C1849398,below 25 net | preorder,preorder,2026-12-17,0,25,50,0,https://jlcpcb.com/partdetail/C1849398,HOLD
+U122,LM4030AMF-4.096/NOPB,C701876,below 25 net,global,2026-12-17,0,25,50,0,https://jlcpcb.com/partdetail/C701876,HOLD
+F101,0885001.DR,C2879865,below 50 net | preorder,preorder,2026-12-17,34,25,50,0,https://jlcpcb.com/partdetail/C2879865,HOLD
+R165,CRM2512-FX-4R70ELF,C1694255,below 50 net,global,2026-12-17,28,25,50,0,https://jlcpcb.com/partdetail/C1694255,HOLD
+F1,0430451202,C476815,0-10 spares over 50 net,library,2026-12-17,58,25,50,0,https://jlcpcb.com/partdetail/C476815,HOLD
+R151,WSL1206R1500FEA,C2076038,0-10 spares over 50 net,library,2026-12-18,56,25,50,,https://jlcpcb.com/partdetail/VishayIntertech-WSL1206R1500FEA/C2076038,HOLD
+D101,SDT15150VP5-13D,C7310058,unknown stock | preorder | PowerDI5 process,preorder,,,25,50,,https://jlcpcb.com/partdetail/C7310058,HOLD
+R503,RT0603BRD0736K5L,C861352,preorder,preorder,2026-12-17,123,25,50,16,https://jlcpcb.com/partdetail/C861352,HOLD
+C102,C1608C0G2A682J080AC,C2183110,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C2183110,HOLD
+C103 C129 C1406 C156,C3225X7R2A225K230AB,C2167827,unknown stock,refresh-library,,,100,200,,https://jlcpcb.com/partdetail/C2167827,HOLD
+C125,C0603C153G4GACTU,C26232255,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C26232255,HOLD
+C131 C136 C507,16SVT100M,C3275681,unknown stock,refresh-library,,,75,150,,https://jlcpcb.com/partdetail/C3275681,HOLD
+C1404 C1405,TCJB476M010R0070,C308912,unknown stock,refresh-library,,,50,100,,https://jlcpcb.com/partdetail/C308912,HOLD
+C168,CL10B225KP8NNNC,C100082,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C100082,HOLD
+J701 J702 J703 J704,0430450402,C587568,Molex leading zero,refresh-library,2026-12-16,725,100,200,,https://jlcpcb.com/partdetail/C587568,HOLD
+Q153,DMN2056U-7,C332302,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C332302,HOLD
+R102,TNPW12062M00BEEA,C1854583,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C1854583,HOLD
+R103,RT0603BRD07105KL,C861072,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C861072,HOLD
+R114,KTR03EZPF6203,C2091340,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C2091340,HOLD
+R121,RT0603BRD0723K7L,C861245,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C861245,HOLD
+R122,TNPW080522K0BEEA,C4238160,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C4238160,HOLD
+R123,TNPW0603261KBEEA,C4253339,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C4253339,HOLD
+R124,RT0603BRD078K45L,C861590,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C861590,HOLD
+R129,RT0603BRD075K11L,C705788,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C705788,HOLD
+R134,RT0603BRD0711KL,C728581,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C728581,HOLD
+R137,RT0603BRD07390RL,C861365,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C861365,HOLD
+R1403 R168 R512 R514 R522 R524,RNCF0603TKW1K00,C2601959,unknown stock,global,,,150,300,,https://jlcpcb.com/partdetail/C2601959,HOLD
+R156,RNCF0603TKY2K00,C346578,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C346578,HOLD
+R161,RT0603BRD07931RL,C861600,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C861600,HOLD
+R164,CRCW06036K80FKEA,C844805,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C844805,HOLD
+R505,RT0805BRD07115KL,C865147,unknown stock,refresh-library,,,25,50,,https://jlcpcb.com/partdetail/C865147,HOLD
+R513 R523,RNCF0805TKW10K0,C4161841,unknown stock,global,,,50,100,,https://jlcpcb.com/partdetail/C4161841,HOLD
+U154,MAX811MEUS+T,C2066968,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C2066968,HOLD
+U403,TPS70933DBVR,C89347,unknown stock,global,,,25,50,,https://jlcpcb.com/partdetail/C89347,HOLD
