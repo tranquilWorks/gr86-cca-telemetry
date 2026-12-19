@@ -1,0 +1,80 @@
+{
+  "accepted_dc_states": 168,
+  "adverse_dc_rows": 834,
+  "dc_rows": 1728,
+  "native": {
+    "cad/GR86_Rev1.kicad_pcb": "0f0339070f4ae413da4a1ca343d733152ae916fbf2e08dd60e985fbd61132e26",
+    "checks/all-erc.json": "5590743eecaf4a3b6df3f78f851b02e9d30414972de0c52fdd057389bd6b36d9",
+    "checks/drc.txt": "db048385746090493574c81c51bfc1d8fb8bf55fcfcf0a4e55193703329a13cc",
+    "checks/drc10.txt": "89ed0a2e1081bd8f8ff5c91a4d12673bc299929e6f2e9aea01fdcaf7cd2441c9",
+    "checks/native.xml": "a457584085ce01f947a9ae80f5d48097fea5b3a3a26548251abc1edaac91d895",
+    "checks/pins.json": "1f7cffb07304c8b46f3903f6af9b4d61c8cd32d3cdb1a43c6f18593cf1715221",
+    "checks/power/derating.csv": "8fb9b0f681f3162c7c3bda70a54f5611ba37fd5583b485abe6480d2d050bdb81",
+    "checks/power/load.csv": "886bb30934407a644ad7a55ddba2866fc50a90139584d3c4621a922ed2b22f4c",
+    "parts.json": "e71b62230615996987389c0cc4ba883e98ebd3cc1615393a978c78f8f89a6e07"
+  },
+  "part": {
+    "Assembly": "FACTORY_SMT",
+    "Datasheet": "https://www.we-online.com/components/products/datasheet/7443551151.pdf",
+    "Description": "WE-HCI 1365 shielded. 15.4 uH, DCR max 16.28 milliohm at 20 C. 8 A typical at 30 percent droop. Measure ripple and temperature.",
+    "Drawing": "15.4uH",
+    "Footprint": "RevB:E912_WE_HCI1365",
+    "Height": "6.5mm maximum",
+    "LCSC": "",
+    "MPN": "7443551151",
+    "Manufacturer": "W\u00fcrth Elektronik",
+    "ProcurementRoute": "JLC_GLOBAL",
+    "ProcurementURL": "https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1",
+    "Qualification": "E9.14 winding trial HOLD. Verify exact suffix, allocation, assembly and first article.",
+    "Reference": "L121",
+    "SupplierMPN": "7443551151",
+    "Value": "15.4u /20%",
+    "dnp": false,
+    "id": "7a6c2727-b0c3-53f7-9e8e-6c908019ee57"
+  },
+  "status": "SCRATCH HOLD, no film or production release",
+  "variants": {
+    "contingency": {
+      "allocation": null,
+      "bom_sha256": "dc270dd08fa81286ef8d1593e275f41b29c54861c399cc5334436bea3be4bf16",
+      "check_first": "global",
+      "cost_sha256": "434d3432504ce213da47c358b9b84c7bf748521dd33233aa698888d1a7a7dcef",
+      "line": {
+        "Comment": "15.4u /20%",
+        "Designator": "L121",
+        "Footprint": "RevB:E912_WE_HCI1365",
+        "LCSC Part #": "",
+        "MPN": "7443551151",
+        "Manufacturer": "W\u00fcrth Elektronik"
+      },
+      "net": [
+        25,
+        25,
+        50
+      ],
+      "quote": null,
+      "schedule_sha256": "cbb1789fb6728aeb965e4bcbbef0bacf729477fe3050a553e817696a5515c4e9"
+    },
+    "preferred": {
+      "allocation": null,
+      "bom_sha256": "989b19a21c3a798db9bf1725a957d60ddfe142a6359046ddc8cf0822823110f9",
+      "check_first": "global",
+      "cost_sha256": "93d6e1c5767bfc2a32f107b48bea6e3e276f3f4d4ec1049f63edeab1270ebb2b",
+      "line": {
+        "Comment": "15.4u /20%",
+        "Designator": "L121",
+        "Footprint": "RevB:E912_WE_HCI1365",
+        "LCSC Part #": "",
+        "MPN": "7443551151",
+        "Manufacturer": "W\u00fcrth Elektronik"
+      },
+      "net": [
+        25,
+        25,
+        50
+      ],
+      "quote": null,
+      "schedule_sha256": "0b0578f0b7d716dc41349676b0600575ba0b9b7608277f0e48b8bf9ef91f819e"
+    }
+  }
+}

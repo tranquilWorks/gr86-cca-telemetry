@@ -1,0 +1,5 @@
+reference,pad,net,x_mm,y_mm,tip_radius_mm,registration_mm,stroke_mm,tilt_deg,shaft_radius_mm,nearest,court_distance_mm,tip_after_fillet_mm,shaft_mm,reserve_mask_mm,paste_space_mm,old_100um_tip_pass
+R1401,1,SENSOR_REG,37.525,69.8,0.03,0.02,0.5,2,0.2,R1404,1.525,0.25754,0.23754,0.08254,0.08254,False
+R1401,2,EXC_DIV_TOP,40.375,69.8,0.03,0.02,0.5,2,0.2,R1402,0.68,0.25754,0.23754,0.08254,0.08254,False
+R1403,1,EXC_FB,44.238,71.52,0.03,0.02,0.5,2,0.2,C1407,0.567,0.37054,0.17954,0.04454,0.02054,False
+R1403,2,EXC_DIV_BOT,41.162,71.52,0.03,0.02,0.5,2,0.2,R1404,0.737,0.37054,0.34954,0.04454,0.02054,False

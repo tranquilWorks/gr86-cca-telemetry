@@ -1,17 +1,9 @@
-# GR86 Rev 2 • B3-E9.13
+# GR86 Rev 2 • E9.14 pre-order review
 
-**Engineering HOLD. No purchasing, fabrication or vehicle use.** The [current candidate](../qualification/E913/README.md) on `design/asc-r2d-e913-finalize` resolves the two placement findings and incorporates five dated JLCPCB identities. [U121 current limiting](../qualification/E913/checks/power/README.md) remains an engineering blocker at a credible permitted write corner. No change to rated load, operating limits or firmware was assumed.
+**HOLD.** The current [decision and open gates](B3-E9/66abbcd/RESULTS.md) cover the E9.13 physical build, tree `c86669ae021b219a9b6e173f3a81fd9aea3e728e`, on `design/asc-r2d-e914-order-review`. The fitted 6 µH winding shows repeated limiting during writes. The 18 µH trial has the best steady result but crosses the minimum threshold on a guarded load step. No winding or rating was changed.
 
-[Decisions and evidence](B3-E9/918be7e/RESULTS.md) · [Assignment](B3-E9/918be7e/PERSISTENT.md) · [Commands and timings](B3-E9/918be7e/jobs.csv) · [Offline check](B3-E9/918be7e/verify_focus.py)
+[Preferred 25-board review ZIP](../qualification/E914/preferred-25-HOLD.zip) · [Package contents](../qualification/E914/package/README.md) · [Regulator evidence](../qualification/E914/power/README.md) · [Sourcing](../qualification/E914/sourcing/README.md) · [Operator entry](../qualification/E914/operator/TRAVELER.md) · [Verification](../qualification/E914/VERIFICATION.md)
 
-1. Inspect the [J701 and D501 return path](../qualification/E913/checks/placement/D501-HOLD.png) and [C532 clearance](../qualification/E913/checks/placement/C532-HOLD.png) on both faces. The [controlled plots](../qualification/E913/checks/plots-HOLD.zip) are for engineering inspection only.
-2. Review [current-limit counts separately from voltage](../qualification/E913/checks/power/operating-mode.csv). The [time-step challenge](../qualification/E913/checks/power/edge-resolution.csv) shows repeated clipping at nominal on-time with the specified minimum threshold. Keep the 0–60 °C prototype operation and storage restriction and accepted crank interruption with automatic recovery and a timestamp gap.
-3. Use the [E9.13 sourcing review](../qualification/E913/sourcing/README.md) with matching files. Prefer 366 factory placements and U401 by owner. Only a documented C407 exception permits 365 plus U401 and C407. Live confirmations, R155 and C407 intake, assembly, stack, cost, physical qualification and [issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52) remain open.
+Use the new E9.13 schematic and visual exports in the preferred folder. E9.14 identifies the review and inspection set. The preferred factory split leaves PA1616D only to the owner. Keep both batches, purchasing, fabrication and vehicle use on hold. The prior qualification, supplier evidence and physical restrictions remain in force within their original scope.
 
-The E9.13 product tree is `c86669ae021b219a9b6e173f3a81fd9aea3e728e`. The [manifest](../qualification/E913/SHA256SUMS) includes the reviewed CAD and evidence. This focused pass defers the integrated/challenge pair, broad grids and full container build to the next qualification decision.
-
-## Sealed E9.12 reference
-
-[Previous index at 918be7e](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/918be7e1f5ac8ee170505450d1de78477e2ad38a/rev2/reviews/CURRENT.md) · [E9.12 product](../qualification/E912/README.md) · [17 December offers](B3-E9/3e4f6ba/jlc/offers/README.md) · [Receipts](B3-E9/3e4f6ba/E912/CLOSURE.md) · [Readback](B3-E9/3e4f6ba/E912/READBACK.md) · [Prior ITP](../qualification/E912/bench/first-article/ITP.md) · [Prior ATP](../qualification/E912/bench/first-article/ATP.md)
-
-The previous drawings and two 27-job runs apply to E9.12 only. Use [E9.13 native CAD](../qualification/E913/cad/GR86_Rev1.kicad_pro) and the [change ledger](B3-E9/918be7e/changes.csv) for this review.
+[Assignment](B3-E9/66abbcd/PERSISTENT.md) · [Independent review](B3-E9/66abbcd/INDEPENDENT.md) · [Previous index](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/66abbcd00f33f77388e4cd3d2705429298e5a52f/rev2/reviews/CURRENT.md) · [E9.13 decisions](B3-E9/918be7e/RESULTS.md) · [Earlier E9.12 records](B3-E9/3e4f6ba/E912/CLOSURE.md) · [17 Dec inputs](B3-E9/3e4f6ba/jlc/offers/README.md) · [Issue 52](https://github.com/tranquilWorks/gr86-cca-telemetry/issues/52)

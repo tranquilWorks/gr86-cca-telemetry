@@ -1,0 +1,122 @@
+{
+  "preferred": {
+    "factory_lines": 162,
+    "known_loss_lines": 23,
+    "missing_prices": 60,
+    "short25": [
+      "C127 C128",
+      "F1101",
+      "J1201",
+      "L121",
+      "R1121",
+      "R115 R116",
+      "R1205",
+      "R131 R136",
+      "R1404",
+      "R511 R521",
+      "U101 U1103",
+      "U1102",
+      "U122"
+    ],
+    "preorder": [
+      "C127 C128",
+      "D101",
+      "F101",
+      "F1101",
+      "L121",
+      "R1121",
+      "R115 R116",
+      "R131 R136",
+      "R1404",
+      "R503",
+      "R511 R521",
+      "U101 U1103",
+      "U1102"
+    ],
+    "short_only": [
+      "J1201",
+      "R1205",
+      "U122"
+    ],
+    "preorder_only": [
+      "D101",
+      "F101",
+      "R503"
+    ],
+    "partial_historical_USD": "4870.2686",
+    "min_after_known_losses": 18388,
+    "min_before_pack_pool": 18451,
+    "min_before_pack_AplusB": 18622,
+    "exact_buy_qty": null,
+    "landed_per_start_USD": null,
+    "landed_per_good_USD": null,
+    "live_receipts": 0
+  },
+  "contingency": {
+    "factory_lines": 161,
+    "known_loss_lines": 22,
+    "missing_prices": 60,
+    "short25": [
+      "C127 C128",
+      "F1101",
+      "J1201",
+      "L121",
+      "R1121",
+      "R115 R116",
+      "R1205",
+      "R131 R136",
+      "R1404",
+      "R511 R521",
+      "U101 U1103",
+      "U1102",
+      "U122"
+    ],
+    "preorder": [
+      "C127 C128",
+      "D101",
+      "F101",
+      "F1101",
+      "L121",
+      "R1121",
+      "R115 R116",
+      "R131 R136",
+      "R1404",
+      "R503",
+      "R511 R521",
+      "U101 U1103",
+      "U1102"
+    ],
+    "short_only": [
+      "J1201",
+      "R1205",
+      "U122"
+    ],
+    "preorder_only": [
+      "D101",
+      "F101",
+      "R503"
+    ],
+    "partial_historical_USD": "4639.8986",
+    "min_after_known_losses": 18338,
+    "min_before_pack_pool": 18401,
+    "min_before_pack_AplusB": 18572,
+    "exact_buy_qty": null,
+    "landed_per_start_USD": null,
+    "landed_per_good_USD": null,
+    "live_receipts": 0
+  },
+  "historical_schedule_vs_E913": {
+    "no site change": 100,
+    "removed": 26,
+    "new to schedule": 34,
+    "recount": 29,
+    "comparison only": 2
+  },
+  "observations": {
+    "distributor lead only. No JLC intake": 2,
+    "no verified direct page or alternate match": 29,
+    "listed identity only": 13,
+    "short identifier only": 1,
+    "index only, detail unreadable": 2
+  }
+}

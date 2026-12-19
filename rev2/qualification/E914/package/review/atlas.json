@@ -1,0 +1,55 @@
+{
+  "board": "4ccea7685a29d970b7bd8790f4d8f46f35624d0ebdffa6034cc4f5894863bb6d",
+  "counts": {
+    "Bottom": 212,
+    "Top": 155
+  },
+  "models": {
+    "envelope": 140,
+    "local": 2,
+    "visual": 225
+  },
+  "pages": [
+    "Top assembly",
+    "Bottom assembly",
+    "Top component map",
+    "Bottom component map",
+    "J701   /   oil harness entry",
+    "D501   /   rear clamp and joint access",
+    "C127 and C128   /   5 V ceramic pair",
+    "U121   /   switcher and ripple injection",
+    "D101   /   main reverse protection",
+    "C407   /   soldering side",
+    "C407   /   insertion side",
+    "U154   /   3.3 V startup interlock",
+    "J1201   /   USB shell and signals",
+    "C504 to C506   /   ceramic bank",
+    "U1401   /   sensor excitation",
+    "C1401   /   source capacitance",
+    "R511 and R521   /   input conditioning",
+    "U401   /   owner installation",
+    "Copper layers 1 and 2",
+    "Copper layers 3 and 4",
+    "Copper layers 5 and 6",
+    "Solder mask",
+    "Stencil apertures",
+    "Component legends"
+  ],
+  "plots": "0e7020f6b7c2ce9825afd01bd5358b503c1cec13347bc48c0e70878dc3ae64c9",
+  "preview_png": {
+    "B.Cu": "c7829ee8ab3d2ede6793d5b6a270f1797b162e7cb024ef9f54604a375bec65c9",
+    "B.Mask": "48982efde8c33bbc372ed0fb5e3a5ef80a3fcf427b20d9a1a8f2ea965f946e21",
+    "B.Paste": "698d3c7af0d2bf690852c8d8fbbbdbb332dbbc98451fe2a30f382b03d944e0e3",
+    "B.Silkscreen": "3445928fbc381f74f1fd3ba74407d3133e101f2960b75450dadcb0c6bd0c7974",
+    "F.Cu": "389657adc75d739f76e68a20a9b8dfb6c5f6dbeccba4f05614ffc7c36d48c640",
+    "F.Mask": "89ecadf20b23fdf471b931c30474dbd98f343e4cfa4f939bd073d7acfd99767b",
+    "F.Paste": "c5ec6723465aca9e37e5926cd2f3ea91040e960a474d883269808a16f5c633b4",
+    "F.Silkscreen": "113827be107f4c19de4220bada4a269281ceffbe26eafded4b039a6ab9413d12",
+    "In1.Cu": "141b8affcee71758916a57c78abfa51beb06a0d58b11fa23dd550ff0d6bc006e",
+    "In2.Cu": "98f9762d53c949330e18502676c1c752dc53af0cb7b0bb75039230cc36ac0cfe",
+    "In3.Cu": "4463ae631c8654ca379b4c5a6f4fdfd885d0732893f7911167d4b4f07fcc335d",
+    "In4.Cu": "1dc4d0f50f7bcdfc68569256f1df8a75db26f80033c14a1897bc0cd2eab28c1d",
+    "bottom": "1cee384937b7eb728ca26b0e117f1c6789d5189a7abbf988e6acfa0f731748b9",
+    "top": "64c2f30e5f880f1df0bc8ec728b9b164929291329a4cc5c589efe3e6110620f1"
+  }
+}

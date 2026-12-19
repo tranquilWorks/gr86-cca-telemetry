@@ -1,0 +1,112 @@
+{
+  "factory": 366,
+  "files": {
+    "README.md": {
+      "bytes": 4122,
+      "sha256": "d7a7fce1eb535062cdc8649185bf4b10b8e08355c3f8052ff2208f87c07b2db8"
+    },
+    "RFQ.md": {
+      "bytes": 8666,
+      "sha256": "c69425191730075336964d38aecaa1662eead0d46e04a172304d9147d690e194"
+    },
+    "SIGNOFF.md": {
+      "bytes": 2596,
+      "sha256": "1912226c10d2c2c4c98ad3c271af24d8dc6e0737ffc1b2086a47efd567e7ba1d"
+    },
+    "fabrication/E913-Gerber-NC-HOLD.zip": {
+      "bytes": 1710673,
+      "sha256": "b2bdd61c8b79e77604c823f2919817cc9d675d52c8597371109aae01f0e07aaf"
+    },
+    "factory/BOM-HOLD.csv": {
+      "bytes": 17698,
+      "sha256": "769be67eb0bdaf373c676b1eccd3dc12405724e09023942c910a6c04d1c95bf8"
+    },
+    "factory/CPL-HOLD.csv": {
+      "bytes": 16743,
+      "sha256": "342e904dc0dff432e83f1687420030ab27ab1f3c999614cfff004fd7d5e827f8"
+    },
+    "factory/contact-landmarks-HOLD.csv": {
+      "bytes": 27452,
+      "sha256": "2a671a93f7a34083342721799ace47612bb986f3be976bd493cc08558d5f1086"
+    },
+    "factory/manual-joints-HOLD.csv": {
+      "bytes": 4216,
+      "sha256": "abe4b88ff46b20a07013fa2e46689297bd0b96b716e75735b9a4e84a9ad589ad"
+    },
+    "factory/owner-HOLD.csv": {
+      "bytes": 106,
+      "sha256": "63e918a7caa4e5fecd52e1e20a418d8ea270ad23a552f383484cd583e84f26a9"
+    },
+    "machine/BOM-SMT-HOLD.csv": {
+      "bytes": 16674,
+      "sha256": "3d038feb73057b66b89d0857f405ae30b42d1476c1300060ffc17cabb89f83a2"
+    },
+    "machine/CPL-SMT-HOLD.csv": {
+      "bytes": 16303,
+      "sha256": "564837d8f7982d43e6027b582567f897bddd676dff664cdc723e8bf88a34924f"
+    },
+    "review/Bottom-CPL-HOLD.svg": {
+      "bytes": 755055,
+      "sha256": "d4b9d16a6ef42152ed5dbd9aad2e0dc10bc19df729719c557331c450441af2d8"
+    },
+    "review/E913-HOLD-schematics.pdf": {
+      "bytes": 3545380,
+      "sha256": "733be90b92ffdfab0bae4a099785cf1945784f4133167548a627abbe14186434"
+    },
+    "review/E913-HOLD-visual-review.pdf": {
+      "bytes": 6705883,
+      "sha256": "6a40c6cffeb9386128694b7e02470b18120d0bcb21e2dd6642693700385be85d"
+    },
+    "review/Top-CPL-HOLD.svg": {
+      "bytes": 528655,
+      "sha256": "4ede69f3497fd374b025d166b4f35131b8a4c2555a785680737774f7aaed63d1"
+    },
+    "review/atlas.json": {
+      "bytes": 2297,
+      "sha256": "98c5ce382baa9302450a5865f05982b29a2273ff3ac62d0afc4c42c3d205c1d3"
+    },
+    "review/drawings.json": {
+      "bytes": 1006,
+      "sha256": "687a8263f1129b7a75172dc695041508c751e1bf0492016f9442b9ae3b316fec"
+    },
+    "review/film-hashes.csv": {
+      "bytes": 1410,
+      "sha256": "e9d8b68a7d7cdbb512295ed46a9ed75044a62acc049857930150a4aed0c93f09"
+    },
+    "review/fine-pitch.csv": {
+      "bytes": 547,
+      "sha256": "4c2247cc7c5be0883fe2fe0bd0722db9aabd91c436ae87d6615136a8ed7c7dfe"
+    },
+    "review/fixture.csv": {
+      "bytes": 601,
+      "sha256": "bb30b8b6fdebd2fe77e245e9e018d9732a27ebfbe432b670d4200e5a37ab2b9f"
+    },
+    "review/headers.csv": {
+      "bytes": 795,
+      "sha256": "d98c2a57ccc35ffa6d624b5668072c83901c60de795d18fc6304a96a47c369a9"
+    },
+    "review/parallel.csv": {
+      "bytes": 480,
+      "sha256": "38824b270375687033c42d700d5b76b5138f57d4caff9e24282a671f145a322c"
+    },
+    "review/probes.csv": {
+      "bytes": 3076,
+      "sha256": "a56cfe6e3940df8fe432347b8e1ea7b54c0275a1c857d659dbfe17c007472941"
+    },
+    "review/via-openings.csv": {
+      "bytes": 6293,
+      "sha256": "87fbe57dc05dce8c3175dad5184734325a28018d4242d25a8d63969e19f0f610"
+    }
+  },
+  "original_plot_zip_sha256": "0e7020f6b7c2ce9825afd01bd5358b503c1cec13347bc48c0e70878dc3ae64c9",
+  "owner": [
+    "U401"
+  ],
+  "pcb_sha256": "4ccea7685a29d970b7bd8790f4d8f46f35624d0ebdffa6034cc4f5894863bb6d",
+  "physical": "B3-E9.13",
+  "review": "E9.14",
+  "source_revision": "66abbcd00f33f77388e4cd3d2705429298e5a52f",
+  "source_tree": "c86669ae021b219a9b6e173f3a81fd9aea3e728e",
+  "starts": 25,
+  "status": "HOLD"
+}

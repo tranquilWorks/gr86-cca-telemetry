@@ -1,0 +1,34 @@
+# JLCPCB • 25 + 25 • HOLD
+
+Use the [preferred lot ledger](preferred-lots-HOLD.csv), [priority checks](public-check-HOLD.csv), [summary](rollup-HOLD.json) and [single unsent RFQ](../package/RFQ.md). No authenticated procurement session, supplier return, order, reservation or approved substitution. A missing field is unknown. Public observations on 19 December 2026 may be cached. Refresh every line before a decision.
+
+### Resolve in this order
+
+1. Confirm the [U121 decision](../power/README.md) before buying L121. The held BOM retains 7443551600 C6089378. Confirm **R155 RNCF0603TKY4K70** (4.70 kΩ 0.01%, 5 ppm/K) with R156 RNCF0603TKY2K00. Use [738-RNCF0603TKY4K70CT-ND](https://www.digikey.at/en/products/detail/stackpole-electronics-inc/RNCF0603TKY4K70/16500330) only through [JLCPCB Global](https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1). Require their warehouse code, tape handling, actual location, assembly and timing. Reject another TKY value, TKW grade or the older divider. For **C407 FMR0H104ZF**, [Element14 UK](https://uk.farnell.com/kemet/fmr0h104zf/cap-0-1f-5-5v-super-cap-radial/dp/2708920) through Global showed 1,000, MOQ 5 and 10–15 working days in the [17 Dec record](../../../reviews/B3-E9/3e4f6ba/jlc/offers/global.csv). Reconfirm shipment, straight leads, process, charge and rear fit. Neither line has a confirmed incoming ID. Do not put either on a substitute reel.
+2. Recheck **J1201, U122 and R1205** first among the 13 dated below-25 groups. Those three are outside the 13 preorder groups. D101, F101 and R503 are preorder leads outside the below-25 list. F101 had 34 and R165 28 against 50 net. R151 had 56 and F1 58, only 6 and 8 buffer. Preserve both TDK [CGA6M1X7S1A336M200AC](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M1X7S1A336M200AC) at C3833292, 50 per lot, 100 annually before losses versus prior minimum 17. A dry listing cannot justify an electrical substitution.
+3. Reconciled all 47 indexed rows to 162 preferred MPNs. Public lookup returned 13 exact catalog identities, one abbreviated Molex number, two index-only records, 29 without a verified page and the two distributor leads. [Molex](https://www.molex.com/en-us/products/part-detail/0430450402) also displays 430450402. Preserve the leading zero in procurement. Against the [historical schedule](../../E913/sourcing/reconciliation.csv) 100 lines have unchanged sites, 29 changed counts, 34 joined, 26 left and two are comparison only. This includes owner scope. No E9.13 population change. The ledger supplies an exact alternate search for every line. Where no verified seller key exists it uses manufacturer MPN as the query. No public result establishes intake, exclusivity or placement.
+4. Use available exact library stock, then confirmed Global or a preorder with documented receipt and assembly slot. [Global terms](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), [matching policy](https://jlcpcb.com/help/article/component-matching-guidelines-for-pcba-orders) and [preorder rules](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions) require checking actual available inventory before matching. Do not combine conflicting supply channels for one line. Confirm date codes, storage deductions, expiry, package increment, signed line allocation through month six, attrition, storage and excess ownership. A distributor link is for JLCPCB intake only. No consignment.
+5. Apply the [BOM](https://jlcpcb.com/help/article/bill-of-materials-for-pcb-assembly), [CPL](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly) and [matching guidance](https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation). Keep unique uppercase designators, ≤200 per group, explicit value, footprint and exact MPN. Match designators to centers in mm, Top/Bottom, positive CCW. A CAD datum can differ from nozzle center. Reconcile orientation with pin-one landmarks, especially connectors, including native negative angles. Obtain signed manual mapping and both overlay proofs. Do not silently drop ten parts or the four USB shell joints.
+
+### Quantity and cost controls
+
+Apply `max(assembly minimum, net + loss)` to each setup. Round each independent lot up to the next pack multiple after enforcing its MOQ. Pool material by adding the two setup demands first, then applying pooled MOQ and pack. Check life, wastage and reservations before counting the second lot. Piece counts below combine different MPNs for audit only.
+
+| Preferred | Independent lots | Pool |
+|---|---:|---:|
+| Factory net | 9,150 + 9,150 | 18,300 |
+| Including known losses and assembly floors | 9,194 + 9,194 | 18,388 |
+| With historical minimums, before unknown packs | 9,311 + 9,311 | 18,451 |
+| Signed buy, landed USD per start and per good | Unknown | Unknown |
+
+Only 23 preferred lines have loss data. The 171-piece difference is driven by R1404 (81) and R1121 (90). No dollar saving is established. Historical USD partial $1,646.36 from 15 lines on Dec 17 plus $3,223.9086 from 87 Dec 9 lines equals $4,870.2686 per 50 or **$97.41 per start**. It lacks 60 factory MPNs, GPS and 13 service scopes. At the illustrative 48 sales × ($150 × 70% − $5) the all-in limit would be $4,800, already $70.27 below that partial. No evidence supports the target yet.
+
+[Contingency](contingency-lots-HOLD.csv) is isolated. Only documented factory supply, fit or shipping failure plus owner approval permits moving C407 to the owner. Its factory partial drops to $4,639.8986 before owner C407, procurement, handling, solder time and inspection. $230.37 at the old factory price for 50 is exposure moved, not savings. Preserve both electrical and transport gates. No other exception.
+
+Use [A](../../E913/sourcing/preferred/A-request-HOLD.csv), [B](../../E913/sourcing/preferred/B-request-HOLD.csv) and [pool](../../E913/sourcing/preferred/pool-request-HOLD.csv) with the [independent calendar and originals](../../E912/sourcing/README.md#checking-a-return-offline). Run from E914 after an authorized return.
+
+~~~bash
+python3 -B tools/landed.py "$RETURNS" "$CONTROL" "$DATE_A" "$GOOD_A" "$GOOD_B"
+~~~
+
+Use actual or explicitly labeled forecast good counts, 1–25 each. The [service scope list](../tools/landed.py) names the required line items. Include Lot A and Lot B in all pooled service records. Document each zero or exclusion and obtain independent human confirmation of coverage and pricing. Keywords cannot prove inclusion. The calculation totals signed unit cost times purchase quantity plus fees for all material, owner and service rows. It divides by starts and separately by good units for A, B, combined and pooled. Use `--contingency` only with separately approved exception evidence. All tests used disposable synthetic records. No real allocation ID, quote ID or price has been generated.

@@ -1,0 +1,261 @@
+{
+  "status": "HOLD",
+  "studies": {
+    "base": {
+      "runs": 75,
+      "windows": 462,
+      "veto_ns": 0.0,
+      "max_advance_ns": 511.969789322763
+    },
+    "frontier-": {
+      "runs": 28,
+      "windows": 168,
+      "veto_ns": 0.0,
+      "max_advance_ns": 526.969789322782
+    },
+    "step-": {
+      "runs": 8,
+      "windows": 48,
+      "veto_ns": 0.0,
+      "max_advance_ns": 0.0
+    }
+  },
+  "ideal_uH_A": 7.632500693174999,
+  "ideal_min_uH_at_930mA": 11.925782333085937,
+  "local_path_budget_V": 1.28,
+  "windings": {
+    "7443551600": {
+      "ideal_margin_mA_at_930mA": {
+        "1": -475.05216,
+        "0.9": -563.39128,
+        "0.85": -615.35548,
+        "0.8": -673.81519
+      },
+      "recovery_screen_misses": [
+        "dynamic-long",
+        "high-long",
+        "high-long-hot",
+        "guarded-write",
+        "limit-budget",
+        "limit-external",
+        "bias-write",
+        "bias-limit",
+        "late-limit",
+        "early-limit",
+        "small-bank",
+        "reserved",
+        "edge",
+        "low-pair",
+        "high-pair",
+        "extra-15",
+        "extra-20",
+        "edge-15",
+        "edge-20"
+      ],
+      "numerical_guard_excluding_crank_only": {
+        "write_margin_mA": [
+          -365.159124,
+          "late-limit"
+        ],
+        "step_margin_mA": [
+          -362.513772,
+          "late-limit"
+        ],
+        "fb_margin_mV": [
+          7.3953,
+          "dip"
+        ],
+        "rail_margin_mV": [
+          35.58273,
+          "dip"
+        ],
+        "off_slack_ns": [
+          388.645953,
+          "dip"
+        ],
+        "min_period_ns": [
+          1088.75,
+          "early-limit"
+        ],
+        "delay_to_Isat_A": [
+          11.62963,
+          "late-limit"
+        ],
+        "rms_margin_A": [
+          10.973501,
+          "limit-typ"
+        ],
+        "I10_margin_A": [
+          4.195335,
+          "long-typ"
+        ],
+        "tj_room_path_margin_C": [
+          2.614388,
+          "extra-20"
+        ],
+        "tj_adverse_margin_C": [
+          -35.621956,
+          "extra-20"
+        ],
+        "max_Hz": [
+          915733.731652,
+          "early-limit"
+        ],
+        "copper_loss_mW": [
+          10.622289,
+          "high-long-hot"
+        ],
+        "veto_ns": [
+          0.0,
+          "control"
+        ],
+        "cuts": [
+          916.0,
+          "early-limit"
+        ]
+      }
+    },
+    "7443551151": {
+      "ideal_margin_mA_at_930mA": {
+        "1": 10.23942,
+        "0.9": -24.17842,
+        "0.85": -44.42421,
+        "0.8": -67.20073
+      },
+      "recovery_screen_misses": [],
+      "numerical_guard_excluding_crank_only": {
+        "write_margin_mA": [
+          -50.896067,
+          "edge-20"
+        ],
+        "step_margin_mA": [
+          -54.369566,
+          "low-pair-refine-0.3125"
+        ],
+        "fb_margin_mV": [
+          6.368257,
+          "dip"
+        ],
+        "rail_margin_mV": [
+          26.512946,
+          "dip"
+        ],
+        "off_slack_ns": [
+          386.240193,
+          "dip"
+        ],
+        "min_period_ns": [
+          1367.5,
+          "large-bank"
+        ],
+        "delay_to_Isat_A": [
+          6.074675,
+          "short-command"
+        ],
+        "rms_margin_A": [
+          8.047261,
+          "edge-20"
+        ],
+        "I10_margin_A": [
+          2.140943,
+          "high-pair"
+        ],
+        "tj_room_path_margin_C": [
+          12.504154,
+          "extra-20"
+        ],
+        "tj_adverse_margin_C": [
+          -19.670719,
+          "extra-20"
+        ],
+        "max_Hz": [
+          728963.142552,
+          "large-bank"
+        ],
+        "copper_loss_mW": [
+          16.430897,
+          "large-bank"
+        ],
+        "veto_ns": [
+          0.0,
+          "control"
+        ],
+        "cuts": [
+          0.0,
+          "control"
+        ]
+      }
+    },
+    "7443551181": {
+      "ideal_margin_mA_at_930mA": {
+        "1": 54.98261,
+        "0.9": 25.53624,
+        "0.85": 8.21484,
+        "0.8": -11.27173
+      },
+      "recovery_screen_misses": [],
+      "numerical_guard_excluding_crank_only": {
+        "write_margin_mA": [
+          3.054893,
+          "edge-20"
+        ],
+        "step_margin_mA": [
+          -17.003044,
+          "low-pair"
+        ],
+        "fb_margin_mV": [
+          6.216541,
+          "dip"
+        ],
+        "rail_margin_mV": [
+          23.638353,
+          "dip"
+        ],
+        "off_slack_ns": [
+          382.481156,
+          "dip"
+        ],
+        "min_period_ns": [
+          1365.0,
+          "large-bank"
+        ],
+        "delay_to_Isat_A": [
+          5.6,
+          "short-command"
+        ],
+        "rms_margin_A": [
+          6.553251,
+          "late-limit-refine-0.625"
+        ],
+        "I10_margin_A": [
+          2.160258,
+          "high-pair"
+        ],
+        "tj_room_path_margin_C": [
+          12.978529,
+          "extra-20"
+        ],
+        "tj_adverse_margin_C": [
+          -18.905598,
+          "extra-20"
+        ],
+        "max_Hz": [
+          730336.515824,
+          "large-bank"
+        ],
+        "copper_loss_mW": [
+          29.590216,
+          "step-hot"
+        ],
+        "veto_ns": [
+          0.0,
+          "control"
+        ],
+        "cuts": [
+          0.0,
+          "control"
+        ]
+      }
+    }
+  }
+}

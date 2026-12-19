@@ -1,0 +1,54 @@
+ref,value,package,classification
+C203,1u DNP - SUPERVISOR ECO,RevB:C_0603_1608Metric,DNP
+D1203,"BAS116,215",RevB:SOT-23,DNP
+J201,TC2030-IDC-NL / UART,RevB:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,bare PCB
+MH1401,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+MH1402,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+MH901,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+MH902,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+MH903,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+MH904,4.4mm NPTH,RevB:MountingHole_4.4mm_Outboard,mechanical
+R1006,120R /1%,RevB:R_0603_1608Metric,DNP
+R1217,10k /0.1% 1W,Rev1:Vishay_PHPA1206,DNP
+R306,120R 1% DNP,RevB:R_1206_3216Metric,DNP
+SJ301,BENCH TERM OPEN,RevB:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,bare PCB
+TP1001,TP_CAN2_CLKO,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP101,TP_RAW_12V,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP102,TP_PROTECTED_12V,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP103,TP_INPUT_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP104,TP_INPUT_FAULT,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP121,TP_5V,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP122,TP_5V_SOURCE,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP123,TP_5V_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP124,TP_CORE_RAILS_GOOD,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP1301,TP_IMU_INT2,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP151,TP_3V3_SOURCE,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP152,TP_MAIN_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP153,TP_CORE_RAILS_GOOD,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP154,TP_ISO_ENABLE,RevB:I32_FINISHED_TP154,bare PCB
+TP201,TP_EN,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP202,TP_GPIO0,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP203,TP_3V3,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP211,TP_UART0_TX,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP212,TP_UART0_RX,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP213,TP_DEBUG_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP301,TP_CANH,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP302,TP_CANL,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP303,TP_CAN_TXD,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP304,TP_CAN_RXD,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP305,TP_CAN_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP401,TP_GPS_TX,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP402,TP_GPS_RX,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP403,TP_GPS_PPS,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP404,TP_GPS_3V3,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP405,TP_GPS_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP501,TP_OIL_SIG,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP502,TP_OIL_FILTERED,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP503,TP_ADC_NODE,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP504,TP_OIL_GND,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP505,TP_OIL_5V,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP506,TP_OIL_EXC_ADC,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP507,TP_CORE_RAILS_GOOD,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP508,TP_PORT_FAULT_N,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP509,TP_OIL_EFUSE_RTN,RevB:TestPoint_Pad_D1.5mm,bare PCB
+TP510,TP_OIL_EFUSE_OUT,RevB:TestPoint_Pad_D1.5mm,bare PCB
