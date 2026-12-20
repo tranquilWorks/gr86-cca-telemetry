@@ -1,0 +1,16 @@
+test_backlogged_multisector_writes_and_rollover (__main__.StorageWorker.test_backlogged_multisector_writes_and_rollover) ... ok
+test_calibration_snapshots_and_recovery (__main__.StorageWorker.test_calibration_snapshots_and_recovery) ... ok
+test_can_driver_counts_survive_queue_pressure (__main__.StorageWorker.test_can_driver_counts_survive_queue_pressure) ... ok
+test_chained_sector_replacement_and_continuation (__main__.StorageWorker.test_chained_sector_replacement_and_continuation) ... ok
+test_e9_header_offload_and_oil_inputs (__main__.StorageWorker.test_e9_header_offload_and_oil_inputs) ... ok
+test_recover_segment_family (__main__.StorageWorker.test_recover_segment_family) ... ok
+test_seated_retry (__main__.StorageWorker.test_seated_retry) ... ok
+test_segment_rotation (__main__.StorageWorker.test_segment_rotation) ... ok
+test_worker_and_reader (__main__.StorageWorker.test_worker_and_reader) ... worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,880000,1872000
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.423s
+
+OK

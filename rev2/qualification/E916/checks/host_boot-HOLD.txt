@@ -1,0 +1,11 @@
+PASS boot B first sample 2 s, first verified 4 s, retain
+PASS boot B first sample 2 s, first verified 8 s, retain
+PASS boot B first sample 2 s, first verified 9 s, reject
+PASS boot B first sample 2 s, first verified 10 s, reject
+PASS boot B first sample 2 s, first verified 12 s, reject
+PASS boot B first sample 2 s, first verified 35 s, reject
+PASS boot B first sample 27 s, first verified 35 s, reject
+PASS three-boot equality at 7300 us plus 700 us uncertainty
+PROBE | T1 three boots span 7299 | BLOCKED | incompatible observed elapsed ranges across boots
+PROBE | T1 three boots span 7000 | BLOCKED | incompatible observed elapsed ranges across boots
+PASS 4000 / 4001 / 4002 us, two unanchored mounts, A-B-A

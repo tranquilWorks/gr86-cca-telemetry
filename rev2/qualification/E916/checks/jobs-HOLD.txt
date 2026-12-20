@@ -1,0 +1,112 @@
+23:57:41 trace0 start
+23:57:41 trace0 exit=0 0s
+23:57:41 baseline start
+23:57:51 baseline exit=0 10s
+23:59:05 reference start
+00:00:10 reference exit=0 65s
+00:03:07 idle5 start
+00:03:58 idle5 interrupted unpaired SNS thresholds
+00:04:16 c-work5 start
+00:04:16 c-line14 start
+00:04:16 c-idle5 start
+00:04:16 c-slow start
+00:04:16 c-issued start
+00:04:16 c-step start
+00:04:16 c-work8 start
+00:05:21 c-line14 exit=0 65s
+00:06:19 c-issued exit=0 123s
+00:06:19 c-step exit=0 123s
+00:06:19 c-slow exit=0 123s
+00:06:28 c-work8 exit=0 132s
+00:06:43 ev0 start
+00:06:44 ev0 exit=0 1s
+00:06:44 setup0 start
+00:06:49 setup0 exit=0 5s
+00:07:56 c-stepFine start
+00:07:56 c-late5 start
+00:07:56 c-ride5 start
+00:07:56 c-slowFine start
+00:07:56 c-idleFine start
+00:07:56 c-workFine start
+00:08:31 c-work5 exit=0 255s
+00:08:36 c-idle5 exit=0 260s
+00:08:44 dev-sequence start
+00:08:44 dev-setup start
+00:08:44 dev-routine-check start
+00:08:44 dev-challenge start
+00:08:44 dev-integrated start
+00:08:53 dev-setup exit=0 9s
+00:09:10 dev-routine-check exit=1 26s
+00:09:20 dev-sequence exit=1 36s
+00:09:22 dev-challenge exit=0 38s
+00:09:32 r1-sequence start
+00:09:32 r1-routine-check start
+00:09:32 host_boot start
+00:09:32 host_worker start
+00:09:32 host_clock start
+00:09:32 host_boot exit=0 0s
+00:09:33 host_clock exit=0 1s
+00:09:35 host_worker exit=0 3s
+00:10:11 r1-sequence exit=0 39s
+00:10:18 r1-routine-check exit=0 46s
+00:10:56 dev-integrated exit=1 132s
+00:11:59 pack0 start
+00:12:03 pack0 exit=0 4s
+00:12:07 c-slowFine exit=0 251s
+00:12:19 c-ride5 exit=0 263s
+00:12:31 r1-integrated start
+00:13:03 cli start
+00:13:05 cli exit=0 2s
+00:13:06 c-late5 exit=0 310s
+00:15:03 r1-integrated exit=0 152s
+00:16:04 c-stepFine exit=0 488s
+00:16:06 kg start
+00:16:06 kg exit=0 0s
+00:16:23 c-idleFine exit=0 507s
+00:16:26 c-workFine exit=0 510s
+00:16:46 pack1 start
+00:16:52 pack1 exit=0 6s
+00:16:52 reduced start
+00:16:52 reduced exit=0 0s
+00:18:43 storage start
+00:18:43 storage exit=1 0s
+00:18:55 storage2 start
+00:18:55 storage2 exit=1 0s
+00:19:05 storage3 start
+00:19:05 storage3 exit=1 0s
+00:19:19 storage4 start
+00:19:20 storage4 exit=0 1s
+00:21:06 retries start
+00:21:07 retries exit=1 1s
+00:24:10 retries1 start
+00:24:11 retries1 exit=1 1s
+00:24:32 retries2 start
+00:24:34 retries2 exit=0 2s
+00:26:20 lots start
+00:26:20 lots exit=0 0s
+00:27:15 replacement start
+00:27:15 replacement exit=0 0s
+00:28:46 tails start
+00:28:46 tails exit=0 0s
+00:30:08 gap start
+00:30:08 gap exit=0 0s
+00:30:35 v2-setup start
+00:30:35 v2-routine-check start
+00:30:35 v2-sequence start
+00:30:35 v2-challenge start
+00:30:35 v2-integrated start
+00:30:43 v2-setup exit=0 8s
+00:31:05 v2-challenge exit=0 30s
+00:31:10 v2-sequence exit=0 35s
+00:31:15 v2-routine-check exit=0 40s
+00:33:07 v2-integrated exit=0 152s
+00:36:11 audit-repeat start
+00:36:21 audit-repeat exit=0 10s
+00:38:02 rr2 start
+00:38:03 rr2 exit=0 1s
+00:38:03 retry3 start
+00:38:05 retry3 exit=0 2s
+00:38:05 kg2 start
+00:38:06 kg2 exit=0 1s
+00:38:06 spice5 start
+00:38:06 spice5 exit=0 0s

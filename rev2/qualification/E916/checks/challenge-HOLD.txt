@@ -1,0 +1,74 @@
+PASS external traveler entry, 2 drafts and 10 invalid owner groups
+PASS U401-only E9.16 population and 24 refused identity, owner, part and stencil cases
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+E911 | BOX measured rail ramps | REVIEW | manual only
+E911 | BOX power corrected expiry 250000 | REVIEW | manual only
+E911 | BOX power corrected expiry 250001 | REJECT | stale display
+E911 | BOX traffic corrected expiry 250000 | REVIEW | manual only
+E911 | BOX traffic corrected expiry 250001 | REJECT | stale display
+E911 | BOX camera gap including edges 5000 | REVIEW | manual only
+E911 | BOX camera gap including edges 5001 | REJECT | camera gap
+E911 | BOX black before measured collapse | REJECT | darkness without confirmed
+E911 | BOX retained voltage indeterminate | REJECT | ambiguous rail
+E911 | BOX indeterminate after HELLO | REJECT | issued reset timing
+E911 | BOX gap contains traffic | REJECT | silence
+E911 | BOX same boot clock shifted | REJECT | same boot
+E911 | BOX unclean third conversion | REJECT | recovery source
+E911 | BOX display reset never released | REJECT | reset coverage
+E911 | BOX LOW on a blank frame | REJECT | old LOW
+E911 | BOX lost raw event | REJECT | outage binding
+E911 | BOX crossed run identity | REJECT | outage binding
+E911 | BOX traffic sample before next same-boot HELLO | REVIEW | manual only
+E911 | BOX HELLO ends 1 us after cut | REJECT | issued reset timing
+E911 | BOX native conversion order reversed within alignment error | REJECT | recovery source
+E911 | BOX powered silence became UNCALIBRATED | REJECT | unexpected outage message
+E911 | BOX powered silence became NO PRESSURE DATA | REJECT | unexpected outage message
+E911 | BOX powered silence became SENSOR FAULT | REJECT | unexpected outage message
+E911 | BOX typed automatic flag replaced with number | REJECT | outage summary
+E911 | BOX retest powered blank at sealing and inspection | REJECT | powered darkness
+E911 | BOX retest prior video in newly bound archive | REJECT | A06 reused outage original
+E911 | BOX retest 12:00 A01 -> 12:30 qualification -> 13:00 review | REVIEW | manual only
+E911 | compiled open before entry read, unresolved switch timing | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 110, 1, 0)
+E911 | SD open before entry read, unresolved switch timing | REJECT | failed mount contact or shutdown
+E911 | compiled open +500 ms, cannot resolve completion | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD open +500 ms, cannot resolve completion | REJECT | SD ambiguous backoff
+E911 | compiled open +510 ms after next detect, no slower mount | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 1)
+E911 | SD open +510 ms after next detect, no slower mount | REVIEW | manual only
+E911 | compiled init cancellation counts interruption | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (0, 0, 20000, 0, 0, 1)
+E911 | SD init cancellation counts interruption | REVIEW | manual only
+E911 | compiled second error retained after reinsertion | clocks [20000, 10000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 1, 20000, 5, 2, 0)
+E911 | SD second error retained after reinsertion | REVIEW | manual only
+E911 | SD retaining first errno after second error | REJECT | SD retry errno
+E911 | SD invent extra backoff on second failure | REJECT | SD retry counters
+E911 | compiled +395 ms opening captured before deadline | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD +395 ms opening captured before deadline | REVIEW | manual only
+E911 | compiled +505 ms at last mock poll | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
+E911 | SD +505 ms at last mock poll | REJECT | SD ambiguous backoff
+E911 | SD Linux timeout | REJECT | SD retry errno
+E911 | SD busy instead of timeout | REJECT | SD retry errno
+E911 | SD error erased on reinsertion | REJECT | SD retry errno
+E911 | SD extra error | REJECT | SD retry counters
+E911 | SD extra interruption | REJECT | SD retry counters
+E911 | SD extra mount failure | REJECT | SD retry counters
+E911 | SD invent 10 MHz | REJECT | SD retry counters
+E911 | SD invent slower mount | REJECT | SD retry counters
+E911 | SD two entries | REJECT | SD retry counters
+E911 | SD short backoff policy | REJECT | SD inactive
+E911 | SD unsupported EUNKNOWN | REJECT | SD unsupported media errno
+E911 | SD unsupported EWOULDBLOCK | REJECT | SD unsupported media errno
+E911 | SD unsupported EABCD116 | REJECT | SD unsupported media errno
+E911 | SD contact [877020,950000) us | REJECT | SD ambiguous backoff
+E911 | SD contact [877021,950000) us | REVIEW | manual only
+E911 | SD contact [900000,905019) us | REJECT | SD ambiguous backoff
+E911 | SD contact [900000,905020) us | REVIEW | manual only
+E911 | SD contact [900000,1026981) us | REJECT | SD uncertain reinsertion
+E911 | SD contact [900000,1026980) us | REVIEW | manual only
+E911 | SD contact [900000,900000) us | REJECT | early retry
+E911 | SD physical off governs 149999 us discharge | REJECT | early retry
+E911 | SD no error but last_errno=116 | REJECT | SD retry errno
+E911 | SD no error but errors=1 | REJECT | SD retry counters

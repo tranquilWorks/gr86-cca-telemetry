@@ -1,0 +1,217 @@
+pin,pin_net,layer,feature,net,old_mm,trial_mm,need_mm,width_mm,nearest_X,nearest_Y,away_X,away_Y,action,status
+F1.1,GND,6,seg322,+3V3,0.2037,0.1287,0.0213,0.6,7.0213,24.01667,-1.0,0.0,reroute with endpoints and neighbors,HOLD
+F1.2,GND,6,seg146,+3V3,0.167063,0.092063,0.057937,0.6,7.45517,19.58952,-0.68018,-0.73304,reroute with endpoints and neighbors,HOLD
+F1.2,GND,6,seg322,+3V3,0.2037,0.1287,0.0213,0.6,7.0213,20.5,-1.0,0.0,reroute with endpoints and neighbors,HOLD
+F1.2,GND,6,seg110,+3V3,0.205,0.13,0.02,0.6,8.3,19.22,0.0,-1.0,reroute with endpoints and neighbors,HOLD
+F1.5,CANL,4,zone71,GND,0.150499,0.075499,0.074501,,7.94583,12.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.5,CANL,6,zone55,GND,0.150499,0.075499,0.074501,,9.15505,11.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.5,CANL,1,zone3,GND,0.1505,0.0755,0.0745,,9.20772,11.31944,0.98078,-0.19509,refill and verify throat and return,HOLD
+F1.5,CANL,2,zone56,GND,0.1505,0.0755,0.0745,,9.20772,11.31944,0.98078,-0.19509,refill and verify throat and return,HOLD
+F1.5,CANL,3,zone67,GND,0.1505,0.0755,0.0745,,9.20772,11.31944,0.98078,-0.19509,refill and verify throat and return,HOLD
+F1.5,CANL,5,zone75,GND,0.1505,0.0755,0.0745,,9.20772,11.31944,0.98078,-0.19509,refill and verify throat and return,HOLD
+F1.6,CANH,1,zone3,GND,0.150499,0.075499,0.074501,,7.94583,9.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.6,CANH,2,zone56,GND,0.150499,0.075499,0.074501,,7.94583,9.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.6,CANH,3,zone67,GND,0.150499,0.075499,0.074501,,9.15505,8.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.6,CANH,5,zone75,GND,0.150499,0.075499,0.074501,,7.94583,9.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.6,CANH,6,zone55,GND,0.150499,0.075499,0.074501,,7.94583,9.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.6,CANH,4,zone71,GND,0.1505,0.0755,0.0745,,9.20772,8.31944,0.98078,-0.19509,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),1,zone3,GND,0.150499,0.075499,0.074501,,12.15505,23.14583,0.92388,-0.38269,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),6,zone55,GND,0.150499,0.075499,0.074501,,12.15505,23.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),2,zone56,GND,0.1505,0.0755,0.0745,,12.15505,23.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),3,zone67,GND,0.1505,0.0755,0.0745,,10.94583,24.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),4,zone71,GND,0.1505,0.0755,0.0745,,12.15505,23.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),5,zone75,GND,0.1505,0.0755,0.0745,,12.15505,23.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.7,unconnected-(F1-Pad7),3,seg4670,SENSOR_REG,0.1519,0.0769,0.0731,0.15,12.00845,24.20845,0.70711,0.70711,reroute with endpoints and neighbors,HOLD
+F1.7,unconnected-(F1-Pad7),3,seg4648,SENSOR_REG,0.2034,0.1284,0.0216,0.66,12.6084,23.5,1.0,0.0,reroute with endpoints and neighbors,HOLD
+F1.8,unconnected-(F1-Pad8),6,zone55,GND,0.150499,0.075499,0.074501,,10.39229,20.68057,-0.98078,0.1951,refill and verify throat and return,HOLD
+F1.8,unconnected-(F1-Pad8),1,zone3,GND,0.1505,0.0755,0.0745,,12.15505,20.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.8,unconnected-(F1-Pad8),2,zone56,GND,0.1505,0.0755,0.0745,,12.15505,20.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.8,unconnected-(F1-Pad8),3,zone67,GND,0.1505,0.0755,0.0745,,12.15505,20.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.8,unconnected-(F1-Pad8),4,zone71,GND,0.1505,0.0755,0.0745,,12.15505,20.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.8,unconnected-(F1-Pad8),5,zone75,GND,0.1505,0.0755,0.0745,,12.15505,20.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),1,zone3,GND,0.150499,0.075499,0.074501,,10.39229,17.68057,-0.98078,0.1951,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),2,zone56,GND,0.150499,0.075499,0.074501,,12.15505,17.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),3,zone67,GND,0.150499,0.075499,0.074501,,10.94583,18.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),4,zone71,GND,0.150499,0.075499,0.074501,,12.15505,17.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),5,zone75,GND,0.150499,0.075499,0.074501,,12.15505,17.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),6,zone55,GND,0.150499,0.075499,0.074501,,12.15505,17.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.9,unconnected-(F1-Pad9),6,seg230,+3V3,0.152891,0.077891,0.072109,0.6,10.43175,16.63175,-0.70711,-0.70711,reroute with endpoints and neighbors,HOLD
+F1.9,unconnected-(F1-Pad9),6,seg86,+3V3,0.205,0.13,0.02,0.6,10.02,17.5,-1.0,0.0,reroute with endpoints and neighbors,HOLD
+F1.10,unconnected-(F1-Pad10),1,zone3,GND,0.150499,0.075499,0.074501,,12.15505,14.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.10,unconnected-(F1-Pad10),2,zone56,GND,0.1505,0.0755,0.0745,,11.65417,15.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.10,unconnected-(F1-Pad10),3,zone67,GND,0.1505,0.0755,0.0745,,11.65417,15.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.10,unconnected-(F1-Pad10),4,zone71,GND,0.1505,0.0755,0.0745,,11.65417,15.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.10,unconnected-(F1-Pad10),5,zone75,GND,0.1505,0.0755,0.0745,,11.65417,15.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.10,unconnected-(F1-Pad10),6,zone55,GND,0.1505,0.0755,0.0745,,12.15505,14.85417,0.92388,0.38268,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),4,zone71,GND,0.150499,0.075499,0.074501,,10.94583,12.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),6,zone55,GND,0.150499,0.075499,0.074501,,10.94583,12.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),1,zone3,GND,0.1505,0.0755,0.0745,,11.65417,12.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),2,zone56,GND,0.1505,0.0755,0.0745,,11.65417,12.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),3,zone67,GND,0.1505,0.0755,0.0745,,11.65417,12.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.11,unconnected-(F1-Pad11),5,zone75,GND,0.1505,0.0755,0.0745,,11.65417,12.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+F1.12,unconnected-(F1-Pad12),1,zone3,GND,0.150499,0.075499,0.074501,,10.94583,9.35505,-0.38268,0.92388,refill and verify throat and return,HOLD
+F1.12,unconnected-(F1-Pad12),2,zone56,GND,0.150499,0.075499,0.074501,,11.65414,9.35506,0.38265,0.92389,refill and verify throat and return,HOLD
+F1.12,unconnected-(F1-Pad12),3,zone67,GND,0.150499,0.075499,0.074501,,12.15505,8.14583,0.92388,-0.38268,refill and verify throat and return,HOLD
+F1.12,unconnected-(F1-Pad12),5,zone75,GND,0.150499,0.075499,0.074501,,11.65414,9.35506,0.38265,0.92389,refill and verify throat and return,HOLD
+F1.12,unconnected-(F1-Pad12),4,zone71,GND,0.1505,0.0755,0.0745,,11.65417,9.35505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),1,zone3,GND,0.150499,0.075499,0.074501,,10.21667,64.0255,0.0,1.0,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),2,zone56,GND,0.150499,0.075499,0.074501,,10.6255,62.58333,1.0,0.0,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),3,zone67,GND,0.150499,0.075499,0.074501,,10.6255,62.58333,1.0,0.0,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),4,zone71,GND,0.150499,0.075499,0.074501,,10.21667,64.0255,0.0,1.0,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),5,zone75,GND,0.150499,0.075499,0.074501,,10.6255,62.58333,1.0,0.0,refill and verify throat and return,HOLD
+J706.1,unconnected-(J706-Pad1),6,zone55,GND,0.150499,0.075499,0.074501,,10.21667,64.0255,0.0,1.0,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,6,zone55,GND,0.150499,0.075499,0.074501,,9.34583,57.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,1,zone3,GND,0.1505,0.0755,0.0745,,10.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,2,zone56,GND,0.1505,0.0755,0.0745,,10.60772,56.91944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,3,zone67,GND,0.1505,0.0755,0.0745,,10.60772,56.91944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,4,zone71,GND,0.1505,0.0755,0.0745,,10.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.3,RAW_ETHANOL_FREQUENCY_INPUT,5,zone75,GND,0.1505,0.0755,0.0745,,10.60772,56.91944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),1,zone3,GND,0.150499,0.075499,0.074501,,10.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),2,zone56,GND,0.150499,0.075499,0.074501,,10.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),3,zone67,GND,0.150499,0.075499,0.074501,,10.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),4,zone71,GND,0.150499,0.075499,0.074501,,10.55505,54.45416,0.92388,0.38267,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),5,zone75,GND,0.150499,0.075499,0.074501,,10.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.4,unconnected-(J706-Pad4),6,zone55,GND,0.150499,0.075499,0.074501,,9.34583,54.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J706.5,CAN2_H,1,zone3,GND,0.150499,0.075499,0.074501,,13.55505,62.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.5,CAN2_H,2,zone56,GND,0.150499,0.075499,0.074501,,13.55505,63.45418,0.92387,0.3827,refill and verify throat and return,HOLD
+J706.5,CAN2_H,3,zone67,GND,0.150499,0.075499,0.074501,,13.55505,63.45418,0.92387,0.3827,refill and verify throat and return,HOLD
+J706.5,CAN2_H,4,zone71,GND,0.150499,0.075499,0.074501,,13.55505,62.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.5,CAN2_H,5,zone75,GND,0.150499,0.075499,0.074501,,13.55505,63.45418,0.92387,0.3827,refill and verify throat and return,HOLD
+J706.5,CAN2_H,6,zone55,GND,0.1505,0.0755,0.0745,,12.34583,63.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,1,zone3,GND,0.150499,0.075499,0.074501,,12.34583,60.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,2,zone56,GND,0.1505,0.0755,0.0745,,13.05417,60.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,3,zone67,GND,0.1505,0.0755,0.0745,,13.05417,60.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,4,zone71,GND,0.1505,0.0755,0.0745,,12.34583,60.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,5,zone75,GND,0.1505,0.0755,0.0745,,13.05417,60.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,6,zone55,GND,0.1505,0.0755,0.0745,,13.05417,60.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.6,CAN2_L,4,seg3881,DISPLAY_DE,0.202033,0.127033,0.022967,0.2,12.3,59.1,-0.37139,-0.92848,reroute with endpoints and neighbors,HOLD
+J706.6,CAN2_L,4,seg3888,DISPLAY_DE,0.202033,0.127033,0.022967,0.2,11.7,59.7,-0.92848,-0.37139,reroute with endpoints and neighbors,HOLD
+J706.6,CAN2_L,4,seg3889,DISPLAY_DE,0.202033,0.127033,0.022967,0.2,12.3,59.1,-0.37139,-0.92848,reroute with endpoints and neighbors,HOLD
+J706.6,CAN2_L,4,seg3903,DISPLAY_DE,0.202033,0.127033,0.022967,0.2,11.7,59.7,-0.92848,-0.37139,reroute with endpoints and neighbors,HOLD
+J706.6,CAN2_L,4,seg3893,DISPLAY_DE,0.221016,0.146016,0.003984,0.2,11.925,59.325,-0.70711,-0.70711,reroute with endpoints and neighbors,HOLD
+J706.7,unconnected-(J706-Pad7),1,zone3,GND,0.1505,0.0755,0.0745,,13.60772,56.91944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J706.7,unconnected-(J706-Pad7),2,zone56,GND,0.1505,0.0755,0.0745,,13.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.7,unconnected-(J706-Pad7),3,zone67,GND,0.1505,0.0755,0.0745,,13.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.7,unconnected-(J706-Pad7),4,zone71,GND,0.1505,0.0755,0.0745,,13.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.7,unconnected-(J706-Pad7),5,zone75,GND,0.1505,0.0755,0.0745,,13.05417,57.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.7,unconnected-(J706-Pad7),6,zone55,GND,0.1505,0.0755,0.0745,,13.60772,56.91944,0.98079,-0.19509,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),1,zone3,GND,0.150499,0.075499,0.074501,,13.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),2,zone56,GND,0.150499,0.075499,0.074501,,13.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),3,zone67,GND,0.150499,0.075499,0.074501,,13.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),4,zone71,GND,0.150499,0.075499,0.074501,,13.05417,54.95505,0.38268,0.92388,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),5,zone75,GND,0.150499,0.075499,0.074501,,13.55505,53.74583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J706.8,unconnected-(J706-Pad8),6,zone55,GND,0.150499,0.075499,0.074501,,12.34583,54.95505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J705.3,RS485_A,1,zone3,GND,0.150499,0.075499,0.074501,,10.85505,79.09582,0.92388,-0.38269,refill and verify throat and return,HOLD
+J705.3,RS485_A,2,zone56,GND,0.1505,0.0755,0.0745,,10.35417,80.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.3,RS485_A,3,zone67,GND,0.1505,0.0755,0.0745,,10.35417,80.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.3,RS485_A,4,zone71,GND,0.1505,0.0755,0.0745,,10.35417,80.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.3,RS485_A,5,zone75,GND,0.1505,0.0755,0.0745,,10.35417,80.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.3,RS485_A,6,zone55,GND,0.1505,0.0755,0.0745,,10.76952,78.93582,0.83147,-0.55557,refill and verify throat and return,HOLD
+J705.4,RS485_B,2,zone56,GND,0.150499,0.075499,0.074501,,16.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.4,RS485_B,3,zone67,GND,0.150499,0.075499,0.074501,,16.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.4,RS485_B,5,zone75,GND,0.150499,0.075499,0.074501,,16.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.4,RS485_B,1,zone3,GND,0.1505,0.0755,0.0745,,16.35417,77.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.4,RS485_B,4,zone71,GND,0.1505,0.0755,0.0745,,16.35417,77.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.4,RS485_B,6,zone55,GND,0.1505,0.0755,0.0745,,15.09229,76.63056,-0.98078,0.1951,refill and verify throat and return,HOLD
+J705.4,RS485_B,6,seg2271,OIL_5V,0.153999,0.078999,0.071001,0.579801,16.0,77.6689,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J705.4,RS485_B,6,seg2277,OIL_5V,0.220903,0.145903,0.004097,0.555601,16.3696,77.6689,0.29018,0.95697,reroute with endpoints and neighbors,HOLD
+J705.5,unconnected-(J705-Pad5),1,zone3,GND,0.1505,0.0755,0.0745,,13.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),2,zone56,GND,0.1505,0.0755,0.0745,,13.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),3,zone67,GND,0.1505,0.0755,0.0745,,13.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),4,zone71,GND,0.1505,0.0755,0.0745,,13.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),5,zone75,GND,0.1505,0.0755,0.0745,,13.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),6,zone55,GND,0.1505,0.0755,0.0745,,13.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.5,unconnected-(J705-Pad5),6,seg2278,OIL_5V,0.151991,0.076991,0.073009,0.6,12.85932,77.6689,-0.11465,0.99341,reroute with endpoints and neighbors,HOLD
+J705.5,unconnected-(J705-Pad5),6,seg2263,OIL_5V,0.153999,0.078999,0.071001,0.579801,13.0,77.6689,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J705.6,unconnected-(J705-Pad6),1,zone3,GND,0.1505,0.0755,0.0745,,10.35417,77.30505,0.38268,0.92388,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),2,zone56,GND,0.1505,0.0755,0.0745,,10.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),3,zone67,GND,0.1505,0.0755,0.0745,,10.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),4,zone71,GND,0.1505,0.0755,0.0745,,10.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),5,zone75,GND,0.1505,0.0755,0.0745,,10.90772,76.26944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),6,zone55,GND,0.1505,0.0755,0.0745,,10.85505,76.09583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J705.6,unconnected-(J705-Pad6),6,seg2229,OIL_5V,0.153999,0.078999,0.071001,0.579801,10.0,77.6689,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J705.6,unconnected-(J705-Pad6),6,seg2243,OIL_5V,0.181834,0.106834,0.043166,0.85,9.34904,77.6689,-0.47108,0.88209,reroute with endpoints and neighbors,HOLD
+J701.1,OIL_5V,1,zone3,GND,0.150499,0.075499,0.074501,,69.51667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J701.1,OIL_5V,2,zone56,GND,0.150499,0.075499,0.074501,,69.51667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J701.1,OIL_5V,3,zone67,GND,0.150499,0.075499,0.074501,,69.51667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J701.1,OIL_5V,4,zone71,GND,0.150499,0.075499,0.074501,,69.51667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J701.1,OIL_5V,5,zone75,GND,0.150499,0.075499,0.074501,,69.51667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J701.1,OIL_5V,6,zone55,GND,0.150499,0.075499,0.074501,,69.9255,79.2795,1.0,0.0,refill and verify throat and return,HOLD
+J701.2,GND,4,seg2344,OIL_5V,0.175,0.1,0.05,1.1,66.0,77.75,0.0,-1.0,reroute with endpoints and neighbors,HOLD
+J701.3,OIL_SIG,1,zone3,GND,0.1505,0.0755,0.0745,,69.85505,76.60417,0.92388,0.38268,refill and verify throat and return,HOLD
+J701.3,OIL_SIG,2,zone56,GND,0.1505,0.0755,0.0745,,69.85505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J701.3,OIL_SIG,3,zone67,GND,0.1505,0.0755,0.0745,,69.85505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J701.3,OIL_SIG,4,zone71,GND,0.1505,0.0755,0.0745,,69.85505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J701.3,OIL_SIG,5,zone75,GND,0.1505,0.0755,0.0745,,69.85505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J701.3,OIL_SIG,6,zone55,GND,0.1505,0.0755,0.0745,,69.85505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),1,zone3,GND,0.1505,0.0755,0.0745,,66.85505,76.60417,0.92388,0.38268,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),2,zone56,GND,0.1505,0.0755,0.0745,,66.90772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),3,zone67,GND,0.1505,0.0755,0.0745,,66.90772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),4,zone71,GND,0.1505,0.0755,0.0745,,65.09228,76.43056,-0.98078,0.1951,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),5,zone75,GND,0.1505,0.0755,0.0745,,66.90772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),6,zone55,GND,0.1505,0.0755,0.0745,,66.90772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J701.4,unconnected-(J701-Pad4),4,seg2332,OIL_5V,0.154,0.079,0.071,0.573801,67.2159,76.25,1.0,0.0,reroute with endpoints and neighbors,HOLD
+J701.4,unconnected-(J701-Pad4),4,seg2346,OIL_5V,0.161397,0.086397,0.063603,0.7,67.2159,75.82999,0.9452,-0.3265,reroute with endpoints and neighbors,HOLD
+J701.4,unconnected-(J701-Pad4),4,seg2344,OIL_5V,0.175,0.1,0.05,1.1,66.0,77.75,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J702.1,OIL_5V,1,zone3,GND,0.150499,0.075499,0.074501,,56.81667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J702.1,OIL_5V,2,zone56,GND,0.150499,0.075499,0.074501,,56.81667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J702.1,OIL_5V,3,zone67,GND,0.150499,0.075499,0.074501,,56.81667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J702.1,OIL_5V,4,zone71,GND,0.150499,0.075499,0.074501,,57.2255,79.35616,1.0,0.0,refill and verify throat and return,HOLD
+J702.1,OIL_5V,5,zone75,GND,0.150499,0.075499,0.074501,,56.81667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J702.1,OIL_5V,6,zone55,GND,0.150499,0.075499,0.074501,,56.81667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J702.2,GND,6,seg2283,OIL_5V,0.153973,0.078973,0.071027,0.5446,53.38447,80.4483,0.07031,0.99752,reroute with endpoints and neighbors,HOLD
+J702.2,GND,6,seg2280,OIL_5V,0.154,0.079,0.071,0.5386,53.3,80.4483,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J702.3,AUX1_SIGNAL_RAW,1,zone3,GND,0.1505,0.0755,0.0745,,57.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.3,AUX1_SIGNAL_RAW,2,zone56,GND,0.1505,0.0755,0.0745,,57.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.3,AUX1_SIGNAL_RAW,3,zone67,GND,0.1505,0.0755,0.0745,,57.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.3,AUX1_SIGNAL_RAW,4,zone71,GND,0.1505,0.0755,0.0745,,55.94583,77.10505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J702.3,AUX1_SIGNAL_RAW,5,zone75,GND,0.1505,0.0755,0.0745,,57.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.3,AUX1_SIGNAL_RAW,6,zone55,GND,0.1505,0.0755,0.0745,,57.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),1,zone3,GND,0.1505,0.0755,0.0745,,54.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),2,zone56,GND,0.1505,0.0755,0.0745,,54.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),3,zone67,GND,0.1505,0.0755,0.0745,,54.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),4,zone71,GND,0.1505,0.0755,0.0745,,54.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),5,zone75,GND,0.1505,0.0755,0.0745,,54.20772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J702.4,unconnected-(J702-Pad4),6,zone55,GND,0.1505,0.0755,0.0745,,52.94583,77.10505,-0.38268,0.92388,refill and verify throat and return,HOLD
+J703.1,OIL_5V,1,zone3,GND,0.150499,0.075499,0.074501,,44.11667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.1,OIL_5V,2,zone56,GND,0.150499,0.075499,0.074501,,44.11667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.1,OIL_5V,3,zone67,GND,0.150499,0.075499,0.074501,,44.11667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.1,OIL_5V,4,zone71,GND,0.150499,0.075499,0.074501,,44.11667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.1,OIL_5V,5,zone75,GND,0.150499,0.075499,0.074501,,44.11667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.1,OIL_5V,6,zone55,GND,0.150499,0.075499,0.074501,,43.49383,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J703.2,GND,4,seg2331,OIL_5V,0.153955,0.078955,0.071045,0.5838,40.6708,78.0312,0.05799,-0.99832,reroute with endpoints and neighbors,HOLD
+J703.2,GND,4,seg2312,OIL_5V,0.154,0.079,0.071,0.579601,40.6,78.0312,0.0,-1.0,reroute with endpoints and neighbors,HOLD
+J703.3,AUX2_SIGNAL_RAW,1,zone3,GND,0.1505,0.0755,0.0745,,43.95417,77.10505,0.38268,0.92388,refill and verify throat and return,HOLD
+J703.3,AUX2_SIGNAL_RAW,2,zone56,GND,0.1505,0.0755,0.0745,,44.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.3,AUX2_SIGNAL_RAW,3,zone67,GND,0.1505,0.0755,0.0745,,44.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.3,AUX2_SIGNAL_RAW,4,zone71,GND,0.1505,0.0755,0.0745,,44.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.3,AUX2_SIGNAL_RAW,5,zone75,GND,0.1505,0.0755,0.0745,,44.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.3,AUX2_SIGNAL_RAW,6,zone55,GND,0.1505,0.0755,0.0745,,44.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),1,zone3,GND,0.1505,0.0755,0.0745,,40.95417,77.10505,0.38268,0.92388,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),2,zone56,GND,0.1505,0.0755,0.0745,,41.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),3,zone67,GND,0.1505,0.0755,0.0745,,41.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),4,zone71,GND,0.1505,0.0755,0.0745,,41.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),5,zone75,GND,0.1505,0.0755,0.0745,,41.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J703.4,unconnected-(J703-Pad4),6,zone55,GND,0.1505,0.0755,0.0745,,41.50772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.1,OIL_5V,1,zone3,GND,0.150499,0.075499,0.074501,,31.41667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J704.1,OIL_5V,2,zone56,GND,0.150499,0.075499,0.074501,,31.41667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J704.1,OIL_5V,3,zone67,GND,0.150499,0.075499,0.074501,,31.41667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J704.1,OIL_5V,4,zone71,GND,0.150499,0.075499,0.074501,,31.8255,79.35616,1.0,0.0,refill and verify throat and return,HOLD
+J704.1,OIL_5V,5,zone75,GND,0.150499,0.075499,0.074501,,31.41667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J704.1,OIL_5V,6,zone55,GND,0.150499,0.075499,0.074501,,31.41667,80.1755,0.0,1.0,refill and verify throat and return,HOLD
+J704.2,GND,6,seg2236,OIL_5V,0.175,0.1,0.05,1.1,27.9,77.75,0.0,-1.0,reroute with endpoints and neighbors,HOLD
+J704.2,GND,6,seg2261,OIL_5V,0.181115,0.106115,0.043885,1.1,27.76442,77.75,-0.09002,-0.99594,reroute with endpoints and neighbors,HOLD
+J704.3,AUX3_SIGNAL_RAW,6,zone55,GND,0.150499,0.075499,0.074501,,31.75505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J704.3,AUX3_SIGNAL_RAW,1,zone3,GND,0.1505,0.0755,0.0745,,31.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.3,AUX3_SIGNAL_RAW,2,zone56,GND,0.1505,0.0755,0.0745,,31.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.3,AUX3_SIGNAL_RAW,3,zone67,GND,0.1505,0.0755,0.0745,,31.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.3,AUX3_SIGNAL_RAW,4,zone71,GND,0.1505,0.0755,0.0745,,31.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.3,AUX3_SIGNAL_RAW,5,zone75,GND,0.1505,0.0755,0.0745,,31.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),1,zone3,GND,0.1505,0.0755,0.0745,,28.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),2,zone56,GND,0.1505,0.0755,0.0745,,28.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),3,zone67,GND,0.1505,0.0755,0.0745,,28.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),4,zone71,GND,0.1505,0.0755,0.0745,,28.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),5,zone75,GND,0.1505,0.0755,0.0745,,28.80772,76.06944,0.98078,-0.19509,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),6,zone55,GND,0.1505,0.0755,0.0745,,28.75505,75.89583,0.92388,-0.38268,refill and verify throat and return,HOLD
+J704.4,unconnected-(J704-Pad4),6,seg2236,OIL_5V,0.175,0.1,0.05,1.1,27.9,77.75,0.0,1.0,reroute with endpoints and neighbors,HOLD
+J704.4,unconnected-(J704-Pad4),6,seg2261,OIL_5V,0.181115,0.106115,0.043885,1.1,27.76442,77.75,-0.09002,0.99594,reroute with endpoints and neighbors,HOLD

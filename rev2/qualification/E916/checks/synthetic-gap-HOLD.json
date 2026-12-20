@@ -1,0 +1,26 @@
+{
+  "trip": "drive",
+  "unit": "0000000000000005",
+  "intervals": [
+    {
+      "before": "000-00000001",
+      "after": "001-00000002",
+      "kind": "missing coverage",
+      "duration_us": 9000000,
+      "review": null,
+      "uncertainty_us": 700,
+      "last_verified": {
+        "utc_us": 1797206421000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 15000000
+      },
+      "first_verified": {
+        "utc_us": 1797206430000000,
+        "uncertainty_us": 350,
+        "block": 0,
+        "boot_us": 8000000
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+detect-bounce NO SYNC. Block.
+detect-bounce-stays 1977000 us, spare before additional delays and errors 1726963.859 us
+header NO SYNC. Block.
+normal 1872000 us, spare before additional delays and errors 1831963.859 us
+power-bounce NO SYNC. Block.
+power-bounce-stays 2069000 us, spare before additional delays and errors 1634963.859 us
+retry-failed NO SYNC. Block.
+retry-good NO SYNC. Block.
+retry-good-stays 2087000 us, spare before additional delays and errors 1616963.859 us
+retry-removed NO SYNC. Block.
+retry-removed-stays 2084000 us, spare before additional delays and errors 1619963.859 us
+seated-data 2460000 us, spare before additional delays and errors 1243963.859 us
+seated-persistent NO SYNC. Block.
+seated-sync 3448000 us, spare before additional delays and errors 255963.859 us
+sync NO SYNC. Block.

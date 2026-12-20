@@ -1,0 +1,47 @@
+priority,refs,mpn,maker,code,previous_route,observed,stock,A_net,B_net,A_min_before_pack,B_min_before_pack,pool_min_before_pack,next_check,accepted_A,accepted_B,expires,pack,new_USD,status
+1,R155,RNCF0603TKY4K70,SEI(Stackpole Elec),,global,,,25,25,25,25,50,JLC Global exact Stackpole 738-RNCF0603TKY4K70CT-ND. If refused reopen SNS limits and drift.,,,,,,HOLD
+2,C407,FMR0H104ZF,KEMET,,global,2026-12-17,,25,25,25,25,50,"JLC Global Element14 UK 2708920. Require pulse, duty, factory iron, shipping and leak approval first. See PHV study.",,,,,,HOLD
+3,D101,SDT15150VP5-13D,Diodes Incorporated,C7310058,preorder,,,25,25,25,25,50,Resolve wave vs top SMT. Prove forward and reverse envelopes through hot 0.8 A.,,,,,,HOLD
+4,J1201,USB4105-GF-A,Global Connector Technology,C3020560,global,2026-12-17,0,25,25,25,25,50,"Global or preorder exact suffix. Prove edge, stakes and inspection of 16 signals and four factory stakes.",,,,,,HOLD
+5,U122,LM4030AMF-4.096/NOPB,Texas Instruments,C701876,global,2026-12-17,0,25,25,25,25,50,Global exact grade for issued circuit only. May retire with U121.,,,,,,HOLD
+6,R1205,RT0603BRD07267KL,YAGEO,C705753,global,2026-12-17,11,25,25,41,41,82,"Global or preorder exact grade, include observed 41 floor. Do not infer reel size.",,,,,,HOLD
+7,C127 C128,CGA6M1X7S1A336M200AC,TDK,C3833292,preorder,2026-12-17,0,50,50,50,50,100,"Keep preorder. Require effective pair, matched paste, flex and both fifty-piece net lots.",,,,,,HOLD
+8,U121,LM5164DDAR,Texas Instruments,C477928,library,2026-12-17,142,25,25,25,25,50,Do not buy. Replacement requires separate engineering change.,,,,,,HOLD
+9,L121,7443551600,Würth Elektronik,C6089378,preorder,2026-12-18,0,25,25,25,25,50,Do not transfer supply to trial 7443551181. Verify end use and hot inductance.,,,,,,HOLD
+10,R121,RT0603BRD0723K7L,YAGEO,C861245,refresh-library,,,25,25,25,25,50,COT resistor issued only. Trial 21.5k is a different part.,,,,,,HOLD
+11,C131 C136 C507,16SVT100M,Panasonic,C3275681,refresh-library,,,75,75,75,75,150,No small-bank substitution. Preserve C507 independently and verify ESR.,,,,,,HOLD
+12,C162,PXTE010M477E040STU,CEC(Shenzhen Zhenhua XinYun Elec),C2690546,refresh-library,2026-12-16,477,25,25,25,25,50,"Retain. Verify ramp, life, ripple, hot recharge and reverse path.",,,,,,HOLD
+13,C206,6TPE680MI,PANASONIC,C79115,refresh-library,2026-12-16,1334,25,25,25,25,50,"Retain. Qualify discharge, leakage and no recharge in traffic.",,,,,,HOLD
+14,F1101,08851.25DR,Littelfuse,C3163938,preorder,2026-12-17,0,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+15,R1404,CPF0603B14R3E1,TE Connectivity,C1696796,preorder,2026-12-17,0,25,25,81,81,81,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+16,R115 R116,HVCB0603FDD20M0,Stackpole Electronics,C2479394,preorder,2026-12-17,0,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+17,U101 U1103,LTC4367HMS8#TRPBF,Analog Devices,C688371,preorder,2026-12-17,0,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+18,R511 R521,RNCF0805TKY12K7,SEI(Stackpole Elec),C4231814,preorder,2026-12-18,0,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+19,R1121,RT1206BRC07590KL,YAGEO,C870221,preorder,2026-12-17,0,25,25,90,90,90,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+20,U1102,THVD2410DR,Texas Instruments,C1849398,preorder,2026-12-17,0,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+21,R131 R136,WSLP0603R0330FEA,Vishay,C1517467,preorder,2026-12-17,0,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+22,F101,0885001.DR,Littelfuse,C2879865,preorder,2026-12-17,34,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+23,C125,C0603C153G4GACTU,KEMET,C26232255,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+24,C102,C1608C0G2A682J080AC,TDK,C2183110,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+25,C103 C129 C1406 C156,C3225X7R2A225K230AB,TDK,C2167827,refresh-library,,,100,100,100,100,200,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+26,C168,CL10B225KP8NNNC,Samsung Electro-Mechanics,C100082,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+27,R164,CRCW06036K80FKEA,Vishay,C844805,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+28,R165,CRM2512-FX-4R70ELF,BOURNS,C1694255,global,2026-12-17,28,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+29,Q153,DMN2056U-7,Diodes Incorporated,C332302,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+30,R114,KTR03EZPF6203,ROHM,C2091340,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+31,U154,MAX811MEUS+T,Analog Devices / Maxim Integrated,C2066968,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+32,R1403 R168 R512 R514 R522 R524,RNCF0603TKW1K00,SEI(Stackpole Elec),C2601959,global,,,150,150,150,150,300,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+33,R156,RNCF0603TKY2K00,SEI(Stackpole Elec),C346578,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+34,R513 R523,RNCF0805TKW10K0,SEI(Stackpole Elec),C4161841,global,,,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+35,R103,RT0603BRD07105KL,YAGEO,C861072,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+36,R134,RT0603BRD0711KL,YAGEO,C728581,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+37,R137,RT0603BRD07390RL,YAGEO,C861365,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+38,R129,RT0603BRD075K11L,YAGEO,C705788,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+39,R124,RT0603BRD078K45L,YAGEO,C861590,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+40,R161,RT0603BRD07931RL,YAGEO,C861600,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+41,R505,RT0805BRD07115KL,YAGEO,C865147,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+42,C1404 C1405,TCJB476M010R0070,KYOCERA AVX,C308912,refresh-library,,,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+43,R123,TNPW0603261KBEEA,Vishay,C4253339,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+44,R122,TNPW080522K0BEEA,Vishay,C4238160,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+45,R102,TNPW12062M00BEEA,Vishay,C1854583,refresh-library,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
+46,U403,TPS70933DBVR,Texas Instruments,C89347,global,,,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD

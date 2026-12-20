@@ -1,0 +1,10 @@
+E99 | T1 2 separated changes +2200 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 separated changes +2201 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 separated changes -2199 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 separated changes -2200 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 split boot and restart 1790825 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 split boot and restart 1790826 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 remount accumulated +1950 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 remount accumulated +1951 | REJECT | all-pairs oracle | CLI 2
+E99 | T1 2 remount accumulated -1949 | COVERAGE | all-pairs oracle | CLI 0
+E99 | T1 2 remount accumulated -1950 | REJECT | all-pairs oracle | CLI 2

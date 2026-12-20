@@ -1,0 +1,23 @@
+    // Conditional dynamics, not vendor transistor models. Each state evolves on actual dt.
+    if(!add || bank!=0 || initial!=.15)throw std::runtime_error("unexpected population or idle");
+    const double cbank=capacitance[7]+capacitance[8]+capacitance[9];
+    const double tau168=4990.*1000./5990.*(late16?3.432e-6:.44e-6);
+    const double secV=late16?.03141125:.01688325;
+    const double ct206=late16?.00143208:.000680;
+    const double resetwait=late16?.560:.140, resetcpu=late16?.420:.180;
+    const double maxen=late16?.750:.650, minen=late16?.640:.560;
+    const double pickup=late16?4.46642:3.58798;
+    const double bleed=1000., localcap=late16?312e-6:127.5e-6;
+    bool iso=false,sns=false,running=false,power3=false,pg3=false,core=false,esp=false;
+    bool bulk_on=false,gps_on=false,oil_on=false,ready=false;
+    double ena=0,xmean=0,iso_wait=0,iso_age=0,iso_off=1,pgwait=0;
+    double bad154=0,badsns=0,baden=0,bulk_age=0,v3=0,v206=0,vexc=0;
+    double t3=0,cpu_wait=0,blink=0,pg3wait=0,lt=0,oil_age=0;
+    double reverse206=0,reverse152=0,writecharge=0,writebulk=0;
+    double startupfloor=100, startupceil=-100, maxloss=0,maxjoule=0,joule=0,err206=0,err152=0;
+    long rst16=0,miss16=0;
+    std::ofstream states(report+".states");
+    states<<"tick,state,PG5,ISO_EN_V,X_V,Y_V,ISO_A,buck_V,C206_V,bulk_A,oil_V,reset_timer_ms,ESP_timer_ms,T_A,oil_A,digital_A,GPS_A,S_V,FB_V,VIN_V\n";
+    states<<std::setprecision(12);
+    const auto scale16=[](double x){return std::clamp(x,0.,1.);};
+    const long ms16=std::lround(.001/dt);
