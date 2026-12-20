@@ -1,4 +1,10 @@
-# GR86 Rev 2 • E9.16 power decision • HOLD
+# GR86 Rev 2 · E9.17 redesign assignment · HOLD
+
+**[Start the E9.17 redesign](B3-E9/e6a6e9c/PERSISTENT.md)** on `design/asc-r2d-e917-power-redesign`. [Independent review](B3-E9/e6a6e9c/INDEPENDENT.md) · [Input check](B3-E9/e6a6e9c/check_inputs.sh) · [Reproduction](B3-E9/e6a6e9c/GR86_E916_Checks_e6a6e9c.py) · [Original engineering brief](B3-E9/8d9e71d/PERSISTENT.md)
+
+The [newer E9.16 evidence](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/e6a6e9c6355325e79b450f044093fbc212917817/rev2/reviews/B3-E9/f4c8288/RESULTS.md) lives on a separate branch. Use the two inputs independently. This handoff adds no hardware revision or order approval.
+
+## Previous E9.16 baseline on this branch
 
 **Do not order. Replace U121 for the next engineering build.** [E9.16 results and closure tests](B3-E9/f4c8288/RESULTS.md) on `design/asc-r2d-e916-power-decision`. The physical board is still E9.13, tree `c86669ae021b219a9b6e173f3a81fd9aea3e728e`. The E9.14 manufacturing archive is unchanged and blocked. Neither the regulator trial nor the GNSS proposal is a production revision.
 
