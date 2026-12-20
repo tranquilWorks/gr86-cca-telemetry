@@ -1,0 +1,134 @@
+08:14:53 fresh-issued start
+08:15:07 fresh-workFine start
+08:15:07 fresh-stepFine start
+08:15:07 fresh-ride5 start
+08:15:07 fresh-slow start
+08:15:07 fresh-idle5 start
+08:15:07 fresh-work8 start
+08:15:21 old-latch start
+08:15:23 old-latch exit=0 2s
+08:15:23 old-gap start
+08:15:24 old-gap exit=0 1s
+08:16:09 evidence16test start
+08:16:10 evidence16test exit=0 1s
+08:16:35 check-quarantine start
+08:16:38 check-quarantine exit=0 3s
+08:16:46 fresh-slowFine start
+08:16:46 fresh-step start
+08:16:46 fresh-late5 start
+08:16:59 fresh-issued exit=0 126s
+08:17:18 fresh-slow exit=0 131s
+08:17:25 fresh-work8 exit=0 138s
+08:18:57 fresh-step exit=0 131s
+08:19:26 fresh-idle5 exit=0 259s
+08:19:31 fresh-ride5 exit=0 264s
+08:20:06 checked-workFine start
+08:20:06 checked-stepFine start
+08:20:06 checked-idle5 start
+08:20:06 checked-ride5 start
+08:20:53 stage-recovery start
+08:20:53 stage-recovery exit=0 0s
+08:20:53 test-recovery start
+08:20:57 fresh-slowFine exit=0 251s
+08:21:00 test-recovery exit=1 7s
+08:21:01 checked-late5 start
+08:21:01 checked-slowFine start
+08:21:01 checked-issued start
+08:21:01 checked-step start
+08:21:07 trace-recovery start
+08:21:16 trace-recovery exit=1 9s
+08:22:03 fresh-late5 exit=0 317s
+08:22:07 checked-work8 start
+08:22:07 checked-slow start
+08:22:31 bench-adverse start
+08:22:49 bench-all start
+08:23:09 bench-all exit=1 20s
+08:23:11 bench-adverse exit=1 40s
+08:23:24 checked-issued exit=0 143s
+08:23:30 checked-step exit=0 149s
+08:23:42 fresh-stepFine exit=0 515s
+08:23:43 scope-all start
+08:23:48 scope-adverse start
+08:24:03 scope-all exit=1 20s
+08:24:40 fresh-workFine exit=0 573s
+08:24:48 checked-slow exit=0 161s
+08:24:48 scope-adverse exit=0 60s
+08:24:51 agree-all start
+08:24:56 checked-work8 exit=0 169s
+08:25:06 agree-all exit=1 15s
+08:25:17 checked-idle5 exit=0 311s
+08:25:34 checked-ride5 exit=0 328s
+08:25:40 diagnostic-card start
+08:25:48 partial-seal start
+08:25:51 partial-seal exit=0 3s
+08:25:56 diagnostic-card exit=1 16s
+08:26:05 bound-all start
+08:26:10 checked-slowFine exit=0 309s
+08:27:03 checked-late5 exit=0 362s
+08:27:14 seals2 start
+08:27:17 seals2 exit=0 3s
+08:27:23 bound-all exit=1 78s
+08:28:04 rerun-i start
+08:28:58 final-setup start
+08:28:58 final-routine-check start
+08:28:58 final-challenge start
+08:28:58 final-sequence start
+08:29:06 final-setup exit=0 8s
+08:29:09 metal start
+08:29:09 metal exit=0 0s
+08:29:09 supply start
+08:29:09 supply exit=0 0s
+08:29:09 reserve start
+08:29:10 reserve exit=0 1s
+08:29:10 inlet start
+08:29:10 inlet exit=0 0s
+08:29:10 discharge start
+08:29:10 checked-stepFine exit=0 544s
+08:29:10 discharge exit=0 0s
+08:29:10 automount start
+08:29:12 automount exit=0 2s
+08:29:29 final-challenge exit=0 31s
+08:29:30 checked-workFine exit=0 564s
+08:29:33 rerun-i exit=1 89s
+08:29:37 finish-pairs start
+08:29:38 finish-pairs exit=0 1s
+08:29:38 written-meters start
+08:29:39 written-meters exit=0 1s
+08:29:39 final-sequence exit=0 41s
+08:29:41 final-routine-check exit=0 43s
+08:30:01 synced-i start
+08:30:01 synced-i exit=1 0s
+08:30:05 match-i start
+08:31:17 loop-window start
+08:31:17 loop-window exit=0 0s
+08:32:41 match-i exit=0 156s
+08:34:40 leadgen start
+08:34:40 leadgen exit=0 0s
+08:34:53 priority start
+08:34:53 priority exit=0 0s
+08:34:53 cli2 start
+08:34:57 cli2 exit=0 4s
+08:34:57 forms2 start
+08:34:57 forms2 exit=0 0s
+08:35:32 gap2 start
+08:35:33 gap2 exit=0 1s
+08:35:33 forms3 start
+08:35:33 forms3 exit=0 0s
+08:35:33 newsetup start
+08:35:38 candidate-routine-check start
+08:35:38 candidate-sequence start
+08:35:38 candidate-challenge start
+08:35:38 candidate-integrated start
+08:35:40 newsetup exit=0 7s
+08:36:08 candidate-challenge exit=0 30s
+08:36:19 candidate-sequence exit=0 41s
+08:36:20 candidate-routine-check exit=0 42s
+08:36:26 charge-new start
+08:36:26 charge-new exit=0 0s
+08:36:26 charge-reopen start
+08:36:34 charge-reopen exit=0 7s
+08:38:16 candidate-integrated exit=0 158s
+08:38:19 recount-final start
+08:38:19 recount-final exit=0 0s
+08:38:19 feedback-final start
+08:38:19 feedback-final exit=0 0s

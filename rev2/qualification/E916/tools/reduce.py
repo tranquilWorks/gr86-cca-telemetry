@@ -55,11 +55,11 @@ def envelope(path, blobs):
             z.writestr(zipfile.ZipInfo(key,(2026,12,20,0,0,0)),b,compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
 
 
-def path16(tag):
-    return P/"pulses"/(tag+".zip")
+def path16(tag,folder=P):
+    return folder/"pulses"/(tag+".zip")
 
 
-def pack(tag,work):
+def pack(tag,work,folder=P):
     reference=tag not in NAMES
     root=work/("reference" if reference else "c-"+tag)
     data=json.loads((root/"solver-HOLD.json").read_text())
@@ -121,9 +121,9 @@ def pack(tag,work):
            "totals.json":(json.dumps(metrics,indent=1)+"\n").encode()}
     if not reference:
         blobs["states.csv"]=(root/(stem+".states")).read_bytes()
-    path16(tag).parent.mkdir(exist_ok=True)
-    envelope(path16(tag),blobs)
-    print("sealed",tag,total,path16(tag).stat().st_size,flush=True)
+    path16(tag,folder).parent.mkdir(exist_ok=True)
+    envelope(path16(tag,folder),blobs)
+    print("sealed",tag,total,path16(tag,folder).stat().st_size,flush=True)
 
 
 def close(a,b):
@@ -133,9 +133,9 @@ def close(a,b):
         return a==b
 
 
-def check(tag,truth,summary,z0):
+def check(tag,truth,summary,z0,folder=P):
     reference=tag not in NAMES
-    with zipfile.ZipFile(path16(tag)) as z:
+    with zipfile.ZipFile(path16(tag,folder)) as z:
         stock={"pairs.csv","audit.csv","phases.csv","case.csv","solver.json","totals.json"}
         if not reference:
             stock.add("states.csv")

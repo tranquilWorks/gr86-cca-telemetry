@@ -4,6 +4,8 @@ import datetime as dt
 import json
 from pathlib import Path
 import subprocess
+import shutil
+from hashlib import sha256
 import sys
 import tempfile
 import zipfile
@@ -20,9 +22,9 @@ def test():
     counter=0
     with tempfile.TemporaryDirectory() as temp:
         folder=Path(temp)/"record"
-        def cmd(*args,why=None):
+        def cmd(*args,why=None,where=folder):
             nonlocal counter
-            job=subprocess.run([sys.executable,"-B",str(E/"operator/evidence.py"),args[0],str(folder),*args[1:]],
+            job=subprocess.run([sys.executable,"-B",str(E/"operator/evidence.py"),args[0],str(where),*args[1:]],
                                text=True,capture_output=True)
             if why:
                 check(job.returncode and why in job.stderr,(why,job.stderr[-220:]))
@@ -30,6 +32,31 @@ def test():
                 return
             check(not job.returncode,job.stderr[-480:])
             return job.stdout.strip()
+
+        def challenge(k,operation,opt,mb):
+            # Never "repair" a rejected run to manufacture a successful test.
+            # Clone a valid synthetic history into a different throw-away directory.
+            bad=shutil.copytree(folder,folder.parent/(k+"-"+operation))
+            raw=bad/(k+"-initial.bin")
+            with raw.open("r+b") as f:
+                if operation=="preflight":
+                    f.seek(-1,2)
+                f.write(b"\x00")
+            original=raw.read_bytes()
+            cmd(operation,*opt,where=bad,why="nonblank flash")
+            saved=bad/(k+"-quarantine.bin")
+            info=json.loads((bad/(k+"-quarantine.json")).read_bytes())
+            check(saved.read_bytes()==original==raw.read_bytes() and info["target"]==k
+                  and info["mac"]==opt[2] and info["initial_sha256"]==sha256(original).hexdigest()
+                  and not (bad/(k+"-"+operation+".json")).exists(),"missing original quarantine")
+            raw.write_bytes(b"\xff"*(mb<<20))
+            for op in ("begin","preflight","claim"):
+                cmd(op,*opt,where=bad,why="quarantined acquisition")
+            cmd("pack",str(bad.parent/"refused"),where=bad,why="quarantined acquisition")
+            (bad/(k+"-quarantine.json")).unlink()
+            cmd("claim",*opt,where=bad,why="quarantined acquisition")
+            check(saved.read_bytes()==original,"preserved dump changed")
+            shutil.rmtree(bad)
 
         cmd("draft","cold","restored")
         path=folder/"journal.json"
@@ -62,21 +89,17 @@ def test():
             cmd("preflight",*opt,why="missing or linked")
             raw.write_bytes(b"\xff"*((mb<<20)-1))
             cmd("preflight",*opt,why="full dump length")
-            with raw.open("ab") as f:
-                f.write(b"\x00")
-            cmd("preflight",*opt,why="nonblank flash")
-            check(raw.read_bytes()[-1]==0 and not (folder/(k+"-preflight.json")).exists(),"quarantine")
-            # Simulated substitutions for testing only. Preserve real failed originals.
             raw.write_bytes(b"\xff"*(mb<<20))
+            challenge(k,"preflight",opt,mb)
             cap.write_bytes(encode(dict(acquisition,nonce="b"*64)))
             cmd("preflight",*opt,why="capture identity")
             cap.write_bytes(encode(acquisition))
             cmd("claim",*opt,why="missing or linked")
             cmd("preflight",*opt)
-            with raw.open("r+b") as f:
-                f.write(b"\x00")
-            cmd("claim",*opt,why="nonblank flash")
-            raw.write_bytes(b"\xff"*(mb<<20))
+            challenge(k,"claim",opt,mb)
+            cap.write_bytes(encode(dict(acquisition,rom_held=1)))
+            cmd("claim",*opt,why="acquisition changed after preflight")
+            cap.write_bytes(encode(acquisition))
             cmd("claim",*opt[:-1],"other-probe",why="live identity mismatch")
             code=cmd("claim",*opt)
             cmd("claim",*opt,why="already written or claimed")
@@ -119,6 +142,16 @@ def test():
         journal["power_removed_utc"]=stamp(now())
         log()
         target=folder.parent/"provision"
+        for k in ("logger","display"):
+            check_path=folder/(k+"-capture.json")
+            ok=check_path.read_bytes()
+            check_path.write_text("{}")
+            cmd("pack",str(target),why="acquisition changed before pack")
+            check_path.write_bytes(ok)
+            hard=folder/"alias"
+            hard.hardlink_to(folder/(k+"-initial.bin"))
+            cmd("pack",str(target),why="missing or linked")
+            hard.unlink()
         cmd("pack",str(target))
         with zipfile.ZipFile(target) as z:
             check(len(z.namelist())==9 and z.testzip() is None,"reopen")

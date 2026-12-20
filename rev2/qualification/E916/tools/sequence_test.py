@@ -102,10 +102,53 @@ def challenge(folder,run,cli):
         print("REFUSED missing postflash artifact")
     finally:
         run["artifacts"]["postflash"]=old
+    old=run["artifacts"].pop("gap_proof")
+    try:
+        cli(False,"evidence scope")
+        print("REFUSED missing gap archive")
+    finally:
+        run["artifacts"]["gap_proof"]=old
+    with zipfile.ZipFile(folder/"gap_proof") as z:
+        parts={k:z.read(k) for k in z.namelist()}
+    def altered(why,changes):
+        tmp=io.BytesIO()
+        with zipfile.ZipFile(tmp,"w") as z:
+            for name,item in dict(parts,**changes).items():
+                if item is not None:
+                    z.writestr(name,item)
+        trial("gap_proof",tmp.getvalue(),why)
+    w=json.loads(parts["scope.json"])
+    bound=w["outages"][0]
+    for change,reason in [
+        (dict(acquisition_id="0"*32),"gap acquisition"),
+        (dict(clock="unrelated"),"gap acquisition"),
+        (dict(edge_us=False),"gap scope fields"),
+        (dict(alignment_error_us=0),"gap scope fields"),
+        (dict(outages=[]),"gap scope fields"),
+        (dict(outages=[dict(bound,before="B")]),"gap cycle order"),
+        (dict(outages=[dict(bound,utc_start=bound["utc_start"]-1000000)]),"outside verified gap"),
+        (dict(outages=[dict(bound,utc_end=bound["utc_end"]-100000)]),"guarded F1 recovery"),
+        (dict(zero_utc_us=w["zero_utc_us"]-10000),"GPS and scope clock disagreement")]:
+        altered(reason,{"scope.json":json.dumps(dict(w,**change))})
+    segment=next(k for k in parts if k.endswith(".GR1"))
+    altered("gap archive members",{"trip.json":None})
+    altered("gap archive format",{"../other":b"test"})
+    altered("fresh decode or clock join",{segment:parts[segment][:-1]})
+    # Regenerate the trip digests after changing a valid GB1 field and CRC.
+    # The fresh join alone would accept these bytes. The bus must disagree.
+    import struct,zlib
+    changed=bytearray(parts[segment])
+    changed[35]=3
+    changed[60:64]=struct.pack("<I",zlib.crc32(changed[32:60]))
+    trip=json.loads(parts["trip.json"])
+    for session in trip["sessions"]:
+        if session["folder"].endswith(segment[:8]):
+            session["sha256"]=[hashlib.sha256(changed).hexdigest()]
+    altered("does not match first SD bus bytes",{segment:changed,"trip.json":json.dumps(trip)})
     prewrite_cases(folder,trial)
     ok=cli(True,"MANUAL REVIEW REQUIRED")
     print("PASS representative blank -> two targets -> station -> A01 -> installed phase,",
-          len(errors)+1,"refusals, automatic release",ok["automatic_release"])
+          len(errors)+2,"refusals, automatic release",ok["automatic_release"])
 
 
 def routine_cases(unit, changed):

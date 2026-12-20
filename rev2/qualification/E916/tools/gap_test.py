@@ -1,6 +1,8 @@
 """Exercise the public gap CLI with two synthetic profile-7 families and adversarial records."""
 from pathlib import Path
 import copy
+from hashlib import sha256
+import zipfile
 import json
 import sys
 import subprocess
@@ -58,6 +60,24 @@ def test():
             else:
                 require(q.returncode!=0 and failure in q.stderr,(failure,q.stderr))
         probe()
+        scope=p/"scope.json"
+        witness=dict(edge_us=100,serial="dry",clock="scope",acquisition_id="a"*32,
+                     zero_utc_us=1797206406000000,alignment_error_us=50,
+                     outages=[dict(before="A",after="B",utc_start=base["utc_start"],utc_end=base["utc_end"])])
+        scope.write_text(json.dumps(witness))
+        archive=p/"gap_proof"
+        cli=[sys.executable,"-B",str(E/"operator/gap_archive.py"),str(src),str(p/"trip.json"),str(scope),str(archive)]
+        packed=json.loads(subprocess.check_output(cli,timeout=20))
+        require(packed["intervals"][0]["gap"]==goal["intervals"][0] and
+                packed["sha256"]==sha256(archive.read_bytes()).hexdigest(),"gap seal readback")
+        with zipfile.ZipFile(archive) as z:
+            require(sorted(z.namelist())==["00000001.GR1","00000002.GR1","scope.json","trip.json"]
+                    and z.testzip() is None and json.loads(z.read("scope.json"))==witness
+                    and json.loads(z.read("trip.json"))==plan and
+                    all(z.read(f.name)==f.read_bytes() for f in src.glob("*.GR1")),"gap seal sources")
+        require(subprocess.run(cli,capture_output=True,timeout=20).returncode!=0 and
+                sha256(archive.read_bytes()).hexdigest()==packed["sha256"],"overwritten gap proof")
+        print("PASS reopened the four original A01 archive members. Overwrite refused.")
         probe("identity",before=b["boot"])
         probe("adjacent reset",before=b["boot"],after=a["boot"])
         probe("wrong unit",unit="0"*15+"6")

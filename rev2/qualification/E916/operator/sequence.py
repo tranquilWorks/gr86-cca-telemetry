@@ -172,8 +172,13 @@ def review_history(generations):
         check(set(boots)==set(meta["cycle_ids"]) and len(boots)>=2, "missing cold or restored capture")
         proof=read(paths["postflash"])
         loaded(meta,b,c,proof,boots,mac)
+        good={}
         with paths["reset_and_bulk"].open(encoding="utf-8-sig",newline="") as trace:
-            first=min(number(r["t_us"]) for r in csv.DictReader(trace) if r["input_good"]=="1")
+            for r in csv.DictReader(trace):
+                if r["input_good"]=="1":
+                    good.setdefault(r["cycle"],number(r["t_us"]))
+        check(list(good)==meta["cycle_ids"],"gap F1 coverage")
+        first=min(good.values())
         coverage(proof,max(number(pkt["closing_end_us"]) for pkt in packets.values())-first)
         check(set(boots.values()).isdisjoint({station["before_boot"],station["after_boot"],meta.get("installed_boot")}),
               "postflash station boot replay")
@@ -187,6 +192,8 @@ def review_history(generations):
             check(seen.isdisjoint(boots.values()) and nonces.isdisjoint(challenges),"postflash history replay")
         seen.update([c["acquisition_id"],*boots.values(),station["before_boot"],station["after_boot"],meta.get("installed_boot")])
         nonces.update(challenges+reserved)
+        import gap_archive
+        gap_archive.verify(paths["gap_proof"],meta,c,proof,packets,good)
 
 
 def serial(folder, record, proof):

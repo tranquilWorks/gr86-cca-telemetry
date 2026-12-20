@@ -81,7 +81,8 @@ def representative(folder,meta,rows,first=False):
         blank(folder,meta,a["I04"],a["I05"],json.loads((folder/"station").read_bytes()))
     uart=json.loads((folder/"startup_uart").read_bytes())
     post(folder,meta,a["A01"],a["I05"],{k:v["boot_reply"].split()[-1] for k,v in uart.items()})
-    for k in ("blank_currents","provision","postflash"):
+    paired_cards(folder,meta,uart)
+    for k in ("blank_currents","provision","postflash","gap_proof"):
         meta["artifacts"][k].update(file=k,sha256=hashlib.sha256((folder/k).read_bytes()).hexdigest())
 
 
@@ -110,3 +111,69 @@ def serial(folder,meta,station):
     post(folder,meta,start,b,{"functional":start["boot"]})
     start.update(ble_us=1300000,ble_automatic=True,ble_boot=start["boot"],ble_clock=start["clock"],synced=True)
     (folder/"startup").write_text(json.dumps(start))
+
+
+def paired_cards(folder,meta,uart):
+    """Dispose with the rest of the two-cycle test. Match the independently checked SD prefixes."""
+    import struct
+    import zlib
+    import gap_archive
+    post=json.loads((folder/"postflash").read_bytes())
+    keys=meta["cycle_ids"]
+    assert keys==["A","B"]
+    origin=gap_archive.microseconds(post["power_on_utc"])+700000
+    witness=gap_archive.draft(keys)
+    witness.update(serial=meta["serial"],acquisition_id=post["acquisition_id"],
+                   clock=meta["channels"]["reset_and_bulk"],zero_utc_us=origin,
+                   alignment_error_us=50,edge_us=100)
+    import csv
+    with (folder/"reset_and_bulk").open() as trace:
+        recovery=min(round(float(r["t_us"])) for r in csv.DictReader(trace)
+                     if r["cycle"]=="B" and r["input_good"]=="1")
+    witness["outages"][0].update(utc_start=origin+recovery-150000,utc_end=origin+recovery+1000)
+    plan=dict(trip="synthetic-"+post["acquisition_id"],sessions=[],
+              unit="%016x"%int.from_bytes(bytes.fromhex(meta["unit"].replace(":","")),"little"))
+    blobs={}
+    for index,key in enumerate(keys):
+        p=uart[key]
+        blob=bytearray.fromhex(p["bus"]["prefix_hex"])
+        family,=struct.unpack_from("<I",blob,36)
+        seq=struct.unpack_from("<I",blob,68)[0]+1
+        def add(tag,t,*data,fmt="III"):
+            nonlocal seq
+            packet=struct.pack("<3sBIQ"+fmt,tag,1,seq,t,*data)
+            assert len(packet)==28
+            blob.extend(packet+struct.pack("<I",zlib.crc32(blob[-4:]+packet)))
+            seq+=1
+        initial,=struct.unpack_from("<Q",blob,72)
+        constants=struct.pack("<12f",.1,3.2,.2,4.6,.001,.1,3.2,.2,4.6,.001,.1,.9)
+        for i in range(4 if blob[64:67]==b"GK1" else 0):
+            packet=struct.pack("<3sBIQ12s",b"GQ1",i,seq,initial,constants[12*i:12*i+12])
+            blob.extend(packet+struct.pack("<I",zlib.crc32(blob[-4:]+packet)))
+            seq+=1
+        # Begin the synthetic fix series on the next UTC second after mount.
+        phase=int((origin+p["mapping"]["epoch_us"]+initial*1.00025)//1000000)+1
+        for i in range(12):
+            common=phase*1000000+i*100000-origin
+            t=round((common-p["mapping"]["epoch_us"])/(1+p["mapping"]["ppm"]*1e-6))
+            utc=gap_archive.EPOCH+dt.timedelta(microseconds=origin+common)
+            day=int(utc.strftime("%Y%m%d"))
+            ms=(utc.hour*3600+utc.minute*60+utc.second)*1000+utc.microsecond//1000
+            if not i%10:
+                add(b"GP1",t,1000000,1,1+i//10)
+            if i:
+                add(b"GZ1",t+110000,day,ms-100,i)
+            add(b"GT2",t+110000,day,ms,i+1)
+            add(b"GL1",t+110000,332000000,-1120000000,i+1,fmt="iiI")
+            add(b"GV1",t+110000,10000,0,i+1)
+        name=f"{family:08X}.GR1"
+        blobs[name]=blob
+        plan["sessions"].append(dict(trip=plan["trip"],folder=name[:8],boot=post["boots"][key].lower(),
+                                     sha256=[hashlib.sha256(blob).hexdigest()]))
+    for s in plan["sessions"]:
+        s["folder"]="%03d-%s"%(sorted(blobs).index(s["folder"]+".GR1"),s["folder"])
+    with zipfile.ZipFile(folder/"gap_proof","w") as z:
+        z.writestr(zipfile.ZipInfo("trip.json"),json.dumps(plan))
+        z.writestr(zipfile.ZipInfo("scope.json"),json.dumps(witness))
+        for name,b in blobs.items():
+            z.writestr(zipfile.ZipInfo(name),b)

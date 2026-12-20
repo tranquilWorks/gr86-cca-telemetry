@@ -10,8 +10,8 @@ import factory
 
 # Search and engineering order, never an offer. Target complete MPN lines including shared usage.
 FOCUS=[
-    ("R155","RNCF0603TKY4K70","JLC Global exact Stackpole 738-RNCF0603TKY4K70CT-ND. If refused reopen SNS limits and drift."),
-    ("C407","FMR0H104ZF","JLC Global Element14 UK 2708920. Require pulse, duty, factory iron, shipping and leak approval first. See PHV study."),
+    ("R155","RNCF0603TKY4K70","JLC Global exact Stackpole 738-RNCF0603TKY4K70CT-ND. If refused check U151 feedback and drift for C6195386 (different W grade, unapproved)."),
+    ("C407","FMR0H104ZF","Check LCSC lead C4360891 through JLC. Global fallback Element14 UK 2708920. Require pulse, duty, factory iron, shipping and leak approval first. See PHV study."),
     ("D101","SDT15150VP5-13D","Resolve wave vs top SMT. Prove forward and reverse envelopes through hot 0.8 A."),
     ("J1201","USB4105-GF-A","Global or preorder exact suffix. Prove edge, stakes and inspection of 16 signals and four factory stakes."),
     ("U122","LM4030AMF-4.096/NOPB","Global exact grade for issued circuit only. May retire with U121."),
@@ -21,8 +21,8 @@ FOCUS=[
     ("L121","7443551600","Do not transfer supply to trial 7443551181. Verify end use and hot inductance."),
     ("R121","RT0603BRD0723K7L","COT resistor issued only. Trial 21.5k is a different part."),
     ("C131 C136 C507","16SVT100M","No small-bank substitution. Preserve C507 independently and verify ESR."),
-    ("C162","PXTE010M477E040STU","Retain. Verify ramp, life, ripple, hot recharge and reverse path."),
-    ("C206","6TPE680MI","Retain. Qualify discharge, leakage and no recharge in traffic.")
+    ("C162","PXTE010M477E040STU","Retain. Verify 470 uA leakage lead, ramp, life, ripple, hot recharge and reverse path."),
+    ("C206","6TPE680MI","Retain. Verify hot leakage, 428.4 uA rated screen, isolation and no recharge in traffic.")
 ]
 
 

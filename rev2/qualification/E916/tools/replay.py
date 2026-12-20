@@ -64,7 +64,7 @@ def instrument(s):
     std::ofstream log15(''')
 
 
-def main():
+def main(extension=None):
     work = Path(sys.argv[1]).resolve()
     group = sys.argv[3]
     reference = group == "reference"
@@ -107,6 +107,8 @@ def main():
             active.advance(''')
         else:
             code = physical.modify(code,replace,group)
+            if extension is not None:
+                code = extension(code,replace)
         path = path.with_name("meter16.cpp")
         path.write_text(code)
         model.iso.exe = path.with_suffix("")

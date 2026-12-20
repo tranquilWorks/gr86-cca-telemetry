@@ -43,6 +43,20 @@ REFUSED startup_uart SD UART cycle coverage
 REFUSED ble_events missing BLE cycle
 REFUSED ble_events late or unsupported BLE recovery
 REFUSED missing postflash artifact
+REFUSED missing gap archive
+REFUSED gap_proof gap acquisition or clock
+REFUSED gap_proof gap acquisition or clock
+REFUSED gap_proof gap scope fields
+REFUSED gap_proof gap scope fields
+REFUSED gap_proof gap scope fields
+REFUSED gap_proof gap cycle order
+REFUSED gap_proof outage outside verified gap
+REFUSED gap_proof gap does not contain guarded F1 recovery
+REFUSED gap_proof gap GPS and scope clock disagreement
+REFUSED gap_proof gap archive members
+REFUSED gap_proof gap archive format
+REFUSED gap_proof fresh decode or clock join rejected
+REFUSED gap_proof gap GR1 does not match first SD bus bytes
 REFUSED provision missing or ambiguous readback
 REFUSED provision missing or ambiguous readback
 REFUSED provision full dump length
@@ -70,4 +84,4 @@ REFUSED provision sequence clock order or UTC day
 REFUSED provision sequence clock order or UTC day
 REFUSED provision premature receipt
 PASS 26 prewrite, raw and shutdown refusals
-PASS representative blank -> two targets -> station -> A01 -> installed phase, 63 refusals, automatic release False
+PASS representative blank -> two targets -> station -> A01 -> installed phase, 77 refusals, automatic release False

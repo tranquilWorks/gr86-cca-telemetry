@@ -3,6 +3,7 @@ from functools import lru_cache
 from hashlib import sha256
 import datetime as dt
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -40,6 +41,8 @@ def raw_file(path, size=None):
 def save(path, data):
     with path.open("xb") as output:
         output.write(encode(data))
+        output.flush()
+        os.fsync(output.fileno())
     check(raw_file(path)==encode(data), "record write failed")
 
 
@@ -124,11 +127,38 @@ def proof(z,j):
     ordered(j["targets"]["display"]["released_utc"],j["power_removed_utc"])
 
 
+def available(folder):
+    """One rejected dump stops both targets for this acquisition, even if later replaced."""
+    check(folder.is_dir() and not folder.is_symlink() and
+          not folder.resolve().is_relative_to(Path(__file__).resolve().parents[4]),"external records only")
+    check(not any(folder.glob("*-quarantine.*")),"quarantined acquisition, preserve and segregate both targets")
+
+
+def initial(folder,k,j):
+    """Do not overwrite the capture or permit a retry on a different dump."""
+    raw=raw_file(folder/(k+"-initial.bin"),PROFILES[k][1]<<20)
+    if raw.count(255)!=len(raw):
+        # Exclusive write before any further action. Even an incomplete
+        # preservation attempt blocks future commands on this acquisition.
+        snapshot=folder/(k+"-quarantine.bin")
+        with snapshot.open("xb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        check(raw_file(snapshot,len(raw))==raw,"quarantine readback")
+        a=j["targets"][k]
+        receipt=dict(status="QUARANTINE",target=k,observed_utc=stamp(now()),bytes=len(raw),
+                     initial_sha256=sha256(raw).hexdigest(),mac=a.get("mac"),probe_id=a.get("probe_id"),
+                     acquisition_id=j.get("acquisition_id"),lot=j.get("lot"),serial=j.get("serial"))
+        save(folder/(k+"-quarantine.json"),receipt)
+        raise ValueError("nonblank flash, quarantine intact")
+    return raw
+
+
 def record(folder,k,operation,mac,probe):
     """Fixture supplies the fresh capture. Only a validated claim may precede a write."""
     folder=Path(folder)
-    check(folder.is_dir() and not folder.is_symlink() and
-          not folder.resolve().is_relative_to(Path(__file__).resolve().parents[4]),"external records only")
+    available(folder)
     j=loads(raw_file(folder/"journal.json"))
     a=j["targets"][k]
     r=roster(j,k)
@@ -148,7 +178,7 @@ def record(folder,k,operation,mac,probe):
         verify(j,"logger",*prior)
         ordered(log["released_utc"],j["logger_power_removed_utc"])
         check(log["checks"]["verified_regions"] is True, "logger verification missing")
-        untouched("logger",raw_file(folder/"logger-initial.bin",8<<20))
+        untouched("logger",initial(folder,"logger",j))
         check(sha256(raw_file(folder/"logger-readback.bin",8<<20)).hexdigest()==PROFILES["logger"][-1],
               "logger readback mismatch")
     else:
@@ -163,9 +193,9 @@ def record(folder,k,operation,mac,probe):
         ordered(j["logger_power_removed_utc"] if k=="display" else j["i04_utc"],obj["opened_utc"])
         save(file("request.json"),obj)
         return obj["nonce"]
+    marker=untouched(k,initial(folder,k,j))
     request=read("request")
     capture=read("capture")
-    marker=untouched(k,raw_file(raw,r["capacity_MiB"]<<20))
     if operation=="preflight":
         obj=dict(request=request,capture=capture,checked_utc=stamp(now()),initial_sha256=marker)
         verify(j,k,obj,complete=False)
@@ -173,10 +203,11 @@ def record(folder,k,operation,mac,probe):
     else:
         check(operation=="claim","unknown command")
         g=read("preflight")
-        check(g["capture"]==capture and g["request"]==request and g["initial_sha256"]==marker,
+        check(digest(g["capture"])==digest(capture) and digest(g["request"])==digest(request) and g["initial_sha256"]==marker,
               "acquisition changed after preflight")
         obj=dict(preflight_sha256=digest(g),target=k,mac=mac,probe_id=probe,
                  claimed_utc=stamp(now()),nonce=secrets.token_hex(32))
         verify(j,k,g,obj,complete=False)
+        available(folder)
         save(file("claim.json"),obj)
     return digest(obj)

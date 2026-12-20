@@ -27,7 +27,7 @@ text=text.replace("PASS two exact E9.14","PASS two exact E9.16").replace("PASS D
 text=text.replace("for owners,d,count in (('U401','','366'),('C407 U401','fallback','365')):",
     "bad(population,dict(doc,owner_refs='C407 U401'))\nfor owners,d,count in (('U401','','366'),):")
 text=text.replace('two exact E9.16 populations and 31 refused','U401-only E9.16 population and 24 refused')
-NEW = ("blank_currents","provision","postflash")
+NEW = ("blank_currents","provision","postflash","gap_proof")
 
 
 def patch(f, a, b, count=1):
@@ -42,6 +42,15 @@ def stage_code(p):
         path.write_text(path.read_text().replace("E9.14","E9.16"))
     shutil.copyfile(HOME/"operator/prewrite.py",p/"prewrite.py")
     shutil.copyfile(HOME/"operator/sequence.py",p/"sequence.py")
+    for module in ("gap.py","gap_archive.py"):
+        shutil.copyfile(HOME/"operator"/module,p/module)
+    patch(p/"gap.py",'Path(__file__).resolve().parents[2]/"E9/desktop/reconstruct.py"',
+          'Path('+repr(str(HOME.with_name("E9")/"desktop/reconstruct.py"))+')')
+    # The old canned prefixes always used family #4, even on later reboots.
+    # Derive distinct names for the two synthetic GR1 recordings on one card.
+    patch(p/"sd_test.py","seed=zlib.crc32(struct.pack('<IQ',4,mount))",
+          "family=token%0xfffffffe+1\n    seed=zlib.crc32(struct.pack('<IQ',family,mount))")
+    patch(p/"sd_test.py","raw(b'GB1',1,4,token","raw(b'GB1',1,family,token")
     shutil.copyfile(F/"operator/flash_check.py",p/"flash_check.py")
     shutil.copyfile(HOME/"tools/dry_unit.py",p/"dry_unit.py")
     for k in ("logger","display"):
@@ -59,10 +68,10 @@ def stage_code(p):
     trial=Trial(folder,run,cli)""")
     patch(p/"routine_test.py","    original=json.loads((unit/'startup').read_bytes())",
           "    from sequence_test import routine_cases\n    routine_cases(unit,changed)\n    original=json.loads((unit/'startup').read_bytes())")
-    patch(p/"inspect_run.py", "required='display_runs", "required='blank_currents provision postflash display_runs")
+    patch(p/"inspect_run.py", "required='display_runs", "required='blank_currents provision postflash gap_proof display_runs")
     patch(p/"acquisitions.py","('rails','branch_currents')","('rails','blank_currents')")
     patch(p/"acquisitions.py","('station','power_cycle')","('station','power_cycle','provision')")
-    patch(p/"acquisitions.py","'scope_power','startup_uart')","'scope_power','startup_uart','postflash','branch_currents')")
+    patch(p/"acquisitions.py","'scope_power','startup_uart')","'scope_power','startup_uart','postflash','gap_proof','branch_currents')")
     patch(p/"dispositions.py","\ndef routine_digest(meta):",
           "    from sequence import review_history\n    review_history(generations)\n\n\ndef routine_digest(meta):")
     r=p/"routine.py"
@@ -85,10 +94,33 @@ def stage_code(p):
         seen['nonce'].update((pkt['commands'][0].strip(),pkt['close_command'].strip()))
     # inspect(first)""")
     # Extend the synthetic test fixtures only. Never derive missing fields when validating evidence.
+    # Each synthetic timing perturbation has its own SD prefix. Keep the
+    # disposable paired card synchronized, without touching inspector logic.
+    patch(p/"fixture99.py", "            if renew:", """            if changes and 'startup_uart' in changes and 'gap_proof' not in changes:
+                from dry_unit import paired_cards
+                card=self.folder/'gap_proof'
+                saved[card]=card.read_bytes()
+                packets=self.doc('startup_uart')
+                if set(packets)=={'A','B'} and all('prefix_hex' in a.get('bus',{}) and 'mapping' in a for a in packets.values()):
+                    paired_cards(self.folder,self.run,packets)
+                    self.run['artifacts']['gap_proof']['sha256']=digest(card)
+            if renew:""")
+    patch(p/"test.py", "    cli(True,'MANUAL REVIEW REQUIRED')\n    profile.write_bytes(before)",
+          """    gap_original=(folder/'gap_proof').read_bytes()
+    dry_unit.paired_cards(folder,run,loads((folder/'startup_uart').read_bytes()))
+    run['artifacts']['gap_proof']['sha256']=digest(folder/'gap_proof')
+    cli(True,'MANUAL REVIEW REQUIRED')
+    profile.write_bytes(before)
+    (folder/'gap_proof').write_bytes(gap_original)
+    run['artifacts']['gap_proof']['sha256']=digest(folder/'gap_proof')""",2)
+    patch(p/"test.py","        if k=='attempts':refresh(folder,run)","""        if k=='attempts':
+            refresh(folder,run)
+            dry_unit.paired_cards(folder,run,loads((folder/'startup_uart').read_bytes()))
+            run['artifacts']['gap_proof']['sha256']=digest(folder/'gap_proof')""")
     patch(p/"test.py","    refresh(folder,run)\n    from box_test",
           "    refresh(folder,run)\n    import dry_unit\n    dry_unit.representative(folder,run,records,True)\n    from box_test")
     patch(p/"test.py","('reset_and_bulk','scope_power','startup_uart','phase','pressure')",
-          "('reset_and_bulk','scope_power','startup_uart','postflash','branch_currents','phase','pressure')")
+          "('reset_and_bulk','scope_power','startup_uart','postflash','gap_proof','branch_currents','phase','pressure')")
     patch(p/"routine_test.py","        r['files']={k:digest(unit/k)",
           "        import dry_unit\n        dry_unit.serial(unit,r,station)\n        r['files']={k:digest(unit/k)")
     patch(p/"utc_test.py","        if not failed:\n            next", """        if not failed:
@@ -96,7 +128,7 @@ def stage_code(p):
             dry_unit.utc_partial(folder,meta,rows,station)
             next""")
     patch(p/"retest_test.py","scope_power reset_and_bulk startup_uart",
-          "scope_power reset_and_bulk startup_uart postflash branch_currents",3)
+          "scope_power reset_and_bulk startup_uart postflash gap_proof branch_currents",3)
     patch(p/"retest_test.py","    refresh(folder,meta)", """    refresh(folder,meta)
     import dry_unit
     dry_unit.representative(folder,meta,rows)
@@ -130,7 +162,7 @@ def finish(p):
             s+=" Verify shutdown and receipt I04 before provisioning."
         if r["test_id"]=="I05":
             s=("After I04 bind the S3 MAC, SKU, probe and writable state. For each target require begin, fresh full read, all-FF preflight and one-use claim before write. Record claim_sha256 in the write log. Require logger release before logger_power_removed_utc before display first read. "
-               "Hold ROM through complete pre-boot readback of each target and compare all bytes before release. Quarantine unexpected nonblank targets. "
+               "Hold ROM through complete pre-boot readback of each target and compare all bytes before release. Keep the untouched capture and quarantine snapshot. Any nonblank dump locks both targets in this acquisition. "
                "Retain the [provision archive](../../operator/SEQUENCE.md). Record power_removed_utc after display release and before station startup. Then boot the logger for the sweep. "+s)
             s=s.replace("Remove the stimulus and connect the sensor or functional setup while off. ","")
             s=s.replace("Check IMU orientation, storage, passive CAN, screen, phone and navigation startup in their approved configurations. ","")
@@ -140,7 +172,7 @@ def finish(p):
         if r["test_id"]=="A01":
             s=("After I05 connect required loads and media while off. Trigger before fresh power. Record postflash, off-state zeros before and after, "
                "loaded currents, reset, worker, detect, enable, independent SD traffic, ready, first write, durable telemetry sync and BLE for cold and restored cycles. "
-               "Both deadlines are 5 s from each F1 crossing including retries and uncertainty. For each reset retain a [fresh gap decode](../../operator/SEQUENCE.md#timestamped-recovery) and the independent UTC outage interval. "
+               "Both deadlines are 5 s from each F1 crossing including retries and uncertainty. Attach gap_proof with the raw GR1 captures, trip and calibrated scope bounds. For each reset require a [fresh gap decode](../../operator/SEQUENCE.md#timestamped-recovery) and the independent UTC outage interval. "
                "Scope U153 isolation and R165 decay to 0.30 V within 4.2 ms without rebound. Verify IMU orientation, storage, passive CAN, navigation, pressure, screen and phone. "+s)
         if r["test_id"]=="I07":
             s+=" Reject incomplete postflash evidence, stale challenges or a failed deadline."
@@ -155,7 +187,7 @@ def finish(p):
             s=s.replace(old,new)
         s=s.replace("E9.14 RFQ","E9.16 RFQ").replace("E9.14","E9.16")
         s=s.replace("rails branch_currents","rails blank_currents").replace("`station power_cycle`","`station power_cycle provision`")
-        s=s.replace("`reset_and_bulk scope_power startup_uart`","`reset_and_bulk scope_power startup_uart postflash branch_currents`")
+        s=s.replace("`reset_and_bulk scope_power startup_uart`","`reset_and_bulk scope_power startup_uart postflash gap_proof branch_currents`")
         s=s.replace("I05 calibration and functional tests","I05 programming and calibration, fresh functional tests")
         s=s.replace("I07, instruments, station, pre, post","I07, blank_currents, provision, postflash, instruments, station, pre, post")
         s=s.replace("E9.13 board only. No physical passes.",

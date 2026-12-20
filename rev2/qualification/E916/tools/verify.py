@@ -87,6 +87,21 @@ def outcomes():
         require(float(table[name][key])==value,(name,key))
     require(float(table["step"]["step_mA"])<6 and float(table["issued"]["write_mA"])<-169 and
             float(table["slowFine"]["fall_mV"])>7.39,"adverse results missing")
+    challenge={r["case"]:r for r in records((P/"charge/comparison-HOLD.csv").read_bytes())}
+    require(len(challenge)==10 and all(v["status"]=="HOLD" for v in challenge.values())
+            and float(challenge["late5"]["discharge_spare_ms"])<-.98 and
+            float(challenge["issued"]["write_mA"])<-169 and
+            float(challenge["workFine"]["post_guard"])==14 and
+            float(challenge["step"]["step_mA"])<6,"matched power controls")
+    for f,markers in {
+        "sequence":("77 refusals", "gap GR1 does not match first SD bus bytes", "REFUSED missing gap archive"),
+        "cli":("46 refusals", "9 members reopened"),
+        "gap":("four original A01 archive members", "9000000 +/- 700 us"),
+        "charge-repack":("10 regenerated C++ sources","10 byte-identical"),
+        "integrated":("PASS scratch manifest, no automatic approval","PASS reset uncertainty"),
+    }.items():
+        data=(E/"checks"/(f+"-HOLD.txt")).read_text()
+        require(all(text in data for text in markers),("staged evidence",f))
     p=E/"bench/first-article"
     steps={r["test_id"]:r for r in records((p/"record.csv").read_bytes())}
     require(set(steps)=={f"{k}{i:02d}" for k,n in (("I",7),("A",9)) for i in range(1,n+1)}
@@ -98,10 +113,10 @@ def outcomes():
             and "blank_currents" in steps["I04"]["acceptance"]
             and all(x in steps["I05"]["acceptance"] for x in ("preflight","claim_sha256","logger_power_removed_utc",
                 "Record power_removed_utc","pre-boot"))
-            and "fresh gap decode" in steps["A01"]["acceptance"],"sequence")
+            and "gap_proof" in steps["A01"]["acceptance"] and "fresh gap decode" in steps["A01"]["acceptance"],"sequence")
     template=json.loads((p/"run-template.json").read_bytes())
     require(template["inspection"]=="E9.16" and
-            all(template["artifacts"][k]=={"file":"","sha256":""} for k in ("blank_currents","provision","postflash")),
+            all(template["artifacts"][k]=={"file":"","sha256":""} for k in ("blank_currents","provision","postflash","gap_proof")),
             "open record")
     print("PASS negative controls and all 16 physical dispositions remain blocked")
 
@@ -114,7 +129,8 @@ def verify():
     for f in (CURRENT,R/"RESULTS.md",R/"PROGRESS.md",E/"README.md"):
         require("HOLD" in f.read_text(),f)
     links()
-    for job in ("tools/reduce.py","tools/decision.py","tools/tail.py","tools/lots.py","tools/backup.py",
+    for job in ("tools/reduce.py","tools/charge_report.py","tools/loop_guard.py","tools/intake.py",
+                "tools/decision.py","tools/tail.py","tools/lots.py","tools/backup.py",
                 "tools/recover.py","tools/gap_test.py","operator/evidence.py test",
                 "tools/gate_test.py","tools/bench.py setup"):
         subprocess.run([sys.executable,"-B",*job.split()],cwd=E,check=True,timeout=300)

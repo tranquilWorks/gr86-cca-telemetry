@@ -12,7 +12,7 @@ E=Path(__file__).resolve().parents[1]
 S=E.with_name("E9")
 sys.path[:0]=[str(E.with_name("E914")/"operator"),str(S/"bench"),str(S/"station")]
 from flash_check import PROFILES, read_bundle, validate, check, ROOT
-from prewrite import record, proof, raw_file
+from prewrite import record, proof, raw_file, initial, available, digest
 from sequence import BLANK, LOADED, LIMITS, TARGETS, FLAGS, FUNCTIONS, unpack_verified, read, loads
 
 
@@ -35,7 +35,11 @@ def draft(folder,cycles):
     journal=dict(base,unit="",after_i04="",i04_utc="",logger_power_removed_utc="",targets=targets,power_removed_utc="")
     post=dict(base,unit="",media="",harness="",after_i05="",display_mac="",trigger_utc="",power_on_utc="",
               finished_utc="",boots=dict.fromkeys(cycles),checks=dict.fromkeys(LOADED),observations=dict.fromkeys(FUNCTIONS))
-    for k,data in (("blank_currents",blank),("journal.json",journal),("postflash",post)):
+    forms=[("blank_currents",blank),("journal.json",journal),("postflash",post)]
+    if cycles!=["functional"]:
+        import gap_archive
+        forms.append(("scope.json",gap_archive.draft(cycles)))
+    for k,data in forms:
         with (folder/k).open("x") as stream:
             json.dump(data,stream,indent=2)
             stream.write("\n")
@@ -43,7 +47,9 @@ def draft(folder,cycles):
 
 def pack(folder,output):
     fresh(output)
-    journal=read(folder/"journal.json")
+    available(folder)
+    original=raw_file(folder/"journal.json")
+    journal=loads(original)
     check(set(journal["targets"])==set(TARGETS) and
           all(journal[k] for k in ("unit","serial","lot","after_i04","acquisition_id","power_removed_utc")),
           "incomplete journal")
@@ -56,21 +62,26 @@ def pack(folder,output):
               "target or state")
         for phase in ("initial","readback"):
             path=folder/f"{k}-{phase}.bin"
-            check(path.is_file() and not path.is_symlink() and path.stat().st_size==mb<<20,"raw dump required")
-            files[path.name]=path.read_bytes()
+            files[path.name]=initial(folder,k,journal) if phase=="initial" else raw_file(path,mb<<20)
         for suffix in ("preflight","claim"):
             path=folder/f"{k}-{suffix}.json"
             files[path.name]=raw_file(path)
+        gate=loads(files[k+"-preflight.json"])
+        for kind in ("request","capture"):
+            check(digest(loads(raw_file(folder/f"{k}-{kind}.json")))==digest(gate[kind]),
+                  "acquisition changed before pack")
         validate(k,identity,mb,read_bundle(ROOT/(k+"-blank-HOLD.zip")),files[k+"-readback.bin"])
     blob=io.BytesIO()
     with zipfile.ZipFile(blob,"w",compression=zipfile.ZIP_DEFLATED) as z:
         for k,b in files.items():
             z.writestr(k,b)
-        z.writestr("journal.json",(folder/"journal.json").read_bytes())
+        z.writestr("journal.json",original)
     raw=blob.getvalue()
     check(loads(unpack_verified(raw))==journal,"journal changed")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         proof(z,journal)
+    available(folder)
+    check(original==raw_file(folder/"journal.json"),"journal changed")
     with output.open("xb") as out:
         out.write(raw)
     check(output.read_bytes()==raw,"archive write")
@@ -86,6 +97,11 @@ def exercise():
         folder=root/"forms"
         draft(folder,["cold","restored"])
         check(not any(read(folder/"postflash")["checks"].values()),"pre-filled disposition")
+        scope=read(folder/"scope.json")
+        check(scope["edge_us"] is None and scope["outages"]==
+              [dict(before="cold",after="restored",utc_start=None,utc_end=None)],"pre-filled interval")
+        draft(root/"routine",["functional"])
+        check(not (root/"routine/scope.json").exists(),"routine scope")
         for cycles in (["functional","functional"],["cold"]):
             try:
                 draft(root/"invalid",cycles)
@@ -99,6 +115,9 @@ def exercise():
         with zipfile.ZipFile(root/"provision") as z:
             for name in z.namelist():
                 (folder/name).write_bytes(z.read(name))
+                if name.endswith("-preflight.json"):
+                    for key in ("capture","request"):
+                        (folder/name.replace("preflight",key)).write_text(json.dumps(loads(z.read(name))[key]))
         output=root/"packed"
         pack(folder,output)
         try:

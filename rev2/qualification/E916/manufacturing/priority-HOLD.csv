@@ -1,6 +1,6 @@
 priority,refs,mpn,maker,code,previous_route,observed,stock,A_net,B_net,A_min_before_pack,B_min_before_pack,pool_min_before_pack,next_check,accepted_A,accepted_B,expires,pack,new_USD,status
-1,R155,RNCF0603TKY4K70,SEI(Stackpole Elec),,global,,,25,25,25,25,50,JLC Global exact Stackpole 738-RNCF0603TKY4K70CT-ND. If refused reopen SNS limits and drift.,,,,,,HOLD
-2,C407,FMR0H104ZF,KEMET,,global,2026-12-17,,25,25,25,25,50,"JLC Global Element14 UK 2708920. Require pulse, duty, factory iron, shipping and leak approval first. See PHV study.",,,,,,HOLD
+1,R155,RNCF0603TKY4K70,SEI(Stackpole Elec),,global,,,25,25,25,25,50,"JLC Global exact Stackpole 738-RNCF0603TKY4K70CT-ND. If refused check U151 feedback and drift for C6195386 (different W grade, unapproved).",,,,,,HOLD
+2,C407,FMR0H104ZF,KEMET,,global,2026-12-17,,25,25,25,25,50,"Check LCSC lead C4360891 through JLC. Global fallback Element14 UK 2708920. Require pulse, duty, factory iron, shipping and leak approval first. See PHV study.",,,,,,HOLD
 3,D101,SDT15150VP5-13D,Diodes Incorporated,C7310058,preorder,,,25,25,25,25,50,Resolve wave vs top SMT. Prove forward and reverse envelopes through hot 0.8 A.,,,,,,HOLD
 4,J1201,USB4105-GF-A,Global Connector Technology,C3020560,global,2026-12-17,0,25,25,25,25,50,"Global or preorder exact suffix. Prove edge, stakes and inspection of 16 signals and four factory stakes.",,,,,,HOLD
 5,U122,LM4030AMF-4.096/NOPB,Texas Instruments,C701876,global,2026-12-17,0,25,25,25,25,50,Global exact grade for issued circuit only. May retire with U121.,,,,,,HOLD
@@ -10,8 +10,8 @@ priority,refs,mpn,maker,code,previous_route,observed,stock,A_net,B_net,A_min_bef
 9,L121,7443551600,Würth Elektronik,C6089378,preorder,2026-12-18,0,25,25,25,25,50,Do not transfer supply to trial 7443551181. Verify end use and hot inductance.,,,,,,HOLD
 10,R121,RT0603BRD0723K7L,YAGEO,C861245,refresh-library,,,25,25,25,25,50,COT resistor issued only. Trial 21.5k is a different part.,,,,,,HOLD
 11,C131 C136 C507,16SVT100M,Panasonic,C3275681,refresh-library,,,75,75,75,75,150,No small-bank substitution. Preserve C507 independently and verify ESR.,,,,,,HOLD
-12,C162,PXTE010M477E040STU,CEC(Shenzhen Zhenhua XinYun Elec),C2690546,refresh-library,2026-12-16,477,25,25,25,25,50,"Retain. Verify ramp, life, ripple, hot recharge and reverse path.",,,,,,HOLD
-13,C206,6TPE680MI,PANASONIC,C79115,refresh-library,2026-12-16,1334,25,25,25,25,50,"Retain. Qualify discharge, leakage and no recharge in traffic.",,,,,,HOLD
+12,C162,PXTE010M477E040STU,CEC(Shenzhen Zhenhua XinYun Elec),C2690546,refresh-library,2026-12-16,477,25,25,25,25,50,"Retain. Verify 470 uA leakage lead, ramp, life, ripple, hot recharge and reverse path.",,,,,,HOLD
+13,C206,6TPE680MI,PANASONIC,C79115,refresh-library,2026-12-16,1334,25,25,25,25,50,"Retain. Verify hot leakage, 428.4 uA rated screen, isolation and no recharge in traffic.",,,,,,HOLD
 14,F1101,08851.25DR,Littelfuse,C3163938,preorder,2026-12-17,0,25,25,25,25,50,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
 15,R1404,CPF0603B14R3E1,TE Connectivity,C1696796,preorder,2026-12-17,0,25,25,81,81,81,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD
 16,R115 R116,HVCB0603FDD20M0,Stackpole Electronics,C2479394,preorder,2026-12-17,0,50,50,50,50,100,Refresh dated availability for each setup. Source exact suffix via JLC only.,,,,,,HOLD

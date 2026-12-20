@@ -12,7 +12,7 @@ sha256sum --quiet -c SHA256SUMS
 timeout -k 5 600 python3 -B tools/verify.py
 ~~~
 
-[Verifier](tools/verify.py) checks seven frozen trees and five incoming blobs, E9.15 checksums, [inventory](SHA256SUMS), local links and anchors, the 20 compressed records with all members, timing and state assertions, adverse controls, both ledger floors, clearance results, backup arithmetic and five circuit records, recorder retries, the paired-gap CLI and prewrite CLI, regenerated forms and unfilled inspection gates. Re-recording dry logs yields new nonces and timestamps. Do not use a passing verifier to release a lot.
+[Verifier](tools/verify.py) checks seven frozen trees and five incoming blobs, E9.15 checksums, [inventory](SHA256SUMS), local links and anchors, the 20 original and ten additional records with all archive members, timing and state assertions, adverse controls, both ledger floors, clearance results, backup arithmetic and five circuit records, recorder retries, the paired-gap CLI and prewrite CLI, regenerated forms and unfilled inspection gates. Re-recording dry logs yields new nonces and timestamps. Do not use a passing verifier to release a lot.
 
 ## Input gate
 
@@ -69,3 +69,31 @@ cmp "$scratch/Gaps/checks/631/coverage.json" checks/synthetic-gap-HOLD.json
 [Job chronology](checks/jobs-HOLD.txt) uses UTC across midnight, with overlapping tasks. The discarded first ramp used incompatible SNS thresholds. Early dry runs diagnosed the ordering of digest and chronology checks. Corrected the ordering, retained both and repeated all five final paths. Initial alternate storage integration encountered switching discontinuity and terminal versus internal leakage. The final decks use controlled conductance and compare to the closed-form terminal solution while retaining the stricter sizing floor. Recorder probing needed the fixture's existing-name collision file, then exposed real no-sync synthetic cases. These remain visible.
 
 [Setup](checks/setup-HOLD.txt) · [Representative](checks/sequence-HOLD.txt) · [Routine](checks/routine-check-HOLD.txt) · [Challenge](checks/challenge-HOLD.txt) · [Integrated](checks/integrated-HOLD.txt) · [CLI](checks/cli-HOLD.txt) · [Worker](checks/host_worker-HOLD.txt) · [Retry timing](checks/retries2-HOLD.txt) · [Boots](checks/host_boot-HOLD.txt) · [Clock](checks/host_clock-HOLD.txt) · [Gap](checks/gap-HOLD.txt) · [Storage](checks/storage4-HOLD.txt) · [Copper](checks/kg-HOLD.txt)
+
+## Leakage and recovery recheck
+
+The follow-up started 2026-12-20 08:07:57 UTC from [the published assessment](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/8d9e71d3f9ec0dd80cb07ec29c7d01dd901caef9). GitHub comparison showed one commit ahead of the assignment and zero behind. Replacing all seven frozen subtrees, E916, the incoming review directory and current index with their verified local object IDs reproduced root `dc3c71de407bbe61a845298a770f22d6e3f50875`. Reopened the prior inventory and ran `python3 -B tools/verify.py` on its clean detached mirror. Identical incoming files, parent solver, geometry and archival reproductions permitted reuse of all seven controls. Retain the [original chronology](checks/jobs-HOLD.txt) separately.
+
+Use the same environment as the [solver recipe](#focused-solver-reproduction), with `audit` pointing to a new external scratch directory. Commands below are per group. The ten groups ran in parallel batches, with a 600 s limit on each process. The longest final solver took 564 s.
+
+~~~bash
+for tag in issued slow slowFine step stepFine idle5 ride5 workFine work8 late5; do
+  (cd "$B" && timeout -k 5 600 "$CAM" -B "$E/tools/charge.py" "$audit/c-$tag" "$board" "$tag")
+done
+cd "$E"
+python3 -B tools/charge_report.py pack "$audit"
+python3 -B tools/charge_report.py --write
+python3 -B tools/charge_report.py reseal "$audit"
+python3 -B tools/charge_report.py
+python3 -B tools/loop_guard.py
+python3 -B tools/intake.py
+python3 -B tools/lots.py
+~~~
+
+The packer accepted the ten completed groups in subsets. Use `pack` and `--write` only on a scratch checkout to recreate evidence. [Repacking](checks/charge-repack-HOLD.txt) reconstructed the C++ source from the pinned parent meter and checked every archive byte. [Comparison](power/charge/comparison-HOLD.csv) checks the actual write command and matched inputs. [Pulse archives](power/charge/pulses) use the existing record structure. Additional state bits are 16384 for U153 conducting, 32768 for U151 supplying the rail, 65536 for modeled active demand with CPU and power, and 131072 for reaching 0.30 V in the latest discharge. The audit records each disable, reclosure, branch current, renewed demand, residual and timer separately. The 1 ms write end count is time-gated on the end event. The complete-period count requires both pulse starts within the observation window.
+
+The [follow-up chronology](checks/recheck-jobs-HOLD.txt) includes diagnostic runs. In `fresh-*` the local variable `crossed` shadowed a new measurement flag. Replaced it with a dedicated low-voltage latch and repeated all ten as `checked-*`. Compared the two `cases-HOLD.csv` and `phases-HOLD.csv` files for each group using `cmp`, all byte-identical. Discarded the initial crossing counts. The final archives index 4,731,074 adjacent periods. An independent continuous RC check on both isolated nodes agreed to under 1 nV on the bank and 1.6 ns on the local decay. Agreement measures implementation consistency only.
+
+The original CLI regression demonstrated a nonblank input could be replaced by erased bytes before retry. The updated [CLI suite](checks/cli-HOLD.txt) runs the fault in a separate throwaway copy and tests both targets after substitution. The [gap tests](checks/gap-HOLD.txt) exercise actual decode, archive construction, readback and overwrite refusal. Representative dry trials now use complete synthetic GR1 families built around the exact captured SD prefixes. The first fixtures lacked calibration fragments, correct continuation counters, updated F1 bounds, valid clock phase or matching SD prefixes after retry. The stale fixtures failed. Rebuilt the synthetic sources and their acquisition bindings, retained the original independent controls and added cases for altered card bytes even with refreshed checksums. The inspector never generates missing evidence.
+
+Regenerated the traveler with `python3 -B tools/bench.py --write`, repeated setup, sequence, routine-check, challenge and integrated using the commands above. All five passed. Reran the geometry checker on the pinned export, analytical duty, independent decay, two-lot ledger, intake, backup including five NGspice cases, recorder, forms and CLI checks. The new feedback and intake tables were generated using `--write` on `loop_guard.py` and `intake.py`, with `lots.py --write` for the separate priority list. No changes to product files, firmware, factory assignments or existing acceptance criteria. All 16 inspection rows remain BLOCKED.

@@ -128,7 +128,7 @@ For rows with observation fields, the primary JSON has the following base fields
 | I03 | `continuity assembly` | `R122 R123 continuity isolation harness` |
 | I04 | `rails blank_currents` | `input rails ripple reset interlocks C407` |
 | I05 | `station power_cycle provision` | — |
-| A01 | `reset_and_bulk scope_power startup_uart postflash branch_currents` | — |
+| A01 | `reset_and_bulk scope_power startup_uart postflash gap_proof branch_currents` | — |
 | A02 | `first cold_recovery` | — |
 | A03 | `retained leakage repeated_crank pps` | — |
 | A04 | `interface_review tdr_both_usb scope_spi` | `usb_both_orientations tdr host_only spi` |

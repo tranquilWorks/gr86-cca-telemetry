@@ -367,7 +367,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 1fe9ef4b2136cd0a1e0842d71318dc5ecff441639c62abc37c5f779c54a4e398 70a1c8cecd0906313bded071b13be35ca0dc160c4fc90517c07868a60e1fe873
+Full parent and child SHA256 f0f43bcd6daa76cfefab4c56bcb79be82f656908fb5509ec4bcf0bb01a2715f0 ee6e9af60df51bb7b3dc033fdb05900280b318b56a2895f77b6cd7662adcb51d
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_bulk, symbolic links and altered grandparent blocked
