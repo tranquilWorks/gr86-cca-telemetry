@@ -1,4 +1,10 @@
-# GR86 Rev 2 • E9.18 editable power candidate • HOLD
+# GR86 Rev 2 • E9.19 assignment • HOLD
+
+**Start with the [E9.19 persistent assignment](B3-E9/4633528/PERSISTENT.md)** on `design/asc-r2d-e919-power-integration`. [Independent review](B3-E9/4633528/INDEPENDENT.md) · [Reproducer](B3-E9/4633528/GR86_E918_Checks_4633528.py) · [Reviewed E9.18 input](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/46335289198b70774fc418dd278a1ee20d9ddbed)
+
+E9.18 is the latest engineering candidate at this handoff. Fix power-good handling in the actual recorder, cross SD inrush with the regulator extremes, bound the logic rail and EN, and close inspection and fabrication-study gaps. Keep both lots of 25 on hold. The 84 open connections and supplier limits still prevent final routing and ordering.
+
+## GR86 Rev 2 • E9.18 editable power candidate • HOLD
 
 **Do not order or manufacture either lot.** [Decision and next actions](B3-E9/54cac7d/RESULTS.md) · [Native KiCad](../qualification/E918/README.md) · [Schematic PDF](../qualification/E918/checks/E918-HOLD.pdf) · [Power tests](../qualification/E918/buck/README.md) · [Logic and GNSS](../qualification/E918/auxiliary/README.md) · [Geometry](../qualification/E918/design/README.md) · [Factory plan](../qualification/E918/factory/README.md) · [Inspection](../qualification/E918/inspection/README.md) · [Verification](../qualification/E918/VERIFICATION.md)
 
