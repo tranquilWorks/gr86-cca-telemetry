@@ -1,8 +1,8 @@
-# GR86 Rev 2 • E9.20 assignment • HOLD
+# GR86 Rev 2 • E9.20 power recovery • Engineering HOLD
 
-[Local agent assignment](B3-E9/7459032/PERSISTENT.md) · [Independent E9.19 findings](B3-E9/7459032/INDEPENDENT.md) · [Replay scripts and simulation results](B3-E9/7459032/replay/README.md)
+**Do not order either lot.** [First checkpoint](B3-E9/7459032/RESULTS.md) · [Log](B3-E9/7459032/PROGRESS.md) · [E9.20 candidate](../qualification/E920/README.md) · [22 sheets](../qualification/E920/checks/E920-HOLD.pdf) · [Assignment](B3-E9/7459032/PERSISTENT.md)
 
-Work on `design/asc-r2d-e920-power-recovery`. The latest implemented candidate remains E9.19 at `7459032`. Repair same-boot data-loss reporting and card fault handling, establish a safe power-loss response, and close the independent rail and inspection findings. Confirm fabrication constraints before final routing. Both production lots remain on hold.
+The recorder regressions and bounded R126 tests pass offline. The first layout has 89 opens on 45 nets. Power, SD isolation, final inspection, routing and sourcing remain in progress. No first-article or production authorization.
 
 ## GR86 Rev 2 • E9.19 power and recorder integration • HOLD
 

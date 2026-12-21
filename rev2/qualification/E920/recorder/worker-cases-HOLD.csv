@@ -1,0 +1,19 @@
+case,low_ms,return_ms,enables_ms,mounted_calls_ms,sync_boot_us,result
+normal,0,0,639,754,1971000,recovered
+before-enable,630,700,739,854,2071000,recovered
+during-ramp,640,655,639 831,946,2163000,recovered
+retry-good,800,940,639 979,754 1094,2311000,recovered
+during-data,1600,1800,639 1835,754 1950,3167000,recovered
+short-pulse,1000,1001,639 1202,754 1317,2534000,recovered
+chatter,641,642,639 831,946,2163000,recovered
+in-command,0,0,639 941,754 1056,2273000,recovered
+in-write,0,0,639 956,754 1071,2288000,recovered
+in-sync,0,0,639 1958,754 2073,3290000,recovered
+remove-event,1000,1001,639 1202,754 1317,2534000,recovered
+retry-failed,0,0,639 944,754 1059,0,exhausted
+reboot,0,0,639,754,1971000,recovered
+in-probe,0,0,639 941,754 1056,2273000,recovered
+probe-clock,0,0,639 944,754 1059,0,exhausted
+probe-rate,0,0,639 944,754 1059,0,exhausted
+probe-fail,0,0,639 944,754 1059,0,exhausted
+probe-status,0,0,639 944,754 1059,0,exhausted

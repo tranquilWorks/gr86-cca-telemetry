@@ -1,0 +1,117 @@
+normal 0 0 639 734 1951000 recovered
+before-enable 630 700 739 834 2051000 recovered
+during-ramp 640 655 639 831 926 2143000 recovered
+retry-good 800 940 639 976 734 1071 2288000 recovered
+during-data 1600 1800 639 1836 734 1931 3148000 recovered
+short-pulse 1000 1001 639 1203 734 1298 2515000 recovered
+chatter 641 642 639 831 926 2143000 recovered
+in-command 0 0 639 921 734 1016 2233000 recovered
+in-write 0 0 639 936 734 1031 2248000 recovered
+in-sync 0 0 639 1938 734 2033 3250000 recovered
+remove-event 1000 1001 639 1203 734 1298 2515000 recovered
+retry-failed 0 0 639 924 734 1019 0 exhausted
+reboot 0 0 639 734 1951000 recovered
+
+--- logger ---
+retry-failed PG low ms (0, 0) contact edges 0 mounts ms [734, 1019]
+retry-failed PG low ms (1200, 1220) contact edges 0 mounts ms [734, 1019, 1501, 1786]
+ioerror PG low ms (0, 0) contact edges 0 mounts ms [734]
+ioerror PG low ms (1200, 1220) contact edges 0 mounts ms [734, 1530]
+Reproduced E9.19 retry after terminal failure without removal.
+boot_us=3691000 first_sync=1950000 remount_sync=3521000 offline=8 reported=0 wire=0 state=2
+00001235.GR1 sequence 0 through 49
+00001236.GR1 sequence 58 through 107
+Reproduced E9.19 defect. Missing sequences 50 through 57, zero losses reported.
+
+--- gain ---
+Vin_V,L151_uH,Csd_uF,C170_pF,gain_dB,phase_deg,model_screen
+4.55,8.16,34.476,336.6,6.073492,68.653,True
+4.55,8.16,12.0,336.6,6.089230,70.667,True
+4.55,6.8,12.0,336.6,5.873790,73.525,False
+4.55,6.8,12.0,330.0,5.922473,73.389,False
+4.55,5.44,12.0,336.6,5.724746,76.643,False
+4.67,5.44,12.0,336.6,5.982681,77.128,False
+4.67,5.44,34.476,336.6,5.978127,75.384,False
+4.55,5.44,34.476,275.4,6.227192,73.488,True
+Reproduced E9.19 loop misses. No physical or manufacturing acceptance.
+
+--- transient ---
+f_kHz,SD_uF,phase_fraction,L_uH,R153_mOhm,Cff_pF,source_hi_V,upper_guard_mV,screen
+440.0,8.0,0.05,4.352,92.0,323.4,3.4545574967,0.442503,True
+360.0,8.0,0.05,4.352,92.0,323.4,3.4559587317,-0.958732,False
+440.0,12.0,0.05,4.352,92.0,323.4,3.4536577614,1.342239,True
+360.0,12.0,0.05,4.352,92.0,323.4,3.4550237841,-0.023784,False
+360.0,12.0,0.5,4.352,92.0,323.4,3.4551092017,-0.109202,False
+360.0,8.0,0.5,5.44,100.0,323.4,3.4550475616,-0.047562,False
+360.0,12.0,0.5,5.44,100.0,323.4,3.4541268064,0.873194,True
+360.0,12.0,0.5,4.352,92.0,264.6,3.4552554894,-0.255489,False
+Reproduced E9.19 model misses against 3.460 V less 5 mV. Hardware remains untested.
+
+--- gnss ---
+A03 control 2.140 V
+A03 rejected energized U405
+A03 rejected empty C407
+A03 false pass at 2.138 V, R412 upper 47.946 uA > 45 uA
+A03 false pass at 2.140 V, 1 s C407 drop 200.681 mV > 20.856 mV
+
+--- archive ---
+I05 archive review accepted with complete index and with display owner missing
+
+--- cad ---
+KiCad 10.0.6
+Raw segments 4444 outer below 0.160 mm Counter({'0.15': 426, '0.157401': 1}) nets 36
+Found 0 violations
+Saved ERC Report to erc.json
+276 nets, 1163 pin keys match
+Found 0 violations
+Found 87 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc.json
+Configured board 87 opens on 34 nets, no other configured issues
+Found 126 violations
+Found 87 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc.json
+0.160 mm conditional clearance study Counter({'clearance': 126}) 125 distinct pairs
+This study does not determine which JLC process applies.
+
+--- r128 ---
+R128. Currents in mA, voltage spare after uncertainty in mV.
+T-X_mOhm X_uF P_uF VIN ns core_incl raw_abs startup_incl write_incl X_spare Y_spare
+0 hot16 3 X 1.20898336 900.74110888 900.74110888 3.79571071 3.79571071 True
+25 6.65 28 16 5 924.173 923.780 924.173 908.535 20.111 14.247
+0 hot16 3 X 1.20898042 899.99777225 899.99777225 3.98366224 3.98366224 True
+25 16.44 28 16 5 928.936 928.543 928.936 913.292 20.977 14.337
+0 hot16 3 X 1.20900334 900.2896716 900.28967160 3.93790832 3.93790832 True
+1 hot16 3 X 1.20899264 900.32291541 900.32291541 3.94175939 3.94175939 True
+2 hot16 3 X 1.20611003 900.29767538 900.29767538 3.90095792 3.90095792 True
+3 hot16 3 X 1.20898534 899.96285281 899.96285281 4.17703682 4.17703682 True
+22 16.44 28 16 10 932.641 932.248 932.641 916.997 23.541 16.927
+22 16.44 28 16 5 932.815 932.422 932.815 917.171 23.540 16.915
+22 16.44 28 15.713 5 932.420 932.027 932.420 916.776 23.550 16.918
+22 16.44 35 16 5 928.330 927.937 928.330 912.687 23.687 16.930
+Reproduced the selected E9.19 engineering comparisons. Both orders remain on hold.
+
+--- en ---
+EN. R126_ohm R140_ohm KP step_ns peak_EN_minus_VIN_mV powered_spare_mV
+2255 663000.0 0.06 12.5 305.140 6.931
+2050 663000.0 0.06 12.5 280.496 7.852
+2255 663000.0 0.1 12.5 305.227 5.120
+2050 663000.0 0.1 12.5 280.680 5.800
+Reproduced the selected E9.19 engineering comparisons. Both orders remain on hold.
+
+Historical E9.19 findings reproduced. No manufacturing approval.
+Factory lines 163 placements 367 secondary joints 52 dry SMT lands 31
+Net per lot, separate historical floor, pooled historical floor 9175 9336 18501
+Missing catalog_lead 2
+Missing historical_stock 41
+Missing historical_moq 142
+Missing historical_loss_each 143
+Missing current_stock 163
+Missing assembly_approved 163
+Historical orderable quantity available for 10 MPNs
+Unmapped [('L121', '7443551181'), ('D122', 'BZT52H-C24-QX')]
+Other historical one-lot deficits ['J1201', 'R1205', 'C127 C128', 'F1101', 'R1404', 'R115 R116', 'U101 U1103', 'R511 R521', 'R1121', 'U1102', 'R131 R136']
+Further pooled deficits ['R165', 'F101']
+No inventory or assembly acceptance is inferred.
+BASELINE_OK

@@ -1,0 +1,121 @@
+{
+  "scope": "Offline full build and synthetic readback only. No device operations.",
+  "targets": {
+    "logger": {
+      "manifest": {
+        "status": "HOLD",
+        "identity": "ESP32-S3-N8R2/profile7/H2",
+        "capacity_MiB": 8,
+        "profile": "logger",
+        "args_sha256": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
+        "images": [
+          {
+            "offset": "0x0",
+            "file": "cca_telemetry.ino.bootloader.bin",
+            "bytes": 20224,
+            "sha256": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd"
+          },
+          {
+            "offset": "0x8000",
+            "file": "cca_telemetry.ino.partitions.bin",
+            "bytes": 3072,
+            "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+          },
+          {
+            "offset": "0xe000",
+            "file": "boot_app0.bin",
+            "bytes": 8192,
+            "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+          },
+          {
+            "offset": "0x10000",
+            "file": "cca_telemetry.ino.bin",
+            "bytes": 871888,
+            "sha256": "9985d00ca989e02aaf5db727630baaf1a92995e4be0c3cce38844eac35d26376"
+          }
+        ],
+        "merged_sha256": "e404e6107f042566f2c344f9efde4ebc2d5b2b18e675b7df41efb7ce9226837e"
+      },
+      "rejected": [
+        "other archive",
+        "other assembly",
+        "wrong capacity",
+        "overlap",
+        "trace",
+        "NVS touched",
+        "corrupt cca_telemetry.ino.bootloader.bin",
+        "missing cca_telemetry.ino.bootloader.bin",
+        "corrupt cca_telemetry.ino.partitions.bin",
+        "missing cca_telemetry.ino.partitions.bin",
+        "corrupt boot_app0.bin",
+        "missing boot_app0.bin",
+        "corrupt cca_telemetry.ino.bin",
+        "missing cca_telemetry.ino.bin",
+        "E9.18 logger package",
+        "E9.18 logger app",
+        "E9.18 manifest",
+        "E9.19 logger package",
+        "E9.19 logger app",
+        "E9.19 manifest",
+        "modified full readback pin",
+        "corrupt readback",
+        "truncated readback"
+      ]
+    },
+    "display": {
+      "manifest": {
+        "status": "HOLD",
+        "identity": "28141/ESP32-S3/OPI",
+        "capacity_MiB": 16,
+        "profile": "display",
+        "args_sha256": "d3acb476692e7162dbbecc50aceedbf6457fb86a14b5ed42e50465c75668b4ab",
+        "images": [
+          {
+            "offset": "0x0",
+            "file": "dash.ino.bootloader.bin",
+            "bytes": 20224,
+            "sha256": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da"
+          },
+          {
+            "offset": "0x8000",
+            "file": "dash.ino.partitions.bin",
+            "bytes": 3072,
+            "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+          },
+          {
+            "offset": "0xe000",
+            "file": "boot_app0.bin",
+            "bytes": 8192,
+            "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+          },
+          {
+            "offset": "0x10000",
+            "file": "dash.ino.bin",
+            "bytes": 341552,
+            "sha256": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0"
+          }
+        ],
+        "merged_sha256": "dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8"
+      },
+      "rejected": [
+        "other archive",
+        "other assembly",
+        "wrong capacity",
+        "overlap",
+        "trace",
+        "NVS touched",
+        "corrupt dash.ino.bootloader.bin",
+        "missing dash.ino.bootloader.bin",
+        "corrupt dash.ino.partitions.bin",
+        "missing dash.ino.partitions.bin",
+        "corrupt boot_app0.bin",
+        "missing boot_app0.bin",
+        "corrupt dash.ino.bin",
+        "missing dash.ino.bin",
+        "modified full readback pin",
+        "corrupt readback",
+        "truncated readback"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+PASS logger source 71005786a8edc943efb842cfd7d19cef6fe59f061cf534a552c850e0c3f09feb profile 7 H2 57 manifest pins
+PASS exact Arduino merged binary, file bytes, offsets and deterministic logger ZIP
+PASS GR1 source ID 71005786a8edc943 at byte 199768
+PASS logger 871888 application bytes 2470448 slot bytes free application SHA256 9985d00ca989e02aaf5db727630baaf1a92995e4be0c3cce38844eac35d26376
+PASS logger 8 MiB expected readback SHA256 e404e6107f042566f2c344f9efde4ebc2d5b2b18e675b7df41efb7ce9226837e
+PASS display 341552 application bytes 3000784 slot bytes free application SHA256 16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0
+PASS display 16 MiB expected readback SHA256 dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8
+Verified two targets and 40 negative cases
+HOLD offline reconstruction only. No device or manufacturing approval.

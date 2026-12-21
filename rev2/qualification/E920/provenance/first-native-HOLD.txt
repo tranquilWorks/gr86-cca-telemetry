@@ -1,0 +1,37 @@
+442 4517 742 1344 79 71
+pad counts Counter({4: 1069, 1: 161, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1967, 0: 1581, 3: 710, 2: 259})
+E920 sheets 22 records 436 HOLD
+442 footprints 5259 remaining tracks and vias 718 new IDs 80 withdrawn
+442 4517 742 1344 79 71
+pad counts Counter({4: 1069, 1: 161, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1967, 0: 1581, 3: 710, 2: 259})
+Native regeneration agrees on project, hierarchy, library, parts and extracted board geometry.
+Found 0 violations
+Saved ERC Report to erc.json
+Found 0 violations
+Saved ERC Report to active.txt
+Found 0 violations
+Found 89 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc10.json
+pins 1232 landings 1250 field mismatches Counter()
+442 4517 742 1344 79 71
+pad counts Counter({4: 1069, 1: 161, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1967, 0: 1581, 3: 710, 2: 259})
+Found 0 violations
+Found 89 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc9.json
+436 parts and bare sites, 1232 pins, 38 delta rows, 22 sheets, no ERC exclusions
+Dual PCB report agreement. 89 open connections on 45 nets. Routing HOLD.
+PASS logger source 71005786a8edc943efb842cfd7d19cef6fe59f061cf534a552c850e0c3f09feb profile 7 H2 57 manifest pins
+PASS GR1 source ID 71005786a8edc943 at byte 199768
+PASS logger 871888 application bytes 2470448 slot bytes free application SHA256 9985d00ca989e02aaf5db727630baaf1a92995e4be0c3cce38844eac35d26376
+PASS logger 8 MiB expected readback SHA256 e404e6107f042566f2c344f9efde4ebc2d5b2b18e675b7df41efb7ce9226837e
+PASS display 341552 application bytes 3000784 slot bytes free application SHA256 16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0
+PASS display 16 MiB expected readback SHA256 dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8
+Verified two targets and 40 negative cases
+HOLD offline reconstruction only. No device or manufacturing approval.
+EN independent candidate/control 538/2, all 105 dense falls within absolute limits.
+Standalone checkpoint passed

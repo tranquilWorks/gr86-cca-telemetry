@@ -1,0 +1,34 @@
+# E9.20 offline image evidence · HOLD
+
+Both lots remain on hold. No device was contacted or flashed. Use these files for engineering comparison only. Programming requires the reviewed board binding, station and operator sequence, blank-device evidence and independent approval.
+
+The [source manifest](../firmware-source/firmware/rev1/SOURCE_MANIFEST.json) pins 57 logger inputs and the profile 7 H2 recipe. The [build check](build-check-HOLD.txt) verifies the entire 8 MiB Arduino merged output. The logger embeds source ID `71005786a8edc943` once at byte 199768, little endian. The 871,888-byte application leaves 2,470,448 bytes in its 0x330000-byte slot.
+
+Two logger compilations used separate source trees, fresh build directories and different parallelism. The [comparison](rebuild-parity-HOLD.csv) checks the application, bootloader, partition table, flash arguments, ELF and entire merged file. The [display recipe](../../E9/display/build.sh) produced the same Waveshare 28141 image as the held display package, including the application, loader, partitions, full 16 MiB reconstruction and embedded ELF identity. The display has one new compilation, so its second-build column is empty. Its partition map uses the low 8 MiB. The [station clock](worker.csv) is a separate compiled host control.
+
+## Verify the files
+
+Run from E920. The 40 negative controls include older logger packages, applications and manifests, altered manifests and file contents, wrong targets, overlapping offsets, truncated readbacks and incorrect board profiles. The complete expected readback digests appear in the build check. A readback digest alone cannot establish device identity, blank state, fuse policy or power interlock behavior.
+
+~~~bash
+python3 -B images/verify.py
+python3 -B images/flash_check.py logger --assembly ESP32-S3-N8R2/profile7/H2 --mib 8
+python3 -B images/flash_check.py display --assembly 28141/ESP32-S3/OPI --mib 16
+~~~
+
+## Rebuild in scratch
+
+Use Arduino CLI 1.3.1, esp32 core 3.3.6, the vendored NimBLE-Arduino 2.3.6 and the pinned build scripts. Set `ARDUINO_CLI` and `ARDUINO_CLI_CONFIG` to the local CLI and configuration. Set `ESP32_CORE` to the installed core directory ending in `esp32/3.3.6` and `TMPDIR` to an external scratch location. Each target stays in its own directory.
+
+~~~bash
+work="$(mktemp -d "$TMPDIR/gr86-images.XXXXXXXX")"
+cp -a firmware-source "$work/"
+FIRMWARE_BUILD_DIR="$work/a" BUILD_JOBS=3 bash firmware-source/firmware/rev1/build.sh
+FIRMWARE_BUILD_DIR="$work/b" BUILD_JOBS=1 bash "$work/firmware-source/firmware/rev1/build.sh"
+DISPLAY_CLI="$ARDUINO_CLI" DISPLAY_CONFIG="$ARDUINO_CLI_CONFIG" bash ../E9/display/build.sh "$work/display"
+init="$ESP32_CORE/tools/partitions/boot_app0.bin"
+python3 -B images/verify.py --build "$work/a" --init "$init"
+python3 -B images/rebuild.py "$work/a" "$work/b" "$work/display" "$init"
+~~~
+
+The [rebuild comparator](rebuild.py) rejects shared logger outputs and compares each target to the issued files. Regeneration uses `verify.py --refresh` with the same build and initialization file, followed by `rebuild.py --record` with both logger builds and the display. A new design or firmware change needs reviewed pins, fresh binding of both packages, the traveler, station and inspection identities, and renewed qualification. Keep the [logger package](logger-blank-HOLD.zip) and [display package](display-blank-HOLD.zip) separate. Preserve all prior evidence and never use blank provisioning on a commissioned board.

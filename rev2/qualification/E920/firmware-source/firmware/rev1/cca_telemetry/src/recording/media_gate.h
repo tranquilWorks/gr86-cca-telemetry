@@ -1,0 +1,134 @@
+#pragma once
+// One worker owns the mount, FAT and socket. The GPIO service only changes
+// spinlock-protected counters in internal RAM. A delivered edge invalidates a lease even
+// if the line is back high before the task next runs.
+#ifdef GR86_E9
+#include <driver/gpio.h>
+#include <driver/sdmmc_host.h>
+#include <sdmmc_cmd.h>
+#include <sd_protocol_defs.h>
+#else
+#include <SD_MMC.h>
+#endif
+namespace recording {
+namespace media {
+constexpr unsigned readyMs=110;
+#ifdef GR86_E9
+portMUX_TYPE edgeLock=portMUX_INITIALIZER_UNLOCKED;
+struct EdgeCount {
+  uint32_t value=0;
+  __attribute__((always_inline)) void latch(){
+    portENTER_CRITICAL_ISR(&edgeLock);
+    ++value;
+    portEXIT_CRITICAL_ISR(&edgeLock);
+  }
+  uint32_t load(){
+    portENTER_CRITICAL(&edgeLock);
+    const uint32_t n=value;
+    portEXIT_CRITICAL(&edgeLock);
+    return n;
+  }
+} trips,contacts;
+std::atomic<uint32_t> qualified{0}, seated{0};
+std::atomic<bool> armed{false};
+sdmmc_card_t* card=nullptr;
+bool usable=true;
+void IRAM_ATTR trip(void*) {trips.latch();}
+void IRAM_ATTR removeCard(void*) {contacts.latch();}
+bool install(){
+  pinMode(board::coreRailsGood, INPUT);
+  const auto err=gpio_install_isr_service(ARDUINO_ISR_FLAG);
+  if(err!=ESP_OK && err!=ESP_ERR_INVALID_STATE)return false;
+  const auto pg=gpio_num_t(board::coreRailsGood),cd=gpio_num_t(board::sdDetectN);
+  return gpio_set_intr_type(pg,GPIO_INTR_NEGEDGE)==ESP_OK &&
+         gpio_isr_handler_add(pg,trip,nullptr)==ESP_OK &&
+         gpio_set_intr_type(cd,GPIO_INTR_POSEDGE)==ESP_OK &&
+         gpio_isr_handler_add(cd,removeCard,nullptr)==ESP_OK;
+}
+void startDwell(){
+  armed.store(false);
+  qualified.store(trips.load());
+  seated.store(contacts.load());
+}
+bool stable(){
+  return digitalRead(board::coreRailsGood)==HIGH && digitalRead(board::sdDetectN)==LOW &&
+         trips.load()==qualified.load() && contacts.load()==seated.load();
+}
+bool valid(){
+  if(armed.load() && stable())return true;
+  armed.store(false);
+  return false;
+}
+bool arm(){
+  armed.store(usable && stable());
+  return valid();
+}
+void inhibit(){armed.store(false);}
+// ESP-IDF 5.5 probes SDIO with CMD52 before its CMD0. On the S3,
+// the driver's CMD0 requests the controller's 80-clock initialization
+// sequence. Issue one first at 320 kHz, away from the 400 kHz ceiling.
+// Only the storage task touches this state. The probe's caller can
+// ignore failures, so a failed attempt stays blocked through unmount.
+enum class Probe { fresh, failed, ready };
+Probe probe=Probe::failed;
+bool startup(int slot){
+  probe=Probe::failed;
+  constexpr int khz=320;
+  int actual=0;
+  if(!valid() || sdmmc_host_set_card_clk(slot,khz)!=ESP_OK ||
+     !valid() || sdmmc_host_get_real_freq(slot,&actual)!=ESP_OK || actual!=khz)return false;
+  sdmmc_command_t idle{};
+  idle.opcode=MMC_GO_IDLE_STATE;
+  idle.flags=SCF_CMD_BC | SCF_RSP_R0;
+  idle.timeout_ms=100;
+  if(!valid() || sdmmc_host_do_transaction(slot,&idle)!=ESP_OK ||
+     idle.error!=ESP_OK || !valid())return false;
+  probe=Probe::ready;
+  return true;
+}
+// esp_vfs_fat_sdmmc_mount copies this host into the card. Even an internal
+// FAT retry, cache eviction or implicit f_close sync must pass this gate.
+// Never convert a transaction spanning a loss into a successful completion.
+esp_err_t command(int slot,sdmmc_command_t* cmd){
+  if(probe==Probe::fresh && !startup(slot))return ESP_ERR_INVALID_STATE;
+  if(probe!=Probe::ready || !valid())return ESP_ERR_INVALID_STATE;
+  const auto rc=sdmmc_host_do_transaction(slot,cmd);
+  return valid()?rc:ESP_ERR_INVALID_STATE;
+}
+bool mount(unsigned clock){
+  sdmmc_host_t host=SDMMC_HOST_DEFAULT();
+  host.flags=SDMMC_HOST_FLAG_1BIT | SDMMC_HOST_FLAG_DEINIT_ARG;
+  host.max_freq_khz=clock;
+  host.do_transaction=command;
+  sdmmc_slot_config_t slot=SDMMC_SLOT_CONFIG_DEFAULT();
+  slot.width=1;
+  slot.clk=gpio_num_t(board::sdClock);
+  slot.cmd=gpio_num_t(board::sdCommand);
+  slot.d0=gpio_num_t(board::sdData0);
+  esp_vfs_fat_sdmmc_mount_config_t cfg{};
+  cfg.max_files=5; // format_if_mount_failed stays false
+  if(!valid() || card)return false;
+  probe=Probe::fresh;
+  return esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK && card && probe==Probe::ready && valid();
+}
+void end(){
+  inhibit();
+  if(card && esp_vfs_fat_sdcard_unmount("/sdcard",card)!=ESP_OK)usable=false;
+  card=nullptr;
+}
+#else
+// Legacy profiles exist only to exercise the original file format fixtures.
+bool install(){return true;}
+void startDwell(){}
+bool stable(){return digitalRead(board::sdDetectN)==LOW;}
+bool valid(){return true;}
+bool arm(){return true;}
+void inhibit(){}
+bool mount(unsigned clock){
+  return SD_MMC.setPins(board::sdClock,board::sdCommand,board::sdData0) &&
+         SD_MMC.begin("/sdcard",true,false,clock) && SD_MMC.cardType()!=CARD_NONE;
+}
+void end(){SD_MMC.end();}
+#endif
+}
+}
