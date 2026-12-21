@@ -1,0 +1,9 @@
+ref,change,prior,candidate,old_land,candidate_land,x_y_angle_side,function,source,status
+C132,MPN Value Description,GRM1885C1H102JA01D,C0603C152F5GACAUTO,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,EN filter to limit negative feedthrough. Place close to U121 pin 18.,https://www.lcsc.com/product-detail/C1845657.html,HOLD
+C141,added,,GRM1885C1H102JA01D,,RevB:C_0603_1608Metric,49.4 23.0 0 B,Gate filter from U123 OUTA to ground. Check positive and negative EN tracking.,https://jlcpcb.com/partdetail/C77026,HOLD
+C170,MPN Value Description,C0603C471J5GACTU,C0603C331F5GACAUTO,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,Feedforward across R155. Pair with the 100 mOhm R153 and W grade R156.,https://www.lcsc.com/product-detail/C1865070.html,HOLD
+C802,MPN Value Description,C0603C102F5GACAUTO,GRM1885C1H472JA01D,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,U801 CT to VIN. Total 9.4 nF nominal. Allow at least 90 ms to first access on each attempt.,https://www.lcsc.com/product-detail/C85980.html,HOLD
+C805,MPN Value Description,C0603C152F5GACAUTO,GRM1885C1H472JA01D,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,U801 CT to VIN. Total 9.4 nF nominal. Allow at least 90 ms to first access on each attempt.,https://www.lcsc.com/product-detail/C85980.html,HOLD
+R140,added,,RC0603FR-07680KL,,RevB:R_0603_1608Metric,39.8 18.0 180 F,Weak VIN bias to EN. Check reverse conduction and turn-off with R126.,https://www.lcsc.com/product-detail/C137690.html,HOLD
+R153,MPN Value Description,WSLP0603R0500FEA,WSLP0603R1000FEA,RevB:WSLP0603_MANUFACTURER_R153,RevB:WSLP0603_MANUFACTURER_R153,,100 mOhm isolation. Bound the unload peak and the load-side minimum at full current.,https://www.vishay.com/docs/30122/wslp.pdf,HOLD
+R156,MPN Value Description,RNCF0603TKY2K00,RNCF0603TKW2K00,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,,W grade lower leg in parallel with R174. Return to quiet ground at the converter.,https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD

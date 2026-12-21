@@ -1,0 +1,721 @@
+#include "recorder.h"
+#include "can_record.h"
+#include "calibration_record.h"
+#include "../board.h"
+
+#include <atomic>
+#include <algorithm>
+#include <cerrno>
+#include <esp_random.h>
+#include <esp_heap_caps.h>
+#include <esp_timer.h>
+#include <esp_vfs_fat.h>
+#include <fcntl.h>
+#include <freertos/queue.h>
+#include <unistd.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <cstring>
+#include <cstdio>
+
+#include "media_gate.h"
+
+namespace recording {
+namespace {
+struct Pending {
+  Record sample;
+  uint32_t session;
+};
+// Keep scheduler metadata and the SDMMC write batch in internal RAM. Only
+// normal task-context producers/consumer access the PSRAM record storage.
+constexpr unsigned largeDepth = 16384, fallbackDepth = 256;
+StaticQueue_t queueControl;
+uint8_t* externalQueueStorage = nullptr;
+unsigned queueDepth = 0;
+QueueHandle_t queue = nullptr;
+std::atomic<uint32_t> session{0}, writeErrors{0}, recordsWritten{0}, abandoned{0};
+constexpr uint8_t probing = 0xff;
+std::atomic<uint8_t> cardState{probing};
+std::atomic<uint32_t> interruptedInsertions{0};
+constexpr uint32_t socketDischargeMs = 150;
+constexpr uint32_t mediaRetryBackoffMs = 500;
+std::atomic<uint32_t> seatedRetries{0};
+std::atomic<int> lastMediaError{0};
+constexpr unsigned normalClockKHz = 20000, recoveryClockKHz = 10000;
+std::atomic<unsigned> lastMountClockKHz{0};
+std::atomic<uint32_t> mountFailures{0}, slowerMountAttempts{0};
+// The SD worker is the sole writer. UART can observe these boot maxima.
+std::atomic<uint32_t> maxWriteUs{0}, maxSyncUs{0};
+// Single writer. Publish boot-relative milestones without logging in the
+// timing path. Saturation explicitly fails the five-second startup gate.
+std::atomic<uint32_t> workerUs{0},enableUs{0},cardUs{0},dataUs{0},healthyUs{0};
+uint32_t bootStamp() {
+  return static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time(),UINT32_MAX));
+}
+// Preserve every startup attempt up to capacity. Later attempts increment
+// the count so an incomplete capture can never be mistaken for complete.
+struct Attempt {
+  std::atomic<uint32_t> detect{}, enable{}, access{}, mounted{}, data{}, sync{};
+};
+constexpr unsigned maxAttempts=8;
+Attempt attempts[maxAttempts];
+std::atomic<unsigned> attemptCount{0};
+Attempt* activeAttempt=nullptr; // worker only
+void observeLatency(std::atomic<uint32_t>& maximum, int64_t started) {
+  const uint32_t elapsed = static_cast<uint32_t>(std::min<int64_t>(esp_timer_get_time() - started, UINT32_MAX));
+  if (elapsed > maximum.load(std::memory_order_relaxed))
+    maximum.store(elapsed, std::memory_order_relaxed);
+}
+
+std::atomic<uint32_t> synced{0}, advanced{0}, checkedSpace{0};
+std::atomic<bool> hasSync{false}, hasProgress{false}, recovering{false};
+uint32_t activeSession() {
+  const auto id=session.load();
+  return id && media::valid()?id:0;
+}
+int syncFile(int fd) {
+  if(!media::valid()){errno=EIO;return -1;}
+  const int64_t started = esp_timer_get_time();
+  const int result = fsync(fd);
+  const int saved = errno;
+  observeLatency(maxSyncUs, started);
+  if(!media::valid()){errno=EIO;return -1;}
+  if (!result && session.load()) {synced.store(millis());hasSync.store(true);}
+  errno = saved;
+  return result;
+}
+std::atomic<uint32_t> freeKiB{UINT32_MAX};
+uint32_t sequence = 0, offline = 0, overflow = 0;  // Acquisition loop owns these.
+
+void isolateSocket() {
+  pinMode(board::sdClock, INPUT);
+  pinMode(board::sdCommand, INPUT);
+  pinMode(board::sdData0, INPUT);
+  digitalWrite(board::sdEnable, LOW);
+}
+
+void powerOff() {
+  media::inhibit();
+  isolateSocket();
+  media::end();
+}
+
+int createFile(uint32_t& family) {
+  // FAT 8.3 names. Exclusive creation protects previous sessions after resets.
+  for (unsigned attempt = 0; attempt < 8; ++attempt) {
+    char path[25];
+    family = esp_random();
+    snprintf(path, sizeof(path), "/sdcard/%08lX.GR1", (unsigned long)family);
+    if(!media::valid()){errno=EIO;return -1;}
+    const int fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0666);
+    if (fd >= 0 || errno != EEXIST) return fd;
+  }
+  return -1;
+}
+
+bool writeAll(int fd, const void* buffer, size_t remaining) {
+  const auto started = esp_timer_get_time();
+  const auto* bytes = static_cast<const uint8_t*>(buffer);
+  while (remaining) {
+    if(!media::valid()){errno=EIO;break;}
+    const ssize_t n = write(fd, bytes, remaining);
+    if(!media::valid()){errno=EIO;break;}
+    if (n < 0 && errno == EINTR) continue;
+    if (n == 0) errno = EIO;
+    if (n <= 0) break;
+    bytes += n;
+    remaining -= n;
+  }
+  const int saved = errno;
+  observeLatency(maxWriteUs, started);
+  errno = saved;
+  return remaining == 0;
+}
+
+uint32_t initialChainSeed(uint32_t family, uint64_t mountUs) {
+  uint8_t context[12];
+  rev1_put_u32(context, family);
+  rev1_put_u64(context + 4, mountUs);
+  return rev1_crc32_ieee(context, sizeof(context));
+}
+
+uint64_t deviceId=0,bootToken=0;
+uint8_t resetCode=0,familyStart=1;
+#ifdef GR86_E9
+constexpr unsigned headerSlots=2;
+#else
+constexpr unsigned headerSlots=1;
+#endif
+bool writeHeader(int fd, uint64_t mountUs, uint32_t seed,uint32_t family=0,unsigned segment=0) {
+#ifdef GR86_SOURCE_ID
+  Record header = headerRecord(mountUs, GR86_SOURCE_ID, true);
+#else
+  Record header = headerRecord(mountUs, 0, false);
+#endif
+  header[2] = '2';
+  rev1_put_u32(header.data() + 4, seed);
+  seal(header);
+  if(!writeAll(fd,header.data(),header.size()))return false;
+  if(headerSlots==2){
+    Record id=event('B',resetCode,bootToken);
+    rev1_put_u32(id.data()+4,family);
+    rev1_put_u64(id.data()+16,deviceId);
+    rev1_put_u16(id.data()+24,segment);
+    id[26]=segment?3:familyStart;
+    seal(id);
+    if(!writeAll(fd,id.data(),id.size()))return false;
+  }
+  return syncFile(fd)==0;
+}
+
+void updateFreeSpace() {
+  if(!media::valid())return;
+  checkedSpace.store(millis());
+  uint64_t total = 0, available = 0;
+  if (esp_vfs_fat_info("/sdcard", &total, &available) != ESP_OK || available > total)
+    freeKiB.store(UINT32_MAX);
+  else freeKiB.store(static_cast<uint32_t>(std::min<uint64_t>(UINT32_MAX-1u, available/1024)));
+}
+
+// Keep a single mount generation across independently recoverable 8.3 files.
+constexpr uint32_t recordsPerSegment = (1u << 30) / sizeof(Record);
+
+bool nextSegment(int& fd, uint32_t family, unsigned segment, uint64_t mountUs, uint32_t seed) {
+  if (syncFile(fd) != 0) return false;
+  const int old = fd;
+  fd = -1;
+  if (close(old) != 0) return false;
+  if (segment > 0xfff) { errno = EFBIG; return false; }
+  char path[25];
+  snprintf(path, sizeof(path), "/sdcard/%08lX.%03X", (unsigned long)family, segment);
+  if(!media::valid()){errno=EIO;return false;}
+  fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0666);
+  return fd >= 0 && writeHeader(fd, mountUs, seed,family,segment);
+}
+
+// Single producer/consumer handoff. All file operations run on the SD worker.
+// Refuse the entire active family including continuations, even during rollover.
+struct FileExchange {
+ std::atomic<unsigned> phase{0}; // idle, request, response
+ uint32_t generation=0;
+ uint8_t request[24]{},response[256]{};
+ size_t length=0;
+ DIR* dir=nullptr;
+ void closeDirectory(){if(dir){closedir(dir);dir=nullptr;}}
+ static bool legal(const char* name, uint32_t active) {
+   if (strlen(name)!=12 || name[8]!='.' || !strcmp(name+9,"000")) return false;
+   uint32_t id=0;
+   for(int i=0;i<12;i++){
+     if(i==8)continue;
+     if(i==9 && !strcmp(name+9,"GR1"))break;
+     const char* hex="0123456789ABCDEF";
+     const char* p=strchr(hex,name[i]);if(!p)return false;
+     if(i<8)id=id*16+uint32_t(p-hex);
+   }
+   return id!=active;
+ }
+ void handle(uint32_t current,uint32_t active){
+   if(phase.load()!=1)return;
+   const int saved=errno;
+   memset(response,0,sizeof(response));memcpy(response,request,8);
+   length=24;response[1]=1;
+   if(current && current==generation && media::valid()) execute(active);
+   phase.store(2);errno=saved;
+ }
+ void execute(uint32_t active){
+   const unsigned op=request[1];
+   char name[13]={};memcpy(name,request+8,12);
+   if(op==0 || op==1){
+     if(op==0){closeDirectory();dir=opendir("/sdcard");}
+     if(!dir)return;
+     for(unsigned i=0;i<8;++i){
+       if(!media::valid())return;
+       errno=0;auto entry=readdir(dir);
+       if(!entry){response[1]=errno?1:2;closeDirectory();return;}
+       if(legal(entry->d_name,active)){
+         memcpy(response+8,entry->d_name,12);response[1]=0;return;
+       }
+     }
+     response[1]=3;return;
+   }
+   if(op!=2 || !legal(name,active))return;
+   memcpy(response+8,request+8,16);
+   char path[24];snprintf(path,sizeof path,"/sdcard/%s",name);
+   FILE* fp=fopen(path,"rb");if(!fp)return;
+   const uint32_t off=rev1_get_u32(request+20);
+   if(off<=(1u<<30) && media::valid() && !fseek(fp,off,SEEK_SET) && media::valid()){
+     size_t n=fread(response+24,1,232,fp);
+     if(!ferror(fp)){length+=n;response[1]=n?0:2;}
+   }
+   fclose(fp);
+ }
+} exchangeFile;
+
+bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, uint32_t limit = recordsPerSegment) {
+  // Coalesce queued records into at most eight aligned sectors. Keep the
+  // single worker's transfer buffer off its 4 KiB stack.
+  constexpr unsigned sectorRecords = 512 / sizeof(Record), maxSectors = 8;
+  alignas(4) static Record batch[sectorRecords * maxSectors];
+  unsigned count = 0;
+  // Sync both header slots before admitting any records.
+  unsigned untilBoundary = sectorRecords - headerSlots;
+  unsigned target = untilBoundary;
+  uint32_t lastWrite = millis(), lastSync = lastWrite, lastSpace = lastWrite;
+  bool dirty = false;
+  uint32_t remaining = limit - headerSlots;
+  unsigned segment = 0;
+  uint32_t chain = initialChainSeed(family, mountUs);
+  auto flushBatch = [&]() {
+    if (!count) return true;
+    if (!writeAll(fd, batch, count * sizeof(Record))) {
+      abandoned += count;  // Complete records in a partial write may still be readable.
+      return false;
+    }
+    if (activeAttempt && !activeAttempt->data.load()) activeAttempt->data.store(bootStamp());
+    if (!dataUs.load()) dataUs.store(bootStamp());
+    recordsWritten += count;
+    advanced.store(millis());hasProgress.store(true);
+    // Preserve the next sector end after any partial or multi-sector write.
+    unsigned remainingInSector = (untilBoundary + sectorRecords - count % sectorRecords) % sectorRecords;
+    untilBoundary = remainingInSector ? remainingInSector : sectorRecords;
+    count = 0;
+    lastWrite = millis();
+    dirty = true;
+    return true;
+  };
+  while (digitalRead(board::sdDetectN) == LOW && media::valid()) {
+    exchangeFile.handle(current,family);
+    Pending sample;
+    const bool got=xQueueReceive(queue, &sample, pdMS_TO_TICKS(20)) == pdTRUE;
+    if(!media::valid()){
+      abandoned += count + unsigned(got);
+      return false;
+    }
+    if (got) {
+      if (sample.session == current) {
+        // CAN FD frames and calibration snapshots each reserve a contiguous
+        // group. No independently readable segment starts with a continuation.
+        const bool group = sample.sample[1] == 'F' || sample.sample[1] == 'K';
+        const unsigned needed = sample.sample[1]=='J' ? 3u : group ? 1u + sample.sample[27] : 1u;
+        if (needed > remaining) {
+          if (!flushBatch() || !nextSegment(fd, family, ++segment, mountUs, chain)) {
+            ++abandoned;  // This dequeued sample has not entered a write batch.
+            return false;
+          }
+          remaining = limit - headerSlots;
+          untilBoundary = sectorRecords - headerSlots;
+          lastSync = lastWrite = millis();
+          dirty = false;
+        }
+        if (count == 0) {
+          target = untilBoundary;
+          if (untilBoundary == sectorRecords) {
+            const unsigned queued = uxQueueMessagesWaiting(queue);
+            const unsigned sectors = std::clamp((1u + queued) / sectorRecords, 1u, maxSectors);
+            target = sectors * sectorRecords;
+          }
+        }
+        --remaining;
+        chain = sealChained(sample.sample, chain);
+        batch[count++] = sample.sample;
+      }
+      else ++abandoned;
+    }
+    const uint32_t now = millis();
+    if (count != 0 && (count == target || now - lastWrite >= 100)) {
+      if (!flushBatch()) return false;
+    }
+    if (dirty && now - lastSync >= 1000) {
+      if (syncFile(fd) != 0 || !media::valid()) return false;
+      if (activeAttempt && activeAttempt->data.load() && !activeAttempt->sync.load())
+        activeAttempt->sync.store(bootStamp());
+      if (!healthyUs.load() && dataUs.load()) healthyUs.store(bootStamp());
+      lastSync = now;
+      dirty = false;
+    }
+    if (now - lastSpace >= 30000) {
+      updateFreeSpace();  // Same worker owns SD and all filesystem calls.
+      lastSpace = now;
+    }
+  }
+  abandoned += count;
+  return true;
+}
+
+// Qualify insertion on the storage worker. Removal during recording is still
+// handled on the first observed open contact, before another batch is taken.
+// Monotonic deadlines survive millis wrap and short RTOS sleeps. Two
+// extra milliseconds cover a tick, two 10 us edges and 250 ppm drift.
+int64_t deadline(unsigned ms) {return esp_timer_get_time()+1000LL*ms+2000;}
+void waitThrough(int64_t until) {
+  for (;;) {
+    const auto left=until-esp_timer_get_time();
+    if (left<=0) return;
+    delay(unsigned((left+999)/1000));
+  }
+}
+bool contactStaysClosed(unsigned durationMs) {
+  const auto until=deadline(durationMs);
+  while (media::stable()) {
+    if (esp_timer_get_time() >= until) return true;
+    delay(5);
+  }
+  return false;
+}
+
+void worker(void*) {
+  workerUs.store(bootStamp());
+  uint32_t generation = 0;
+  bool seatedRetryUsed = false;
+  unsigned clockKHz = normalClockKHz;
+  // An MCU-only reset can leave the card charged. begin() has released the
+  // bus and commanded the switch off. Keep other acquisition unblocked.
+  waitThrough(deadline(socketDischargeMs));
+  // 400 ms delayed enable + 107 ms ramp + 20 ms dwell in the test
+  // envelope. Start the conservative 600 ms guard anew on each boot.
+  waitThrough(deadline(450));
+  for (;;) {
+    if (digitalRead(board::sdDetectN) == HIGH) {
+      clockKHz = normalClockKHz;
+      seatedRetryUsed = false;
+      recovering.store(false);
+      cardState.store(REV1_SD_ABSENT);
+      delay(100);
+      continue;
+    }
+    cardState.store(probing);
+    media::startDwell();
+    if(!media::stable()){
+      clockKHz=normalClockKHz;
+      delay(5);
+      continue;
+    }
+    const auto index=attemptCount.fetch_add(1);
+    activeAttempt=index<maxAttempts?&attempts[index]:nullptr;
+    if (activeAttempt) activeAttempt->detect.store(bootStamp());
+    if (!contactStaysClosed(30) || !media::arm()) {
+      ++interruptedInsertions;
+      clockKHz = normalClockKHz;
+      continue;
+    }
+    digitalWrite(board::sdEnable, HIGH);
+    if (activeAttempt) activeAttempt->enable.store(bootStamp());
+    if (!healthyUs.load()) {
+      dataUs.store(0);cardUs.store(0);enableUs.store(bootStamp());
+    }
+    if (!media::valid() || !contactStaysClosed(media::readyMs) || !media::valid()) {
+      ++interruptedInsertions;
+      clockKHz = normalClockKHz;
+      powerOff();
+      waitThrough(deadline(socketDischargeMs));
+      continue;
+    }
+    if (activeAttempt) activeAttempt->access.store(bootStamp());
+    const bool pinsReady = media::valid();
+    bool ok = false;
+    if (pinsReady) {
+      lastMountClockKHz.store(clockKHz);
+      if (clockKHz == recoveryClockKHz) {recovering.store(true);++slowerMountAttempts;}
+      ok = media::mount(clockKHz);
+      if (!ok && media::valid()) {
+        ++mountFailures;
+        if (clockKHz == normalClockKHz) {
+          // Only retry initialization, before any file opens. A new insertion
+          // gets the normal clock. Respect the entire discharge interval.
+          powerOff();
+          const auto dischargeEnd=deadline(socketDischargeMs);
+          if (contactStaysClosed(socketDischargeMs)) {
+            clockKHz = recoveryClockKHz;
+          } else {
+            ++interruptedInsertions;
+            waitThrough(dischargeEnd);
+          }
+          continue;
+        }
+      }
+    }
+    clockKHz = normalClockKHz;
+    if (ok) {
+      if (activeAttempt) activeAttempt->mounted.store(bootStamp());
+      if (!healthyUs.load()) cardUs.store(bootStamp());
+      updateFreeSpace();
+    }
+    errno = 0;
+    uint32_t family = 0;
+    int fd = ok ? createFile(family) : -1;
+    int failure = fd < 0 ? errno : 0;
+    if (fd >= 0) {
+      if (++generation == 0) ++generation;
+      const uint64_t mountUs = esp_timer_get_time();
+      familyStart=generation==1?1:2;
+      ok = writeHeader(fd, mountUs, initialChainSeed(family, mountUs),family);
+      if (ok && media::valid()) {
+        hasProgress.store(false);hasSync.store(false);recovering.store(false);
+        session.store(generation);
+        cardState.store(REV1_SD_READY);
+        ok = writeSession(fd, generation, family, mountUs);
+        if (!ok) failure = errno;
+        cardState.store(probing);
+        session.store(0);
+        // Close only for resource reclamation after a loss. The host
+        // transaction gate is still latched off, including implicit flushes.
+        if(!media::valid())isolateSocket();
+        exchangeFile.closeDirectory();
+        // Retire the old mount before accepting another. An already-running
+        // producer can still enqueue its old tag, checked again at readout.
+        Pending leftover;
+        while (xQueueReceive(queue, &leftover, 0) == pdTRUE) ++abandoned;
+      }
+      if (!ok && !failure) failure = errno;
+      if(!media::valid())isolateSocket();
+      if (fd >= 0 && close(fd) != 0) { ok = false; if (!failure) failure = errno; }
+    } else {
+      ok = false;
+    }
+    const bool interrupted=!media::valid();
+    powerOff();
+    if(interrupted){
+      if(fd<0)++interruptedInsertions;
+      cardState.store(probing);
+      recovering.store(true);
+      hasSync.store(false);hasProgress.store(false);
+      freeKiB.store(UINT32_MAX);
+      clockKHz=normalClockKHz;
+      seatedRetryUsed=false;
+      waitThrough(deadline(socketDischargeMs));
+      continue;
+    }
+    if (!ok) {
+      cardState.store(failure == ENOSPC ? REV1_SD_FULL : REV1_SD_IO_ERROR);
+      recovering.store(false);
+      ++writeErrors;
+      lastMediaError.store(failure);
+      // A timeout or temporarily busy device may recover after power cycling.
+      // Unclassified EIO can indicate damaged media. Leave it for inspection.
+      if (!seatedRetryUsed && (failure == ETIMEDOUT || failure == EAGAIN) &&
+          digitalRead(board::sdDetectN) == LOW) {
+        seatedRetryUsed = true;
+        recovering.store(true);
+        ++seatedRetries;
+        const auto dischargeEnd=deadline(socketDischargeMs);
+        if (contactStaysClosed(mediaRetryBackoffMs)) {
+          clockKHz = recoveryClockKHz;
+        } else {
+          seatedRetryUsed = false;
+          waitThrough(dischargeEnd);
+        }
+        continue;
+      }
+      // A persistent full or failing card must not accumulate empty retries.
+      while (digitalRead(board::sdDetectN) == LOW && media::stable()) delay(100);
+      seatedRetryUsed = false;
+    }
+    waitThrough(deadline(socketDischargeMs));  // Allow the switched socket supply to discharge.
+  }
+}
+}
+
+void identify(uint64_t device,uint64_t boot,uint8_t reset){
+  deviceId=device;bootToken=boot;resetCode=reset;
+}
+void isolateAtBoot() {
+  pinMode(board::sdEnable, OUTPUT);
+  isolateSocket();
+}
+void begin() {
+  isolateAtBoot();
+  pinMode(board::sdDetectN, INPUT_PULLUP);
+  if(!media::install()){
+    cardState.store(REV1_SD_IO_ERROR);++writeErrors;return;
+  }
+  externalQueueStorage = static_cast<uint8_t*>(
+      heap_caps_malloc(largeDepth * sizeof(Pending), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if (externalQueueStorage)
+    queue = xQueueCreateStatic(largeDepth, sizeof(Pending), externalQueueStorage, &queueControl);
+  if (!queue) {
+    heap_caps_free(externalQueueStorage);
+    externalQueueStorage = nullptr;
+    queue = xQueueCreate(fallbackDepth, sizeof(Pending));
+  }
+  queueDepth = externalQueueStorage ? largeDepth : fallbackDepth;
+  if (!queue || xTaskCreate(worker, "session-sd", 4096, nullptr, 1, nullptr) != pdPASS) {
+    if (queue) vQueueDelete(queue);
+    heap_caps_free(externalQueueStorage);
+    externalQueueStorage = nullptr;
+    queue = nullptr;
+    queueDepth = 0;
+    cardState.store(REV1_SD_IO_ERROR);
+    ++writeErrors;
+  }
+}
+
+void capture(Record sample) {
+  const uint32_t number = sequence++;
+  const uint32_t current = activeSession();
+  if (!current) {
+    ++offline;
+    return;
+  }
+  rev1_put_u32(sample.data() + 4, number);
+  Pending pending{sample, current};
+  if (xQueueSend(queue, &pending, 0) != pdTRUE) ++overflow;
+}
+
+namespace {
+// One acquisition-loop producer. The SD worker only removes items. Bind all
+// fragments to the same mount even if removal occurs during queue submission.
+bool enqueueGroup(Record* records, unsigned count, uint32_t current) {
+  const uint32_t first = sequence;
+  sequence += count;
+  if (!current) { offline += count; return false; }
+  if (uxQueueSpacesAvailable(queue) < count) { overflow += count; return false; }
+  for (unsigned i = 0; i < count; ++i) {
+    rev1_put_u32(records[i].data() + 4, first + i);
+    Pending pending{records[i], current};
+    if (xQueueSend(queue, &pending, 0) != pdTRUE) { overflow += count - i; return false; }
+  }
+  return true;
+}
+}
+
+uint32_t captureFix(Record (&group)[3]) {
+  const uint32_t current = activeSession();
+  return enqueueGroup(group, 3, current) ? current : 0;
+}
+
+void captureDisposition(Record decision, uint32_t mount) {
+  // Keep the snapshot token through enqueue even if the worker remounts.
+  if (mount && activeSession() == mount) enqueueGroup(&decision, 1, mount);
+}
+
+void captureCan2Group(Record* records, unsigned count) {
+  if (count && count <= 7) enqueueGroup(records, count, activeSession());
+}
+
+void captureCan1Diagnostics(uint64_t observedUs, uint64_t missed, uint64_t overrun,
+                            uint64_t restartDiscarded, uint32_t statusReadFailures) {
+  // Only the acquisition owner calls this. Describe nonzero boot counters on
+  // each new mount, then emit changes at the sketch's diagnostic cadence.
+  static uint32_t reportedMount = 0;
+  static std::array<uint64_t, 4> reported{};
+  const uint32_t current = activeSession();
+  if (!current) return;
+  if (current != reportedMount) {
+    reported.fill(0);
+    reportedMount = current;
+  }
+  const std::array<uint64_t, 4> totals{missed, overrun, restartDiscarded, statusReadFailures};
+  for (size_t lane = 0; lane < totals.size(); ++lane) {
+    if (totals[lane] == reported[lane]) continue;
+    Record row = event('Y', static_cast<uint8_t>(lane), observedUs);
+    rev1_put_u64(row.data() + 16, totals[lane]);
+    if (enqueueGroup(&row, 1, current)) reported[lane] = totals[lane];
+  }
+}
+
+void captureOil(Record sample, const oil::Calibration& calibration, uint32_t revision, const OilInputs* inputs, float alpha) {
+  static uint32_t describedMount = 0, describedRevision = 0;
+  const uint32_t current = activeSession();
+  if (current && (current != describedMount || revision != describedRevision)) {
+    auto info = calibrationRecords(calibration, rev1_get_u64(sample.data() + 8));
+    if (enqueueGroup(info.data(), info.size(), current)) {
+      describedMount = current;
+      describedRevision = revision;
+    }
+  }
+  // A nearly full queue may still accommodate the pressure reading. Its CRC
+  // identifies the calibration, and the next reading retries a missing snapshot.
+  if (inputs && inputs->calculated && inputs->revision==revision) {
+    Record group[3];inputs->describe(group,alpha);group[2]=sample;
+    enqueueGroup(group,3,current);
+  } else enqueueGroup(&sample, 1, current);
+}
+
+uint64_t capture(const twai_message_t& can) {
+  if (can.data_length_code > 8) return 0;
+  Frame frame{};
+  frame.receivedUs = static_cast<uint64_t>(esp_timer_get_time());
+  frame.identifier = can.identifier;
+  frame.extended = can.extd;
+  frame.remote = can.rtr;
+  frame.dlc = can.data_length_code;
+  if (!frame.remote) memcpy(frame.data, can.data, frame.dlc);
+  capture(canRecord(frame));
+  return frame.receivedUs;
+}
+
+bool requestFile(const uint8_t* req, size_t length) {
+ auto& f=exchangeFile;
+ const auto id=activeSession();
+ if(length!=24 || req[0]!=1 || req[1]>2 || f.phase.load()!=0 || !id)return false;
+ f.generation=id;memcpy(f.request,req,24);f.phase.store(1);return true;
+}
+size_t collectFile(uint8_t* out) {
+ auto& f=exchangeFile;
+ if(f.phase.load()!=2)return 0;
+ size_t n=f.length;memcpy(out,f.response,n);
+ if(activeSession()!=f.generation){out[1]=1;n=24;}
+ f.phase.store(0);return n;
+}
+
+void storageStatus(uint8_t (&out)[32],uint32_t resets) {
+ const auto sd=cardState.load();const uint32_t now=millis();
+ const bool lost=sd==REV1_SD_READY && session.load() && !activeSession();
+ const uint32_t syncAge=hasSync.load()?now-synced.load():UINT32_MAX;
+ const uint32_t progress=hasProgress.load()?now-advanced.load():UINT32_MAX;
+ const auto available=sd==REV1_SD_READY?freeKiB.load():UINT32_MAX;
+ out[0]=1;
+ out[1]=(lost || recovering.load())?3:sd==probing?1:sd==REV1_SD_ABSENT?5:
+   sd==REV1_SD_FULL?6:sd==REV1_SD_IO_ERROR?7:sd!=REV1_SD_READY?0:
+   !hasSync.load() && !hasProgress.load()?1:
+   syncAge<=2500 && progress<=1200 && available!=UINT32_MAX && now-checkedSpace.load()<65000?2:4;
+ out[2]=sd;out[3]=uint8_t(lastMediaError.load());
+ uint32_t values[]={syncAge,overflow+abandoned.load(),seatedRetries.load()+slowerMountAttempts.load(),
+   available,available==UINT32_MAX?UINT32_MAX:now-checkedSpace.load(),resets,progress};
+ for(unsigned i=0;i<7;++i)rev1_put_u32(out+4+4*i,values[i]);
+}
+
+bool wireStatus(uint8_t& logging, uint8_t& sd, uint32_t& dropped, uint32_t& free) {
+  sd = cardState.load();
+  if (sd == probing) return false;
+  uint8_t snapshot[32];storageStatus(snapshot,0);
+  logging = snapshot[1]==2 ? REV1_LOG_RECORDING :
+            sd == REV1_SD_ABSENT ? REV1_LOG_STOPPED : REV1_LOG_ERROR;
+  dropped = overflow + abandoned.load();
+  free = sd == REV1_SD_READY ? freeKiB.load() : 0;
+  return sd != REV1_SD_READY || free != UINT32_MAX;
+}
+
+void printStatus(Print& output) {
+#ifdef GR86_E9
+  output.printf("SD invalidations pg=%u contact=%u\n",unsigned(media::trips.load()),unsigned(media::contacts.load()));
+#endif
+  const auto healthy=healthyUs.load();
+  output.printf("SD start us worker=%lu enable=%lu card=%lu data=%lu synced_data=%lu\n",
+                (unsigned long)workerUs.load(), (unsigned long)enableUs.load(),
+                (unsigned long)cardUs.load(), (unsigned long)dataUs.load(), (unsigned long)healthy);
+  const auto total=attemptCount.load();
+  output.printf("SD attempts=%u lost=%u\n",total,total>maxAttempts?total-maxAttempts:0);
+  for (unsigned i=0;i<total && i<maxAttempts;++i) {
+    const auto& a=attempts[i];
+    output.printf("SD attempt %u us detect=%u enable=%u access=%u mount=%u data=%u sync=%u\n",
+        i+1,unsigned(a.detect.load()),unsigned(a.enable.load()),unsigned(a.access.load()),
+        unsigned(a.mounted.load()),unsigned(a.data.load()),unsigned(a.sync.load()));
+  }
+  output.printf("SD I/O: max_write_us=%lu max_sync_us=%lu\n",
+                (unsigned long)maxWriteUs.load(), (unsigned long)maxSyncUs.load());
+  output.printf("SD queue: depth=%u pending=%u memory=%s\n", queueDepth,
+                queue ? unsigned(uxQueueMessagesWaiting(queue)) : 0,
+                externalQueueStorage ? "PSRAM" : queue ? "internal" : "unavailable");
+  output.printf("SD recovery: seated_retries=%lu last_errno=%d backoff_ms=%lu\n",
+                (unsigned long)seatedRetries.load(), lastMediaError.load(), (unsigned long)mediaRetryBackoffMs);
+  output.printf("SD mount: last_ceiling_kHz=%u mount_failures=%lu slower_attempts=%lu\n",
+                lastMountClockKHz.load(), (unsigned long)mountFailures.load(),
+                (unsigned long)slowerMountAttempts.load());
+  output.printf("Session SD: active=%u events=%lu offline=%lu queue_full=%lu written=%lu abandoned=%lu errors=%lu interrupted_insertions=%lu\n",
+                activeSession() != 0, (unsigned long)sequence, (unsigned long)offline,
+                (unsigned long)overflow, (unsigned long)recordsWritten.load(),
+                (unsigned long)abandoned.load(), (unsigned long)writeErrors.load(),
+                (unsigned long)interruptedInsertions.load());
+}
+}

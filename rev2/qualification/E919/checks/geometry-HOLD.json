@@ -1,0 +1,330 @@
+{
+  "C407_back_neighbors": {
+    "C159": 0.18,
+    "R151": 0.05,
+    "R412": 0.075,
+    "R413": 0.725,
+    "TP303": 0.971605,
+    "U405": 0.43
+  },
+  "C407_center": [
+    36.18,
+    -4.57
+  ],
+  "C407_closest_top_tool_radius_mm": 1.775,
+  "C407_courtyard": [
+    27.235,
+    -9.365,
+    45.125,
+    0.225
+  ],
+  "C407_min_bore_copper_mm": 0.805,
+  "C407_min_pad_copper_mm": 0.2555,
+  "C407_top_tool_clearance_mm": {
+    "1": [
+      "C162",
+      1.065
+    ],
+    "2": [
+      "C168",
+      0.476002
+    ]
+  },
+  "EP_coverage_percent": 74.059575,
+  "U121_min_area_ratio_120um": 0.763317,
+  "bores": {
+    "npth": 21,
+    "plated_slots": 4,
+    "round_plated": 797
+  },
+  "distance_to_patch_mm": {
+    "C132": 5.105551,
+    "C134": 22.0303,
+    "C139": 0.975,
+    "C140": 9.425,
+    "C141": 4.875,
+    "C156": 14.617218,
+    "C170": 0.575,
+    "C204": 20.165,
+    "C407": 2.575,
+    "C802": 55.194861,
+    "C805": 56.671586,
+    "L121": 5.005,
+    "Q121": 3.555,
+    "R122": 2.558056,
+    "R123": 2.795,
+    "R125": 14.308629,
+    "R126": 9.387026,
+    "R138": 0.886707,
+    "R140": 6.425,
+    "R153": 5.895104,
+    "R155": 2.805,
+    "R156": 5.725,
+    "R174": 2.795,
+    "U405": 4.705,
+    "U801": 52.855399
+  },
+  "drill_spacing_mm": {
+    "pad-pad": 0.805,
+    "via-pad": 0.459703,
+    "via-via": 0.252548
+  },
+  "drill_to_unlike_copper_mm": {
+    "npth": 0.250499,
+    "pth": 0.415499,
+    "via": 0.3
+  },
+  "header": [
+    {
+      "clearance_pairs": "0",
+      "drill_mm": "1.02",
+      "logic_0150": "0",
+      "mask_bridges": "0",
+      "od_mm": "1.55",
+      "opens": "87",
+      "pads": "42",
+      "pins": "0",
+      "protected_0250": "0",
+      "raw_0600": "0",
+      "scratch_library_changes": "0",
+      "status": "HOLD",
+      "tracks": "0"
+    },
+    {
+      "clearance_pairs": "32",
+      "drill_mm": "1.02",
+      "logic_0150": "20",
+      "mask_bridges": "0",
+      "od_mm": "1.64",
+      "opens": "87",
+      "pads": "42",
+      "pins": "18",
+      "protected_0250": "9",
+      "raw_0600": "3",
+      "scratch_library_changes": "7",
+      "status": "HOLD",
+      "tracks": "29"
+    },
+    {
+      "clearance_pairs": "48",
+      "drill_mm": "1.02",
+      "logic_0150": "31",
+      "mask_bridges": "7",
+      "od_mm": "1.70",
+      "opens": "87",
+      "pads": "42",
+      "pins": "20",
+      "protected_0250": "10",
+      "raw_0600": "7",
+      "scratch_library_changes": "7",
+      "status": "HOLD",
+      "tracks": "40"
+    }
+  ],
+  "mask_paste": {
+    "Bottom": {
+      "min_web_mm": 0.2,
+      "openings": 695,
+      "paste_objects": 603,
+      "paste_regions": 599,
+      "smt_sites": 212,
+      "webs_under_200um": 0
+    },
+    "Top": {
+      "min_web_mm": 0.2,
+      "openings": 559,
+      "paste_objects": 490,
+      "paste_regions": 490,
+      "smt_sites": 145,
+      "webs_under_200um": 0
+    }
+  },
+  "nearest_courts": {
+    "C127": [
+      "L121",
+      0.21
+    ],
+    "C128": [
+      "R128",
+      0.06
+    ],
+    "C132": [
+      "R122",
+      0.17
+    ],
+    "C134": [
+      "R134",
+      0.11
+    ],
+    "C139": [
+      "R123",
+      0.37
+    ],
+    "C140": [
+      "R132",
+      0.36
+    ],
+    "C141": [
+      "Q121",
+      0.11
+    ],
+    "C156": [
+      "L151",
+      0.065
+    ],
+    "C170": [
+      "R155",
+      0.78
+    ],
+    "C204": [
+      "TP203",
+      0.518791
+    ],
+    "C407": [
+      "R151",
+      0.05
+    ],
+    "C802": [
+      "R809",
+      0.07
+    ],
+    "C805": [
+      "C802",
+      0.18
+    ],
+    "D501": [
+      "R608",
+      2.63
+    ],
+    "J201": [
+      "C201",
+      1.71
+    ],
+    "J701": [
+      "J702",
+      1.55
+    ],
+    "J706": [
+      "R1215",
+      0.1025
+    ],
+    "L121": [
+      "U201",
+      0.074766
+    ],
+    "Q121": [
+      "C141",
+      0.11
+    ],
+    "R122": [
+      "C132",
+      0.17
+    ],
+    "R123": [
+      "C137",
+      0.16
+    ],
+    "R125": [
+      "D103",
+      0.81
+    ],
+    "R126": [
+      "C123",
+      0.15
+    ],
+    "R138": [
+      "R122",
+      0.28
+    ],
+    "R140": [
+      "C121",
+      0.38
+    ],
+    "R1401": [
+      "R1403",
+      0.1
+    ],
+    "R1403": [
+      "R1401",
+      0.1
+    ],
+    "R153": [
+      "R154",
+      0.480104
+    ],
+    "R155": [
+      "R409",
+      0.43
+    ],
+    "R156": [
+      "R409",
+      0.085
+    ],
+    "R174": [
+      "U401",
+      0.55
+    ],
+    "U401": [
+      "TP403",
+      0.007494
+    ],
+    "U405": [
+      "C408",
+      0.18
+    ],
+    "U801": [
+      "C801",
+      0.0375
+    ]
+  },
+  "probe_min_court_mm": 1.254999,
+  "status": "HOLD",
+  "track_counts_L1_to_L6": [
+    1533,
+    0,
+    259,
+    733,
+    0,
+    1919
+  ],
+  "untouched_footprint_coordinates": 419,
+  "via_exposed": 8,
+  "via_requests": {
+    "confirm tent or cap": 33,
+    "fill and cap": 46
+  },
+  "vias": 749,
+  "withdrawn": {},
+  "zone_fill_areas_mm2": [
+    {
+      "DISPLAY_EFUSE_RTN": 16.989897,
+      "GND": 6111.910176,
+      "OIL_EFUSE_RTN": 7.384698
+    },
+    {
+      "DISPLAY_EFUSE_RTN": 16.989897,
+      "GND": 8304.830538,
+      "OIL_EFUSE_RTN": 16.989897
+    },
+    {
+      "DISPLAY_EFUSE_RTN": 16.073278,
+      "GND": 7862.477363,
+      "OIL_EFUSE_RTN": 12.213229
+    },
+    {
+      "DISPLAY_EFUSE_RTN": 16.681667,
+      "GND": 7042.702066,
+      "OIL_EFUSE_RTN": 13.42754
+    },
+    {
+      "GND": 8322.612813,
+      "OIL_EFUSE_RTN": 16.989897
+    },
+    {
+      "DISPLAY_EFUSE_RTN": 8.901823,
+      "GND": 6040.413476,
+      "OIL_EFUSE_RTN": 16.989897
+    }
+  ],
+  "zone_layers": 79
+}

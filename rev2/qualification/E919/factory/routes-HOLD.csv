@@ -1,0 +1,164 @@
+mpn,refs,maker,catalog_lead,historical_route,orderable_then,orderable_minus_A,orderable_minus_pool,qty_per_setup_including_loss_floor,historical_observation,dated_risk,intake_path,global_20261217_sku,global_channel,global_package,global_days,library_MOQ,library_A_floor,library_pool_floor,library_quoted_units,library_historical_USD,library_same_qty,global_MOQ,global_A_floor,global_pool_floor,global_quoted_units,global_historical_USD,global_same_qty,current_verified_UTC,date_A,date_B,supplier_evidence,A_pack,B_pack,attrition_A,attrition_B,orderable_A,orderable_B,intake_ID_A,intake_ID_B,lot_code_A,lot_code_B,warranty_to_B,allocation_ref_A,allocation_ref_B,landed_USD_A,landed_USD_B,status
+0430450402,J701 J702 J703 J704,MOLEX,C587568,refresh-library,,,,100,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+0430450602,J705,MOLEX,C587577,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+0430450802,J706,MOLEX,C505074,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+0430451202,F1,MOLEX,C476815,library,57,32,7,25,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,25,50,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+0885001.DR,F101,Littelfuse,C2879865,preorder,32,7,-18,25,2026-12-17,below both setups | orderable below pool,verify library / preorder then Global,F10985CT-ND,DigiKey,Cut tape,8-18,1,25,50,50,263.87,True,1,25,50,50,279.36,True,,,,,,,,,,,,,,,,,,,,HOLD
+08851.25DR,F1101,Littelfuse,C3163938,preorder,,,,25,2026-12-17,below one setup,verify library / preorder then Global,F10986CT-ND,DigiKey,Cut tape,8-18,11,25,50,50,43.34,True,1,25,50,50,279.36,True,,,,,,,,,,,,,,,,,,,,HOLD
+16SVT100M,C131 C136 C507,Panasonic,C3275681,refresh-library,,,,75,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+61300211121,J202 J203,Wurth Elektronik,C2915055,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+7443551181,L121,Würth Elektronik,,global,,,,25,,request exact Global intake,Global intake only,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ABM8AIG-20.000MHZ-2Z-T,Y1001,Abracon LLC,C1987105,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+AC0603JRNPO9BN300,C1001 C1002,YAGEO,C2191217,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ADS112C04IPWR,U905,Texas Instruments,C701615,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+APT1608SGC,D401 D601 D605 D606 D607 D608 D609 D610,Kingbright,C5875754,refresh-library,,,,200,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+"BAS116,215",D1202,Nexperia,C48502,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+BSS123Q-7,Q121,Diodes Incorporated,C460187,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+BZT52H-B15-QX,D104 D1114,Nexperia,C7507926,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+BZT52H-C24-QX,D122,Nexperia,,global,,,,25,,request exact Global intake,Global intake only,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C0603C152F5GACAUTO,C132,KEMET,C1845657,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C0603C331F5GACAUTO,C170,KEMET,C1865070,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C0805C106J8RACAUTO,C1408 C801,KEMET,C599861,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C0805X223J5GECAUTO,C138,KEMET,C2242693,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C1210C105K1RACAUTO,C1102,KEMET,C129676,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C1608C0G2A682J080AC,C102,TDK,C2183110,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C3216C0G2A683JT000E,C159,TDK,C2991821,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+C3225X7R2A225K230AB,C103 C129 C1406,TDK,C2167827,refresh-library,,,,75,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CGA3E2C0G1H101JT0Y0N,C1211,TDK,C76709,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CGA3E2X7R2A103KT0Y0N,C1112,TDK,C338047,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CGA4J2X7R2A104KT0Y0U,C101 C1103 C1104 C1111 C123,TDK,C342919,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CGA6M1X7S1A336M200AC,C127 C128,TDK,C3833292,preorder,,,,50,2026-12-17,below one setup,verify library / preorder then Global,,,,,17,50,100,100,55.79,True,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CL10B225KP8NNNC,C137 C168,Samsung Electro-Mechanics,C100082,refresh-library,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CL32B106KBJNNNE,C1402 C401 C504 C505 C506,Samsung Electro-Mechanics,C138687,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CL32B226KAJNNNE,C140 C1401,Samsung Electro-Mechanics,C309062,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CPF0603B14R3E1,R1404,TE Connectivity,C1696796,preorder,,,,29,2026-12-17,below one setup,verify library / preorder then Global,CPF0603B14R3E1,Element,Unspecified,8-18,81,81,81,81,9.12,True,1,29,58,58,29.13,True,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06030000Z0EA,R301 R401,Vishay,C844915,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW0603100KFKEA,R108 R1109 R1127 R1218 R204 R407 R408 R409 R411 R808,Vishay,C844916,refresh-library,,,,250,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW0603100RFKEA,R515 R525 R915 R925 R935,Vishay Intertech,C844917,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW060310K0FKEA,R1001 R1003 R1004 R1005 R1106 R1107 R1108 R1129 R157 R201 R202 R303 R307 R410 R506 R801 R802 R803 R804 R805 R806 R903 R905,Vishay,C844918,refresh-library,,,,575,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW060310R0FKEA,R106 R1125,Vishay,C844919,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06031K00FKEA,R1002 R1110 R1207 R1216 R1301 R154 R159 R203 R302 R405 R510 R601 R605 R606 R607 R608 R609 R610 R809 R904,Vishay,C844920,refresh-library,,,,500,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06031M50FKEA,R135,Vishay Dale,C313692,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06031R00FKEA,R906,Vishay Intertech,C844752,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW0603220RFKEA,R402 R403 R404,Vishay Intertech,C844757,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW060322K0FKEA,R509,Vishay Intertech,C844758,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW060322R0FKEA,R1203 R1204 R807,Vishay Intertech,C71618,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06032K20FKEA,R126 R166 R901 R902,Vishay Intertech,C844925,refresh-library,,,,100,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW0603330RFKEA,R412,Vishay,C844926,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06034K70FKEA,R167 R508,Vishay,C844931,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06035K10FKEA,R107 R1126 R1201 R1202,Vishay,C844933,refresh-library,,,,100,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW06036K80FKEA,R164,Vishay,C844805,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW0805120RFKEA,R1111,Vishay Intertech,C844816,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW12060000Z0EA,R109,Vishay,C190124,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW1206100KFKEA,R111,Vishay,C844863,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW1206510KFKEA,R105 R112 R1124 R1128 R113 R1130,Vishay,C843859,refresh-library,,,,150,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRCW251212K1FKEG,R101 R1120,Vishay,C4263918,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+CRM2512-FX-4R70ELF,R165,BOURNS,C1694255,global,23,-2,-27,25,2026-12-17,below both setups | orderable below A,verify library / preorder then Global,118-CRM2512-FX-4R70ELFCT-ND,DigiKey,Cut tape,8-18,1,25,50,50,28.06,True,1,25,50,50,19.42,True,,,,,,,,,,,,,,,,,,,,HOLD
+CS2012X7R475K250NRE,C1407 C402 C409 C503 C907,Samwha,C513766,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+DM3AT-SF-PEJM5,J801,HRS(Hirose),C114218,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+DMG1012T-7,Q1101,Diodes Incorporated,C20512,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+DMG2302UKQ-7,Q152,Diodes Incorporated,C5224573,library,200,167,134,33,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,33,66,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+DMN2056U-7,Q153,Diodes Incorporated,C332302,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ERA3AEB4021V,R912 R922 R932,PANASONIC,C491130,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ERA6AEB184V,R913 R923 R933,PANASONIC,C473319,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ESD752DBZR,D1001 D301 D501 D901 D902,Texas Instruments,C20345397,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ESP32-S3-WROOM-1-N8R2,U201,Espressif,C2913204,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+ESR18EZPF4701,R139,ROHM,C3994590,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+FHW0603UC1N6KST,L406,FH (Guangdong Fenghua Advanced Tech),C317978,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GCM188R71C105KA64D,C1004 C1106 C1303 C1409 C153 C302 C408 C511 C521 C902 C904,Murata,C161212,refresh-library,,,,275,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GCM188R71C474KA55J,C1101 C124,Murata Electronics,C2181213,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GCM188R71H104KA57D,C1003 C1005 C1006 C1105 C1203 C1212 C1301 C1302 C133 C1403 C158 C161 C202 C205 C301 C403 C404 C405 C406 C502 C531 C601 C804 C901 C903 C905 C906,Murata,C85864,refresh-library,,,,675,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GCM188R71H224KA64D,C152 C154 C911 C921 C931,Murata Electronics,C97857,refresh-library,,,,125,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM1885C1H102JA01D,C1201 C1202 C134 C141,Murata Electronics,C77026,refresh-library,,,,100,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM1885C1H103JA01D,C532,Murata,C85973,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM1885C1H220JA01D,C135,Murata,C77031,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM1885C1H472JA01D,C513 C523 C802 C805 C913 C923 C933,Murata Electronics,C85980,refresh-library,,,,175,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM1885C1H680JA01D,C139,Murata Electronics,C85981,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM32EC72A106KE05L,C121 C122,Murata,C576517,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+GRM32ER71A476KE15L,C501,Murata Electronics,C84494,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+HVCB0603FDD20M0,R115 R116,Stackpole Electronics,C2479394,preorder,,,,50,2026-12-17,below one setup,verify library / preorder then Global,HVCB0603FDD20M0CT-ND,DigiKey,Cut tape,8-18,4,50,100,100,242.81,True,1,50,100,100,268.45,True,,,,,,,,,,,,,,,,,,,,HOLD
+KTR03EZPF6203,R114,ROHM,C2091340,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+LM63625DQPWPRQ1,U151,Texas Instruments,C1849527,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+LM76002QRNPRQ1,U121,Texas Instruments,C2868071,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+LSM6DSOXTR,U1301,STMicroelectronics,C481766,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+LTC4367HMS8#TRPBF,U101 U1103,Analog Devices,C688371,preorder,,,,50,2026-12-17,below one setup,verify library / preorder then Global,505-LTC4367HMS8#TRPBFCT-ND,DigiKey,Cut tape,8-18,3,50,100,100,433.25,True,1,50,100,100,959.35,True,,,,,,,,,,,,,,,,,,,,HOLD
+MAX811MEUS+T,U154,Analog Devices / Maxim Integrated,C2066968,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+MCAST32MSB7226KPNA01,C151 C155 C156 C157 C201 C204 C803,Taiyo Yuden,C5372271,refresh-library,,,,175,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+MCP2518FDT-E/SL,U1001,Microchip Tech,C626758,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+OPA2333AIDR,U502 U903 U904,Texas Instruments,C38732,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PHPA1206E1002BST1,R1211,Vishay Dale Thin Film,C4080919,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PHV-5R4V474-R,C407,Eaton,C2620686,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PTFR0603B360RN9,R1131 R1402,RESI,C2692831,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PTFR0603Q1K00N9,R163,Resistor.Today,C23067434,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PTFR0805B137KP9,R1101,Resistor.Today,C47115889,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+PXTE010M477E040STU,C162,CEC(Shenzhen Zhenhua XinYun Elec),C2690546,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RB088LAM150TFTR,D121,ROHM,C518961,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RC0603FR-07680KL,R140,YAGEO,C137690,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RC1206FR-07180RL,R413,Yageo,C137380,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RMCF0603FT402K,R1105,SEI(Stackpole Elec),C2481526,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RN73C2A6K34BTDF,R160,TE Connectivity,C2093767,library,76,51,26,25,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,25,50,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603BTE15R8,R138,SEI(Stackpole Elec),C2492548,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW10K0,R123,SEI(Stackpole Elec),C2482678,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW1K00,R1403 R512 R514 R522 R524,SEI(Stackpole Elec),C2601959,global,,,,125,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW2K00,R156,SEI(Stackpole Elec),C6408099,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW4K70,R155,SEI(Stackpole Elec),C6195386,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKY4K99,R1401 R162,SEI(Stackpole Elec),C3942722,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0805TKW10K0,R513 R523,SEI(Stackpole Elec),C4161841,global,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0805TKW2K49,R122,SEI(Stackpole Elec),C6277563,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0805TKY12K7,R511 R521,SEI(Stackpole Elec),C4231814,preorder,,,,50,2026-12-18,below one setup,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRB07180KL,R133,YAGEO,C860161,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD07105KL,R103,YAGEO,C861072,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0710KL,R132,YAGEO,C95204,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0711KL,R134,YAGEO,C728581,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0714K7L,R104,YAGEO,C705725,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD07169KL,R1214,YAGEO,C861153,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0716K9L,R1102 R1122 R1123,YAGEO,C861156,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD07267KL,R1205,YAGEO,C705753,global,,,,41,2026-12-17,below one setup,verify library / preorder then Global,YAG4514CT-ND,DigiKey,Cut tape,8-18,396,396,396,396,9.03,True,1,41,82,82,8.48,True,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0727K4L,R1213 R501,YAGEO,C861274,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD0736K5L,R503,YAGEO,C861352,preorder,49,8,-33,41,2026-12-17,historical stock only | orderable below pool,verify library / preorder then Global,YAG1644CT-ND,DigiKey,Cut tape,8-18,1,41,82,82,2.25,True,1,41,82,82,9.00,True,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603BRD07931RL,R161,YAGEO,C861600,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0805BRD07115KL,R505,YAGEO,C865147,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT1206BRC07590KL,R1121,YAGEO,C870221,preorder,,,,25,2026-12-17,below one setup,verify library / preorder then Global,,,,,90,90,90,90,9.08,True,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT1206BRD0718KL,R125,YAGEO,C870475,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+S5JHE3_A/H,D1111,Vishay,C511410,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SDT15150VP5-13D,D101,Diodes Incorporated,C7310058,preorder,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SMAJ30A-E3/61,D102 D1112,Vishay Intertech,C435841,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SMCJ110A-E3/57T,D105 D1115,Vishay Intertech,C1975286,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SMCJ24A,D103,Littelfuse,C224045,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SMCJ24CA,D1101,Littelfuse,C151279,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SN74LVC2G125DCUR,U402 U404,Texas Instruments,C21404,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+SS16HE3_B/H,D502,Vishay,C266798,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+STD25NF20,Q101 Q1103,STMicroelectronics,C388326,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+STPS2H100AY,D1102,STMicroelectronics,C181834,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TCA9534APWR,U601,Texas Instruments,C206010,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TCAN3403DDFRQ1,U1002 U301,Texas Instruments,C35926232,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TCJB476M010R0070,C1404 C1405,KYOCERA AVX,C308912,refresh-library,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+THVD2410DR,U1102,Texas Instruments,C1849398,preorder,,,,25,2026-12-17,below one setup,verify library / preorder then Global,THVD2410DR,Texas Instruments,Unspecified,12-15,13,25,50,50,35.95,True,1,25,50,50,315.96,True,,,,,,,,,,,,,,,,,,,,HOLD
+TLV3012BIDBVR,U1201 U1202,Texas Instruments,C20345924,library,146,96,46,50,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,50,100,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW0603100KBEEA,R1206 R1212 R1215,Vishay,C844888,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW060310K0BEEA,R1103 R502 R504,Vishay,C844890,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW060312K0BEEA,R1104,Vishay Intertech,C844057,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW06031K00BEEA,R914 R924 R934,Vishay,C844891,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW08051M00BEEA,R174 R911 R921 R931,Vishay,C844679,refresh-library,,,,100,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TNPW12062M00BEEA,R102,Vishay,C1854583,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPD1E05U06DPYR,D402,Texas Instruments,C436349,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPD2EUSB30ADRTR,D1201,Texas Instruments,C94934,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPD4E05U06DQAR,D801,Texas Instruments,C138714,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS22917DBVR,U801,Texas Instruments,C2681320,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS22953DQCR,U152,Texas Instruments,C471046,library,154,129,104,25,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,25,50,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS26600PWPR,U1101 U501,Texas Instruments,C544399,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS3701DDCR,U123,Texas Instruments,C132788,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS3808EG33DBVRQ1,U202,Texas Instruments,C34172507,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS63070RNMR,U1401,Texas Instruments,C109322,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS70933DBVR,U403,Texas Instruments,C89347,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+TPS70936DBVR,U405,Texas Instruments,C92247,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+U.FL-R-SMT-1(80),J401,Hirose,C88374,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+USB4105-GF-A,J1201,Global Connector Technology,C3020560,global,,,,25,2026-12-17,below one setup,verify library / preorder then Global,2073-USB4105-GF-ACT-ND,DigiKey,Cut tape,8-18,8,25,50,50,63.75,True,1,25,50,50,38.87,True,,,,,,,,,,,,,,,,,,,,HOLD
+WSL1206R0200FEA,R128,Vishay,C844895,library,,,,25,2026-12-18,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+WSL1206R1500FEA,R151,Vishay,C2076038,library,,,,25,2026-12-18,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+WSL2512R0200FEA,R507,Vishay,C553969,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+WSL2512R0330FEA18,R110,Vishay,C2076261,library,119,94,69,25,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,25,50,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+WSLP0603R0330FEA,R131 R136,Vishay,C1517467,preorder,,,,50,2026-12-17,below one setup,verify library / preorder then Global,541-WSLP0603R0330FEACT-ND,DigiKey,Cut tape,8-18,26,50,100,100,36.04,True,1,50,100,100,75.19,True,,,,,,,,,,,,,,,,,,,,HOLD
+WSLP0603R1000FEA,R153,Vishay,C2084234,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+XFL4020-152MEC,L1401,Coilcraft,C3033018,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+XGL6030-682MEC,L151,Coilcraft,C3911557,library,445,420,395,25,2026-12-17,historical stock only,verify library / preorder then Global,,,,,1,25,50,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD

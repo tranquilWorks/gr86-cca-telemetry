@@ -1,0 +1,28 @@
+Mon Dec 21 03:41:38 UTC 2026
+PASS native board, netlist, full population, reference and both image/readback identities
+FACTORY 367 OWNER U401 only {'BARE_PCB': 42, 'DNP': 5, 'FACTORY_SMT': 357, 'FACTORY_THT': 10, 'OWNER': 1} HOLD
+PASS 25 stale or internally inconsistent board, population, image and release identities refused
+PASS stale logger bundle, swapped applications and packages, historical GR1 ID and altered readback or source receipts refused
+PASS guarded electrical equalities, strict U202 floor, inclusive four-node bounds and 4180/4181 us discharge
+Mon Dec 21 03:41:39 UTC 2026
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS operator/product.py
+PASS operator/evidence.py test
+PASS tools/product_test.py
+PASS tools/gap_test.py
+PASS tools/receipt_test.py
+PASS tools/bench.py routine-check
+PASS tools/bench.py challenge
+PASS tools/bench.py sequence
+PASS images/verify.py
+PASS tools/bench.py setup
+PASS ../E917/tools/bench.py setup
+PASS tools/gate_test.py
+PASS tools/bench.py integrated
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS 13 offline command replays. HOLD both lots. No automatic release.
+
+real	3m17.439s
+user	6m14.229s
+sys	1m0.270s
+Mon Dec 21 03:44:57 UTC 2026

@@ -1,0 +1,53 @@
+{
+  "backup_part": "PHV-5R4V474-R",
+  "board_sha": "8b2a4518eb2b04822e65ea62d78296465465d0555f618cf90699eb1575421b5d",
+  "counts": {
+    "BARE_PCB": 42,
+    "DNP": 5,
+    "FACTORY_SMT": 357,
+    "FACTORY_THT": 10,
+    "OWNER": 1
+  },
+  "factory_qty": 367,
+  "images": {
+    "display": {
+      "app_sha": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+      "args_sha": "d3acb476692e7162dbbecc50aceedbf6457fb86a14b5ed42e50465c75668b4ab",
+      "blank_zip_sha": "157055ebe7c5bf9ca44e1cb7e6edd720a036aa2e7d995975f716dfacbfc5d5e6",
+      "bootloader_sha": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
+      "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "mib": 16,
+      "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "profile": "28141/ESP32-S3/OPI",
+      "readback_sha": "dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8"
+    },
+    "logger": {
+      "app_sha": "a20a565bc1834374ec13617a109d5d4ecb9e49303e31b81df66c301dfc86c2a8",
+      "args_sha": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
+      "blank_zip_sha": "d5d368398006693cb35221bc170f81af3b79aed2ce350b0041f11bb0b8be9109",
+      "bootloader_sha": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+      "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "mib": 8,
+      "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "profile": "ESP32-S3-N8R2/profile7/H2",
+      "readback_sha": "c7f20cd9304ab4c5a1bc4597a5294c1aac820beea65902f8a8fec2f08ed5a4a9"
+    }
+  },
+  "inspection": "E9.19",
+  "logger_board": "B3-E9.19",
+  "logger_inputs": {
+    "manifest_sha": "7e40734d2f4ad90fa272de09f2ea2452bc30d5504ea77ac24007e6dbfc8e2aec",
+    "profiles_sha": "dc471daf1b196449710bd3492338a18c85069d23503170cb3ea5392c230f792b",
+    "provisioning_sha": "ebf4c37533d26e23c898ff7b80934d7fd0d149f013fb7195f1ddde1d05fdc000",
+    "source_id": "82605d1414cad94f",
+    "source_sha": "82605d1414cad94fd19fc6e57d68b8e9772591671e0c5acfd2f00a87210fcf82",
+    "worker_sha": "2fdd6fd8aba0420447e5d428ac10ca7d77b163741a015d5d5c82a781dd6c53be"
+  },
+  "netlist_sha": "8041b9380412e5baa6f84c1f9979c0e78215310454f8e5f55b647a09bd337336",
+  "owner_refs": "U401",
+  "parts": "4e37a9b8f16b513788d21a2aac49c434f07b2a989d2be7b0256c3fda93f80658",
+  "reference_sha": "e23a6c940d14eb5b4b56f89be221a1ab29b59a1821272bd3e3c1c73956cf6c1e",
+  "source_parts_sha": "5db8777acd5378d6dec1d839a470139f5c4711a9c5590ec69d279b82fd777df9",
+  "status": "HOLD",
+  "stencil": "7768bb72123f38d1df7429893ac23c872436774e06a5a47dcdd93214d430d055"
+}

@@ -1,0 +1,469 @@
+"""Exercise the staged inspector on discarded captures. No bench, no authority."""
+import copy
+import hashlib
+import io
+import json
+import zipfile
+
+from review_test import reviews
+
+
+def challenge(folder,run,cli):
+    errors=[]
+    def trial(k,data,why):
+        path=folder/k
+        original=path.read_bytes()
+        path.write_bytes(data)
+        run["artifacts"][k]["sha256"]=hashlib.sha256(data).hexdigest()
+        try:
+            # Recompute both downstream review receipts. Exercise evidence validation itself.
+            reviews(folder,run)
+            answer=cli(False,why)
+            assert not answer["automatic_release"]
+            errors.append(answer["reason"])
+            print("REFUSED",k,answer["reason"])
+        finally:
+            path.write_bytes(original)
+            run["artifacts"][k]["sha256"]=hashlib.sha256(original).hexdigest()
+            reviews(folder,run)
+
+    def doc(k):
+        return json.loads((folder/k).read_bytes())
+    with zipfile.ZipFile(folder/"provision") as z:
+        raw={k:z.read(k) for k in z.namelist()}
+    journal=json.loads(raw["journal.json"])
+
+    def flash(why,discard=None,flip=None,log=None):
+        out=io.BytesIO()
+        with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+            for k,data in raw.items():
+                if k==discard:
+                    continue
+                if k==flip:
+                    data=data[:-1]+bytes([data[-1]^1])
+                if k=="journal.json" and log:
+                    data=json.dumps(log).encode()
+                z.writestr(k,data)
+        trial("provision",out.getvalue(),why)
+
+    for k in ("logger","display"):
+        flash("missing or ambiguous readback",discard=k+"-readback.bin")
+        flash("pre-boot readback mismatch",flip=k+"-readback.bin")
+        flash("nonblank flash",flip=k+"-initial.bin")
+    for field,value,why in (
+            ("identity",journal["targets"]["display"]["identity"],"wrong target"),
+            ("mac",journal["targets"]["display"]["mac"],"target MAC"),
+            ("capacity_MiB",16,"wrong target"),
+            ("app_sha256",run["display_sha"],"wrong target"),
+            ("first_read_utc",run["utc_date"]+"T07:10:00Z","sequence clock"),
+            ("released_utc",journal["targets"]["logger"]["verified_utc"],"sequence clock")):
+        data=copy.deepcopy(journal)
+        data["targets"]["logger"][field]=value
+        flash(why,log=data)
+    for flag in journal["targets"]["display"]["checks"]:
+        data=copy.deepcopy(journal)
+        data["targets"]["display"]["checks"][flag]=False
+        flash("unapproved target",log=data)
+    flash("premature receipt",log=dict(journal,power_removed_utc=doc("station")["started_utc"]))
+    a=doc("blank_currents")
+    a["upper"]["F101_A"]=.800001
+    trial("blank_currents",json.dumps(a).encode(),"blank branch limits")
+    a=doc("blank_currents")
+    a["checks"]["off"]=False
+    trial("blank_currents",json.dumps(a).encode(),"blank interlocks")
+    a=doc("blank_currents")
+    a["off_utc"]=run["utc_date"]+"T07:01:00Z"
+    trial("blank_currents",json.dumps(a).encode(),"blank shutdown receipt")
+    a=doc("postflash")
+    for change,why in (
+            (dict(boots={}),"postflash identity"),
+            (dict(boots=dict(a["boots"],A=doc("station")["after_boot"])),"postflash identity"),
+            (dict(after_i05="0"*32),"postflash identity"),
+            (dict(observations={}),"missing postflash observation"),
+            (dict(checks=dict(a["checks"],independent_bus=False)),"missing postflash setup"),
+            (dict(trigger_utc=run["utc_date"]+"T07:12:00Z"),"sequence clock"),
+            (dict(finished_utc=a["power_on_utc"][:19]+".000002Z"),"capture exceeds powered interval"),
+            (dict(finished_utc=run["utc_date"]+"T07:16:00Z"),"premature receipt")):
+        trial("postflash",json.dumps(dict(a,**change)).encode(),why)
+    a=doc("startup_uart")
+    for token in [doc("station")["before_boot"],doc("station")["after_boot"],
+                  run["installed_boot"],a["A"]["boot_reply"].split()[-1]]:
+        b=copy.deepcopy(a)
+        raw_reply=b["B"]["boot_reply"]
+        b["B"]["boot_reply"]=raw_reply.replace(raw_reply.split()[-1],token)
+        trial("startup_uart",json.dumps(b).encode(),"SD boot identity or replay")
+    del a["B"]
+    trial("startup_uart",json.dumps(a).encode(),"SD UART cycle coverage")
+    trial("ble_events",b"t_us,cycle,automatic\n1000000,A,1\n4998980,C,1\n","missing BLE cycle")
+    trial("ble_events",b"t_us,cycle,automatic\n1000000,A,1\n8000000,B,1\n","late or unsupported BLE")
+    old=run["artifacts"].pop("postflash")
+    try:
+        cli(False,"evidence scope")
+        print("REFUSED missing postflash artifact")
+    finally:
+        run["artifacts"]["postflash"]=old
+    old=run["artifacts"].pop("gap_proof")
+    try:
+        cli(False,"evidence scope")
+        print("REFUSED missing gap archive")
+    finally:
+        run["artifacts"]["gap_proof"]=old
+    with zipfile.ZipFile(folder/"gap_proof") as z:
+        parts={k:z.read(k) for k in z.namelist()}
+    def altered(why,changes):
+        tmp=io.BytesIO()
+        with zipfile.ZipFile(tmp,"w") as z:
+            for name,item in dict(parts,**changes).items():
+                if item is not None:
+                    z.writestr(name,item)
+        trial("gap_proof",tmp.getvalue(),why)
+    w=json.loads(parts["scope.json"])
+    bound=w["outages"][0]
+    for change,reason in [
+        (dict(acquisition_id="0"*32),"gap acquisition"),
+        (dict(clock="unrelated"),"gap acquisition"),
+        (dict(edge_us=False),"gap scope fields"),
+        (dict(alignment_error_us=0),"gap scope fields"),
+        (dict(outages=[]),"gap scope fields"),
+        (dict(outages=[dict(bound,before="B")]),"gap cycle order"),
+        (dict(outages=[dict(bound,utc_start=bound["utc_start"]-1000000)]),"outside verified gap"),
+        (dict(outages=[dict(bound,utc_end=bound["utc_end"]-100000)]),"guarded F1 recovery"),
+        (dict(zero_utc_us=w["zero_utc_us"]-10000),"GPS and scope clock disagreement")]:
+        altered(reason,{"scope.json":json.dumps(dict(w,**change))})
+    segment=next(k for k in parts if k.endswith(".GR1"))
+    altered("gap archive members",{"trip.json":None})
+    altered("gap archive format",{"../other":b"test"})
+    altered("fresh decode or clock join",{segment:parts[segment][:-1]})
+    # Regenerate the trip digests after changing a valid GB1 field and CRC.
+    # The fresh join alone would accept these bytes. The bus must disagree.
+    import struct,zlib
+    changed=bytearray(parts[segment])
+    changed[35]=3
+    changed[60:64]=struct.pack("<I",zlib.crc32(changed[32:60]))
+    trip=json.loads(parts["trip.json"])
+    for session in trip["sessions"]:
+        if session["folder"].endswith(segment[:8]):
+            session["sha256"]=[hashlib.sha256(changed).hexdigest()]
+    altered("does not match first SD bus bytes",{segment:changed,"trip.json":json.dumps(trip)})
+    # Perturb valid chains, then independently recompute trip hashes and the
+    # outer A01 receipt so failures must be attributed to the local timestamps.
+    def with_records(*events,delay=0):
+        plan=json.loads(parts["trip.json"])
+        blobs={}
+        for i,t in events:
+            name=plan["sessions"][i]["folder"].split("-")[1]+".GR1"
+            b=parts[name]
+            seq=struct.unpack_from("<I",b,len(b)-28)[0]+1
+            frame=struct.pack("<3sBIQIII",b"GC1",1,seq,t,64,0,0)
+            blobs[name]=b+frame+struct.pack("<I",zlib.crc32(b[-4:]+frame))
+        if delay:
+            # Slide only the GNSS sequence on B. Preserve the first SD bytes,
+            # PPS count, phase, and duration. Keep all UTC calendar data valid.
+            name=plan["sessions"][1]["folder"].split("-")[1]+".GR1"
+            b=bytearray(parts[name])
+            seen=False
+            for pos in range(96,len(b),32):
+                if b[pos:pos+3]==b"GP1":
+                    seen=True
+                if not seen:
+                    continue
+                t=struct.unpack_from("<Q",b,pos+8)[0]
+                struct.pack_into("<Q",b,pos+8,t+delay)
+                if b[pos:pos+3] in (b"GT2",b"GZ1"):
+                    ms=struct.unpack_from("<I",b,pos+20)[0]
+                    assert ms+delay//1000<86400000
+                    struct.pack_into("<I",b,pos+20,ms+delay//1000)
+                struct.pack_into("<I",b,pos+28,zlib.crc32(b[pos-4:pos+28]))
+            blobs[name]=b
+        for row in plan["sessions"]:
+            name=row["folder"].split("-")[1]+".GR1"
+            if name in blobs:
+                row["sha256"]=[hashlib.sha256(blobs[name]).hexdigest()]
+        return dict(blobs,**{"trip.json":json.dumps(plan)})
+
+    def seal(changes,reason=None):
+        from pathlib import Path
+        import tempfile
+        import subprocess
+        import sys
+        handler=Path(__file__).resolve().parents[1]/"operator/gap_archive.py"
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            card=root/"card"
+            card.mkdir()
+            for name,value in dict(parts,**changes).items():
+                target=(root if name.endswith(".json") else card)/name
+                target.write_bytes(value.encode() if isinstance(value,str) else value)
+            output=root/"gap_proof"
+            cmd=[sys.executable,"-B",handler,card,root/"trip.json",root/"scope.json",output]
+            job=subprocess.run(cmd,text=True,capture_output=True,timeout=30)
+            if reason:
+                assert job.returncode==1 and job.stderr.strip()=="REJECT "+reason and not output.exists(),job
+                print("REFUSED archive CLI",reason)
+                return
+            assert job.returncode==0,job
+            result=json.loads(job.stdout)
+            archive=output.read_bytes()
+            assert not result["automatic_release"] and result["sha256"]==hashlib.sha256(archive).hexdigest()
+            with zipfile.ZipFile(output) as z:
+                assert set(z.namelist())==set(parts) and z.testzip() is None
+            return archive
+
+    def accepted(changes,label):
+        archive=seal(changes)
+        path=folder/"gap_proof"
+        original=path.read_bytes()
+        try:
+            path.write_bytes(archive)
+            run["artifacts"]["gap_proof"]["sha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+            result=cli(True,"MANUAL REVIEW REQUIRED")
+            assert not result["automatic_release"]
+            print("REVIEW ONLY",label)
+        finally:
+            path.write_bytes(original)
+            run["artifacts"]["gap_proof"]["sha256"]=hashlib.sha256(original).hexdigest()
+            reviews(folder,run)
+
+    def bounded(reason,changes):
+        if reason in ("prior boot records overlap outage or reset",
+                      "session exceeds powered reset window","outage too late for restored boot"):
+            seal(changes,reason)
+        altered(reason,changes)
+        assert errors[-1]==reason,(errors[-1],reason)
+    reset="prior boot records overlap outage or reset"
+    exceeded="session exceeds powered reset window"
+    bounded(reset,with_records((0,3155000)))
+    bounded(exceeded,with_records((1,60000000)))
+    bounded(reset,with_records((0,3155000),(1,60000000)))
+    # The historical acquisitions are 40 s and epoch B is 4.096 s in that
+    # interval. Tick, alignment and accumulated drift must all be included.
+    wb=w["windows"]["B"]
+    assert wb["mapping"]["epoch_us"]==3396000
+    assert w["windows"]["A"]["mapping"]["epoch_us"]==191000
+    from decimal import Decimal
+    latest=int((Decimal(wb["powered_through_us"]-wb["mapping"]["epoch_us"])
+                -Decimal(str(wb["edge_error_us"]))-Decimal("3.501"))/Decimal("1.0000005"))
+    accepted(with_records((1,latest)),"last guarded B record")
+    bounded(exceeded,with_records((1,latest+1)))
+    accepted(with_records(delay=8000000),"delayed GNSS lock with timely SD and BLE")
+    late=copy.deepcopy(w)
+    late["outages"][0].update(utc_start=w["zero_utc_us"]+3396000+6700000,
+                              utc_end=w["zero_utc_us"]+3396000+7200000)
+    bounded("outage too late for restored boot",
+            dict(with_records(delay=8000000),**{"scope.json":json.dumps(late)}))
+    for change,reason in (
+            (dict(reset_release_us=3396000),"boot before guarded reset release"),
+            (dict(reset_release_us=3394999),"gap UART or reset alignment"),
+            (dict(powered_through_us=40000000),"gap window outside powered acquisition"),
+            (dict(boot="0"*16),"gap window identity"),
+            (dict(mapping=dict(wb["mapping"],rate_error_ppm=251)),"gap clock drift or alignment"),
+            (dict(mapping=dict(wb["mapping"],ppm=200)),"gap UART or reset alignment"),
+            (dict(edge_error_us=1),"gap UART or reset alignment")):
+        changed=copy.deepcopy(w)
+        changed["windows"]["B"].update(change)
+        bounded(reason,{"scope.json":json.dumps(changed)})
+    changed=copy.deepcopy(w)
+    changed["windows"]["A"]["mapping"]["epoch_us"]+=375
+    changed["windows"]["B"]["mapping"]["epoch_us"]-=375
+    bounded("no shared UTC alignment",{"scope.json":json.dumps(changed)})
+    bounded("missing powered reset windows",{"scope.json":json.dumps({k:v for k,v in w.items() if k!="windows"})})
+    native_faults(folder,run,trial,cli)
+    prewrite_cases(folder,trial)
+    ok=cli(True,"MANUAL REVIEW REQUIRED")
+    print("PASS representative blank -> two targets -> station -> A01 -> installed phase,",
+          len(errors)+2,"refusals, automatic release",ok["automatic_release"])
+
+
+def routine_cases(unit, changed):
+    prewrite_cases(unit,changed)
+    start=json.loads((unit/"startup").read_bytes())
+    for patch,why in [
+        (dict(synced=False),"routine BLE or sync deadline"),
+        (dict(ble_automatic=False),"routine BLE or sync deadline"),
+        (dict(ble_us=5000981),"routine BLE or sync deadline"),
+        (dict(ble_boot="0"*16),"routine BLE or sync deadline"),
+        (dict(ble_clock="other"),"routine BLE or sync deadline"),
+        (dict(sync_us=5000981),"startup or automatic sync"),
+        (dict(automatic=False),"startup or automatic sync")]:
+        changed("startup",json.dumps(dict(start,**patch)).encode(),why)
+    status=json.loads((unit/"postflash").read_bytes())
+    for patch,why in [
+            (dict(observations={}),"missing postflash observation"),
+            (dict(sd_off=dict(functional=dict(max_V=.291,error_V=.01))),"SD residual before enable"),
+            (dict(checks=dict(status["checks"],sd_no_backfeed=False)),"missing postflash setup"),
+            (dict(checks=dict(status["checks"],rails_ready=False)),"missing postflash setup"),
+            (dict(finished_utc=start["captured_utc"]),"premature receipt"),
+            (dict(power_on_utc=start["captured_utc"][:10]+"T10:23:00Z"),"functional boot chronology")]:
+        changed("postflash",json.dumps(dict(status,**patch)).encode(),why)
+    print("PASS 13 routine BLE, failed or late sync, receipt, rail and setup refusals")
+
+
+def prewrite_cases(folder, test):
+    # Recompute outer archives and reviews to exercise the inner control.
+    with zipfile.ZipFile(folder/"provision") as z:
+        members={n:z.read(n) for n in z.namelist()}
+    count=0
+    def alter(why, name, contents):
+        nonlocal count
+        out=io.BytesIO()
+        with zipfile.ZipFile(out,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+            for key,value in members.items():
+                data=contents if name==key else value
+                if data is not None:
+                    z.writestr(key,json.dumps(data) if isinstance(data,dict) else data)
+        test("provision",out.getvalue(),why)
+        count+=1
+
+    j=json.loads(members["journal.json"])
+    for k,other in (("logger","display"),("display","logger")):
+        p=k+"-preflight.json"
+        c=k+"-claim.json"
+        i=k+"-initial.bin"
+        alter("missing or ambiguous readback",p,None)
+        alter("missing or ambiguous readback",c,None)
+        alter("missing or ambiguous readback",i,None)
+        alter("full dump length",i,members[i][1:])
+        alter("full dump length",i,b"\x00"+members[i][2:])
+        alter("full dump length",i,members[i]+b"\xff")
+        alter("full dump length",i,members[other+"-initial.bin"])
+        alter("nonblank flash",i,members[i][:-1]+b"\x7f")
+        alter("stale or swapped preflight",p,members[other+"-preflight.json"])
+        alter("write claim mismatch",c,members[other+"-claim.json"])
+        stale=json.loads(members[p])
+        stale["request"]["roster"]["acquisition_id"]="0"*32
+        alter("stale or swapped preflight",p,stale)
+        bad=json.loads(members[p])
+        bad["capture"]["initial_sha256"]="0"*64
+        alter("capture identity or dump mismatch",p,bad)
+        bad=json.loads(members[p])
+        bad["checked_utc"]=j["targets"][k]["write_utc"]
+        alter("sequence clock",p,bad)
+        bad=copy.deepcopy(j)
+        bad["targets"][k]["claim_sha256"]="f"*64
+        alter("write not bound to claim","journal.json",bad)
+    alter("I04/I05 binding","journal.json",{k:v for k,v in j.items() if k!="logger_power_removed_utc"})
+    for at in (j["targets"]["logger"]["released_utc"],j["targets"]["display"]["first_read_utc"],j["power_removed_utc"]):
+        alter("sequence clock","journal.json",dict(j,logger_power_removed_utc=at))
+    alter("sequence clock","journal.json",dict(j,power_removed_utc=j["targets"]["display"]["released_utc"]))
+    alter("premature receipt","journal.json",dict(j,power_removed_utc=json.loads((folder/"station").read_bytes())["started_utc"]))
+    # Same nine members, a different envelope and regenerated outer hashes.
+    redo=io.BytesIO((folder/"provision").read_bytes())
+    with zipfile.ZipFile(redo,"a") as z:
+        z.comment=b"unregistered"
+    test("provision",redo.getvalue(),"unregistered provision archive")
+    print("PASS",count+1,"prewrite, raw, station custody and shutdown refusals")
+
+def native_faults(folder,run,trial,cli):
+    """Deliver each fresh capture to the actual first-article inspector."""
+    import csv
+    count=0
+    def table(name,reason,at,**changes):
+        nonlocal count
+        raw=list(csv.DictReader((folder/name).read_text().splitlines()))
+        out=io.StringIO()
+        writer=csv.DictWriter(out,[*raw[0],*(k for k in changes if k not in raw[0])],lineterminator="\n")
+        writer.writeheader()
+        hits=0
+        for r in raw:
+            if at(r):
+                hits+=1
+                r.update(changes)
+            writer.writerow(r)
+        assert hits>0
+        trial(name,out.getvalue().encode(),reason)
+        count+=1
+    for key,val in (("factory_qty","365"),("factory_qty","366"),("factory_qty","376"),
+                    ("parts","1"*64),("stencil","d"*64),("reference_sha","a"*64),("design_sha256","a"*64)):
+        cfg=json.loads((folder/"configuration").read_text())
+        trial("configuration",json.dumps(dict(cfg,**{key:val})).encode(),"qualified configuration mismatch")
+        count+=1
+    # An attacker changing both manifest *and* configuration must not be able
+    # to re-authorize a stale board while carrying forward signed row IDs.
+    for key,val in (("factory_qty","365"),("factory_qty","366"),("factory_qty","376"),("design_sha256","c"*64),("reference_sha","c"*64)):
+        old=run[key]
+        cfg=json.loads((folder/"configuration").read_text())
+        run[key]=val
+        try:
+            trial("configuration",json.dumps(dict(cfg,**{key:val})).encode(),"stale native "+key)
+            count+=1
+        finally:
+            run[key]=old
+            reviews(folder,run)
+    def late(r):
+        return r["cycle"]=="B" and int(r["t_us"])==4090000
+    for reason,change in [("source rail overshoot",dict(source_peak_V="3.459001")),
+                          ("lost rail readiness",dict(source_dc_V="3.280999")),
+                          ("lost rail readiness",dict(u202_min_V="3.11705")),
+                          ("lost rail readiness",dict(return_mV="-4.000001")),
+                          ("lost rail readiness",dict(ripple_mV="29.000001")),
+                          ("invalid rail measurement",dict(rail_u_mV="0")),
+                          ("obsolete reservoir channels",dict(total_mA="3.4"))]:
+        table("reset_and_rail",reason,late,**change)
+    table("reset_and_rail","SD discharge before enable",
+          lambda r:r["sd"]=="1",sd_pre_enable_upper_V=".300001")
+    for key,val,why in (("switch_media_upper_mA","180.0001","socket media peak"),
+                        ("switch_total_upper_mA","930.0001","inclusive switch peak"),
+                        ("switch_total_upper_mA","930","unreconciled u121_total_peak_A")):
+        table("reset_and_rail",why,lambda r:r["sd"]=="1",**{key:val})
+    table("reset_and_rail","SD I/O backfeed",late,sd_io_backfeed="1")
+    table("power_cuts","SD backfeed",lambda r:r["phase"]=="sync" and r["t_us"]=="4400",sd_io_backfeed="1")
+    table("power_cuts","SD rebound",lambda r:r["phase"]=="sync" and r["t_us"]=="150500",sd_max_V=".290001")
+    table("power_cuts","SD discharge before return",lambda r:r["phase"]=="loss",sd_max_V="1.8")
+    # A short invalid prehistory cannot establish a complete dwell.
+    table("reset_and_rail","missing guarded rail dwell",
+          lambda r:r["cycle"]=="A" and int(r["t_us"])<171000,u202_min_V="3")
+    for i,k in enumerate("PAST"):
+        for bound,x in (("lower","4.9004999"),("upper","5.0995001")):
+            table("power_peaks","5V service "+k,lambda r:r["phase"]=="retry",**{"v5"+k+"_"+bound+"_V":x})
+    for why,change in (("EN relative maximum",dict(en_over_vin_upper_V=".300001")),
+                       ("U202 traffic margin",dict(u202_lower_V="3.11605")),
+                       ("obsolete reservoir channels",dict(charge_upper_mA=".1"))):
+        table("power_peaks",why,lambda r:r["phase"]=="write",**change)
+    for why,change in (("shutdown EN limit",dict(en_over_vin_upper_V=".300001")),
+                       ("shutdown reset or traffic",dict(sd_active="1")),
+                       ("shutdown trace gap",dict(t_us="4102")),
+                       ("rail rebound",dict(source_max_V=".290001")),
+                       ("rail rebound",dict(bus_max_V=".290001")),
+                       ("shutdown terminal event",dict(restore_next="1"))):
+        table("power_cuts",why,lambda r:r["phase"]=="sync" and r["t_us"]=="4400",**change)
+    table("power_cuts","late discharge",
+          lambda r:r["phase"]=="rollover" and 3100<=int(r["t_us"])<4200,bus_max_V=".31")
+    for why,change in (("GNSS charge interval",dict(u405_in_min_V="4.609999")),
+                       ("GNSS charge interval",dict(u405_out_min_V="3.429999")),
+                       ("GNSS charge envelope",dict(u405_out_max_V="3.770001")),
+                       ("voltage extrema",dict(backup_max_V="4.240001"))):
+        table("retained",why,lambda r:-100<=float(r["start_s"])<-90,**change)
+    table("retained","below 2.05 V",lambda r:float(r["end_s"])==1800.025,backup_min_V="2.0599999")
+    for reason,change in (
+        ("charger enable during outage",dict(u405_in_min_V=4.8,u405_in_max_V=5.0,u405_en_min_V=3.2,
+                                        u405_en_max_V=3.3,u405_out_min_V=3.55,u405_out_max_V=3.65,r413_min_uA=0,r413_max_uA=2000)),
+        ("GNSS charge envelope",dict(c407_max_V=.01)),
+        ("inconsistent R412 drop",dict(c407_min_V=.001,c407_max_V=.01))):
+        table("retained",reason,lambda r:float(r["start_s"])>=0,**change)
+    for reason,change in (("charger input during outage",dict(u405_in_max_V=4.8)),
+                          ("R413 recharge or unresolved current",dict(r413_max_uA="-0.199999")),
+                          ("R413 reverse leakage",dict(r413_min_uA="-9.800001")),
+                          ("R412 current envelope",dict(r412_drop_max_mV="15.3")),
+                          ("GNSS current measurement",dict(r413_error_uA=0)),
+                          ("GNSS current measurement",dict(r412_error_mV=0))):
+        table("retained",reason,lambda r:901<=float(r["start_s"])<902,**change)
+    table("retained","R413 recharge or unresolved current",
+          lambda r:float(r["start_s"])==.025,r413_max_uA=".1")
+    # Repeat the exact two one-field-set challenges, then independently
+    # exercise interrupted retention, residual charge and fresh-injection gates.
+    table("retained","inconsistent R413 drop",lambda r:float(r["start_s"])>=0,
+          u405_in_min_V=4.8,u405_out_min_V=3.55,u405_out_max_V=3.65)
+    table("retained","input still present",lambda r:100<=float(r["start_s"])<101,vin_max_V=.091)
+    table("retained","C407 recharge",lambda r:801<=float(r["start_s"])<802,c407_max_V=3.25)
+    table("retained","trace gap or excessive interval",lambda r:801<=float(r["start_s"])<802,start_s=801.0100001)
+    table("retained","GPS store not empty",lambda r:float(r["start_s"])<-300,c407_max_V=.091)
+    table("first","GPS store not empty",lambda r:float(r["start_s"])<-2,c407_max_V=.091)
+    table("first","charger enable during outage",lambda r:float(r["start_s"])==.01,
+          u405_en_min_V=3.2,u405_en_max_V=3.3)
+    table("power_peaks","EN absolute minimum",lambda r:r["phase"]=="retry",en_lower_V="-.33652")
+    table("power_peaks","powered EN outside recommendation",lambda r:r["phase"]=="write",en_lower_V="-.207")
+    table("power_cuts","EN absolute minimum",lambda r:r["t_us"]=="4400",en_lower_V="-.300001")
+    table("power_cuts","powered EN outside recommendation",lambda r:r["t_us"]=="0",en_over_vin_upper_V=".000001")
+    table("power_cuts","late SD discharge",lambda r:int(r["t_us"])<=140000,sd_max_V="1")
+    assert not cli(True,"MANUAL REVIEW REQUIRED")["automatic_release"]
+    print("PASS",count,"native binding, 5V, rail dwell, shutdown and GNSS refusals")

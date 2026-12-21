@@ -1,0 +1,56 @@
+E919 C407 independent transmission test. 300/1800 s, plus negative controls.
+Vs in 0 3.42
+Ve en 0 PWL(0 0 1.999 0 2 1 300 1 300.001 0 2100 0)
+B0 0 n0 I=v(en)*(v(in)-v(n0))/189
+R0 n0 core0 .6
+C0 core0 0 0.2961 IC=0
+Icap0 core0 0 PWL(0 0 1.999 0 2 150u)
+Ipcb0 n0 0 PWL(0 0 1.999 0 2 10u)
+R412x0 n0 pin0 340.89
+C406x0 pin0 0 100n IC=0
+Irtc0 pin0 0 PWL(0 0 1.999 0 2 45u)
+.meas tran v0 FIND v(pin0) AT=2100
+.meas tran a0 FIND v(core0) AT=300
+B1 0 n1 I=v(en)*(v(in)-v(n1))/189
+R1 n1 core1 .6
+C1 core1 0 0.47 IC=0
+Icap1 core1 0 PWL(0 0 1.999 0 2 150u)
+Ipcb1 n1 0 PWL(0 0 1.999 0 2 10u)
+R412x1 n1 pin1 340.89
+C406x1 pin1 0 100n IC=0
+Irtc1 pin1 0 PWL(0 0 1.999 0 2 45u)
+.meas tran v1 FIND v(pin1) AT=2100
+.meas tran a1 FIND v(core1) AT=300
+B2 0 n2 I=v(en)*(v(in)-v(n2))/189
+R2 n2 core2 .6
+C2 core2 0 0.7943 IC=0
+Icap2 core2 0 PWL(0 0 1.999 0 2 150u)
+Ipcb2 n2 0 PWL(0 0 1.999 0 2 10u)
+R412x2 n2 pin2 340.89
+C406x2 pin2 0 100n IC=0
+Irtc2 pin2 0 PWL(0 0 1.999 0 2 45u)
+.meas tran v2 FIND v(pin2) AT=2100
+.meas tran a2 FIND v(core2) AT=300
+B3 0 n3 I=v(en)*(v(in)-v(n3))/189
+R3 n3 core3 .6
+C3 core3 0 0.25 IC=0
+Icap3 core3 0 PWL(0 0 1.999 0 2 150u)
+Ipcb3 n3 0 PWL(0 0 1.999 0 2 10u)
+R412x3 n3 pin3 340.89
+C406x3 pin3 0 100n IC=0
+Irtc3 pin3 0 PWL(0 0 1.999 0 2 45u)
+.meas tran v3 FIND v(pin3) AT=2100
+.meas tran a3 FIND v(core3) AT=300
+B4 0 n4 I=v(en)*(v(in)-v(n4))/189
+R4 n4 core4 .6
+C4 core4 0 0.2961 IC=0
+Icap4 core4 0 PWL(0 0 1.999 0 2 180u)
+Ipcb4 n4 0 PWL(0 0 1.999 0 2 10u)
+R412x4 n4 pin4 340.89
+C406x4 pin4 0 100n IC=0
+Irtc4 pin4 0 PWL(0 0 1.999 0 2 45u)
+.meas tran v4 FIND v(pin4) AT=2100
+.meas tran a4 FIND v(core4) AT=300
+.options method=gear reltol=1e-8 abstol=1e-12
+.tran .2 2100 0 .2 uic
+.end

@@ -1,0 +1,62 @@
+mpn,reason,E918_refs,E919_refs,E918_stock,E918_A_floor,public_source,E919_A_floor,E919_pool_floor,action,status
+0885001.DR,E918 short pooled | orderable below pool,F101,F101,34,25,https://www.lcsc.com/product-detail/C2879865.html,25,50,"Separate from 1.25 A F1101. Confirm two setups, pulse endurance and hot RMS current.",HOLD
+08851.25DR,E918 short A,F1101,F1101,0,25,https://www.digikey.com/en/products/detail/littelfuse-inc/08851-25DR/8345691,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+16SVT100M,E918 unknown,C131 C136 C507,C131 C136 C507,,75,https://jlcpcb.com/partdetail/PANASONIC-16SVT100M/C3275681,75,150,"Confirm polymer grade, measured ESR at temperature and compensation stability.",HOLD
+7443551181,E918 unknown,L121,L121,,25,https://www.we-online.com/components/products/datasheet/7443551181.pdf#page=2,25,50,"Exact Global intake only pending a code. Confirm orientation, hot incremental inductance, fault current and nozzle reach.",HOLD
+BSS123Q-7,E918 unknown,Q121,Q121,,25,https://www.lcsc.com/product-detail/C460187.html,25,50,"Confirm BSS123Q-7 pinout and charge, threshold and tracking under collapse. SOT-23 exact suffix.",HOLD
+BZT52H-C24-QX,E918 unknown,D122,D122,,25,https://www.digikey.com/en/products/detail/nexperia-usa-inc/BZT52H-C24-QX/17296076,25,50,"Exact QX suffix via Global. Qualify clamp knee, leakage, power, polarity, packaging and supply horizon.",HOLD
+C0603C102F5GACAUTO,E918 unknown | retire,C802,,,25,,,,Remove from both setup lists. No inherited allocation.,HOLD
+C0603C152F5GACAUTO,E918 unknown | usage change,C805,C132,,25,https://www.lcsc.com/product-detail/C1845657.html,25,50,1.5 nF automotive 1% C0G now at EN only. Do not carry the old C805 alias into placements.,HOLD
+C0603C331F5GACAUTO,new exact MPN,,C170,,,https://www.lcsc.com/product-detail/C1865070.html,25,50,330 pF 1% C0G automotive grade. Refuse 5% parts. Confirm installed drift and loop margins.,HOLD
+C0603C471J5GACTU,retire,C170,,505,25,,,,Remove from both setup lists. No inherited allocation.,HOLD
+C0805X223J5GECAUTO,E918 unknown,C138,C138,,25,https://jlcpcb.com/partdetail/KEMET-C0805X223J5GECAUTO/C2242693,25,50,"New line. Confirm exact suffix, package, grade, lifecycle and JLC intake on both dates.",HOLD
+C1608C0G2A682J080AC,E918 unknown,C102,C102,,25,https://jlcpcb.com/partdetail/TDK-C1608C0G2A682J080AC/C2183110,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+C3225X7R2A225K230AB,E918 unknown,C103 C129 C1406,C103 C129 C1406,,75,https://jlcpcb.com/partdetail/TDK-C3225X7R2A225K230AB/C2167827,75,150,Refresh stock and secure both setups via exact JLC intake.,HOLD
+CGA6M1X7S1A336M200AC,E918 short A,C127 C128,C127 C128,0,50,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=CGA6M1X7S1A336M200AC,50,100,"Preserve C3833292 pair and preorder lead. Confirm bias, temperature, age and 17-piece historical MOQ.",HOLD
+CL10B225KP8NNNC,E918 unknown,C137 C168,C137 C168,,50,https://jlcpcb.com/partdetail/C100082,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+CPF0603B14R3E1,E918 short A,R1404,R1404,0,81,https://www.te.com/en/product-9-1879221-1.html,81,81,Refresh stock and secure both setups via exact JLC intake.,HOLD
+CRCW0603330RFKEA,E918 unknown,R412,R412,,25,https://www.lcsc.com/product-detail/chip-resistor-surface-mount_vishay-intertech-crcw0603330rfkea_C844926.html,25,50,"New line. Confirm exact suffix, package, grade, lifecycle and JLC intake on both dates.",HOLD
+CRCW06036K80FKEA,E918 unknown,R164,R164,,25,https://www.lcsc.com/fr/product-detail/Chip-Resistor-Surface-Mount_Vishay-Intertech-CRCW06036K80FKEA_C844805.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+CRM2512-FX-4R70ELF,E918 short pooled | orderable below A,R165,R165,28,25,https://jlcpcb.com/partdetail/BOURNS-CRM2512_FX4R70ELF/C1694255,25,50,Only R165 remains. Keep exact 4R70ELF and validate pulse power and availability for both lots.,HOLD
+DMN2056U-7,E918 unknown,Q153,Q153,,25,https://jlcpcb.com/partdetail/DMN2056U-7/C332302,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+ESR18EZPF4701,E918 unknown,R139,R139,,25,https://jlcpcb.com/partdetail/ROHMSemicon-ESR18EZPF4701/C3994590,25,50,"New line. Confirm exact suffix, package, grade, lifecycle and JLC intake on both dates.",HOLD
+GRM1885C1H102JA01D,usage change,C1201 C1202 C132 C134,C1201 C1202 C134 C141,28343,100,https://www.lcsc.com/product-detail/C77026.html,100,200,"1 nF 5% C0G at the Q121 gate, replacing C132 in the four-site family. Confirm pin capacitance.",HOLD
+GRM1885C1H220JA01D,E918 unknown,C135,C135,,25,https://www.lcsc.com/product-detail/C77031.html,25,50,"New line. Confirm exact suffix, package, grade, lifecycle and JLC intake on both dates.",HOLD
+GRM1885C1H472JA01D,usage change,C513 C523 C913 C923 C933,C513 C523 C802 C805 C913 C923 C933,130179,125,https://jlcpcb.com/partdetail/MurataElectronics-GRM1885C1H472JA01D/C85980,175,350,4.7 nF 5% C0G pair C802 and C805. Verify exact 7-site demand and 9.4 nF timing.,HOLD
+GRM1885C1H680JA01D,E918 unknown,C139,C139,,25,https://jlcpcb.com/partdetail/MurataElectronics-GRM1885C1H680JA01D/C85981,25,50,68 pF C0G compensation. Do not fit the old 22 pF grade at this site.,HOLD
+HVCB0603FDD20M0,E918 short A,R115 R116,R115 R116,0,50,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/HVCB0603FDD20M0/2619792,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+KTR03EZPF6203,E918 unknown,R114,R114,,25,https://www.lcsc.com/product-detail/C2091340.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+LM76002QRNPRQ1,E918 unknown,U121,U121,,25,https://jlcpcb.com/partdetail/TexasInstruments-LM76002QRNPRQ1/C2868071,25,50,"Confirm Q1 RNP suffix, EP, filled capped vias, X-ray and loop/thermal limits.",HOLD
+LTC4367HMS8#TRPBF,E918 short A,U101 U1103,U101 U1103,0,50,https://www.lcsc.com/product-detail/C688371.html,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+MAX811MEUS+T,E918 unknown,U154,U154,,25,https://www.lcsc.com/product-detail/C2066968.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+PHV-5R4V474-R,E918 unknown,C407,C407,,25,https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-phv-supercapacitors-cylindrical-pack-data-sheet.pdf#page=2,25,50,"Rear factory insertion after SMT. Confirm polarity, vent, packing, selective solder and restraint.",HOLD
+RC0603FR-07680KL,new exact MPN,,R140,,,https://jlcpcb.com/partdetail/YAGEO-RC0603FR07680KL/C137690,25,50,680k EN bias. Confirm 1% and reverse-current behavior. Quote both setups.,HOLD
+RC1206FR-07180RL,E918 unknown,R413,R413,,25,https://www.lcsc.com/product-image/C137380.html,25,50,"New line. Confirm exact suffix, package, grade, lifecycle and JLC intake on both dates.",HOLD
+RNCF0603BTE15R8,E918 unknown,R138,R138,,25,https://www.lcsc.com/ko/product-detail/C2492548.html,25,50,15.8 ohm 0.1% 25 ppm/K 0603. Retire 15 ohm reels and quote exact new suffix.,HOLD
+RNCF0603TKW10K0,E918 unknown,R123,R123,,25,https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0603TKW10K0/C2482678,25,50,"Confirm 10k W, 0.01%, 2 ppm/K. Qualify with R122, R138, C139, aging and Kelvin return.",HOLD
+RNCF0603TKW1K00,E918 unknown,R1403 R512 R514 R522 R524,R1403 R512 R514 R522 R524,,125,https://www.lcsc.com/product-detail/C2601959.html,125,250,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RNCF0603TKW2K00,new exact MPN,,R156,,,https://www.lcsc.com/fr/product-detail/C6408099.html,25,50,"2k W, 0.01% 2 ppm/K. Verify exact suffix and post-install life error together with R155.",HOLD
+RNCF0603TKW4K70,E918 unknown,R155,R155,,25,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKW4K70/16207148,25,50,"W grade. Reject Y stock carryover. Verify 2 ppm/K, 0.01%, aging, actual fit and post-reflow drift.",HOLD
+RNCF0603TKY2K00,E918 unknown | retire,R156,,,25,,,,Remove from both setup lists. No inherited allocation.,HOLD
+RNCF0805TKW10K0,E918 unknown,R513 R523,R513 R523,,50,https://www.lcsc.com/product-detail/C4161841.html,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RNCF0805TKW2K49,E918 unknown,R122,R122,,25,https://www.lcsc.com/product-detail/C6277563.html,25,50,"Confirm 2.49k W, 0.01%, 2 ppm/K. Require assembled divider drift evidence.",HOLD
+RNCF0805TKY12K7,E918 short A,R511 R521,R511 R521,0,50,https://au.mouser.com/en/ProductDetail/SEI-Stackpole/RNCF0805TKY12K7?qs=sGAEpiMZZMvdGkrng054tzrpBd13L%252B8iVrdF1h152u3X4ww9gXhTCw%3D%3D,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT0603BRD07105KL,E918 unknown,R103,R103,,25,https://www.lcsc.com/product-detail/C861072.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT0603BRD0711KL,E918 unknown,R134,R134,,25,https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0711KL/C728581,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT0603BRD07267KL,E918 short A,R1205,R1205,11,41,https://www.lcsc.com/product-image/C705753.html,41,82,Refresh historical loss of 16 per setup and pack multiple. Preserve exact grade.,HOLD
+RT0603BRD0736K5L,orderable below pool,R503,R503,123,41,https://www.lcsc.com/product-detail/C861352.html,41,82,36.5k thin-film grade. Refresh historical orderable 49 against 82 pooled. Compare exact preorder and Global channels.,HOLD
+RT0603BRD07931RL,E918 unknown,R161,R161,,25,https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_YAGEO_C861600.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT0805BRD07115KL,E918 unknown,R505,R505,,25,https://jlcpcb.com/partdetail/YAGEO-RT0805BRD07115KL/C865147,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT1206BRC07590KL,E918 short A,R1121,R1121,0,90,https://www.ozdisan.com/p/smt-smd-ve-cip-direncler-194/yageo-rt1206brc07590kl-819285,90,90,Refresh stock and secure both setups via exact JLC intake.,HOLD
+RT1206BRD0718KL,E918 unknown,R125,R125,,25,https://www.lcsc.com/product-detail/C870475.html,25,50,"18k gate pull-down, 0.1%. Confirm suffix, hot leakage and rating.",HOLD
+SDT15150VP5-13D,E918 unknown,D101,D101,,25,https://jlcpcb.com/partdetail/DiodesIncorporated-SDT15150VP513D/C7310058,25,50,"Confirm top SMT processing, band, X-ray, hot drop, pulse duty and both lots.",HOLD
+TCJB476M010R0070,E918 unknown,C1404 C1405,C1404 C1405,,50,https://jlcpcb.com/partdetail/KyoceraAVX-TCJB476M010R0070/C308912,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+THVD2410DR,E918 short A,U1102,U1102,0,25,https://www.lcsc.com/product-detail/C1849398.html,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+TNPW12062M00BEEA,E918 unknown,R102,R102,,25,https://jlcpcb.com/partdetail/VishayIntertech-TNPW12062M00BEEA/C1854583,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+TPS22917DBVR,E918 unknown,U801,U801,,25,https://jlcpcb.com/partdetail/TexasInstruments-TPS22917DBVR/C2681320,25,50,Require TPS22917DBVR active-high DBV. Verify CT to VIN and reverse blocking before card test.,HOLD
+TPS70933DBVR,E918 unknown,U403,U403,,25,https://jlcpcb.com/partdetail/TexasInstruments-TPS70933DBVR/C89347,25,50,Refresh stock and secure both setups via exact JLC intake.,HOLD
+TPS70936DBVR,E918 unknown,U405,U405,,25,https://www.lcsc.com/product-detail/Low-Dropout-Regulators-LDO_TI_TPS70936DBVR_TPS70936DBVR_C92247.html,25,50,Verify DBV suffix and hot reverse current with staged enable and an empty GNSS store.,HOLD
+USB4105-GF-A,E918 short A,J1201,J1201,0,25,https://jlcpcb.com/partdetail/USB4105-GF-A/C3020560,25,50,Require GF-A with all 16 contacts and four stakes factory soldered. Gauge and mate.,HOLD
+WSLP0603R0330FEA,E918 short A,R131 R136,R131 R136,0,50,https://www.digikey.com/en/products/detail/vishay-dale/WSLP0603R0330FEA/9755201,50,100,Refresh stock and secure both setups via exact JLC intake.,HOLD
+WSLP0603R0500FEA,retire,R153,,5137,25,,,,Remove from both setup lists. No inherited allocation.,HOLD
+WSLP0603R1000FEA,new exact MPN,,R153,,,https://www.lcsc.com/fr/product-detail/C2084234.html,25,50,"100 mOhm 1% 400 mW WSLP. Verify width, 4-terminal process measurement and pulse behavior. Reject old 50 mOhm stock.",HOLD

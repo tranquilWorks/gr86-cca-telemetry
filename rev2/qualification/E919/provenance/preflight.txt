@@ -1,0 +1,37 @@
+Matched 596 sealed E918 files
+Checked 412 local links and anchors
+413 parts and bare sites, 1159 pins, 39 delta rows, 21 sheets, no ERC exclusions
+Dual PCB report agreement. 84 open connections on 34 nets. Routing HOLD.
+C407 at 0.5 degrees, conditional lower reserve 0.0675371 mm. Two degrees refused. Header HOLD.
+Exact lines 163 changes {'retired': 9, 'new': 10, 'usage': 21} no ID 2 stock unknown 39
+Historical floors A/B/pool 9286 9286 18401 dated stock below A/pool 11 13
+355 SMT + 10 factory manual + PA1616D. Two builds on HOLD.
+Eight population mutations refused.
+114 native bindings, nine mutation refusals
+398 runs, 2946 phases, 32 original service cases, seven refusal checks
+Local slew, input, loop and pinned solver checks passed. Fault and ESR exceptions apply.
+Engineering witness only. Ordering and manufacturing HOLD.
+Native auxiliary model 46 nets, 65 MPNs and three mutation controls
+DC tracking miss mV 13.67134468000398 max change over 24 metered scenarios mV 0.6203400067348319
+C162 retained minima mV 60.056534954407766 134.91579452887638
+E918 bias fractions needed at cold/hot and 10% aging 0.8790783742324546 0.9161416933673755
+1 ms high-bank startup margin mA incl 10mA uncertainty {'E917': 163.81086362637365, 'E918': 59.242755270022094, 'four-local': -32.28736231239549, 'three-remote': -32.28736231239549}
+R165 conditional freewheel spare us 463.3246269385416 max energy mJ 1.46866590620856
+Use --spice to regenerate or compare shutdown-HOLD.csv
+Backup 1600 corners, worst 52.552 mV. Extra leakage 8.383 uA. Need 218.407 s enabled.
+120 100-rest conditions incl misses. Max charge 22.105 mA, resistor 83.558 mW
+Sampled loop indicators 144 cases, unconfirmed or outside estimates 38
+Whole-current drop + ripple proxy, mV 61.440497030602174
+Refinement max deviation uV 0.038100000043783666
+Selected subset 240 minimum guarded low and high mV 0.9515398999998581 1.0044165000001648
+Switched conditional data 702 cases, misses preserved 141
+PASS numerical reproduction and adverse controls. Unresolved electrical limits. HOLD both lots.
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS operator/product.py
+PASS operator/evidence.py test
+PASS tools/product_test.py
+PASS tools/gap_test.py
+PASS tools/receipt_test.py
+PASS 5 offline command replays. HOLD both lots. No automatic release.
+Matched 596 sealed E918 files
+Evidence checks complete. Unrouted engineering candidate. Both lots HOLD.

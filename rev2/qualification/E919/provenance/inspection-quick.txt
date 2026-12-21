@@ -1,0 +1,7 @@
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS operator/product.py
+PASS operator/evidence.py test
+PASS tools/product_test.py
+PASS tools/gap_test.py
+PASS tools/receipt_test.py
+PASS 5 offline command replays. HOLD both lots. No automatic release.

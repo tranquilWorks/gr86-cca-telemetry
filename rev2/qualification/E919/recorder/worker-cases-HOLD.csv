@@ -1,0 +1,14 @@
+case,low_ms,return_ms,enables_ms,mounted_calls_ms,sync_boot_us,result
+normal,0,0,639,734,1951000,recovered
+before-enable,630,700,739,834,2051000,recovered
+during-ramp,640,655,639 831,926,2143000,recovered
+retry-good,800,940,639 976,734 1071,2288000,recovered
+during-data,1600,1800,639 1836,734 1931,3148000,recovered
+short-pulse,1000,1001,639 1203,734 1298,2515000,recovered
+chatter,641,642,639 831,926,2143000,recovered
+in-command,0,0,639 921,734 1016,2233000,recovered
+in-write,0,0,639 936,734 1031,2248000,recovered
+in-sync,0,0,639 1938,734 2033,3250000,recovered
+remove-event,1000,1001,639 1203,734 1298,2515000,recovered
+retry-failed,0,0,639 924,734 1019,0,exhausted
+reboot,0,0,639,734,1951000,recovered

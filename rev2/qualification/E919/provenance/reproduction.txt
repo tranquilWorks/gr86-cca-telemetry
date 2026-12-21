@@ -1,0 +1,106 @@
+normal PG low [0,0) ms from worker start
+enable at 639 ms, PG=1
+mount at 664 ms, PG=1
+write at 664 ms, PG=1
+write at 664 ms, PG=1
+fsync at 664 ms, PG=1
+write at 679 ms, PG=1
+write at 790 ms, PG=1
+fsync at 1672 ms, PG=1
+total PG reads 0
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,879000,1872000
+
+normal PG low [630,700) ms from worker start
+enable at 639 ms, PG=0
+mount at 664 ms, PG=0
+write at 664 ms, PG=0
+write at 664 ms, PG=0
+fsync at 664 ms, PG=0
+write at 679 ms, PG=0
+write at 790 ms, PG=1
+fsync at 1672 ms, PG=1
+total PG reads 0
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,879000,1872000
+
+normal PG low [640,655) ms from worker start
+enable at 639 ms, PG=1
+mount at 664 ms, PG=1
+write at 664 ms, PG=1
+write at 664 ms, PG=1
+fsync at 664 ms, PG=1
+write at 679 ms, PG=1
+write at 790 ms, PG=1
+fsync at 1672 ms, PG=1
+total PG reads 0
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,879000,1872000
+
+retry-good PG low [800,940) ms from worker start
+enable at 639 ms, PG=1
+mount at 664 ms, PG=1
+enable at 854 ms, PG=0
+mount at 879 ms, PG=0
+write at 879 ms, PG=0
+write at 879 ms, PG=0
+fsync at 879 ms, PG=0
+write at 894 ms, PG=0
+write at 1005 ms, PG=1
+total PG reads 0
+
+normal PG low [1600,1800) ms from worker start
+enable at 639 ms, PG=1
+mount at 664 ms, PG=1
+write at 664 ms, PG=1
+write at 664 ms, PG=1
+fsync at 664 ms, PG=1
+write at 679 ms, PG=1
+write at 790 ms, PG=1
+fsync at 1672 ms, PG=0
+total PG reads 0
+worker,detect,enable,access,mount,write,sync
+200000,804000,839000,864000,864000,879000,1872000
+
+I05 reproduced. A held nonblank display read still allowed signed reacquisition, two claims and pack.
+A03 control accepted at 2.14 V guarded minimum.
+A03 U405 powered throughout outage accepted at 2.14 V guarded minimum.
+A03 empty C407 throughout outage accepted at 2.14 V guarded minimum.
+SD hot16_100_0.098 reduction 0 mA. Winding 1.24847254 A, transfer 925.066 mA, cuts 0
+SD upperLowC16_100_0.098 reduction 0 mA. Winding 1.25451205 A, transfer 920.738 mA, cuts 0
+SD upperLowC16_100_0.057 reduction 0 mA. Winding 1.25451048 A, transfer 920.635 mA, cuts 0
+SD upperLowC16_10_0.098 reduction 0 mA. Winding 1.25432410 A, transfer 920.702 mA, cuts 0
+SD hot16_100_0.098 reduction 30 mA. Winding 1.21984656 A, transfer 896.546 mA, cuts 0
+SD upperLowC16_100_0.098 reduction 30 mA. Winding 1.22589502 A, transfer 892.220 mA, cuts 0
+SD upperLowC16_100_0.057 reduction 30 mA. Winding 1.22589345 A, transfer 892.118 mA, cuts 0
+SD upperLowC16_10_0.098 reduction 30 mA. Winding 1.22570719 A, transfer 892.184 mA, cuts 0
+U151 40/38 uF, card 12 uF, 500 ppm. Misses 0/108. Low +0.951540, high +1.004417 mV
+U151 40/38 uF, card 12 uF, 1000 ppm. Misses 108/108. Low -1.360645, high -1.389172 mV
+U151 40/38 uF, card 8 uF, 500 ppm. Misses 0/108. Low +0.179827, high +0.231498 mV
+U151 40/38 uF, card 22.1 uF, 1000 ppm. Misses 0/108. Low +0.684202, high +0.681511 mV
+U151 44/42 uF, card 12 uF, 1000 ppm. Misses 44/108. Low -0.631000, high -0.589297 mV
+U151 48/46 uF, card 12 uF, 1000 ppm. Misses 0/108. Low +0.029622, high +0.102005 mV
+16 V fall in 50 us, MOS double, Vth 0.8, KP 0.1, dt 0.05 us. EN minimum -0.167678 V, max EN-VIN 0.001130 V
+16 V fall in 50 us, MOS double, Vth 2.4, KP 0.1, dt 0.05 us. EN minimum -0.325304 V, max EN-VIN 0.001257 V
+16 V fall in 50 us, MOS max, Vth 2.0, KP 0.04, dt 0.025 us. EN minimum -0.206990 V, max EN-VIN 0.001894 V
+16 V fall in 50 us, MOS double, Vth 2.0, KP 0.04, dt 0.025 us. EN minimum -0.336470 V, max EN-VIN 0.002017 V
+16 V fall in 50 us, MOS double, Vth 2.0, KP 0.04, dt 0.0125 us. EN minimum -0.336519 V, max EN-VIN 0.002017 V
+Found 0 violations
+Saved ERC Report to <scratch>/erc.json
+Found 0 violations
+Found 84 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to <scratch>/drc.json
+Native connectivity 276 nets. 84 opens on 34 nets.
+Header OD 1.55. Clearance pairs 0, tracks 0, pins 0, logic/protected/raw [0, 0, 0], mask flags 0
+Found 39 violations
+Found 84 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to <scratch>/drc.json
+Header OD 1.64. Clearance pairs 32, tracks 29, pins 18, logic/protected/raw [20, 9, 3], mask flags 0
+Found 62 violations
+Found 84 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to <scratch>/drc.json
+Header OD 1.70. Clearance pairs 48, tracks 40, pins 20, logic/protected/raw [31, 10, 7], mask flags 7
+Selected historical observations reproduced. No hardware approval.

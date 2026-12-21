@@ -1,8 +1,10 @@
-# GR86 Rev 2 • E9.19 assignment • HOLD
+# GR86 Rev 2 • E9.19 power and recorder integration • HOLD
 
-**Start with the [E9.19 persistent assignment](B3-E9/4633528/PERSISTENT.md)** on `design/asc-r2d-e919-power-integration`. [Independent review](B3-E9/4633528/INDEPENDENT.md) · [Reproducer](B3-E9/4633528/GR86_E918_Checks_4633528.py) · [Reviewed E9.18 input](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/46335289198b70774fc418dd278a1ee20d9ddbed)
+**Do not order either lot.** [Closure and next decisions](B3-E9/4633528/RESULTS.md) · [Native project](../qualification/E919/README.md) · [Schematic](../qualification/E919/checks/E919-HOLD.pdf) · [Recorder events](../qualification/E919/recorder/README.md) · [Power](../qualification/E919/buck/README.md) · [Factory gates](../qualification/E919/factory/RFQ.md) · [Verification](../qualification/E919/VERIFICATION.md)
 
-E9.18 is the latest engineering candidate at this handoff. Fix power-good handling in the actual recorder, cross SD inrush with the regulator extremes, bound the logic rail and EN, and close inspection and fabrication-study gaps. Keep both lots of 25 on hold. The 84 open connections and supplier limits still prevent final routing and ordering.
+The E9.19 candidate has 87 open connections on 34 nets. Address EN overshoot, instantaneous shunt current, installed rail limits and power-loss warning before routing. JLCPCB process acceptance and first-article qualification remain pending.
+
+[Incoming assignment](B3-E9/4633528/PERSISTENT.md) · [Independent E9.18 review](B3-E9/4633528/INDEPENDENT.md) · [Historical reproducer](B3-E9/4633528/GR86_E918_Checks_4633528.py)
 
 ## GR86 Rev 2 • E9.18 editable power candidate • HOLD
 

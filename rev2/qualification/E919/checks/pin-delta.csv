@@ -1,0 +1,5 @@
+ref,pin,before,candidate
+C141,1,,5V_UV_RELEASE
+C141,2,,GND
+R140,1,,5V_VIN
+R140,2,,5V_EN
