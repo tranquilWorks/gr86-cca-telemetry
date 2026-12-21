@@ -1,0 +1,18 @@
+TOTAL 330.0 8.0 512 102
+lower_guard_mV G0256 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 323.4, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': -1, 'freq': 360.0, 'link': 0.092} -0.7125491999998523
+upper_guard_mV G0452 {'L': 4.352, 'vin': 5.1, 'esr': 0.01, 'esl': 0.00025, 'temperature': -40, 'cff': 323.4, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': 1, 'freq': 360.0, 'link': 0.092} -0.9584914000001454
+TOTAL 330.0 12.0 512 5
+lower_guard_mV G0272 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 323.4, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': -1, 'freq': 360.0, 'link': 0.092} 0.21879340000008796
+upper_guard_mV G0476 {'L': 4.352, 'vin': 5.1, 'esr': 0.01, 'esl': 0.00025, 'temperature': -40, 'cff': 323.4, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.5, 'level': 1, 'freq': 360.0, 'link': 0.092} -0.10902530000011623
+TOTAL 270.0 8.0 512 158
+lower_guard_mV G0256 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 264.6, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': -1, 'freq': 360.0, 'link': 0.092} -1.0345873000000516
+upper_guard_mV G0452 {'L': 4.352, 'vin': 5.1, 'esr': 0.01, 'esl': 0.00025, 'temperature': -40, 'cff': 264.6, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': 1, 'freq': 360.0, 'link': 0.092} -1.17419500000004
+TOTAL 270.0 12.0 512 8
+lower_guard_mV G0280 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 264.6, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.5, 'level': -1, 'freq': 360.0, 'link': 0.092} 0.0029700000000509874
+upper_guard_mV G0476 {'L': 4.352, 'vin': 5.1, 'esr': 0.01, 'esl': 0.00025, 'temperature': -40, 'cff': 264.6, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.5, 'level': 1, 'freq': 360.0, 'link': 0.092} -0.25542579999992654
+TOTAL 220.0 8.0 512 190
+lower_guard_mV G0256 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 215.6, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': -1, 'freq': 360.0, 'link': 0.092} -1.2702057000001332
+upper_guard_mV G0268 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 215.6, 'card': 8.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.5, 'level': 1, 'freq': 360.0, 'link': 0.092} -1.4021408999998997
+TOTAL 220.0 12.0 512 20
+lower_guard_mV G0280 {'L': 4.352, 'vin': 5.1, 'esr': 0.001, 'esl': 0.00025, 'temperature': -40, 'cff': 215.6, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.5, 'level': -1, 'freq': 360.0, 'link': 0.092} -0.20989180000007934
+upper_guard_mV G0468 {'L': 4.352, 'vin': 5.1, 'esr': 0.01, 'esl': 0.00025, 'temperature': -40, 'cff': 215.6, 'card': 12.0, 'kind': 'simultaneous', 'pulses': 1, 'hold': 1000.0, 'phase': 0.05, 'level': 1, 'freq': 360.0, 'link': 0.092} -0.4175531000002408
