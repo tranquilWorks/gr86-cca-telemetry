@@ -1,4 +1,10 @@
-# GR86 Rev 2 • E9.17 editable redesign • HOLD
+# GR86 Rev 2 · E9.18 engineering assignment · HOLD
+
+**[Start here for E9.18](B3-E9/54cac7d/PERSISTENT.md)** on `design/asc-r2d-e918-power-closure`. [Independent E9.17 review](B3-E9/54cac7d/INDEPENDENT.md) · [Reproduce the findings](B3-E9/54cac7d/GR86_E917_Checks_54cac7d.py) · [Last implemented design](B3-E9/e6a6e9c/RESULTS.md)
+
+The next pass compares a simpler 3.3 V rail against the C206 branch, checks the 5 V divider and input collapse, and resolves the C407 footprint and inspection findings. The following E9.17 records describe the last hardware candidate. This assignment contains no new hardware or manufacturing approval. Both lots remain on HOLD.
+
+## GR86 Rev 2 • E9.17 editable redesign • HOLD
 
 **Do not order or manufacture either lot.** [Decision and remaining work](B3-E9/e6a6e9c/RESULTS.md) on `design/asc-r2d-e917-power-redesign`. [Circuit and placement](../qualification/E917/README.md) · [Schematic PDF](../qualification/E917/checks/E917-HOLD.pdf) · [Power evidence](../qualification/E917/buck/README.md) · [Reservoir and GNSS](../qualification/E917/auxiliary/README.md) · [Inspection](../qualification/E917/inspection/README.md) · [Two-lot plan](../qualification/E917/factory/README.md) · [Verification](../qualification/E917/VERIFICATION.md)
 
