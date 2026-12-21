@@ -1,0 +1,14 @@
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS operator/product.py
+PASS operator/evidence.py test
+PASS tools/product_test.py
+PASS tools/gap_test.py
+PASS tools/receipt_test.py
+PASS tools/bench.py challenge
+PASS tools/bench.py routine-check
+PASS tools/bench.py setup
+PASS tools/bench.py sequence
+PASS ../E917/tools/bench.py setup
+PASS tools/gate_test.py
+PASS tools/bench.py integrated
+PASS 12 offline command replays. HOLD both lots. No automatic release.

@@ -1,0 +1,235 @@
+"""Disposable fixtures only. Never imported by an operator command."""
+import datetime as dt
+import os
+import sqlite3
+import tempfile
+import json
+import zipfile
+import hashlib
+from functools import lru_cache
+from pathlib import Path
+from flash_check import PROFILES, read_bundle, validate, ROOT
+from sequence import BLANK, FLAGS, FUNCTIONS, LOADED, TARGETS
+from utc_time import stamp, parse
+from prewrite import DESIGN, roster, erased, encode, digest, ID
+
+
+mock=None
+
+
+def synthetic_station():
+    """Create only a disposable ledger for signed-history fault injection."""
+    global mock
+    mock=tempfile.TemporaryDirectory(prefix="synthetic-custody-")
+    root=Path(mock.name).resolve()
+    os.environ["GR86_I05_CUSTODY"]=str(root)
+    key=b"Disposable test ledger. No signing authority."
+    (root/"quality.pub").write_bytes(key)
+    with sqlite3.connect(root/"ledger.sqlite3") as db:
+        db.execute("CREATE TABLE anchor(id INTEGER PRIMARY KEY,sha TEXT)")
+        db.execute("INSERT INTO anchor VALUES(1,?)",(hashlib.sha256(key).hexdigest(),))
+        db.execute("CREATE TABLE packs(pair TEXT,archive TEXT)")
+        db.execute("CREATE TABLE runs(run TEXT PRIMARY KEY,path TEXT,acq TEXT UNIQUE,pair BLOB,phase INTEGER,parent TEXT)")
+
+
+def display_mac(meta):
+    return "02:10:00:00:00:"+meta["unit"][-2:]
+
+
+def ident(meta,row):
+    return dict(lot=meta["lot"],serial=meta["serial"],acquisition_id=row["acquisition_id"])
+
+
+@lru_cache(maxsize=2)
+def merged(k):
+    label,mb=PROFILES[k][:2]
+    manifest,data=validate(k,label,mb,read_bundle(ROOT/(k+"-blank-HOLD.zip")))
+    return bytes(data)
+
+
+def blank(folder,meta,before,row,station):
+    t=parse(before["captured_utc"])
+    blank=dict(ident(meta,before),trace_id="SYNTHETIC-ONLY",checks=dict.fromkeys(BLANK,True),
+               off_utc=stamp(t-dt.timedelta(seconds=2)),
+               upper=dict(F1_A=.47,F101_A=.45,F1101_A=0,U121_A=.32,D101_V=.67))
+    (folder/"blank_currents").write_text(json.dumps(blank))
+    times=iter(stamp(t+dt.timedelta(seconds=i)) for i in range(2,41,2))
+    targets={}
+    doc=dict(ident(meta,row),design_sha256=DESIGN,unit=meta["unit"],after_i04=before["acquisition_id"],
+             i04_utc=before["captured_utc"],targets=targets)
+    with zipfile.ZipFile(folder/"provision","w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
+        for k in TARGETS:
+            label,mb,_,app,_,_=PROFILES[k]
+            archive.writestr(k+"-initial.bin", b"\xff"*(mb<<20))
+            archive.writestr(k+"-readback.bin", merged(k))
+            opened=next(times)
+            first,checked,claimed=next(times),next(times),next(times)
+            targets[k]=dict(identity=label,capacity_MiB=mb,mac=meta["unit"] if k=="logger" else display_mac(meta),
+                app_sha256=app,probe_id="SYNTHETIC",first_read_utc=first,write_utc=next(times),
+                readback_utc=next(times),verified_utc=next(times),released_utc=next(times),checks=dict.fromkeys(FLAGS,True))
+            a=targets[k]
+            req=dict(roster=roster(doc,k),nonce=digest([k,first,"read",doc["acquisition_id"]]),opened_utc=opened)
+            capture=dict(target=k,nonce=req["nonce"],first_read_utc=first,rom_held=True,initial_sha256=erased(k),
+                         **{f:a[f] for f in ID})
+            gate=dict(request=req,capture=capture,checked_utc=checked,initial_sha256=erased(k))
+            claim=dict(target=k,mac=a["mac"],probe_id=a["probe_id"],preflight_sha256=digest(gate),
+                       claimed_utc=claimed,nonce=digest([k,claimed,"write",doc["acquisition_id"]]))
+            a["claim_sha256"]=digest(claim)
+            archive.writestr(k+"-preflight.json",encode(gate))
+            archive.writestr(k+"-claim.json",encode(claim))
+            if k=="logger":
+                doc["logger_power_removed_utc"]=next(times)
+        doc["power_removed_utc"]=next(times)
+        assert parse(doc["power_removed_utc"])<parse(station["started_utc"])
+        archive.writestr("journal.json",json.dumps(doc))
+    if mock is not None:
+        from custody import identity, STEPS
+        with sqlite3.connect(Path(mock.name)/"ledger.sqlite3") as db:
+            who=identity(doc)
+            path="synthetic/"+who["acquisition_id"]
+            rid=digest([path,who])
+            db.execute("INSERT OR IGNORE INTO runs VALUES(?,?,?,?,?,NULL)",
+                       (rid,path,who["acquisition_id"],encode(who),len(STEPS)))
+            db.execute("INSERT INTO packs VALUES(?,?)",(digest(identity(doc)),
+                        hashlib.sha256((folder/"provision").read_bytes()).hexdigest()))
+
+
+def post(folder,meta,receipt,i05,boots):
+    t=parse(receipt["captured_utc"])
+    cfg=meta.get("configuration",meta)
+    start=t-dt.timedelta(seconds=240 if "functional" in boots else 45)
+    data=dict(ident(meta,receipt),unit=meta["unit"],media=cfg["media"],harness=cfg["harness"],
+        after_i05=i05["acquisition_id"],boots=boots,sd_off={k:dict(max_V=.10,error_V=.01) for k in boots},display_mac=display_mac(meta),
+        trigger_utc=stamp(start),power_on_utc=stamp(start+dt.timedelta(seconds=2)),
+        finished_utc=stamp(t-dt.timedelta(seconds=3)),checks=dict.fromkeys(LOADED,True),
+        observations={k:"synthetic "+k+" observed boot "+next(iter(boots.values())) for k in FUNCTIONS})
+    (folder/"postflash").write_text(json.dumps(data))
+
+
+def representative(folder,meta,rows,first=False):
+    a={r["test_id"]:r for r in rows}
+    if first:
+        blank(folder,meta,a["I04"],a["I05"],json.loads((folder/"station").read_bytes()))
+    uart=json.loads((folder/"startup_uart").read_bytes())
+    post(folder,meta,a["A01"],a["I05"],{k:v["boot_reply"].split()[-1] for k,v in uart.items()})
+    paired_cards(folder,meta,uart)
+    for k in ("blank_currents","provision","postflash","gap_proof"):
+        meta["artifacts"][k].update(file=k,sha256=hashlib.sha256((folder/k).read_bytes()).hexdigest())
+
+
+def utc_partial(folder,meta,rows,station):
+    from retest_test import receipt,observation
+    a={r["test_id"]:r for r in rows}
+    initial=a["I03"]
+    initial.update(receipt(meta,"I03"),result="PASS",measured="synthetic",scope="isolation",evidence="continuity assembly")
+    initial["captured_utc"]=stamp(parse(station["started_utc"])-dt.timedelta(seconds=60))
+    (folder/"continuity").write_text(observation(meta,"I03"))
+    meta["artifacts"]["continuity"].update(file="continuity",acquisition_id=initial["acquisition_id"])
+    before=a["I04"]
+    before.update(receipt(meta,"I04"),result="PASS",measured="synthetic",scope="blank",evidence="rails blank_currents")
+    before["captured_utc"]=stamp(parse(station["started_utc"])-dt.timedelta(seconds=50))
+    (folder/"rails").write_text(observation(meta,"I04"))
+    meta["artifacts"]["rails"]["acquisition_id"]=before["acquisition_id"]
+    blank(folder,meta,before,a["I05"],station)
+    a["I05"]["evidence"]+=" provision"
+    for k in ("blank_currents","provision","rails"):
+        meta["artifacts"][k]["file"]=k
+
+
+def serial(folder,meta,station):
+    a,b,start=(json.loads((folder/k).read_bytes()) for k in ("I04","I05","startup"))
+    blank(folder,meta,a,b,station)
+    post(folder,meta,start,b,{"functional":start["boot"]})
+    # A third distinct unit exercises the last admissible BLE microsecond.
+    ble=5000980 if meta["serial"]=="THIRD" else 1300000
+    start.update(ble_us=ble,ble_automatic=True,ble_boot=start["boot"],ble_clock=start["clock"],synced=True)
+    (folder/"startup").write_text(json.dumps(start))
+
+
+def paired_cards(folder,meta,uart):
+    """Dispose with the rest of the two-cycle test. Match the independently checked SD prefixes."""
+    import struct
+    import zlib
+    import gap_archive
+    post=json.loads((folder/"postflash").read_bytes())
+    keys=meta["cycle_ids"]
+    assert keys==["A","B"]
+    origin=gap_archive.microseconds(post["power_on_utc"])+700000
+    witness=gap_archive.draft(keys)
+    witness.update(serial=meta["serial"],acquisition_id=post["acquisition_id"],
+                   clock=meta["channels"]["reset_and_rail"],zero_utc_us=origin,
+                   alignment_error_us=50,edge_us=100)
+    import csv
+    with (folder/"reset_and_rail").open() as trace:
+        rows=list(csv.DictReader(trace))
+        recovery=min(round(float(r["t_us"])) for r in rows
+                     if r["cycle"]=="B" and r["input_good"]=="1")
+    witness["outages"][0].update(utc_start=origin+recovery-150000,utc_end=origin+recovery+1000)
+    for key in keys:
+        reset=next(float(r["t_us"]) for r in rows if r["cycle"]==key and r["reset_n"]=="1")
+        # Independent synthetic scope continues through UART close and GNSS lock.
+        through=recovery-151000 if key=="A" else gap_archive.microseconds(post["finished_utc"])-origin-500
+        witness["windows"][key].update(boot=post["boots"][key],mapping=uart[key]["mapping"],
+                                       reset_release_us=reset,powered_through_us=through,
+                                       edge_error_us=meta["measured_bounds"]["time_uncertainty_ms"]*1000)
+    plan=dict(trip="synthetic-"+post["acquisition_id"],sessions=[],
+              unit="%016x"%int.from_bytes(bytes.fromhex(meta["unit"].replace(":","")),"little"))
+    blobs={}
+    for index,key in enumerate(keys):
+        p=uart[key]
+        blob=bytearray.fromhex(p["bus"]["prefix_hex"])
+        family,=struct.unpack_from("<I",blob,36)
+        seq=struct.unpack_from("<I",blob,68)[0]+1
+        def add(tag,t,*data,fmt="III"):
+            nonlocal seq
+            packet=struct.pack("<3sBIQ"+fmt,tag,1,seq,t,*data)
+            assert len(packet)==28
+            blob.extend(packet+struct.pack("<I",zlib.crc32(blob[-4:]+packet)))
+            seq+=1
+        initial,=struct.unpack_from("<Q",blob,72)
+        constants=struct.pack("<12f",.1,3.2,.2,4.6,.001,.1,3.2,.2,4.6,.001,.1,.9)
+        for i in range(4 if blob[64:67]==b"GK1" else 0):
+            packet=struct.pack("<3sBIQ12s",b"GQ1",i,seq,initial,constants[12*i:12*i+12])
+            blob.extend(packet+struct.pack("<I",zlib.crc32(blob[-4:]+packet)))
+            seq+=1
+        # Begin the synthetic fix series on the next UTC second after mount.
+        phase=int((origin+p["mapping"]["epoch_us"]+initial*1.00025)//1000000)+1
+        for i in range(12):
+            common=phase*1000000+i*100000-origin
+            t=round((common-p["mapping"]["epoch_us"])/(1+p["mapping"]["ppm"]*1e-6))
+            utc=gap_archive.EPOCH+dt.timedelta(microseconds=origin+common)
+            day=int(utc.strftime("%Y%m%d"))
+            ms=(utc.hour*3600+utc.minute*60+utc.second)*1000+utc.microsecond//1000
+            if not i%10:
+                add(b"GP1",t,1000000,1,1+i//10)
+            if i:
+                add(b"GZ1",t+110000,day,ms-100,i)
+            add(b"GT2",t+110000,day,ms,i+1)
+            add(b"GL1",t+110000,332000000,-1120000000,i+1,fmt="iiI")
+            add(b"GV1",t+110000,10000,0,i+1)
+        name=f"{family:08X}.GR1"
+        blobs[name]=blob
+        plan["sessions"].append(dict(trip=plan["trip"],folder=name[:8],boot=post["boots"][key].lower(),
+                                     sha256=[hashlib.sha256(blob).hexdigest()]))
+    for s in plan["sessions"]:
+        s["folder"]="%03d-%s"%(sorted(blobs).index(s["folder"]+".GR1"),s["folder"])
+    with zipfile.ZipFile(folder/"gap_proof","w") as z:
+        z.writestr(zipfile.ZipInfo("trip.json"),json.dumps(plan))
+        z.writestr(zipfile.ZipInfo("scope.json"),json.dumps(witness))
+        for name,b in blobs.items():
+            z.writestr(zipfile.ZipInfo(name),b)
+
+
+def cuts():
+    """Synthetic A08 extrema through the next power application."""
+    import csv
+    import io
+    from rails import CUTS
+    output=io.StringIO()
+    w=csv.writer(output,lineterminator="\n")
+    w.writerow("phase t_us source_max_V bus_max_V error_V reset_n sd_active en_over_vin_upper_V restore_next sd_max_V sd_io_backfeed".split())
+    for phase in CUTS:
+        for t in [*range(0,5501,100),*range(6500,151501,1000)]:
+            v=round(max(.06,3.35*(1-t/4000)),4)
+            w.writerow([phase,t,v,v-.01,.01,int(t==0),int(t==0),.2,int(t==151500),round(max(.04,3.3*(1-t/91000)),4),0])
+    return output.getvalue()

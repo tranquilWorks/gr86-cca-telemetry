@@ -1,0 +1,49 @@
+Matched 541 sealed E917 files
+Checked 394 local links and anchors
+424 parts and bare sites, 1196 pins, 53 delta rows, 21 sheets, one inherited ERC exclusion
+Dual PCB report agreement. 96 open connections on 41 nets. Routing HOLD.
+Conditional fit reserve 0.011332 mm. Alternate yaw, registration and header extremes refused.
+Exact lines 162 changes {'new': 14, 'retired': 14, 'usage': 12} no ID 4 stock unknown 34
+Historical floors A/B/pool 9561 9561 18951 dated stock below A/pool 12 13
+366 SMT + 10 factory manual + PA1616D. Two builds on HOLD.
+Six population mutations refused.
+100 native component bindings and two refusal controls checked
+62 switched cases, 460 phases, 24 inlet cases. Controls and open findings retained.
+Evidence integrity only. HOLD.
+P_low_mV 2.32446 maxLDO
+P_high_mV 2.8199 upperLowC16
+A_low_mV 2.39772 maxLDO
+A_high_mV 4.0185 upperLowC16
+S_low_mV 2.09928 maxLDO
+S_high_mV 3.86586 upperLowC16
+T_low_mV 1.92133 maxLDO
+T_high_mV 3.78096 upperLowC16
+mean_IL_spare_mA 68.2435 crankLow
+peak_transfer_spare_mA 24.7369 lumped16
+period_spare_ns 584.714 crankLate
+off_spare_ns -1.1e-07 crankLate
+write_FB_spare_mV -12.8887 returnSlow
+storage_spare_mV -111.522 crankLate
+Comparison preserved. HOLD.
+Native auxiliary model pins and 38 MPNs match
+C162 retained minima mV 60.056534954407766 134.91579452887638
+Shunt spare at 5 ms, 140 ms and pulse bound mJ 1.1288282929417737 1.2956546107586537 5.0200592975409695
+Mismatch mV 17.764847645866055 191.63196073270018 all miss the former 2 mV readiness witness.
+Q154 conditional gate Vgs headroom 0.1814 V. Active sink cutoff spare 15.581 us
+Fitted conditional decay max 2.3026 ms. Reverse -0.1416 A. CRM freewheel reference 2.1779 ms
+No-shunt control rearm spare at 3.20 V 0.1503 V, earliest trip -0.4663 V
+Backup 1600 corners, worst 52.552 mV. Extra leakage 8.383 uA. Need 218.407 s enabled.
+120 100-rest conditions incl misses. Max charge 22.105 mA, resistor 83.558 mW
+Four-port 20 harmonic peak mA {'issued': 4.902963762003481, 'fast': 0.4000193118249704, 'metered': 0.0072439956954597874}
+Rejected U202 shared reset conditional maxima mA 4.916855307945787 0.47190581299629264
+Independent timer 1332 corners, worst dwell guard 1.6500 ms, residual 0.1718 mA, R158 3.7404 mA
+card minimum reserves {'charge_spare_mA': 0.38787736401226697, 'branch_spare_mA': 0.634967512026825, 'average_bus_spare_V': 0.06556255030435665, 'average_source_spare_V': 0.03339464660953384}
+stress + failures minimum reserves {'charge_spare_mA': -7.913964720539062, 'branch_spare_mA': -7.591538416481547, 'average_bus_spare_V': -0.05633496211282685, 'average_source_spare_V': -0.108088975608994}
+Continuous and retry screening 0 misses 0.19163023407151453 0.27900949064546854
+PASS auxiliary calculations and adverse controls. HOLD both lots.
+PASS regenerated forms, control pins, local links and 16 blocked physical dispositions
+PASS operator/evidence.py test
+PASS tools/gap_test.py
+PASS 2 offline command replays. HOLD both lots. No automatic release.
+Matched 541 sealed E917 files
+Evidence checks complete. Unrouted engineering candidate. Both lots HOLD.

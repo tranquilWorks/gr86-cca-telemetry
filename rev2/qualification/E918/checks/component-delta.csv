@@ -1,0 +1,40 @@
+ref,change,prior,candidate,old_land,candidate_land,x_y_angle_side,function,source,status
+C132,MPN Value Description placement,C0603C471J5GACTU,GRM1885C1H102JA01D,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,42.58 21.7 180 F,EN filter. Keep close to U121 pin 18. Verify charge and rapid input collapse.,https://jlcpcb.com/partdetail/C77026,HOLD
+C134,MPN Value Description,C0603C471J5GACTU,GRM1885C1H102JA01D,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,INA filter. Check UV timing and transient feedthrough together with C135.,https://jlcpcb.com/partdetail/C77026,HOLD
+C139,MPN Value Description,GRM1885C1H220JA01D,GRM1885C1H680JA01D,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,"Feedforward across R123. Verify gain, phase and output ripple at both capacitance extremes.",https://jlcpcb.com/partdetail/MurataElectronics-GRM1885C1H680JA01D/C85981,HOLD
+C140,added,,CL32B226KAJNNNE,,RevB:E912_SEMCO_3225_J,57.45 28.47 180 B,Local at L121 output. Budget C140 and C1401 separately from C127 and C128.,https://product.samsungsem.com/mlcc/CL32B226KAJNNN.do,HOLD
+C156,MPN Footprint Value Description,C3225X7R2A225K230AB,MCAST32MSB7226KPNA01,RevB:E912_TDK_C3225_225,RevB:C_1210_3225Metric,,Local bank at L151.2 with C155 and C157. Verify effective capacitance and loop response.,https://ds.yuden.co.jp/TYCOMPAS/ap/detail?pn=MCAST32MSB7226KPNA01&u=M,HOLD
+C159,Description,C3216C0G2A683JT000E,C3216C0G2A683JT000E,RevB:E912_TDK_C3216_683,RevB:E912_TDK_C3216_683,,68 nF 100 V C0G. Set U152 ramp. Confirm JT000E cross reference and CT timing at U152. Verify C3216C0G2A683JT000E tape and height against the TDK drawing before approval.,https://www.lcsc.com/product-detail/C2991821.html,HOLD
+C166,deleted,C3216C0G2A683JT000E,,RevB:I32_FINISHED_C166,,,,,HOLD
+C167,deleted,GCM188R71C105KA64D,,RevB:E912_MURATA_GCM18_1U_I32,,,,,HOLD
+C169,deleted,GCM188R71H104KA57D,,RevB:C_0603_1608Metric,,,,,HOLD
+C170,added,,C0603C471J5GACTU,,RevB:C_0603_1608Metric,46.4 10.95 90 B,Feedforward across R155 at the U151 divider. Verify the full loop and load steps.,https://search.kemet.com/datasheets/KEM_C1003_C0G_SMD.pdf,HOLD
+C204,MPN Footprint Value Description,CL32B106KBJNNNE,MCAST32MSB7226KPNA01,RevB:E912_SEMCO_3225_V,RevB:C_1210_3225Metric,,"Module bypass. Check power during boot, SD writes and radio bursts at the actual load pins.",https://ds.yuden.co.jp/TYCOMPAS/ap/detail?pn=MCAST32MSB7226KPNA01&u=M,HOLD
+C206,deleted,6TPE680MI,,Rev1:Polymer_7343_24mmTerminal,,,,,HOLD
+C407,Footprint Description placement,PHV-5R4V474-R,PHV-5R4V474-R,RevB:E917_PHV474,RevB:E918_PHV474,36.18 -4.57 0 B,"Factory insert after SMT. Positive lead 1 at GPS_STORE. Round hole pair on 11.8 mm pitch. Gauge seating, vent and hole fill.",https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-phv-supercapacitors-cylindrical-pack-data-sheet.pdf,HOLD
+C802,MPN Value Description connection,GRM1885C1H102JA01D,C0603C102F5GACAUTO,RevB:C_0603_1608Metric,RevB:C_0603_1608Metric,,U801 CT to VIN with C805. Total nominal 2.50 nF. Test card inrush with immediate media load.,https://www.lcsc.com/product-detail/C1864295.html,HOLD
+C805,added,,C0603C152F5GACAUTO,,RevB:C_0603_1608Metric,77.2 72.93 180 B,U801 CT to VIN with C802. Confirm full power before bus activity and through retries.,https://www.lcsc.com/product-detail/C1845657.html,HOLD
+Q121,added,,BSS123Q-7,,RevB:E912_DIODES_SOT23,45.9 22.65 0 B,"Gate 1 from U123 OUTA, source 2 to EN, drain 3 to 5V_VIN. Check transient tracking and module pin limits.",https://www.diodes.com/datasheet/download/BSS123Q.pdf,HOLD
+Q154,deleted,DMN2056U-7,,RevB:E912_DIODES_SOT23,,,,,HOLD
+Q155,deleted,DMG2305UX-7,,RevB:E912_DIODES_SOT23,,,,,HOLD
+Q156,deleted,DMN2056U-7,,RevB:E912_DIODES_SOT23,,,,,HOLD
+R122,MPN Value Description,TNPU08052K49AZEN00,RNCF0805TKW2K49,RevB:R_0805_2012Metric,RevB:R_0805_2012Metric,,Lower leg in series with R138 to quiet AGND. Include assembly and life shift.,https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD
+R123,MPN Value Description,TNPU060310K0AZEN00,RNCF0603TKW10K0,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,,Kelvin upper leg. Keep FB clear of SW and BOOT. W temperature grade.,https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD
+R125,MPN Value Description placement connection,RT1206BRD0710KL,RT1206BRD0718KL,RevB:R_1206_3216Metric,RevB:R_1206_3216Metric,44.3 33.8 -90 F,Gate pull-down on OUTA. Include R139 and R132 in the loaded bias network.,https://www.lcsc.com/product-detail/C870475.html,HOLD
+R126,MPN Value Description placement,RT0603BRD0710KL,CRCW06032K20FKEA,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,41.5 26.5 -90 F,EN pull-down at the Q121 source. Verify leakage and turn-off.,https://www.vishay.com/docs/20035/dcrcwe3.pdf,HOLD
+R138,MPN Value Description,RNCF0603BKE15R0,RNCF0603BTE15R8,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,,Series trim for the 5 V lower leg. Kelvin return to AGND.,https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD
+R155,MPN Value Description,RNCF0603TKY4K70,RNCF0603TKW4K70,RevB:I32_PROCUREMENT_R155,RevB:I32_PROCUREMENT_R155,,"W grade feedback upper leg, in parallel with C170. Sense before R153.",https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD
+R156,Description,RNCF0603TKY2K00,RNCF0603TKY2K00,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,,Lower leg to quiet ground in parallel with R174. Nominal 3.3547 V with R155 and R174.,https://seielect.com/Catalog/SEI-RNCF.pdf,HOLD
+R158,deleted,CRM2512-FX-4R70ELF,,Rev1:Bourns_CRM2512,,,,,HOLD
+R168,deleted,RNCF0603TKW1K00,,RevB:I32_FINISHED_R168,,,,,HOLD
+R169,deleted,RT0603BRD073K01L,,RevB:I32_PROCUREMENT_R169,,,,,HOLD
+R170,deleted,PTFR0603Q1K00N9,,RevB:I32_PROCUREMENT_R170,,,,,HOLD
+R171,deleted,CRCW0603330RFKEA,,RevB:E912_CRCW_0603,,,,,HOLD
+R172,deleted,CRCW0603100KFKEA,,RevB:R_0603_1608Metric,,,,,HOLD
+R173,deleted,CRM2512-FX-4R70ELF,,Rev1:Bourns_CRM2512,,,,,HOLD
+R174,added,,TNPW08051M00BEEA,,RevB:R_0805_2012Metric,43.96 10.92 -90 F,Trim across R156. Keep the feedback tap short and quiet.,https://www.vishay.com/docs/28758/tnpw_e3.pdf,HOLD
+R809,connection,CRCW06031K00FKEA,CRCW06031K00FKEA,RevB:R_0603_1608Metric,RevB:R_0603_1608Metric,,Vishay CRCW06031K00FKEA / 1k /1%,https://www.vishay.com/docs/20035/dcrcwe3.pdf,HOLD
+U153,deleted,TPS22953DQCR,,RevB:I32_FINISHED_U153,,,,,HOLD
+U155,deleted,TPS3808EG33DBVRQ1,,RevB:TPS3808_DBV0006A,,,,,HOLD
+U405,Description connection,TPS70936DBVR,TPS70936DBVR,RevB:E912_TI_DBV0005A,RevB:E912_TI_DBV0005A,,3.6 V GNSS charger from 3V3_VIN. Enable after CORE_RAILS_GOOD. Verify reverse current and rail order.,https://www.ti.com/lit/ds/symlink/tps709.pdf,HOLD
+U801,MPN Value Description connection,TPS22918DBVR,TPS22917DBVR,Rev1:SOT-23-6,Rev1:SOT-23-6,,"Active high SD switch with reverse blocking. CT to VIN, QOD unused. R809 bleeds the card rail independently.",https://www.ti.com/lit/ds/symlink/tps22917.pdf,HOLD

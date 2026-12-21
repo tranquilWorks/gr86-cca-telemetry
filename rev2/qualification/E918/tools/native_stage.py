@@ -1,0 +1,228 @@
+"""Build the E9.18 overlay in private scratch only. Frozen E9–E9.17 inputs stay immutable."""
+import csv
+import io
+import json
+from pathlib import Path
+import shutil
+import sys
+
+HOME=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(HOME/"operator"))
+import product
+import rails
+
+FIELDS=product.run_fields()
+N=FIELDS["factory_qty"]
+
+
+def change(s,a,b,n=1):
+    if s.count(a)!=n:
+        raise ValueError((s.count(a),n,a))
+    return s.replace(a,b)
+
+
+def section(s,a,b,text):
+    start=s.index(a)
+    end=s.index(b,start)
+    return s[:start]+text+s[end:]
+
+
+def update(text):
+    return (text.replace("E9.17","E9.18").replace("B3-E9.13","B3-E9.18")
+            .replace("FMR0H104ZF","PHV-5R4V474-R").replace("reset_and_bulk","reset_and_rail")
+            .replace("c206_case_upper_C","u151_case_upper_C").replace("c206_settle_ms","rail_settle_ms")
+            .replace("sd_during_bulk_ramp","sd_before_rail_ready")
+            .replace("root/'checks/plots-HOLD.zip'","root/'checks/stencil-input-HOLD.json'"))
+
+
+def adapter(text):
+    # Only change the actual CLI guard and probes. The sealed E9.14 adapter
+    # still needs its original transformation strings while staging in scratch.
+    start=text.index('PROBES="""')
+    checks=update(text[start:])
+    checks=change(checks,"('U401','','366')",f"('U401','','{N}')")
+    checks=change(checks,"'E9.15','E9.16')","'E9.15','E9.16','E9.17')")
+    checks=change(checks,"==sha(HOME/BOARD)","=="+repr(FIELDS["board_sha"]))
+    checks=change(checks,"str(367-len(owner.split()))",repr(N))
+    checks=change(checks,"PASS U401-only E9.13 control population and 25 refused identity, owner, part and stencil cases",
+                  f"PASS U401-only E9.18 native population {N} factory and 26 refused identity, owner, part and stencil cases")
+    checks=change(checks,"    assert population(x)['factory_qty']==count",'''    assert population(x)['factory_qty']==count
+    for key,val in DATACHANGES:
+        bad(population,dict(x,**{key:val}))
+    print("PASS refused historical 366 and 376 controls and all",len(DATACHANGES),"stale native bindings")''')
+    old=json.loads((HOME.with_name("E917")/"bench/first-article/run-template.json").read_bytes())
+    stale=[("board_sha",old["board_sha"]),("board_sha",product.pin(HOME.with_name("E917")/"cad/GR86_Rev1.kicad_pcb")),
+           ("factory_qty","366"),("factory_qty","376"),("backup_part",old["backup_part"]),
+           ("logger_board","B3-E9.17"),("logger_board",old["logger_board"]),("inspection","E9.17"),
+           ("parts",product.pin(HOME.with_name("E913")/"assembly/BOM.csv")),
+           ("stencil",product.pin(HOME.with_name("E913")/"checks/plots-HOLD.zip")),
+           ("parts","0"*64),("design_sha256","0"*64),("reference_sha","0"*64),
+           ("logger_sha",FIELDS["display_sha"]),("display_sha",FIELDS["logger_sha"])]
+    checks=change(checks,'from routine import configuration, fields',
+                  'from routine import configuration, fields\nDATACHANGES='+repr(stale))
+    return text[:start]+checks
+
+
+def bind_population(p,table):
+    root=p.parents[1]
+    shutil.copyfile(product.BOARD,root/"cad/GR86_Rev1.kicad_pcb")
+    shutil.copyfile(product.BOM,root/"assembly/BOM.csv")
+    shutil.copyfile(product.STENCIL,root/"checks/stencil-input-HOLD.json")
+    (root/"checks/plots-HOLD.zip").unlink()
+    (p.parent/"inspection").mkdir(exist_ok=True)
+    shutil.copyfile(product.BIND,p.parent/"inspection/binding-HOLD.json")
+    shutil.copyfile(HOME/"operator/rails.py",p/"rails.py")
+    parts=json.loads(product.PARTS.read_bytes())
+    rows=[]
+    for ref,item in sorted(parts.items()):
+        op=item.get("Assembly")
+        if not item["dnp"] and op in ("FACTORY_SMT","FACTORY_THT","OWNER"):
+            rows.append(dict(refs=ref,manufacturer=item["Manufacturer"],MPN=item["MPN"],
+                             code=item.get("LCSC",""),net25=25,net50=50,route="HOLD"))
+    product.require(len(rows)==int(N)+1,"synthetic quote population")
+    table(root/"assembly/sourcing.csv",rows)
+    quote=p.parent/"procurement/quote.py"
+    quote.write_text(change(quote.read_text(),"allowed={'C407'}","allowed=set()")
+                     .replace("only C407 may be an exception","factory C407 mandatory"))
+
+
+def inspector(s):
+    s=change(s,"def population(meta):",f"CANDIDATE={FIELDS!r}\n\ndef population(meta):")
+    s=change(s,"    return dict(owner_refs=meta['owner_refs'],factory_qty=str(367-len(refs)),",
+      """    for key,val in CANDIDATE.items():
+        check(meta.get(key)==val,'stale native '+key)
+    return dict(owner_refs=meta['owner_refs'],factory_qty=CANDIDATE['factory_qty'],
+        design_sha256=CANDIDATE['design_sha256'],parts=CANDIDATE['parts'],reference_sha=CANDIDATE['reference_sha'],
+        stencil=CANDIDATE['stencil'],""")
+    s=change(s,"def limits(m):","import rails\n\ndef limits(m):")
+    s=change(s,"('bulk_at_write_mA',.001,5),","")
+    s=section(s,"                    ('bleed_upper_mA',","                    ('sense_run_margin_mV',","")
+    s=section(s,"    check(sum(D(m[key])","    a,b,c=[D(m[k])","""    check(rails.ready([D(m[k]) for k in rails.BOUNDS]),'logic rail limits')
+    check(0<D(m['rail_error_mV'])<=5,'unresolved rail error')
+    check(not {'bleed_upper_mA','leak_upper_mA','charge_upper_mA','branch_error_mA','bulk_at_write_mA',
+               'c206_settle_ms','c206_case_upper_C','sd_during_bulk_ramp'}.intersection(m),'obsolete reservoir bounds')
+""")
+    s=s.replace("C206 still charging at reset release","logic rail not ready at reset release")
+    s=s.replace("bulk capture gap","rail capture gap").replace("late bulk settling","late rail settling")
+    s=section(s,"            b,l,c,u,total=","            prev,last=r,t","""            check(r['sd_io_backfeed']=='0','SD I/O backfeed')
+            if edge.get('sd')==t:
+                check(0<=D(r['sd_pre_enable_upper_V'])<=D('.30'),'SD discharge before enable')
+            values=rails.envelope(r)
+            check(values[1]<=D('3.46'),'source rail overshoot')
+            if 'sense' in edge:
+                if not rails.ready(values):
+                    check(stable is None or t-stable<dwell,'lost rail readiness')
+                    stable=None
+                else:
+                    if stable is None:stable=t
+                    maxima.append(values)
+                if 'reset_n' in edge or 'sd' in edge or 'io_seen' in edge:
+                    check(stable is not None and t-stable>=dwell+2*tick,'missing guarded rail dwell')
+""")
+    s=section(s,"    check(maxima,'missing settled capture')","    amps=[]","    rails.reconcile(m,maxima)\n")
+    s=s.replace("'c206_C','tj_C'","'u151_C','tj_C'").replace("'c206_u','tj_u'","'u151_u','tj_u'")
+    s=section(s,"        bulk,charge=D(","        peaks.append(","        rails.operating(r)\n")
+    s=change(s,"    limits(meta['measured_bounds'])","""    limits(meta['measured_bounds'])
+    with paths['power_cuts'].open() as cuts:
+        rails.discharge(records(cuts),meta['measured_bounds'])""")
+    s=change(s,"check(worst>=2,f'below 2 V","check(worst>=D('2.05'),f'below 2.05 V")
+    s=change(s,'bmax<=D("4.3")-err','bmax<=D("4.25")-err')
+    s=change(s,"        if count==0:", "        rails.reserve(r,mode,a,b,err)\n        if count==0:")
+    return s
+
+
+BOUNDS=dict(source_dc_min_V=3.30,source_peak_max_V=3.433,u202_lower_V=3.209,
+            return_upper_mV=3,ripple_upper_mV=24,rail_error_mV=1)
+SAFE="3.301,3.432,3.210,2,23,1"
+LOW="3.251,3.432,3.110,2,23,1"
+DROP="3.301,3.432,3.115,2,23,1"
+BUS="v5P_lower_V,v5P_upper_V,v5A_lower_V,v5A_upper_V,v5S_lower_V,v5S_upper_V,v5T_lower_V,v5T_upper_V,en_over_vin_upper_V"
+
+
+def fixture(s):
+    s=change(s,"template['artifacts']['record.csv']['file']='record.csv'",
+             "template.update(CANDIDATE)\ntemplate['artifacts']['record.csv']['file']='record.csv'")
+    s=s.replace("367*n+len(quote.services)",str(int(N)+1)+"*n+len(quote.services)")
+    s=s.replace("['U401'],['U152']","['U401'],['C407'],['U152']")
+    s=s.replace("',U401,366,'",f"',U401,{N},'").replace("r['factory_qty']=='366'",f"r['factory_qty']=='{N}'")
+    s=s.replace("('factory_qty','365')","('factory_qty','376')")
+    s=change(s,"def artificial(mode):","""def artificial(mode):
+    for r in old_trace(mode):
+        live=r['start_s']<0 and r['end_s']>-(300 if mode=='retained' else 2)
+        r.update(u405_in_min_V=4.8 if live else 0,u405_out_min_V=3.55 if live else 0,
+                 u405_out_max_V=3.65 if live else 0,c407_max_V=3.4 if live or r['start_s']>=0 else .01)
+        yield r
+
+def old_trace(mode):""")
+    s=s.replace("backup_min_V=2.01)],'retained',.01)==2","backup_min_V=2.06)],'retained',.01)==2.05")
+    s=s.replace("backup_min_V=2.0099999","backup_min_V=2.0599999")
+    s=s.replace("30-minute floor enforced","guarded 2.05 V 30-minute floor enforced")
+    s=section(s,"bulk_at_write_mA=3.75,","       dwell_ms=20,",",".join(k+"="+str(v) for k,v in BOUNDS.items())+",\n")
+    s=change(s,"dict(bulk_at_write_mA=3.44),dict(charge_upper_mA=.501)","dict(source_dc_min_V=3.279999),dict(u202_lower_V=3.11605)")
+    s=s.replace("bleed_mA,leak_mA,residual_mA,error_mA,total_mA",",".join(rails.FIELDS))
+    s=change(s,"U121_lower_V,ignition,gate,io_seen'","U121_lower_V,ignition,gate,io_seen,sd_pre_enable_upper_V,sd_io_backfeed'")
+    s=change(s,"{int(i>=-1)},{int(i>=start+ready)}'","{int(i>=-1)},{int(i>=start+ready)},.11,0'")
+    s=s.replace("3.3,.15,10,.1,13.45",LOW).replace("3.3,.15,.2,.1,3.65",SAFE).replace("3.3,.15,8,.1,11.45",DROP)
+    s=s.replace("'),\u0027missing edge')","'),'missing guarded rail dwell')")
+    s=s.replace("residual charge and SD uncertainty","U202 traffic margin and SD uncertainty")
+    s=s.replace("post-write recharge","post-write loss of rail readiness")
+    s=s.replace("c206_C,c206_u,tj_C,tj_u,bulk_upper_mA","u151_C,u151_u,tj_C,tj_u,u202_lower_V")
+    s=s.replace("clipped,charge_upper_mA,sd_enabled","clipped,return_upper_mV,"+BUS+",sd_enabled")
+    s=s.replace("{4 if j else 80},3.29,3.43","3.20,3.29,3.43")
+    s=s.replace("{.2 if j else 76},{int(j>0)}","3,4.98,5.02,4.97,5.03,4.96,5.04,4.95,5.05,.22,{int(j>0)}")
+    s=change(s,"('116,3,4','116,3,6','write overlap')","('116,3,3.20','116,3,3.110','U202 traffic margin')")
+    s=s.replace("charge_upper_mA='.500001'","u202_lower_V='3.11605'")
+    s=s.replace("'renewed charging'","'lost rail readiness'")
+    s=change(s,"u202_lower_V='3.11605'),'lost rail readiness'","u202_lower_V='3.11605'),'U202 traffic margin'")
+    s=change(s,"            assert (evidence.parent/'f45'/('synthetic-'+key+'.csv')).read_bytes()==path.read_bytes()",'''            # Assert every preserved column against the sealed event timeline.
+            old=evidence.parent/'f45'/('synthetic-'+key+'.csv')
+            if key=='sd_activity':assert old.read_bytes()==path.read_bytes()
+            else:
+                with old.open() as original,path.open() as candidate:
+                    for x,y in zip(csv.DictReader(original),csv.DictReader(candidate),strict=True):
+                        assert x.keys()-y.keys()=={'c206_C','c206_u','bulk_upper_mA','charge_upper_mA'}
+                        assert all(x[k]==y[k] for k in x.keys()&y.keys())
+        elif key=='power_cuts':
+            path.write_text(dry_unit.cuts())''')
+    return s
+
+
+def apply(p,scope):
+    bind_population(p,scope["table"])
+    old=p.parents[1]/"tools/challenge98.py"
+    old.write_text(change(update(old.read_text()),",bulk_upper_mA='4'",""))
+    for f in p.glob("*.py"):
+        s=update(f.read_text())
+        if f.name=="inspect_run.py":
+            s=inspector(s)
+        elif f.name=="test.py":
+            s=fixture(s)
+        elif f.name=="routine.py":
+            s=change(s,'fields="lot board_sha','fields="lot logger_board backup_part design_sha256 reference_sha factory_qty board_sha')
+            s=change(s,"    population(meta)","    population(dict(config,**meta))")
+        elif f.name=="acquisitions.py":
+            s=s.replace("bleed_mA leak_mA residual_mA total_mA"," ".join(rails.FIELDS)+" sd_pre_enable_upper_V sd_io_backfeed")
+        elif f.name=="isolation_test.py":
+            s=s.replace("at 80 mA bulk","isolated during boot")
+            s=section(s,"    for value,reason in [('.5',''),","    rows=peak(sd_mA='.1')\n    rows[27].update(sd_traffic",'''    for value,reason in [('3.116051',''),('3.11605','U202 traffic margin')]:
+        rows=peak(sd_mA='.1')
+        rows[27].update(u202_lower_V=value)
+        trial('Q2 U202 traffic lower bound '+value+' V',reason,dict(power_peaks=rows))
+''')
+        f.write_text(s)
+    template=p/"run-template.json"
+    doc=json.loads(update(template.read_text()))
+    doc.update(FIELDS)
+    for k in ("bulk_at_write_mA","bleed_upper_mA","leak_upper_mA","charge_upper_mA","branch_error_mA"):
+        del doc["measured_bounds"][k]
+    doc["measured_bounds"].update(dict.fromkeys(BOUNDS))
+    template.write_text(json.dumps(doc,indent=2)+"\n")
+    rows=scope["read"](p/"record.csv")
+    for r in rows:
+        for k in ("board_sha","logger_sha","display_sha","owner_refs","factory_qty","design_sha256","parts","reference_sha","stencil"):
+            r[k]=FIELDS[k]
+        r["factory_power"]="PROHIBITED until R122 and R123 are verified and the procedure is approved"
+    import forms
+    forms.alter(rows,N)
+    forms.manuals(p,rows,update,BUS)
+    scope["table"](p/"record.csv",rows)

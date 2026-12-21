@@ -1,0 +1,48 @@
+420 5005 809 1258 79 71
+pad counts Counter({4: 979, 1: 165, 0: 102, 2: 7, 5: 5}) fp missing courtyard 0
+stack Counter({5: 2124, 0: 1769, 3: 796, 2: 316})
+430 4463 750 1310 79 71
+pad counts Counter({4: 1032, 1: 164, 0: 102, 2: 7, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1936, 0: 1533, 3: 735, 2: 259})
+419 4444 749 1271 79 71
+pad counts Counter({4: 998, 1: 159, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1919, 0: 1533, 3: 733, 2: 259})
+E918 sheets 21 records 413 HOLD
+419 footprints 5193 remaining tracks and vias 211 new IDs 20 withdrawn
+419 4444 749 1271 79 71
+pad counts Counter({4: 998, 1: 159, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1919, 0: 1533, 3: 733, 2: 259})
+Native regeneration agrees on project, hierarchy, library, parts and extracted board geometry.
+Found 0 violations
+Saved ERC Report to erc.json
+Found 0 violations
+Saved ERC Report to active.txt
+Found 0 violations
+Found 84 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc10.json
+pins 1159 landings 1177 field mismatches Counter()
+419 4444 749 1271 79 71
+pad counts Counter({4: 998, 1: 159, 0: 103, 2: 6, 5: 5}) fp missing courtyard 0
+stack Counter({5: 1919, 0: 1533, 3: 733, 2: 259})
+Found 0 violations
+Found 84 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc9.json
+413 parts and bare sites, 1159 pins, 39 delta rows, 21 sheets, no ERC exclusions
+Dual PCB report agreement. 84 open connections on 34 nets. Routing HOLD.
+Plotted to 'scratch/readback/films/GR86_Rev1-F_Mask.gts'.
+Plotted to 'scratch/readback/films/GR86_Rev1-B_Mask.gbs'.
+Plotted to 'scratch/readback/films/GR86_Rev1-F_Paste.gtp'.
+Plotted to 'scratch/readback/films/GR86_Rev1-B_Paste.gbp'.
+header {'pairs': 216, 'fixed_pairs': 31, 'distinct_traces': 27, 'pins_with_fixed_obstruction': 14, 'trial_min_mm': 0.075499}
+drills {'via-via': 0.252548, 'via-pad': 0.459703, 'pad-pad': 0.805} {'via': 0.3, 'npth': 0.250499, 'pth': 0.415499}
+paste {'Top': {'openings': 557, 'min_web_mm': 0.2, 'webs_under_200um': 0, 'smt_sites': 144, 'paste_objects': 488, 'paste_regions': 488}, 'Bottom': {'openings': 693, 'min_web_mm': 0.2, 'webs_under_200um': 0, 'smt_sites': 211, 'paste_objects': 601, 'paste_regions': 597}}
+{'confirm tent or cap': 33, 'fill and cap': 46} EP 74.059575
+probe min 1.254999 C407 tool {'1': ['C162', 1.065], '2': ['C168', 0.476002]}
+C407 at 0.5 degrees, conditional lower reserve 0.0675371 mm. Two degrees refused. Header HOLD.
+Exact lines 163 changes {'retired': 9, 'new': 10, 'usage': 21} no ID 2 stock unknown 39
+Historical floors A/B/pool 9286 9286 18401 dated stock below A/pool 11 13
+355 SMT + 10 factory manual + PA1616D. Two builds on HOLD.
+Eight population mutations refused.
+Native evidence reproduced. Unconnected board. HOLD.

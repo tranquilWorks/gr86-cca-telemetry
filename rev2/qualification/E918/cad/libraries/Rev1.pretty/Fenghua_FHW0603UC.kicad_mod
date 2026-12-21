@@ -1,0 +1,28 @@
+(footprint "Fenghua_FHW0603UC"
+(version 20241229)
+(generator pcbnew)
+(layer "F.Cu")
+(descr "Fenghua FHW0603UC 1608 wirewound, 2021-04-12 drawing. 0.64 x 1.02 mm pads, 0.64 mm gap.")
+(tags "inductor RF automotive")
+(property "Reference" "REF**" (at 0 1.43 270) (layer "F.Fab") (hide yes) (uuid "9b05a64e-103e-57a3-a71a-a5514a2ece79") (effects (font (size 0.7 0.7) (thickness 0.1))))
+(property "Value" "Fenghua_FHW0603UC" (at 0 -1.43 270) (layer "F.Fab") (hide yes) (uuid "95d558fc-d02d-51a0-8c12-bb9196307841") (effects (font (size 1 1) (thickness 0.15))))
+
+
+
+
+
+
+(attr smd)
+(pad "1" smd roundrect (at -0.64 0) (size 0.64 1.02) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
+(pad "2" smd roundrect (at 0.64 0) (size 0.64 1.02) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))
+(embedded_fonts no)
+(fp_line (start -0.89 -0.55) (end 0.89 -0.55) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "ca3b7ba1-cb1d-5b0e-8eb9-6bbfcdf83a89"))
+(fp_line (start 0.89 -0.55) (end 0.89 0.55) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "9ba7160a-5d8c-5b81-8739-c9fb4111b2b0"))
+(fp_line (start 0.89 0.55) (end -0.89 0.55) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "625c6ab0-6a96-50d8-8f4e-c8a52861d72c"))
+(fp_line (start -0.89 0.55) (end -0.89 -0.55) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "72cecc93-9fa6-5608-abee-04aa088e021d"))
+(fp_line (start -1.25 -0.8) (end 1.25 -0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "8367ad0d-dc44-5434-8ca3-ae6276e28d55"))
+(fp_line (start 1.25 -0.8) (end 1.25 0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "3a2d1735-beea-5d54-b40f-398ffd85a72f"))
+(fp_line (start 1.25 0.8) (end -1.25 0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "b095e70e-dbb0-5d38-96b7-15ad97367d67"))
+(fp_line (start -1.25 0.8) (end -1.25 -0.8) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "3eb2aa7e-df48-527b-a9a2-16b17978507f"))
+
+)

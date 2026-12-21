@@ -1,0 +1,192 @@
+(footprint "E912_VISHAY_WSL2512_18"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "VISHAY_WSL2512_18 reflow gap 4.06 mm, lands 1.65 x 3.68 mm. Pin 1 at local -X.")
+	(tags "E9.13 VISHAY_WSL2512_18")
+	(property "Reference" "R**"
+		(at 0 -2.62 0)
+		(layer "F.SilkS")
+		(uuid "857df408-50ce-5966-b765-cb2be685c7c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "E912_VISHAY_WSL2512_18"
+		(at 0 2.62 0)
+		(layer "F.Fab")
+		(uuid "04360c8d-67d6-575a-9a98-e653c236fa80")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2472d697-2895-5ecf-b436-ccb5946fa9ca")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85363185-29a8-5030-90c5-e60d0f6d33f7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.65 -1.71)
+		(end 1.65 -1.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cf9dd90a-d14d-5c72-a952-4c541b074abb")
+	)
+	(fp_line
+		(start -1.65 1.71)
+		(end 1.65 1.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d17a22fa-4f51-591b-8e58-a1fce3c33689")
+	)
+	(fp_line
+		(start -3.95 -2.1)
+		(end 3.95 -2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "09e0f963-0b01-53ce-b174-0e84572fbea4")
+	)
+	(fp_line
+		(start -3.95 2.1)
+		(end -3.95 -2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "df368c3f-e884-571e-83ff-3605fa8a8d81")
+	)
+	(fp_line
+		(start 3.95 -2.1)
+		(end 3.95 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d652471f-68be-5071-adc4-2e03e15aa498")
+	)
+	(fp_line
+		(start 3.95 2.1)
+		(end -3.95 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "78574333-2658-5c77-95e8-03eb3c82a16a")
+	)
+	(fp_line
+		(start -3.15 -1.6)
+		(end 3.15 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e2a6d3de-98d0-5cab-8577-eb4afcdda03f")
+	)
+	(fp_line
+		(start -3.15 1.6)
+		(end -3.15 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5e47b4ff-885a-5b74-b801-f417dff70a7e")
+	)
+	(fp_line
+		(start 3.15 -1.6)
+		(end 3.15 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "40e50eea-9e2c-5295-8ddf-20d600731abf")
+	)
+	(fp_line
+		(start 3.15 1.6)
+		(end -3.15 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e9d0c487-8231-5f6c-9463-399068436efc")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f0d57fee-ca20-5d2b-be3b-88c2fe5b3c02")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.855 0)
+		(size 1.65 3.68)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.3333333333)
+		(uuid "47168649-d633-51f8-88c2-dd0dac43a286")
+	)
+	(pad "2" smd roundrect
+		(at 2.855 0)
+		(size 1.65 3.68)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.3333333333)
+		(uuid "fc55aa01-3708-5787-94c3-3aac04c48d71")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_VISHAY_WSL2512_18.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

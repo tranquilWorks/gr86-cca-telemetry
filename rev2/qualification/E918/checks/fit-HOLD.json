@@ -1,0 +1,99 @@
+{
+  "E917_slot_challenges": [
+    {
+      "aspect_2_to_1_spare": 0.05,
+      "fit_radial": 0.0113318,
+      "flat_spare": 0.1497658,
+      "guaranteed_ring_spare": -0.0497107,
+      "nominal_removed_mm2": 1.4599502
+    },
+    {
+      "aspect_2_to_1_spare": -0.14,
+      "fit_radial": -0.0036682,
+      "flat_spare": 0.0947658,
+      "guaranteed_ring_spare": -0.0897107,
+      "nominal_removed_mm2": 1.4599502
+    },
+    {
+      "aspect_2_to_1_spare": -0.14,
+      "fit_radial": -0.0286682,
+      "flat_spare": 0.0697658,
+      "guaranteed_ring_spare": -0.125066,
+      "nominal_removed_mm2": 1.4599502
+    }
+  ],
+  "E918_finished_diameter": [
+    1.42,
+    1.63
+  ],
+  "E918_round_holes": [
+    {
+      "common_translation_per_axis": 0,
+      "continuous_lower_spare": 0.0675371,
+      "endpoint_spare": 0.0679659,
+      "fixture_error_per_axis": 0.025,
+      "limiting_pitch": 12.3,
+      "pair_error_per_pin_per_axis": 0.075,
+      "yaw_deg": 0.5
+    },
+    {
+      "common_translation_per_axis": 0,
+      "continuous_lower_spare": 0.0423933,
+      "endpoint_spare": 0.0440051,
+      "fixture_error_per_axis": 0.025,
+      "limiting_pitch": 12.3,
+      "pair_error_per_pin_per_axis": 0.075,
+      "yaw_deg": 1
+    },
+    {
+      "common_translation_per_axis": 0,
+      "continuous_lower_spare": -0.0234234,
+      "endpoint_spare": -0.0178512,
+      "fixture_error_per_axis": 0.025,
+      "limiting_pitch": 12.3,
+      "pair_error_per_pin_per_axis": 0.075,
+      "yaw_deg": 2
+    }
+  ],
+  "alternative_slot": {
+    "aspect_2_to_1_spare": 0.06,
+    "fit_radial": 0.0713318,
+    "flat_spare": 0.2697658,
+    "guaranteed_ring_spare": 0.074934,
+    "nominal_removed_mm2": 2.3884015
+  },
+  "body_half_size_rotated": [
+    8.68894,
+    4.5753132
+  ],
+  "common_only": {
+    "common_translation_per_axis": 0.075,
+    "continuous_lower_spare": 0.1637439,
+    "endpoint_spare": 0.1641942,
+    "fixture_error_per_axis": 0.025,
+    "limiting_pitch": 12.3,
+    "pair_error_per_pin_per_axis": 0,
+    "yaw_deg": 0.5
+  },
+  "diametral_slack": [
+    0.9,
+    1.15
+  ],
+  "edge_spare": 0.5546868,
+  "generic_header_ring_spare": -0.210066,
+  "header_diametral_spare": 0.01,
+  "header_ring_spare": [
+    0.001,
+    -0.001,
+    -0.014
+  ],
+  "limiting_rear_spare": 0.0696868,
+  "max_bore_aspect_at_1p76": 1.2394366,
+  "min_bore_copper": 0.583934,
+  "min_land_copper": 0.1555,
+  "min_ring_above_254um": 0.074934,
+  "nominal_header_ring_spare": 0.011,
+  "nominal_removed_mm2": 1.7671459,
+  "top_tool_max_radius": 1.468934,
+  "units": "mm, degrees, mm^2. Conditions and unverified inputs in design/README.md. HOLD."
+}

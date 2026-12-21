@@ -1,0 +1,8 @@
+case,stimulus,attempts,dwell_spare_ms,deadline_spare_ms,accepted
+cold,180/rails 201/SD-on 226/traffic 861/sync,1,1,4139,True
+hot-retry,180/rails 201/SD-on 226/fault 750/rails 771/retry 880/sync,2,1,4120,True
+prebias,180/rails 200/reset 201/SD-on 400/sync,1,no-qualification,4600,False
+early,180/rails 199.99/SD-on 600/sync,1,-0.01,4400,False
+contact,180/rails 201/SD-on 230/contact 250/traffic 630/sync,1,no-qualification,4370,False
+PG,180/rails 201/SD-on 230/PG-low 250/rails 269.99/retry 630/sync,2,-0.01,4370,False
+late,180/rails 201/SD-on 230/fault 4000/rails 4030/retry 5000.01/sync,2,1,-0.01,False

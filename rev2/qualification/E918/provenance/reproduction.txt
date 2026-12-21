@@ -1,0 +1,22 @@
+upperLowC16
+maxLDO
+as issued: T minimum 4.90242133 V, P maximum 5.09668010 V, spare +1.921 / +2.820 mV
+upperLowC16
+maxLDO
+100 K + 500 ppm on main legs: T minimum 4.90007639 V, P maximum 5.09910020 V, spare -0.424 / +0.400 mV
+upperLowC16
+maxLDO
+125 K + 1000 ppm: T minimum 4.89516253 V, P maximum 5.10422505 V, spare -5.337 / -4.725 mV
+Maximum change in three extrema over 24 metered cases, mV 0.62034
+Base A 0.47 min_rail_V fitted and disconnected [3.1816126, 3.1820763]
+Base A 0.02 max_source_V fitted and disconnected [3.4758887, 3.4759418]
+3.35 V, R158 = 4.7 ohm, R168 = 1 kohm, zero leakage, DC drop mV 15.6713
+Without auxiliary branch, 20 kHz, 25 uF local, peak 3.475942 V
+Without auxiliary branch, 20 kHz, 40 uF local, peak 3.451657 V
+Without auxiliary branch, 10 kHz, 25 uF local, peak 3.568384 V
+Without auxiliary branch, 10 kHz, 40 uF local, peak 3.511611 V
+C407 slot undersize and position mm 0.05 0.05 lateral spare, um 11.332
+C407 slot undersize and position mm 0.08 0.05 lateral spare, um -3.668
+C407 slot undersize and position mm 0.08 0.075 lateral spare, um -28.668
+after_i04 reused True Pack 6f19450ca43189cfa431682b0f9b957c8c3d40cd26867bd43616502e425a7939 provision. Full inspection and chronology still required.
+Review evidence only. HOLD.

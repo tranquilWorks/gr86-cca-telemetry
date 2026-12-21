@@ -1,0 +1,410 @@
+{
+  "display_epoch_us": null,
+  "bus_edge_error_us": null,
+  "installed_boot": "",
+  "calibration_sha256": "",
+  "parent_run": null,
+  "parent_sha256": null,
+  "owner_refs": "U401",
+  "cycle_ids": [],
+  "concurrent_load": false,
+  "serial": "",
+  "board_sha": "3b471e125da322533aa67cd65d43598c4593fc36c95a2a2042048dbfd5eca7b1",
+  "lot": "",
+  "run_id": "",
+  "reviewer_id": "",
+  "qualification_lead": "",
+  "time_error_us": null,
+  "window_us": [
+    null,
+    null
+  ],
+  "channels": {
+    "analyzer": "",
+    "power_peaks": "",
+    "branch_currents": "",
+    "loom": "",
+    "display_wire": "",
+    "presentation": "",
+    "first": "",
+    "retained": "",
+    "reset_and_rail": "",
+    "receiver": "",
+    "bus_turns": "",
+    "ble_events": ""
+  },
+  "kind": "physical",
+  "display_sku": "28141",
+  "logger_board": "B3-E9.18",
+  "backup_part": "PHV-5R4V474-R",
+  "unit": "",
+  "harness": "",
+  "operator": "",
+  "calibration_crc": "",
+  "media": "",
+  "environment": "",
+  "decoder": "E9.9",
+  "inspection": "E9.18",
+  "utc_date": "",
+  "instrument_record": "",
+  "uncertainty_V": null,
+  "logger_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+  "display_sha": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+  "measured_bounds": {
+    "u151_case_upper_C": null,
+    "installed_error_psi": null,
+    "installed_limit_psi": null,
+    "max_visible_gap_ms": null,
+    "manual_restarts": null,
+    "unmarked_reboots": null,
+    "loaded_j401": null,
+    "sd_before_rail_ready": null,
+    "reset_delay_min_ms": null,
+    "reset_delay_max_ms": null,
+    "rail_settle_ms": null,
+    "dwell_ms": null,
+    "time_uncertainty_ms": null,
+    "sense_release_margin_mV": null,
+    "sense_run_margin_mV": null,
+    "sd_peak_mA": null,
+    "esp_ble_peak_mA": null,
+    "F1_combined_peak_A": null,
+    "display_recovery_s": null,
+    "can_s": null,
+    "oil_s": null,
+    "sd_s": null,
+    "ble_s": null,
+    "cold_fix_s": null,
+    "hot_fix_s": null,
+    "can1_tx": null,
+    "can1_ack": null,
+    "can1_active_errors": null,
+    "steady_resets": null,
+    "crank_resets": null,
+    "hidden_loss": null,
+    "stale_healthy": null,
+    "junction_upper_C": null,
+    "oil_board_min_V": null,
+    "oil_board_max_V": null,
+    "remote_min_V": null,
+    "remote_max_V": null,
+    "harness_drop_mV": null,
+    "sensor_load_mA": null,
+    "combined_drain_upper_uA": null,
+    "rs485_min_guard_us": null,
+    "rs485_wire_Hz": null,
+    "visible_Hz": null,
+    "presentation_latency_ms": null,
+    "u121_total_peak_A": null,
+    "main_fuse_A": null,
+    "screen_peak_A": null,
+    "u151_efficiency": null,
+    "u1401_efficiency": null,
+    "enclosure_ambient_C": null,
+    "thermal_resistance_C_per_W": null,
+    "usb_min_ohm": null,
+    "usb_max_ohm": null,
+    "ratio_error": null,
+    "source_dc_min_V": null,
+    "source_peak_max_V": null,
+    "u202_lower_V": null,
+    "return_upper_mV": null,
+    "ripple_upper_mV": null,
+    "rail_error_mV": null
+  },
+  "artifacts": {
+    "display_runs": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_binary": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "trace_oil": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_analyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_bus_turns": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_display_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_presentation": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "issued_camera": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_recovery": {
+      "file": "",
+      "sha256": ""
+    },
+    "issued_outages": {
+      "file": "",
+      "sha256": ""
+    },
+    "startup_uart": {
+      "file": "",
+      "sha256": ""
+    },
+    "probe_zero": {
+      "file": "",
+      "sha256": ""
+    },
+    "analyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "lot_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "receiving": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "continuity": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "rails": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "qualification": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "interface_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "can_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "interruption_review": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "phase": {
+      "file": "",
+      "sha256": ""
+    },
+    "ble_events": {
+      "file": "",
+      "sha256": ""
+    },
+    "bus_turns": {
+      "file": "",
+      "sha256": ""
+    },
+    "configuration": {
+      "file": "",
+      "sha256": ""
+    },
+    "sd_activity": {
+      "file": "",
+      "sha256": ""
+    },
+    "attempts": {
+      "file": "",
+      "sha256": ""
+    },
+    "calibration_pre": {
+      "file": "",
+      "sha256": ""
+    },
+    "power_peaks": {
+      "file": "",
+      "sha256": ""
+    },
+    "calibration_readback": {
+      "file": "",
+      "sha256": ""
+    },
+    "record.csv": {
+      "file": "record.csv",
+      "sha256": ""
+    },
+    "instruments": {
+      "file": "",
+      "sha256": ""
+    },
+    "station": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "power_cycle": {
+      "file": "",
+      "sha256": ""
+    },
+    "first": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "retained": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "cold_recovery": {
+      "file": "",
+      "sha256": ""
+    },
+    "repeated_crank": {
+      "file": "",
+      "sha256": ""
+    },
+    "leakage": {
+      "file": "",
+      "sha256": ""
+    },
+    "canalyzer": {
+      "file": "",
+      "sha256": ""
+    },
+    "scope_power": {
+      "file": "",
+      "sha256": ""
+    },
+    "scope_spi": {
+      "file": "",
+      "sha256": ""
+    },
+    "tdr_both_usb": {
+      "file": "",
+      "sha256": ""
+    },
+    "power_cuts": {
+      "file": "",
+      "sha256": ""
+    },
+    "thermal": {
+      "file": "",
+      "sha256": ""
+    },
+    "phone": {
+      "file": "",
+      "sha256": ""
+    },
+    "lcd": {
+      "file": "",
+      "sha256": ""
+    },
+    "display_wire": {
+      "file": "",
+      "sha256": ""
+    },
+    "receiver": {
+      "file": "",
+      "sha256": ""
+    },
+    "presentation": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "branch_currents": {
+      "file": "",
+      "sha256": ""
+    },
+    "reset_and_rail": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "restart_timeline": {
+      "file": "",
+      "sha256": ""
+    },
+    "antenna_current": {
+      "file": "",
+      "sha256": ""
+    },
+    "loom": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "pressure_plan": {
+      "file": "",
+      "sha256": ""
+    },
+    "pressure": {
+      "file": "",
+      "sha256": ""
+    },
+    "imu": {
+      "file": "",
+      "sha256": ""
+    },
+    "pps": {
+      "file": "",
+      "sha256": ""
+    },
+    "reference": {
+      "file": "",
+      "sha256": ""
+    },
+    "camera": {
+      "file": "",
+      "sha256": ""
+    },
+    "assembly": {
+      "file": "",
+      "sha256": ""
+    },
+    "reviewer": {
+      "file": "",
+      "sha256": "",
+      "acquisition_id": ""
+    },
+    "blank_currents": {
+      "file": "",
+      "sha256": ""
+    },
+    "provision": {
+      "file": "",
+      "sha256": ""
+    },
+    "postflash": {
+      "file": "",
+      "sha256": ""
+    },
+    "gap_proof": {
+      "file": "",
+      "sha256": ""
+    }
+  },
+  "parts": "b29702d5850e6933797e72476c8bac72b22092028849d457c423ee39187cfc17",
+  "stencil": "9f9f40ad5a5f1e211927efe1465930295ea9dd6183f9c055919f8e2a64b923fd",
+  "reference_sha": "fea57498f2f7ed38f4154cfc03a58513ef9286755c34fe87d63488688b6079f1",
+  "design_sha256": "37bee6fbbf940bfe212a292b213093b4423369fc151c39d502ec23f9efa1f6d8",
+  "factory_qty": "365"
+}

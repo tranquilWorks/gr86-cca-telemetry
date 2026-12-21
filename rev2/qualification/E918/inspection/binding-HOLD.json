@@ -1,0 +1,39 @@
+{
+  "backup_part": "PHV-5R4V474-R",
+  "board_sha": "3b471e125da322533aa67cd65d43598c4593fc36c95a2a2042048dbfd5eca7b1",
+  "counts": {
+    "BARE_PCB": 42,
+    "DNP": 5,
+    "FACTORY_SMT": 355,
+    "FACTORY_THT": 10,
+    "OWNER": 1
+  },
+  "factory_qty": 365,
+  "images": {
+    "display": {
+      "app_sha": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
+      "blank_zip_sha": "157055ebe7c5bf9ca44e1cb7e6edd720a036aa2e7d995975f716dfacbfc5d5e6",
+      "bootloader_sha": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
+      "mib": 16,
+      "profile": "28141/ESP32-S3/OPI",
+      "readback_sha": "dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8"
+    },
+    "logger": {
+      "app_sha": "ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255",
+      "blank_zip_sha": "763aa71dd1304ead5414a953c304dfce3ec9d06b36cfee99ea2686befe421207",
+      "bootloader_sha": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+      "mib": 8,
+      "profile": "ESP32-S3-N8R2/profile7/H2",
+      "readback_sha": "137c2fd14bf91038bf51d2936f3967f3f4f4984085ef80e215bcf7e33fcf71aa"
+    }
+  },
+  "inspection": "E9.18",
+  "logger_board": "B3-E9.18",
+  "netlist_sha": "1a68f6381827620f2682865e7ef13b02c9f63dc85cbb0f0b1cb9e04a66ee290c",
+  "owner_refs": "U401",
+  "parts": "b29702d5850e6933797e72476c8bac72b22092028849d457c423ee39187cfc17",
+  "reference_sha": "fea57498f2f7ed38f4154cfc03a58513ef9286755c34fe87d63488688b6079f1",
+  "source_parts_sha": "1d68d8073ec822d196caf7ce0cd70e96614cbd6e33439c015cc9771850ca1cba",
+  "status": "HOLD",
+  "stencil": "9f9f40ad5a5f1e211927efe1465930295ea9dd6183f9c055919f8e2a64b923fd"
+}

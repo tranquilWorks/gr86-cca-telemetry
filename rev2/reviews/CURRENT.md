@@ -1,8 +1,10 @@
-# GR86 Rev 2 · E9.18 engineering assignment · HOLD
+# GR86 Rev 2 • E9.18 editable power candidate • HOLD
 
-**[Start here for E9.18](B3-E9/54cac7d/PERSISTENT.md)** on `design/asc-r2d-e918-power-closure`. [Independent E9.17 review](B3-E9/54cac7d/INDEPENDENT.md) · [Reproduce the findings](B3-E9/54cac7d/GR86_E917_Checks_54cac7d.py) · [Last implemented design](B3-E9/e6a6e9c/RESULTS.md)
+**Do not order or manufacture either lot.** [Decision and next actions](B3-E9/54cac7d/RESULTS.md) · [Native KiCad](../qualification/E918/README.md) · [Schematic PDF](../qualification/E918/checks/E918-HOLD.pdf) · [Power tests](../qualification/E918/buck/README.md) · [Logic and GNSS](../qualification/E918/auxiliary/README.md) · [Geometry](../qualification/E918/design/README.md) · [Factory plan](../qualification/E918/factory/README.md) · [Inspection](../qualification/E918/inspection/README.md) · [Verification](../qualification/E918/VERIFICATION.md)
 
-The next pass compares a simpler 3.3 V rail against the C206 branch, checks the 5 V divider and input collapse, and resolves the C407 footprint and inspection findings. The following E9.17 records describe the last hardware candidate. This assignment contains no new hardware or manufacturing approval. Both lots remain on HOLD.
+The branch design/asc-r2d-e918-power-closure removes the C206 branch, revises 5 V, 3.3 V, SD and GNSS circuitry and corrects receipt reuse. The 14 V simulated write qualifies. Low-capacitance steps and high-ESR stress still fail. Resolve these limits and supplier tolerances before completing the 84 open connections on 34 nets. The owner fits PA1616D only.
+
+[Assignment](B3-E9/54cac7d/PERSISTENT.md) · [Independent findings](B3-E9/54cac7d/INDEPENDENT.md) · [Historical reproducer](B3-E9/54cac7d/GR86_E917_Checks_54cac7d.py) · [Progress](B3-E9/54cac7d/PROGRESS.md)
 
 ## GR86 Rev 2 • E9.17 editable redesign • HOLD
 

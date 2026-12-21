@@ -1,0 +1,24 @@
+Native auxiliary model 46 nets, 65 MPNs and three mutation controls
+DC tracking miss mV 13.67134468000398 max change over 24 metered scenarios mV 0.6203400067348319
+Gate shared pF / logic pF / Z 1300 1000 False max us -1.809 8.441 14.753 47.657 min EN window us 21.559
+Gate shared pF / logic pF / Z 1300 1000 True max us -2.153 9.66 19.33 34.997 min EN window us 20.34
+Gate shared pF / logic pF / Z 1300 2800 False max us -3.677 21.219 36.839 73.894 min EN window us 8.781
+Gate shared pF / logic pF / Z 1300 2800 True max us -4.549 24.322 47.262 70.431 min EN window us 5.678
+Gate shared pF / logic pF / Z 2600 1000 False max us -2.157 8.441 14.383 71.282 min EN window us 21.559
+Gate shared pF / logic pF / Z 2600 1000 True max us -2.157 9.66 18.609 44.896 min EN window us 20.34
+Gate shared pF / logic pF / Z 2600 2800 False max us -4.289 21.219 36.347 96.211 min EN window us 8.781
+Gate shared pF / logic pF / Z 2600 2800 True max us -5.149 24.322 46.607 79.039 min EN window us 5.678
+C162 retained minima mV 60.056534954407766 134.91579452887638
+E918 bias fractions needed at cold/hot and 10% aging 0.8790783742324546 0.9161416933673755
+1 ms high-bank startup margin mA incl 10mA uncertainty {'E917': 163.81086362637365, 'E918': 59.242755270022094, 'four-local': -32.28736231239549, 'three-remote': -32.28736231239549}
+R165 conditional freewheel spare us 463.3246269385416 max energy mJ 1.46866590620856
+R165 nominal and pullup cases logic margin mV 110.02799999999999 SD 140 margin mV 232.10563000000002
+NGspice storage signed deviation uV -0.002680120911342104 3.6233785444899187
+Backup 1600 corners, worst 52.552 mV. Extra leakage 8.383 uA. Need 218.407 s enabled.
+120 100-rest conditions incl misses. Max charge 22.105 mA, resistor 83.558 mW
+Sampled loop indicators 144 cases, unconfirmed or outside estimates 38
+Whole-current drop + ripple proxy, mV 61.440497030602174
+Refinement max deviation uV 0.038100000043783666
+Selected subset 240 minimum guarded low and high mV 0.9515398999998581 1.0044165000001648
+Switched conditional data 702 cases, misses preserved 141
+PASS numerical reproduction and adverse controls. Unresolved electrical limits. HOLD both lots.
