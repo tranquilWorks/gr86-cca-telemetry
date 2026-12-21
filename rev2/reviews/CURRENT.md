@@ -1,8 +1,8 @@
 # GR86 Rev 2 • E9.20 power recovery • Engineering HOLD
 
-**Do not order either lot.** [First checkpoint](B3-E9/7459032/RESULTS.md) · [Log](B3-E9/7459032/PROGRESS.md) · [E9.20 candidate](../qualification/E920/README.md) · [22 sheets](../qualification/E920/checks/E920-HOLD.pdf) · [Assignment](B3-E9/7459032/PERSISTENT.md)
+**Do not order either lot.** [Finding-by-finding decisions](B3-E9/7459032/RESULTS.md) · [Work log](B3-E9/7459032/PROGRESS.md) · [Candidate](../qualification/E920/README.md) · [Circuit](../qualification/E920/checks/E920-HOLD.pdf) · [Placements](../qualification/E920/checks/placement-HOLD.pdf) · [Reproduction](../qualification/E920/VERIFICATION.md)
 
-The recorder regressions and bounded R126 tests pass offline. The first layout has 89 opens on 45 nets. Power, SD isolation, final inspection, routing and sourcing remain in progress. No first-article or production authorization.
+The routed issue 190 has zero ERC, DRC, parity or unconnected items. This checkpoint preserves the adverse clock, sensor restart, source and thermal results while the next engineering trials continue. The factory places 409 components. U401 is the only owner installation. Both physical qualification and supplier agreement remain pending.
 
 ## GR86 Rev 2 • E9.19 power and recorder integration • HOLD
 

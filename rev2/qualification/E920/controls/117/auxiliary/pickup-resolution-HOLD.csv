@@ -1,0 +1,9 @@
+domain,metric,id,remote,coarse,refined,delta,passed
+step,low_mV,corners3396,mesh,1.085438,1.0854308,-7.20000015e-06,True
+step,high_mV,cold1790,mesh,0.4934967,0.4934949,-1.7999997e-06,True
+step,U202_hold_mV,corners3445,historic,26.5629847,26.5629846,-1.00000008e-07,True
+step,lower_guard_mV,corners3428,mesh,1.8573079,1.857283,-2.48999998e-05,True
+step,upper_guard_mV,cold1790,mesh,0.9380694,0.9380677,-1.70000014e-06,True
+ac,phase_margin_deg,AC1781,historic,73.9885899,73.9905313,0.00194140316,True
+ac,gain_margin_dB,AC1779,historic,7.2596806,7.26012611,0.000445507821,True
+ac,sample_reserve,AC1297,historic,0.203195065,0.203195065,0,True

@@ -35,7 +35,11 @@ def calculate(folder=HERE):
             for side in ('low','high'):
                 key=node+'_'+side+'_mV'
                 row[key]=min(float(p[key]) for p in regulated)
-        row.update(rail_mV=min(float(p['rail_spare_mV']) for p in regulated),
+        row.update(raw128_spare_mA=930-float(r['peak128_A'])*1000,
+                   inclusive128_spare_mA=930-float(r['all128_A'])*1000,
+                   cycle128_spare_mA=930-float(r['cycle_probe_A'])*1000,
+                   write128_spare_mA=930-float(r['write_probe_A'])*1000,
+                   rail_mV=min(float(p['rail_spare_mV']) for p in regulated),
                    core_mV=float(r['core_spare_mV']),
                    IL_spare_mA=1250-1e3*float(r['peak_A']),
                    HS_spare_mA=3200-1e3*float(r['peak_A']),
@@ -53,7 +57,8 @@ def calculate(folder=HERE):
         # The final column reports a conditional switched-study result only.
         # Preserve every failed stress, including startup failures that can
         # precede an otherwise eligible write.
-        fails=[k for k in ('rail_mV','core_mV','IL_spare_mA','HS_spare_mA','mean_spare_mA',
+        fails=[k for k in ('raw128_spare_mA','inclusive128_spare_mA',
+                           'cycle128_spare_mA','write128_spare_mA','rail_mV','core_mV','IL_spare_mA','HS_spare_mA','mean_spare_mA',
                            'peak_spare_mA','avg25_spare_mA','X_spare_mV','U405_spare_mV',
                            'period_spare_ns','off_spare_ns') if row[k]<0]
         if row['write']!='eligible' or row['strict_misses'] or float(r['write_valid_us'])<999.999:

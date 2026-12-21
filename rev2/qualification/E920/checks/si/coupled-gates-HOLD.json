@@ -1,0 +1,18 @@
+{
+  "cases": 1440,
+  "either_end_3p60_remaining_V": 0.0146145477674761,
+  "far_excursion_V": 0.001506049548560382,
+  "fine": 13,
+  "fine_change_V": 1.976209793992824e-05,
+  "matched_reference_error_V": 3.4603075960149e-12,
+  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+  "overlap_mm": {
+    "INT": 20.1111248201516,
+    "MOSI": 3.0157835517029348
+  },
+  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "receiver_3p60_remaining_V": 0.01639984055804869,
+  "receiver_abs_0p30_remaining_V": 0.17639984055804867,
+  "victim_excursion_V": 0.1235803973440114,
+  "victim_other_end_V": 0.12536569013458398
+}

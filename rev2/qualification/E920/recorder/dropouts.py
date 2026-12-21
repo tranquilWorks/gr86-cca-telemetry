@@ -23,6 +23,11 @@ def edit(key,value):
     assert adapter.count(key)==1,key
     adapter=adapter.replace(key,value)
 
+edit("sdmmc_dev_t SDMMC={};","""sdmmc_dev_t SDMMC={};
+extern unsigned clockRequest;
+extern bool injected;
+void edge();
+void checkAccess(const char*);""")
 edit('int sdmmc_host_do_transaction(int,sdmmc_command_t*){return ESP_OK;}',r'''
 unsigned now(){return uint32_t(clockMs-started);}
 unsigned drop, rise, fell=0, hotSince=0, offAt=0, sessions=0;
@@ -58,11 +63,11 @@ void checkAccess(const char* kind){
  assert(!fell || now()>=rise+20);
  eventLog(kind);
 }
-unsigned probed=0;
+unsigned probed=0,clockRequest=0;
 int sdmmc_host_do_transaction(int slot,sdmmc_command_t* cmd){
  assert(slot==1);
  if(cmd){
-   assert(probed!=mountAttempts && cmd->opcode==0 && !cmd->arg);
+   assert(clockRequest==320 && probed!=mountAttempts && cmd->opcode==0 && !cmd->arg);
    assert(cmd->flags==SCF_CMD_BC && cmd->timeout_ms==100);
    probed=mountAttempts;
    checkAccess("init80");
@@ -72,15 +77,61 @@ int sdmmc_host_do_transaction(int slot,sdmmc_command_t* cmd){
  }else{
    assert(probed==mountAttempts);
    assert(scenario.rfind("probe-",0)!=0);
-   checkAccess("command");
+   checkAccess(media::activeKHz==320?"command":media::activeKHz==10000?"data10":"data20");
+   if(media::activeKHz!=320 && scenario=="clock-in-flight")SDMMC.clock.div_factor_n=1;
    if(scenario=="in-command" && !injected){injected=true;edge();}
  }
  return ESP_OK;
 }
 ''')
-edit("assert(slot==1 && socketPower && khz==320);return ESP_OK;",
-     'assert(slot==1 && socketPower && khz==320);return scenario=="probe-clock"?1:ESP_OK;')
-edit("*khz=320;return ESP_OK;", '*khz=scenario=="probe-rate"?400:320;return ESP_OK;')
+edit("return ESP_OK; // post-divider fault site",r'''
+ clockRequest=khz;
+ if(khz==400){
+   checkAccess("slot320");
+   if(scenario=="probe-slot-fast")SDMMC.clkdiv.div1=20;
+   if(scenario=="probe-slot-phase")SDMMC.clock.phase_dout=0;
+   if(scenario=="probe-slot-xtal")SDMMC.clock.clk_sel=0;
+   if(scenario=="probe-slot-source")SDMMC.clksrc.card1=0;
+   if(scenario=="in-setup" && !injected){injected=true;edge();}
+ }else if(khz==320){
+   checkAccess("program320");
+   if(scenario=="probe-clock")return 1;
+   if(scenario=="probe-xtal")SDMMC.clock.clk_sel=0;
+   if(scenario=="probe-dout")SDMMC.clock.phase_dout=0;
+   if(scenario=="probe-din")SDMMC.clock.phase_din=1;
+   if(scenario=="probe-core")SDMMC.clock.phase_core=1;
+   if(scenario=="probe-slot")SDMMC.clksrc.card1=0;
+   if(scenario=="probe-duty")SDMMC.clock.div_factor_h=2;
+   if(scenario=="probe-count")SDMMC.clock.div_factor_n=4;
+   if(scenario=="probe-old"){
+     SDMMC.clock.div_factor_n=SDMMC.clock.div_factor_l=1;
+     SDMMC.clock.div_factor_h=0;SDMMC.clkdiv.div1=125;
+   }
+ }else{
+   if(scenario=="clock-set")return 1;
+   if(scenario=="clock-old"){
+     SDMMC.clock.div_factor_n=SDMMC.clock.div_factor_l=1;
+     SDMMC.clock.div_factor_h=0;SDMMC.clkdiv.div1=khz==10000?4:2;
+   }
+   if(scenario=="clock-divider")SDMMC.clkdiv.div1=1;
+ }
+ return ESP_OK;
+''')
+edit("return ESP_OK; // readback fault site",r'''
+ if(clockRequest==400 && scenario=="probe-slot-rate")*khz=400;
+ if(clockRequest==400 && scenario=="probe-slot-driver")return 1;
+ if(clockRequest==320 && scenario=="probe-rate")*khz=400;
+ if(clockRequest==320 && scenario=="probe-driver")return 1;
+ if(scenario=="clock-rate" && *khz>320)*khz=320;
+ return ESP_OK;
+''')
+edit(" if(bound.set_card_clk(1,h->max_freq_khz)!=ESP_OK)return 3;",r'''
+ if(bound.set_card_clk(1,scenario=="clock-wrong"?400:h->max_freq_khz)!=ESP_OK){
+   assert(bound.do_transaction(1,nullptr)==ESP_ERR_INVALID_STATE);
+   return 3;
+ }
+ if(scenario=="clock-drift")SDMMC.clock.phase_dout=0;
+''')
 edit("if(bound.do_transaction(1,nullptr)!=ESP_OK)return 2;", """if(bound.do_transaction(1,nullptr)!=ESP_OK){
    // An SDIO reset failure may be ignored by the library. Its next
    // command must still be blocked for this entire mount attempt.
@@ -146,7 +197,7 @@ int main(int argc,char** argv){
  assert(pgLoss && cdLoss && callback);
  try {callback(nullptr);return 2;} catch(const Finished&){}
  assert(clockMs<started);
- if(scenario=="retry-failed" || scenario.rfind("probe-",0)==0){
+ if(scenario=="retry-failed" || scenario.rfind("probe-",0)==0 || scenario.rfind("clock-",0)==0){
    assert(mountAttempts==2 && !socketPower && writeErrors==1 && !session && !healthyUs);
    eventLog("exhausted");return 0;
  }
@@ -157,7 +208,7 @@ int main(int argc,char** argv){
    assert(sessions==2 && !attempts[0].sync && attempts[1].sync==healthyUs);
    assert(abandoned.load()>=2);
  }
- if(scenario=="in-command" || scenario=="in-probe")assert(!attempts[0].mounted && attempts[1].sync==healthyUs);
+ if(scenario=="in-command" || scenario=="in-probe" || scenario=="in-setup")assert(!attempts[0].mounted && attempts[1].sync==healthyUs);
  if(scenario=="chatter")assert(fell==3);
  if(drop || scenario.rfind("in-",0)==0)assert(fell);
  eventLog("recovered");return 0;
@@ -169,6 +220,10 @@ if __name__=='__main__':
            ('during-data',1600,1800),('short-pulse',1000,1001),('chatter',641,642),
            ('in-command',0,0),('in-write',0,0),('in-sync',0,0),('remove-event',1000,1001),('retry-failed',0,0),('reboot',0,0),
            ('in-probe',0,0),('probe-clock',0,0),('probe-rate',0,0),('probe-fail',0,0),('probe-status',0,0)]
+    cases+=[('probe-'+v,0,0)for v in ('xtal','dout','din','core','slot','duty','count','old','driver')]
+    cases+=[('clock-'+v,0,0)for v in ('set','old','divider','rate','wrong','drift','in-flight')]
+    cases+=[('probe-slot-'+v,0,0)for v in ('fast','phase','xtal','source','rate','driver')]
+    cases+=[('in-setup',0,0)]
     def record(name,rows):
         p=Path(__file__).with_name(name)
         stream=io.StringIO()
@@ -208,10 +263,22 @@ if __name__=='__main__':
             enables=[int(r[0])for r in rows if r[1]=='enable']
             mounts=[int(r[0])for r in rows if r[1].startswith('mount')]
             if low:
-                assert all(not low<=int(r[0])<high+20 for r in rows if r[1]in ('open','init80','command','write','enable','mount10','mount20','data-sync','header-sync'))
+                assert all(not low<=int(r[0])<high+20 for r in rows if r[1]in ('open','slot320','program320','init80','command','data10','data20','write','enable','mount10','mount20','data-sync','header-sync'))
+            phases=[r[1] for r in rows if r[1] in ('slot320','program320','init80','command')]
+            if name.startswith('probe-slot-'):
+                assert phases==['slot320']*2
+            if name=='in-setup':
+                assert phases==['slot320','slot320','program320','init80','command']
+            if name=='normal':
+                assert phases==['slot320','program320','init80','command']
             if name.startswith('probe-'):
                 assert len(mounts)==2 and not any(r[1]=='command' for r in rows)
                 assert sum(r[1]=='init80' for r in rows)==(2 if name in ('probe-fail','probe-status') else 0)
+            if name.startswith('clock-'):
+                assert len(mounts)==2 and [r[1]for r in rows if r[1].startswith('mount')]==['mount20','mount10']
+                assert sum(r[1]=='init80' for r in rows)==2 and sum(r[1]=='command' for r in rows)==2
+                assert sum(r[1]in ('data10','data20')for r in rows)==(2 if name=='clock-in-flight' else 0)
+                assert not any(r[1] in ('open','write','generation')for r in rows)
             if name=='in-probe':
                 assert sum(r[1]=='init80' for r in rows)==2 and sum(r[1]=='command' for r in rows)==1
             if name=='normal':assert enables==[639] and mounts==[754] and int(rows[-1][-1])<5000000

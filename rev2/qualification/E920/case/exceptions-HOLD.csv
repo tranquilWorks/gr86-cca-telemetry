@@ -1,0 +1,157 @@
+x_mm,y_mm,net,existing,top_mm,bottom_mm,spare_to_90_um,add_5um,add_10um,add_31um,add_40um,add_75um,add_90um,add_125um,add_150um,status
+10.103646,24.251869,GND,outside previous subset,0.19190214,0.19190214,101.90214,False,False,False,False,False,False,True,True,HOLD
+10.7394,68.2825,ETH_CLAMP,outside previous subset,0.9806,0.2144,124.4,False,False,False,False,False,False,True,True,HOLD
+10.9,64.3125,GND,outside previous subset,0.23062424,0.23062424,140.62424,False,False,False,False,False,False,False,True,HOLD
+11.5,68,ETH_REF,outside previous subset,0.22,0.62538546,130,False,False,False,False,False,False,False,True,HOLD
+14.540263,17.8,OIL_5V,outside previous subset,0.225,2.02914312,135,False,False,False,False,False,False,False,True,HOLD
+15.305771,56.77886,DISPLAY_TX,outside previous subset,1.40091198,0.17570865,85.70865,False,False,False,False,False,True,True,True,HOLD
+15.3361,71.493054,DISPLAY_DE,outside previous subset,0.26065375,0.22062935,130.62935,False,False,False,False,False,False,False,True,HOLD
+15.603164,69.194336,GND,outside previous subset,0.65228685,0.20056565,110.56565,False,False,False,False,False,False,True,True,HOLD
+16.451516,75.110864,GND,outside previous subset,0.18946422,0.18946422,99.46422,False,False,False,False,False,False,True,True,HOLD
+17.315,68.67,GND,outside previous subset,0.58047546,0.135,45,False,False,False,False,True,True,True,True,HOLD
+17.3588,70.7671,+3V3,outside previous subset,0.19107246,0.79158463,101.07246,False,False,False,False,False,False,True,True,HOLD
+17.58,-3.725,GND,outside previous subset,0.34778,0.21385796,123.85796,False,False,False,False,False,False,True,True,HOLD
+17.923194,9.490523,OIL_EFUSE_OUT,outside previous subset,0.19307691,0.36669641,103.07691,False,False,False,False,False,False,True,True,HOLD
+17.938,6.786004,GND,outside previous subset,0.163,1.35824241,73,False,False,False,False,True,True,True,True,HOLD
+18.4,-3.725,USB_DM,outside previous subset,1.00862523,0.21053893,120.53893,False,False,False,False,False,False,True,True,HOLD
+18.96,-1.565,GND,outside previous subset,1.65573639,0.22165425,131.65425,False,False,False,False,False,False,False,True,HOLD
+19.2,-3.725,USB_DP,outside previous subset,0.22005292,0.205,115,False,False,False,False,False,False,True,True,HOLD
+19.525,-4.32,USB_DP,outside previous subset,0.225,0.81018017,135,False,False,False,False,False,False,False,True,HOLD
+19.65,62.625,CAN2_H,outside previous subset,0.82858547,0.125,35,False,False,False,True,True,True,True,True,HOLD
+19.920099,75.0712,ETH_PULL,outside previous subset,0.80917525,0.2212,131.2,False,False,False,False,False,False,False,True,HOLD
+20.275,71.6045,ETH_CLAMP,outside previous subset,0.225,0.67823578,135,False,False,False,False,False,False,False,True,HOLD
+20.35,62.225,CAN2_L,outside previous subset,1.1175,0.21106346,121.06346,False,False,False,False,False,False,True,True,HOLD
+20.8,20,OIL_EFUSE_OUT,outside previous subset,0.125,1.75750456,35,False,False,False,True,True,True,True,True,HOLD
+21.6,17,OIL_EFUSE_OUT,outside previous subset,0.225,0.865,135,False,False,False,False,False,False,False,True,HOLD
+21.6,20,GND,outside previous subset,0.225,1.01503802,135,False,False,False,False,False,False,False,True,HOLD
+21.6461,62.2664,+3V3,outside previous subset,1.33395244,0.2160473,126.0473,False,False,False,False,False,False,False,True,HOLD
+22.18,2,GND,outside previous subset,0.105,1.73903188,15,False,False,True,True,True,True,True,True,HOLD
+22.3,14.2,OIL_EFUSE_OUT,outside previous subset,0.353611,0.165,75,False,False,False,False,False,True,True,True,HOLD
+22.625,23.95,GND,outside previous subset,0.275,0.175,85,False,False,False,False,False,True,True,True,HOLD
+23.1427,28.2865,OIL_DVDT,outside previous subset,1.5215,0.23264494,142.64494,False,False,False,False,False,False,False,True,HOLD
+25.07,18.95,3V3_SOURCE,outside previous subset,0.16,0.575,70,False,False,False,False,True,True,True,True,HOLD
+26.0994,7.278,GND,outside previous subset,0.9556,0.19088902,100.88902,False,False,False,False,False,False,True,True,HOLD
+26.305,43.1902,OIL_DVDT,outside previous subset,0.665,0.21102293,121.02293,False,False,False,False,False,False,True,True,HOLD
+26.475,22,GND,outside previous subset,0.5,0.125,35,False,False,False,True,True,True,True,True,HOLD
+26.8,72.9,GND,outside previous subset,0.2,1.75791169,110,False,False,False,False,False,False,True,True,HOLD
+27.695,43.19,OIL_EFUSE_RTN,outside previous subset,2.055,0.21088446,120.88446,False,False,False,False,False,False,True,True,HOLD
+27.9,66.66,DISPLAY_EFUSE_RTN,outside previous subset,0.21,1.03264927,120,False,False,False,False,False,False,True,True,HOLD
+27.905,25.105,REV_BLOCKED_12V,outside previous subset,0.94886343,0.23,140,False,False,False,False,False,False,False,True,HOLD
+28.8,-2.9,GND,outside previous subset,0.17928262,0.63195572,89.28262,False,False,False,False,False,True,True,True,HOLD
+29,68.6,DISPLAY_UV,outside previous subset,0.225,1.077067,135,False,False,False,False,False,False,False,True,HOLD
+30.58,-7.43,GND,outside previous subset,0.12,1.27649075,30,False,False,True,True,True,True,True,True,HOLD
+31.575,22,GND,outside previous subset,1.05,0.125,35,False,False,False,True,True,True,True,True,HOLD
+32.6,63.485,DISPLAY_FLT_N,outside previous subset,0.15,2.30978052,60,False,False,False,False,True,True,True,True,HOLD
+32.6,64.675,DISPLAY_SLEW,outside previous subset,0.15276926,1.50740003,62.76926,False,False,False,False,True,True,True,True,HOLD
+33.1,57.6,DISPLAY_UV,outside previous subset,0.19617404,1.76053423,106.17404,False,False,False,False,False,False,True,True,HOLD
+33.95,72.55,DISPLAY_VIN_PROTECTED,outside previous subset,0.23984728,1.08275531,149.84728,False,False,False,False,False,False,False,True,HOLD
+34.687,14.99,3V3_VIN,outside previous subset,0.26,0.22408434,134.08434,False,False,False,False,False,False,False,True,HOLD
+34.812,58.212,+3V3,outside previous subset,0.21329002,1.93898278,123.29002,False,False,False,False,False,False,True,True,HOLD
+34.9,6.525,GND,outside previous subset,0.16,0.745,70,False,False,False,False,True,True,True,True,HOLD
+34.962,-6.83,3V3_BUCK_ENABLE,outside previous subset,0.19819073,3.60173169,108.19073,False,False,False,False,False,False,True,True,HOLD
+36.2375,1.6,+5V,outside previous subset,2.73373027,0.1225,32.5,False,False,False,True,True,True,True,True,HOLD
+38.275,54.91,GND,outside previous subset,2.86209538,0.235,145,False,False,False,False,False,False,False,True,HOLD
+38.65,23.92,5V_VIN,outside previous subset,0.235,0.49803116,145,False,False,False,False,False,False,False,True,HOLD
+38.8317,37.9906,INPUT_FAULT_N,outside previous subset,0.3983,0.23364926,143.64926,False,False,False,False,False,False,False,True,HOLD
+38.8625,6,GND,outside previous subset,0.3125,0.1525,62.5,False,False,False,False,True,True,True,True,HOLD
+38.875,34.2,GND,outside previous subset,1.40474197,0.175,85,False,False,False,False,False,True,True,True,HOLD
+39.52,23.92,5V_VIN,outside previous subset,0.235,0.68,145,False,False,False,False,False,False,False,True,HOLD
+40.5,-8.8,GND,outside previous subset,0.21112185,2.67727861,121.12185,False,False,False,False,False,False,True,True,HOLD
+40.5456,55.0833,GND,outside previous subset,1.75839514,0.23814899,148.14899,False,False,False,False,False,False,False,True,HOLD
+40.92,22.35,5V_EN,outside previous subset,0.18232813,0.17798431,87.98431,False,False,False,False,False,True,True,True,HOLD
+41.27,18.87,CORE_RAILS_GOOD,outside previous subset,0.65312421,0.17,80,False,False,False,False,False,True,True,True,HOLD
+41.4456,55.083301,CAN2_MOSI,outside previous subset,0.92139081,0.23416634,144.16634,False,False,False,False,False,False,False,True,HOLD
+41.6,22.725,GND,confirm tent or cap,0.16,0.1,10,False,False,True,True,True,True,True,True,HOLD
+42.27,55.05,/Expansion_CAN/SDO_OUT,outside previous subset,0.28360663,0.2,110,False,False,False,False,False,False,True,True,HOLD
+42.3515,29.95,GND,outside previous subset,0.5148216,0.19,100,False,False,False,False,False,False,True,True,HOLD
+42.45,19.95,+3V3,outside previous subset,1.06981959,0.225,135,False,False,False,False,False,False,False,True,HOLD
+43,6.525,GND,confirm tent or cap,0.1,0.255,10,False,False,True,True,True,True,True,True,HOLD
+43.88,42.6751,CAN2_MOSI,outside previous subset,0.18618169,1.23,96.18169,False,False,False,False,False,False,True,True,HOLD
+43.9491,19.7001,GPS_3V3,outside previous subset,0.52910695,0.21736301,127.36301,False,False,False,False,False,False,False,True,HOLD
+44.2007,59.2728,GND,outside previous subset,0.2272,1.00218883,137.2,False,False,False,False,False,False,False,True,HOLD
+44.8369,8.9561,GPS_FIX_RAW,outside previous subset,0.62412209,0.23524092,145.24092,False,False,False,False,False,False,False,True,HOLD
+45.0985,59.21,CAN2_RXD,outside previous subset,0.22783241,0.99741368,137.83241,False,False,False,False,False,False,False,True,HOLD
+45.2,6.9,/GPS/VBACKUP,outside previous subset,0.2,0.54608585,110,False,False,False,False,False,False,True,True,HOLD
+45.2,14.575,GND,outside previous subset,0.2,0.225,110,False,False,False,False,False,False,True,True,HOLD
+45.208768,6.104258,3V3_ISO_SNS,outside previous subset,0.25629354,0.16300043,73.00043,False,False,False,False,True,True,True,True,HOLD
+45.2129,15.4388,GPS_TX_RAW,outside previous subset,0.1871,0.2629,97.1,False,False,False,False,False,False,True,True,HOLD
+45.22,7.68,GND,outside previous subset,0.21761901,0.16219585,72.19585,False,False,False,False,True,True,True,True,HOLD
+45.230433,4.048989,/Power_3V3/ISO_PG,outside previous subset,0.169567,0.16102449,71.02449,False,False,False,False,True,True,True,True,HOLD
+45.296219,5.248888,GND,outside previous subset,0.103781,0.196219,13.781,False,False,True,True,True,True,True,True,HOLD
+45.3,12.75,GND,confirm tent or cap,0.1,0.48431586,10,False,False,True,True,True,True,True,True,HOLD
+45.5602,65.4573,GND,outside previous subset,0.1323,0.35470552,42.3,False,False,False,False,True,True,True,True,HOLD
+46.075241,42.415631,CORE_RAILS_GOOD,outside previous subset,0.19496044,3.06101357,104.96044,False,False,False,False,False,False,True,True,HOLD
+47.93,72.36,SENSOR_REG,outside previous subset,0.17348445,0.31,83.48445,False,False,False,False,False,True,True,True,HOLD
+49.282595,38.797535,CORE_RAILS_GOOD,outside previous subset,0.171016,2.30850627,81.016,False,False,False,False,False,True,True,True,HOLD
+51.24,49.56,5V_SOURCE,outside previous subset,2.00624902,0.14,50,False,False,False,False,True,True,True,True,HOLD
+51.6155,21.2312,GPS_3V3,outside previous subset,0.61121934,0.23262914,142.62914,False,False,False,False,False,False,False,True,HOLD
+53.18,59.0675,+3V3,outside previous subset,0.14711304,2.84218574,57.11304,False,False,False,False,True,True,True,True,HOLD
+53.7202,41.9798,GND,outside previous subset,2.1670951,0.2102,120.2,False,False,False,False,False,False,True,True,HOLD
+55.7501,58.5386,GND,outside previous subset,0.26620425,0.22507616,135.07616,False,False,False,False,False,False,False,True,HOLD
+57.487228,59.659728,IMU_INT_MCU,outside previous subset,0.19211986,0.6588107,102.11986,False,False,False,False,False,False,True,True,HOLD
+59.25,19.85,GND,confirm tent or cap,0.1,0.87739118,10,False,False,True,True,True,True,True,True,HOLD
+60.475,38,GND,confirm tent or cap,0.095,0.35472781,5,False,True,True,True,True,True,True,True,HOLD
+61.261624,65.810854,GND,outside previous subset,0.14050317,0.53159485,50.50317,False,False,False,False,True,True,True,True,HOLD
+62.35,18.85,GND,confirm tent or cap,0.1,0.6086105,10,False,False,True,True,True,True,True,True,HOLD
+62.35,20.35,GND,confirm tent or cap,0.1,0.63430152,10,False,False,True,True,True,True,True,True,HOLD
+62.6764,16.7254,GPS_ANT_RF_BIASED,outside previous subset,0.1754,0.98555935,85.4,False,False,False,False,False,True,True,True,HOLD
+63.4,54.975,GND,outside previous subset,0.705,0.13634275,46.34275,False,False,False,False,True,True,True,True,HOLD
+63.435,25.03,I2C_SCL,outside previous subset,1.48183192,0.19,100,False,False,False,False,False,False,True,True,HOLD
+63.7,3.75,GND,confirm tent or cap,0.1,2.97021851,10,False,False,True,True,True,True,True,True,HOLD
+64.44937,53.748777,IMU_INT_MCU,outside previous subset,1.75437,0.223777,133.777,False,False,False,False,False,False,False,True,HOLD
+64.55,18.85,GND,confirm tent or cap,0.1,0.19027686,10,False,False,True,True,True,True,True,True,HOLD
+64.55,20.35,GND,confirm tent or cap,0.1,0.38752985,10,False,False,True,True,True,True,True,True,HOLD
+64.645036,40.042097,OIL_5V,outside previous subset,0.592097,0.235036,145.036,False,False,False,False,False,False,False,True,HOLD
+65.2557,17.0485,GPS_TX_BUFFER,outside previous subset,1.0693,0.20037283,110.37283,False,False,False,False,False,False,True,True,HOLD
+66.425,18,GND,confirm tent or cap,0.40044629,0.1,10,False,False,True,True,True,True,True,True,HOLD
+66.897,32.296999,DISPLAY_RX,outside previous subset,0.196999,1.6203617,106.999,False,False,False,False,False,False,True,True,HOLD
+67.65,19.35,GND,confirm tent or cap,0.1,1.62022476,10,False,False,True,True,True,True,True,True,HOLD
+67.799977,15.451327,GND,outside previous subset,0.124977,1.41798593,34.977,False,False,False,True,True,True,True,True,HOLD
+67.8,38.1,PORT_FAULT_N,outside previous subset,0.24,0.57995691,150,False,False,False,False,False,False,False,False,HOLD
+68.9377,30.9107,ESP_GPIO0,outside previous subset,0.1757,0.74121361,85.7,False,False,False,False,False,True,True,True,HOLD
+69.087771,77.832771,GND,outside previous subset,0.192229,0.192229,102.229,False,False,False,False,False,False,True,True,HOLD
+69.103,4.738,ESP_EN,outside previous subset,0.19638048,0.62340989,106.38048,False,False,False,False,False,False,True,True,HOLD
+69.693176,77.739969,GND,outside previous subset,0.28995038,0.181824,91.824,False,False,False,False,False,False,True,True,HOLD
+70.525574,54.300053,+3V3,outside previous subset,0.260574,0.18004935,90.04935,False,False,False,False,False,False,True,True,HOLD
+71,4.55,UART0_RX,outside previous subset,0.124668,1.78196116,34.668,False,False,False,True,True,True,True,True,HOLD
+71,7.5,GND,outside previous subset,0.174668,1.57516136,84.668,False,False,False,False,False,True,True,True,HOLD
+71.475,36.175,GND,outside previous subset,0.87609489,0.16919867,79.19867,False,False,False,False,False,True,True,True,HOLD
+71.6448,11.63,GND,outside previous subset,0.3302,0.18195474,91.95474,False,False,False,False,False,False,True,True,HOLD
+71.7513,34.6125,DISPLAY_TX,outside previous subset,0.2263,0.23574723,136.3,False,False,False,False,False,False,False,True,HOLD
+71.7925,10.638,GND,outside previous subset,0.62122447,0.163,73,False,False,False,False,True,True,True,True,HOLD
+72.1,55.61,AUX2_AMP,outside previous subset,1.83505269,0.135,45,False,False,False,False,True,True,True,True,HOLD
+72.337,30.512,DISPLAY_RX,outside previous subset,0.18806179,1.93301554,98.06179,False,False,False,False,False,False,True,True,HOLD
+73.0116,45.4677,I2C_SDA,outside previous subset,4.90339199,0.16424665,74.24665,False,False,False,False,True,True,True,True,HOLD
+73.392062,10.636827,GPS_PPS_BUFFER,outside previous subset,0.5299576,0.1630001,73.0001,False,False,False,False,True,True,True,True,HOLD
+74,63.25,GND,outside previous subset,1.04106964,0.22960486,139.60486,False,False,False,False,False,False,False,True,HOLD
+74.5887,6,ESP_GPIO0,outside previous subset,0.66890034,0.2363,146.3,False,False,False,False,False,False,False,True,HOLD
+74.8,30.4,OIL_EXC_AMP_OUT,outside previous subset,0.30595815,0.10521769,15.21769,False,False,True,True,True,True,True,True,HOLD
+76.45,15.5,SUP_RESET_DELAY,outside previous subset,0.2,0.93833621,110,False,False,False,False,False,False,True,True,HOLD
+76.7179,27.8092,CORE_GOOD_MCU,outside previous subset,2.8908,0.1858,95.8,False,False,False,False,False,False,True,True,HOLD
+76.764766,19.5,GND,outside previous subset,0.1554119,4.925,65.4119,False,False,False,False,True,True,True,True,HOLD
+76.764766,21.18,GND,outside previous subset,0.13,4.545,40,False,False,False,False,True,True,True,True,HOLD
+76.764766,21.82,GND,outside previous subset,0.13,3.905,40,False,False,False,False,True,True,True,True,HOLD
+76.764766,22.3,GND,outside previous subset,0.1554119,3.425,65.4119,False,False,False,False,True,True,True,True,HOLD
+76.764766,23.02,GND,outside previous subset,0.13,2.705,40,False,False,False,False,True,True,True,True,HOLD
+77,62.945,GND,outside previous subset,0.205,0.25,115,False,False,False,False,False,False,True,True,HOLD
+77.7,10.8,SUP_RESET_RAW,outside previous subset,0.23354698,0.36677447,143.54698,False,False,False,False,False,False,False,True,HOLD
+77.76,70.209999,GND,outside previous subset,0.21520003,0.37012474,125.20003,False,False,False,False,False,False,False,True,HOLD
+78.224194,36.29998,GND,outside previous subset,0.73988,0.12498,34.98,False,False,False,True,True,True,True,True,HOLD
+79.094973,12.998394,GND,outside previous subset,0.201606,0.248394,111.606,False,False,False,False,False,False,True,True,HOLD
+79.705,67.81,GND,outside previous subset,0.14525274,0.53346372,55.25274,False,False,False,False,True,True,True,True,HOLD
+79.775,68.375,GND,outside previous subset,0.22117655,0.60593401,131.17655,False,False,False,False,False,False,False,True,HOLD
+79.82,15.46,ADC_READY_MCU,outside previous subset,0.18224184,2.60214756,92.24184,False,False,False,False,False,False,True,True,HOLD
+80.0138,57.5826,GND,outside previous subset,1.72321946,0.22484623,134.84623,False,False,False,False,False,False,False,True,HOLD
+80.4,49,AUX3_AMP,outside previous subset,0.45,0.23185007,141.85007,False,False,False,False,False,False,False,True,HOLD
+80.975,9,GND,outside previous subset,0.125,0.953611,35,False,False,False,True,True,True,True,True,HOLD
+82.04,64.15,SD_CMD_CARD,outside previous subset,0.165,0.25678439,75,False,False,False,False,False,True,True,True,HOLD
+82.7281,15.5354,CAN_RX_MCU,outside previous subset,0.2354,4.07896685,145.4,False,False,False,False,False,False,False,True,HOLD
+83.0575,67.69,GND,outside previous subset,1.1825,0.13288859,42.88859,False,False,False,False,True,True,True,True,HOLD
+84.5,28,OIL_AMP_OUT,outside previous subset,2.7,0.225,135,False,False,False,False,False,False,False,True,HOLD
+85.125,36.5,GND,confirm tent or cap,1.70455107,0.1,10,False,False,True,True,True,True,True,True,HOLD
+85.4658,51.7325,GND,outside previous subset,0.22678167,0.2658,136.78167,False,False,False,False,False,False,False,True,HOLD
+86.275,5.8,GND,outside previous subset,0.165,1.52210143,75,False,False,False,False,False,True,True,True,HOLD
+86.8,3.7,GND,outside previous subset,0.18908098,2.76199878,99.08098,False,False,False,False,False,False,True,True,HOLD
+88.7775,67.01,GND,outside previous subset,4.58853058,0.225,135,False,False,False,False,False,False,False,True,HOLD
+90.8,61.35,GND,outside previous subset,4.63419193,0.20202092,112.02092,False,False,False,False,False,False,True,True,HOLD
+96.355,56.7816,GND,outside previous subset,0.5934,0.22400645,134.00645,False,False,False,False,False,False,False,True,HOLD

@@ -13,5 +13,5 @@
 (pad "2" smd roundrect (at 0.76 0 0) (size 1.02 1.02) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.1))
 (fp_rect (start -1.505 -0.755) (end 1.505 0.755) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid "70ca7290-dae5-5e64-ae2c-3dcebd125433"))
 (fp_rect (start -0.8 -0.4) (end 0.8 0.4) (stroke (width 0.05) (type solid)) (fill none) (layer "B.Fab") (uuid "1e85691f-937d-5210-bd30-08b2a4e1b36e"))
-(model "${KIPRJMOD}/models/ENVELOPE_WSLP0603_MANUFACTURER.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+(model "${KIPRJMOD}/models/REVIEW_E920_WSLP0603_MANUFACTURER.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

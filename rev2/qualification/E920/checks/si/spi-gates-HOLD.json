@@ -1,0 +1,81 @@
+{
+  "0": {
+    "I_O_screen_remaining_V": -1.4704462733720995,
+    "avg_4p02MHz_mW": 1.8221330957420276e-05,
+    "crossings": 1,
+    "peak_V": 1.7704462733720996,
+    "peak_mW": 0.0014481877303744997,
+    "single_edge_nJ": 2.266334696196552e-06,
+    "worst_end_3p60_spare_V": -1.6304462733720997
+  },
+  "22": {
+    "I_O_screen_remaining_V": -0.2519993668569002,
+    "avg_4p02MHz_mW": 1.6752276231975058,
+    "crossings": 1,
+    "peak_V": 0.5519993668569002,
+    "peak_mW": 113.16974112729477,
+    "single_edge_nJ": 0.20836164467630672,
+    "worst_end_3p60_spare_V": -0.4119993668569002
+  },
+  "54.6": {
+    "I_O_screen_remaining_V": 0.29878620432346,
+    "avg_4p02MHz_mW": 2.2591452596089585,
+    "crossings": 1,
+    "peak_V": 0.0012137956765400082,
+    "peak_mW": 109.65572016487135,
+    "single_edge_nJ": 0.28098821636927346,
+    "worst_end_3p60_spare_V": 0.13878620432346
+  },
+  "56": {
+    "I_O_screen_remaining_V": 0.2989807545563198,
+    "avg_4p02MHz_mW": 2.2728464931934274,
+    "crossings": 1,
+    "peak_V": 0.0010192454436801946,
+    "peak_mW": 108.83605167270991,
+    "single_edge_nJ": 0.28269234989968006,
+    "worst_end_3p60_spare_V": 0.1389807545563198
+  },
+  "57.4": {
+    "I_O_screen_remaining_V": 0.29900865393762033,
+    "avg_4p02MHz_mW": 2.2860528385083674,
+    "crossings": 1,
+    "peak_V": 0.0009913460623796856,
+    "peak_mW": 108.00635710999526,
+    "single_edge_nJ": 0.2843349301627323,
+    "worst_end_3p60_spare_V": 0.13900865393762032
+  },
+  "fine": 69,
+  "fine_change": {
+    "avg_4p02MHz_mW": 2.2625905336803864e-06,
+    "far_excursion_V": 0.00015306957997940351,
+    "near_excursion_V": 0.0003116954147995843,
+    "peak_mW": 0.07951595552085422,
+    "settled_ns": 0.00437500000000135,
+    "stable_80_ns": 0.004375000001001439
+  },
+  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "rows": 1920,
+  "timing": {
+    "remaining": {
+      "SDI_hold_ns": 94.32560945273633,
+      "SDI_setup_ns": 94.58560945273632,
+      "SDO_budget_for_MCU_and_skew_ns": 54.96310945273633,
+      "deselect_ns": 713.6912185929648,
+      "frequency_MHz": 12.98,
+      "high_Z_before_reselect_ns": 464.55493718592965,
+      "high_idle_ns": 715.8112185929648,
+      "high_low_ns": 79.32560945273633,
+      "oscillator_MHz": 4.4375,
+      "period_ns": 189.75621890547265,
+      "rise_fall_ns": 83.315,
+      "select_ns": 841.4393592964824
+    },
+    "settle_ns": {
+      "CAN2-CS": 22.9325,
+      "CAN2-MISO": 24.3625,
+      "CAN2-MOSI": 24.7925,
+      "CAN2-SCK": 25.052500000000002
+    }
+  }
+}

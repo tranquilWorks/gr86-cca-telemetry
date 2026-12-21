@@ -31,32 +31,92 @@ def xy(v):return round(v.x/1e6,5),round(v.y/1e6,5)
 def iid(s):return str(uuid.uuid5(uuid.NAMESPACE_URL,'e920-layout/'+s))
 # Placement is explicit, including moved parts. All positions are in mm.
 pos={
+    'R1007':(64.26,21.66,180,'F'),
+    'R1008':(66.67,21.70,180,'F'),
+    'R1009':(43.34,54.25,180,'F'),
+    'R1010':(77.875,34.9601,180,'F'),
+    'C134':(62.81,40.155,180,'B'),
+    'R133':(56.,44.485,0,'B'),
+    'R185':(58.06,43.66,90,'B'),
+    'R134':(59.635,40.155,0,'B'),
+    'D105':(23.69,40.45,-90,'F'),
+    'R111':(30.25,38.90,-90,'F'),
+    'R184':(34.6,49.92,0,'F'),
+    'R1201':(18.25,0.325,-90,'B'),
+    'R1202':(22.075,-0.45,0,'B'),
+    'U1402':(42.42,61.05,180,'F'),
+    'C1410':(39.47,61.4,90,'F'),
+    'R302':(26.0,12.10,180,'B'),
+    'R1406':(42.80,65.19,180,'F'),
+    'R1405':(45.49,60.95,-90,'F'),
+    'D605':(27.83,5.50,0,'F'),
+    'U151':(34.10,11.50,180,'B'),
+    'C154':(31.21,10.40,-90,'B'),
+    'C179':(26.30,17.14,0,'F'),
+    'C151':(39.44,11.30,-90,'B'),
+    'C152':(36.87,11.5,-90,'B'),
+    'C153':(30.635,12.75,180,'B'),
+    'R175':(30.94,14.60,180,'B'),
+    'C178':(33.89,15.01,-90,'B'),
+    'R183':(35.42,15.01,-90,'B'),
+    'C177':(36.98,15.01,-90,'B'),
+    'C170':(40.19,15.53,90,'B'),
+    'R155':(42.035,14.43,90,'B'),
+    'R157':(43.95,14.43,90,'B'),
+    'R156':(41.86,11.03,90,'B'),
+    'R174':(43.95,10.97,-90,'B'),
+    'R159':(36.505,8.245,180,'B'),
+    'D1001':(15.59,58.50,0,'B'),
+    'TP304':(28.95,9.30,0,'B'),
+    'R605':(28.58,7.095,180,'F'),
+    'R1218':(24.60,75.1,90,'B'),
+    'R151':(39.21,1.60,0,'B'),
+    'R1215':(15.815,63.66,0,'F'),
+    'R1214':(12.495,67.26,90,'F'),
+    'C121':(38.96,21.31,90,'F'),
+    'C1408':(46.175,64.3,180,'F'),
+    'C132':(42.60,21.765,180,'F'),
+    'R126':(40.355,13.54,180,'F'),
+    'D122':(54.22,35.35,0,'B'),
+    'C133':(57.26,37.105,-90,'B'),
+    'R132':(57.52,30.72,90,'B'),
+    'R140':(39.52,17.70,0,'F'),
+    'C140':(66.91,28.48,0,'B'),
+    'C1401':(63.82,24.15,180,'B'),
+    'C159':(44.94,1.6,0,'B'),
+    'R818':(85.9,55.9,0,'F'),
     'R109':(34.2, 23.20, 90, 'F'),
     'R110':(31.43, 16.97, 90, 'F'),
     'C175':(35.6, 17.6, -90, 'F'),
     'C806':(84.2, 49.4, 180, 'F'),
     'D802':(82.7, 47.35, 0, 'B'),
+    'C811':(96.67,63.10,-90,'B'),
+    'C810':(88.25,61.48,-90,'B'),
     'C809':(86.9, 46.45, 90, 'B'),
     'U805':(85.65, 50.97, 0, 'B'),
     'C807':(88.05, 51.05, 90, 'F'),
-    'C808':(54.2, 27.4, 270, 'B'),
-    'R175':(32.1, 9.2, 0, 'B'),
+    'C808':(89.05, 69.55, -90, 'B'),
+    'R153':(39.825,20.59,-90,'B'),
+    'R177':(41.415,20.61,90,'B'),
     'R176':(36.2, 21.6, -90, 'F'),
     'R414':(53.65, -6.0, 90, 'B'),
     'R808':(86.2, 46.6, 90, 'F'),
     'R810':(78.6, 47.4, 90, 'F'),
-    'R811':(84.0, 39.6, 0, 'F'),
-    'R812':(52.4, 26.3, 270, 'B'),
-    'R813':(51.4, 29.0, 180, 'B'),
-    'R814':(54.8, 31.05, 180, 'B'),
-    'R815':(65.2, 27.25, 0, 'B'),
-    'R816':(68.2, 21.9, 270, 'B'),
-    'R817':(67.8, 25.3, 0, 'B'),
+    'R811':(83.965, 39.00, 0, 'F'),
+    'R812':(93.735, 59.88, -90, 'B'),
+    'R821':(97.1,56.74,90,'B'),
+    'R813':(96.375,59.055,180,'B'),
+    'R819':(96.375,60.70,0,'B'),
+    'R814':(87.75,59.22,0,'B'),
+    'R820':(89.95,59.88,-90,'B'),
+    'R815':(91.65, 59.88, 90, 'B'),
+    'R816':(94.2, 70.93, 90, 'B'),
+    'R817':(96.0, 70.93, -90, 'B'),
     'U802':(82.4, 44.6, -90, 'F'),
     'U803':(85.2, 52.2, 0, 'F'),
-    'U804':(57.0, 22.0, -90, 'B'),
+    'U804':(92.9, 65.3, -90, 'B'),
 }
-remove_nets=set()
+remove_nets={'3V3_VSEL_ADJ','3V3_VCC_INTERNAL','unconnected-(U151-NC-Pad14)'}
 cull=Counter()
 assert set(before)<=set(parts) and set(parts)-set(before)==set(pos)-set(before)
 for zi in range(b.GetAreaCount()):b.GetArea(zi).UnFill()
@@ -65,13 +125,20 @@ for r in sorted(set(before)-set(parts)):
 for n in sorted(set(conn.values())):
     if not b.FindNet(n):b.Add(k.NETINFO_ITEM(b,n))
 for g in b.GetDrawings():
+    if hasattr(g,'GetText') and g.GetText() in ('401','405','404') and g.GetLayer()==k.F_SilkS:
+        g.SetPosition(mm(*{'404':(37.43,1.51),'401':(40.42,15.25),'405':(37.98,11.97)}[g.GetText()]))
+    if hasattr(g,'GetText') and g.GetText()=='Grind2Grid LLC':g.SetPosition(mm(50.5,54.0))
+    if hasattr(g,'GetText') and g.GetText()=='103' and g.GetLayer()==k.F_SilkS:g.SetPosition(mm(18.42,36.981346))
     if hasattr(g,'GetText') and g.GetText() in ('304','SD'):
-        g.SetPosition(mm(*{'SD':(82.4,55.5),'304':(26.68,9.77)}[g.GetText()]))
+        g.SetPosition(mm(*{'SD':(84.15,54.48),'304':(26.59,9.77)}[g.GetText()]))
         if g.GetText()=='304':
             g.SetTextSize(mm(.885,1))
             g.SetTextThickness(150000)
+    if hasattr(g,'GetText') and g.GetText()=='SYS':
+        g.SetPosition(mm(26.71,-.25))
+        g.SetTextSize(mm(.86,1));g.SetTextThickness(150000)
     if hasattr(g,'GetText') and g.GetText()=='GR86 R2D E9.19' :g.SetText('GR86 R2D E9.20')
-b.GetTitleBlock().SetRevision('B3-E9.20 / HOLD / PLACEMENT')
+b.GetTitleBlock().SetRevision('B3-E9.20 / ENGINEERING HOLD')
 b.GetTitleBlock().SetDate('2026-12-21')
 field_keys='Drawing Height Datasheet Description MPN Manufacturer SupplierMPN LCSC Assembly ProcurementRoute ProcurementURL Qualification Capacitance_Condition'.split()
 def fab(f):
@@ -108,6 +175,7 @@ def place(r,p):
     if new or r in pos or p.get('Description')!=before[r].get('Description'):
         for name in field_keys:
             if name in p:
+                if name=='Datasheet' and p[name]=='~':continue
                 f.SetField(name,p[name]);fld=f.GetFieldByName(name)
                 if fld:fld.SetVisible(False)
     elif f.HasFieldByName('Qualification') and 'Qualification' in p:
@@ -130,10 +198,12 @@ for t in list(b.GetTracks()):
         if via:t.SetPosition(mm(28.865,14.595))
         elif a==(29.2774,15.1254):t.SetStart(mm(28.865,14.595))
         else:t.SetEnd(mm(28.865,14.595))
+    if via and a==(88.75,52.25):
+        assert netname=="GND"
+        t.SetPosition(mm(89.,52.9))
+        t.SetNet(b.FindNet("+3V3"))
     remove=False
-    if via and netname=='GND' and a==(56.3106,24.1715):
-        remove=True
-    elif netname=='+5V' and a==(51.5587,18.1503) and c==(66.7175,33.3091):
+    if netname=='+5V' and a==(51.5587,18.1503) and c==(66.7175,33.3091):
         remove=True
     elif netname=='SD_POWER_EN':
         remove=True
@@ -152,6 +222,18 @@ for t in list(b.GetTracks()):
         cull[netname]+=1
         b.Delete(t)
 for ref in sorted(parts):place(ref,parts[ref])
+# Center pick coordinates and the existing box model at J401's axis
+# without changing the world coordinates of any pad, opening or drawing.
+jack=b.FindFootprintByReference('J401')
+assert xy(jack.GetPosition())==(65.30,8.80) and jack.IsFlipped()
+landings=[xy(pin.GetPosition()) for pin in jack.Pads()]
+assert len(jack.Models())==1 and abs(jack.Models()[0].m_Offset.x)<1e-7
+jack.MoveAnchorPosition(mm(-.475,0))
+jack.SetPosition(mm(65.775,8.8))
+jack.Models()[0].m_Offset.x=0.
+assert landings==[xy(pin.GetPosition()) for pin in jack.Pads()]
+assert abs(jack.Models()[0].m_Offset.x)<1e-7
+pos['J401']=(65.775,8.8,0,'B')
 # The raw archive excluded fitted R301 and exported three unpopulated sites.
 # Make both the default and DNP-aware KiCad position exports agree.
 for name in ('R301','R1006','D1203','R1217','C203','R306'):
@@ -179,7 +261,35 @@ for item in routes:
     t.SetWidth(round(item['w']*1e6))
     t.SetNet(obj)
     b.Add(t)
-for r in ['R155','C161']:fab(b.FindFootprintByReference(r))
+b.FindFootprintByReference('J801').Reference().SetPosition(mm(81.1,56.18))
+b.FindFootprintByReference('TP154').Reference().SetPosition(mm(34.65,-1.78))
+for r in ['U154','R155','C161','R1107']:fab(b.FindFootprintByReference(r))
+# Explicit, reversible operations on the generated copper. Refuse an old
+# baseline that does not contain every declared withdrawal exactly once.
+ops=json.loads(Path(__file__).with_name('copper.json').read_text())
+def tag(n,layer,aa,bb,width):
+    return n,layer,tuple(sorted((tuple(round(v,6) for v in aa),tuple(round(v,6) for v in bb)))),round(width,6)
+wanted=Counter(tag(t['n'],t.get('l',-1),t.get('a',t.get('xy')),t.get('b',t.get('xy')),t['w']) for t in ops['withdraw'])
+for t in list(b.GetTracks()):
+    v=isinstance(t,k.PCB_VIA)
+    key=tag(t.GetNetname(),-1 if v else layers.index(t.GetLayer()),(t.GetStart().x/1e6,t.GetStart().y/1e6),(t.GetEnd().x/1e6,t.GetEnd().y/1e6),(t.GetWidth(k.F_Cu) if v else t.GetWidth())/1e6)
+    if wanted.get(key,0):
+        wanted[key]-=1
+        cull[t.GetNetname()]+=1
+        b.Delete(t)
+assert not +wanted,+wanted
+for z in ops['planes']:
+    assert z['layer'] in [0,2,3,5]
+    fill=k.ZONE(b)
+    fill.SetLayer(layers[z['layer']]);fill.SetNet(b.FindNet(z['net']))
+    fill.SetZoneName(z['name']);fill.SetAssignedPriority(z['priority'])
+    fill.SetLocalClearance(round(z['clearance']*1e6))
+    fill.SetMinThickness(round(z['minimum']*1e6))
+    fill.SetPadConnection(k.ZONE_CONNECTION_FULL)
+    shape=k.VECTOR_VECTOR2I()
+    for point in z['polygon']:shape.push_back(mm(*point))
+    fill.AddPolygon(shape)
+    b.Add(fill)
 for r,p in parts.items():
     f=b.FindFootprintByReference(r)
     assert f.GetPath().AsString().endswith(p['id']),(r,f.GetPath().AsString(),p['id'])
@@ -190,7 +300,35 @@ for r,p in parts.items():
 for zi in range(b.GetAreaCount()):
     z=b.GetArea(zi)
     assert z.GetNetname() not in remove_nets,z.GetNetname()
+# A dedicated sense return on B.Cu has a single take-off at AGND.
+# Keep all pours away from its entire run and both divider feet.
+guard=k.ZONE(b)
+guard.SetLayer(k.B_Cu)
+guard.SetZoneName("E920_KELVIN_RETURN")
+guard.SetIsRuleArea(True)
+guard.SetDoNotAllowCopperPour(True)
+guard.SetDoNotAllowVias(False)
+guard.SetDoNotAllowPads(False)
+guard.SetDoNotAllowTracks(False)
+guard.SetDoNotAllowFootprints(False)
+shape=k.VECTOR_VECTOR2I()
+for point in [(34.7,12.68),(37.70,12.68),(38.6,13.55),(40.39,13.55),
+              (40.74,13.20),(40.74,9.39),(44.98,9.39),(44.98,11.1),
+              (41.46,11.1),(41.46,13.57),(40.78,14.25),(38.32,14.25),
+              (37.36,13.42),(34.7,13.42)]:shape.push_back(mm(*point))
+guard.AddPolygon(shape)
+b.Add(guard)
 # No footprint-local copper fills are taken as evidence. Zone outlines are preserved.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"factory"))
+from model_patch import add_models
+import lands
+lands.placed(b,k)
+# Same approved population candidate, package and orientation.
+a,bp=(b.FindFootprintByReference(r) for r in ('R165','R184'))
+assert a.GetFPIDAsString()==bp.GetFPIDAsString()=='Rev1:Bourns_CRM2512'
+assert len(a.Models())==1 and len(bp.Models())==0
+bp.Models().push_back(a.Models()[0])
+add_models(b, cad)
 b.BuildConnectivity()
 k.SaveBoard(str(dst),b)
 project.write_bytes(settings)
@@ -203,14 +341,41 @@ for name in sorted(remove_nets):
         assert doc.count('"'+name+'"')==1 and '(net '+entry[1]+')' not in doc,name
         doc=doc[:entry.start()]+doc[entry.end():]
 old_uu=set(re.findall(r'\(uuid "([0-9a-f-]{36})"\)',oldfile.read_text()))
+# pcbnew allocates random IDs and orders peer objects by those IDs.
+# Re-key only newly constructed objects by their local native records.
+# In particular one pour must never win copper because its UUID is random.
 remap={}
-def stable(m):
-    key=m[1]
-    if key in old_uu:return m[0]
-    return '(uuid "'+remap.setdefault(key,iid('uuid-'+str(len(remap))))+'")'
-doc=re.sub(r'\(uuid "([0-9a-f-]{36})"\)',stable,doc)
-for j,k0 in remap.items():
-    if j in doc:doc=doc.replace(j,k0)
+occurrences=Counter()
+pattern=r'\(uuid "([0-9a-f-]{36})"\)'
+def stable(match):
+    raw=match[0]
+    ref=re.search(r'\(property "Reference" "([^"]+)"',raw)
+    root='footprint-'+ref[1] if ref else re.sub(pattern,'',raw)
+    def key(m):
+        source=m[1]
+        if source in old_uu:return m[0]
+        if source not in remap:
+            rec=root
+            if ref:
+                start=raw.rfind('\n\t\t(',0,m.start())
+                end=raw.find('\n\t\t)',m.end())
+                if start>=0 and end>=0 and raw[start+4:start+8]!='uuid':
+                    rec+=re.sub(pattern,'',raw[start:end])
+            occurrences[rec]+=1
+            remap[source]=iid(rec+'-'+str(occurrences[rec]))
+        return '(uuid "'+remap[source]+'")'
+    return re.sub(pattern,key,raw)
+doc=re.sub(r'^\t\([^\n]*\n.*?^\t\)$',stable,doc,flags=re.M|re.S)
+assert not set(re.findall(pattern,doc))-old_uu-set(remap.values())
+assert len(set(remap.values()))==len(remap)
+if remap:doc=re.sub(r'[0-9a-f-]{36}',lambda m:remap.get(m[0],m[0]),doc)
 dst.write_text(doc)
 (work/'placement.json').write_text(json.dumps({'positions_mm_deg_side':pos,'withdrawn_copper_items':dict(cull)},sort_keys=True,indent=1)+'\n')
 print(len(b.GetFootprints()),'footprints',len(b.GetTracks()),'remaining tracks and vias',len(remap),'new IDs',sum(cull.values()),'withdrawn')
+# Supply the review board with its native KiCad 9 copper fill. Preserve
+# project settings and challenge the result with a new fill under K9 and K10.
+b=k.LoadBoard(str(dst))
+k.ZONE_FILLER(b).Fill(b.Zones())
+k.SaveBoard(str(dst),b)
+project.write_bytes(settings)
+dst.with_suffix('.kicad_prl').unlink(missing_ok=True)

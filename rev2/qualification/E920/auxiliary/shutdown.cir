@@ -1,0 +1,4138 @@
+E920 logic and SD independent discharge with a conservative freewheel wait
+.options method=gear reltol=.00002 abstol=1e-11
+Cl0 a0 0 25.0u IC=3.46
+Cb0 l0 0 25.0u IC=3.46
+Rb0 a0 l0 0.19
+Cs0 s0 0 34.632u IC=3.46
+R154x0 l0 0 1033
+R809x0 s0 0 1033.0
+Vg0 g0 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw0 w0 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump0 a0 0 I=v(g0)*v(a0)/3.410000
+Bpin0 s0 l0 I=max(0,v(s0)-v(l0)-0.0)/1000000000000.0
+Bdrv0 s0 l0 I=v(w0)*(v(s0)-v(l0))/.227
+Ileak0 0 l0 11.0u
+Bx0 x0 0 V=max(0,v(s0)-v(l0)-0.0)/1000000000000.0
+Bworst0 y0 0 V=max(v(a0),v(l0))
+.meas tran end0 FIND v(y0) AT=4.2m
+.meas tran worst0 MAX v(y0) FROM=4.2m TO=560m
+.meas tran sd0 FIND v(s0) AT=4.2m
+.meas tran sdr0 FIND v(s0) AT=140m
+.meas tran rebound0 MAX v(s0) FROM=140m TO=560m
+.meas tran high0 MAX v(x0) FROM=0 TO=140m
+.meas tran rest0 MAX v(y0) FROM=140m TO=560m
+.meas tran premature0 MAX v(y0) FROM=80m TO=560m
+.meas tran latearm0 MAX v(y0) FROM=130m TO=560m
+.meas tran arm0 MAX v(y0) FROM=150m TO=560m
+.meas tran rapid0 FIND v(l0) AT=1m
+.meas tran late0 FIND v(l0) AT=5m
+Cl1 a1 0 25.0u IC=3.46
+Cb1 l1 0 25.0u IC=3.46
+Rb1 a1 l1 0.19
+Cs1 s1 0 34.632u IC=3.46
+R154x1 l1 0 1033
+R809x1 s1 0 1033.0
+Vg1 g1 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw1 w1 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump1 a1 0 I=v(g1)*v(a1)/3.410000
+Bpin1 s1 l1 I=max(0,v(s1)-v(l1)-0.0)/4835.0
+Bdrv1 s1 l1 I=v(w1)*(v(s1)-v(l1))/.227
+Ileak1 0 l1 11.0u
+Bx1 x1 0 V=max(0,v(s1)-v(l1)-0.0)/4835.0
+Bworst1 y1 0 V=max(v(a1),v(l1))
+.meas tran end1 FIND v(y1) AT=4.2m
+.meas tran worst1 MAX v(y1) FROM=4.2m TO=560m
+.meas tran sd1 FIND v(s1) AT=4.2m
+.meas tran sdr1 FIND v(s1) AT=140m
+.meas tran rebound1 MAX v(s1) FROM=140m TO=560m
+.meas tran high1 MAX v(x1) FROM=0 TO=140m
+.meas tran rest1 MAX v(y1) FROM=140m TO=560m
+.meas tran premature1 MAX v(y1) FROM=80m TO=560m
+.meas tran latearm1 MAX v(y1) FROM=130m TO=560m
+.meas tran arm1 MAX v(y1) FROM=150m TO=560m
+.meas tran rapid1 FIND v(l1) AT=1m
+.meas tran late1 FIND v(l1) AT=5m
+Cl2 a2 0 25.0u IC=3.46
+Cb2 l2 0 25.0u IC=3.46
+Rb2 a2 l2 0.19
+Cs2 s2 0 34.632u IC=3.46
+R154x2 l2 0 1033
+R809x2 s2 0 1033.0
+Vg2 g2 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw2 w2 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump2 a2 0 I=v(g2)*v(a2)/3.410000
+Bpin2 s2 l2 I=max(0,v(s2)-v(l2)-0.25)/4835.0
+Bdrv2 s2 l2 I=v(w2)*(v(s2)-v(l2))/.227
+Ileak2 0 l2 11.0u
+Bx2 x2 0 V=max(0,v(s2)-v(l2)-0.25)/4835.0
+Bworst2 y2 0 V=max(v(a2),v(l2))
+.meas tran end2 FIND v(y2) AT=4.2m
+.meas tran worst2 MAX v(y2) FROM=4.2m TO=560m
+.meas tran sd2 FIND v(s2) AT=4.2m
+.meas tran sdr2 FIND v(s2) AT=140m
+.meas tran rebound2 MAX v(s2) FROM=140m TO=560m
+.meas tran high2 MAX v(x2) FROM=0 TO=140m
+.meas tran rest2 MAX v(y2) FROM=140m TO=560m
+.meas tran premature2 MAX v(y2) FROM=80m TO=560m
+.meas tran latearm2 MAX v(y2) FROM=130m TO=560m
+.meas tran arm2 MAX v(y2) FROM=150m TO=560m
+.meas tran rapid2 FIND v(l2) AT=1m
+.meas tran late2 FIND v(l2) AT=5m
+Cl3 a3 0 25.0u IC=3.46
+Cb3 l3 0 25.0u IC=3.46
+Rb3 a3 l3 0.19
+Cs3 s3 0 34.632u IC=3.46
+R154x3 l3 0 1033
+R809x3 s3 0 1033.0
+Vg3 g3 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw3 w3 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump3 a3 0 I=v(g3)*v(a3)/3.410000
+Bpin3 s3 l3 I=max(0,v(s3)-v(l3)-0.0)/2417.5
+Bdrv3 s3 l3 I=v(w3)*(v(s3)-v(l3))/.227
+Ileak3 0 l3 11.0u
+Bx3 x3 0 V=max(0,v(s3)-v(l3)-0.0)/2417.5
+Bworst3 y3 0 V=max(v(a3),v(l3))
+.meas tran end3 FIND v(y3) AT=4.2m
+.meas tran worst3 MAX v(y3) FROM=4.2m TO=560m
+.meas tran sd3 FIND v(s3) AT=4.2m
+.meas tran sdr3 FIND v(s3) AT=140m
+.meas tran rebound3 MAX v(s3) FROM=140m TO=560m
+.meas tran high3 MAX v(x3) FROM=0 TO=140m
+.meas tran rest3 MAX v(y3) FROM=140m TO=560m
+.meas tran premature3 MAX v(y3) FROM=80m TO=560m
+.meas tran latearm3 MAX v(y3) FROM=130m TO=560m
+.meas tran arm3 MAX v(y3) FROM=150m TO=560m
+.meas tran rapid3 FIND v(l3) AT=1m
+.meas tran late3 FIND v(l3) AT=5m
+Cl4 a4 0 25.0u IC=3.46
+Cb4 l4 0 25.0u IC=3.46
+Rb4 a4 l4 0.19
+Cs4 s4 0 34.632u IC=3.46
+R154x4 l4 0 1033
+R809x4 s4 0 1033.0
+Vg4 g4 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw4 w4 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump4 a4 0 I=v(g4)*v(a4)/3.410000
+Bpin4 s4 l4 I=max(0,v(s4)-v(l4)-0.25)/50.0
+Bdrv4 s4 l4 I=v(w4)*(v(s4)-v(l4))/.227
+Ileak4 0 l4 11.0u
+Bx4 x4 0 V=max(0,v(s4)-v(l4)-0.25)/50.0
+Bworst4 y4 0 V=max(v(a4),v(l4))
+.meas tran end4 FIND v(y4) AT=4.2m
+.meas tran worst4 MAX v(y4) FROM=4.2m TO=560m
+.meas tran sd4 FIND v(s4) AT=4.2m
+.meas tran sdr4 FIND v(s4) AT=140m
+.meas tran rebound4 MAX v(s4) FROM=140m TO=560m
+.meas tran high4 MAX v(x4) FROM=0 TO=140m
+.meas tran rest4 MAX v(y4) FROM=140m TO=560m
+.meas tran premature4 MAX v(y4) FROM=80m TO=560m
+.meas tran latearm4 MAX v(y4) FROM=130m TO=560m
+.meas tran arm4 MAX v(y4) FROM=150m TO=560m
+.meas tran rapid4 FIND v(l4) AT=1m
+.meas tran late4 FIND v(l4) AT=5m
+Cl5 a5 0 25.0u IC=3.46
+Cb5 l5 0 25.0u IC=3.46
+Rb5 a5 l5 0.19
+Cs5 s5 0 34.632u IC=0.0
+R154x5 l5 0 1033
+R809x5 s5 0 1033.0
+Vg5 g5 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw5 w5 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump5 a5 0 I=v(g5)*v(a5)/3.410000
+Bpin5 s5 l5 I=max(0,v(s5)-v(l5)-0.0)/1000000000000.0
+Bdrv5 s5 l5 I=v(w5)*(v(s5)-v(l5))/.227
+Ileak5 0 l5 11.0u
+Bx5 x5 0 V=max(0,v(s5)-v(l5)-0.0)/1000000000000.0
+Bworst5 y5 0 V=max(v(a5),v(l5))
+.meas tran end5 FIND v(y5) AT=4.2m
+.meas tran worst5 MAX v(y5) FROM=4.2m TO=560m
+.meas tran sd5 FIND v(s5) AT=4.2m
+.meas tran sdr5 FIND v(s5) AT=140m
+.meas tran rebound5 MAX v(s5) FROM=140m TO=560m
+.meas tran high5 MAX v(x5) FROM=0 TO=140m
+.meas tran rest5 MAX v(y5) FROM=140m TO=560m
+.meas tran premature5 MAX v(y5) FROM=80m TO=560m
+.meas tran latearm5 MAX v(y5) FROM=130m TO=560m
+.meas tran arm5 MAX v(y5) FROM=150m TO=560m
+.meas tran rapid5 FIND v(l5) AT=1m
+.meas tran late5 FIND v(l5) AT=5m
+Cl6 a6 0 25.0u IC=3.46
+Cb6 l6 0 25.0u IC=3.46
+Rb6 a6 l6 0.19
+Cs6 s6 0 34.632u IC=1.5
+R154x6 l6 0 1033
+R809x6 s6 0 1033.0
+Vg6 g6 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw6 w6 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump6 a6 0 I=v(g6)*v(a6)/3.410000
+Bpin6 s6 l6 I=max(0,v(s6)-v(l6)-0.0)/4835.0
+Bdrv6 s6 l6 I=v(w6)*(v(s6)-v(l6))/.227
+Ileak6 0 l6 11.0u
+Bx6 x6 0 V=max(0,v(s6)-v(l6)-0.0)/4835.0
+Bworst6 y6 0 V=max(v(a6),v(l6))
+.meas tran end6 FIND v(y6) AT=4.2m
+.meas tran worst6 MAX v(y6) FROM=4.2m TO=560m
+.meas tran sd6 FIND v(s6) AT=4.2m
+.meas tran sdr6 FIND v(s6) AT=140m
+.meas tran rebound6 MAX v(s6) FROM=140m TO=560m
+.meas tran high6 MAX v(x6) FROM=0 TO=140m
+.meas tran rest6 MAX v(y6) FROM=140m TO=560m
+.meas tran premature6 MAX v(y6) FROM=80m TO=560m
+.meas tran latearm6 MAX v(y6) FROM=130m TO=560m
+.meas tran arm6 MAX v(y6) FROM=150m TO=560m
+.meas tran rapid6 FIND v(l6) AT=1m
+.meas tran late6 FIND v(l6) AT=5m
+Cl7 a7 0 25.0u IC=3.46
+Cb7 l7 0 25.0u IC=3.46
+Rb7 a7 l7 0.19
+Cs7 s7 0 34.632u IC=3.46
+R154x7 l7 0 1033
+R809x7 s7 0 1000000000000.0
+Vg7 g7 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw7 w7 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump7 a7 0 I=v(g7)*v(a7)/3.410000
+Bpin7 s7 l7 I=max(0,v(s7)-v(l7)-0.55)/1.0
+Bdrv7 s7 l7 I=v(w7)*(v(s7)-v(l7))/.227
+Ileak7 0 l7 11.0u
+Bx7 x7 0 V=max(0,v(s7)-v(l7)-0.55)/1.0
+Bworst7 y7 0 V=max(v(a7),v(l7))
+.meas tran end7 FIND v(y7) AT=4.2m
+.meas tran worst7 MAX v(y7) FROM=4.2m TO=560m
+.meas tran sd7 FIND v(s7) AT=4.2m
+.meas tran sdr7 FIND v(s7) AT=140m
+.meas tran rebound7 MAX v(s7) FROM=140m TO=560m
+.meas tran high7 MAX v(x7) FROM=0 TO=140m
+.meas tran rest7 MAX v(y7) FROM=140m TO=560m
+.meas tran premature7 MAX v(y7) FROM=80m TO=560m
+.meas tran latearm7 MAX v(y7) FROM=130m TO=560m
+.meas tran arm7 MAX v(y7) FROM=150m TO=560m
+.meas tran rapid7 FIND v(l7) AT=1m
+.meas tran late7 FIND v(l7) AT=5m
+Cl8 a8 0 25.0u IC=3.46
+Cb8 l8 0 25.0u IC=3.46
+Rb8 a8 l8 0.19
+Cs8 s8 0 34.632u IC=3.46
+R154x8 l8 0 1033
+R809x8 s8 0 1000000000000.0
+Vg8 g8 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw8 w8 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump8 a8 0 I=v(g8)*v(a8)/3.410000
+Bpin8 s8 l8 I=max(0,v(s8)-v(l8)-0.0)/4835.0
+Bdrv8 s8 l8 I=v(w8)*(v(s8)-v(l8))/.227
+Ileak8 0 l8 11.0u
+Bx8 x8 0 V=max(0,v(s8)-v(l8)-0.0)/4835.0
+Bworst8 y8 0 V=max(v(a8),v(l8))
+.meas tran end8 FIND v(y8) AT=4.2m
+.meas tran worst8 MAX v(y8) FROM=4.2m TO=560m
+.meas tran sd8 FIND v(s8) AT=4.2m
+.meas tran sdr8 FIND v(s8) AT=140m
+.meas tran rebound8 MAX v(s8) FROM=140m TO=560m
+.meas tran high8 MAX v(x8) FROM=0 TO=140m
+.meas tran rest8 MAX v(y8) FROM=140m TO=560m
+.meas tran premature8 MAX v(y8) FROM=80m TO=560m
+.meas tran latearm8 MAX v(y8) FROM=130m TO=560m
+.meas tran arm8 MAX v(y8) FROM=150m TO=560m
+.meas tran rapid8 FIND v(l8) AT=1m
+.meas tran late8 FIND v(l8) AT=5m
+Cl9 a9 0 25.0u IC=3.46
+Cb9 l9 0 25.0u IC=3.46
+Rb9 a9 l9 0.19
+Cs9 s9 0 34.632u IC=3.46
+R154x9 l9 0 1033
+R809x9 s9 0 1033.0
+Vg9 g9 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw9 w9 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump9 a9 0 I=v(g9)*v(a9)/3.410000
+Bpin9 s9 l9 I=max(0,v(s9)-v(l9)-0.0)/4835.0
+Bdrv9 s9 l9 I=v(w9)*(v(s9)-v(l9))/.227
+Ileak9 0 l9 11.0u
+Bx9 x9 0 V=max(0,v(s9)-v(l9)-0.0)/4835.0
+Bworst9 y9 0 V=max(v(a9),v(l9))
+.meas tran end9 FIND v(y9) AT=4.2m
+.meas tran worst9 MAX v(y9) FROM=4.2m TO=560m
+.meas tran sd9 FIND v(s9) AT=4.2m
+.meas tran sdr9 FIND v(s9) AT=140m
+.meas tran rebound9 MAX v(s9) FROM=140m TO=560m
+.meas tran high9 MAX v(x9) FROM=0 TO=140m
+.meas tran rest9 MAX v(y9) FROM=140m TO=560m
+.meas tran premature9 MAX v(y9) FROM=80m TO=560m
+.meas tran latearm9 MAX v(y9) FROM=130m TO=560m
+.meas tran arm9 MAX v(y9) FROM=150m TO=560m
+.meas tran rapid9 FIND v(l9) AT=1m
+.meas tran late9 FIND v(l9) AT=5m
+Cl10 a10 0 25.0u IC=3.46
+Cb10 l10 0 25.0u IC=3.46
+Rb10 a10 l10 0.19
+Cs10 s10 0 34.632u IC=3.46
+R154x10 l10 0 1033
+R809x10 s10 0 1033.0
+Vg10 g10 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw10 w10 0 PWL(0 1 0.40001000000000003m 1 0.40011m 0)
+Bdump10 a10 0 I=v(g10)*v(a10)/3.410000
+Bpin10 s10 l10 I=max(0,v(s10)-v(l10)-0.0)/4835.0
+Bdrv10 s10 l10 I=v(w10)*(v(s10)-v(l10))/.227
+Ileak10 0 l10 11.0u
+Bx10 x10 0 V=max(0,v(s10)-v(l10)-0.0)/4835.0
+Bworst10 y10 0 V=max(v(a10),v(l10))
+.meas tran end10 FIND v(y10) AT=4.2m
+.meas tran worst10 MAX v(y10) FROM=4.2m TO=560m
+.meas tran sd10 FIND v(s10) AT=4.2m
+.meas tran sdr10 FIND v(s10) AT=140m
+.meas tran rebound10 MAX v(s10) FROM=140m TO=560m
+.meas tran high10 MAX v(x10) FROM=0 TO=140m
+.meas tran rest10 MAX v(y10) FROM=140m TO=560m
+.meas tran premature10 MAX v(y10) FROM=80m TO=560m
+.meas tran latearm10 MAX v(y10) FROM=130m TO=560m
+.meas tran arm10 MAX v(y10) FROM=150m TO=560m
+.meas tran rapid10 FIND v(l10) AT=1m
+.meas tran late10 FIND v(l10) AT=5m
+Cl11 a11 0 25.0u IC=3.46
+Cb11 l11 0 25.0u IC=3.46
+Rb11 a11 l11 0.19
+Cs11 s11 0 34.632u IC=3.46
+R154x11 l11 0 1033
+R809x11 s11 0 1033.0
+Vg11 g11 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw11 w11 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump11 a11 0 I=v(g11)*v(a11)/3.410000
+Bpin11 s11 l11 I=max(0,v(s11)-v(l11)-0.0)/4835.0
+Bdrv11 s11 l11 I=v(w11)*(v(s11)-v(l11))/.227
+Ileak11 0 l11 11.0u
+Bx11 x11 0 V=max(0,v(s11)-v(l11)-0.0)/4835.0
+Bworst11 y11 0 V=max(v(a11),v(l11))
+.meas tran end11 FIND v(y11) AT=4.2m
+.meas tran worst11 MAX v(y11) FROM=4.2m TO=560m
+.meas tran sd11 FIND v(s11) AT=4.2m
+.meas tran sdr11 FIND v(s11) AT=140m
+.meas tran rebound11 MAX v(s11) FROM=140m TO=560m
+.meas tran high11 MAX v(x11) FROM=0 TO=140m
+.meas tran rest11 MAX v(y11) FROM=140m TO=560m
+.meas tran premature11 MAX v(y11) FROM=80m TO=560m
+.meas tran latearm11 MAX v(y11) FROM=130m TO=560m
+.meas tran arm11 MAX v(y11) FROM=150m TO=560m
+.meas tran rapid11 FIND v(l11) AT=1m
+.meas tran late11 FIND v(l11) AT=5m
+Cl12 a12 0 25.0u IC=3.46
+Cb12 l12 0 25.0u IC=3.46
+Rb12 a12 l12 0.19
+Cs12 s12 0 34.632u IC=3.46
+R154x12 l12 0 1033
+R809x12 s12 0 1033.0
+Vg12 g12 0 PWL(0 0 .295m 0 .2951m 1 1.0m 1 1.0001m 0)
+Vsw12 w12 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump12 a12 0 I=v(g12)*v(a12)/3.410000
+Bpin12 s12 l12 I=max(0,v(s12)-v(l12)-0.0)/4835.0
+Bdrv12 s12 l12 I=v(w12)*(v(s12)-v(l12))/.227
+Ileak12 0 l12 11.0u
+Bx12 x12 0 V=max(0,v(s12)-v(l12)-0.0)/4835.0
+Bworst12 y12 0 V=max(v(a12),v(l12))
+.meas tran end12 FIND v(y12) AT=4.2m
+.meas tran worst12 MAX v(y12) FROM=4.2m TO=560m
+.meas tran sd12 FIND v(s12) AT=4.2m
+.meas tran sdr12 FIND v(s12) AT=140m
+.meas tran rebound12 MAX v(s12) FROM=140m TO=560m
+.meas tran high12 MAX v(x12) FROM=0 TO=140m
+.meas tran rest12 MAX v(y12) FROM=140m TO=560m
+.meas tran premature12 MAX v(y12) FROM=80m TO=560m
+.meas tran latearm12 MAX v(y12) FROM=130m TO=560m
+.meas tran arm12 MAX v(y12) FROM=150m TO=560m
+.meas tran rapid12 FIND v(l12) AT=1m
+.meas tran late12 FIND v(l12) AT=5m
+Cl13 a13 0 25.0u IC=3.46
+Cb13 l13 0 25.0u IC=3.46
+Rb13 a13 l13 0.19
+Cs13 s13 0 34.632u IC=3.46
+R154x13 l13 0 1033
+R809x13 s13 0 1033.0
+Vg13 g13 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw13 w13 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump13 a13 0 I=v(g13)*v(a13)/3.410000
+Bpin13 s13 l13 I=max(0,v(s13)-v(l13)-0.0)/4835.0
+Bdrv13 s13 l13 I=v(w13)*(v(s13)-v(l13))/.227
+Ileak13 0 l13 500.0u
+Bx13 x13 0 V=max(0,v(s13)-v(l13)-0.0)/4835.0
+Bworst13 y13 0 V=max(v(a13),v(l13))
+.meas tran end13 FIND v(y13) AT=4.2m
+.meas tran worst13 MAX v(y13) FROM=4.2m TO=560m
+.meas tran sd13 FIND v(s13) AT=4.2m
+.meas tran sdr13 FIND v(s13) AT=140m
+.meas tran rebound13 MAX v(s13) FROM=140m TO=560m
+.meas tran high13 MAX v(x13) FROM=0 TO=140m
+.meas tran rest13 MAX v(y13) FROM=140m TO=560m
+.meas tran premature13 MAX v(y13) FROM=80m TO=560m
+.meas tran latearm13 MAX v(y13) FROM=130m TO=560m
+.meas tran arm13 MAX v(y13) FROM=150m TO=560m
+.meas tran rapid13 FIND v(l13) AT=1m
+.meas tran late13 FIND v(l13) AT=5m
+Cl14 a14 0 25.0u IC=3.46
+Cb14 l14 0 25.0u IC=3.46
+Rb14 a14 l14 0.19
+Cs14 s14 0 54.632u IC=3.46
+R154x14 l14 0 1033
+R809x14 s14 0 1033.0
+Vg14 g14 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw14 w14 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump14 a14 0 I=v(g14)*v(a14)/3.410000
+Bpin14 s14 l14 I=max(0,v(s14)-v(l14)-0.0)/4835.0
+Bdrv14 s14 l14 I=v(w14)*(v(s14)-v(l14))/.227
+Ileak14 0 l14 11.0u
+Bx14 x14 0 V=max(0,v(s14)-v(l14)-0.0)/4835.0
+Bworst14 y14 0 V=max(v(a14),v(l14))
+.meas tran end14 FIND v(y14) AT=4.2m
+.meas tran worst14 MAX v(y14) FROM=4.2m TO=560m
+.meas tran sd14 FIND v(s14) AT=4.2m
+.meas tran sdr14 FIND v(s14) AT=140m
+.meas tran rebound14 MAX v(s14) FROM=140m TO=560m
+.meas tran high14 MAX v(x14) FROM=0 TO=140m
+.meas tran rest14 MAX v(y14) FROM=140m TO=560m
+.meas tran premature14 MAX v(y14) FROM=80m TO=560m
+.meas tran latearm14 MAX v(y14) FROM=130m TO=560m
+.meas tran arm14 MAX v(y14) FROM=150m TO=560m
+.meas tran rapid14 FIND v(l14) AT=1m
+.meas tran late14 FIND v(l14) AT=5m
+Cl15 a15 0 25.0u IC=3.46
+Cb15 l15 0 25.0u IC=3.46
+Rb15 a15 l15 0.19
+Cs15 s15 0 34.632u IC=3.46
+R154x15 l15 0 1033
+R809x15 s15 0 340.89
+Vg15 g15 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw15 w15 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump15 a15 0 I=v(g15)*v(a15)/3.410000
+Bpin15 s15 l15 I=max(0,v(s15)-v(l15)-0.0)/4835.0
+Bdrv15 s15 l15 I=v(w15)*(v(s15)-v(l15))/.227
+Ileak15 0 l15 11.0u
+Bx15 x15 0 V=max(0,v(s15)-v(l15)-0.0)/4835.0
+Bworst15 y15 0 V=max(v(a15),v(l15))
+.meas tran end15 FIND v(y15) AT=4.2m
+.meas tran worst15 MAX v(y15) FROM=4.2m TO=560m
+.meas tran sd15 FIND v(s15) AT=4.2m
+.meas tran sdr15 FIND v(s15) AT=140m
+.meas tran rebound15 MAX v(s15) FROM=140m TO=560m
+.meas tran high15 MAX v(x15) FROM=0 TO=140m
+.meas tran rest15 MAX v(y15) FROM=140m TO=560m
+.meas tran premature15 MAX v(y15) FROM=80m TO=560m
+.meas tran latearm15 MAX v(y15) FROM=130m TO=560m
+.meas tran arm15 MAX v(y15) FROM=150m TO=560m
+.meas tran rapid15 FIND v(l15) AT=1m
+.meas tran late15 FIND v(l15) AT=5m
+Cl16 a16 0 25.0u IC=3.46
+Cb16 l16 0 25.0u IC=3.46
+Rb16 a16 l16 0.19
+Cs16 s16 0 34.632u IC=3.46
+R154x16 l16 0 1033
+R809x16 s16 0 1033.0
+Vg16 g16 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw16 w16 0 PWL(0 1 0.00301m 1 0.00311m 0)
+Bdump16 a16 0 I=v(g16)*v(a16)/3.410000
+Bpin16 s16 l16 I=max(0,v(s16)-v(l16)-0.0)/4835.0
+Bdrv16 s16 l16 I=v(w16)*(v(s16)-v(l16))/.227
+Ileak16 0 l16 11.0u
+Bx16 x16 0 V=max(0,v(s16)-v(l16)-0.0)/4835.0
+Bworst16 y16 0 V=max(v(a16),v(l16))
+.meas tran end16 FIND v(y16) AT=4.2m
+.meas tran worst16 MAX v(y16) FROM=4.2m TO=560m
+.meas tran sd16 FIND v(s16) AT=4.2m
+.meas tran sdr16 FIND v(s16) AT=140m
+.meas tran rebound16 MAX v(s16) FROM=140m TO=560m
+.meas tran high16 MAX v(x16) FROM=0 TO=140m
+.meas tran rest16 MAX v(y16) FROM=140m TO=560m
+.meas tran premature16 MAX v(y16) FROM=80m TO=560m
+.meas tran latearm16 MAX v(y16) FROM=130m TO=560m
+.meas tran arm16 MAX v(y16) FROM=150m TO=560m
+.meas tran rapid16 FIND v(l16) AT=1m
+.meas tran late16 FIND v(l16) AT=5m
+Cl17 a17 0 25.0u IC=3.46
+Cb17 l17 0 25.0u IC=3.46
+Rb17 a17 l17 0.19
+Cs17 s17 0 34.632u IC=3.46
+R154x17 l17 0 1033
+R809x17 s17 0 1033.0
+Vg17 g17 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw17 w17 0 PWL(0 1 0.01001m 1 0.010110000000000001m 0)
+Bdump17 a17 0 I=v(g17)*v(a17)/3.410000
+Bpin17 s17 l17 I=max(0,v(s17)-v(l17)-0.0)/4835.0
+Bdrv17 s17 l17 I=v(w17)*(v(s17)-v(l17))/.227
+Ileak17 0 l17 11.0u
+Bx17 x17 0 V=max(0,v(s17)-v(l17)-0.0)/4835.0
+Bworst17 y17 0 V=max(v(a17),v(l17))
+.meas tran end17 FIND v(y17) AT=4.2m
+.meas tran worst17 MAX v(y17) FROM=4.2m TO=560m
+.meas tran sd17 FIND v(s17) AT=4.2m
+.meas tran sdr17 FIND v(s17) AT=140m
+.meas tran rebound17 MAX v(s17) FROM=140m TO=560m
+.meas tran high17 MAX v(x17) FROM=0 TO=140m
+.meas tran rest17 MAX v(y17) FROM=140m TO=560m
+.meas tran premature17 MAX v(y17) FROM=80m TO=560m
+.meas tran latearm17 MAX v(y17) FROM=130m TO=560m
+.meas tran arm17 MAX v(y17) FROM=150m TO=560m
+.meas tran rapid17 FIND v(l17) AT=1m
+.meas tran late17 FIND v(l17) AT=5m
+Cl18 a18 0 25.0u IC=3.46
+Cb18 l18 0 25.0u IC=3.46
+Rb18 a18 l18 0.19
+Cs18 s18 0 34.632u IC=3.46
+R154x18 l18 0 1033
+R809x18 s18 0 1033.0
+Vg18 g18 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw18 w18 0 PWL(0 1 0.02001m 1 0.02011m 0)
+Bdump18 a18 0 I=v(g18)*v(a18)/3.410000
+Bpin18 s18 l18 I=max(0,v(s18)-v(l18)-0.0)/4835.0
+Bdrv18 s18 l18 I=v(w18)*(v(s18)-v(l18))/.227
+Ileak18 0 l18 11.0u
+Bx18 x18 0 V=max(0,v(s18)-v(l18)-0.0)/4835.0
+Bworst18 y18 0 V=max(v(a18),v(l18))
+.meas tran end18 FIND v(y18) AT=4.2m
+.meas tran worst18 MAX v(y18) FROM=4.2m TO=560m
+.meas tran sd18 FIND v(s18) AT=4.2m
+.meas tran sdr18 FIND v(s18) AT=140m
+.meas tran rebound18 MAX v(s18) FROM=140m TO=560m
+.meas tran high18 MAX v(x18) FROM=0 TO=140m
+.meas tran rest18 MAX v(y18) FROM=140m TO=560m
+.meas tran premature18 MAX v(y18) FROM=80m TO=560m
+.meas tran latearm18 MAX v(y18) FROM=130m TO=560m
+.meas tran arm18 MAX v(y18) FROM=150m TO=560m
+.meas tran rapid18 FIND v(l18) AT=1m
+.meas tran late18 FIND v(l18) AT=5m
+Cl19 a19 0 25.0u IC=3.46
+Cb19 l19 0 25.0u IC=3.46
+Rb19 a19 l19 0.19
+Cs19 s19 0 34.632u IC=3.46
+R154x19 l19 0 1033
+R809x19 s19 0 1033.0
+Vg19 g19 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw19 w19 0 PWL(0 1 0.050010000000000006m 1 0.05011m 0)
+Bdump19 a19 0 I=v(g19)*v(a19)/3.410000
+Bpin19 s19 l19 I=max(0,v(s19)-v(l19)-0.0)/4835.0
+Bdrv19 s19 l19 I=v(w19)*(v(s19)-v(l19))/.227
+Ileak19 0 l19 11.0u
+Bx19 x19 0 V=max(0,v(s19)-v(l19)-0.0)/4835.0
+Bworst19 y19 0 V=max(v(a19),v(l19))
+.meas tran end19 FIND v(y19) AT=4.2m
+.meas tran worst19 MAX v(y19) FROM=4.2m TO=560m
+.meas tran sd19 FIND v(s19) AT=4.2m
+.meas tran sdr19 FIND v(s19) AT=140m
+.meas tran rebound19 MAX v(s19) FROM=140m TO=560m
+.meas tran high19 MAX v(x19) FROM=0 TO=140m
+.meas tran rest19 MAX v(y19) FROM=140m TO=560m
+.meas tran premature19 MAX v(y19) FROM=80m TO=560m
+.meas tran latearm19 MAX v(y19) FROM=130m TO=560m
+.meas tran arm19 MAX v(y19) FROM=150m TO=560m
+.meas tran rapid19 FIND v(l19) AT=1m
+.meas tran late19 FIND v(l19) AT=5m
+Cl20 a20 0 25.0u IC=3.46
+Cb20 l20 0 25.0u IC=3.46
+Rb20 a20 l20 0.19
+Cs20 s20 0 34.632u IC=3.46
+R154x20 l20 0 1033
+R809x20 s20 0 1033.0
+Vg20 g20 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw20 w20 0 PWL(0 1 0.10001m 1 0.10011m 0)
+Bdump20 a20 0 I=v(g20)*v(a20)/3.410000
+Bpin20 s20 l20 I=max(0,v(s20)-v(l20)-0.0)/4835.0
+Bdrv20 s20 l20 I=v(w20)*(v(s20)-v(l20))/.227
+Ileak20 0 l20 11.0u
+Bx20 x20 0 V=max(0,v(s20)-v(l20)-0.0)/4835.0
+Bworst20 y20 0 V=max(v(a20),v(l20))
+.meas tran end20 FIND v(y20) AT=4.2m
+.meas tran worst20 MAX v(y20) FROM=4.2m TO=560m
+.meas tran sd20 FIND v(s20) AT=4.2m
+.meas tran sdr20 FIND v(s20) AT=140m
+.meas tran rebound20 MAX v(s20) FROM=140m TO=560m
+.meas tran high20 MAX v(x20) FROM=0 TO=140m
+.meas tran rest20 MAX v(y20) FROM=140m TO=560m
+.meas tran premature20 MAX v(y20) FROM=80m TO=560m
+.meas tran latearm20 MAX v(y20) FROM=130m TO=560m
+.meas tran arm20 MAX v(y20) FROM=150m TO=560m
+.meas tran rapid20 FIND v(l20) AT=1m
+.meas tran late20 FIND v(l20) AT=5m
+Cl21 a21 0 25.0u IC=3.46
+Cb21 l21 0 25.0u IC=3.46
+Rb21 a21 l21 0.19
+Cs21 s21 0 34.632u IC=3.46
+R154x21 l21 0 1033
+R809x21 s21 0 1033.0
+Vg21 g21 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw21 w21 0 PWL(0 1 0.30001m 1 0.30011m 0)
+Bdump21 a21 0 I=v(g21)*v(a21)/3.410000
+Bpin21 s21 l21 I=max(0,v(s21)-v(l21)-0.0)/4835.0
+Bdrv21 s21 l21 I=v(w21)*(v(s21)-v(l21))/.227
+Ileak21 0 l21 11.0u
+Bx21 x21 0 V=max(0,v(s21)-v(l21)-0.0)/4835.0
+Bworst21 y21 0 V=max(v(a21),v(l21))
+.meas tran end21 FIND v(y21) AT=4.2m
+.meas tran worst21 MAX v(y21) FROM=4.2m TO=560m
+.meas tran sd21 FIND v(s21) AT=4.2m
+.meas tran sdr21 FIND v(s21) AT=140m
+.meas tran rebound21 MAX v(s21) FROM=140m TO=560m
+.meas tran high21 MAX v(x21) FROM=0 TO=140m
+.meas tran rest21 MAX v(y21) FROM=140m TO=560m
+.meas tran premature21 MAX v(y21) FROM=80m TO=560m
+.meas tran latearm21 MAX v(y21) FROM=130m TO=560m
+.meas tran arm21 MAX v(y21) FROM=150m TO=560m
+.meas tran rapid21 FIND v(l21) AT=1m
+.meas tran late21 FIND v(l21) AT=5m
+Cl22 a22 0 25.0u IC=3.46
+Cb22 l22 0 25.0u IC=3.46
+Rb22 a22 l22 0.19
+Cs22 s22 0 34.632u IC=3.46
+R154x22 l22 0 1033
+R809x22 s22 0 1033.0
+Vg22 g22 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw22 w22 0 PWL(0 1 0.6000099999999999m 1 0.60011m 0)
+Bdump22 a22 0 I=v(g22)*v(a22)/3.410000
+Bpin22 s22 l22 I=max(0,v(s22)-v(l22)-0.0)/4835.0
+Bdrv22 s22 l22 I=v(w22)*(v(s22)-v(l22))/.227
+Ileak22 0 l22 11.0u
+Bx22 x22 0 V=max(0,v(s22)-v(l22)-0.0)/4835.0
+Bworst22 y22 0 V=max(v(a22),v(l22))
+.meas tran end22 FIND v(y22) AT=4.2m
+.meas tran worst22 MAX v(y22) FROM=4.2m TO=560m
+.meas tran sd22 FIND v(s22) AT=4.2m
+.meas tran sdr22 FIND v(s22) AT=140m
+.meas tran rebound22 MAX v(s22) FROM=140m TO=560m
+.meas tran high22 MAX v(x22) FROM=0 TO=140m
+.meas tran rest22 MAX v(y22) FROM=140m TO=560m
+.meas tran premature22 MAX v(y22) FROM=80m TO=560m
+.meas tran latearm22 MAX v(y22) FROM=130m TO=560m
+.meas tran arm22 MAX v(y22) FROM=150m TO=560m
+.meas tran rapid22 FIND v(l22) AT=1m
+.meas tran late22 FIND v(l22) AT=5m
+Cl23 a23 0 25.0u IC=3.46
+Cb23 l23 0 25.0u IC=3.46
+Rb23 a23 l23 0.19
+Cs23 s23 0 34.632u IC=3.46
+R154x23 l23 0 1033
+R809x23 s23 0 1033.0
+Vg23 g23 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw23 w23 0 PWL(0 1 1.00001m 1 1.00011m 0)
+Bdump23 a23 0 I=v(g23)*v(a23)/3.410000
+Bpin23 s23 l23 I=max(0,v(s23)-v(l23)-0.0)/4835.0
+Bdrv23 s23 l23 I=v(w23)*(v(s23)-v(l23))/.227
+Ileak23 0 l23 11.0u
+Bx23 x23 0 V=max(0,v(s23)-v(l23)-0.0)/4835.0
+Bworst23 y23 0 V=max(v(a23),v(l23))
+.meas tran end23 FIND v(y23) AT=4.2m
+.meas tran worst23 MAX v(y23) FROM=4.2m TO=560m
+.meas tran sd23 FIND v(s23) AT=4.2m
+.meas tran sdr23 FIND v(s23) AT=140m
+.meas tran rebound23 MAX v(s23) FROM=140m TO=560m
+.meas tran high23 MAX v(x23) FROM=0 TO=140m
+.meas tran rest23 MAX v(y23) FROM=140m TO=560m
+.meas tran premature23 MAX v(y23) FROM=80m TO=560m
+.meas tran latearm23 MAX v(y23) FROM=130m TO=560m
+.meas tran arm23 MAX v(y23) FROM=150m TO=560m
+.meas tran rapid23 FIND v(l23) AT=1m
+.meas tran late23 FIND v(l23) AT=5m
+Cl24 a24 0 25.0u IC=3.46
+Cb24 l24 0 25.0u IC=3.46
+Rb24 a24 l24 0.19
+Cs24 s24 0 34.632u IC=3.46
+R154x24 l24 0 1033
+R809x24 s24 0 1033.0
+Vg24 g24 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw24 w24 0 PWL(0 1 2.50001m 1 2.50011m 0)
+Bdump24 a24 0 I=v(g24)*v(a24)/3.410000
+Bpin24 s24 l24 I=max(0,v(s24)-v(l24)-0.0)/4835.0
+Bdrv24 s24 l24 I=v(w24)*(v(s24)-v(l24))/.227
+Ileak24 0 l24 11.0u
+Bx24 x24 0 V=max(0,v(s24)-v(l24)-0.0)/4835.0
+Bworst24 y24 0 V=max(v(a24),v(l24))
+.meas tran end24 FIND v(y24) AT=4.2m
+.meas tran worst24 MAX v(y24) FROM=4.2m TO=560m
+.meas tran sd24 FIND v(s24) AT=4.2m
+.meas tran sdr24 FIND v(s24) AT=140m
+.meas tran rebound24 MAX v(s24) FROM=140m TO=560m
+.meas tran high24 MAX v(x24) FROM=0 TO=140m
+.meas tran rest24 MAX v(y24) FROM=140m TO=560m
+.meas tran premature24 MAX v(y24) FROM=80m TO=560m
+.meas tran latearm24 MAX v(y24) FROM=130m TO=560m
+.meas tran arm24 MAX v(y24) FROM=150m TO=560m
+.meas tran rapid24 FIND v(l24) AT=1m
+.meas tran late24 FIND v(l24) AT=5m
+Cl25 a25 0 25.0u IC=3.46
+Cb25 l25 0 25.0u IC=3.46
+Rb25 a25 l25 0.19
+Cs25 s25 0 34.632u IC=3.46
+R154x25 l25 0 1033
+R809x25 s25 0 1033.0
+Vg25 g25 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw25 w25 0 PWL(0 1 4.00001m 1 4.00011m 0)
+Bdump25 a25 0 I=v(g25)*v(a25)/3.410000
+Bpin25 s25 l25 I=max(0,v(s25)-v(l25)-0.0)/4835.0
+Bdrv25 s25 l25 I=v(w25)*(v(s25)-v(l25))/.227
+Ileak25 0 l25 11.0u
+Bx25 x25 0 V=max(0,v(s25)-v(l25)-0.0)/4835.0
+Bworst25 y25 0 V=max(v(a25),v(l25))
+.meas tran end25 FIND v(y25) AT=4.2m
+.meas tran worst25 MAX v(y25) FROM=4.2m TO=560m
+.meas tran sd25 FIND v(s25) AT=4.2m
+.meas tran sdr25 FIND v(s25) AT=140m
+.meas tran rebound25 MAX v(s25) FROM=140m TO=560m
+.meas tran high25 MAX v(x25) FROM=0 TO=140m
+.meas tran rest25 MAX v(y25) FROM=140m TO=560m
+.meas tran premature25 MAX v(y25) FROM=80m TO=560m
+.meas tran latearm25 MAX v(y25) FROM=130m TO=560m
+.meas tran arm25 MAX v(y25) FROM=150m TO=560m
+.meas tran rapid25 FIND v(l25) AT=1m
+.meas tran late25 FIND v(l25) AT=5m
+Cl26 a26 0 25.0u IC=3.46
+Cb26 l26 0 25.0u IC=3.46
+Rb26 a26 l26 0.19
+Cs26 s26 0 34.632u IC=3.46
+R154x26 l26 0 1033
+R809x26 s26 0 1033.0
+Vg26 g26 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw26 w26 0 PWL(0 1 4.21001m 1 4.21011m 0)
+Bdump26 a26 0 I=v(g26)*v(a26)/3.410000
+Bpin26 s26 l26 I=max(0,v(s26)-v(l26)-0.0)/4835.0
+Bdrv26 s26 l26 I=v(w26)*(v(s26)-v(l26))/.227
+Ileak26 0 l26 11.0u
+Bx26 x26 0 V=max(0,v(s26)-v(l26)-0.0)/4835.0
+Bworst26 y26 0 V=max(v(a26),v(l26))
+.meas tran end26 FIND v(y26) AT=4.2m
+.meas tran worst26 MAX v(y26) FROM=4.2m TO=560m
+.meas tran sd26 FIND v(s26) AT=4.2m
+.meas tran sdr26 FIND v(s26) AT=140m
+.meas tran rebound26 MAX v(s26) FROM=140m TO=560m
+.meas tran high26 MAX v(x26) FROM=0 TO=140m
+.meas tran rest26 MAX v(y26) FROM=140m TO=560m
+.meas tran premature26 MAX v(y26) FROM=80m TO=560m
+.meas tran latearm26 MAX v(y26) FROM=130m TO=560m
+.meas tran arm26 MAX v(y26) FROM=150m TO=560m
+.meas tran rapid26 FIND v(l26) AT=1m
+.meas tran late26 FIND v(l26) AT=5m
+Cl27 a27 0 39.0u IC=3.46
+Cb27 l27 0 39.0u IC=3.46
+Rb27 a27 l27 0.19
+Cs27 s27 0 34.632u IC=3.46
+R154x27 l27 0 1033
+R809x27 s27 0 1033.0
+Vg27 g27 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw27 w27 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump27 a27 0 I=v(g27)*v(a27)/3.410000
+Bpin27 s27 l27 I=max(0,v(s27)-v(l27)-0.0)/1000000000000.0
+Bdrv27 s27 l27 I=v(w27)*(v(s27)-v(l27))/.227
+Ileak27 0 l27 11.0u
+Bx27 x27 0 V=max(0,v(s27)-v(l27)-0.0)/1000000000000.0
+Bworst27 y27 0 V=max(v(a27),v(l27))
+.meas tran end27 FIND v(y27) AT=4.2m
+.meas tran worst27 MAX v(y27) FROM=4.2m TO=560m
+.meas tran sd27 FIND v(s27) AT=4.2m
+.meas tran sdr27 FIND v(s27) AT=140m
+.meas tran rebound27 MAX v(s27) FROM=140m TO=560m
+.meas tran high27 MAX v(x27) FROM=0 TO=140m
+.meas tran rest27 MAX v(y27) FROM=140m TO=560m
+.meas tran premature27 MAX v(y27) FROM=80m TO=560m
+.meas tran latearm27 MAX v(y27) FROM=130m TO=560m
+.meas tran arm27 MAX v(y27) FROM=150m TO=560m
+.meas tran rapid27 FIND v(l27) AT=1m
+.meas tran late27 FIND v(l27) AT=5m
+Cl28 a28 0 39.0u IC=3.46
+Cb28 l28 0 39.0u IC=3.46
+Rb28 a28 l28 0.19
+Cs28 s28 0 34.632u IC=3.46
+R154x28 l28 0 1033
+R809x28 s28 0 1033.0
+Vg28 g28 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw28 w28 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump28 a28 0 I=v(g28)*v(a28)/3.410000
+Bpin28 s28 l28 I=max(0,v(s28)-v(l28)-0.0)/4835.0
+Bdrv28 s28 l28 I=v(w28)*(v(s28)-v(l28))/.227
+Ileak28 0 l28 11.0u
+Bx28 x28 0 V=max(0,v(s28)-v(l28)-0.0)/4835.0
+Bworst28 y28 0 V=max(v(a28),v(l28))
+.meas tran end28 FIND v(y28) AT=4.2m
+.meas tran worst28 MAX v(y28) FROM=4.2m TO=560m
+.meas tran sd28 FIND v(s28) AT=4.2m
+.meas tran sdr28 FIND v(s28) AT=140m
+.meas tran rebound28 MAX v(s28) FROM=140m TO=560m
+.meas tran high28 MAX v(x28) FROM=0 TO=140m
+.meas tran rest28 MAX v(y28) FROM=140m TO=560m
+.meas tran premature28 MAX v(y28) FROM=80m TO=560m
+.meas tran latearm28 MAX v(y28) FROM=130m TO=560m
+.meas tran arm28 MAX v(y28) FROM=150m TO=560m
+.meas tran rapid28 FIND v(l28) AT=1m
+.meas tran late28 FIND v(l28) AT=5m
+Cl29 a29 0 39.0u IC=3.46
+Cb29 l29 0 39.0u IC=3.46
+Rb29 a29 l29 0.19
+Cs29 s29 0 34.632u IC=3.46
+R154x29 l29 0 1033
+R809x29 s29 0 1033.0
+Vg29 g29 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw29 w29 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump29 a29 0 I=v(g29)*v(a29)/3.410000
+Bpin29 s29 l29 I=max(0,v(s29)-v(l29)-0.25)/4835.0
+Bdrv29 s29 l29 I=v(w29)*(v(s29)-v(l29))/.227
+Ileak29 0 l29 11.0u
+Bx29 x29 0 V=max(0,v(s29)-v(l29)-0.25)/4835.0
+Bworst29 y29 0 V=max(v(a29),v(l29))
+.meas tran end29 FIND v(y29) AT=4.2m
+.meas tran worst29 MAX v(y29) FROM=4.2m TO=560m
+.meas tran sd29 FIND v(s29) AT=4.2m
+.meas tran sdr29 FIND v(s29) AT=140m
+.meas tran rebound29 MAX v(s29) FROM=140m TO=560m
+.meas tran high29 MAX v(x29) FROM=0 TO=140m
+.meas tran rest29 MAX v(y29) FROM=140m TO=560m
+.meas tran premature29 MAX v(y29) FROM=80m TO=560m
+.meas tran latearm29 MAX v(y29) FROM=130m TO=560m
+.meas tran arm29 MAX v(y29) FROM=150m TO=560m
+.meas tran rapid29 FIND v(l29) AT=1m
+.meas tran late29 FIND v(l29) AT=5m
+Cl30 a30 0 39.0u IC=3.46
+Cb30 l30 0 39.0u IC=3.46
+Rb30 a30 l30 0.19
+Cs30 s30 0 34.632u IC=3.46
+R154x30 l30 0 1033
+R809x30 s30 0 1033.0
+Vg30 g30 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw30 w30 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump30 a30 0 I=v(g30)*v(a30)/3.410000
+Bpin30 s30 l30 I=max(0,v(s30)-v(l30)-0.0)/2417.5
+Bdrv30 s30 l30 I=v(w30)*(v(s30)-v(l30))/.227
+Ileak30 0 l30 11.0u
+Bx30 x30 0 V=max(0,v(s30)-v(l30)-0.0)/2417.5
+Bworst30 y30 0 V=max(v(a30),v(l30))
+.meas tran end30 FIND v(y30) AT=4.2m
+.meas tran worst30 MAX v(y30) FROM=4.2m TO=560m
+.meas tran sd30 FIND v(s30) AT=4.2m
+.meas tran sdr30 FIND v(s30) AT=140m
+.meas tran rebound30 MAX v(s30) FROM=140m TO=560m
+.meas tran high30 MAX v(x30) FROM=0 TO=140m
+.meas tran rest30 MAX v(y30) FROM=140m TO=560m
+.meas tran premature30 MAX v(y30) FROM=80m TO=560m
+.meas tran latearm30 MAX v(y30) FROM=130m TO=560m
+.meas tran arm30 MAX v(y30) FROM=150m TO=560m
+.meas tran rapid30 FIND v(l30) AT=1m
+.meas tran late30 FIND v(l30) AT=5m
+Cl31 a31 0 39.0u IC=3.46
+Cb31 l31 0 39.0u IC=3.46
+Rb31 a31 l31 0.19
+Cs31 s31 0 34.632u IC=3.46
+R154x31 l31 0 1033
+R809x31 s31 0 1033.0
+Vg31 g31 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw31 w31 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump31 a31 0 I=v(g31)*v(a31)/3.410000
+Bpin31 s31 l31 I=max(0,v(s31)-v(l31)-0.25)/50.0
+Bdrv31 s31 l31 I=v(w31)*(v(s31)-v(l31))/.227
+Ileak31 0 l31 11.0u
+Bx31 x31 0 V=max(0,v(s31)-v(l31)-0.25)/50.0
+Bworst31 y31 0 V=max(v(a31),v(l31))
+.meas tran end31 FIND v(y31) AT=4.2m
+.meas tran worst31 MAX v(y31) FROM=4.2m TO=560m
+.meas tran sd31 FIND v(s31) AT=4.2m
+.meas tran sdr31 FIND v(s31) AT=140m
+.meas tran rebound31 MAX v(s31) FROM=140m TO=560m
+.meas tran high31 MAX v(x31) FROM=0 TO=140m
+.meas tran rest31 MAX v(y31) FROM=140m TO=560m
+.meas tran premature31 MAX v(y31) FROM=80m TO=560m
+.meas tran latearm31 MAX v(y31) FROM=130m TO=560m
+.meas tran arm31 MAX v(y31) FROM=150m TO=560m
+.meas tran rapid31 FIND v(l31) AT=1m
+.meas tran late31 FIND v(l31) AT=5m
+Cl32 a32 0 39.0u IC=3.46
+Cb32 l32 0 39.0u IC=3.46
+Rb32 a32 l32 0.19
+Cs32 s32 0 34.632u IC=0.0
+R154x32 l32 0 1033
+R809x32 s32 0 1033.0
+Vg32 g32 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw32 w32 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump32 a32 0 I=v(g32)*v(a32)/3.410000
+Bpin32 s32 l32 I=max(0,v(s32)-v(l32)-0.0)/1000000000000.0
+Bdrv32 s32 l32 I=v(w32)*(v(s32)-v(l32))/.227
+Ileak32 0 l32 11.0u
+Bx32 x32 0 V=max(0,v(s32)-v(l32)-0.0)/1000000000000.0
+Bworst32 y32 0 V=max(v(a32),v(l32))
+.meas tran end32 FIND v(y32) AT=4.2m
+.meas tran worst32 MAX v(y32) FROM=4.2m TO=560m
+.meas tran sd32 FIND v(s32) AT=4.2m
+.meas tran sdr32 FIND v(s32) AT=140m
+.meas tran rebound32 MAX v(s32) FROM=140m TO=560m
+.meas tran high32 MAX v(x32) FROM=0 TO=140m
+.meas tran rest32 MAX v(y32) FROM=140m TO=560m
+.meas tran premature32 MAX v(y32) FROM=80m TO=560m
+.meas tran latearm32 MAX v(y32) FROM=130m TO=560m
+.meas tran arm32 MAX v(y32) FROM=150m TO=560m
+.meas tran rapid32 FIND v(l32) AT=1m
+.meas tran late32 FIND v(l32) AT=5m
+Cl33 a33 0 39.0u IC=3.46
+Cb33 l33 0 39.0u IC=3.46
+Rb33 a33 l33 0.19
+Cs33 s33 0 34.632u IC=1.5
+R154x33 l33 0 1033
+R809x33 s33 0 1033.0
+Vg33 g33 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw33 w33 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump33 a33 0 I=v(g33)*v(a33)/3.410000
+Bpin33 s33 l33 I=max(0,v(s33)-v(l33)-0.0)/4835.0
+Bdrv33 s33 l33 I=v(w33)*(v(s33)-v(l33))/.227
+Ileak33 0 l33 11.0u
+Bx33 x33 0 V=max(0,v(s33)-v(l33)-0.0)/4835.0
+Bworst33 y33 0 V=max(v(a33),v(l33))
+.meas tran end33 FIND v(y33) AT=4.2m
+.meas tran worst33 MAX v(y33) FROM=4.2m TO=560m
+.meas tran sd33 FIND v(s33) AT=4.2m
+.meas tran sdr33 FIND v(s33) AT=140m
+.meas tran rebound33 MAX v(s33) FROM=140m TO=560m
+.meas tran high33 MAX v(x33) FROM=0 TO=140m
+.meas tran rest33 MAX v(y33) FROM=140m TO=560m
+.meas tran premature33 MAX v(y33) FROM=80m TO=560m
+.meas tran latearm33 MAX v(y33) FROM=130m TO=560m
+.meas tran arm33 MAX v(y33) FROM=150m TO=560m
+.meas tran rapid33 FIND v(l33) AT=1m
+.meas tran late33 FIND v(l33) AT=5m
+Cl34 a34 0 39.0u IC=3.46
+Cb34 l34 0 39.0u IC=3.46
+Rb34 a34 l34 0.19
+Cs34 s34 0 34.632u IC=3.46
+R154x34 l34 0 1033
+R809x34 s34 0 1000000000000.0
+Vg34 g34 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw34 w34 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump34 a34 0 I=v(g34)*v(a34)/3.410000
+Bpin34 s34 l34 I=max(0,v(s34)-v(l34)-0.55)/1.0
+Bdrv34 s34 l34 I=v(w34)*(v(s34)-v(l34))/.227
+Ileak34 0 l34 11.0u
+Bx34 x34 0 V=max(0,v(s34)-v(l34)-0.55)/1.0
+Bworst34 y34 0 V=max(v(a34),v(l34))
+.meas tran end34 FIND v(y34) AT=4.2m
+.meas tran worst34 MAX v(y34) FROM=4.2m TO=560m
+.meas tran sd34 FIND v(s34) AT=4.2m
+.meas tran sdr34 FIND v(s34) AT=140m
+.meas tran rebound34 MAX v(s34) FROM=140m TO=560m
+.meas tran high34 MAX v(x34) FROM=0 TO=140m
+.meas tran rest34 MAX v(y34) FROM=140m TO=560m
+.meas tran premature34 MAX v(y34) FROM=80m TO=560m
+.meas tran latearm34 MAX v(y34) FROM=130m TO=560m
+.meas tran arm34 MAX v(y34) FROM=150m TO=560m
+.meas tran rapid34 FIND v(l34) AT=1m
+.meas tran late34 FIND v(l34) AT=5m
+Cl35 a35 0 39.0u IC=3.46
+Cb35 l35 0 39.0u IC=3.46
+Rb35 a35 l35 0.19
+Cs35 s35 0 34.632u IC=3.46
+R154x35 l35 0 1033
+R809x35 s35 0 1000000000000.0
+Vg35 g35 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw35 w35 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump35 a35 0 I=v(g35)*v(a35)/3.410000
+Bpin35 s35 l35 I=max(0,v(s35)-v(l35)-0.0)/4835.0
+Bdrv35 s35 l35 I=v(w35)*(v(s35)-v(l35))/.227
+Ileak35 0 l35 11.0u
+Bx35 x35 0 V=max(0,v(s35)-v(l35)-0.0)/4835.0
+Bworst35 y35 0 V=max(v(a35),v(l35))
+.meas tran end35 FIND v(y35) AT=4.2m
+.meas tran worst35 MAX v(y35) FROM=4.2m TO=560m
+.meas tran sd35 FIND v(s35) AT=4.2m
+.meas tran sdr35 FIND v(s35) AT=140m
+.meas tran rebound35 MAX v(s35) FROM=140m TO=560m
+.meas tran high35 MAX v(x35) FROM=0 TO=140m
+.meas tran rest35 MAX v(y35) FROM=140m TO=560m
+.meas tran premature35 MAX v(y35) FROM=80m TO=560m
+.meas tran latearm35 MAX v(y35) FROM=130m TO=560m
+.meas tran arm35 MAX v(y35) FROM=150m TO=560m
+.meas tran rapid35 FIND v(l35) AT=1m
+.meas tran late35 FIND v(l35) AT=5m
+Cl36 a36 0 39.0u IC=3.46
+Cb36 l36 0 39.0u IC=3.46
+Rb36 a36 l36 0.19
+Cs36 s36 0 34.632u IC=3.46
+R154x36 l36 0 1033
+R809x36 s36 0 1033.0
+Vg36 g36 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw36 w36 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump36 a36 0 I=v(g36)*v(a36)/3.410000
+Bpin36 s36 l36 I=max(0,v(s36)-v(l36)-0.0)/4835.0
+Bdrv36 s36 l36 I=v(w36)*(v(s36)-v(l36))/.227
+Ileak36 0 l36 11.0u
+Bx36 x36 0 V=max(0,v(s36)-v(l36)-0.0)/4835.0
+Bworst36 y36 0 V=max(v(a36),v(l36))
+.meas tran end36 FIND v(y36) AT=4.2m
+.meas tran worst36 MAX v(y36) FROM=4.2m TO=560m
+.meas tran sd36 FIND v(s36) AT=4.2m
+.meas tran sdr36 FIND v(s36) AT=140m
+.meas tran rebound36 MAX v(s36) FROM=140m TO=560m
+.meas tran high36 MAX v(x36) FROM=0 TO=140m
+.meas tran rest36 MAX v(y36) FROM=140m TO=560m
+.meas tran premature36 MAX v(y36) FROM=80m TO=560m
+.meas tran latearm36 MAX v(y36) FROM=130m TO=560m
+.meas tran arm36 MAX v(y36) FROM=150m TO=560m
+.meas tran rapid36 FIND v(l36) AT=1m
+.meas tran late36 FIND v(l36) AT=5m
+Cl37 a37 0 39.0u IC=3.46
+Cb37 l37 0 39.0u IC=3.46
+Rb37 a37 l37 0.19
+Cs37 s37 0 34.632u IC=3.46
+R154x37 l37 0 1033
+R809x37 s37 0 1033.0
+Vg37 g37 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw37 w37 0 PWL(0 1 0.40001000000000003m 1 0.40011m 0)
+Bdump37 a37 0 I=v(g37)*v(a37)/3.410000
+Bpin37 s37 l37 I=max(0,v(s37)-v(l37)-0.0)/4835.0
+Bdrv37 s37 l37 I=v(w37)*(v(s37)-v(l37))/.227
+Ileak37 0 l37 11.0u
+Bx37 x37 0 V=max(0,v(s37)-v(l37)-0.0)/4835.0
+Bworst37 y37 0 V=max(v(a37),v(l37))
+.meas tran end37 FIND v(y37) AT=4.2m
+.meas tran worst37 MAX v(y37) FROM=4.2m TO=560m
+.meas tran sd37 FIND v(s37) AT=4.2m
+.meas tran sdr37 FIND v(s37) AT=140m
+.meas tran rebound37 MAX v(s37) FROM=140m TO=560m
+.meas tran high37 MAX v(x37) FROM=0 TO=140m
+.meas tran rest37 MAX v(y37) FROM=140m TO=560m
+.meas tran premature37 MAX v(y37) FROM=80m TO=560m
+.meas tran latearm37 MAX v(y37) FROM=130m TO=560m
+.meas tran arm37 MAX v(y37) FROM=150m TO=560m
+.meas tran rapid37 FIND v(l37) AT=1m
+.meas tran late37 FIND v(l37) AT=5m
+Cl38 a38 0 39.0u IC=3.46
+Cb38 l38 0 39.0u IC=3.46
+Rb38 a38 l38 0.19
+Cs38 s38 0 34.632u IC=3.46
+R154x38 l38 0 1033
+R809x38 s38 0 1033.0
+Vg38 g38 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw38 w38 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump38 a38 0 I=v(g38)*v(a38)/3.410000
+Bpin38 s38 l38 I=max(0,v(s38)-v(l38)-0.0)/4835.0
+Bdrv38 s38 l38 I=v(w38)*(v(s38)-v(l38))/.227
+Ileak38 0 l38 11.0u
+Bx38 x38 0 V=max(0,v(s38)-v(l38)-0.0)/4835.0
+Bworst38 y38 0 V=max(v(a38),v(l38))
+.meas tran end38 FIND v(y38) AT=4.2m
+.meas tran worst38 MAX v(y38) FROM=4.2m TO=560m
+.meas tran sd38 FIND v(s38) AT=4.2m
+.meas tran sdr38 FIND v(s38) AT=140m
+.meas tran rebound38 MAX v(s38) FROM=140m TO=560m
+.meas tran high38 MAX v(x38) FROM=0 TO=140m
+.meas tran rest38 MAX v(y38) FROM=140m TO=560m
+.meas tran premature38 MAX v(y38) FROM=80m TO=560m
+.meas tran latearm38 MAX v(y38) FROM=130m TO=560m
+.meas tran arm38 MAX v(y38) FROM=150m TO=560m
+.meas tran rapid38 FIND v(l38) AT=1m
+.meas tran late38 FIND v(l38) AT=5m
+Cl39 a39 0 39.0u IC=3.46
+Cb39 l39 0 39.0u IC=3.46
+Rb39 a39 l39 0.19
+Cs39 s39 0 34.632u IC=3.46
+R154x39 l39 0 1033
+R809x39 s39 0 1033.0
+Vg39 g39 0 PWL(0 0 .295m 0 .2951m 1 1.0m 1 1.0001m 0)
+Vsw39 w39 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump39 a39 0 I=v(g39)*v(a39)/3.410000
+Bpin39 s39 l39 I=max(0,v(s39)-v(l39)-0.0)/4835.0
+Bdrv39 s39 l39 I=v(w39)*(v(s39)-v(l39))/.227
+Ileak39 0 l39 11.0u
+Bx39 x39 0 V=max(0,v(s39)-v(l39)-0.0)/4835.0
+Bworst39 y39 0 V=max(v(a39),v(l39))
+.meas tran end39 FIND v(y39) AT=4.2m
+.meas tran worst39 MAX v(y39) FROM=4.2m TO=560m
+.meas tran sd39 FIND v(s39) AT=4.2m
+.meas tran sdr39 FIND v(s39) AT=140m
+.meas tran rebound39 MAX v(s39) FROM=140m TO=560m
+.meas tran high39 MAX v(x39) FROM=0 TO=140m
+.meas tran rest39 MAX v(y39) FROM=140m TO=560m
+.meas tran premature39 MAX v(y39) FROM=80m TO=560m
+.meas tran latearm39 MAX v(y39) FROM=130m TO=560m
+.meas tran arm39 MAX v(y39) FROM=150m TO=560m
+.meas tran rapid39 FIND v(l39) AT=1m
+.meas tran late39 FIND v(l39) AT=5m
+Cl40 a40 0 39.0u IC=3.46
+Cb40 l40 0 39.0u IC=3.46
+Rb40 a40 l40 0.19
+Cs40 s40 0 34.632u IC=3.46
+R154x40 l40 0 1033
+R809x40 s40 0 1033.0
+Vg40 g40 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw40 w40 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump40 a40 0 I=v(g40)*v(a40)/3.410000
+Bpin40 s40 l40 I=max(0,v(s40)-v(l40)-0.0)/4835.0
+Bdrv40 s40 l40 I=v(w40)*(v(s40)-v(l40))/.227
+Ileak40 0 l40 500.0u
+Bx40 x40 0 V=max(0,v(s40)-v(l40)-0.0)/4835.0
+Bworst40 y40 0 V=max(v(a40),v(l40))
+.meas tran end40 FIND v(y40) AT=4.2m
+.meas tran worst40 MAX v(y40) FROM=4.2m TO=560m
+.meas tran sd40 FIND v(s40) AT=4.2m
+.meas tran sdr40 FIND v(s40) AT=140m
+.meas tran rebound40 MAX v(s40) FROM=140m TO=560m
+.meas tran high40 MAX v(x40) FROM=0 TO=140m
+.meas tran rest40 MAX v(y40) FROM=140m TO=560m
+.meas tran premature40 MAX v(y40) FROM=80m TO=560m
+.meas tran latearm40 MAX v(y40) FROM=130m TO=560m
+.meas tran arm40 MAX v(y40) FROM=150m TO=560m
+.meas tran rapid40 FIND v(l40) AT=1m
+.meas tran late40 FIND v(l40) AT=5m
+Cl41 a41 0 39.0u IC=3.46
+Cb41 l41 0 39.0u IC=3.46
+Rb41 a41 l41 0.19
+Cs41 s41 0 54.632u IC=3.46
+R154x41 l41 0 1033
+R809x41 s41 0 1033.0
+Vg41 g41 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw41 w41 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump41 a41 0 I=v(g41)*v(a41)/3.410000
+Bpin41 s41 l41 I=max(0,v(s41)-v(l41)-0.0)/4835.0
+Bdrv41 s41 l41 I=v(w41)*(v(s41)-v(l41))/.227
+Ileak41 0 l41 11.0u
+Bx41 x41 0 V=max(0,v(s41)-v(l41)-0.0)/4835.0
+Bworst41 y41 0 V=max(v(a41),v(l41))
+.meas tran end41 FIND v(y41) AT=4.2m
+.meas tran worst41 MAX v(y41) FROM=4.2m TO=560m
+.meas tran sd41 FIND v(s41) AT=4.2m
+.meas tran sdr41 FIND v(s41) AT=140m
+.meas tran rebound41 MAX v(s41) FROM=140m TO=560m
+.meas tran high41 MAX v(x41) FROM=0 TO=140m
+.meas tran rest41 MAX v(y41) FROM=140m TO=560m
+.meas tran premature41 MAX v(y41) FROM=80m TO=560m
+.meas tran latearm41 MAX v(y41) FROM=130m TO=560m
+.meas tran arm41 MAX v(y41) FROM=150m TO=560m
+.meas tran rapid41 FIND v(l41) AT=1m
+.meas tran late41 FIND v(l41) AT=5m
+Cl42 a42 0 39.0u IC=3.46
+Cb42 l42 0 39.0u IC=3.46
+Rb42 a42 l42 0.19
+Cs42 s42 0 34.632u IC=3.46
+R154x42 l42 0 1033
+R809x42 s42 0 340.89
+Vg42 g42 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw42 w42 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump42 a42 0 I=v(g42)*v(a42)/3.410000
+Bpin42 s42 l42 I=max(0,v(s42)-v(l42)-0.0)/4835.0
+Bdrv42 s42 l42 I=v(w42)*(v(s42)-v(l42))/.227
+Ileak42 0 l42 11.0u
+Bx42 x42 0 V=max(0,v(s42)-v(l42)-0.0)/4835.0
+Bworst42 y42 0 V=max(v(a42),v(l42))
+.meas tran end42 FIND v(y42) AT=4.2m
+.meas tran worst42 MAX v(y42) FROM=4.2m TO=560m
+.meas tran sd42 FIND v(s42) AT=4.2m
+.meas tran sdr42 FIND v(s42) AT=140m
+.meas tran rebound42 MAX v(s42) FROM=140m TO=560m
+.meas tran high42 MAX v(x42) FROM=0 TO=140m
+.meas tran rest42 MAX v(y42) FROM=140m TO=560m
+.meas tran premature42 MAX v(y42) FROM=80m TO=560m
+.meas tran latearm42 MAX v(y42) FROM=130m TO=560m
+.meas tran arm42 MAX v(y42) FROM=150m TO=560m
+.meas tran rapid42 FIND v(l42) AT=1m
+.meas tran late42 FIND v(l42) AT=5m
+Cl43 a43 0 39.0u IC=3.46
+Cb43 l43 0 39.0u IC=3.46
+Rb43 a43 l43 0.19
+Cs43 s43 0 34.632u IC=3.46
+R154x43 l43 0 1033
+R809x43 s43 0 1033.0
+Vg43 g43 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw43 w43 0 PWL(0 1 0.00301m 1 0.00311m 0)
+Bdump43 a43 0 I=v(g43)*v(a43)/3.410000
+Bpin43 s43 l43 I=max(0,v(s43)-v(l43)-0.0)/4835.0
+Bdrv43 s43 l43 I=v(w43)*(v(s43)-v(l43))/.227
+Ileak43 0 l43 11.0u
+Bx43 x43 0 V=max(0,v(s43)-v(l43)-0.0)/4835.0
+Bworst43 y43 0 V=max(v(a43),v(l43))
+.meas tran end43 FIND v(y43) AT=4.2m
+.meas tran worst43 MAX v(y43) FROM=4.2m TO=560m
+.meas tran sd43 FIND v(s43) AT=4.2m
+.meas tran sdr43 FIND v(s43) AT=140m
+.meas tran rebound43 MAX v(s43) FROM=140m TO=560m
+.meas tran high43 MAX v(x43) FROM=0 TO=140m
+.meas tran rest43 MAX v(y43) FROM=140m TO=560m
+.meas tran premature43 MAX v(y43) FROM=80m TO=560m
+.meas tran latearm43 MAX v(y43) FROM=130m TO=560m
+.meas tran arm43 MAX v(y43) FROM=150m TO=560m
+.meas tran rapid43 FIND v(l43) AT=1m
+.meas tran late43 FIND v(l43) AT=5m
+Cl44 a44 0 39.0u IC=3.46
+Cb44 l44 0 39.0u IC=3.46
+Rb44 a44 l44 0.19
+Cs44 s44 0 34.632u IC=3.46
+R154x44 l44 0 1033
+R809x44 s44 0 1033.0
+Vg44 g44 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw44 w44 0 PWL(0 1 0.01001m 1 0.010110000000000001m 0)
+Bdump44 a44 0 I=v(g44)*v(a44)/3.410000
+Bpin44 s44 l44 I=max(0,v(s44)-v(l44)-0.0)/4835.0
+Bdrv44 s44 l44 I=v(w44)*(v(s44)-v(l44))/.227
+Ileak44 0 l44 11.0u
+Bx44 x44 0 V=max(0,v(s44)-v(l44)-0.0)/4835.0
+Bworst44 y44 0 V=max(v(a44),v(l44))
+.meas tran end44 FIND v(y44) AT=4.2m
+.meas tran worst44 MAX v(y44) FROM=4.2m TO=560m
+.meas tran sd44 FIND v(s44) AT=4.2m
+.meas tran sdr44 FIND v(s44) AT=140m
+.meas tran rebound44 MAX v(s44) FROM=140m TO=560m
+.meas tran high44 MAX v(x44) FROM=0 TO=140m
+.meas tran rest44 MAX v(y44) FROM=140m TO=560m
+.meas tran premature44 MAX v(y44) FROM=80m TO=560m
+.meas tran latearm44 MAX v(y44) FROM=130m TO=560m
+.meas tran arm44 MAX v(y44) FROM=150m TO=560m
+.meas tran rapid44 FIND v(l44) AT=1m
+.meas tran late44 FIND v(l44) AT=5m
+Cl45 a45 0 39.0u IC=3.46
+Cb45 l45 0 39.0u IC=3.46
+Rb45 a45 l45 0.19
+Cs45 s45 0 34.632u IC=3.46
+R154x45 l45 0 1033
+R809x45 s45 0 1033.0
+Vg45 g45 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw45 w45 0 PWL(0 1 0.02001m 1 0.02011m 0)
+Bdump45 a45 0 I=v(g45)*v(a45)/3.410000
+Bpin45 s45 l45 I=max(0,v(s45)-v(l45)-0.0)/4835.0
+Bdrv45 s45 l45 I=v(w45)*(v(s45)-v(l45))/.227
+Ileak45 0 l45 11.0u
+Bx45 x45 0 V=max(0,v(s45)-v(l45)-0.0)/4835.0
+Bworst45 y45 0 V=max(v(a45),v(l45))
+.meas tran end45 FIND v(y45) AT=4.2m
+.meas tran worst45 MAX v(y45) FROM=4.2m TO=560m
+.meas tran sd45 FIND v(s45) AT=4.2m
+.meas tran sdr45 FIND v(s45) AT=140m
+.meas tran rebound45 MAX v(s45) FROM=140m TO=560m
+.meas tran high45 MAX v(x45) FROM=0 TO=140m
+.meas tran rest45 MAX v(y45) FROM=140m TO=560m
+.meas tran premature45 MAX v(y45) FROM=80m TO=560m
+.meas tran latearm45 MAX v(y45) FROM=130m TO=560m
+.meas tran arm45 MAX v(y45) FROM=150m TO=560m
+.meas tran rapid45 FIND v(l45) AT=1m
+.meas tran late45 FIND v(l45) AT=5m
+Cl46 a46 0 39.0u IC=3.46
+Cb46 l46 0 39.0u IC=3.46
+Rb46 a46 l46 0.19
+Cs46 s46 0 34.632u IC=3.46
+R154x46 l46 0 1033
+R809x46 s46 0 1033.0
+Vg46 g46 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw46 w46 0 PWL(0 1 0.050010000000000006m 1 0.05011m 0)
+Bdump46 a46 0 I=v(g46)*v(a46)/3.410000
+Bpin46 s46 l46 I=max(0,v(s46)-v(l46)-0.0)/4835.0
+Bdrv46 s46 l46 I=v(w46)*(v(s46)-v(l46))/.227
+Ileak46 0 l46 11.0u
+Bx46 x46 0 V=max(0,v(s46)-v(l46)-0.0)/4835.0
+Bworst46 y46 0 V=max(v(a46),v(l46))
+.meas tran end46 FIND v(y46) AT=4.2m
+.meas tran worst46 MAX v(y46) FROM=4.2m TO=560m
+.meas tran sd46 FIND v(s46) AT=4.2m
+.meas tran sdr46 FIND v(s46) AT=140m
+.meas tran rebound46 MAX v(s46) FROM=140m TO=560m
+.meas tran high46 MAX v(x46) FROM=0 TO=140m
+.meas tran rest46 MAX v(y46) FROM=140m TO=560m
+.meas tran premature46 MAX v(y46) FROM=80m TO=560m
+.meas tran latearm46 MAX v(y46) FROM=130m TO=560m
+.meas tran arm46 MAX v(y46) FROM=150m TO=560m
+.meas tran rapid46 FIND v(l46) AT=1m
+.meas tran late46 FIND v(l46) AT=5m
+Cl47 a47 0 39.0u IC=3.46
+Cb47 l47 0 39.0u IC=3.46
+Rb47 a47 l47 0.19
+Cs47 s47 0 34.632u IC=3.46
+R154x47 l47 0 1033
+R809x47 s47 0 1033.0
+Vg47 g47 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw47 w47 0 PWL(0 1 0.10001m 1 0.10011m 0)
+Bdump47 a47 0 I=v(g47)*v(a47)/3.410000
+Bpin47 s47 l47 I=max(0,v(s47)-v(l47)-0.0)/4835.0
+Bdrv47 s47 l47 I=v(w47)*(v(s47)-v(l47))/.227
+Ileak47 0 l47 11.0u
+Bx47 x47 0 V=max(0,v(s47)-v(l47)-0.0)/4835.0
+Bworst47 y47 0 V=max(v(a47),v(l47))
+.meas tran end47 FIND v(y47) AT=4.2m
+.meas tran worst47 MAX v(y47) FROM=4.2m TO=560m
+.meas tran sd47 FIND v(s47) AT=4.2m
+.meas tran sdr47 FIND v(s47) AT=140m
+.meas tran rebound47 MAX v(s47) FROM=140m TO=560m
+.meas tran high47 MAX v(x47) FROM=0 TO=140m
+.meas tran rest47 MAX v(y47) FROM=140m TO=560m
+.meas tran premature47 MAX v(y47) FROM=80m TO=560m
+.meas tran latearm47 MAX v(y47) FROM=130m TO=560m
+.meas tran arm47 MAX v(y47) FROM=150m TO=560m
+.meas tran rapid47 FIND v(l47) AT=1m
+.meas tran late47 FIND v(l47) AT=5m
+Cl48 a48 0 39.0u IC=3.46
+Cb48 l48 0 39.0u IC=3.46
+Rb48 a48 l48 0.19
+Cs48 s48 0 34.632u IC=3.46
+R154x48 l48 0 1033
+R809x48 s48 0 1033.0
+Vg48 g48 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw48 w48 0 PWL(0 1 0.30001m 1 0.30011m 0)
+Bdump48 a48 0 I=v(g48)*v(a48)/3.410000
+Bpin48 s48 l48 I=max(0,v(s48)-v(l48)-0.0)/4835.0
+Bdrv48 s48 l48 I=v(w48)*(v(s48)-v(l48))/.227
+Ileak48 0 l48 11.0u
+Bx48 x48 0 V=max(0,v(s48)-v(l48)-0.0)/4835.0
+Bworst48 y48 0 V=max(v(a48),v(l48))
+.meas tran end48 FIND v(y48) AT=4.2m
+.meas tran worst48 MAX v(y48) FROM=4.2m TO=560m
+.meas tran sd48 FIND v(s48) AT=4.2m
+.meas tran sdr48 FIND v(s48) AT=140m
+.meas tran rebound48 MAX v(s48) FROM=140m TO=560m
+.meas tran high48 MAX v(x48) FROM=0 TO=140m
+.meas tran rest48 MAX v(y48) FROM=140m TO=560m
+.meas tran premature48 MAX v(y48) FROM=80m TO=560m
+.meas tran latearm48 MAX v(y48) FROM=130m TO=560m
+.meas tran arm48 MAX v(y48) FROM=150m TO=560m
+.meas tran rapid48 FIND v(l48) AT=1m
+.meas tran late48 FIND v(l48) AT=5m
+Cl49 a49 0 39.0u IC=3.46
+Cb49 l49 0 39.0u IC=3.46
+Rb49 a49 l49 0.19
+Cs49 s49 0 34.632u IC=3.46
+R154x49 l49 0 1033
+R809x49 s49 0 1033.0
+Vg49 g49 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw49 w49 0 PWL(0 1 0.6000099999999999m 1 0.60011m 0)
+Bdump49 a49 0 I=v(g49)*v(a49)/3.410000
+Bpin49 s49 l49 I=max(0,v(s49)-v(l49)-0.0)/4835.0
+Bdrv49 s49 l49 I=v(w49)*(v(s49)-v(l49))/.227
+Ileak49 0 l49 11.0u
+Bx49 x49 0 V=max(0,v(s49)-v(l49)-0.0)/4835.0
+Bworst49 y49 0 V=max(v(a49),v(l49))
+.meas tran end49 FIND v(y49) AT=4.2m
+.meas tran worst49 MAX v(y49) FROM=4.2m TO=560m
+.meas tran sd49 FIND v(s49) AT=4.2m
+.meas tran sdr49 FIND v(s49) AT=140m
+.meas tran rebound49 MAX v(s49) FROM=140m TO=560m
+.meas tran high49 MAX v(x49) FROM=0 TO=140m
+.meas tran rest49 MAX v(y49) FROM=140m TO=560m
+.meas tran premature49 MAX v(y49) FROM=80m TO=560m
+.meas tran latearm49 MAX v(y49) FROM=130m TO=560m
+.meas tran arm49 MAX v(y49) FROM=150m TO=560m
+.meas tran rapid49 FIND v(l49) AT=1m
+.meas tran late49 FIND v(l49) AT=5m
+Cl50 a50 0 39.0u IC=3.46
+Cb50 l50 0 39.0u IC=3.46
+Rb50 a50 l50 0.19
+Cs50 s50 0 34.632u IC=3.46
+R154x50 l50 0 1033
+R809x50 s50 0 1033.0
+Vg50 g50 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw50 w50 0 PWL(0 1 1.00001m 1 1.00011m 0)
+Bdump50 a50 0 I=v(g50)*v(a50)/3.410000
+Bpin50 s50 l50 I=max(0,v(s50)-v(l50)-0.0)/4835.0
+Bdrv50 s50 l50 I=v(w50)*(v(s50)-v(l50))/.227
+Ileak50 0 l50 11.0u
+Bx50 x50 0 V=max(0,v(s50)-v(l50)-0.0)/4835.0
+Bworst50 y50 0 V=max(v(a50),v(l50))
+.meas tran end50 FIND v(y50) AT=4.2m
+.meas tran worst50 MAX v(y50) FROM=4.2m TO=560m
+.meas tran sd50 FIND v(s50) AT=4.2m
+.meas tran sdr50 FIND v(s50) AT=140m
+.meas tran rebound50 MAX v(s50) FROM=140m TO=560m
+.meas tran high50 MAX v(x50) FROM=0 TO=140m
+.meas tran rest50 MAX v(y50) FROM=140m TO=560m
+.meas tran premature50 MAX v(y50) FROM=80m TO=560m
+.meas tran latearm50 MAX v(y50) FROM=130m TO=560m
+.meas tran arm50 MAX v(y50) FROM=150m TO=560m
+.meas tran rapid50 FIND v(l50) AT=1m
+.meas tran late50 FIND v(l50) AT=5m
+Cl51 a51 0 39.0u IC=3.46
+Cb51 l51 0 39.0u IC=3.46
+Rb51 a51 l51 0.19
+Cs51 s51 0 34.632u IC=3.46
+R154x51 l51 0 1033
+R809x51 s51 0 1033.0
+Vg51 g51 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw51 w51 0 PWL(0 1 2.50001m 1 2.50011m 0)
+Bdump51 a51 0 I=v(g51)*v(a51)/3.410000
+Bpin51 s51 l51 I=max(0,v(s51)-v(l51)-0.0)/4835.0
+Bdrv51 s51 l51 I=v(w51)*(v(s51)-v(l51))/.227
+Ileak51 0 l51 11.0u
+Bx51 x51 0 V=max(0,v(s51)-v(l51)-0.0)/4835.0
+Bworst51 y51 0 V=max(v(a51),v(l51))
+.meas tran end51 FIND v(y51) AT=4.2m
+.meas tran worst51 MAX v(y51) FROM=4.2m TO=560m
+.meas tran sd51 FIND v(s51) AT=4.2m
+.meas tran sdr51 FIND v(s51) AT=140m
+.meas tran rebound51 MAX v(s51) FROM=140m TO=560m
+.meas tran high51 MAX v(x51) FROM=0 TO=140m
+.meas tran rest51 MAX v(y51) FROM=140m TO=560m
+.meas tran premature51 MAX v(y51) FROM=80m TO=560m
+.meas tran latearm51 MAX v(y51) FROM=130m TO=560m
+.meas tran arm51 MAX v(y51) FROM=150m TO=560m
+.meas tran rapid51 FIND v(l51) AT=1m
+.meas tran late51 FIND v(l51) AT=5m
+Cl52 a52 0 39.0u IC=3.46
+Cb52 l52 0 39.0u IC=3.46
+Rb52 a52 l52 0.19
+Cs52 s52 0 34.632u IC=3.46
+R154x52 l52 0 1033
+R809x52 s52 0 1033.0
+Vg52 g52 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw52 w52 0 PWL(0 1 4.00001m 1 4.00011m 0)
+Bdump52 a52 0 I=v(g52)*v(a52)/3.410000
+Bpin52 s52 l52 I=max(0,v(s52)-v(l52)-0.0)/4835.0
+Bdrv52 s52 l52 I=v(w52)*(v(s52)-v(l52))/.227
+Ileak52 0 l52 11.0u
+Bx52 x52 0 V=max(0,v(s52)-v(l52)-0.0)/4835.0
+Bworst52 y52 0 V=max(v(a52),v(l52))
+.meas tran end52 FIND v(y52) AT=4.2m
+.meas tran worst52 MAX v(y52) FROM=4.2m TO=560m
+.meas tran sd52 FIND v(s52) AT=4.2m
+.meas tran sdr52 FIND v(s52) AT=140m
+.meas tran rebound52 MAX v(s52) FROM=140m TO=560m
+.meas tran high52 MAX v(x52) FROM=0 TO=140m
+.meas tran rest52 MAX v(y52) FROM=140m TO=560m
+.meas tran premature52 MAX v(y52) FROM=80m TO=560m
+.meas tran latearm52 MAX v(y52) FROM=130m TO=560m
+.meas tran arm52 MAX v(y52) FROM=150m TO=560m
+.meas tran rapid52 FIND v(l52) AT=1m
+.meas tran late52 FIND v(l52) AT=5m
+Cl53 a53 0 39.0u IC=3.46
+Cb53 l53 0 39.0u IC=3.46
+Rb53 a53 l53 0.19
+Cs53 s53 0 34.632u IC=3.46
+R154x53 l53 0 1033
+R809x53 s53 0 1033.0
+Vg53 g53 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw53 w53 0 PWL(0 1 4.21001m 1 4.21011m 0)
+Bdump53 a53 0 I=v(g53)*v(a53)/3.410000
+Bpin53 s53 l53 I=max(0,v(s53)-v(l53)-0.0)/4835.0
+Bdrv53 s53 l53 I=v(w53)*(v(s53)-v(l53))/.227
+Ileak53 0 l53 11.0u
+Bx53 x53 0 V=max(0,v(s53)-v(l53)-0.0)/4835.0
+Bworst53 y53 0 V=max(v(a53),v(l53))
+.meas tran end53 FIND v(y53) AT=4.2m
+.meas tran worst53 MAX v(y53) FROM=4.2m TO=560m
+.meas tran sd53 FIND v(s53) AT=4.2m
+.meas tran sdr53 FIND v(s53) AT=140m
+.meas tran rebound53 MAX v(s53) FROM=140m TO=560m
+.meas tran high53 MAX v(x53) FROM=0 TO=140m
+.meas tran rest53 MAX v(y53) FROM=140m TO=560m
+.meas tran premature53 MAX v(y53) FROM=80m TO=560m
+.meas tran latearm53 MAX v(y53) FROM=130m TO=560m
+.meas tran arm53 MAX v(y53) FROM=150m TO=560m
+.meas tran rapid53 FIND v(l53) AT=1m
+.meas tran late53 FIND v(l53) AT=5m
+Cl54 a54 0 102.03574040000002u IC=3.46
+Cb54 l54 0 95.02u IC=3.46
+Rb54 a54 l54 0.19
+Cs54 s54 0 34.632u IC=3.46
+R154x54 l54 0 1033
+R809x54 s54 0 1033.0
+Vg54 g54 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw54 w54 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump54 a54 0 I=v(g54)*v(a54)/3.410000
+Bpin54 s54 l54 I=max(0,v(s54)-v(l54)-0.0)/1000000000000.0
+Bdrv54 s54 l54 I=v(w54)*(v(s54)-v(l54))/.227
+Ileak54 0 l54 11.0u
+Bx54 x54 0 V=max(0,v(s54)-v(l54)-0.0)/1000000000000.0
+Bworst54 y54 0 V=max(v(a54),v(l54))
+.meas tran end54 FIND v(y54) AT=4.2m
+.meas tran worst54 MAX v(y54) FROM=4.2m TO=560m
+.meas tran sd54 FIND v(s54) AT=4.2m
+.meas tran sdr54 FIND v(s54) AT=140m
+.meas tran rebound54 MAX v(s54) FROM=140m TO=560m
+.meas tran high54 MAX v(x54) FROM=0 TO=140m
+.meas tran rest54 MAX v(y54) FROM=140m TO=560m
+.meas tran premature54 MAX v(y54) FROM=80m TO=560m
+.meas tran latearm54 MAX v(y54) FROM=130m TO=560m
+.meas tran arm54 MAX v(y54) FROM=150m TO=560m
+.meas tran rapid54 FIND v(l54) AT=1m
+.meas tran late54 FIND v(l54) AT=5m
+Cl55 a55 0 102.03574040000002u IC=3.46
+Cb55 l55 0 95.02u IC=3.46
+Rb55 a55 l55 0.19
+Cs55 s55 0 34.632u IC=3.46
+R154x55 l55 0 1033
+R809x55 s55 0 1033.0
+Vg55 g55 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw55 w55 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump55 a55 0 I=v(g55)*v(a55)/3.410000
+Bpin55 s55 l55 I=max(0,v(s55)-v(l55)-0.0)/4835.0
+Bdrv55 s55 l55 I=v(w55)*(v(s55)-v(l55))/.227
+Ileak55 0 l55 11.0u
+Bx55 x55 0 V=max(0,v(s55)-v(l55)-0.0)/4835.0
+Bworst55 y55 0 V=max(v(a55),v(l55))
+.meas tran end55 FIND v(y55) AT=4.2m
+.meas tran worst55 MAX v(y55) FROM=4.2m TO=560m
+.meas tran sd55 FIND v(s55) AT=4.2m
+.meas tran sdr55 FIND v(s55) AT=140m
+.meas tran rebound55 MAX v(s55) FROM=140m TO=560m
+.meas tran high55 MAX v(x55) FROM=0 TO=140m
+.meas tran rest55 MAX v(y55) FROM=140m TO=560m
+.meas tran premature55 MAX v(y55) FROM=80m TO=560m
+.meas tran latearm55 MAX v(y55) FROM=130m TO=560m
+.meas tran arm55 MAX v(y55) FROM=150m TO=560m
+.meas tran rapid55 FIND v(l55) AT=1m
+.meas tran late55 FIND v(l55) AT=5m
+Cl56 a56 0 102.03574040000002u IC=3.46
+Cb56 l56 0 95.02u IC=3.46
+Rb56 a56 l56 0.19
+Cs56 s56 0 34.632u IC=3.46
+R154x56 l56 0 1033
+R809x56 s56 0 1033.0
+Vg56 g56 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw56 w56 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump56 a56 0 I=v(g56)*v(a56)/3.410000
+Bpin56 s56 l56 I=max(0,v(s56)-v(l56)-0.25)/4835.0
+Bdrv56 s56 l56 I=v(w56)*(v(s56)-v(l56))/.227
+Ileak56 0 l56 11.0u
+Bx56 x56 0 V=max(0,v(s56)-v(l56)-0.25)/4835.0
+Bworst56 y56 0 V=max(v(a56),v(l56))
+.meas tran end56 FIND v(y56) AT=4.2m
+.meas tran worst56 MAX v(y56) FROM=4.2m TO=560m
+.meas tran sd56 FIND v(s56) AT=4.2m
+.meas tran sdr56 FIND v(s56) AT=140m
+.meas tran rebound56 MAX v(s56) FROM=140m TO=560m
+.meas tran high56 MAX v(x56) FROM=0 TO=140m
+.meas tran rest56 MAX v(y56) FROM=140m TO=560m
+.meas tran premature56 MAX v(y56) FROM=80m TO=560m
+.meas tran latearm56 MAX v(y56) FROM=130m TO=560m
+.meas tran arm56 MAX v(y56) FROM=150m TO=560m
+.meas tran rapid56 FIND v(l56) AT=1m
+.meas tran late56 FIND v(l56) AT=5m
+Cl57 a57 0 102.03574040000002u IC=3.46
+Cb57 l57 0 95.02u IC=3.46
+Rb57 a57 l57 0.19
+Cs57 s57 0 34.632u IC=3.46
+R154x57 l57 0 1033
+R809x57 s57 0 1033.0
+Vg57 g57 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw57 w57 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump57 a57 0 I=v(g57)*v(a57)/3.410000
+Bpin57 s57 l57 I=max(0,v(s57)-v(l57)-0.0)/2417.5
+Bdrv57 s57 l57 I=v(w57)*(v(s57)-v(l57))/.227
+Ileak57 0 l57 11.0u
+Bx57 x57 0 V=max(0,v(s57)-v(l57)-0.0)/2417.5
+Bworst57 y57 0 V=max(v(a57),v(l57))
+.meas tran end57 FIND v(y57) AT=4.2m
+.meas tran worst57 MAX v(y57) FROM=4.2m TO=560m
+.meas tran sd57 FIND v(s57) AT=4.2m
+.meas tran sdr57 FIND v(s57) AT=140m
+.meas tran rebound57 MAX v(s57) FROM=140m TO=560m
+.meas tran high57 MAX v(x57) FROM=0 TO=140m
+.meas tran rest57 MAX v(y57) FROM=140m TO=560m
+.meas tran premature57 MAX v(y57) FROM=80m TO=560m
+.meas tran latearm57 MAX v(y57) FROM=130m TO=560m
+.meas tran arm57 MAX v(y57) FROM=150m TO=560m
+.meas tran rapid57 FIND v(l57) AT=1m
+.meas tran late57 FIND v(l57) AT=5m
+Cl58 a58 0 102.03574040000002u IC=3.46
+Cb58 l58 0 95.02u IC=3.46
+Rb58 a58 l58 0.19
+Cs58 s58 0 34.632u IC=3.46
+R154x58 l58 0 1033
+R809x58 s58 0 1033.0
+Vg58 g58 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw58 w58 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump58 a58 0 I=v(g58)*v(a58)/3.410000
+Bpin58 s58 l58 I=max(0,v(s58)-v(l58)-0.25)/50.0
+Bdrv58 s58 l58 I=v(w58)*(v(s58)-v(l58))/.227
+Ileak58 0 l58 11.0u
+Bx58 x58 0 V=max(0,v(s58)-v(l58)-0.25)/50.0
+Bworst58 y58 0 V=max(v(a58),v(l58))
+.meas tran end58 FIND v(y58) AT=4.2m
+.meas tran worst58 MAX v(y58) FROM=4.2m TO=560m
+.meas tran sd58 FIND v(s58) AT=4.2m
+.meas tran sdr58 FIND v(s58) AT=140m
+.meas tran rebound58 MAX v(s58) FROM=140m TO=560m
+.meas tran high58 MAX v(x58) FROM=0 TO=140m
+.meas tran rest58 MAX v(y58) FROM=140m TO=560m
+.meas tran premature58 MAX v(y58) FROM=80m TO=560m
+.meas tran latearm58 MAX v(y58) FROM=130m TO=560m
+.meas tran arm58 MAX v(y58) FROM=150m TO=560m
+.meas tran rapid58 FIND v(l58) AT=1m
+.meas tran late58 FIND v(l58) AT=5m
+Cl59 a59 0 102.03574040000002u IC=3.46
+Cb59 l59 0 95.02u IC=3.46
+Rb59 a59 l59 0.19
+Cs59 s59 0 34.632u IC=0.0
+R154x59 l59 0 1033
+R809x59 s59 0 1033.0
+Vg59 g59 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw59 w59 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump59 a59 0 I=v(g59)*v(a59)/3.410000
+Bpin59 s59 l59 I=max(0,v(s59)-v(l59)-0.0)/1000000000000.0
+Bdrv59 s59 l59 I=v(w59)*(v(s59)-v(l59))/.227
+Ileak59 0 l59 11.0u
+Bx59 x59 0 V=max(0,v(s59)-v(l59)-0.0)/1000000000000.0
+Bworst59 y59 0 V=max(v(a59),v(l59))
+.meas tran end59 FIND v(y59) AT=4.2m
+.meas tran worst59 MAX v(y59) FROM=4.2m TO=560m
+.meas tran sd59 FIND v(s59) AT=4.2m
+.meas tran sdr59 FIND v(s59) AT=140m
+.meas tran rebound59 MAX v(s59) FROM=140m TO=560m
+.meas tran high59 MAX v(x59) FROM=0 TO=140m
+.meas tran rest59 MAX v(y59) FROM=140m TO=560m
+.meas tran premature59 MAX v(y59) FROM=80m TO=560m
+.meas tran latearm59 MAX v(y59) FROM=130m TO=560m
+.meas tran arm59 MAX v(y59) FROM=150m TO=560m
+.meas tran rapid59 FIND v(l59) AT=1m
+.meas tran late59 FIND v(l59) AT=5m
+Cl60 a60 0 102.03574040000002u IC=3.46
+Cb60 l60 0 95.02u IC=3.46
+Rb60 a60 l60 0.19
+Cs60 s60 0 34.632u IC=1.5
+R154x60 l60 0 1033
+R809x60 s60 0 1033.0
+Vg60 g60 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw60 w60 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump60 a60 0 I=v(g60)*v(a60)/3.410000
+Bpin60 s60 l60 I=max(0,v(s60)-v(l60)-0.0)/4835.0
+Bdrv60 s60 l60 I=v(w60)*(v(s60)-v(l60))/.227
+Ileak60 0 l60 11.0u
+Bx60 x60 0 V=max(0,v(s60)-v(l60)-0.0)/4835.0
+Bworst60 y60 0 V=max(v(a60),v(l60))
+.meas tran end60 FIND v(y60) AT=4.2m
+.meas tran worst60 MAX v(y60) FROM=4.2m TO=560m
+.meas tran sd60 FIND v(s60) AT=4.2m
+.meas tran sdr60 FIND v(s60) AT=140m
+.meas tran rebound60 MAX v(s60) FROM=140m TO=560m
+.meas tran high60 MAX v(x60) FROM=0 TO=140m
+.meas tran rest60 MAX v(y60) FROM=140m TO=560m
+.meas tran premature60 MAX v(y60) FROM=80m TO=560m
+.meas tran latearm60 MAX v(y60) FROM=130m TO=560m
+.meas tran arm60 MAX v(y60) FROM=150m TO=560m
+.meas tran rapid60 FIND v(l60) AT=1m
+.meas tran late60 FIND v(l60) AT=5m
+Cl61 a61 0 102.03574040000002u IC=3.46
+Cb61 l61 0 95.02u IC=3.46
+Rb61 a61 l61 0.19
+Cs61 s61 0 34.632u IC=3.46
+R154x61 l61 0 1033
+R809x61 s61 0 1000000000000.0
+Vg61 g61 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw61 w61 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump61 a61 0 I=v(g61)*v(a61)/3.410000
+Bpin61 s61 l61 I=max(0,v(s61)-v(l61)-0.55)/1.0
+Bdrv61 s61 l61 I=v(w61)*(v(s61)-v(l61))/.227
+Ileak61 0 l61 11.0u
+Bx61 x61 0 V=max(0,v(s61)-v(l61)-0.55)/1.0
+Bworst61 y61 0 V=max(v(a61),v(l61))
+.meas tran end61 FIND v(y61) AT=4.2m
+.meas tran worst61 MAX v(y61) FROM=4.2m TO=560m
+.meas tran sd61 FIND v(s61) AT=4.2m
+.meas tran sdr61 FIND v(s61) AT=140m
+.meas tran rebound61 MAX v(s61) FROM=140m TO=560m
+.meas tran high61 MAX v(x61) FROM=0 TO=140m
+.meas tran rest61 MAX v(y61) FROM=140m TO=560m
+.meas tran premature61 MAX v(y61) FROM=80m TO=560m
+.meas tran latearm61 MAX v(y61) FROM=130m TO=560m
+.meas tran arm61 MAX v(y61) FROM=150m TO=560m
+.meas tran rapid61 FIND v(l61) AT=1m
+.meas tran late61 FIND v(l61) AT=5m
+Cl62 a62 0 102.03574040000002u IC=3.46
+Cb62 l62 0 95.02u IC=3.46
+Rb62 a62 l62 0.19
+Cs62 s62 0 34.632u IC=3.46
+R154x62 l62 0 1033
+R809x62 s62 0 1000000000000.0
+Vg62 g62 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw62 w62 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump62 a62 0 I=v(g62)*v(a62)/3.410000
+Bpin62 s62 l62 I=max(0,v(s62)-v(l62)-0.0)/4835.0
+Bdrv62 s62 l62 I=v(w62)*(v(s62)-v(l62))/.227
+Ileak62 0 l62 11.0u
+Bx62 x62 0 V=max(0,v(s62)-v(l62)-0.0)/4835.0
+Bworst62 y62 0 V=max(v(a62),v(l62))
+.meas tran end62 FIND v(y62) AT=4.2m
+.meas tran worst62 MAX v(y62) FROM=4.2m TO=560m
+.meas tran sd62 FIND v(s62) AT=4.2m
+.meas tran sdr62 FIND v(s62) AT=140m
+.meas tran rebound62 MAX v(s62) FROM=140m TO=560m
+.meas tran high62 MAX v(x62) FROM=0 TO=140m
+.meas tran rest62 MAX v(y62) FROM=140m TO=560m
+.meas tran premature62 MAX v(y62) FROM=80m TO=560m
+.meas tran latearm62 MAX v(y62) FROM=130m TO=560m
+.meas tran arm62 MAX v(y62) FROM=150m TO=560m
+.meas tran rapid62 FIND v(l62) AT=1m
+.meas tran late62 FIND v(l62) AT=5m
+Cl63 a63 0 102.03574040000002u IC=3.46
+Cb63 l63 0 95.02u IC=3.46
+Rb63 a63 l63 0.19
+Cs63 s63 0 34.632u IC=3.46
+R154x63 l63 0 1033
+R809x63 s63 0 1033.0
+Vg63 g63 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw63 w63 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump63 a63 0 I=v(g63)*v(a63)/3.410000
+Bpin63 s63 l63 I=max(0,v(s63)-v(l63)-0.0)/4835.0
+Bdrv63 s63 l63 I=v(w63)*(v(s63)-v(l63))/.227
+Ileak63 0 l63 11.0u
+Bx63 x63 0 V=max(0,v(s63)-v(l63)-0.0)/4835.0
+Bworst63 y63 0 V=max(v(a63),v(l63))
+.meas tran end63 FIND v(y63) AT=4.2m
+.meas tran worst63 MAX v(y63) FROM=4.2m TO=560m
+.meas tran sd63 FIND v(s63) AT=4.2m
+.meas tran sdr63 FIND v(s63) AT=140m
+.meas tran rebound63 MAX v(s63) FROM=140m TO=560m
+.meas tran high63 MAX v(x63) FROM=0 TO=140m
+.meas tran rest63 MAX v(y63) FROM=140m TO=560m
+.meas tran premature63 MAX v(y63) FROM=80m TO=560m
+.meas tran latearm63 MAX v(y63) FROM=130m TO=560m
+.meas tran arm63 MAX v(y63) FROM=150m TO=560m
+.meas tran rapid63 FIND v(l63) AT=1m
+.meas tran late63 FIND v(l63) AT=5m
+Cl64 a64 0 102.03574040000002u IC=3.46
+Cb64 l64 0 95.02u IC=3.46
+Rb64 a64 l64 0.19
+Cs64 s64 0 34.632u IC=3.46
+R154x64 l64 0 1033
+R809x64 s64 0 1033.0
+Vg64 g64 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw64 w64 0 PWL(0 1 0.40001000000000003m 1 0.40011m 0)
+Bdump64 a64 0 I=v(g64)*v(a64)/3.410000
+Bpin64 s64 l64 I=max(0,v(s64)-v(l64)-0.0)/4835.0
+Bdrv64 s64 l64 I=v(w64)*(v(s64)-v(l64))/.227
+Ileak64 0 l64 11.0u
+Bx64 x64 0 V=max(0,v(s64)-v(l64)-0.0)/4835.0
+Bworst64 y64 0 V=max(v(a64),v(l64))
+.meas tran end64 FIND v(y64) AT=4.2m
+.meas tran worst64 MAX v(y64) FROM=4.2m TO=560m
+.meas tran sd64 FIND v(s64) AT=4.2m
+.meas tran sdr64 FIND v(s64) AT=140m
+.meas tran rebound64 MAX v(s64) FROM=140m TO=560m
+.meas tran high64 MAX v(x64) FROM=0 TO=140m
+.meas tran rest64 MAX v(y64) FROM=140m TO=560m
+.meas tran premature64 MAX v(y64) FROM=80m TO=560m
+.meas tran latearm64 MAX v(y64) FROM=130m TO=560m
+.meas tran arm64 MAX v(y64) FROM=150m TO=560m
+.meas tran rapid64 FIND v(l64) AT=1m
+.meas tran late64 FIND v(l64) AT=5m
+Cl65 a65 0 102.03574040000002u IC=3.46
+Cb65 l65 0 95.02u IC=3.46
+Rb65 a65 l65 0.19
+Cs65 s65 0 34.632u IC=3.46
+R154x65 l65 0 1033
+R809x65 s65 0 1033.0
+Vg65 g65 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw65 w65 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump65 a65 0 I=v(g65)*v(a65)/3.410000
+Bpin65 s65 l65 I=max(0,v(s65)-v(l65)-0.0)/4835.0
+Bdrv65 s65 l65 I=v(w65)*(v(s65)-v(l65))/.227
+Ileak65 0 l65 11.0u
+Bx65 x65 0 V=max(0,v(s65)-v(l65)-0.0)/4835.0
+Bworst65 y65 0 V=max(v(a65),v(l65))
+.meas tran end65 FIND v(y65) AT=4.2m
+.meas tran worst65 MAX v(y65) FROM=4.2m TO=560m
+.meas tran sd65 FIND v(s65) AT=4.2m
+.meas tran sdr65 FIND v(s65) AT=140m
+.meas tran rebound65 MAX v(s65) FROM=140m TO=560m
+.meas tran high65 MAX v(x65) FROM=0 TO=140m
+.meas tran rest65 MAX v(y65) FROM=140m TO=560m
+.meas tran premature65 MAX v(y65) FROM=80m TO=560m
+.meas tran latearm65 MAX v(y65) FROM=130m TO=560m
+.meas tran arm65 MAX v(y65) FROM=150m TO=560m
+.meas tran rapid65 FIND v(l65) AT=1m
+.meas tran late65 FIND v(l65) AT=5m
+Cl66 a66 0 102.03574040000002u IC=3.46
+Cb66 l66 0 95.02u IC=3.46
+Rb66 a66 l66 0.19
+Cs66 s66 0 34.632u IC=3.46
+R154x66 l66 0 1033
+R809x66 s66 0 1033.0
+Vg66 g66 0 PWL(0 0 .295m 0 .2951m 1 1.0m 1 1.0001m 0)
+Vsw66 w66 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump66 a66 0 I=v(g66)*v(a66)/3.410000
+Bpin66 s66 l66 I=max(0,v(s66)-v(l66)-0.0)/4835.0
+Bdrv66 s66 l66 I=v(w66)*(v(s66)-v(l66))/.227
+Ileak66 0 l66 11.0u
+Bx66 x66 0 V=max(0,v(s66)-v(l66)-0.0)/4835.0
+Bworst66 y66 0 V=max(v(a66),v(l66))
+.meas tran end66 FIND v(y66) AT=4.2m
+.meas tran worst66 MAX v(y66) FROM=4.2m TO=560m
+.meas tran sd66 FIND v(s66) AT=4.2m
+.meas tran sdr66 FIND v(s66) AT=140m
+.meas tran rebound66 MAX v(s66) FROM=140m TO=560m
+.meas tran high66 MAX v(x66) FROM=0 TO=140m
+.meas tran rest66 MAX v(y66) FROM=140m TO=560m
+.meas tran premature66 MAX v(y66) FROM=80m TO=560m
+.meas tran latearm66 MAX v(y66) FROM=130m TO=560m
+.meas tran arm66 MAX v(y66) FROM=150m TO=560m
+.meas tran rapid66 FIND v(l66) AT=1m
+.meas tran late66 FIND v(l66) AT=5m
+Cl67 a67 0 102.03574040000002u IC=3.46
+Cb67 l67 0 95.02u IC=3.46
+Rb67 a67 l67 0.19
+Cs67 s67 0 34.632u IC=3.46
+R154x67 l67 0 1033
+R809x67 s67 0 1033.0
+Vg67 g67 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw67 w67 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump67 a67 0 I=v(g67)*v(a67)/3.410000
+Bpin67 s67 l67 I=max(0,v(s67)-v(l67)-0.0)/4835.0
+Bdrv67 s67 l67 I=v(w67)*(v(s67)-v(l67))/.227
+Ileak67 0 l67 500.0u
+Bx67 x67 0 V=max(0,v(s67)-v(l67)-0.0)/4835.0
+Bworst67 y67 0 V=max(v(a67),v(l67))
+.meas tran end67 FIND v(y67) AT=4.2m
+.meas tran worst67 MAX v(y67) FROM=4.2m TO=560m
+.meas tran sd67 FIND v(s67) AT=4.2m
+.meas tran sdr67 FIND v(s67) AT=140m
+.meas tran rebound67 MAX v(s67) FROM=140m TO=560m
+.meas tran high67 MAX v(x67) FROM=0 TO=140m
+.meas tran rest67 MAX v(y67) FROM=140m TO=560m
+.meas tran premature67 MAX v(y67) FROM=80m TO=560m
+.meas tran latearm67 MAX v(y67) FROM=130m TO=560m
+.meas tran arm67 MAX v(y67) FROM=150m TO=560m
+.meas tran rapid67 FIND v(l67) AT=1m
+.meas tran late67 FIND v(l67) AT=5m
+Cl68 a68 0 102.03574040000002u IC=3.46
+Cb68 l68 0 95.02u IC=3.46
+Rb68 a68 l68 0.19
+Cs68 s68 0 54.632u IC=3.46
+R154x68 l68 0 1033
+R809x68 s68 0 1033.0
+Vg68 g68 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw68 w68 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump68 a68 0 I=v(g68)*v(a68)/3.410000
+Bpin68 s68 l68 I=max(0,v(s68)-v(l68)-0.0)/4835.0
+Bdrv68 s68 l68 I=v(w68)*(v(s68)-v(l68))/.227
+Ileak68 0 l68 11.0u
+Bx68 x68 0 V=max(0,v(s68)-v(l68)-0.0)/4835.0
+Bworst68 y68 0 V=max(v(a68),v(l68))
+.meas tran end68 FIND v(y68) AT=4.2m
+.meas tran worst68 MAX v(y68) FROM=4.2m TO=560m
+.meas tran sd68 FIND v(s68) AT=4.2m
+.meas tran sdr68 FIND v(s68) AT=140m
+.meas tran rebound68 MAX v(s68) FROM=140m TO=560m
+.meas tran high68 MAX v(x68) FROM=0 TO=140m
+.meas tran rest68 MAX v(y68) FROM=140m TO=560m
+.meas tran premature68 MAX v(y68) FROM=80m TO=560m
+.meas tran latearm68 MAX v(y68) FROM=130m TO=560m
+.meas tran arm68 MAX v(y68) FROM=150m TO=560m
+.meas tran rapid68 FIND v(l68) AT=1m
+.meas tran late68 FIND v(l68) AT=5m
+Cl69 a69 0 102.03574040000002u IC=3.46
+Cb69 l69 0 95.02u IC=3.46
+Rb69 a69 l69 0.19
+Cs69 s69 0 34.632u IC=3.46
+R154x69 l69 0 1033
+R809x69 s69 0 340.89
+Vg69 g69 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw69 w69 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump69 a69 0 I=v(g69)*v(a69)/3.410000
+Bpin69 s69 l69 I=max(0,v(s69)-v(l69)-0.0)/4835.0
+Bdrv69 s69 l69 I=v(w69)*(v(s69)-v(l69))/.227
+Ileak69 0 l69 11.0u
+Bx69 x69 0 V=max(0,v(s69)-v(l69)-0.0)/4835.0
+Bworst69 y69 0 V=max(v(a69),v(l69))
+.meas tran end69 FIND v(y69) AT=4.2m
+.meas tran worst69 MAX v(y69) FROM=4.2m TO=560m
+.meas tran sd69 FIND v(s69) AT=4.2m
+.meas tran sdr69 FIND v(s69) AT=140m
+.meas tran rebound69 MAX v(s69) FROM=140m TO=560m
+.meas tran high69 MAX v(x69) FROM=0 TO=140m
+.meas tran rest69 MAX v(y69) FROM=140m TO=560m
+.meas tran premature69 MAX v(y69) FROM=80m TO=560m
+.meas tran latearm69 MAX v(y69) FROM=130m TO=560m
+.meas tran arm69 MAX v(y69) FROM=150m TO=560m
+.meas tran rapid69 FIND v(l69) AT=1m
+.meas tran late69 FIND v(l69) AT=5m
+Cl70 a70 0 102.03574040000002u IC=3.46
+Cb70 l70 0 95.02u IC=3.46
+Rb70 a70 l70 0.19
+Cs70 s70 0 34.632u IC=3.46
+R154x70 l70 0 1033
+R809x70 s70 0 1033.0
+Vg70 g70 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw70 w70 0 PWL(0 1 0.00301m 1 0.00311m 0)
+Bdump70 a70 0 I=v(g70)*v(a70)/3.410000
+Bpin70 s70 l70 I=max(0,v(s70)-v(l70)-0.0)/4835.0
+Bdrv70 s70 l70 I=v(w70)*(v(s70)-v(l70))/.227
+Ileak70 0 l70 11.0u
+Bx70 x70 0 V=max(0,v(s70)-v(l70)-0.0)/4835.0
+Bworst70 y70 0 V=max(v(a70),v(l70))
+.meas tran end70 FIND v(y70) AT=4.2m
+.meas tran worst70 MAX v(y70) FROM=4.2m TO=560m
+.meas tran sd70 FIND v(s70) AT=4.2m
+.meas tran sdr70 FIND v(s70) AT=140m
+.meas tran rebound70 MAX v(s70) FROM=140m TO=560m
+.meas tran high70 MAX v(x70) FROM=0 TO=140m
+.meas tran rest70 MAX v(y70) FROM=140m TO=560m
+.meas tran premature70 MAX v(y70) FROM=80m TO=560m
+.meas tran latearm70 MAX v(y70) FROM=130m TO=560m
+.meas tran arm70 MAX v(y70) FROM=150m TO=560m
+.meas tran rapid70 FIND v(l70) AT=1m
+.meas tran late70 FIND v(l70) AT=5m
+Cl71 a71 0 102.03574040000002u IC=3.46
+Cb71 l71 0 95.02u IC=3.46
+Rb71 a71 l71 0.19
+Cs71 s71 0 34.632u IC=3.46
+R154x71 l71 0 1033
+R809x71 s71 0 1033.0
+Vg71 g71 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw71 w71 0 PWL(0 1 0.01001m 1 0.010110000000000001m 0)
+Bdump71 a71 0 I=v(g71)*v(a71)/3.410000
+Bpin71 s71 l71 I=max(0,v(s71)-v(l71)-0.0)/4835.0
+Bdrv71 s71 l71 I=v(w71)*(v(s71)-v(l71))/.227
+Ileak71 0 l71 11.0u
+Bx71 x71 0 V=max(0,v(s71)-v(l71)-0.0)/4835.0
+Bworst71 y71 0 V=max(v(a71),v(l71))
+.meas tran end71 FIND v(y71) AT=4.2m
+.meas tran worst71 MAX v(y71) FROM=4.2m TO=560m
+.meas tran sd71 FIND v(s71) AT=4.2m
+.meas tran sdr71 FIND v(s71) AT=140m
+.meas tran rebound71 MAX v(s71) FROM=140m TO=560m
+.meas tran high71 MAX v(x71) FROM=0 TO=140m
+.meas tran rest71 MAX v(y71) FROM=140m TO=560m
+.meas tran premature71 MAX v(y71) FROM=80m TO=560m
+.meas tran latearm71 MAX v(y71) FROM=130m TO=560m
+.meas tran arm71 MAX v(y71) FROM=150m TO=560m
+.meas tran rapid71 FIND v(l71) AT=1m
+.meas tran late71 FIND v(l71) AT=5m
+Cl72 a72 0 102.03574040000002u IC=3.46
+Cb72 l72 0 95.02u IC=3.46
+Rb72 a72 l72 0.19
+Cs72 s72 0 34.632u IC=3.46
+R154x72 l72 0 1033
+R809x72 s72 0 1033.0
+Vg72 g72 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw72 w72 0 PWL(0 1 0.02001m 1 0.02011m 0)
+Bdump72 a72 0 I=v(g72)*v(a72)/3.410000
+Bpin72 s72 l72 I=max(0,v(s72)-v(l72)-0.0)/4835.0
+Bdrv72 s72 l72 I=v(w72)*(v(s72)-v(l72))/.227
+Ileak72 0 l72 11.0u
+Bx72 x72 0 V=max(0,v(s72)-v(l72)-0.0)/4835.0
+Bworst72 y72 0 V=max(v(a72),v(l72))
+.meas tran end72 FIND v(y72) AT=4.2m
+.meas tran worst72 MAX v(y72) FROM=4.2m TO=560m
+.meas tran sd72 FIND v(s72) AT=4.2m
+.meas tran sdr72 FIND v(s72) AT=140m
+.meas tran rebound72 MAX v(s72) FROM=140m TO=560m
+.meas tran high72 MAX v(x72) FROM=0 TO=140m
+.meas tran rest72 MAX v(y72) FROM=140m TO=560m
+.meas tran premature72 MAX v(y72) FROM=80m TO=560m
+.meas tran latearm72 MAX v(y72) FROM=130m TO=560m
+.meas tran arm72 MAX v(y72) FROM=150m TO=560m
+.meas tran rapid72 FIND v(l72) AT=1m
+.meas tran late72 FIND v(l72) AT=5m
+Cl73 a73 0 102.03574040000002u IC=3.46
+Cb73 l73 0 95.02u IC=3.46
+Rb73 a73 l73 0.19
+Cs73 s73 0 34.632u IC=3.46
+R154x73 l73 0 1033
+R809x73 s73 0 1033.0
+Vg73 g73 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw73 w73 0 PWL(0 1 0.050010000000000006m 1 0.05011m 0)
+Bdump73 a73 0 I=v(g73)*v(a73)/3.410000
+Bpin73 s73 l73 I=max(0,v(s73)-v(l73)-0.0)/4835.0
+Bdrv73 s73 l73 I=v(w73)*(v(s73)-v(l73))/.227
+Ileak73 0 l73 11.0u
+Bx73 x73 0 V=max(0,v(s73)-v(l73)-0.0)/4835.0
+Bworst73 y73 0 V=max(v(a73),v(l73))
+.meas tran end73 FIND v(y73) AT=4.2m
+.meas tran worst73 MAX v(y73) FROM=4.2m TO=560m
+.meas tran sd73 FIND v(s73) AT=4.2m
+.meas tran sdr73 FIND v(s73) AT=140m
+.meas tran rebound73 MAX v(s73) FROM=140m TO=560m
+.meas tran high73 MAX v(x73) FROM=0 TO=140m
+.meas tran rest73 MAX v(y73) FROM=140m TO=560m
+.meas tran premature73 MAX v(y73) FROM=80m TO=560m
+.meas tran latearm73 MAX v(y73) FROM=130m TO=560m
+.meas tran arm73 MAX v(y73) FROM=150m TO=560m
+.meas tran rapid73 FIND v(l73) AT=1m
+.meas tran late73 FIND v(l73) AT=5m
+Cl74 a74 0 102.03574040000002u IC=3.46
+Cb74 l74 0 95.02u IC=3.46
+Rb74 a74 l74 0.19
+Cs74 s74 0 34.632u IC=3.46
+R154x74 l74 0 1033
+R809x74 s74 0 1033.0
+Vg74 g74 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw74 w74 0 PWL(0 1 0.10001m 1 0.10011m 0)
+Bdump74 a74 0 I=v(g74)*v(a74)/3.410000
+Bpin74 s74 l74 I=max(0,v(s74)-v(l74)-0.0)/4835.0
+Bdrv74 s74 l74 I=v(w74)*(v(s74)-v(l74))/.227
+Ileak74 0 l74 11.0u
+Bx74 x74 0 V=max(0,v(s74)-v(l74)-0.0)/4835.0
+Bworst74 y74 0 V=max(v(a74),v(l74))
+.meas tran end74 FIND v(y74) AT=4.2m
+.meas tran worst74 MAX v(y74) FROM=4.2m TO=560m
+.meas tran sd74 FIND v(s74) AT=4.2m
+.meas tran sdr74 FIND v(s74) AT=140m
+.meas tran rebound74 MAX v(s74) FROM=140m TO=560m
+.meas tran high74 MAX v(x74) FROM=0 TO=140m
+.meas tran rest74 MAX v(y74) FROM=140m TO=560m
+.meas tran premature74 MAX v(y74) FROM=80m TO=560m
+.meas tran latearm74 MAX v(y74) FROM=130m TO=560m
+.meas tran arm74 MAX v(y74) FROM=150m TO=560m
+.meas tran rapid74 FIND v(l74) AT=1m
+.meas tran late74 FIND v(l74) AT=5m
+Cl75 a75 0 102.03574040000002u IC=3.46
+Cb75 l75 0 95.02u IC=3.46
+Rb75 a75 l75 0.19
+Cs75 s75 0 34.632u IC=3.46
+R154x75 l75 0 1033
+R809x75 s75 0 1033.0
+Vg75 g75 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw75 w75 0 PWL(0 1 0.30001m 1 0.30011m 0)
+Bdump75 a75 0 I=v(g75)*v(a75)/3.410000
+Bpin75 s75 l75 I=max(0,v(s75)-v(l75)-0.0)/4835.0
+Bdrv75 s75 l75 I=v(w75)*(v(s75)-v(l75))/.227
+Ileak75 0 l75 11.0u
+Bx75 x75 0 V=max(0,v(s75)-v(l75)-0.0)/4835.0
+Bworst75 y75 0 V=max(v(a75),v(l75))
+.meas tran end75 FIND v(y75) AT=4.2m
+.meas tran worst75 MAX v(y75) FROM=4.2m TO=560m
+.meas tran sd75 FIND v(s75) AT=4.2m
+.meas tran sdr75 FIND v(s75) AT=140m
+.meas tran rebound75 MAX v(s75) FROM=140m TO=560m
+.meas tran high75 MAX v(x75) FROM=0 TO=140m
+.meas tran rest75 MAX v(y75) FROM=140m TO=560m
+.meas tran premature75 MAX v(y75) FROM=80m TO=560m
+.meas tran latearm75 MAX v(y75) FROM=130m TO=560m
+.meas tran arm75 MAX v(y75) FROM=150m TO=560m
+.meas tran rapid75 FIND v(l75) AT=1m
+.meas tran late75 FIND v(l75) AT=5m
+Cl76 a76 0 102.03574040000002u IC=3.46
+Cb76 l76 0 95.02u IC=3.46
+Rb76 a76 l76 0.19
+Cs76 s76 0 34.632u IC=3.46
+R154x76 l76 0 1033
+R809x76 s76 0 1033.0
+Vg76 g76 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw76 w76 0 PWL(0 1 0.6000099999999999m 1 0.60011m 0)
+Bdump76 a76 0 I=v(g76)*v(a76)/3.410000
+Bpin76 s76 l76 I=max(0,v(s76)-v(l76)-0.0)/4835.0
+Bdrv76 s76 l76 I=v(w76)*(v(s76)-v(l76))/.227
+Ileak76 0 l76 11.0u
+Bx76 x76 0 V=max(0,v(s76)-v(l76)-0.0)/4835.0
+Bworst76 y76 0 V=max(v(a76),v(l76))
+.meas tran end76 FIND v(y76) AT=4.2m
+.meas tran worst76 MAX v(y76) FROM=4.2m TO=560m
+.meas tran sd76 FIND v(s76) AT=4.2m
+.meas tran sdr76 FIND v(s76) AT=140m
+.meas tran rebound76 MAX v(s76) FROM=140m TO=560m
+.meas tran high76 MAX v(x76) FROM=0 TO=140m
+.meas tran rest76 MAX v(y76) FROM=140m TO=560m
+.meas tran premature76 MAX v(y76) FROM=80m TO=560m
+.meas tran latearm76 MAX v(y76) FROM=130m TO=560m
+.meas tran arm76 MAX v(y76) FROM=150m TO=560m
+.meas tran rapid76 FIND v(l76) AT=1m
+.meas tran late76 FIND v(l76) AT=5m
+Cl77 a77 0 102.03574040000002u IC=3.46
+Cb77 l77 0 95.02u IC=3.46
+Rb77 a77 l77 0.19
+Cs77 s77 0 34.632u IC=3.46
+R154x77 l77 0 1033
+R809x77 s77 0 1033.0
+Vg77 g77 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw77 w77 0 PWL(0 1 1.00001m 1 1.00011m 0)
+Bdump77 a77 0 I=v(g77)*v(a77)/3.410000
+Bpin77 s77 l77 I=max(0,v(s77)-v(l77)-0.0)/4835.0
+Bdrv77 s77 l77 I=v(w77)*(v(s77)-v(l77))/.227
+Ileak77 0 l77 11.0u
+Bx77 x77 0 V=max(0,v(s77)-v(l77)-0.0)/4835.0
+Bworst77 y77 0 V=max(v(a77),v(l77))
+.meas tran end77 FIND v(y77) AT=4.2m
+.meas tran worst77 MAX v(y77) FROM=4.2m TO=560m
+.meas tran sd77 FIND v(s77) AT=4.2m
+.meas tran sdr77 FIND v(s77) AT=140m
+.meas tran rebound77 MAX v(s77) FROM=140m TO=560m
+.meas tran high77 MAX v(x77) FROM=0 TO=140m
+.meas tran rest77 MAX v(y77) FROM=140m TO=560m
+.meas tran premature77 MAX v(y77) FROM=80m TO=560m
+.meas tran latearm77 MAX v(y77) FROM=130m TO=560m
+.meas tran arm77 MAX v(y77) FROM=150m TO=560m
+.meas tran rapid77 FIND v(l77) AT=1m
+.meas tran late77 FIND v(l77) AT=5m
+Cl78 a78 0 102.03574040000002u IC=3.46
+Cb78 l78 0 95.02u IC=3.46
+Rb78 a78 l78 0.19
+Cs78 s78 0 34.632u IC=3.46
+R154x78 l78 0 1033
+R809x78 s78 0 1033.0
+Vg78 g78 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw78 w78 0 PWL(0 1 2.50001m 1 2.50011m 0)
+Bdump78 a78 0 I=v(g78)*v(a78)/3.410000
+Bpin78 s78 l78 I=max(0,v(s78)-v(l78)-0.0)/4835.0
+Bdrv78 s78 l78 I=v(w78)*(v(s78)-v(l78))/.227
+Ileak78 0 l78 11.0u
+Bx78 x78 0 V=max(0,v(s78)-v(l78)-0.0)/4835.0
+Bworst78 y78 0 V=max(v(a78),v(l78))
+.meas tran end78 FIND v(y78) AT=4.2m
+.meas tran worst78 MAX v(y78) FROM=4.2m TO=560m
+.meas tran sd78 FIND v(s78) AT=4.2m
+.meas tran sdr78 FIND v(s78) AT=140m
+.meas tran rebound78 MAX v(s78) FROM=140m TO=560m
+.meas tran high78 MAX v(x78) FROM=0 TO=140m
+.meas tran rest78 MAX v(y78) FROM=140m TO=560m
+.meas tran premature78 MAX v(y78) FROM=80m TO=560m
+.meas tran latearm78 MAX v(y78) FROM=130m TO=560m
+.meas tran arm78 MAX v(y78) FROM=150m TO=560m
+.meas tran rapid78 FIND v(l78) AT=1m
+.meas tran late78 FIND v(l78) AT=5m
+Cl79 a79 0 102.03574040000002u IC=3.46
+Cb79 l79 0 95.02u IC=3.46
+Rb79 a79 l79 0.19
+Cs79 s79 0 34.632u IC=3.46
+R154x79 l79 0 1033
+R809x79 s79 0 1033.0
+Vg79 g79 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw79 w79 0 PWL(0 1 4.00001m 1 4.00011m 0)
+Bdump79 a79 0 I=v(g79)*v(a79)/3.410000
+Bpin79 s79 l79 I=max(0,v(s79)-v(l79)-0.0)/4835.0
+Bdrv79 s79 l79 I=v(w79)*(v(s79)-v(l79))/.227
+Ileak79 0 l79 11.0u
+Bx79 x79 0 V=max(0,v(s79)-v(l79)-0.0)/4835.0
+Bworst79 y79 0 V=max(v(a79),v(l79))
+.meas tran end79 FIND v(y79) AT=4.2m
+.meas tran worst79 MAX v(y79) FROM=4.2m TO=560m
+.meas tran sd79 FIND v(s79) AT=4.2m
+.meas tran sdr79 FIND v(s79) AT=140m
+.meas tran rebound79 MAX v(s79) FROM=140m TO=560m
+.meas tran high79 MAX v(x79) FROM=0 TO=140m
+.meas tran rest79 MAX v(y79) FROM=140m TO=560m
+.meas tran premature79 MAX v(y79) FROM=80m TO=560m
+.meas tran latearm79 MAX v(y79) FROM=130m TO=560m
+.meas tran arm79 MAX v(y79) FROM=150m TO=560m
+.meas tran rapid79 FIND v(l79) AT=1m
+.meas tran late79 FIND v(l79) AT=5m
+Cl80 a80 0 102.03574040000002u IC=3.46
+Cb80 l80 0 95.02u IC=3.46
+Rb80 a80 l80 0.19
+Cs80 s80 0 34.632u IC=3.46
+R154x80 l80 0 1033
+R809x80 s80 0 1033.0
+Vg80 g80 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw80 w80 0 PWL(0 1 4.21001m 1 4.21011m 0)
+Bdump80 a80 0 I=v(g80)*v(a80)/3.410000
+Bpin80 s80 l80 I=max(0,v(s80)-v(l80)-0.0)/4835.0
+Bdrv80 s80 l80 I=v(w80)*(v(s80)-v(l80))/.227
+Ileak80 0 l80 11.0u
+Bx80 x80 0 V=max(0,v(s80)-v(l80)-0.0)/4835.0
+Bworst80 y80 0 V=max(v(a80),v(l80))
+.meas tran end80 FIND v(y80) AT=4.2m
+.meas tran worst80 MAX v(y80) FROM=4.2m TO=560m
+.meas tran sd80 FIND v(s80) AT=4.2m
+.meas tran sdr80 FIND v(s80) AT=140m
+.meas tran rebound80 MAX v(s80) FROM=140m TO=560m
+.meas tran high80 MAX v(x80) FROM=0 TO=140m
+.meas tran rest80 MAX v(y80) FROM=140m TO=560m
+.meas tran premature80 MAX v(y80) FROM=80m TO=560m
+.meas tran latearm80 MAX v(y80) FROM=130m TO=560m
+.meas tran arm80 MAX v(y80) FROM=150m TO=560m
+.meas tran rapid80 FIND v(l80) AT=1m
+.meas tran late80 FIND v(l80) AT=5m
+Cl81 a81 0 112.66199999999999u IC=3.46
+Cb81 l81 0 95.02u IC=3.46
+Rb81 a81 l81 0.19
+Cs81 s81 0 34.632u IC=3.46
+R154x81 l81 0 1033
+R809x81 s81 0 1033.0
+Vg81 g81 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw81 w81 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump81 a81 0 I=v(g81)*v(a81)/3.410000
+Bpin81 s81 l81 I=max(0,v(s81)-v(l81)-0.0)/1000000000000.0
+Bdrv81 s81 l81 I=v(w81)*(v(s81)-v(l81))/.227
+Ileak81 0 l81 11.0u
+Bx81 x81 0 V=max(0,v(s81)-v(l81)-0.0)/1000000000000.0
+Bworst81 y81 0 V=max(v(a81),v(l81))
+.meas tran end81 FIND v(y81) AT=4.2m
+.meas tran worst81 MAX v(y81) FROM=4.2m TO=560m
+.meas tran sd81 FIND v(s81) AT=4.2m
+.meas tran sdr81 FIND v(s81) AT=140m
+.meas tran rebound81 MAX v(s81) FROM=140m TO=560m
+.meas tran high81 MAX v(x81) FROM=0 TO=140m
+.meas tran rest81 MAX v(y81) FROM=140m TO=560m
+.meas tran premature81 MAX v(y81) FROM=80m TO=560m
+.meas tran latearm81 MAX v(y81) FROM=130m TO=560m
+.meas tran arm81 MAX v(y81) FROM=150m TO=560m
+.meas tran rapid81 FIND v(l81) AT=1m
+.meas tran late81 FIND v(l81) AT=5m
+Cl82 a82 0 112.66199999999999u IC=3.46
+Cb82 l82 0 95.02u IC=3.46
+Rb82 a82 l82 0.19
+Cs82 s82 0 34.632u IC=3.46
+R154x82 l82 0 1033
+R809x82 s82 0 1033.0
+Vg82 g82 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw82 w82 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump82 a82 0 I=v(g82)*v(a82)/3.410000
+Bpin82 s82 l82 I=max(0,v(s82)-v(l82)-0.0)/4835.0
+Bdrv82 s82 l82 I=v(w82)*(v(s82)-v(l82))/.227
+Ileak82 0 l82 11.0u
+Bx82 x82 0 V=max(0,v(s82)-v(l82)-0.0)/4835.0
+Bworst82 y82 0 V=max(v(a82),v(l82))
+.meas tran end82 FIND v(y82) AT=4.2m
+.meas tran worst82 MAX v(y82) FROM=4.2m TO=560m
+.meas tran sd82 FIND v(s82) AT=4.2m
+.meas tran sdr82 FIND v(s82) AT=140m
+.meas tran rebound82 MAX v(s82) FROM=140m TO=560m
+.meas tran high82 MAX v(x82) FROM=0 TO=140m
+.meas tran rest82 MAX v(y82) FROM=140m TO=560m
+.meas tran premature82 MAX v(y82) FROM=80m TO=560m
+.meas tran latearm82 MAX v(y82) FROM=130m TO=560m
+.meas tran arm82 MAX v(y82) FROM=150m TO=560m
+.meas tran rapid82 FIND v(l82) AT=1m
+.meas tran late82 FIND v(l82) AT=5m
+Cl83 a83 0 112.66199999999999u IC=3.46
+Cb83 l83 0 95.02u IC=3.46
+Rb83 a83 l83 0.19
+Cs83 s83 0 34.632u IC=3.46
+R154x83 l83 0 1033
+R809x83 s83 0 1033.0
+Vg83 g83 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw83 w83 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump83 a83 0 I=v(g83)*v(a83)/3.410000
+Bpin83 s83 l83 I=max(0,v(s83)-v(l83)-0.25)/4835.0
+Bdrv83 s83 l83 I=v(w83)*(v(s83)-v(l83))/.227
+Ileak83 0 l83 11.0u
+Bx83 x83 0 V=max(0,v(s83)-v(l83)-0.25)/4835.0
+Bworst83 y83 0 V=max(v(a83),v(l83))
+.meas tran end83 FIND v(y83) AT=4.2m
+.meas tran worst83 MAX v(y83) FROM=4.2m TO=560m
+.meas tran sd83 FIND v(s83) AT=4.2m
+.meas tran sdr83 FIND v(s83) AT=140m
+.meas tran rebound83 MAX v(s83) FROM=140m TO=560m
+.meas tran high83 MAX v(x83) FROM=0 TO=140m
+.meas tran rest83 MAX v(y83) FROM=140m TO=560m
+.meas tran premature83 MAX v(y83) FROM=80m TO=560m
+.meas tran latearm83 MAX v(y83) FROM=130m TO=560m
+.meas tran arm83 MAX v(y83) FROM=150m TO=560m
+.meas tran rapid83 FIND v(l83) AT=1m
+.meas tran late83 FIND v(l83) AT=5m
+Cl84 a84 0 112.66199999999999u IC=3.46
+Cb84 l84 0 95.02u IC=3.46
+Rb84 a84 l84 0.19
+Cs84 s84 0 34.632u IC=3.46
+R154x84 l84 0 1033
+R809x84 s84 0 1033.0
+Vg84 g84 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw84 w84 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump84 a84 0 I=v(g84)*v(a84)/3.410000
+Bpin84 s84 l84 I=max(0,v(s84)-v(l84)-0.0)/2417.5
+Bdrv84 s84 l84 I=v(w84)*(v(s84)-v(l84))/.227
+Ileak84 0 l84 11.0u
+Bx84 x84 0 V=max(0,v(s84)-v(l84)-0.0)/2417.5
+Bworst84 y84 0 V=max(v(a84),v(l84))
+.meas tran end84 FIND v(y84) AT=4.2m
+.meas tran worst84 MAX v(y84) FROM=4.2m TO=560m
+.meas tran sd84 FIND v(s84) AT=4.2m
+.meas tran sdr84 FIND v(s84) AT=140m
+.meas tran rebound84 MAX v(s84) FROM=140m TO=560m
+.meas tran high84 MAX v(x84) FROM=0 TO=140m
+.meas tran rest84 MAX v(y84) FROM=140m TO=560m
+.meas tran premature84 MAX v(y84) FROM=80m TO=560m
+.meas tran latearm84 MAX v(y84) FROM=130m TO=560m
+.meas tran arm84 MAX v(y84) FROM=150m TO=560m
+.meas tran rapid84 FIND v(l84) AT=1m
+.meas tran late84 FIND v(l84) AT=5m
+Cl85 a85 0 112.66199999999999u IC=3.46
+Cb85 l85 0 95.02u IC=3.46
+Rb85 a85 l85 0.19
+Cs85 s85 0 34.632u IC=3.46
+R154x85 l85 0 1033
+R809x85 s85 0 1033.0
+Vg85 g85 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw85 w85 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump85 a85 0 I=v(g85)*v(a85)/3.410000
+Bpin85 s85 l85 I=max(0,v(s85)-v(l85)-0.25)/50.0
+Bdrv85 s85 l85 I=v(w85)*(v(s85)-v(l85))/.227
+Ileak85 0 l85 11.0u
+Bx85 x85 0 V=max(0,v(s85)-v(l85)-0.25)/50.0
+Bworst85 y85 0 V=max(v(a85),v(l85))
+.meas tran end85 FIND v(y85) AT=4.2m
+.meas tran worst85 MAX v(y85) FROM=4.2m TO=560m
+.meas tran sd85 FIND v(s85) AT=4.2m
+.meas tran sdr85 FIND v(s85) AT=140m
+.meas tran rebound85 MAX v(s85) FROM=140m TO=560m
+.meas tran high85 MAX v(x85) FROM=0 TO=140m
+.meas tran rest85 MAX v(y85) FROM=140m TO=560m
+.meas tran premature85 MAX v(y85) FROM=80m TO=560m
+.meas tran latearm85 MAX v(y85) FROM=130m TO=560m
+.meas tran arm85 MAX v(y85) FROM=150m TO=560m
+.meas tran rapid85 FIND v(l85) AT=1m
+.meas tran late85 FIND v(l85) AT=5m
+Cl86 a86 0 112.66199999999999u IC=3.46
+Cb86 l86 0 95.02u IC=3.46
+Rb86 a86 l86 0.19
+Cs86 s86 0 34.632u IC=0.0
+R154x86 l86 0 1033
+R809x86 s86 0 1033.0
+Vg86 g86 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw86 w86 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump86 a86 0 I=v(g86)*v(a86)/3.410000
+Bpin86 s86 l86 I=max(0,v(s86)-v(l86)-0.0)/1000000000000.0
+Bdrv86 s86 l86 I=v(w86)*(v(s86)-v(l86))/.227
+Ileak86 0 l86 11.0u
+Bx86 x86 0 V=max(0,v(s86)-v(l86)-0.0)/1000000000000.0
+Bworst86 y86 0 V=max(v(a86),v(l86))
+.meas tran end86 FIND v(y86) AT=4.2m
+.meas tran worst86 MAX v(y86) FROM=4.2m TO=560m
+.meas tran sd86 FIND v(s86) AT=4.2m
+.meas tran sdr86 FIND v(s86) AT=140m
+.meas tran rebound86 MAX v(s86) FROM=140m TO=560m
+.meas tran high86 MAX v(x86) FROM=0 TO=140m
+.meas tran rest86 MAX v(y86) FROM=140m TO=560m
+.meas tran premature86 MAX v(y86) FROM=80m TO=560m
+.meas tran latearm86 MAX v(y86) FROM=130m TO=560m
+.meas tran arm86 MAX v(y86) FROM=150m TO=560m
+.meas tran rapid86 FIND v(l86) AT=1m
+.meas tran late86 FIND v(l86) AT=5m
+Cl87 a87 0 112.66199999999999u IC=3.46
+Cb87 l87 0 95.02u IC=3.46
+Rb87 a87 l87 0.19
+Cs87 s87 0 34.632u IC=1.5
+R154x87 l87 0 1033
+R809x87 s87 0 1033.0
+Vg87 g87 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw87 w87 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump87 a87 0 I=v(g87)*v(a87)/3.410000
+Bpin87 s87 l87 I=max(0,v(s87)-v(l87)-0.0)/4835.0
+Bdrv87 s87 l87 I=v(w87)*(v(s87)-v(l87))/.227
+Ileak87 0 l87 11.0u
+Bx87 x87 0 V=max(0,v(s87)-v(l87)-0.0)/4835.0
+Bworst87 y87 0 V=max(v(a87),v(l87))
+.meas tran end87 FIND v(y87) AT=4.2m
+.meas tran worst87 MAX v(y87) FROM=4.2m TO=560m
+.meas tran sd87 FIND v(s87) AT=4.2m
+.meas tran sdr87 FIND v(s87) AT=140m
+.meas tran rebound87 MAX v(s87) FROM=140m TO=560m
+.meas tran high87 MAX v(x87) FROM=0 TO=140m
+.meas tran rest87 MAX v(y87) FROM=140m TO=560m
+.meas tran premature87 MAX v(y87) FROM=80m TO=560m
+.meas tran latearm87 MAX v(y87) FROM=130m TO=560m
+.meas tran arm87 MAX v(y87) FROM=150m TO=560m
+.meas tran rapid87 FIND v(l87) AT=1m
+.meas tran late87 FIND v(l87) AT=5m
+Cl88 a88 0 112.66199999999999u IC=3.46
+Cb88 l88 0 95.02u IC=3.46
+Rb88 a88 l88 0.19
+Cs88 s88 0 34.632u IC=3.46
+R154x88 l88 0 1033
+R809x88 s88 0 1000000000000.0
+Vg88 g88 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw88 w88 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump88 a88 0 I=v(g88)*v(a88)/3.410000
+Bpin88 s88 l88 I=max(0,v(s88)-v(l88)-0.55)/1.0
+Bdrv88 s88 l88 I=v(w88)*(v(s88)-v(l88))/.227
+Ileak88 0 l88 11.0u
+Bx88 x88 0 V=max(0,v(s88)-v(l88)-0.55)/1.0
+Bworst88 y88 0 V=max(v(a88),v(l88))
+.meas tran end88 FIND v(y88) AT=4.2m
+.meas tran worst88 MAX v(y88) FROM=4.2m TO=560m
+.meas tran sd88 FIND v(s88) AT=4.2m
+.meas tran sdr88 FIND v(s88) AT=140m
+.meas tran rebound88 MAX v(s88) FROM=140m TO=560m
+.meas tran high88 MAX v(x88) FROM=0 TO=140m
+.meas tran rest88 MAX v(y88) FROM=140m TO=560m
+.meas tran premature88 MAX v(y88) FROM=80m TO=560m
+.meas tran latearm88 MAX v(y88) FROM=130m TO=560m
+.meas tran arm88 MAX v(y88) FROM=150m TO=560m
+.meas tran rapid88 FIND v(l88) AT=1m
+.meas tran late88 FIND v(l88) AT=5m
+Cl89 a89 0 112.66199999999999u IC=3.46
+Cb89 l89 0 95.02u IC=3.46
+Rb89 a89 l89 0.19
+Cs89 s89 0 34.632u IC=3.46
+R154x89 l89 0 1033
+R809x89 s89 0 1000000000000.0
+Vg89 g89 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw89 w89 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump89 a89 0 I=v(g89)*v(a89)/3.410000
+Bpin89 s89 l89 I=max(0,v(s89)-v(l89)-0.0)/4835.0
+Bdrv89 s89 l89 I=v(w89)*(v(s89)-v(l89))/.227
+Ileak89 0 l89 11.0u
+Bx89 x89 0 V=max(0,v(s89)-v(l89)-0.0)/4835.0
+Bworst89 y89 0 V=max(v(a89),v(l89))
+.meas tran end89 FIND v(y89) AT=4.2m
+.meas tran worst89 MAX v(y89) FROM=4.2m TO=560m
+.meas tran sd89 FIND v(s89) AT=4.2m
+.meas tran sdr89 FIND v(s89) AT=140m
+.meas tran rebound89 MAX v(s89) FROM=140m TO=560m
+.meas tran high89 MAX v(x89) FROM=0 TO=140m
+.meas tran rest89 MAX v(y89) FROM=140m TO=560m
+.meas tran premature89 MAX v(y89) FROM=80m TO=560m
+.meas tran latearm89 MAX v(y89) FROM=130m TO=560m
+.meas tran arm89 MAX v(y89) FROM=150m TO=560m
+.meas tran rapid89 FIND v(l89) AT=1m
+.meas tran late89 FIND v(l89) AT=5m
+Cl90 a90 0 112.66199999999999u IC=3.46
+Cb90 l90 0 95.02u IC=3.46
+Rb90 a90 l90 0.19
+Cs90 s90 0 34.632u IC=3.46
+R154x90 l90 0 1033
+R809x90 s90 0 1033.0
+Vg90 g90 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw90 w90 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump90 a90 0 I=v(g90)*v(a90)/3.410000
+Bpin90 s90 l90 I=max(0,v(s90)-v(l90)-0.0)/4835.0
+Bdrv90 s90 l90 I=v(w90)*(v(s90)-v(l90))/.227
+Ileak90 0 l90 11.0u
+Bx90 x90 0 V=max(0,v(s90)-v(l90)-0.0)/4835.0
+Bworst90 y90 0 V=max(v(a90),v(l90))
+.meas tran end90 FIND v(y90) AT=4.2m
+.meas tran worst90 MAX v(y90) FROM=4.2m TO=560m
+.meas tran sd90 FIND v(s90) AT=4.2m
+.meas tran sdr90 FIND v(s90) AT=140m
+.meas tran rebound90 MAX v(s90) FROM=140m TO=560m
+.meas tran high90 MAX v(x90) FROM=0 TO=140m
+.meas tran rest90 MAX v(y90) FROM=140m TO=560m
+.meas tran premature90 MAX v(y90) FROM=80m TO=560m
+.meas tran latearm90 MAX v(y90) FROM=130m TO=560m
+.meas tran arm90 MAX v(y90) FROM=150m TO=560m
+.meas tran rapid90 FIND v(l90) AT=1m
+.meas tran late90 FIND v(l90) AT=5m
+Cl91 a91 0 112.66199999999999u IC=3.46
+Cb91 l91 0 95.02u IC=3.46
+Rb91 a91 l91 0.19
+Cs91 s91 0 34.632u IC=3.46
+R154x91 l91 0 1033
+R809x91 s91 0 1033.0
+Vg91 g91 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw91 w91 0 PWL(0 1 0.40001000000000003m 1 0.40011m 0)
+Bdump91 a91 0 I=v(g91)*v(a91)/3.410000
+Bpin91 s91 l91 I=max(0,v(s91)-v(l91)-0.0)/4835.0
+Bdrv91 s91 l91 I=v(w91)*(v(s91)-v(l91))/.227
+Ileak91 0 l91 11.0u
+Bx91 x91 0 V=max(0,v(s91)-v(l91)-0.0)/4835.0
+Bworst91 y91 0 V=max(v(a91),v(l91))
+.meas tran end91 FIND v(y91) AT=4.2m
+.meas tran worst91 MAX v(y91) FROM=4.2m TO=560m
+.meas tran sd91 FIND v(s91) AT=4.2m
+.meas tran sdr91 FIND v(s91) AT=140m
+.meas tran rebound91 MAX v(s91) FROM=140m TO=560m
+.meas tran high91 MAX v(x91) FROM=0 TO=140m
+.meas tran rest91 MAX v(y91) FROM=140m TO=560m
+.meas tran premature91 MAX v(y91) FROM=80m TO=560m
+.meas tran latearm91 MAX v(y91) FROM=130m TO=560m
+.meas tran arm91 MAX v(y91) FROM=150m TO=560m
+.meas tran rapid91 FIND v(l91) AT=1m
+.meas tran late91 FIND v(l91) AT=5m
+Cl92 a92 0 112.66199999999999u IC=3.46
+Cb92 l92 0 95.02u IC=3.46
+Rb92 a92 l92 0.19
+Cs92 s92 0 34.632u IC=3.46
+R154x92 l92 0 1033
+R809x92 s92 0 1033.0
+Vg92 g92 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw92 w92 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump92 a92 0 I=v(g92)*v(a92)/3.410000
+Bpin92 s92 l92 I=max(0,v(s92)-v(l92)-0.0)/4835.0
+Bdrv92 s92 l92 I=v(w92)*(v(s92)-v(l92))/.227
+Ileak92 0 l92 11.0u
+Bx92 x92 0 V=max(0,v(s92)-v(l92)-0.0)/4835.0
+Bworst92 y92 0 V=max(v(a92),v(l92))
+.meas tran end92 FIND v(y92) AT=4.2m
+.meas tran worst92 MAX v(y92) FROM=4.2m TO=560m
+.meas tran sd92 FIND v(s92) AT=4.2m
+.meas tran sdr92 FIND v(s92) AT=140m
+.meas tran rebound92 MAX v(s92) FROM=140m TO=560m
+.meas tran high92 MAX v(x92) FROM=0 TO=140m
+.meas tran rest92 MAX v(y92) FROM=140m TO=560m
+.meas tran premature92 MAX v(y92) FROM=80m TO=560m
+.meas tran latearm92 MAX v(y92) FROM=130m TO=560m
+.meas tran arm92 MAX v(y92) FROM=150m TO=560m
+.meas tran rapid92 FIND v(l92) AT=1m
+.meas tran late92 FIND v(l92) AT=5m
+Cl93 a93 0 112.66199999999999u IC=3.46
+Cb93 l93 0 95.02u IC=3.46
+Rb93 a93 l93 0.19
+Cs93 s93 0 34.632u IC=3.46
+R154x93 l93 0 1033
+R809x93 s93 0 1033.0
+Vg93 g93 0 PWL(0 0 .295m 0 .2951m 1 1.0m 1 1.0001m 0)
+Vsw93 w93 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump93 a93 0 I=v(g93)*v(a93)/3.410000
+Bpin93 s93 l93 I=max(0,v(s93)-v(l93)-0.0)/4835.0
+Bdrv93 s93 l93 I=v(w93)*(v(s93)-v(l93))/.227
+Ileak93 0 l93 11.0u
+Bx93 x93 0 V=max(0,v(s93)-v(l93)-0.0)/4835.0
+Bworst93 y93 0 V=max(v(a93),v(l93))
+.meas tran end93 FIND v(y93) AT=4.2m
+.meas tran worst93 MAX v(y93) FROM=4.2m TO=560m
+.meas tran sd93 FIND v(s93) AT=4.2m
+.meas tran sdr93 FIND v(s93) AT=140m
+.meas tran rebound93 MAX v(s93) FROM=140m TO=560m
+.meas tran high93 MAX v(x93) FROM=0 TO=140m
+.meas tran rest93 MAX v(y93) FROM=140m TO=560m
+.meas tran premature93 MAX v(y93) FROM=80m TO=560m
+.meas tran latearm93 MAX v(y93) FROM=130m TO=560m
+.meas tran arm93 MAX v(y93) FROM=150m TO=560m
+.meas tran rapid93 FIND v(l93) AT=1m
+.meas tran late93 FIND v(l93) AT=5m
+Cl94 a94 0 112.66199999999999u IC=3.46
+Cb94 l94 0 95.02u IC=3.46
+Rb94 a94 l94 0.19
+Cs94 s94 0 34.632u IC=3.46
+R154x94 l94 0 1033
+R809x94 s94 0 1033.0
+Vg94 g94 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw94 w94 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump94 a94 0 I=v(g94)*v(a94)/3.410000
+Bpin94 s94 l94 I=max(0,v(s94)-v(l94)-0.0)/4835.0
+Bdrv94 s94 l94 I=v(w94)*(v(s94)-v(l94))/.227
+Ileak94 0 l94 500.0u
+Bx94 x94 0 V=max(0,v(s94)-v(l94)-0.0)/4835.0
+Bworst94 y94 0 V=max(v(a94),v(l94))
+.meas tran end94 FIND v(y94) AT=4.2m
+.meas tran worst94 MAX v(y94) FROM=4.2m TO=560m
+.meas tran sd94 FIND v(s94) AT=4.2m
+.meas tran sdr94 FIND v(s94) AT=140m
+.meas tran rebound94 MAX v(s94) FROM=140m TO=560m
+.meas tran high94 MAX v(x94) FROM=0 TO=140m
+.meas tran rest94 MAX v(y94) FROM=140m TO=560m
+.meas tran premature94 MAX v(y94) FROM=80m TO=560m
+.meas tran latearm94 MAX v(y94) FROM=130m TO=560m
+.meas tran arm94 MAX v(y94) FROM=150m TO=560m
+.meas tran rapid94 FIND v(l94) AT=1m
+.meas tran late94 FIND v(l94) AT=5m
+Cl95 a95 0 112.66199999999999u IC=3.46
+Cb95 l95 0 95.02u IC=3.46
+Rb95 a95 l95 0.19
+Cs95 s95 0 54.632u IC=3.46
+R154x95 l95 0 1033
+R809x95 s95 0 1033.0
+Vg95 g95 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw95 w95 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump95 a95 0 I=v(g95)*v(a95)/3.410000
+Bpin95 s95 l95 I=max(0,v(s95)-v(l95)-0.0)/4835.0
+Bdrv95 s95 l95 I=v(w95)*(v(s95)-v(l95))/.227
+Ileak95 0 l95 11.0u
+Bx95 x95 0 V=max(0,v(s95)-v(l95)-0.0)/4835.0
+Bworst95 y95 0 V=max(v(a95),v(l95))
+.meas tran end95 FIND v(y95) AT=4.2m
+.meas tran worst95 MAX v(y95) FROM=4.2m TO=560m
+.meas tran sd95 FIND v(s95) AT=4.2m
+.meas tran sdr95 FIND v(s95) AT=140m
+.meas tran rebound95 MAX v(s95) FROM=140m TO=560m
+.meas tran high95 MAX v(x95) FROM=0 TO=140m
+.meas tran rest95 MAX v(y95) FROM=140m TO=560m
+.meas tran premature95 MAX v(y95) FROM=80m TO=560m
+.meas tran latearm95 MAX v(y95) FROM=130m TO=560m
+.meas tran arm95 MAX v(y95) FROM=150m TO=560m
+.meas tran rapid95 FIND v(l95) AT=1m
+.meas tran late95 FIND v(l95) AT=5m
+Cl96 a96 0 112.66199999999999u IC=3.46
+Cb96 l96 0 95.02u IC=3.46
+Rb96 a96 l96 0.19
+Cs96 s96 0 34.632u IC=3.46
+R154x96 l96 0 1033
+R809x96 s96 0 340.89
+Vg96 g96 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw96 w96 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump96 a96 0 I=v(g96)*v(a96)/3.410000
+Bpin96 s96 l96 I=max(0,v(s96)-v(l96)-0.0)/4835.0
+Bdrv96 s96 l96 I=v(w96)*(v(s96)-v(l96))/.227
+Ileak96 0 l96 11.0u
+Bx96 x96 0 V=max(0,v(s96)-v(l96)-0.0)/4835.0
+Bworst96 y96 0 V=max(v(a96),v(l96))
+.meas tran end96 FIND v(y96) AT=4.2m
+.meas tran worst96 MAX v(y96) FROM=4.2m TO=560m
+.meas tran sd96 FIND v(s96) AT=4.2m
+.meas tran sdr96 FIND v(s96) AT=140m
+.meas tran rebound96 MAX v(s96) FROM=140m TO=560m
+.meas tran high96 MAX v(x96) FROM=0 TO=140m
+.meas tran rest96 MAX v(y96) FROM=140m TO=560m
+.meas tran premature96 MAX v(y96) FROM=80m TO=560m
+.meas tran latearm96 MAX v(y96) FROM=130m TO=560m
+.meas tran arm96 MAX v(y96) FROM=150m TO=560m
+.meas tran rapid96 FIND v(l96) AT=1m
+.meas tran late96 FIND v(l96) AT=5m
+Cl97 a97 0 112.66199999999999u IC=3.46
+Cb97 l97 0 95.02u IC=3.46
+Rb97 a97 l97 0.19
+Cs97 s97 0 34.632u IC=3.46
+R154x97 l97 0 1033
+R809x97 s97 0 1033.0
+Vg97 g97 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw97 w97 0 PWL(0 1 0.00301m 1 0.00311m 0)
+Bdump97 a97 0 I=v(g97)*v(a97)/3.410000
+Bpin97 s97 l97 I=max(0,v(s97)-v(l97)-0.0)/4835.0
+Bdrv97 s97 l97 I=v(w97)*(v(s97)-v(l97))/.227
+Ileak97 0 l97 11.0u
+Bx97 x97 0 V=max(0,v(s97)-v(l97)-0.0)/4835.0
+Bworst97 y97 0 V=max(v(a97),v(l97))
+.meas tran end97 FIND v(y97) AT=4.2m
+.meas tran worst97 MAX v(y97) FROM=4.2m TO=560m
+.meas tran sd97 FIND v(s97) AT=4.2m
+.meas tran sdr97 FIND v(s97) AT=140m
+.meas tran rebound97 MAX v(s97) FROM=140m TO=560m
+.meas tran high97 MAX v(x97) FROM=0 TO=140m
+.meas tran rest97 MAX v(y97) FROM=140m TO=560m
+.meas tran premature97 MAX v(y97) FROM=80m TO=560m
+.meas tran latearm97 MAX v(y97) FROM=130m TO=560m
+.meas tran arm97 MAX v(y97) FROM=150m TO=560m
+.meas tran rapid97 FIND v(l97) AT=1m
+.meas tran late97 FIND v(l97) AT=5m
+Cl98 a98 0 112.66199999999999u IC=3.46
+Cb98 l98 0 95.02u IC=3.46
+Rb98 a98 l98 0.19
+Cs98 s98 0 34.632u IC=3.46
+R154x98 l98 0 1033
+R809x98 s98 0 1033.0
+Vg98 g98 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw98 w98 0 PWL(0 1 0.01001m 1 0.010110000000000001m 0)
+Bdump98 a98 0 I=v(g98)*v(a98)/3.410000
+Bpin98 s98 l98 I=max(0,v(s98)-v(l98)-0.0)/4835.0
+Bdrv98 s98 l98 I=v(w98)*(v(s98)-v(l98))/.227
+Ileak98 0 l98 11.0u
+Bx98 x98 0 V=max(0,v(s98)-v(l98)-0.0)/4835.0
+Bworst98 y98 0 V=max(v(a98),v(l98))
+.meas tran end98 FIND v(y98) AT=4.2m
+.meas tran worst98 MAX v(y98) FROM=4.2m TO=560m
+.meas tran sd98 FIND v(s98) AT=4.2m
+.meas tran sdr98 FIND v(s98) AT=140m
+.meas tran rebound98 MAX v(s98) FROM=140m TO=560m
+.meas tran high98 MAX v(x98) FROM=0 TO=140m
+.meas tran rest98 MAX v(y98) FROM=140m TO=560m
+.meas tran premature98 MAX v(y98) FROM=80m TO=560m
+.meas tran latearm98 MAX v(y98) FROM=130m TO=560m
+.meas tran arm98 MAX v(y98) FROM=150m TO=560m
+.meas tran rapid98 FIND v(l98) AT=1m
+.meas tran late98 FIND v(l98) AT=5m
+Cl99 a99 0 112.66199999999999u IC=3.46
+Cb99 l99 0 95.02u IC=3.46
+Rb99 a99 l99 0.19
+Cs99 s99 0 34.632u IC=3.46
+R154x99 l99 0 1033
+R809x99 s99 0 1033.0
+Vg99 g99 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw99 w99 0 PWL(0 1 0.02001m 1 0.02011m 0)
+Bdump99 a99 0 I=v(g99)*v(a99)/3.410000
+Bpin99 s99 l99 I=max(0,v(s99)-v(l99)-0.0)/4835.0
+Bdrv99 s99 l99 I=v(w99)*(v(s99)-v(l99))/.227
+Ileak99 0 l99 11.0u
+Bx99 x99 0 V=max(0,v(s99)-v(l99)-0.0)/4835.0
+Bworst99 y99 0 V=max(v(a99),v(l99))
+.meas tran end99 FIND v(y99) AT=4.2m
+.meas tran worst99 MAX v(y99) FROM=4.2m TO=560m
+.meas tran sd99 FIND v(s99) AT=4.2m
+.meas tran sdr99 FIND v(s99) AT=140m
+.meas tran rebound99 MAX v(s99) FROM=140m TO=560m
+.meas tran high99 MAX v(x99) FROM=0 TO=140m
+.meas tran rest99 MAX v(y99) FROM=140m TO=560m
+.meas tran premature99 MAX v(y99) FROM=80m TO=560m
+.meas tran latearm99 MAX v(y99) FROM=130m TO=560m
+.meas tran arm99 MAX v(y99) FROM=150m TO=560m
+.meas tran rapid99 FIND v(l99) AT=1m
+.meas tran late99 FIND v(l99) AT=5m
+Cl100 a100 0 112.66199999999999u IC=3.46
+Cb100 l100 0 95.02u IC=3.46
+Rb100 a100 l100 0.19
+Cs100 s100 0 34.632u IC=3.46
+R154x100 l100 0 1033
+R809x100 s100 0 1033.0
+Vg100 g100 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw100 w100 0 PWL(0 1 0.050010000000000006m 1 0.05011m 0)
+Bdump100 a100 0 I=v(g100)*v(a100)/3.410000
+Bpin100 s100 l100 I=max(0,v(s100)-v(l100)-0.0)/4835.0
+Bdrv100 s100 l100 I=v(w100)*(v(s100)-v(l100))/.227
+Ileak100 0 l100 11.0u
+Bx100 x100 0 V=max(0,v(s100)-v(l100)-0.0)/4835.0
+Bworst100 y100 0 V=max(v(a100),v(l100))
+.meas tran end100 FIND v(y100) AT=4.2m
+.meas tran worst100 MAX v(y100) FROM=4.2m TO=560m
+.meas tran sd100 FIND v(s100) AT=4.2m
+.meas tran sdr100 FIND v(s100) AT=140m
+.meas tran rebound100 MAX v(s100) FROM=140m TO=560m
+.meas tran high100 MAX v(x100) FROM=0 TO=140m
+.meas tran rest100 MAX v(y100) FROM=140m TO=560m
+.meas tran premature100 MAX v(y100) FROM=80m TO=560m
+.meas tran latearm100 MAX v(y100) FROM=130m TO=560m
+.meas tran arm100 MAX v(y100) FROM=150m TO=560m
+.meas tran rapid100 FIND v(l100) AT=1m
+.meas tran late100 FIND v(l100) AT=5m
+Cl101 a101 0 112.66199999999999u IC=3.46
+Cb101 l101 0 95.02u IC=3.46
+Rb101 a101 l101 0.19
+Cs101 s101 0 34.632u IC=3.46
+R154x101 l101 0 1033
+R809x101 s101 0 1033.0
+Vg101 g101 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw101 w101 0 PWL(0 1 0.10001m 1 0.10011m 0)
+Bdump101 a101 0 I=v(g101)*v(a101)/3.410000
+Bpin101 s101 l101 I=max(0,v(s101)-v(l101)-0.0)/4835.0
+Bdrv101 s101 l101 I=v(w101)*(v(s101)-v(l101))/.227
+Ileak101 0 l101 11.0u
+Bx101 x101 0 V=max(0,v(s101)-v(l101)-0.0)/4835.0
+Bworst101 y101 0 V=max(v(a101),v(l101))
+.meas tran end101 FIND v(y101) AT=4.2m
+.meas tran worst101 MAX v(y101) FROM=4.2m TO=560m
+.meas tran sd101 FIND v(s101) AT=4.2m
+.meas tran sdr101 FIND v(s101) AT=140m
+.meas tran rebound101 MAX v(s101) FROM=140m TO=560m
+.meas tran high101 MAX v(x101) FROM=0 TO=140m
+.meas tran rest101 MAX v(y101) FROM=140m TO=560m
+.meas tran premature101 MAX v(y101) FROM=80m TO=560m
+.meas tran latearm101 MAX v(y101) FROM=130m TO=560m
+.meas tran arm101 MAX v(y101) FROM=150m TO=560m
+.meas tran rapid101 FIND v(l101) AT=1m
+.meas tran late101 FIND v(l101) AT=5m
+Cl102 a102 0 112.66199999999999u IC=3.46
+Cb102 l102 0 95.02u IC=3.46
+Rb102 a102 l102 0.19
+Cs102 s102 0 34.632u IC=3.46
+R154x102 l102 0 1033
+R809x102 s102 0 1033.0
+Vg102 g102 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw102 w102 0 PWL(0 1 0.30001m 1 0.30011m 0)
+Bdump102 a102 0 I=v(g102)*v(a102)/3.410000
+Bpin102 s102 l102 I=max(0,v(s102)-v(l102)-0.0)/4835.0
+Bdrv102 s102 l102 I=v(w102)*(v(s102)-v(l102))/.227
+Ileak102 0 l102 11.0u
+Bx102 x102 0 V=max(0,v(s102)-v(l102)-0.0)/4835.0
+Bworst102 y102 0 V=max(v(a102),v(l102))
+.meas tran end102 FIND v(y102) AT=4.2m
+.meas tran worst102 MAX v(y102) FROM=4.2m TO=560m
+.meas tran sd102 FIND v(s102) AT=4.2m
+.meas tran sdr102 FIND v(s102) AT=140m
+.meas tran rebound102 MAX v(s102) FROM=140m TO=560m
+.meas tran high102 MAX v(x102) FROM=0 TO=140m
+.meas tran rest102 MAX v(y102) FROM=140m TO=560m
+.meas tran premature102 MAX v(y102) FROM=80m TO=560m
+.meas tran latearm102 MAX v(y102) FROM=130m TO=560m
+.meas tran arm102 MAX v(y102) FROM=150m TO=560m
+.meas tran rapid102 FIND v(l102) AT=1m
+.meas tran late102 FIND v(l102) AT=5m
+Cl103 a103 0 112.66199999999999u IC=3.46
+Cb103 l103 0 95.02u IC=3.46
+Rb103 a103 l103 0.19
+Cs103 s103 0 34.632u IC=3.46
+R154x103 l103 0 1033
+R809x103 s103 0 1033.0
+Vg103 g103 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw103 w103 0 PWL(0 1 0.6000099999999999m 1 0.60011m 0)
+Bdump103 a103 0 I=v(g103)*v(a103)/3.410000
+Bpin103 s103 l103 I=max(0,v(s103)-v(l103)-0.0)/4835.0
+Bdrv103 s103 l103 I=v(w103)*(v(s103)-v(l103))/.227
+Ileak103 0 l103 11.0u
+Bx103 x103 0 V=max(0,v(s103)-v(l103)-0.0)/4835.0
+Bworst103 y103 0 V=max(v(a103),v(l103))
+.meas tran end103 FIND v(y103) AT=4.2m
+.meas tran worst103 MAX v(y103) FROM=4.2m TO=560m
+.meas tran sd103 FIND v(s103) AT=4.2m
+.meas tran sdr103 FIND v(s103) AT=140m
+.meas tran rebound103 MAX v(s103) FROM=140m TO=560m
+.meas tran high103 MAX v(x103) FROM=0 TO=140m
+.meas tran rest103 MAX v(y103) FROM=140m TO=560m
+.meas tran premature103 MAX v(y103) FROM=80m TO=560m
+.meas tran latearm103 MAX v(y103) FROM=130m TO=560m
+.meas tran arm103 MAX v(y103) FROM=150m TO=560m
+.meas tran rapid103 FIND v(l103) AT=1m
+.meas tran late103 FIND v(l103) AT=5m
+Cl104 a104 0 112.66199999999999u IC=3.46
+Cb104 l104 0 95.02u IC=3.46
+Rb104 a104 l104 0.19
+Cs104 s104 0 34.632u IC=3.46
+R154x104 l104 0 1033
+R809x104 s104 0 1033.0
+Vg104 g104 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw104 w104 0 PWL(0 1 1.00001m 1 1.00011m 0)
+Bdump104 a104 0 I=v(g104)*v(a104)/3.410000
+Bpin104 s104 l104 I=max(0,v(s104)-v(l104)-0.0)/4835.0
+Bdrv104 s104 l104 I=v(w104)*(v(s104)-v(l104))/.227
+Ileak104 0 l104 11.0u
+Bx104 x104 0 V=max(0,v(s104)-v(l104)-0.0)/4835.0
+Bworst104 y104 0 V=max(v(a104),v(l104))
+.meas tran end104 FIND v(y104) AT=4.2m
+.meas tran worst104 MAX v(y104) FROM=4.2m TO=560m
+.meas tran sd104 FIND v(s104) AT=4.2m
+.meas tran sdr104 FIND v(s104) AT=140m
+.meas tran rebound104 MAX v(s104) FROM=140m TO=560m
+.meas tran high104 MAX v(x104) FROM=0 TO=140m
+.meas tran rest104 MAX v(y104) FROM=140m TO=560m
+.meas tran premature104 MAX v(y104) FROM=80m TO=560m
+.meas tran latearm104 MAX v(y104) FROM=130m TO=560m
+.meas tran arm104 MAX v(y104) FROM=150m TO=560m
+.meas tran rapid104 FIND v(l104) AT=1m
+.meas tran late104 FIND v(l104) AT=5m
+Cl105 a105 0 112.66199999999999u IC=3.46
+Cb105 l105 0 95.02u IC=3.46
+Rb105 a105 l105 0.19
+Cs105 s105 0 34.632u IC=3.46
+R154x105 l105 0 1033
+R809x105 s105 0 1033.0
+Vg105 g105 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw105 w105 0 PWL(0 1 2.50001m 1 2.50011m 0)
+Bdump105 a105 0 I=v(g105)*v(a105)/3.410000
+Bpin105 s105 l105 I=max(0,v(s105)-v(l105)-0.0)/4835.0
+Bdrv105 s105 l105 I=v(w105)*(v(s105)-v(l105))/.227
+Ileak105 0 l105 11.0u
+Bx105 x105 0 V=max(0,v(s105)-v(l105)-0.0)/4835.0
+Bworst105 y105 0 V=max(v(a105),v(l105))
+.meas tran end105 FIND v(y105) AT=4.2m
+.meas tran worst105 MAX v(y105) FROM=4.2m TO=560m
+.meas tran sd105 FIND v(s105) AT=4.2m
+.meas tran sdr105 FIND v(s105) AT=140m
+.meas tran rebound105 MAX v(s105) FROM=140m TO=560m
+.meas tran high105 MAX v(x105) FROM=0 TO=140m
+.meas tran rest105 MAX v(y105) FROM=140m TO=560m
+.meas tran premature105 MAX v(y105) FROM=80m TO=560m
+.meas tran latearm105 MAX v(y105) FROM=130m TO=560m
+.meas tran arm105 MAX v(y105) FROM=150m TO=560m
+.meas tran rapid105 FIND v(l105) AT=1m
+.meas tran late105 FIND v(l105) AT=5m
+Cl106 a106 0 112.66199999999999u IC=3.46
+Cb106 l106 0 95.02u IC=3.46
+Rb106 a106 l106 0.19
+Cs106 s106 0 34.632u IC=3.46
+R154x106 l106 0 1033
+R809x106 s106 0 1033.0
+Vg106 g106 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw106 w106 0 PWL(0 1 4.00001m 1 4.00011m 0)
+Bdump106 a106 0 I=v(g106)*v(a106)/3.410000
+Bpin106 s106 l106 I=max(0,v(s106)-v(l106)-0.0)/4835.0
+Bdrv106 s106 l106 I=v(w106)*(v(s106)-v(l106))/.227
+Ileak106 0 l106 11.0u
+Bx106 x106 0 V=max(0,v(s106)-v(l106)-0.0)/4835.0
+Bworst106 y106 0 V=max(v(a106),v(l106))
+.meas tran end106 FIND v(y106) AT=4.2m
+.meas tran worst106 MAX v(y106) FROM=4.2m TO=560m
+.meas tran sd106 FIND v(s106) AT=4.2m
+.meas tran sdr106 FIND v(s106) AT=140m
+.meas tran rebound106 MAX v(s106) FROM=140m TO=560m
+.meas tran high106 MAX v(x106) FROM=0 TO=140m
+.meas tran rest106 MAX v(y106) FROM=140m TO=560m
+.meas tran premature106 MAX v(y106) FROM=80m TO=560m
+.meas tran latearm106 MAX v(y106) FROM=130m TO=560m
+.meas tran arm106 MAX v(y106) FROM=150m TO=560m
+.meas tran rapid106 FIND v(l106) AT=1m
+.meas tran late106 FIND v(l106) AT=5m
+Cl107 a107 0 112.66199999999999u IC=3.46
+Cb107 l107 0 95.02u IC=3.46
+Rb107 a107 l107 0.19
+Cs107 s107 0 34.632u IC=3.46
+R154x107 l107 0 1033
+R809x107 s107 0 1033.0
+Vg107 g107 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw107 w107 0 PWL(0 1 4.21001m 1 4.21011m 0)
+Bdump107 a107 0 I=v(g107)*v(a107)/3.410000
+Bpin107 s107 l107 I=max(0,v(s107)-v(l107)-0.0)/4835.0
+Bdrv107 s107 l107 I=v(w107)*(v(s107)-v(l107))/.227
+Ileak107 0 l107 11.0u
+Bx107 x107 0 V=max(0,v(s107)-v(l107)-0.0)/4835.0
+Bworst107 y107 0 V=max(v(a107),v(l107))
+.meas tran end107 FIND v(y107) AT=4.2m
+.meas tran worst107 MAX v(y107) FROM=4.2m TO=560m
+.meas tran sd107 FIND v(s107) AT=4.2m
+.meas tran sdr107 FIND v(s107) AT=140m
+.meas tran rebound107 MAX v(s107) FROM=140m TO=560m
+.meas tran high107 MAX v(x107) FROM=0 TO=140m
+.meas tran rest107 MAX v(y107) FROM=140m TO=560m
+.meas tran premature107 MAX v(y107) FROM=80m TO=560m
+.meas tran latearm107 MAX v(y107) FROM=130m TO=560m
+.meas tran arm107 MAX v(y107) FROM=150m TO=560m
+.meas tran rapid107 FIND v(l107) AT=1m
+.meas tran late107 FIND v(l107) AT=5m
+Cl108 a108 0 137.4357404u IC=3.46
+Cb108 l108 0 95.02000000000001u IC=3.46
+Rb108 a108 l108 0.19
+Cs108 s108 0 34.632u IC=3.46
+R154x108 l108 0 1033
+R809x108 s108 0 1033.0
+Vg108 g108 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw108 w108 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump108 a108 0 I=v(g108)*v(a108)/3.410000
+Bpin108 s108 l108 I=max(0,v(s108)-v(l108)-0.0)/1000000000000.0
+Bdrv108 s108 l108 I=v(w108)*(v(s108)-v(l108))/.227
+Ileak108 0 l108 11.0u
+Bx108 x108 0 V=max(0,v(s108)-v(l108)-0.0)/1000000000000.0
+Bworst108 y108 0 V=max(v(a108),v(l108))
+.meas tran end108 FIND v(y108) AT=4.2m
+.meas tran worst108 MAX v(y108) FROM=4.2m TO=560m
+.meas tran sd108 FIND v(s108) AT=4.2m
+.meas tran sdr108 FIND v(s108) AT=140m
+.meas tran rebound108 MAX v(s108) FROM=140m TO=560m
+.meas tran high108 MAX v(x108) FROM=0 TO=140m
+.meas tran rest108 MAX v(y108) FROM=140m TO=560m
+.meas tran premature108 MAX v(y108) FROM=80m TO=560m
+.meas tran latearm108 MAX v(y108) FROM=130m TO=560m
+.meas tran arm108 MAX v(y108) FROM=150m TO=560m
+.meas tran rapid108 FIND v(l108) AT=1m
+.meas tran late108 FIND v(l108) AT=5m
+Cl109 a109 0 137.4357404u IC=3.46
+Cb109 l109 0 95.02000000000001u IC=3.46
+Rb109 a109 l109 0.19
+Cs109 s109 0 34.632u IC=3.46
+R154x109 l109 0 1033
+R809x109 s109 0 1033.0
+Vg109 g109 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw109 w109 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump109 a109 0 I=v(g109)*v(a109)/3.410000
+Bpin109 s109 l109 I=max(0,v(s109)-v(l109)-0.0)/4835.0
+Bdrv109 s109 l109 I=v(w109)*(v(s109)-v(l109))/.227
+Ileak109 0 l109 11.0u
+Bx109 x109 0 V=max(0,v(s109)-v(l109)-0.0)/4835.0
+Bworst109 y109 0 V=max(v(a109),v(l109))
+.meas tran end109 FIND v(y109) AT=4.2m
+.meas tran worst109 MAX v(y109) FROM=4.2m TO=560m
+.meas tran sd109 FIND v(s109) AT=4.2m
+.meas tran sdr109 FIND v(s109) AT=140m
+.meas tran rebound109 MAX v(s109) FROM=140m TO=560m
+.meas tran high109 MAX v(x109) FROM=0 TO=140m
+.meas tran rest109 MAX v(y109) FROM=140m TO=560m
+.meas tran premature109 MAX v(y109) FROM=80m TO=560m
+.meas tran latearm109 MAX v(y109) FROM=130m TO=560m
+.meas tran arm109 MAX v(y109) FROM=150m TO=560m
+.meas tran rapid109 FIND v(l109) AT=1m
+.meas tran late109 FIND v(l109) AT=5m
+Cl110 a110 0 137.4357404u IC=3.46
+Cb110 l110 0 95.02000000000001u IC=3.46
+Rb110 a110 l110 0.19
+Cs110 s110 0 34.632u IC=3.46
+R154x110 l110 0 1033
+R809x110 s110 0 1033.0
+Vg110 g110 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw110 w110 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump110 a110 0 I=v(g110)*v(a110)/3.410000
+Bpin110 s110 l110 I=max(0,v(s110)-v(l110)-0.25)/4835.0
+Bdrv110 s110 l110 I=v(w110)*(v(s110)-v(l110))/.227
+Ileak110 0 l110 11.0u
+Bx110 x110 0 V=max(0,v(s110)-v(l110)-0.25)/4835.0
+Bworst110 y110 0 V=max(v(a110),v(l110))
+.meas tran end110 FIND v(y110) AT=4.2m
+.meas tran worst110 MAX v(y110) FROM=4.2m TO=560m
+.meas tran sd110 FIND v(s110) AT=4.2m
+.meas tran sdr110 FIND v(s110) AT=140m
+.meas tran rebound110 MAX v(s110) FROM=140m TO=560m
+.meas tran high110 MAX v(x110) FROM=0 TO=140m
+.meas tran rest110 MAX v(y110) FROM=140m TO=560m
+.meas tran premature110 MAX v(y110) FROM=80m TO=560m
+.meas tran latearm110 MAX v(y110) FROM=130m TO=560m
+.meas tran arm110 MAX v(y110) FROM=150m TO=560m
+.meas tran rapid110 FIND v(l110) AT=1m
+.meas tran late110 FIND v(l110) AT=5m
+Cl111 a111 0 137.4357404u IC=3.46
+Cb111 l111 0 95.02000000000001u IC=3.46
+Rb111 a111 l111 0.19
+Cs111 s111 0 34.632u IC=3.46
+R154x111 l111 0 1033
+R809x111 s111 0 1033.0
+Vg111 g111 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw111 w111 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump111 a111 0 I=v(g111)*v(a111)/3.410000
+Bpin111 s111 l111 I=max(0,v(s111)-v(l111)-0.0)/2417.5
+Bdrv111 s111 l111 I=v(w111)*(v(s111)-v(l111))/.227
+Ileak111 0 l111 11.0u
+Bx111 x111 0 V=max(0,v(s111)-v(l111)-0.0)/2417.5
+Bworst111 y111 0 V=max(v(a111),v(l111))
+.meas tran end111 FIND v(y111) AT=4.2m
+.meas tran worst111 MAX v(y111) FROM=4.2m TO=560m
+.meas tran sd111 FIND v(s111) AT=4.2m
+.meas tran sdr111 FIND v(s111) AT=140m
+.meas tran rebound111 MAX v(s111) FROM=140m TO=560m
+.meas tran high111 MAX v(x111) FROM=0 TO=140m
+.meas tran rest111 MAX v(y111) FROM=140m TO=560m
+.meas tran premature111 MAX v(y111) FROM=80m TO=560m
+.meas tran latearm111 MAX v(y111) FROM=130m TO=560m
+.meas tran arm111 MAX v(y111) FROM=150m TO=560m
+.meas tran rapid111 FIND v(l111) AT=1m
+.meas tran late111 FIND v(l111) AT=5m
+Cl112 a112 0 137.4357404u IC=3.46
+Cb112 l112 0 95.02000000000001u IC=3.46
+Rb112 a112 l112 0.19
+Cs112 s112 0 34.632u IC=3.46
+R154x112 l112 0 1033
+R809x112 s112 0 1033.0
+Vg112 g112 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw112 w112 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump112 a112 0 I=v(g112)*v(a112)/3.410000
+Bpin112 s112 l112 I=max(0,v(s112)-v(l112)-0.25)/50.0
+Bdrv112 s112 l112 I=v(w112)*(v(s112)-v(l112))/.227
+Ileak112 0 l112 11.0u
+Bx112 x112 0 V=max(0,v(s112)-v(l112)-0.25)/50.0
+Bworst112 y112 0 V=max(v(a112),v(l112))
+.meas tran end112 FIND v(y112) AT=4.2m
+.meas tran worst112 MAX v(y112) FROM=4.2m TO=560m
+.meas tran sd112 FIND v(s112) AT=4.2m
+.meas tran sdr112 FIND v(s112) AT=140m
+.meas tran rebound112 MAX v(s112) FROM=140m TO=560m
+.meas tran high112 MAX v(x112) FROM=0 TO=140m
+.meas tran rest112 MAX v(y112) FROM=140m TO=560m
+.meas tran premature112 MAX v(y112) FROM=80m TO=560m
+.meas tran latearm112 MAX v(y112) FROM=130m TO=560m
+.meas tran arm112 MAX v(y112) FROM=150m TO=560m
+.meas tran rapid112 FIND v(l112) AT=1m
+.meas tran late112 FIND v(l112) AT=5m
+Cl113 a113 0 137.4357404u IC=3.46
+Cb113 l113 0 95.02000000000001u IC=3.46
+Rb113 a113 l113 0.19
+Cs113 s113 0 34.632u IC=0.0
+R154x113 l113 0 1033
+R809x113 s113 0 1033.0
+Vg113 g113 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw113 w113 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump113 a113 0 I=v(g113)*v(a113)/3.410000
+Bpin113 s113 l113 I=max(0,v(s113)-v(l113)-0.0)/1000000000000.0
+Bdrv113 s113 l113 I=v(w113)*(v(s113)-v(l113))/.227
+Ileak113 0 l113 11.0u
+Bx113 x113 0 V=max(0,v(s113)-v(l113)-0.0)/1000000000000.0
+Bworst113 y113 0 V=max(v(a113),v(l113))
+.meas tran end113 FIND v(y113) AT=4.2m
+.meas tran worst113 MAX v(y113) FROM=4.2m TO=560m
+.meas tran sd113 FIND v(s113) AT=4.2m
+.meas tran sdr113 FIND v(s113) AT=140m
+.meas tran rebound113 MAX v(s113) FROM=140m TO=560m
+.meas tran high113 MAX v(x113) FROM=0 TO=140m
+.meas tran rest113 MAX v(y113) FROM=140m TO=560m
+.meas tran premature113 MAX v(y113) FROM=80m TO=560m
+.meas tran latearm113 MAX v(y113) FROM=130m TO=560m
+.meas tran arm113 MAX v(y113) FROM=150m TO=560m
+.meas tran rapid113 FIND v(l113) AT=1m
+.meas tran late113 FIND v(l113) AT=5m
+Cl114 a114 0 137.4357404u IC=3.46
+Cb114 l114 0 95.02000000000001u IC=3.46
+Rb114 a114 l114 0.19
+Cs114 s114 0 34.632u IC=1.5
+R154x114 l114 0 1033
+R809x114 s114 0 1033.0
+Vg114 g114 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw114 w114 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump114 a114 0 I=v(g114)*v(a114)/3.410000
+Bpin114 s114 l114 I=max(0,v(s114)-v(l114)-0.0)/4835.0
+Bdrv114 s114 l114 I=v(w114)*(v(s114)-v(l114))/.227
+Ileak114 0 l114 11.0u
+Bx114 x114 0 V=max(0,v(s114)-v(l114)-0.0)/4835.0
+Bworst114 y114 0 V=max(v(a114),v(l114))
+.meas tran end114 FIND v(y114) AT=4.2m
+.meas tran worst114 MAX v(y114) FROM=4.2m TO=560m
+.meas tran sd114 FIND v(s114) AT=4.2m
+.meas tran sdr114 FIND v(s114) AT=140m
+.meas tran rebound114 MAX v(s114) FROM=140m TO=560m
+.meas tran high114 MAX v(x114) FROM=0 TO=140m
+.meas tran rest114 MAX v(y114) FROM=140m TO=560m
+.meas tran premature114 MAX v(y114) FROM=80m TO=560m
+.meas tran latearm114 MAX v(y114) FROM=130m TO=560m
+.meas tran arm114 MAX v(y114) FROM=150m TO=560m
+.meas tran rapid114 FIND v(l114) AT=1m
+.meas tran late114 FIND v(l114) AT=5m
+Cl115 a115 0 137.4357404u IC=3.46
+Cb115 l115 0 95.02000000000001u IC=3.46
+Rb115 a115 l115 0.19
+Cs115 s115 0 34.632u IC=3.46
+R154x115 l115 0 1033
+R809x115 s115 0 1000000000000.0
+Vg115 g115 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw115 w115 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump115 a115 0 I=v(g115)*v(a115)/3.410000
+Bpin115 s115 l115 I=max(0,v(s115)-v(l115)-0.55)/1.0
+Bdrv115 s115 l115 I=v(w115)*(v(s115)-v(l115))/.227
+Ileak115 0 l115 11.0u
+Bx115 x115 0 V=max(0,v(s115)-v(l115)-0.55)/1.0
+Bworst115 y115 0 V=max(v(a115),v(l115))
+.meas tran end115 FIND v(y115) AT=4.2m
+.meas tran worst115 MAX v(y115) FROM=4.2m TO=560m
+.meas tran sd115 FIND v(s115) AT=4.2m
+.meas tran sdr115 FIND v(s115) AT=140m
+.meas tran rebound115 MAX v(s115) FROM=140m TO=560m
+.meas tran high115 MAX v(x115) FROM=0 TO=140m
+.meas tran rest115 MAX v(y115) FROM=140m TO=560m
+.meas tran premature115 MAX v(y115) FROM=80m TO=560m
+.meas tran latearm115 MAX v(y115) FROM=130m TO=560m
+.meas tran arm115 MAX v(y115) FROM=150m TO=560m
+.meas tran rapid115 FIND v(l115) AT=1m
+.meas tran late115 FIND v(l115) AT=5m
+Cl116 a116 0 137.4357404u IC=3.46
+Cb116 l116 0 95.02000000000001u IC=3.46
+Rb116 a116 l116 0.19
+Cs116 s116 0 34.632u IC=3.46
+R154x116 l116 0 1033
+R809x116 s116 0 1000000000000.0
+Vg116 g116 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw116 w116 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump116 a116 0 I=v(g116)*v(a116)/3.410000
+Bpin116 s116 l116 I=max(0,v(s116)-v(l116)-0.0)/4835.0
+Bdrv116 s116 l116 I=v(w116)*(v(s116)-v(l116))/.227
+Ileak116 0 l116 11.0u
+Bx116 x116 0 V=max(0,v(s116)-v(l116)-0.0)/4835.0
+Bworst116 y116 0 V=max(v(a116),v(l116))
+.meas tran end116 FIND v(y116) AT=4.2m
+.meas tran worst116 MAX v(y116) FROM=4.2m TO=560m
+.meas tran sd116 FIND v(s116) AT=4.2m
+.meas tran sdr116 FIND v(s116) AT=140m
+.meas tran rebound116 MAX v(s116) FROM=140m TO=560m
+.meas tran high116 MAX v(x116) FROM=0 TO=140m
+.meas tran rest116 MAX v(y116) FROM=140m TO=560m
+.meas tran premature116 MAX v(y116) FROM=80m TO=560m
+.meas tran latearm116 MAX v(y116) FROM=130m TO=560m
+.meas tran arm116 MAX v(y116) FROM=150m TO=560m
+.meas tran rapid116 FIND v(l116) AT=1m
+.meas tran late116 FIND v(l116) AT=5m
+Cl117 a117 0 137.4357404u IC=3.46
+Cb117 l117 0 95.02000000000001u IC=3.46
+Rb117 a117 l117 0.19
+Cs117 s117 0 34.632u IC=3.46
+R154x117 l117 0 1033
+R809x117 s117 0 1033.0
+Vg117 g117 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw117 w117 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump117 a117 0 I=v(g117)*v(a117)/3.410000
+Bpin117 s117 l117 I=max(0,v(s117)-v(l117)-0.0)/4835.0
+Bdrv117 s117 l117 I=v(w117)*(v(s117)-v(l117))/.227
+Ileak117 0 l117 11.0u
+Bx117 x117 0 V=max(0,v(s117)-v(l117)-0.0)/4835.0
+Bworst117 y117 0 V=max(v(a117),v(l117))
+.meas tran end117 FIND v(y117) AT=4.2m
+.meas tran worst117 MAX v(y117) FROM=4.2m TO=560m
+.meas tran sd117 FIND v(s117) AT=4.2m
+.meas tran sdr117 FIND v(s117) AT=140m
+.meas tran rebound117 MAX v(s117) FROM=140m TO=560m
+.meas tran high117 MAX v(x117) FROM=0 TO=140m
+.meas tran rest117 MAX v(y117) FROM=140m TO=560m
+.meas tran premature117 MAX v(y117) FROM=80m TO=560m
+.meas tran latearm117 MAX v(y117) FROM=130m TO=560m
+.meas tran arm117 MAX v(y117) FROM=150m TO=560m
+.meas tran rapid117 FIND v(l117) AT=1m
+.meas tran late117 FIND v(l117) AT=5m
+Cl118 a118 0 137.4357404u IC=3.46
+Cb118 l118 0 95.02000000000001u IC=3.46
+Rb118 a118 l118 0.19
+Cs118 s118 0 34.632u IC=3.46
+R154x118 l118 0 1033
+R809x118 s118 0 1033.0
+Vg118 g118 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw118 w118 0 PWL(0 1 0.40001000000000003m 1 0.40011m 0)
+Bdump118 a118 0 I=v(g118)*v(a118)/3.410000
+Bpin118 s118 l118 I=max(0,v(s118)-v(l118)-0.0)/4835.0
+Bdrv118 s118 l118 I=v(w118)*(v(s118)-v(l118))/.227
+Ileak118 0 l118 11.0u
+Bx118 x118 0 V=max(0,v(s118)-v(l118)-0.0)/4835.0
+Bworst118 y118 0 V=max(v(a118),v(l118))
+.meas tran end118 FIND v(y118) AT=4.2m
+.meas tran worst118 MAX v(y118) FROM=4.2m TO=560m
+.meas tran sd118 FIND v(s118) AT=4.2m
+.meas tran sdr118 FIND v(s118) AT=140m
+.meas tran rebound118 MAX v(s118) FROM=140m TO=560m
+.meas tran high118 MAX v(x118) FROM=0 TO=140m
+.meas tran rest118 MAX v(y118) FROM=140m TO=560m
+.meas tran premature118 MAX v(y118) FROM=80m TO=560m
+.meas tran latearm118 MAX v(y118) FROM=130m TO=560m
+.meas tran arm118 MAX v(y118) FROM=150m TO=560m
+.meas tran rapid118 FIND v(l118) AT=1m
+.meas tran late118 FIND v(l118) AT=5m
+Cl119 a119 0 137.4357404u IC=3.46
+Cb119 l119 0 95.02000000000001u IC=3.46
+Rb119 a119 l119 0.19
+Cs119 s119 0 34.632u IC=3.46
+R154x119 l119 0 1033
+R809x119 s119 0 1033.0
+Vg119 g119 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw119 w119 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump119 a119 0 I=v(g119)*v(a119)/3.410000
+Bpin119 s119 l119 I=max(0,v(s119)-v(l119)-0.0)/4835.0
+Bdrv119 s119 l119 I=v(w119)*(v(s119)-v(l119))/.227
+Ileak119 0 l119 11.0u
+Bx119 x119 0 V=max(0,v(s119)-v(l119)-0.0)/4835.0
+Bworst119 y119 0 V=max(v(a119),v(l119))
+.meas tran end119 FIND v(y119) AT=4.2m
+.meas tran worst119 MAX v(y119) FROM=4.2m TO=560m
+.meas tran sd119 FIND v(s119) AT=4.2m
+.meas tran sdr119 FIND v(s119) AT=140m
+.meas tran rebound119 MAX v(s119) FROM=140m TO=560m
+.meas tran high119 MAX v(x119) FROM=0 TO=140m
+.meas tran rest119 MAX v(y119) FROM=140m TO=560m
+.meas tran premature119 MAX v(y119) FROM=80m TO=560m
+.meas tran latearm119 MAX v(y119) FROM=130m TO=560m
+.meas tran arm119 MAX v(y119) FROM=150m TO=560m
+.meas tran rapid119 FIND v(l119) AT=1m
+.meas tran late119 FIND v(l119) AT=5m
+Cl120 a120 0 137.4357404u IC=3.46
+Cb120 l120 0 95.02000000000001u IC=3.46
+Rb120 a120 l120 0.19
+Cs120 s120 0 34.632u IC=3.46
+R154x120 l120 0 1033
+R809x120 s120 0 1033.0
+Vg120 g120 0 PWL(0 0 .295m 0 .2951m 1 1.0m 1 1.0001m 0)
+Vsw120 w120 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump120 a120 0 I=v(g120)*v(a120)/3.410000
+Bpin120 s120 l120 I=max(0,v(s120)-v(l120)-0.0)/4835.0
+Bdrv120 s120 l120 I=v(w120)*(v(s120)-v(l120))/.227
+Ileak120 0 l120 11.0u
+Bx120 x120 0 V=max(0,v(s120)-v(l120)-0.0)/4835.0
+Bworst120 y120 0 V=max(v(a120),v(l120))
+.meas tran end120 FIND v(y120) AT=4.2m
+.meas tran worst120 MAX v(y120) FROM=4.2m TO=560m
+.meas tran sd120 FIND v(s120) AT=4.2m
+.meas tran sdr120 FIND v(s120) AT=140m
+.meas tran rebound120 MAX v(s120) FROM=140m TO=560m
+.meas tran high120 MAX v(x120) FROM=0 TO=140m
+.meas tran rest120 MAX v(y120) FROM=140m TO=560m
+.meas tran premature120 MAX v(y120) FROM=80m TO=560m
+.meas tran latearm120 MAX v(y120) FROM=130m TO=560m
+.meas tran arm120 MAX v(y120) FROM=150m TO=560m
+.meas tran rapid120 FIND v(l120) AT=1m
+.meas tran late120 FIND v(l120) AT=5m
+Cl121 a121 0 137.4357404u IC=3.46
+Cb121 l121 0 95.02000000000001u IC=3.46
+Rb121 a121 l121 0.19
+Cs121 s121 0 34.632u IC=3.46
+R154x121 l121 0 1033
+R809x121 s121 0 1033.0
+Vg121 g121 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw121 w121 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump121 a121 0 I=v(g121)*v(a121)/3.410000
+Bpin121 s121 l121 I=max(0,v(s121)-v(l121)-0.0)/4835.0
+Bdrv121 s121 l121 I=v(w121)*(v(s121)-v(l121))/.227
+Ileak121 0 l121 500.0u
+Bx121 x121 0 V=max(0,v(s121)-v(l121)-0.0)/4835.0
+Bworst121 y121 0 V=max(v(a121),v(l121))
+.meas tran end121 FIND v(y121) AT=4.2m
+.meas tran worst121 MAX v(y121) FROM=4.2m TO=560m
+.meas tran sd121 FIND v(s121) AT=4.2m
+.meas tran sdr121 FIND v(s121) AT=140m
+.meas tran rebound121 MAX v(s121) FROM=140m TO=560m
+.meas tran high121 MAX v(x121) FROM=0 TO=140m
+.meas tran rest121 MAX v(y121) FROM=140m TO=560m
+.meas tran premature121 MAX v(y121) FROM=80m TO=560m
+.meas tran latearm121 MAX v(y121) FROM=130m TO=560m
+.meas tran arm121 MAX v(y121) FROM=150m TO=560m
+.meas tran rapid121 FIND v(l121) AT=1m
+.meas tran late121 FIND v(l121) AT=5m
+Cl122 a122 0 137.4357404u IC=3.46
+Cb122 l122 0 95.02000000000001u IC=3.46
+Rb122 a122 l122 0.19
+Cs122 s122 0 54.632u IC=3.46
+R154x122 l122 0 1033
+R809x122 s122 0 1033.0
+Vg122 g122 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw122 w122 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump122 a122 0 I=v(g122)*v(a122)/3.410000
+Bpin122 s122 l122 I=max(0,v(s122)-v(l122)-0.0)/4835.0
+Bdrv122 s122 l122 I=v(w122)*(v(s122)-v(l122))/.227
+Ileak122 0 l122 11.0u
+Bx122 x122 0 V=max(0,v(s122)-v(l122)-0.0)/4835.0
+Bworst122 y122 0 V=max(v(a122),v(l122))
+.meas tran end122 FIND v(y122) AT=4.2m
+.meas tran worst122 MAX v(y122) FROM=4.2m TO=560m
+.meas tran sd122 FIND v(s122) AT=4.2m
+.meas tran sdr122 FIND v(s122) AT=140m
+.meas tran rebound122 MAX v(s122) FROM=140m TO=560m
+.meas tran high122 MAX v(x122) FROM=0 TO=140m
+.meas tran rest122 MAX v(y122) FROM=140m TO=560m
+.meas tran premature122 MAX v(y122) FROM=80m TO=560m
+.meas tran latearm122 MAX v(y122) FROM=130m TO=560m
+.meas tran arm122 MAX v(y122) FROM=150m TO=560m
+.meas tran rapid122 FIND v(l122) AT=1m
+.meas tran late122 FIND v(l122) AT=5m
+Cl123 a123 0 137.4357404u IC=3.46
+Cb123 l123 0 95.02000000000001u IC=3.46
+Rb123 a123 l123 0.19
+Cs123 s123 0 34.632u IC=3.46
+R154x123 l123 0 1033
+R809x123 s123 0 340.89
+Vg123 g123 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw123 w123 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump123 a123 0 I=v(g123)*v(a123)/3.410000
+Bpin123 s123 l123 I=max(0,v(s123)-v(l123)-0.0)/4835.0
+Bdrv123 s123 l123 I=v(w123)*(v(s123)-v(l123))/.227
+Ileak123 0 l123 11.0u
+Bx123 x123 0 V=max(0,v(s123)-v(l123)-0.0)/4835.0
+Bworst123 y123 0 V=max(v(a123),v(l123))
+.meas tran end123 FIND v(y123) AT=4.2m
+.meas tran worst123 MAX v(y123) FROM=4.2m TO=560m
+.meas tran sd123 FIND v(s123) AT=4.2m
+.meas tran sdr123 FIND v(s123) AT=140m
+.meas tran rebound123 MAX v(s123) FROM=140m TO=560m
+.meas tran high123 MAX v(x123) FROM=0 TO=140m
+.meas tran rest123 MAX v(y123) FROM=140m TO=560m
+.meas tran premature123 MAX v(y123) FROM=80m TO=560m
+.meas tran latearm123 MAX v(y123) FROM=130m TO=560m
+.meas tran arm123 MAX v(y123) FROM=150m TO=560m
+.meas tran rapid123 FIND v(l123) AT=1m
+.meas tran late123 FIND v(l123) AT=5m
+Cl124 a124 0 137.4357404u IC=3.46
+Cb124 l124 0 95.02000000000001u IC=3.46
+Rb124 a124 l124 0.19
+Cs124 s124 0 34.632u IC=3.46
+R154x124 l124 0 1033
+R809x124 s124 0 1033.0
+Vg124 g124 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw124 w124 0 PWL(0 1 0.00301m 1 0.00311m 0)
+Bdump124 a124 0 I=v(g124)*v(a124)/3.410000
+Bpin124 s124 l124 I=max(0,v(s124)-v(l124)-0.0)/4835.0
+Bdrv124 s124 l124 I=v(w124)*(v(s124)-v(l124))/.227
+Ileak124 0 l124 11.0u
+Bx124 x124 0 V=max(0,v(s124)-v(l124)-0.0)/4835.0
+Bworst124 y124 0 V=max(v(a124),v(l124))
+.meas tran end124 FIND v(y124) AT=4.2m
+.meas tran worst124 MAX v(y124) FROM=4.2m TO=560m
+.meas tran sd124 FIND v(s124) AT=4.2m
+.meas tran sdr124 FIND v(s124) AT=140m
+.meas tran rebound124 MAX v(s124) FROM=140m TO=560m
+.meas tran high124 MAX v(x124) FROM=0 TO=140m
+.meas tran rest124 MAX v(y124) FROM=140m TO=560m
+.meas tran premature124 MAX v(y124) FROM=80m TO=560m
+.meas tran latearm124 MAX v(y124) FROM=130m TO=560m
+.meas tran arm124 MAX v(y124) FROM=150m TO=560m
+.meas tran rapid124 FIND v(l124) AT=1m
+.meas tran late124 FIND v(l124) AT=5m
+Cl125 a125 0 137.4357404u IC=3.46
+Cb125 l125 0 95.02000000000001u IC=3.46
+Rb125 a125 l125 0.19
+Cs125 s125 0 34.632u IC=3.46
+R154x125 l125 0 1033
+R809x125 s125 0 1033.0
+Vg125 g125 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw125 w125 0 PWL(0 1 0.01001m 1 0.010110000000000001m 0)
+Bdump125 a125 0 I=v(g125)*v(a125)/3.410000
+Bpin125 s125 l125 I=max(0,v(s125)-v(l125)-0.0)/4835.0
+Bdrv125 s125 l125 I=v(w125)*(v(s125)-v(l125))/.227
+Ileak125 0 l125 11.0u
+Bx125 x125 0 V=max(0,v(s125)-v(l125)-0.0)/4835.0
+Bworst125 y125 0 V=max(v(a125),v(l125))
+.meas tran end125 FIND v(y125) AT=4.2m
+.meas tran worst125 MAX v(y125) FROM=4.2m TO=560m
+.meas tran sd125 FIND v(s125) AT=4.2m
+.meas tran sdr125 FIND v(s125) AT=140m
+.meas tran rebound125 MAX v(s125) FROM=140m TO=560m
+.meas tran high125 MAX v(x125) FROM=0 TO=140m
+.meas tran rest125 MAX v(y125) FROM=140m TO=560m
+.meas tran premature125 MAX v(y125) FROM=80m TO=560m
+.meas tran latearm125 MAX v(y125) FROM=130m TO=560m
+.meas tran arm125 MAX v(y125) FROM=150m TO=560m
+.meas tran rapid125 FIND v(l125) AT=1m
+.meas tran late125 FIND v(l125) AT=5m
+Cl126 a126 0 137.4357404u IC=3.46
+Cb126 l126 0 95.02000000000001u IC=3.46
+Rb126 a126 l126 0.19
+Cs126 s126 0 34.632u IC=3.46
+R154x126 l126 0 1033
+R809x126 s126 0 1033.0
+Vg126 g126 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw126 w126 0 PWL(0 1 0.02001m 1 0.02011m 0)
+Bdump126 a126 0 I=v(g126)*v(a126)/3.410000
+Bpin126 s126 l126 I=max(0,v(s126)-v(l126)-0.0)/4835.0
+Bdrv126 s126 l126 I=v(w126)*(v(s126)-v(l126))/.227
+Ileak126 0 l126 11.0u
+Bx126 x126 0 V=max(0,v(s126)-v(l126)-0.0)/4835.0
+Bworst126 y126 0 V=max(v(a126),v(l126))
+.meas tran end126 FIND v(y126) AT=4.2m
+.meas tran worst126 MAX v(y126) FROM=4.2m TO=560m
+.meas tran sd126 FIND v(s126) AT=4.2m
+.meas tran sdr126 FIND v(s126) AT=140m
+.meas tran rebound126 MAX v(s126) FROM=140m TO=560m
+.meas tran high126 MAX v(x126) FROM=0 TO=140m
+.meas tran rest126 MAX v(y126) FROM=140m TO=560m
+.meas tran premature126 MAX v(y126) FROM=80m TO=560m
+.meas tran latearm126 MAX v(y126) FROM=130m TO=560m
+.meas tran arm126 MAX v(y126) FROM=150m TO=560m
+.meas tran rapid126 FIND v(l126) AT=1m
+.meas tran late126 FIND v(l126) AT=5m
+Cl127 a127 0 137.4357404u IC=3.46
+Cb127 l127 0 95.02000000000001u IC=3.46
+Rb127 a127 l127 0.19
+Cs127 s127 0 34.632u IC=3.46
+R154x127 l127 0 1033
+R809x127 s127 0 1033.0
+Vg127 g127 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw127 w127 0 PWL(0 1 0.050010000000000006m 1 0.05011m 0)
+Bdump127 a127 0 I=v(g127)*v(a127)/3.410000
+Bpin127 s127 l127 I=max(0,v(s127)-v(l127)-0.0)/4835.0
+Bdrv127 s127 l127 I=v(w127)*(v(s127)-v(l127))/.227
+Ileak127 0 l127 11.0u
+Bx127 x127 0 V=max(0,v(s127)-v(l127)-0.0)/4835.0
+Bworst127 y127 0 V=max(v(a127),v(l127))
+.meas tran end127 FIND v(y127) AT=4.2m
+.meas tran worst127 MAX v(y127) FROM=4.2m TO=560m
+.meas tran sd127 FIND v(s127) AT=4.2m
+.meas tran sdr127 FIND v(s127) AT=140m
+.meas tran rebound127 MAX v(s127) FROM=140m TO=560m
+.meas tran high127 MAX v(x127) FROM=0 TO=140m
+.meas tran rest127 MAX v(y127) FROM=140m TO=560m
+.meas tran premature127 MAX v(y127) FROM=80m TO=560m
+.meas tran latearm127 MAX v(y127) FROM=130m TO=560m
+.meas tran arm127 MAX v(y127) FROM=150m TO=560m
+.meas tran rapid127 FIND v(l127) AT=1m
+.meas tran late127 FIND v(l127) AT=5m
+Cl128 a128 0 137.4357404u IC=3.46
+Cb128 l128 0 95.02000000000001u IC=3.46
+Rb128 a128 l128 0.19
+Cs128 s128 0 34.632u IC=3.46
+R154x128 l128 0 1033
+R809x128 s128 0 1033.0
+Vg128 g128 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw128 w128 0 PWL(0 1 0.10001m 1 0.10011m 0)
+Bdump128 a128 0 I=v(g128)*v(a128)/3.410000
+Bpin128 s128 l128 I=max(0,v(s128)-v(l128)-0.0)/4835.0
+Bdrv128 s128 l128 I=v(w128)*(v(s128)-v(l128))/.227
+Ileak128 0 l128 11.0u
+Bx128 x128 0 V=max(0,v(s128)-v(l128)-0.0)/4835.0
+Bworst128 y128 0 V=max(v(a128),v(l128))
+.meas tran end128 FIND v(y128) AT=4.2m
+.meas tran worst128 MAX v(y128) FROM=4.2m TO=560m
+.meas tran sd128 FIND v(s128) AT=4.2m
+.meas tran sdr128 FIND v(s128) AT=140m
+.meas tran rebound128 MAX v(s128) FROM=140m TO=560m
+.meas tran high128 MAX v(x128) FROM=0 TO=140m
+.meas tran rest128 MAX v(y128) FROM=140m TO=560m
+.meas tran premature128 MAX v(y128) FROM=80m TO=560m
+.meas tran latearm128 MAX v(y128) FROM=130m TO=560m
+.meas tran arm128 MAX v(y128) FROM=150m TO=560m
+.meas tran rapid128 FIND v(l128) AT=1m
+.meas tran late128 FIND v(l128) AT=5m
+Cl129 a129 0 137.4357404u IC=3.46
+Cb129 l129 0 95.02000000000001u IC=3.46
+Rb129 a129 l129 0.19
+Cs129 s129 0 34.632u IC=3.46
+R154x129 l129 0 1033
+R809x129 s129 0 1033.0
+Vg129 g129 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw129 w129 0 PWL(0 1 0.30001m 1 0.30011m 0)
+Bdump129 a129 0 I=v(g129)*v(a129)/3.410000
+Bpin129 s129 l129 I=max(0,v(s129)-v(l129)-0.0)/4835.0
+Bdrv129 s129 l129 I=v(w129)*(v(s129)-v(l129))/.227
+Ileak129 0 l129 11.0u
+Bx129 x129 0 V=max(0,v(s129)-v(l129)-0.0)/4835.0
+Bworst129 y129 0 V=max(v(a129),v(l129))
+.meas tran end129 FIND v(y129) AT=4.2m
+.meas tran worst129 MAX v(y129) FROM=4.2m TO=560m
+.meas tran sd129 FIND v(s129) AT=4.2m
+.meas tran sdr129 FIND v(s129) AT=140m
+.meas tran rebound129 MAX v(s129) FROM=140m TO=560m
+.meas tran high129 MAX v(x129) FROM=0 TO=140m
+.meas tran rest129 MAX v(y129) FROM=140m TO=560m
+.meas tran premature129 MAX v(y129) FROM=80m TO=560m
+.meas tran latearm129 MAX v(y129) FROM=130m TO=560m
+.meas tran arm129 MAX v(y129) FROM=150m TO=560m
+.meas tran rapid129 FIND v(l129) AT=1m
+.meas tran late129 FIND v(l129) AT=5m
+Cl130 a130 0 137.4357404u IC=3.46
+Cb130 l130 0 95.02000000000001u IC=3.46
+Rb130 a130 l130 0.19
+Cs130 s130 0 34.632u IC=3.46
+R154x130 l130 0 1033
+R809x130 s130 0 1033.0
+Vg130 g130 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw130 w130 0 PWL(0 1 0.6000099999999999m 1 0.60011m 0)
+Bdump130 a130 0 I=v(g130)*v(a130)/3.410000
+Bpin130 s130 l130 I=max(0,v(s130)-v(l130)-0.0)/4835.0
+Bdrv130 s130 l130 I=v(w130)*(v(s130)-v(l130))/.227
+Ileak130 0 l130 11.0u
+Bx130 x130 0 V=max(0,v(s130)-v(l130)-0.0)/4835.0
+Bworst130 y130 0 V=max(v(a130),v(l130))
+.meas tran end130 FIND v(y130) AT=4.2m
+.meas tran worst130 MAX v(y130) FROM=4.2m TO=560m
+.meas tran sd130 FIND v(s130) AT=4.2m
+.meas tran sdr130 FIND v(s130) AT=140m
+.meas tran rebound130 MAX v(s130) FROM=140m TO=560m
+.meas tran high130 MAX v(x130) FROM=0 TO=140m
+.meas tran rest130 MAX v(y130) FROM=140m TO=560m
+.meas tran premature130 MAX v(y130) FROM=80m TO=560m
+.meas tran latearm130 MAX v(y130) FROM=130m TO=560m
+.meas tran arm130 MAX v(y130) FROM=150m TO=560m
+.meas tran rapid130 FIND v(l130) AT=1m
+.meas tran late130 FIND v(l130) AT=5m
+Cl131 a131 0 137.4357404u IC=3.46
+Cb131 l131 0 95.02000000000001u IC=3.46
+Rb131 a131 l131 0.19
+Cs131 s131 0 34.632u IC=3.46
+R154x131 l131 0 1033
+R809x131 s131 0 1033.0
+Vg131 g131 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw131 w131 0 PWL(0 1 1.00001m 1 1.00011m 0)
+Bdump131 a131 0 I=v(g131)*v(a131)/3.410000
+Bpin131 s131 l131 I=max(0,v(s131)-v(l131)-0.0)/4835.0
+Bdrv131 s131 l131 I=v(w131)*(v(s131)-v(l131))/.227
+Ileak131 0 l131 11.0u
+Bx131 x131 0 V=max(0,v(s131)-v(l131)-0.0)/4835.0
+Bworst131 y131 0 V=max(v(a131),v(l131))
+.meas tran end131 FIND v(y131) AT=4.2m
+.meas tran worst131 MAX v(y131) FROM=4.2m TO=560m
+.meas tran sd131 FIND v(s131) AT=4.2m
+.meas tran sdr131 FIND v(s131) AT=140m
+.meas tran rebound131 MAX v(s131) FROM=140m TO=560m
+.meas tran high131 MAX v(x131) FROM=0 TO=140m
+.meas tran rest131 MAX v(y131) FROM=140m TO=560m
+.meas tran premature131 MAX v(y131) FROM=80m TO=560m
+.meas tran latearm131 MAX v(y131) FROM=130m TO=560m
+.meas tran arm131 MAX v(y131) FROM=150m TO=560m
+.meas tran rapid131 FIND v(l131) AT=1m
+.meas tran late131 FIND v(l131) AT=5m
+Cl132 a132 0 137.4357404u IC=3.46
+Cb132 l132 0 95.02000000000001u IC=3.46
+Rb132 a132 l132 0.19
+Cs132 s132 0 34.632u IC=3.46
+R154x132 l132 0 1033
+R809x132 s132 0 1033.0
+Vg132 g132 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw132 w132 0 PWL(0 1 2.50001m 1 2.50011m 0)
+Bdump132 a132 0 I=v(g132)*v(a132)/3.410000
+Bpin132 s132 l132 I=max(0,v(s132)-v(l132)-0.0)/4835.0
+Bdrv132 s132 l132 I=v(w132)*(v(s132)-v(l132))/.227
+Ileak132 0 l132 11.0u
+Bx132 x132 0 V=max(0,v(s132)-v(l132)-0.0)/4835.0
+Bworst132 y132 0 V=max(v(a132),v(l132))
+.meas tran end132 FIND v(y132) AT=4.2m
+.meas tran worst132 MAX v(y132) FROM=4.2m TO=560m
+.meas tran sd132 FIND v(s132) AT=4.2m
+.meas tran sdr132 FIND v(s132) AT=140m
+.meas tran rebound132 MAX v(s132) FROM=140m TO=560m
+.meas tran high132 MAX v(x132) FROM=0 TO=140m
+.meas tran rest132 MAX v(y132) FROM=140m TO=560m
+.meas tran premature132 MAX v(y132) FROM=80m TO=560m
+.meas tran latearm132 MAX v(y132) FROM=130m TO=560m
+.meas tran arm132 MAX v(y132) FROM=150m TO=560m
+.meas tran rapid132 FIND v(l132) AT=1m
+.meas tran late132 FIND v(l132) AT=5m
+Cl133 a133 0 137.4357404u IC=3.46
+Cb133 l133 0 95.02000000000001u IC=3.46
+Rb133 a133 l133 0.19
+Cs133 s133 0 34.632u IC=3.46
+R154x133 l133 0 1033
+R809x133 s133 0 1033.0
+Vg133 g133 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw133 w133 0 PWL(0 1 4.00001m 1 4.00011m 0)
+Bdump133 a133 0 I=v(g133)*v(a133)/3.410000
+Bpin133 s133 l133 I=max(0,v(s133)-v(l133)-0.0)/4835.0
+Bdrv133 s133 l133 I=v(w133)*(v(s133)-v(l133))/.227
+Ileak133 0 l133 11.0u
+Bx133 x133 0 V=max(0,v(s133)-v(l133)-0.0)/4835.0
+Bworst133 y133 0 V=max(v(a133),v(l133))
+.meas tran end133 FIND v(y133) AT=4.2m
+.meas tran worst133 MAX v(y133) FROM=4.2m TO=560m
+.meas tran sd133 FIND v(s133) AT=4.2m
+.meas tran sdr133 FIND v(s133) AT=140m
+.meas tran rebound133 MAX v(s133) FROM=140m TO=560m
+.meas tran high133 MAX v(x133) FROM=0 TO=140m
+.meas tran rest133 MAX v(y133) FROM=140m TO=560m
+.meas tran premature133 MAX v(y133) FROM=80m TO=560m
+.meas tran latearm133 MAX v(y133) FROM=130m TO=560m
+.meas tran arm133 MAX v(y133) FROM=150m TO=560m
+.meas tran rapid133 FIND v(l133) AT=1m
+.meas tran late133 FIND v(l133) AT=5m
+Cl134 a134 0 137.4357404u IC=3.46
+Cb134 l134 0 95.02000000000001u IC=3.46
+Rb134 a134 l134 0.19
+Cs134 s134 0 34.632u IC=3.46
+R154x134 l134 0 1033
+R809x134 s134 0 1033.0
+Vg134 g134 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw134 w134 0 PWL(0 1 4.21001m 1 4.21011m 0)
+Bdump134 a134 0 I=v(g134)*v(a134)/3.410000
+Bpin134 s134 l134 I=max(0,v(s134)-v(l134)-0.0)/4835.0
+Bdrv134 s134 l134 I=v(w134)*(v(s134)-v(l134))/.227
+Ileak134 0 l134 11.0u
+Bx134 x134 0 V=max(0,v(s134)-v(l134)-0.0)/4835.0
+Bworst134 y134 0 V=max(v(a134),v(l134))
+.meas tran end134 FIND v(y134) AT=4.2m
+.meas tran worst134 MAX v(y134) FROM=4.2m TO=560m
+.meas tran sd134 FIND v(s134) AT=4.2m
+.meas tran sdr134 FIND v(s134) AT=140m
+.meas tran rebound134 MAX v(s134) FROM=140m TO=560m
+.meas tran high134 MAX v(x134) FROM=0 TO=140m
+.meas tran rest134 MAX v(y134) FROM=140m TO=560m
+.meas tran premature134 MAX v(y134) FROM=80m TO=560m
+.meas tran latearm134 MAX v(y134) FROM=130m TO=560m
+.meas tran arm134 MAX v(y134) FROM=150m TO=560m
+.meas tran rapid134 FIND v(l134) AT=1m
+.meas tran late134 FIND v(l134) AT=5m
+Cl135 a135 0 25.0u IC=3.46
+Cb135 l135 0 25.0u IC=3.46
+Rb135 a135 l135 0.19
+Cs135 s135 0 34.632u IC=3.46
+R154x135 l135 0 1033
+R809x135 s135 0 1033.0
+Vg135 g135 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw135 w135 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump135 a135 0 I=v(g135)*v(a135)/5.854000
+Bpin135 s135 l135 I=max(0,v(s135)-v(l135)-0.0)/1000000000000.0
+Bdrv135 s135 l135 I=v(w135)*(v(s135)-v(l135))/.227
+Ileak135 0 l135 11.0u
+Bx135 x135 0 V=max(0,v(s135)-v(l135)-0.0)/1000000000000.0
+Bworst135 y135 0 V=max(v(a135),v(l135))
+.meas tran end135 FIND v(y135) AT=4.2m
+.meas tran worst135 MAX v(y135) FROM=4.2m TO=560m
+.meas tran sd135 FIND v(s135) AT=4.2m
+.meas tran sdr135 FIND v(s135) AT=140m
+.meas tran rebound135 MAX v(s135) FROM=140m TO=560m
+.meas tran high135 MAX v(x135) FROM=0 TO=140m
+.meas tran rest135 MAX v(y135) FROM=140m TO=560m
+.meas tran premature135 MAX v(y135) FROM=80m TO=560m
+.meas tran latearm135 MAX v(y135) FROM=130m TO=560m
+.meas tran arm135 MAX v(y135) FROM=150m TO=560m
+.meas tran rapid135 FIND v(l135) AT=1m
+.meas tran late135 FIND v(l135) AT=5m
+Cl136 a136 0 25.0u IC=3.46
+Cb136 l136 0 25.0u IC=3.46
+Rb136 a136 l136 0.19
+Cs136 s136 0 34.632u IC=3.46
+R154x136 l136 0 1033
+R809x136 s136 0 1033.0
+Vg136 g136 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw136 w136 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump136 a136 0 I=v(g136)*v(a136)/5.854000
+Bpin136 s136 l136 I=max(0,v(s136)-v(l136)-0.0)/2417.5
+Bdrv136 s136 l136 I=v(w136)*(v(s136)-v(l136))/.227
+Ileak136 0 l136 11.0u
+Bx136 x136 0 V=max(0,v(s136)-v(l136)-0.0)/2417.5
+Bworst136 y136 0 V=max(v(a136),v(l136))
+.meas tran end136 FIND v(y136) AT=4.2m
+.meas tran worst136 MAX v(y136) FROM=4.2m TO=560m
+.meas tran sd136 FIND v(s136) AT=4.2m
+.meas tran sdr136 FIND v(s136) AT=140m
+.meas tran rebound136 MAX v(s136) FROM=140m TO=560m
+.meas tran high136 MAX v(x136) FROM=0 TO=140m
+.meas tran rest136 MAX v(y136) FROM=140m TO=560m
+.meas tran premature136 MAX v(y136) FROM=80m TO=560m
+.meas tran latearm136 MAX v(y136) FROM=130m TO=560m
+.meas tran arm136 MAX v(y136) FROM=150m TO=560m
+.meas tran rapid136 FIND v(l136) AT=1m
+.meas tran late136 FIND v(l136) AT=5m
+Cl137 a137 0 25.0u IC=3.46
+Cb137 l137 0 25.0u IC=3.46
+Rb137 a137 l137 0.19
+Cs137 s137 0 34.632u IC=3.46
+R154x137 l137 0 1033
+R809x137 s137 0 1033.0
+Vg137 g137 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw137 w137 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump137 a137 0 I=v(g137)*v(a137)/5.854000
+Bpin137 s137 l137 I=max(0,v(s137)-v(l137)-0.0)/4835.0
+Bdrv137 s137 l137 I=v(w137)*(v(s137)-v(l137))/.227
+Ileak137 0 l137 11.0u
+Bx137 x137 0 V=max(0,v(s137)-v(l137)-0.0)/4835.0
+Bworst137 y137 0 V=max(v(a137),v(l137))
+.meas tran end137 FIND v(y137) AT=4.2m
+.meas tran worst137 MAX v(y137) FROM=4.2m TO=560m
+.meas tran sd137 FIND v(s137) AT=4.2m
+.meas tran sdr137 FIND v(s137) AT=140m
+.meas tran rebound137 MAX v(s137) FROM=140m TO=560m
+.meas tran high137 MAX v(x137) FROM=0 TO=140m
+.meas tran rest137 MAX v(y137) FROM=140m TO=560m
+.meas tran premature137 MAX v(y137) FROM=80m TO=560m
+.meas tran latearm137 MAX v(y137) FROM=130m TO=560m
+.meas tran arm137 MAX v(y137) FROM=150m TO=560m
+.meas tran rapid137 FIND v(l137) AT=1m
+.meas tran late137 FIND v(l137) AT=5m
+Cl138 a138 0 25.0u IC=3.46
+Cb138 l138 0 25.0u IC=3.46
+Rb138 a138 l138 0.19
+Cs138 s138 0 34.632u IC=3.46
+R154x138 l138 0 1033
+R809x138 s138 0 1033.0
+Vg138 g138 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw138 w138 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump138 a138 0 I=v(g138)*v(a138)/5.854000
+Bpin138 s138 l138 I=max(0,v(s138)-v(l138)-0.0)/4835.0
+Bdrv138 s138 l138 I=v(w138)*(v(s138)-v(l138))/.227
+Ileak138 0 l138 11.0u
+Bx138 x138 0 V=max(0,v(s138)-v(l138)-0.0)/4835.0
+Bworst138 y138 0 V=max(v(a138),v(l138))
+.meas tran end138 FIND v(y138) AT=4.2m
+.meas tran worst138 MAX v(y138) FROM=4.2m TO=560m
+.meas tran sd138 FIND v(s138) AT=4.2m
+.meas tran sdr138 FIND v(s138) AT=140m
+.meas tran rebound138 MAX v(s138) FROM=140m TO=560m
+.meas tran high138 MAX v(x138) FROM=0 TO=140m
+.meas tran rest138 MAX v(y138) FROM=140m TO=560m
+.meas tran premature138 MAX v(y138) FROM=80m TO=560m
+.meas tran latearm138 MAX v(y138) FROM=130m TO=560m
+.meas tran arm138 MAX v(y138) FROM=150m TO=560m
+.meas tran rapid138 FIND v(l138) AT=1m
+.meas tran late138 FIND v(l138) AT=5m
+Cl139 a139 0 137.4357404u IC=3.46
+Cb139 l139 0 95.02000000000001u IC=3.46
+Rb139 a139 l139 0.19
+Cs139 s139 0 34.632u IC=3.46
+R154x139 l139 0 1033
+R809x139 s139 0 1033.0
+Vg139 g139 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw139 w139 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump139 a139 0 I=v(g139)*v(a139)/5.854000
+Bpin139 s139 l139 I=max(0,v(s139)-v(l139)-0.0)/1000000000000.0
+Bdrv139 s139 l139 I=v(w139)*(v(s139)-v(l139))/.227
+Ileak139 0 l139 11.0u
+Bx139 x139 0 V=max(0,v(s139)-v(l139)-0.0)/1000000000000.0
+Bworst139 y139 0 V=max(v(a139),v(l139))
+.meas tran end139 FIND v(y139) AT=4.2m
+.meas tran worst139 MAX v(y139) FROM=4.2m TO=560m
+.meas tran sd139 FIND v(s139) AT=4.2m
+.meas tran sdr139 FIND v(s139) AT=140m
+.meas tran rebound139 MAX v(s139) FROM=140m TO=560m
+.meas tran high139 MAX v(x139) FROM=0 TO=140m
+.meas tran rest139 MAX v(y139) FROM=140m TO=560m
+.meas tran premature139 MAX v(y139) FROM=80m TO=560m
+.meas tran latearm139 MAX v(y139) FROM=130m TO=560m
+.meas tran arm139 MAX v(y139) FROM=150m TO=560m
+.meas tran rapid139 FIND v(l139) AT=1m
+.meas tran late139 FIND v(l139) AT=5m
+Cl140 a140 0 137.4357404u IC=3.46
+Cb140 l140 0 95.02000000000001u IC=3.46
+Rb140 a140 l140 0.19
+Cs140 s140 0 34.632u IC=3.46
+R154x140 l140 0 1033
+R809x140 s140 0 1033.0
+Vg140 g140 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw140 w140 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump140 a140 0 I=v(g140)*v(a140)/5.854000
+Bpin140 s140 l140 I=max(0,v(s140)-v(l140)-0.0)/2417.5
+Bdrv140 s140 l140 I=v(w140)*(v(s140)-v(l140))/.227
+Ileak140 0 l140 11.0u
+Bx140 x140 0 V=max(0,v(s140)-v(l140)-0.0)/2417.5
+Bworst140 y140 0 V=max(v(a140),v(l140))
+.meas tran end140 FIND v(y140) AT=4.2m
+.meas tran worst140 MAX v(y140) FROM=4.2m TO=560m
+.meas tran sd140 FIND v(s140) AT=4.2m
+.meas tran sdr140 FIND v(s140) AT=140m
+.meas tran rebound140 MAX v(s140) FROM=140m TO=560m
+.meas tran high140 MAX v(x140) FROM=0 TO=140m
+.meas tran rest140 MAX v(y140) FROM=140m TO=560m
+.meas tran premature140 MAX v(y140) FROM=80m TO=560m
+.meas tran latearm140 MAX v(y140) FROM=130m TO=560m
+.meas tran arm140 MAX v(y140) FROM=150m TO=560m
+.meas tran rapid140 FIND v(l140) AT=1m
+.meas tran late140 FIND v(l140) AT=5m
+Cl141 a141 0 137.4357404u IC=3.46
+Cb141 l141 0 95.02000000000001u IC=3.46
+Rb141 a141 l141 0.19
+Cs141 s141 0 34.632u IC=3.46
+R154x141 l141 0 1033
+R809x141 s141 0 1033.0
+Vg141 g141 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw141 w141 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump141 a141 0 I=v(g141)*v(a141)/5.854000
+Bpin141 s141 l141 I=max(0,v(s141)-v(l141)-0.0)/4835.0
+Bdrv141 s141 l141 I=v(w141)*(v(s141)-v(l141))/.227
+Ileak141 0 l141 11.0u
+Bx141 x141 0 V=max(0,v(s141)-v(l141)-0.0)/4835.0
+Bworst141 y141 0 V=max(v(a141),v(l141))
+.meas tran end141 FIND v(y141) AT=4.2m
+.meas tran worst141 MAX v(y141) FROM=4.2m TO=560m
+.meas tran sd141 FIND v(s141) AT=4.2m
+.meas tran sdr141 FIND v(s141) AT=140m
+.meas tran rebound141 MAX v(s141) FROM=140m TO=560m
+.meas tran high141 MAX v(x141) FROM=0 TO=140m
+.meas tran rest141 MAX v(y141) FROM=140m TO=560m
+.meas tran premature141 MAX v(y141) FROM=80m TO=560m
+.meas tran latearm141 MAX v(y141) FROM=130m TO=560m
+.meas tran arm141 MAX v(y141) FROM=150m TO=560m
+.meas tran rapid141 FIND v(l141) AT=1m
+.meas tran late141 FIND v(l141) AT=5m
+Cl142 a142 0 137.4357404u IC=3.46
+Cb142 l142 0 95.02000000000001u IC=3.46
+Rb142 a142 l142 0.19
+Cs142 s142 0 34.632u IC=3.46
+R154x142 l142 0 1033
+R809x142 s142 0 1033.0
+Vg142 g142 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw142 w142 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump142 a142 0 I=v(g142)*v(a142)/5.854000
+Bpin142 s142 l142 I=max(0,v(s142)-v(l142)-0.0)/4835.0
+Bdrv142 s142 l142 I=v(w142)*(v(s142)-v(l142))/.227
+Ileak142 0 l142 11.0u
+Bx142 x142 0 V=max(0,v(s142)-v(l142)-0.0)/4835.0
+Bworst142 y142 0 V=max(v(a142),v(l142))
+.meas tran end142 FIND v(y142) AT=4.2m
+.meas tran worst142 MAX v(y142) FROM=4.2m TO=560m
+.meas tran sd142 FIND v(s142) AT=4.2m
+.meas tran sdr142 FIND v(s142) AT=140m
+.meas tran rebound142 MAX v(s142) FROM=140m TO=560m
+.meas tran high142 MAX v(x142) FROM=0 TO=140m
+.meas tran rest142 MAX v(y142) FROM=140m TO=560m
+.meas tran premature142 MAX v(y142) FROM=80m TO=560m
+.meas tran latearm142 MAX v(y142) FROM=130m TO=560m
+.meas tran arm142 MAX v(y142) FROM=150m TO=560m
+.meas tran rapid142 FIND v(l142) AT=1m
+.meas tran late142 FIND v(l142) AT=5m
+Cl143 a143 0 25.0u IC=3.46
+Cb143 l143 0 25.0u IC=3.46
+Rb143 a143 l143 0.19
+Cs143 s143 0 34.632u IC=3.46
+R154x143 l143 0 1033
+R809x143 s143 0 1033.0
+Vg143 g143 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw143 w143 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump143 a143 0 I=v(g143)*v(a143)/3.336000
+Bpin143 s143 l143 I=max(0,v(s143)-v(l143)-0.0)/1000000000000.0
+Bdrv143 s143 l143 I=v(w143)*(v(s143)-v(l143))/.227
+Ileak143 0 l143 11.0u
+Bx143 x143 0 V=max(0,v(s143)-v(l143)-0.0)/1000000000000.0
+Bworst143 y143 0 V=max(v(a143),v(l143))
+.meas tran end143 FIND v(y143) AT=4.2m
+.meas tran worst143 MAX v(y143) FROM=4.2m TO=560m
+.meas tran sd143 FIND v(s143) AT=4.2m
+.meas tran sdr143 FIND v(s143) AT=140m
+.meas tran rebound143 MAX v(s143) FROM=140m TO=560m
+.meas tran high143 MAX v(x143) FROM=0 TO=140m
+.meas tran rest143 MAX v(y143) FROM=140m TO=560m
+.meas tran premature143 MAX v(y143) FROM=80m TO=560m
+.meas tran latearm143 MAX v(y143) FROM=130m TO=560m
+.meas tran arm143 MAX v(y143) FROM=150m TO=560m
+.meas tran rapid143 FIND v(l143) AT=1m
+.meas tran late143 FIND v(l143) AT=5m
+Cl144 a144 0 25.0u IC=3.46
+Cb144 l144 0 25.0u IC=3.46
+Rb144 a144 l144 0.19
+Cs144 s144 0 34.632u IC=3.46
+R154x144 l144 0 1033
+R809x144 s144 0 1033.0
+Vg144 g144 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw144 w144 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump144 a144 0 I=v(g144)*v(a144)/3.336000
+Bpin144 s144 l144 I=max(0,v(s144)-v(l144)-0.0)/2417.5
+Bdrv144 s144 l144 I=v(w144)*(v(s144)-v(l144))/.227
+Ileak144 0 l144 11.0u
+Bx144 x144 0 V=max(0,v(s144)-v(l144)-0.0)/2417.5
+Bworst144 y144 0 V=max(v(a144),v(l144))
+.meas tran end144 FIND v(y144) AT=4.2m
+.meas tran worst144 MAX v(y144) FROM=4.2m TO=560m
+.meas tran sd144 FIND v(s144) AT=4.2m
+.meas tran sdr144 FIND v(s144) AT=140m
+.meas tran rebound144 MAX v(s144) FROM=140m TO=560m
+.meas tran high144 MAX v(x144) FROM=0 TO=140m
+.meas tran rest144 MAX v(y144) FROM=140m TO=560m
+.meas tran premature144 MAX v(y144) FROM=80m TO=560m
+.meas tran latearm144 MAX v(y144) FROM=130m TO=560m
+.meas tran arm144 MAX v(y144) FROM=150m TO=560m
+.meas tran rapid144 FIND v(l144) AT=1m
+.meas tran late144 FIND v(l144) AT=5m
+Cl145 a145 0 25.0u IC=3.46
+Cb145 l145 0 25.0u IC=3.46
+Rb145 a145 l145 0.19
+Cs145 s145 0 34.632u IC=3.46
+R154x145 l145 0 1033
+R809x145 s145 0 1033.0
+Vg145 g145 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw145 w145 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump145 a145 0 I=v(g145)*v(a145)/3.336000
+Bpin145 s145 l145 I=max(0,v(s145)-v(l145)-0.0)/4835.0
+Bdrv145 s145 l145 I=v(w145)*(v(s145)-v(l145))/.227
+Ileak145 0 l145 11.0u
+Bx145 x145 0 V=max(0,v(s145)-v(l145)-0.0)/4835.0
+Bworst145 y145 0 V=max(v(a145),v(l145))
+.meas tran end145 FIND v(y145) AT=4.2m
+.meas tran worst145 MAX v(y145) FROM=4.2m TO=560m
+.meas tran sd145 FIND v(s145) AT=4.2m
+.meas tran sdr145 FIND v(s145) AT=140m
+.meas tran rebound145 MAX v(s145) FROM=140m TO=560m
+.meas tran high145 MAX v(x145) FROM=0 TO=140m
+.meas tran rest145 MAX v(y145) FROM=140m TO=560m
+.meas tran premature145 MAX v(y145) FROM=80m TO=560m
+.meas tran latearm145 MAX v(y145) FROM=130m TO=560m
+.meas tran arm145 MAX v(y145) FROM=150m TO=560m
+.meas tran rapid145 FIND v(l145) AT=1m
+.meas tran late145 FIND v(l145) AT=5m
+Cl146 a146 0 25.0u IC=3.46
+Cb146 l146 0 25.0u IC=3.46
+Rb146 a146 l146 0.19
+Cs146 s146 0 34.632u IC=3.46
+R154x146 l146 0 1033
+R809x146 s146 0 1033.0
+Vg146 g146 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw146 w146 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump146 a146 0 I=v(g146)*v(a146)/3.336000
+Bpin146 s146 l146 I=max(0,v(s146)-v(l146)-0.0)/4835.0
+Bdrv146 s146 l146 I=v(w146)*(v(s146)-v(l146))/.227
+Ileak146 0 l146 11.0u
+Bx146 x146 0 V=max(0,v(s146)-v(l146)-0.0)/4835.0
+Bworst146 y146 0 V=max(v(a146),v(l146))
+.meas tran end146 FIND v(y146) AT=4.2m
+.meas tran worst146 MAX v(y146) FROM=4.2m TO=560m
+.meas tran sd146 FIND v(s146) AT=4.2m
+.meas tran sdr146 FIND v(s146) AT=140m
+.meas tran rebound146 MAX v(s146) FROM=140m TO=560m
+.meas tran high146 MAX v(x146) FROM=0 TO=140m
+.meas tran rest146 MAX v(y146) FROM=140m TO=560m
+.meas tran premature146 MAX v(y146) FROM=80m TO=560m
+.meas tran latearm146 MAX v(y146) FROM=130m TO=560m
+.meas tran arm146 MAX v(y146) FROM=150m TO=560m
+.meas tran rapid146 FIND v(l146) AT=1m
+.meas tran late146 FIND v(l146) AT=5m
+Cl147 a147 0 137.4357404u IC=3.46
+Cb147 l147 0 95.02000000000001u IC=3.46
+Rb147 a147 l147 0.19
+Cs147 s147 0 34.632u IC=3.46
+R154x147 l147 0 1033
+R809x147 s147 0 1033.0
+Vg147 g147 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw147 w147 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump147 a147 0 I=v(g147)*v(a147)/3.336000
+Bpin147 s147 l147 I=max(0,v(s147)-v(l147)-0.0)/1000000000000.0
+Bdrv147 s147 l147 I=v(w147)*(v(s147)-v(l147))/.227
+Ileak147 0 l147 11.0u
+Bx147 x147 0 V=max(0,v(s147)-v(l147)-0.0)/1000000000000.0
+Bworst147 y147 0 V=max(v(a147),v(l147))
+.meas tran end147 FIND v(y147) AT=4.2m
+.meas tran worst147 MAX v(y147) FROM=4.2m TO=560m
+.meas tran sd147 FIND v(s147) AT=4.2m
+.meas tran sdr147 FIND v(s147) AT=140m
+.meas tran rebound147 MAX v(s147) FROM=140m TO=560m
+.meas tran high147 MAX v(x147) FROM=0 TO=140m
+.meas tran rest147 MAX v(y147) FROM=140m TO=560m
+.meas tran premature147 MAX v(y147) FROM=80m TO=560m
+.meas tran latearm147 MAX v(y147) FROM=130m TO=560m
+.meas tran arm147 MAX v(y147) FROM=150m TO=560m
+.meas tran rapid147 FIND v(l147) AT=1m
+.meas tran late147 FIND v(l147) AT=5m
+Cl148 a148 0 137.4357404u IC=3.46
+Cb148 l148 0 95.02000000000001u IC=3.46
+Rb148 a148 l148 0.19
+Cs148 s148 0 34.632u IC=3.46
+R154x148 l148 0 1033
+R809x148 s148 0 1033.0
+Vg148 g148 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw148 w148 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump148 a148 0 I=v(g148)*v(a148)/3.336000
+Bpin148 s148 l148 I=max(0,v(s148)-v(l148)-0.0)/2417.5
+Bdrv148 s148 l148 I=v(w148)*(v(s148)-v(l148))/.227
+Ileak148 0 l148 11.0u
+Bx148 x148 0 V=max(0,v(s148)-v(l148)-0.0)/2417.5
+Bworst148 y148 0 V=max(v(a148),v(l148))
+.meas tran end148 FIND v(y148) AT=4.2m
+.meas tran worst148 MAX v(y148) FROM=4.2m TO=560m
+.meas tran sd148 FIND v(s148) AT=4.2m
+.meas tran sdr148 FIND v(s148) AT=140m
+.meas tran rebound148 MAX v(s148) FROM=140m TO=560m
+.meas tran high148 MAX v(x148) FROM=0 TO=140m
+.meas tran rest148 MAX v(y148) FROM=140m TO=560m
+.meas tran premature148 MAX v(y148) FROM=80m TO=560m
+.meas tran latearm148 MAX v(y148) FROM=130m TO=560m
+.meas tran arm148 MAX v(y148) FROM=150m TO=560m
+.meas tran rapid148 FIND v(l148) AT=1m
+.meas tran late148 FIND v(l148) AT=5m
+Cl149 a149 0 137.4357404u IC=3.46
+Cb149 l149 0 95.02000000000001u IC=3.46
+Rb149 a149 l149 0.19
+Cs149 s149 0 34.632u IC=3.46
+R154x149 l149 0 1033
+R809x149 s149 0 1033.0
+Vg149 g149 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw149 w149 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump149 a149 0 I=v(g149)*v(a149)/3.336000
+Bpin149 s149 l149 I=max(0,v(s149)-v(l149)-0.0)/4835.0
+Bdrv149 s149 l149 I=v(w149)*(v(s149)-v(l149))/.227
+Ileak149 0 l149 11.0u
+Bx149 x149 0 V=max(0,v(s149)-v(l149)-0.0)/4835.0
+Bworst149 y149 0 V=max(v(a149),v(l149))
+.meas tran end149 FIND v(y149) AT=4.2m
+.meas tran worst149 MAX v(y149) FROM=4.2m TO=560m
+.meas tran sd149 FIND v(s149) AT=4.2m
+.meas tran sdr149 FIND v(s149) AT=140m
+.meas tran rebound149 MAX v(s149) FROM=140m TO=560m
+.meas tran high149 MAX v(x149) FROM=0 TO=140m
+.meas tran rest149 MAX v(y149) FROM=140m TO=560m
+.meas tran premature149 MAX v(y149) FROM=80m TO=560m
+.meas tran latearm149 MAX v(y149) FROM=130m TO=560m
+.meas tran arm149 MAX v(y149) FROM=150m TO=560m
+.meas tran rapid149 FIND v(l149) AT=1m
+.meas tran late149 FIND v(l149) AT=5m
+Cl150 a150 0 137.4357404u IC=3.46
+Cb150 l150 0 95.02000000000001u IC=3.46
+Rb150 a150 l150 0.19
+Cs150 s150 0 34.632u IC=3.46
+R154x150 l150 0 1033
+R809x150 s150 0 1033.0
+Vg150 g150 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw150 w150 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump150 a150 0 I=v(g150)*v(a150)/3.336000
+Bpin150 s150 l150 I=max(0,v(s150)-v(l150)-0.0)/4835.0
+Bdrv150 s150 l150 I=v(w150)*(v(s150)-v(l150))/.227
+Ileak150 0 l150 11.0u
+Bx150 x150 0 V=max(0,v(s150)-v(l150)-0.0)/4835.0
+Bworst150 y150 0 V=max(v(a150),v(l150))
+.meas tran end150 FIND v(y150) AT=4.2m
+.meas tran worst150 MAX v(y150) FROM=4.2m TO=560m
+.meas tran sd150 FIND v(s150) AT=4.2m
+.meas tran sdr150 FIND v(s150) AT=140m
+.meas tran rebound150 MAX v(s150) FROM=140m TO=560m
+.meas tran high150 MAX v(x150) FROM=0 TO=140m
+.meas tran rest150 MAX v(y150) FROM=140m TO=560m
+.meas tran premature150 MAX v(y150) FROM=80m TO=560m
+.meas tran latearm150 MAX v(y150) FROM=130m TO=560m
+.meas tran arm150 MAX v(y150) FROM=150m TO=560m
+.meas tran rapid150 FIND v(l150) AT=1m
+.meas tran late150 FIND v(l150) AT=5m
+Cl151 a151 0 25.0u IC=3.46
+Cb151 l151 0 25.0u IC=3.46
+Rb151 a151 l151 0.19
+Cs151 s151 0 34.632u IC=3.46
+R154x151 l151 0 1033
+R809x151 s151 0 1033.0
+Vg151 g151 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw151 w151 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump151 a151 0 I=v(g151)*v(a151)/3.504000
+Bpin151 s151 l151 I=max(0,v(s151)-v(l151)-0.0)/1000000000000.0
+Bdrv151 s151 l151 I=v(w151)*(v(s151)-v(l151))/.227
+Ileak151 0 l151 11.0u
+Bx151 x151 0 V=max(0,v(s151)-v(l151)-0.0)/1000000000000.0
+Bworst151 y151 0 V=max(v(a151),v(l151))
+.meas tran end151 FIND v(y151) AT=4.2m
+.meas tran worst151 MAX v(y151) FROM=4.2m TO=560m
+.meas tran sd151 FIND v(s151) AT=4.2m
+.meas tran sdr151 FIND v(s151) AT=140m
+.meas tran rebound151 MAX v(s151) FROM=140m TO=560m
+.meas tran high151 MAX v(x151) FROM=0 TO=140m
+.meas tran rest151 MAX v(y151) FROM=140m TO=560m
+.meas tran premature151 MAX v(y151) FROM=80m TO=560m
+.meas tran latearm151 MAX v(y151) FROM=130m TO=560m
+.meas tran arm151 MAX v(y151) FROM=150m TO=560m
+.meas tran rapid151 FIND v(l151) AT=1m
+.meas tran late151 FIND v(l151) AT=5m
+Cl152 a152 0 25.0u IC=3.46
+Cb152 l152 0 25.0u IC=3.46
+Rb152 a152 l152 0.19
+Cs152 s152 0 34.632u IC=3.46
+R154x152 l152 0 1033
+R809x152 s152 0 1033.0
+Vg152 g152 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw152 w152 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump152 a152 0 I=v(g152)*v(a152)/3.504000
+Bpin152 s152 l152 I=max(0,v(s152)-v(l152)-0.0)/2417.5
+Bdrv152 s152 l152 I=v(w152)*(v(s152)-v(l152))/.227
+Ileak152 0 l152 11.0u
+Bx152 x152 0 V=max(0,v(s152)-v(l152)-0.0)/2417.5
+Bworst152 y152 0 V=max(v(a152),v(l152))
+.meas tran end152 FIND v(y152) AT=4.2m
+.meas tran worst152 MAX v(y152) FROM=4.2m TO=560m
+.meas tran sd152 FIND v(s152) AT=4.2m
+.meas tran sdr152 FIND v(s152) AT=140m
+.meas tran rebound152 MAX v(s152) FROM=140m TO=560m
+.meas tran high152 MAX v(x152) FROM=0 TO=140m
+.meas tran rest152 MAX v(y152) FROM=140m TO=560m
+.meas tran premature152 MAX v(y152) FROM=80m TO=560m
+.meas tran latearm152 MAX v(y152) FROM=130m TO=560m
+.meas tran arm152 MAX v(y152) FROM=150m TO=560m
+.meas tran rapid152 FIND v(l152) AT=1m
+.meas tran late152 FIND v(l152) AT=5m
+Cl153 a153 0 25.0u IC=3.46
+Cb153 l153 0 25.0u IC=3.46
+Rb153 a153 l153 0.19
+Cs153 s153 0 34.632u IC=3.46
+R154x153 l153 0 1033
+R809x153 s153 0 1033.0
+Vg153 g153 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw153 w153 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump153 a153 0 I=v(g153)*v(a153)/3.504000
+Bpin153 s153 l153 I=max(0,v(s153)-v(l153)-0.0)/4835.0
+Bdrv153 s153 l153 I=v(w153)*(v(s153)-v(l153))/.227
+Ileak153 0 l153 11.0u
+Bx153 x153 0 V=max(0,v(s153)-v(l153)-0.0)/4835.0
+Bworst153 y153 0 V=max(v(a153),v(l153))
+.meas tran end153 FIND v(y153) AT=4.2m
+.meas tran worst153 MAX v(y153) FROM=4.2m TO=560m
+.meas tran sd153 FIND v(s153) AT=4.2m
+.meas tran sdr153 FIND v(s153) AT=140m
+.meas tran rebound153 MAX v(s153) FROM=140m TO=560m
+.meas tran high153 MAX v(x153) FROM=0 TO=140m
+.meas tran rest153 MAX v(y153) FROM=140m TO=560m
+.meas tran premature153 MAX v(y153) FROM=80m TO=560m
+.meas tran latearm153 MAX v(y153) FROM=130m TO=560m
+.meas tran arm153 MAX v(y153) FROM=150m TO=560m
+.meas tran rapid153 FIND v(l153) AT=1m
+.meas tran late153 FIND v(l153) AT=5m
+Cl154 a154 0 25.0u IC=3.46
+Cb154 l154 0 25.0u IC=3.46
+Rb154 a154 l154 0.19
+Cs154 s154 0 34.632u IC=3.46
+R154x154 l154 0 1033
+R809x154 s154 0 1033.0
+Vg154 g154 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw154 w154 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump154 a154 0 I=v(g154)*v(a154)/3.504000
+Bpin154 s154 l154 I=max(0,v(s154)-v(l154)-0.0)/4835.0
+Bdrv154 s154 l154 I=v(w154)*(v(s154)-v(l154))/.227
+Ileak154 0 l154 11.0u
+Bx154 x154 0 V=max(0,v(s154)-v(l154)-0.0)/4835.0
+Bworst154 y154 0 V=max(v(a154),v(l154))
+.meas tran end154 FIND v(y154) AT=4.2m
+.meas tran worst154 MAX v(y154) FROM=4.2m TO=560m
+.meas tran sd154 FIND v(s154) AT=4.2m
+.meas tran sdr154 FIND v(s154) AT=140m
+.meas tran rebound154 MAX v(s154) FROM=140m TO=560m
+.meas tran high154 MAX v(x154) FROM=0 TO=140m
+.meas tran rest154 MAX v(y154) FROM=140m TO=560m
+.meas tran premature154 MAX v(y154) FROM=80m TO=560m
+.meas tran latearm154 MAX v(y154) FROM=130m TO=560m
+.meas tran arm154 MAX v(y154) FROM=150m TO=560m
+.meas tran rapid154 FIND v(l154) AT=1m
+.meas tran late154 FIND v(l154) AT=5m
+Cl155 a155 0 137.4357404u IC=3.46
+Cb155 l155 0 95.02000000000001u IC=3.46
+Rb155 a155 l155 0.19
+Cs155 s155 0 34.632u IC=3.46
+R154x155 l155 0 1033
+R809x155 s155 0 1033.0
+Vg155 g155 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw155 w155 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump155 a155 0 I=v(g155)*v(a155)/3.504000
+Bpin155 s155 l155 I=max(0,v(s155)-v(l155)-0.0)/1000000000000.0
+Bdrv155 s155 l155 I=v(w155)*(v(s155)-v(l155))/.227
+Ileak155 0 l155 11.0u
+Bx155 x155 0 V=max(0,v(s155)-v(l155)-0.0)/1000000000000.0
+Bworst155 y155 0 V=max(v(a155),v(l155))
+.meas tran end155 FIND v(y155) AT=4.2m
+.meas tran worst155 MAX v(y155) FROM=4.2m TO=560m
+.meas tran sd155 FIND v(s155) AT=4.2m
+.meas tran sdr155 FIND v(s155) AT=140m
+.meas tran rebound155 MAX v(s155) FROM=140m TO=560m
+.meas tran high155 MAX v(x155) FROM=0 TO=140m
+.meas tran rest155 MAX v(y155) FROM=140m TO=560m
+.meas tran premature155 MAX v(y155) FROM=80m TO=560m
+.meas tran latearm155 MAX v(y155) FROM=130m TO=560m
+.meas tran arm155 MAX v(y155) FROM=150m TO=560m
+.meas tran rapid155 FIND v(l155) AT=1m
+.meas tran late155 FIND v(l155) AT=5m
+Cl156 a156 0 137.4357404u IC=3.46
+Cb156 l156 0 95.02000000000001u IC=3.46
+Rb156 a156 l156 0.19
+Cs156 s156 0 34.632u IC=3.46
+R154x156 l156 0 1033
+R809x156 s156 0 1033.0
+Vg156 g156 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw156 w156 0 PWL(0 0 1e-05m 0 0.00011m 0)
+Bdump156 a156 0 I=v(g156)*v(a156)/3.504000
+Bpin156 s156 l156 I=max(0,v(s156)-v(l156)-0.0)/2417.5
+Bdrv156 s156 l156 I=v(w156)*(v(s156)-v(l156))/.227
+Ileak156 0 l156 11.0u
+Bx156 x156 0 V=max(0,v(s156)-v(l156)-0.0)/2417.5
+Bworst156 y156 0 V=max(v(a156),v(l156))
+.meas tran end156 FIND v(y156) AT=4.2m
+.meas tran worst156 MAX v(y156) FROM=4.2m TO=560m
+.meas tran sd156 FIND v(s156) AT=4.2m
+.meas tran sdr156 FIND v(s156) AT=140m
+.meas tran rebound156 MAX v(s156) FROM=140m TO=560m
+.meas tran high156 MAX v(x156) FROM=0 TO=140m
+.meas tran rest156 MAX v(y156) FROM=140m TO=560m
+.meas tran premature156 MAX v(y156) FROM=80m TO=560m
+.meas tran latearm156 MAX v(y156) FROM=130m TO=560m
+.meas tran arm156 MAX v(y156) FROM=150m TO=560m
+.meas tran rapid156 FIND v(l156) AT=1m
+.meas tran late156 FIND v(l156) AT=5m
+Cl157 a157 0 137.4357404u IC=3.46
+Cb157 l157 0 95.02000000000001u IC=3.46
+Rb157 a157 l157 0.19
+Cs157 s157 0 34.632u IC=3.46
+R154x157 l157 0 1033
+R809x157 s157 0 1033.0
+Vg157 g157 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw157 w157 0 PWL(0 1 4.20001m 1 4.2001100000000005m 0)
+Bdump157 a157 0 I=v(g157)*v(a157)/3.504000
+Bpin157 s157 l157 I=max(0,v(s157)-v(l157)-0.0)/4835.0
+Bdrv157 s157 l157 I=v(w157)*(v(s157)-v(l157))/.227
+Ileak157 0 l157 11.0u
+Bx157 x157 0 V=max(0,v(s157)-v(l157)-0.0)/4835.0
+Bworst157 y157 0 V=max(v(a157),v(l157))
+.meas tran end157 FIND v(y157) AT=4.2m
+.meas tran worst157 MAX v(y157) FROM=4.2m TO=560m
+.meas tran sd157 FIND v(s157) AT=4.2m
+.meas tran sdr157 FIND v(s157) AT=140m
+.meas tran rebound157 MAX v(s157) FROM=140m TO=560m
+.meas tran high157 MAX v(x157) FROM=0 TO=140m
+.meas tran rest157 MAX v(y157) FROM=140m TO=560m
+.meas tran premature157 MAX v(y157) FROM=80m TO=560m
+.meas tran latearm157 MAX v(y157) FROM=130m TO=560m
+.meas tran arm157 MAX v(y157) FROM=150m TO=560m
+.meas tran rapid157 FIND v(l157) AT=1m
+.meas tran late157 FIND v(l157) AT=5m
+Cl158 a158 0 137.4357404u IC=3.46
+Cb158 l158 0 95.02000000000001u IC=3.46
+Rb158 a158 l158 0.19
+Cs158 s158 0 34.632u IC=3.46
+R154x158 l158 0 1033
+R809x158 s158 0 1033.0
+Vg158 g158 0 PWL(0 0 .295m 0 .2951m 1 4.2m 1 4.2001m 0)
+Vsw158 w158 0 PWL(0 1 2.00001m 1 2.00011m 0)
+Bdump158 a158 0 I=v(g158)*v(a158)/3.504000
+Bpin158 s158 l158 I=max(0,v(s158)-v(l158)-0.0)/4835.0
+Bdrv158 s158 l158 I=v(w158)*(v(s158)-v(l158))/.227
+Ileak158 0 l158 11.0u
+Bx158 x158 0 V=max(0,v(s158)-v(l158)-0.0)/4835.0
+Bworst158 y158 0 V=max(v(a158),v(l158))
+.meas tran end158 FIND v(y158) AT=4.2m
+.meas tran worst158 MAX v(y158) FROM=4.2m TO=560m
+.meas tran sd158 FIND v(s158) AT=4.2m
+.meas tran sdr158 FIND v(s158) AT=140m
+.meas tran rebound158 MAX v(s158) FROM=140m TO=560m
+.meas tran high158 MAX v(x158) FROM=0 TO=140m
+.meas tran rest158 MAX v(y158) FROM=140m TO=560m
+.meas tran premature158 MAX v(y158) FROM=80m TO=560m
+.meas tran latearm158 MAX v(y158) FROM=130m TO=560m
+.meas tran arm158 MAX v(y158) FROM=150m TO=560m
+.meas tran rapid158 FIND v(l158) AT=1m
+.meas tran late158 FIND v(l158) AT=5m
+.tran 10u 560.001m 0 10u uic
+.end

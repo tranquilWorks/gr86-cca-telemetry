@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Generate no production files. With no flags verify the issued tables.
+set -euo pipefail
+unset PYTHONOPTIMIZE
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+mode=${1:-}
+case "${*:-}" in ""|--write) ;; --deep) shift ;; *) echo 'usage thermal/replay.sh [--write|--deep]' >&2; exit 2;; esac
+: "${K9:?KiCad 9.0.9 CLI}" "${PY:?KiCad 9 Python}" "${CAM:?pinned CAM Python}"
+T=$(cd "$(dirname "$0")" && pwd)
+E=$(cd "$T/.." && pwd)
+R=$(cd "$E/../../../../.." && pwd)
+test "$("$K9" version)" = 9.0.9
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+echo "7948bd41d594c1e1b0537e7908734516e46ba32c4980dbd4b5937bdd7d3c8af9  $R/rev2/reviews/ASC-R2D-B3-E6-engineering/tools/extract.py" | sha256sum --quiet -c -
+sed 's/k.In2_Cu,k.B_Cu/k.In2_Cu,k.In3_Cu,k.In4_Cu,k.B_Cu/' "$R/rev2/reviews/ASC-R2D-B3-E6-engineering/tools/extract.py" > extract.py
+mkdir evidence
+cp -a "$E/cad" .
+cp "$E/cad/GR86_Rev1.kicad_pcb" issued.kicad_pcb
+"$K9" sch export netlist --format kicadxml -o native.xml cad/GR86_Rev1.kicad_sch
+"$PY" "$E/design/probe.py"
+"$PY" extract.py
+"$CAM" -B "$T/artwork.py" evidence/board.json "$@"
+"$CAM" -B "$T/supply.py" evidence/board.json "$@"
+"$CAM" -B "$T/grid.py" evidence/board.json "$@" &
+board=$!
+"$CAM" -B "$T/sinks.py" evidence/board.json "$@" &
+sinks=$!
+a=0
+wait "$board" || a=1
+wait "$sinks" || a=1
+test "$a" = 0
+cmp "$E/cad/GR86_Rev1.kicad_pcb" issued.kicad_pcb
+python3 -B "$T/verify.py" --native native.xml "$@"
+if test -n "$mode"; then
+    bash "$E/buck/native_pwm.sh" evidence/board.json "$mode"
+else
+    bash "$E/buck/native_pwm.sh" evidence/board.json
+fi
+cmp "$E/cad/GR86_Rev1.kicad_pcb" issued.kicad_pcb

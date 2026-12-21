@@ -1,0 +1,89 @@
+x_mm,y_mm,side,previous_net,previous_drill_mm,previous_land_mm,previous_action,net,drill_mm,land_mm,action,comparison,status
+14.71,9.5,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+15.23,62.57,bottom,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+16.2125,2.2,top,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+17.4,23.5,bottom,OIL_EFUSE_RTN,0.2,0.6,confirm tent or cap,OIL_EFUSE_RTN,0.2,0.6,fill and cap,changed action,HOLD
+17.4,27.5,bottom,OIL_EFUSE_RTN,0.2,0.6,confirm tent or cap,OIL_EFUSE_RTN,0.2,0.6,fill and cap,changed action,HOLD
+19.6,23.5,bottom,OIL_EFUSE_RTN,0.2,0.6,confirm tent or cap,OIL_EFUSE_RTN,0.2,0.6,fill and cap,changed action,HOLD
+19.6,27.5,bottom,OIL_EFUSE_RTN,0.2,0.6,confirm tent or cap,OIL_EFUSE_RTN,0.2,0.6,fill and cap,changed action,HOLD
+20.0,38.8,top,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+20.35,60.79,bottom,+3V3,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+20.350547,60.789234,bottom,,,,,+3V3,0.3,0.6,confirm tent or cap,entered screen,HOLD
+21.6,28.3,bottom,OIL_EFUSE_OUT,0.2,0.6,fill and cap,OIL_EFUSE_OUT,0.2,0.6,fill and cap,same action,HOLD
+22.27669,28.302049,bottom,,,,,OIL_EFUSE_OUT,0.3,0.6,confirm tent or cap,entered screen,HOLD
+22.277309,28.301764,bottom,OIL_EFUSE_OUT,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+24.45,29.5,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+25.59,15.76,top,,,,,3V3_SOURCE,0.3,0.6,fill and cap,entered screen,HOLD
+26.55,20.9,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+27.14,66.459999,top,DISPLAY_EFUSE_RTN,0.2,0.6,fill and cap,DISPLAY_EFUSE_RTN,0.2,0.6,fill and cap,same action,HOLD
+27.85,29.5,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+28.2125,3.8,top,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+28.66,66.459999,top,DISPLAY_EFUSE_RTN,0.2,0.6,fill and cap,DISPLAY_EFUSE_RTN,0.2,0.6,fill and cap,same action,HOLD
+28.7336,18.2095,top,,,,,GND,0.3,0.6,confirm tent or cap,entered screen,HOLD
+31.0,12.0,bottom,3V3_VSEL_ADJ,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+33.52,10.92,bottom,,,,,GND,0.2,0.6,fill and cap,entered screen,HOLD
+33.52,12.08,bottom,,,,,GND,0.2,0.6,fill and cap,entered screen,HOLD
+34.68,10.92,bottom,,,,,GND,0.2,0.6,fill and cap,entered screen,HOLD
+34.68,12.08,bottom,,,,,GND,0.2,0.6,fill and cap,entered screen,HOLD
+35.5,44.0,top,3V3_SOURCE,0.3,0.6,fill and cap,3V3_SOURCE,0.3,0.6,fill and cap,same action,HOLD
+35.55,23.35,bottom,3V3_SOURCE,0.3,0.6,fill and cap,3V3_SOURCE,0.3,0.6,fill and cap,same action,HOLD
+38.6,21.6,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,fill and cap,changed action,HOLD
+39.8485,19.0,top,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+40.5,12.0,top,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+41.6,22.725,bottom,,,,,GND,0.3,0.6,confirm tent or cap,entered screen,HOLD
+41.7737,24.7,bottom,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+42.3515,15.895,bottom,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+43.0,6.525,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+43.9,12.9,bottom,3V3_VIN,0.3,0.6,fill and cap,,,,,left screen,HOLD
+44.88,72.1,top,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+45.3,5.25,top,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+45.3,12.75,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+45.625,19.0,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+45.625,19.0,top,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+45.7,39.7,top,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+46.0,0.8,bottom,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+46.6,23.915,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+46.6,25.055,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+46.6,26.195,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+46.6,27.335,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+47.6,23.915,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+47.6,25.055,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+47.6,26.195,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+47.6,27.335,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+53.18,59.0675,top,+3V3,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+55.48,39.16,top,5V_SOURCE,0.3,0.6,confirm tent or cap,5V_SOURCE,0.3,0.6,confirm tent or cap,same action,HOLD
+57.375,21.5,top,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+59.25,19.85,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+60.475,38.0,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+61.2617,65.8108,top,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+61.69,21.0,bottom,GPS_TX_MCU,0.3,0.6,fill and cap,GPS_TX_MCU,0.3,0.6,fill and cap,same action,HOLD
+62.35,18.85,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+62.35,20.35,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+63.7,3.75,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+64.2,12.8,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+64.55,18.85,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+64.55,20.35,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+65.775,6.525,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+65.775,11.075,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+66.425,18.0,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+67.65,19.35,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+67.8,15.525,top,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
+69.7071,39.9071,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
+74.239659,34.910943,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+75.3,6.8,bottom,SUP_RESET_DELAY,0.3,0.6,fill and cap,SUP_RESET_DELAY,0.3,0.6,fill and cap,same action,HOLD
+77.469766,20.825,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+77.469766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+77.575,26.4,bottom,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
+78.369766,20.375,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+78.369766,21.275,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+78.369766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+78.73,64.64,top,SD_3V3,0.3,0.6,confirm tent or cap,SD_3V3,0.3,0.6,confirm tent or cap,same action,HOLD
+78.819766,20.825,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+79.269766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+79.719766,20.375,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+79.719766,21.275,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+79.719766,22.625,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+80.169766,20.825,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+80.169766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
+85.125,36.5,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+87.5648,14.25,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD

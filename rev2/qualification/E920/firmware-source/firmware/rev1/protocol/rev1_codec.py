@@ -7,6 +7,7 @@ See README.md for units, scheduling, command policy and session handling.
 from collections import Counter
 from dataclasses import dataclass
 from enum import IntEnum
+import math
 import struct
 import zlib
 
@@ -744,21 +745,34 @@ class StorageHeartbeat:
     def __init__(self):
         self.seq=None
         self.chunks={}
-        self.started=self.received=None
+        self.started=self.received=self.observed=None
         self.snapshot=None
 
+    def _clock(self,now):
+        # A regressing clock cannot renew a partial or completed heartbeat.
+        # Preserve the high-water mark and reject the affected sequence.
+        if (type(now) not in (float,int) or not math.isfinite(now) or now<0 or
+                (self.observed is not None and now<self.observed)):
+            self.snapshot=None
+            self.chunks={}
+            self.blocked=self.seq
+            return False
+        self.observed=now
+        return True
+
     def accept(self,pid,payload,now):
-        if not 0x778<=pid<=0x77c or len(payload)!=8:
+        if not self._clock(now) or not 0x778<=pid<=0x77c or len(payload)!=8:
             return
         seq=payload[0]
         if self.started is not None and now-self.started>=2:
             self.seq=None
         if self.seq is None or 0<((seq-self.seq)&255)<128:
             self.seq=seq
+            self.blocked=None
             self.chunks={}
             self.started=now
             self.snapshot=None
-        if seq!=self.seq or pid in self.chunks or now-self.started>.8:
+        if seq!=self.seq or self.blocked==seq or pid in self.chunks or now-self.started>.8:
             return
         self.chunks[pid]=payload[1:]
         if len(self.chunks)==5:
@@ -768,11 +782,13 @@ class StorageHeartbeat:
             self.received=now
 
     def latest(self,now):
-        if self.snapshot is None or not 0<=now-self.received<2:
+        # All five fragments describe the same sample. Age starts with
+        # the first fragment, including time spent awaiting the other four.
+        if not self._clock(now) or self.snapshot is None or not 0<=now-self.started<2:
             return None
         out=self.snapshot.copy()
         for name in ('sync_age_ms','free_age_ms','progress_age_ms'):
-            out[name]=min(0xffffffff,out[name]+int(1000*(now-self.received)))
+            out[name]=min(0xffffffff,out[name]+math.ceil(1000*(now-self.started)))
         if out['state']==2 and (out['sync_age_ms']>2500 or out['progress_age_ms']>1200 or
                                 out['free_age_ms']>=65000 or out['media']!=1):
             out['state']=4

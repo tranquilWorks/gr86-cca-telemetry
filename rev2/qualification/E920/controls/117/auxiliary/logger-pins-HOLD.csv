@@ -1,0 +1,7 @@
+net,pad,parameter,GPIO
+CORE_GOOD_MCU,U201.25,coreRailsGood,48
+SD_POWER_EN,U201.35,sdEnable,42
+SD_CD_N,U201.18,sdDetectN,10
+SD_CLK_MCU,U201.32,sdClock,39
+SD_CMD,U201.31,sdCommand,38
+SD_DAT0,U201.34,sdData0,41

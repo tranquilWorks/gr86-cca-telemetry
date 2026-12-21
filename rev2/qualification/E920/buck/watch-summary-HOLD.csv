@@ -1,0 +1,268 @@
+study,count,measure,extreme,amount,index_in_subset
+all EN,1060,absolute_spare_V,min,0.0602165481,30
+active EN,900,active_margin_V,min,0.00490985448,97
+late turn-off,58,minimum_effective_off_spare_ns,min,20.6083121,19
+turn-off kink,1024,spare_3_us,min,2.14281089,711
+turn-off kink,1024,gate_at3_mV,min,32.9654816,963
+turn-off kink,1024,sense_at3_mV,min,8.69230049,711
+steady,3,high_spare_mV,min,27.88854,0
+steady,3,low_spare_mV,min,91.9723692,2
+steady,3,low_3V_spare_mV,min,-167.202951,2
+moving,528,EN_operating_mV,min,2085.0622,416
+moving,528,AG_PG_abs_mV,min,70.378157,396
+moving,528,warning_min_mV,min,51.4460451,432
+timing 1.3,172,spare_us,min,2.09545455,3
+timing 1.3,172,guarded_raw_period_us,min,1.47107892,3
+timing 1.3,172,six_V_us,min,1.62843992,0
+timing 2.2,172,spare_us,min,1.19545455,3
+timing 2.2,172,guarded_raw_period_us,min,0.571078921,3
+timing 2.2,172,six_V_us,min,0.728439918,0
+timing 2.45,172,spare_us,min,0.945454545,3
+timing 2.45,172,guarded_raw_period_us,min,0.321078921,3
+timing 2.45,172,six_V_us,min,0.478439918,0
+timing 3.0,172,spare_us,min,0.395454545,3
+timing 3.0,172,guarded_raw_period_us,min,-0.228921079,3
+timing 3.0,172,six_V_us,min,-0.071560082,0
+timing 10.0,172,spare_us,min,-6.60454545,3
+timing 10.0,172,guarded_raw_period_us,min,-7.22892108,3
+timing 10.0,172,six_V_us,min,-7.07156008,0
+coupled,18,active_rise_V_us,max,0.0189589458,0
+coupled,18,active_fall_V_us,max,0.202236658,12
+native input,96,absolute_mV,min,300,0
+native input,96,powered_mV,min,4.96975779,39
+native input,96,warning_spare_us,min,3.75,22
+native input,96,low_logic_spare_us,min,1.375,15
+native input,96,max_rise_V_us,max,0.244535018,90
+native input,96,max_fall_V_us,max,1.87700679,92
+native input,96,R812_lag_mV,max,1.28670745,94
+pointwise slew,720,rise_margin,misses,720,
+pointwise slew,720,fall_margin,misses,675,
+pointwise slew,720,peak16_spare_mV,misses,188,
+pointwise slew,720,return_rec_mV,misses,90,
+pointwise slew,720,return_abs_mV,misses,0,
+pointwise slew,720,first_bound,misses,148,
+passive edge 3.0,180,zero_R_ceiling_pH,min,6.04134811,4
+passive edge 3.0,180,with_R_ceiling_pH,min,-8.18127663,94
+passive edge 10.0,180,zero_R_ceiling_pH,min,66.6981914,4
+passive edge 10.0,180,with_R_ceiling_pH,min,19.7291528,94
+passive edge 30.0,180,zero_R_ceiling_pH,min,589.527336,4
+passive edge 30.0,180,with_R_ceiling_pH,min,452.28965,94
+passive edge 80.0,156,zero_R_ceiling_pH,min,4123.83938,7
+passive edge 80.0,156,with_R_ceiling_pH,min,3781.77201,85
+D122 A,24,absolute_spare_V,min,0.165690957,12
+D122 A,24,active_margin_V,min,0.00546247656,8
+D122 C,24,absolute_spare_V,min,0.165690957,12
+D122 C,24,active_margin_V,min,0.00546247656,8
+normal 24.0 V,28,peak_U121_V,max,25.9694235,5
+normal 24.0 V,28,peak_VDS_V,max,111.856277,4
+normal 24.0 V,28,TVS_A,max,1.02598629e-09,5
+normal 36.0 V,28,peak_U121_V,max,31.8434893,5
+normal 36.0 V,28,peak_VDS_V,max,174.826049,6
+normal 36.0 V,28,TVS_A,max,9.75291416,5
+normal 40.0 V,28,peak_U121_V,max,32.6476335,26
+normal 40.0 V,28,peak_VDS_V,max,210.179367,6
+normal 40.0 V,28,TVS_A,max,12.9824662,26
+normal 60.0 V,40,peak_U121_V,max,35.857994,31
+normal 60.0 V,40,peak_VDS_V,max,285.653694,6
+normal 60.0 V,40,TVS_A,max,26.4364866,31
+normal 101.0 V,40,peak_U121_V,max,36.1162707,4
+normal 101.0 V,40,peak_VDS_V,max,339.332055,6
+normal 101.0 V,40,TVS_A,max,27.4729837,4
+normal 177.0 V,40,peak_U121_V,max,37.2652204,12
+normal 177.0 V,40,peak_VDS_V,max,342.685054,6
+normal 177.0 V,40,TVS_A,max,32.237487,12
+low 24.0 V,4,peak_U121_V,max,23.9898466,2
+low 24.0 V,4,peak_VDS_V,max,7.55467894,3
+low 24.0 V,4,TVS_A,max,1.02400197e-09,2
+low 36.0 V,4,peak_U121_V,max,32.1692948,2
+low 36.0 V,4,peak_VDS_V,max,11.3701973,3
+low 36.0 V,4,TVS_A,max,11.0295377,2
+low 40.0 V,4,peak_U121_V,max,33.5794287,2
+low 40.0 V,4,peak_VDS_V,max,13.4084793,3
+low 40.0 V,4,TVS_A,max,16.8221231,2
+low 60.0 V,4,peak_U121_V,max,39.4307565,1
+low 60.0 V,4,peak_VDS_V,max,31.9819879,3
+low 60.0 V,4,TVS_A,max,41.1750536,1
+low 101.0 V,4,peak_U121_V,max,43.2900942,1
+low 101.0 V,4,peak_VDS_V,max,72.9967331,3
+low 101.0 V,4,TVS_A,max,57.2397571,1
+low 177.0 V,4,peak_U121_V,max,45.9226378,1
+low 177.0 V,4,peak_VDS_V,max,145.663993,3
+low 177.0 V,4,TVS_A,max,68.1892028,1
+stuck 24.0 V,4,peak_U121_V,max,23.2229972,2
+stuck 24.0 V,4,peak_VDS_V,max,1.52322094,1
+stuck 24.0 V,4,TVS_A,max,1.02323371e-09,2
+stuck 36.0 V,4,peak_U121_V,max,31.4269135,2
+stuck 36.0 V,4,peak_VDS_V,max,13.1176682,3
+stuck 36.0 V,4,TVS_A,max,7.96498765,2
+stuck 40.0 V,4,peak_U121_V,max,32.6476332,2
+stuck 40.0 V,4,peak_VDS_V,max,17.2873291,2
+stuck 40.0 V,4,TVS_A,max,12.9824642,2
+stuck 60.0 V,4,peak_U121_V,max,35.857422,1
+stuck 60.0 V,4,peak_VDS_V,max,31.3781411,3
+stuck 60.0 V,4,TVS_A,max,26.4339285,1
+stuck 101.0 V,4,peak_U121_V,max,32.3473571,1
+stuck 101.0 V,4,peak_VDS_V,max,101.804646,0
+stuck 101.0 V,4,TVS_A,max,11.8526989,1
+stuck 177.0 V,4,peak_U121_V,max,32.310693,1
+stuck 177.0 V,4,peak_VDS_V,max,155.759878,0
+stuck 177.0 V,4,TVS_A,max,11.7008667,1
+off 24.0 V,4,peak_U121_V,max,9.10394066e-05,0
+off 24.0 V,4,peak_VDS_V,max,25.3423141,0
+off 24.0 V,4,TVS_A,max,1.09010651e-11,0
+off 36.0 V,4,peak_U121_V,max,0.000219888915,0
+off 36.0 V,4,peak_VDS_V,max,40.3293523,0
+off 36.0 V,4,TVS_A,max,2.66225452e-11,0
+off 40.0 V,4,peak_U121_V,max,0.000261645199,0
+off 40.0 V,4,peak_VDS_V,max,45.3149113,0
+off 40.0 V,4,TVS_A,max,3.16766327e-11,0
+off 60.0 V,4,peak_U121_V,max,0.000465105677,0
+off 60.0 V,4,peak_VDS_V,max,70.19443,0
+off 60.0 V,4,TVS_A,max,5.59450681e-11,0
+off 101.0 V,4,peak_U121_V,max,0.000863894267,0
+off 101.0 V,4,peak_VDS_V,max,120.832563,0
+off 101.0 V,4,TVS_A,max,1.02048469e-10,0
+off 177.0 V,4,peak_U121_V,max,0.00113484201,0
+off 177.0 V,4,peak_VDS_V,max,173.256224,3
+off 177.0 V,4,TVS_A,max,1.63396613e-10,0
+open 24.0 V,4,peak_U121_V,max,23.2229973,2
+open 24.0 V,4,peak_VDS_V,max,9.800604,3
+open 24.0 V,4,TVS_A,max,4.19970547e-09,2
+open 36.0 V,4,peak_U121_V,max,35.1583884,2
+open 36.0 V,4,peak_VDS_V,max,32.8240097,2
+open 36.0 V,4,TVS_A,max,3.25292149e-09,3
+open 40.0 V,4,peak_U121_V,max,38.5152298,2
+open 40.0 V,4,peak_VDS_V,max,37.4031675,2
+open 40.0 V,4,TVS_A,max,1.97633199e-09,3
+open 60.0 V,4,peak_U121_V,max,43.6430244,2
+open 60.0 V,4,peak_VDS_V,max,42.7303684,2
+open 60.0 V,4,TVS_A,max,3.82306098e-09,3
+open 101.0 V,4,peak_U121_V,max,36.0942355,2
+open 101.0 V,4,peak_VDS_V,max,101.802202,0
+open 101.0 V,4,TVS_A,max,4.31555236e-09,3
+open 177.0 V,4,peak_U121_V,max,36.0082949,2
+open 177.0 V,4,peak_VDS_V,max,155.761201,0
+open 177.0 V,4,TVS_A,max,8.51389359e-09,2
+signed pickup late,128,bound_mV,max,39.2074751,0
+signed pickup late,128,interp_mV,max,0.00487963549,0
+signed pickup early,128,bound_mV,max,41.6412946,0
+signed pickup early,128,interp_mV,max,0.00524916935,0
+12-16 V at F1 20.0,15,F101_800mA,min,-4.40731982,14
+12-16 V at F1 20.0,15,F1_1800mA,min,-4.30731982,14
+12-16 V at F1 20.0,15,RMS_600mA,min,-1.09051951,14
+12-16 V at F1 20.0,15,D101_margin,min,-0.085104431,14
+12-16 V at F1 20.0,15,VIN5_max_spare,min,1.27613411,12
+12-16 V at F1 20.0,15,peak_F101,max,5.19731982,14
+12-16 V at F1 20.0,15,peak_F1,max,6.09731982,14
+12-16 V at F1 20.0,15,D101_drop,max,0.785104431,14
+12-16 V at F1 20.0,15,F101_RMS,max,1.68051951,14
+12-16 V at F1 20.0,15,slew_up,max,0.12343468,14
+12-16 V at F1 20.0,15,slew_down,max,0.06025848,2
+12-16 V at F1 200.0,22,F101_800mA,min,-0.360818703,21
+12-16 V at F1 200.0,22,F1_1800mA,min,-0.260818703,21
+12-16 V at F1 200.0,22,RMS_600mA,min,-0.105629708,21
+12-16 V at F1 200.0,22,D101_margin,min,0.008913238,21
+12-16 V at F1 200.0,22,VIN5_max_spare,min,0.323916969,15
+12-16 V at F1 200.0,22,peak_F101,max,1.1508187,21
+12-16 V at F1 200.0,22,peak_F1,max,2.0508187,21
+12-16 V at F1 200.0,22,D101_drop,max,0.691086762,21
+12-16 V at F1 200.0,22,F101_RMS,max,0.695629708,21
+12-16 V at F1 200.0,22,slew_up,max,0.027786896,15
+12-16 V at F1 200.0,22,slew_down,max,0.026236856,15
+12-16 V at F1 500.0,23,F101_800mA,min,0.00995261045,22
+12-16 V at F1 500.0,23,F1_1800mA,min,0.10995261,22
+12-16 V at F1 500.0,23,RMS_600mA,min,0.0549779716,22
+12-16 V at F1 500.0,23,D101_margin,min,0.023069098,22
+12-16 V at F1 500.0,23,VIN5_max_spare,min,0.346683887,17
+12-16 V at F1 500.0,23,peak_F101,max,0.78004739,22
+12-16 V at F1 500.0,23,peak_F1,max,1.68004739,22
+12-16 V at F1 500.0,23,D101_drop,max,0.676930902,22
+12-16 V at F1 500.0,23,F101_RMS,max,0.535022028,22
+12-16 V at F1 500.0,23,slew_up,max,0.011083504,16
+12-16 V at F1 500.0,23,slew_down,max,0.010626288,16
+12-16 V at F1 1000.0,24,F101_800mA,min,0.133316042,23
+12-16 V at F1 1000.0,24,F1_1800mA,min,0.233316042,23
+12-16 V at F1 1000.0,24,RMS_600mA,min,0.0812777619,11
+12-16 V at F1 1000.0,24,D101_margin,min,0.028724179,23
+12-16 V at F1 1000.0,24,VIN5_max_spare,min,0.32680465,15
+12-16 V at F1 1000.0,24,peak_F101,max,0.656683958,23
+12-16 V at F1 1000.0,24,peak_F1,max,1.55668396,23
+12-16 V at F1 1000.0,24,D101_drop,max,0.671275821,23
+12-16 V at F1 1000.0,24,F101_RMS,max,0.508722238,11
+12-16 V at F1 1000.0,24,slew_up,max,0.005534952,17
+12-16 V at F1 1000.0,24,slew_down,max,0.005339528,17
+12-16 V at F1 2000.0,24,F101_800mA,min,0.194928915,23
+12-16 V at F1 2000.0,24,F1_1800mA,min,0.294928915,23
+12-16 V at F1 2000.0,24,RMS_600mA,min,0.0839538077,11
+12-16 V at F1 2000.0,24,D101_margin,min,0.031825752,23
+12-16 V at F1 2000.0,24,VIN5_max_spare,min,0.338211519,15
+12-16 V at F1 2000.0,24,peak_F101,max,0.595071085,23
+12-16 V at F1 2000.0,24,peak_F1,max,1.49507108,23
+12-16 V at F1 2000.0,24,D101_drop,max,0.668174248,23
+12-16 V at F1 2000.0,24,F101_RMS,max,0.506046192,11
+12-16 V at F1 2000.0,24,slew_up,max,0.002765624,17
+12-16 V at F1 2000.0,24,slew_down,max,0.002675816,17
+input ramp 14.0,108,F101_800mA,min,-2.337418,74
+input ramp 14.0,108,F1_1800mA,min,-2.23741801,74
+input ramp 14.0,108,RMS_600mA,min,-0.390130567,74
+input ramp 14.0,108,VIN5_max_spare,min,1.65929173,39
+input ramp 14.0,108,D101_margin,min,-0.042830312,74
+input ramp 14.0,108,VIN5_min,min,10.2421962,92
+front 14.0,108,peak_U121,max,14.3407083,39
+front 14.0,108,VDS_V,max,0.472002087,74
+front 14.0,108,I_D105,max,0,0
+front 14.0,108,I_D103,max,1.01435761e-09,39
+front 14.0,108,slew_up,max,0.26309248,56
+front 14.0,108,slew_down,max,0.0644263854,2
+input ramp 16.0,108,F101_800mA,min,-6.10667973,74
+input ramp 16.0,108,F1_1800mA,min,-6.00667973,74
+input ramp 16.0,108,RMS_600mA,min,-1.43514848,74
+input ramp 16.0,108,VIN5_max_spare,min,-1.37526903,39
+input ramp 16.0,108,D101_margin,min,-0.116846978,74
+input ramp 16.0,108,VIN5_min,min,10.2421962,92
+front 16.0,108,peak_U121,max,17.375269,39
+front 16.0,108,VDS_V,max,1.04539715,74
+front 16.0,108,I_D105,max,0,0
+front 16.0,108,I_D103,max,1.01738994e-09,39
+front 16.0,108,slew_up,max,0.64987104,56
+front 16.0,108,slew_down,max,0.0702793205,2
+front 24.0,12,peak_U121,max,25.7759634,6
+front 24.0,12,VDS_V,max,51.2393616,5
+front 24.0,12,I_D105,max,0,0
+front 24.0,12,I_D103,max,1.02579706e-09,6
+front 24.0,12,slew_up,max,2.20495456,7
+front 24.0,12,slew_down,max,0.0807857249,0
+front 36.0,12,peak_U121,max,33.8431261,6
+front 36.0,12,VDS_V,max,135.024876,3
+front 36.0,12,I_D105,max,3.81682377,3
+front 36.0,12,I_D103,max,17.9519757,6
+front 36.0,12,slew_up,max,4.52801692,7
+front 36.0,12,slew_down,max,0.70506296,7
+front 40.0,14,peak_U121,max,35.5401298,6
+front 40.0,14,VDS_V,max,145.800144,3
+front 40.0,14,I_D105,max,5.98422476,2
+front 40.0,14,I_D103,max,24.9303974,6
+front 40.0,14,slew_up,max,5.29814372,6
+front 40.0,14,slew_down,max,1.10051844,6
+front 60.0,12,peak_U121,max,39.9549407,7
+front 60.0,12,VDS_V,max,161.312312,2
+front 60.0,12,I_D105,max,9.14620942,2
+front 60.0,12,I_D103,max,43.4655861,6
+front 60.0,12,slew_up,max,8.71822928,6
+front 60.0,12,slew_down,max,1.95732148,6
+front 101.0,14,peak_U121,max,42.5571308,7
+front 101.0,14,VDS_V,max,212.557365,2
+front 101.0,14,I_D105,max,19.5066188,2
+front 101.0,14,I_D103,max,54.3042793,7
+front 101.0,14,slew_up,max,13.2610637,6
+front 101.0,14,slew_down,max,2.47947008,6
+front 177.0,14,peak_U121,max,45.0303766,6
+front 177.0,14,VDS_V,max,289.471715,4
+front 177.0,14,I_D105,max,36.8139666,4
+front 177.0,14,I_D103,max,64.5986965,7
+front 177.0,14,slew_up,max,18.1914119,7
+front 177.0,14,slew_down,max,2.97919812,6
+D105 117 and 152,3,lead_mm,max,32.2308961,1
+D105 117 and 152,3,image_nH,max,9.77517652,2
+D105 candidate,3,lead_mm,max,4.89379726,0
+D105 candidate,3,image_nH,max,0.668217604,2

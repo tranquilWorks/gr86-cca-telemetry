@@ -30,6 +30,8 @@ def literals(text,pairs):
 def adjust(path,text):
     name=path.name
     if name=="inspect_run.py":
+        text=text.replace("if prev is None:kind=r['kind']", "if prev is None:kind=r['kind'];capture_start=t")
+        text=text.replace("{k:t*1000 for k,t in edge.items()}","dict({k:t*1000 for k,t in edge.items()},capture_start=capture_start*1000)")
         for message in ("early first write","early card ready","early SD traffic","attempt access"):
             old="-2*tick>=20,'"+message+"'"
             if text.count(old)!=1:
@@ -37,12 +39,35 @@ def adjust(path,text):
             text=text.replace(old,old.replace(">=20",">=110"))
         text=text.replace("tick*1000,seen,retry.expected)",
             "tick*1000,seen,dict(retry.expected,openings=sum(end is not None and end>=edge['worker']-2*tick for _,end in contacts)))")
+        text=text.replace("            retry.attempt(len(present))", """            retry.attempt(len(present),opening,contacts,
+                D(history[i]['detect'])/1000 if i<len(history) else None)""")
         text=text.replace("        failures=iter(aborted)", "        socket_io={}\n        failures=iter(aborted)")
         text=text.replace("                    next_detect=D(history", "                    socket_io[i]=io*1000\n                    next_detect=D(history")
         text=text.replace("        projected,console_end=verify_cycle(", "        socket_io[len(history)]=edge['io_seen']*1000\n        projected,console_end=verify_cycle(")
         text=text.replace("dict(retry.expected,openings=", "dict(retry.expected,socket_io=socket_io,openings=")
     elif name=="sd_backoff.py":
         # A falling PG or sub-debounce contact bounce cannot grant a new allowance.
+        # Preserve a spent retry and its 10MHz ceiling through a short opening
+        # during a subsequent detect or pre-access dwell.
+        start=text.index("    def attempt(self, length):")
+        stop=text.index("        self.expected['ceiling']",start)
+        text=text[:start]+"""    def attempt(self,length,opening,contacts,next_detect):
+        if length < 3:
+            self.expected['interrupted']+=1
+            if self.slow or self.used:
+                pair=self.pair
+                check(opening is not None and next_detect is not None,'SD missing retry interruption')
+                edges=[start for start,_ in contacts if opening<start<=next_detect+pair]
+                check(len(edges)==1 and opening+pair<=edges[0]<=next_detect-pair,
+                      'SD unresolved retry interruption')
+                span=edges[0]-opening
+                if span>=32+pair:
+                    self.slow=self.used=False
+                else:
+                    check(span+pair<32,'SD ambiguous retry interruption')
+            return
+"""+text[stop:]
+
         text=text.replace("            closed, = edges", """            closed, = edges
             check(closed-opening >= 32+pair, 'SD unverified removal')""")
         text=text.replace("opening+150+pair","opening+32+150+pair")
@@ -50,8 +75,18 @@ def adjust(path,text):
         shutil.copyfile(Path(__file__).with_name("sd_timing.py"),path.with_name("sd_timing.py"))
         text=text.replace("attempt=None,prefix_hex=None","attempt=None,socket=[],prefix_hex=None")
         text=text.replace("    return actual,closed", """    from sd_timing import verify as verify_socket
-    verify_socket(bus.get('socket'),history,retry.get('socket_io',{1:edge['io_seen']}),tick,check)
+    verify_socket(bus.get('socket'),history,retry.get('socket_io',{1:edge['io_seen']}),tick,check,edge['worker'],actual,closed)
+    from sensor import verify as verify_sensor
+    verify_sensor(bus,dict(edge,recording_ready=actual,closing_end=closed),tick)
     return actual,closed""")
+        text=text.replace("active,_,_,full,written,_,errors,interrupted=take(",
+                          "active,events,offline,full,written,abandoned,errors,interrupted=take(")
+        begin=text.index("    check(re.fullmatch(r'SD queue:")
+        end=text.index("    retries,errno,wait=",begin)
+        text=text[:begin]+r"""    queue=re.fullmatch(r'SD queue: depth=([1-9]\d*) pending=(0|[1-9]\d*) memory=(PSRAM|internal)',next(block,''))
+    check(queue and int(queue[1])=={'PSRAM':16384,'internal':256}[queue[3]]
+          and int(queue[2])<=int(queue[1]),'SD UART queue')
+"""+text[end:]
         text=text.replace("    summary=dict(zip(SUMMARY", """    trips,opened=take('SD invalidations pg={} contact={}')
     check(trips==0,'SD PG invalidation')
     summary=dict(zip(SUMMARY""")
@@ -63,7 +98,11 @@ def adjust(path,text):
         text=text.replace("    check(not full, 'SD queue overflow')", """    generation,session_sync=take('SD session generation={} first_data_sync_us={}')
     check(1<=generation<=sum(bool(a['mount']) for a in attempts) and
           generation>=sum(bool(a['write']) for a in attempts),'SD session generation')
-    check(not full, 'SD queue overflow')""")
+    check(not full, 'SD queue overflow')
+    # A deliberate failed data attempt may leave abandoned entries. An
+    # uninterrupted startup or one with only an initialization failure cannot.
+    check(not abandoned or generation>=2,'SD abandoned before remount')
+    check(offline+written+abandoned<=events,'SD impossible record counts')""")
         text=text.replace("return dict(summary=summary, opened=opened,", "return dict(summary=summary, generation=generation, session_sync=session_sync, opened=opened,")
         text=text.replace("    check(result['failures']==", """    check(final['sync']==summary['sync']==result['session_sync'],'SD session sync')
     check(result['failures']==""")
@@ -86,6 +125,16 @@ def adjust(path,text):
             (1099000,1279000),(2092000,2272000),(1059,1149),(1099,1279),
             (864000,954000),(1872000,1962000)])
         text=text.replace("{int(i>=-1)},{int(i>=start+ready)}", "{int(i>=-1)},{int(i>=start+ready-(ready==115))}")
+        # Keep the original F1 crossings, worker, sense and all SD stamps.
+        # A 3 ms gate-to-SENSE illustration (also used by startup_test)
+        # leaves room for the new 10 nF SS and 3 uA fast corner.
+        text=text.replace("in range(-3,end+limit","in range(-5,end+limit")
+        text=text.replace("if crossing>0 else 0}","if crossing>0 else 11.95 if i>=-3 else 0}")
+        text=text.replace("{int(i>=-2)},{int(i>=-1)}","{int(i>=-4)},{int(i>=-3)}")
+        # Remove every gate-high sample through -1 ms in the old missing
+        # gate control. Its original edge mutation remains in the test.
+        text=text.replace("lambda x:x.replace('-1000,A,0,0,0,0,0,0,",
+            "lambda x:x.replace(',cold,0,11.95,0,0,.70,0,1,1',',cold,0,11.95,0,0,.70,0,1,0').replace('-1000,A,0,0,0,0,0,0,")
         text=text.replace("access=1264000","access=1263000").replace(
             "io_seen=int(954000<=t<960000 or t>=1264000)","io_seen=int(953000<=t<960000 or t>=1263000)")
         text=text.replace("replace('954000','859000'","replace('953000','859000'")
@@ -101,6 +150,7 @@ def adjust(path,text):
                             (889000,979000),(1681000,1771000),(698000,788000)])
         text=text.replace("access=954000","access=953000").replace("io_seen_us=954000","io_seen_us=953000")
     elif name=="backoff_test.py":
+        text=text.replace("    modified=old","    from sd_test import clean_worker\n    modified=clean_worker(old)")
         text=text.replace("(900000,905019,'SD ambiguous backoff')", """(900000,905019,'SD unverified removal'),
         (900000,932019,'SD unverified removal'),
         (900000,932020,'')""")
@@ -114,6 +164,19 @@ def adjust(path,text):
             932019,932020,
             1027000,1062000,900000,950000,877020,877021,905019,905020,
             1026981,1026980,875000,1025019,836000,834019)])
+        text=text.replace("            for name in ('EIO','ENOSPC'):", """            retained=replay(exe,trial,trace,'19 ms opening during retry detect',
+                    (1,1,10000,errno.ETIMEDOUT,1,1),opened=510,closed=529)
+            forged=mutation(retained,'last_ceiling_kHz=10000','last_ceiling_kHz=20000')
+            forged=mutation(forged,'slower_attempts=1','slower_attempts=0')
+            exercise(trial,'forged fast retry after bounce',forged,'SD retry counters')
+            for name in ('EIO','ENOSPC'):""")
+        text=text.replace("    for symbolic in (", """    for offset,why in [(-20,''),(-19,'SD J801 overlapping discharge'),
+                          (0,'SD J801 overlapping discharge'),(5000,'SD J801 impossible shutdown')]:
+        conflict=copy.deepcopy(case)
+        previous,current=conflict['startup_uart']['A']['bus']['socket']
+        previous['through_us']=current['off_us']+offset
+        exercise(trial,f"J801 retry VDD through off {offset:+d} us",conflict,why)
+    for symbolic in (""")
         text=text.replace("Exact 2402935 timestamps","2402935 relative contact timestamps")
     elif name=="recovery_test.py":
         text=text.replace(">1750",">1800")
@@ -148,6 +211,24 @@ def adjust(path,text):
         # teardown. Preserve all three low writes at the same terminal tick.
         text=text.replace("(0,2516000)]","(0,2516000),(0,2516000),(0,2516000)]")
     elif name=="sd_test.py":
+        # Consume that first millisecond with no producer instead of a made-up
+        # stale element. The separate unchanged adapter now has to be refused.
+        text=text.replace("def compiled(meta, delay):", """def clean_worker(source):
+    stale="if(!produce)fifo.push_back(Pending{event('P',0,1),99});"
+    assert source.count(stale)==1 and source.count("abandoned==1 && recordsWritten")==1
+    return source.replace(stale,"if(!produce)++clockMs;").replace(
+        "abandoned==1 && recordsWritten","abandoned==0 && recordsWritten")
+
+
+def compiled(meta, delay, stale=False):""")
+        text=text.replace("    text=old\n","    text=old if stale else clean_worker(old)\n")
+        text=text.replace("    for delay in (0,3100):", "    for delay,stale in ((0,False),(0,True),(3100,False)):")
+        text=text.replace("compiled(trial.run,delay)","compiled(trial.run,delay,stale)")
+        text=text.replace("        run(f'compiled {delay} ms delay',case,'late recording' if delay else '')",
+                          """        if stale:
+            run('compiled abandoned queue',case,'SD abandoned before remount')
+        else:
+            run(f'compiled {delay} ms delay',case,'late recording' if delay else '')""")
         text=text.replace("def capture(meta,histories", """def socket_fixture(records):
     # Synthetic waveforms only. Do not infer this evidence from UART on hardware.
     items=[]
@@ -160,24 +241,132 @@ def adjust(path,text):
                 off_max_mv=200,error_mv=20,t10_us=en+35000,v05_us=en+37000,
                 t90_us=en+54000,stable_us=en+57000,min_mv=3100,max_mv=3400,
                 through_us=(r["sync"] or r["abort"])+100,cmd_us=clk+500,cmd_index=0,cmd_arg=0,
-                edge_error_ns=10,rising_ns=[clk*1000+n*3000 for n in range(75)],
+                edge_error_ns=5,rising_ns=[clk*1000+n*3125 for n in range(75)],
                 monotone=True,cmd_high=True))
         if r.get("enable"):
             prior=r.get("abort")
     return items
 
 
-def capture(meta,histories""")
-        text=text.replace("bus=dict(cycle=key,", "bus=dict(cycle=key,socket=socket_fixture(records),")
+from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
+        text=text.replace("bus=dict(cycle=key,", "bus=dict(cycle=key,socket=socket_fixture(records),excitation=excitation(identity,a),regulator=regulator(identity,a),")
         text=text.replace("    raw_cli(trial)", """    raw_cli(trial)
+    for label,mod,why in [
+            ("omitted",None,"U1402 capture identity"),
+            ("reset span",{"vdd_lo":"-9000000","vdd_hi":"17000000"},"U1402 early excitation"),
+            ("SENSE",{"vdd_lo":"-1600000","vdd_hi":"-1200000"},"U1402 inconsistent SENSE edge"),
+            ("other capture",{"cycle":"A"},"U1402 capture identity"),
+            ("probe",{"node_upper_fF":50001},"U1402 probe loading"),
+            ("chatter",{"enable_rises":2},"U1402 chatter"),
+            ("PG withdrew",{"withdrawn":1},"U1402 chatter"),
+            ("zero error",{"en_err_ns":0},"U1402 uncertainty"),
+            ("prebias",{"blocked_max":660000},"U1402 enable level"),
+            ("DC limit",{"source_dc_min":3282000},""),
+            ("DC",{"source_dc_min":3281999},"U1402 source supply"),
+            ("transient",{"source_min":3251999},"U1402 source supply"),
+            ("ripple",{"source_ripple":28001},"U1402 source supply"),
+            ("VDD limit",{"vdd_min":3126051,"pin_rising":3203952},""),
+            ("VDD",{"vdd_min":3126050},"U1402 local supply"),
+            ("threshold",{"pin_rising":3203951},"U1402 local supply"),
+            ("CORE",{"core_min":2403999},"U1402 MR level"),
+            ("early limit",{"en_lo":"12001400"},""),
+            ("early",{"en_lo":"12001399"},"U1402 early excitation"),
+            ("late limit",{"en_hi":"28009600","tp_ready":"29000000"},""),
+            ("late",{"en_hi":"28009601","tp_ready":"29000000"},"U1402 late excitation"),
+            ("TP505",{"tp_min":4909999},"U1402 TP505 envelope"),
+            ("remote",{"remote_max":5240001},"U1402 remote envelope"),
+            ("through sync",{"through":"20500000"},"U1402 TP505 time coverage")]:
+        case=scenario(trial,trace)
+        bus=case["startup_uart"]["B"]["bus"]
+        if mod is None:
+            bus.pop("excitation")
+        else:
+            x=bus["excitation"]
+            for k,v in mod.items():
+                x[k]=x["mr_lo"]+int(v) if type(v) is str and k!="cycle" else v
+        run("U1402 "+label,case,why)
+    for label,mod,why in [
+            ("absent",None,"U151 capture identity"),
+            ("cycle",{"cycle":"A"},"U151 capture identity"),
+            ("PH loading",{"ph_upper_fF":5001},"U151 probe loading"),
+            ("SS loading",{"ss_upper_fF":25001},"U151 probe loading"),
+            ("before gate",{"enable_lo_ns":-3000000},"U151 enable order"),
+            ("order",{"enable_hi_ns":0},"U151 enable order"),
+            ("no uncertainty",{"sw_err_ns":0},"U151 uncertainty"),
+            ("startup Y",{"vin_min":4589999},"U151 supply"),
+            ("loaded Y",{"vin_loaded":4709999},"U151 supply"),
+            ("release Y",{"vin_enable":4679999},"U151 supply"),
+            ("prebias",{"prebias_max":290001},"U151 enable or prebias"),
+            ("prebias edge",{"prebias_max":90000},""),
+            ("prebias over",{"prebias_max":90001},"U151 enable or prebias"),
+            ("L151 valley",{"valley_ua":-730001},"U151 L151 current"),
+            ("L151 peak",{"peak_ua":2880000},"U151 L151 current"),
+            ("quarter late",{"fb_300_ns":-2134000},"U151 foldback too late"),
+            ("half late",{"fb_550_ns":-1532000},"U151 foldback too late"),
+            ("feedback order",{"fb_550_ns":-700000},"U151 foldback threshold order"),
+            ("EN low",{"en_low":890001},"U151 enable or prebias"),
+            ("EN high",{"en_high":1659999},"U151 enable or prebias"),
+            ("PG low",{"pg_low":290001},"U151 PG qualification"),
+            ("PG high",{"fb_min":780449},"U151 PG qualification"),
+            ("upper PG",{"fb_max":835301},"U151 PG qualification"),
+            ("SS reset edge",{"ss_reset":29999},""),
+            ("SS reset full",{"ss_reset":30000},"U151 soft start reset"),
+            ("SS reset",{"ss_reset":50000},"U151 soft start reset"),
+            ("SS capacitor",{"cap_hi_pf":10601},"U151 soft start reset"),
+            ("SS early",{"ss_200_ns":-2990000},"U151 soft start order"),
+            ("SS late",{"ss_1100_ns":20100000},"U151 soft start order"),
+            ("SS fast",{"ss_600_ns":-974000},"U151 soft start current"),
+            ("SS slow",{"ss_200_ns":-2810000,"ss_600_ns":1220000,"ss_1100_ns":6000000},"U151 soft start current"),
+            ("SS crossover fast",{"ss_1100_ns":700000},"U151 soft start crossover current"),
+            ("SS crossover slow",{"ss_1100_ns":4400000},"U151 soft start crossover current"),
+            ("SS onset",{"ss_200_ns":-2850000},"U151 impossible soft start onset"),
+            ("SS range",{"ctrl_max":1089999},"U151 inconsistent control extrema"),
+            ("boot inconsistent",{"boot_min":1500000},"U151 inconsistent bootstrap extrema"),
+            ("boot",{"boot_max":6990001},"U151 PH or bootstrap"),
+            ("PH overshoot",{"ph_max":9990001},"U151 PH or bootstrap"),
+            ("PH undershoot",{"ph_min":-1990001},"U151 PH or bootstrap"),
+            ("PH missing overshoot",{"ph_max":6990001},"U151 PH transient accounting"),
+            ("withdrawal",{"withdrawals":1},"U151 interrupted"),
+            ("raw gap",{"lost":1},"U151 interrupted"),
+            ("slip",{"slips":1},"U151 interrupted"),
+            ("last PH boundary",{"period":1260},""),
+            ("last PH drift",{"period":1261},"U151 PH modulation"),
+            ("last PH missed",{"period":2500},"U151 late foldback"),
+            ("PH duration",{"duration":8},"U151 PH transient duration"),
+            ("stale waveform",{"digest":"0"*64},"U151 trace integrity"),
+            ("shifted capture",{"first_ns":-3000000},"U151 PH startup order"),
+            ("truncated",{"first_ns":-2880000},"U151 clock coverage")]:
+        case=scenario(trial,trace)
+        bus=case["startup_uart"]["B"]["bus"]
+        if mod is None:
+            bus.pop("regulator")
+        else:
+            x=bus["regulator"]
+            for k,v in mod.items():
+                if k in ("period","duration"):
+                    from clock_capture import decode,encode
+                    epochs=list(decode(x["trace"]))
+                    n,p,h,u,z=epochs.pop()
+                    epochs.extend([(n-1,p,h,u,z),(1,v if k=="period" else p,h,v if k=="duration" else u,z)])
+                    x["trace"]=encode(x["trace"]["first_ns"],epochs)
+                    continue
+                if k in ("first_ns","enable_lo_ns","enable_hi_ns","ss_200_ns","ss_600_ns","ss_1100_ns","fb_300_ns","fb_550_ns","fb_85_ns"):
+                    v+=bus["excitation"]["mr_lo"]-2000000
+                if k in x:
+                    x[k]=v
+                else:
+                    x["trace"][k]=v
+        run("U151 "+label,case,why)
     for label,mod,why in [
             ("missing waveform",{"socket":None},"access coverage"),
             ("duplicate waveform",{"socket":"duplicate"},"access coverage"),
             ("misnumbered attempt",{"attempt":2},"fields or order"),
             ("floating voltage",{"min_mv":3100.5},"fields or order"),
+            ("preworker discharge",{"off_us":-1000000},"J801 discharge"),
             ("unbounded voltage error",{"error_mv":0},"J801 discharge"),
             ("VDD dip",{"min_mv":2719},"VDD coverage"),
             ("VDD high",{"max_mv":3581},"VDD coverage"),
+            ("beyond close",{"through_us":99900000},"VDD coverage"),
             ("last sample before sync",{"through_us":1},"VDD coverage"),
             ("rebound before enable",{"off_max_mv":281},"J801 discharge"),
             ("nonmonotonic ramp",{"monotone":False},"fields or order"),
@@ -194,7 +383,14 @@ def capture(meta,histories""")
             ("73 startup periods",{"rising_ns":73},"clock periods"),
             ("75-period padded list",{"rising_ns":75},"clock periods"),
             ("startup glitch",{"rising_ns":"glitch"},"clock periods"),
-            ("frequency error",{"edge_error_ns":251},"clock periods"),
+            ("frequency error",{"edge_error_ns":313},"clock periods"),
+            ("previous 251 ns error",{"edge_error_ns":251},"selector period"),
+            ("former 333 kHz fixture",{"rising_ns":"old"},"selector average"),
+            ("low selector",{"rising_ns":"slow"},"selector average"),
+            ("short one edge",{"rising_ns":"single"},"selector period"),
+            ("fitted pulse reserve",{"rising_ns":"guarded"},""),
+            ("large pulse error",{"edge_error_ns":8},"selector period"),
+            ("guarded pulse error",{"edge_error_ns":7},""),
             ("first edge uncorrelated",{"rising_ns":"shift"},"first activity"),
             ("CMD52 before CMD0",{"cmd_index":52},"initial CMD0"),
             ("unexpected CMD0 argument",{"cmd_arg":1},"initial CMD0"),
@@ -210,11 +406,15 @@ def capture(meta,histories""")
                 bus[k]=None if v is None else [row,row]
             elif k=='rising_ns':
                 if v=='glitch':
-                    row[k][43]+=481
+                    row[k][43]+=626
+                elif v in ('single','guarded'):
+                    row[k][43]+=6 if v=='single' else 5
+                elif v in ('old','slow'):
+                    row[k]=[clk*1000+n*(3000 if v=='old' else 3141) for n in range(75)]
                 elif v=='shift':
                     row[k]=[x+20001 for x in row[k]]
                 else:
-                    row[k]=[clk*1000+n*3000 for n in range(v+1)]
+                    row[k]=[clk*1000+n*3125 for n in range(v+1)]
             elif type(v) is str:
                 row[k]=(half if v.startswith('half') else clk)+int(v[4 if v.startswith('half') else 3:])
             else:
@@ -230,7 +430,13 @@ def capture(meta,histories""")
         text=text.replace("                 f'SD start us worker=",
              "                 'SD invalidations pg=0 contact=0',\n                 f'SD start us worker=")
         text=text.replace("index('SD start us')","index('SD invalidations')").replace("block.splitlines()[2]","block.splitlines()[3]")
-        text=text.replace("            ('copied summary',","""            ('missing active generation','SD session generation=1','missing','SD UART SD session'),
+        text=text.replace("            ('copied summary',","""            ('abandoned on clean boot','abandoned=0','abandoned=1','SD abandoned before remount'),
+            ('written above captured','events=499','events=492','SD impossible record counts'),
+            ('offline beyond total','offline=3','offline=510','SD impossible record counts'),
+            ('impossible depth','depth=16384','depth=32768','SD UART queue'),
+            ('allocator mismatch','memory=PSRAM','memory=internal','SD UART queue'),
+            ('impossible backlog','pending=0','pending=16385','SD UART queue'),
+            ('missing active generation','SD session generation=1','missing','SD UART SD session'),
             ('invented active generation','generation=1','generation=2','SD session generation'),
             ('zero active generation','generation=1','generation=0','SD session generation'),
             ('missing session sync','first_data_sync_us=1771000','first_data_sync_us=0','SD session sync'),

@@ -29,7 +29,7 @@
 (text "F1    /    Vehicle interface" (at 25.4 45.72 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "30e4c7b3-d2c0-5051-8377-c56af47cb654"))
 (text "J706    /    Flex fuel and CAN 2" (at 215.9 45.72 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "abbd5a6d-e682-5052-81b1-97c61e48c622"))
 (text "J705    /    Display option" (at 406.4 45.72 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "11097a95-fe38-5635-825f-a993f67c0625"))
-(text "J705 and display supply fitted. Screen optional." (at 406.4 149.86 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "b5ca8170-287b-55ce-9281-b05facdd0d59"))
+(text "J705 powers the 28141 display on sheet 16." (at 406.4 149.86 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "b5ca8170-287b-55ce-9281-b05facdd0d59"))
 (text "The raw feed still reaches F1101 pad 1. Refer to" (at 406.4 153.797 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "04f50ac3-50ab-5ff6-9875-31881d95a91f"))
 (text "sheets 16 and 21 for the powered branch." (at 406.4 157.734 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "fe4bbd50-0589-59f1-acd0-7e1ecedd1b07"))
 (text "Pin 3 accepts the external frequency signal." (at 215.9 165.1 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "74966a58-8083-5ef1-ac98-a71237a57cf0"))

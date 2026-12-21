@@ -37,6 +37,52 @@ def harness():
     s=s.replace('t<2900000','t<6700000')
     edit('double sd=.0036;','double sd=.0036, edge_us=760., wait=65000., defer=0, fast=1, card=34.476;')
     edit('>>c.sd))','>>c.sd>>c.edge_us>>c.wait>>c.defer>>c.fast>>c.card))')
+    # Model both secondary branches, including load current on the correct
+    # side of R401 and R906. KCL residual continues to include the full ix.
+    edit('    double vGPS=0', '    double iGPS=0,iAna=0,vg=0,va2=0,pgps=0,pana=0;\n    double vGPS=0')
+    edit('        if(cGPS>0)x.cap(vGPS,cGPS,rGPS,h);', """        Source gps,ana;
+        if(cGPS>0){
+            gps.cap(vGPS,cGPS,.003,h); gps.b-=iGPS;
+            x.join(gps,rGPS);x.b+=iGPS;
+        }""")
+    edit('        if(cAna>0)x.cap(vAna,cAna,rAna,h);', """        if(cAna>0){
+            ana.cap(vAna,cAna,.003,h);ana.b-=iAna;
+            x.join(ana,rAna);x.b+=iAna;
+        }""")
+    edit('        if(cGPS>0)advance(vGPS,X,cGPS,rGPS);',"""        vg=cGPS>0?gps.node(X,rGPS):X;
+        va2=cAna>0?ana.node(X,rAna):X;
+        if(cGPS>0){
+            advance(vGPS,vg,cGPS,.003);pgps=max(pgps,abs((X-vg)/rGPS));
+        }""")
+    edit('        if(cAna>0)advance(vAna,X,cAna,rAna);',"""        if(cAna>0){
+            advance(vAna,va2,cAna,.003);pana=max(pana,abs((X-va2)/rAna));
+        }""")
+    edit('        // R809 budget',"""        w.iGPS=(.000005+.054995*gps)*norm(w.X/4.5);
+        w.iAna=.026*norm(w.X/4.5);
+        // R809 budget""")
+    edit('    double minX=100','    double minRegX=100,minGps=100,minAnalog=100,minStartY=100;\n    double minX=100')
+    edit('                if(run)yMinimum=',"""                if((idx>=1&&idx<=6)||resumed) {
+                    minRegX=min(minRegX,w.X);minGps=min(minGps,w.vg);minAnalog=min(minAnalog,w.va2);
+                }
+                if(charge>0)minStartY=min(minStartY,w.Y);
+                if(run)yMinimum=""")
+    edit('peak175_A,SD_A','peak175_A,minRegX,minGps,minAnalog,minStartY,peak401,peak906,maxKCL,SD_A')
+    edit("<<peak175<<','<<c.sd", "<<peak175<<','<<minRegX<<','<<minGps<<','<<minAnalog<<','<<minStartY<<','<<w.pgps<<','<<w.pana<<','<<w.err*1e9<<','<<c.sd")
+    edit('    double iGPS=0','    double iSense=0,u1401=0,maxSense=0; bool remote=false;\n    double iGPS=0')
+    edit('        x.cap(vx,cin,xESR,h); x.b-=ix;', """        Source oil;
+        if(remote){
+            oil.cap(vx,cin,.003,h);oil.b-=iSense;
+            x.join(oil,xESR);x.b+=iSense;
+        }else x.cap(vx,cin,xESR,h);
+        x.b-=ix;""")
+    edit('advance(vx,X,cin,xESR);',"""u1401=remote?oil.node(X,xESR):X;
+        if(remote)maxSense=max(maxSense,abs((X-u1401)/xESR));
+        advance(vx,u1401,cin,remote?.003:xESR);""")
+    edit('    double minRegX=100','    double minU1401=100;\n    double minRegX=100')
+    edit('                    minRegX=min(','''                    minU1401=min(minU1401,w.u1401);
+                    minRegX=min(''')
+    edit('peak906,maxKCL','peak906,minU1401,maxSense,maxKCL')
+    edit("<<w.pana<<','<<w.err","<<w.pana<<','<<minU1401<<','<<w.maxSense<<','<<w.err")
     edit('    long misses=0,qualified=0;', '''    long misses=0,qualified=0;
     // Assume earliest CPU release, no extra debounce, I/O or scheduling time.
     double worker=-1;
@@ -47,7 +93,7 @@ def harness():
     double sdpeak=-1,sdload=-1,sdrail=100,sdx=100,sdy=100;
     double steady=0,lastTarget=-1;
     long fastForward=0;
-    std::array<double,15> saved{};
+    std::array<double,17> saved{};
 ''')
     edit('        bool strict=rails && dwell>=20000;', '''        if(!cpu){worker=-1; lastEnable=-1; earliest=630000.;lastOn=-1;}
         if(cpu && worker<0)worker=t;
@@ -80,7 +126,7 @@ def harness():
                     && attempt==attempts-1 && rush==0.;''')
     edit('            double prior=cpu?.068+c.logicExtra*3.46/(.8*4.55):digitalStart;', '''            double prior=cpu?.068+c.logicExtra*3.46/(.8*4.55):digitalStart;
             if(settling) {
-                const double denom=c.powerModel==1?(core?c.yv:max(3.50,min(4.55,w.Y-.030))):
+                const double denom=c.powerModel!=0&&c.powerModel!=2?(core?c.yv:max(3.50,min(4.55,w.Y-.030))):
                       c.powerModel==2?max(3.5,filterY-.030):4.55;
                 prior=digitalSocket*3.46/(c.eff*denom);
                 ix+=c.powerModel?sensor:.085*5.10*c.sensorFactor/(.80*4.65);
@@ -88,7 +134,9 @@ def harness():
     edit('double sensorLoad=ix+active*sensor','double sensorLoad=ix+(!settling)*active*sensor')
     edit('double dc=active*run','double dc=(!settling)*active*run')
     edit('            if(c.pwm>0 && (idx==3','            if(c.pwm>0 && (settling||idx==3')
-    edit('                w.step((il+next)/2,sensorLoad,digitalLoad,h,imax,imin);','''                if(settling && c.pwm>0)
+    edit('                w.step((il+next)/2,sensorLoad,digitalLoad,h,imax,imin);','''                w.remote=c.powerModel==6;
+                w.iSense=oil*norm(w.X/4.5)+sensor*(settling?1.:active*core*norm(w.X/4.5));
+                if(settling && c.pwm>0)
                     digitalLoad+=min(1.,digitalSocket/(.655+c.logicExtra))*c.rpulse(t+subtime,h);
                 w.step((il+next)/2,sensorLoad,digitalLoad,h,imax,imin);''')
     edit('                bool inrange=spare>=0;', '''                bool inrange=spare>=0;
@@ -117,13 +165,13 @@ def harness():
                 }
             }
             double tag=boundary>0?t+boundary:-1;
-            std::array<double,15> now={w.va,w.vb,w.vp,w.vr,w.vu,w.vx,w.vy,w.vyC,il,control,integral,lag,uv.en,w.v175,w.i175};
+            std::array<double,17> now={w.va,w.vb,w.vp,w.vr,w.vu,w.vx,w.vy,w.vyC,il,control,integral,lag,uv.en,w.v175,w.i175,w.vGPS,w.vAna};
             double residual=0.;
             for(unsigned j=0;j<now.size();j++)residual=max(residual,abs(now[j]-saved[j]));
             saved=now;
             steady=boundary>0 && abs(tag-lastTarget)<.01 && residual<=1e-9?steady+50.:0.;
             lastTarget=tag;
-            if(steady>=500 && boundary>2200. && (c.pwm==0 || abs(c.pwm/20-round(c.pwm/20))<1e-9)){
+            if(steady>=500 && boundary>2200. && ((!settling && activity==0) || c.pwm==0 || abs(c.pwm/20-round(c.pwm/20))<1e-9)){
                 long skip=long((boundary-2000.)/50)*interval;
                 double jump=skip*T;
                 tick+=skip;fastForward+=skip;
@@ -212,8 +260,15 @@ def solve(folder,binary,jobs,dest=None):
                     (float(r['return_valid_us'])>=999.999 and float(r['return_fault_us'])==0 and 0<=float(r['traffic_after_return_ms'])<4997))
         result.update(raw128_A=r['peak128_A'],inclusive128_A=r['all128_A'],cycle128_A=r['cycle_probe_A'],
                       sd128_A=r['aux128_A'],write128_A=r['write_probe_A'],core128_A=r['core_probe_A'],
-                      discharge128_A=r['first128_A'],peak151_A=r['peak151_A'],peak175_A=r['peak175_A'],
-                      demand_minX=r['minX'],demand_minY=r['minY'])
+                      initial128_A=r['first128_A'],peak151_A=r['peak151_A'],peak175_A=r['peak175_A'],
+                      demand_minX=r['minX'],demand_minY=r['minY'],
+                      regulated_X=r['minRegX'],GPS_min=r['minGps'],analog_min=r['minAnalog'],
+                      startup_Y=r['minStartY'],peak401_A=r['peak401'],peak906_A=r['peak906'],
+                      KCL_nA=r['maxKCL'],U1401_min=r['minU1401'],peak_U1401_A=r['maxSense'])
+        for k in ('HS_off_floor','minimum_effective_off_spare_ns','max_resid_nA',
+                  'avg25_fall_mV','pre_CORE_violations','strict_misses','write_fault_us',
+                  'min_off_ns','negative_A','short_pairs','min_pair_ns'):
+            result[k]=r[k]
         result['electrical_screen']=good(result)
         print(i,name,a,job['mode'],high,pmax,result['sd_peak_mA'],rmin,rpm,result['electrical_screen'],flush=True)
         return result
@@ -231,6 +286,10 @@ def good(q):
         return float(q[k])
     return (all(n(k)<=.930 for k in ('raw128_A','inclusive128_A','cycle128_A','sd128_A','write128_A','core128_A'))
             and n('minimum_socket_wait_ms')>=n('wait_ms') and n('t90_spare_ms')>0
+            and n('HS_off_floor')==0 and n('minimum_effective_off_spare_ns')>=0
+            and n('max_resid_nA')<10 and n('avg25_fall_mV')==0 and n('pre_CORE_violations')==0
+            and n('strict_misses')==n('write_fault_us')==n('short_pairs')==0
+            and n('negative_A')> -2.5 and n('min_pair_ns')>=1001+2*n('ns')
             and n('IL_high_A')<=1.25 and q['eligible']=='eligible' and n('qualified_us')>=999.999
             and n('reg_peak_mA')<=930 and n('minimum_guard_mV')>=0 and n('core_mV')>=0
             and n('sd_IL_A')<=1.25 and n('sd_peak_mA')<=930 and n('sd_rail_mV')>=0
@@ -248,7 +307,7 @@ def scenarios():
         rows+=[('phase',case(name,3,'X',phase_cycles=p,digital_duty=u,pwm_kHz=f))
              for p in (0,.25,.5,.75) for u in (.55,.85) for f in (460,700)]
     rows+=[('refinement',case('upperLowC16',3,m,maxstep_us=.010,Rpoly_plus_link_ohm=e))
-        for e in (.057,.098) for m in 'XDN']
+        for e in (.071,.098) for m in 'XDN']
     rows+=[('slow',case(name,3,m,edge=edge,tol=-TOL))
         for name in ('upperLowC16','hot16','service14','crankLow')
         for m in 'XD' for edge in (1.6,3.2)]

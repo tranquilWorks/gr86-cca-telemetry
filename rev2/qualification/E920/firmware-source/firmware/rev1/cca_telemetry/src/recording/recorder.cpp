@@ -110,13 +110,27 @@ SyncMark activeMark() {
 uint32_t awaitingSync=0;
 std::atomic<uint32_t> unconfirmed{0};
 std::atomic<bool> admissionStarted{false};
+// Worker only. Preserve an error as soon as the operation has returned and
+// its post-call power/contact check passes. A later edge (even during a timer
+// read) cannot turn that observation into an interrupted operation. A hard
+// failure in teardown takes precedence over a previous timeout.
+bool retryable(int code) { return code==ETIMEDOUT || code==EAGAIN; }
+int confirmedFailure=0;
+void confirmFailure(int code) {
+  if (!code) code=EIO;
+  if (!confirmedFailure || (retryable(confirmedFailure) && !retryable(code)))
+    confirmedFailure=code;
+}
 int syncFile(int fd) {
   if(!media::valid()){errno=EIO;return -1;}
   const int64_t started = esp_timer_get_time();
+  errno=0;
   const int result = fsync(fd);
   const int saved = errno;
+  const bool completed=media::valid();
+  if (completed && result) confirmFailure(saved);
   observeLatency(maxSyncUs, started);
-  if(!media::valid()){errno=EIO;return -1;}
+  if(!completed || !media::valid()){errno=EIO;return -1;}
   if (!result && awaitingSync && session.load()) {
     const auto stamp=static_cast<uint64_t>(esp_timer_get_time());
     const auto bounded=static_cast<uint32_t>(std::min<uint64_t>(stamp,UINT32_MAX));
@@ -136,9 +150,19 @@ std::atomic<uint32_t> freeKiB{UINT32_MAX};
 // Acquisition owns these per-boot, modulo-2^32 counters. Count records,
 // not groups. Keep the existing all-offline diagnostic for SHOW STATS.
 uint32_t sequence = 0, offline = 0, offlineAfterStart = 0, overflow = 0;
-void missed(unsigned count) {
-  offline+=count;
-  if(admissionStarted.load()) offlineAfterStart+=count;
+// A single acquisition producer owns submissions. A worker retiring this
+// generation waits for any in-progress send before draining the queue.
+// Never hold a spinlock across a FreeRTOS call.
+std::atomic<uint32_t> submitting{0};
+struct Admission {
+  uint32_t id;
+  bool started;
+};
+Admission admission() {
+  // Snapshot eligibility at the producer, before the worker can admit the
+  // first session. A delayed pre-mount sample stays diagnostic-only.
+  const bool started=admissionStarted.load();
+  return {activeSession(),started};
 }
 
 void isolateSocket() {
@@ -161,8 +185,16 @@ int createFile(uint32_t& family) {
     family = esp_random();
     snprintf(path, sizeof(path), "/sdcard/%08lX.GR1", (unsigned long)family);
     if(!media::valid()){errno=EIO;return -1;}
+    errno=0;
     const int fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0666);
-    if (fd >= 0 || errno != EEXIST) return fd;
+    if (fd>=0) return fd;
+    const int saved=errno;
+    if (!media::valid()) {errno=EIO;return -1;}
+    if (saved!=EEXIST || attempt==7) {
+      confirmFailure(saved);
+      errno=saved;
+      return -1;
+    }
   }
   return -1;
 }
@@ -172,11 +204,16 @@ bool writeAll(int fd, const void* buffer, size_t remaining) {
   const auto* bytes = static_cast<const uint8_t*>(buffer);
   while (remaining) {
     if(!media::valid()){errno=EIO;break;}
+    errno=0;
     const ssize_t n = write(fd, bytes, remaining);
+    const int saved=errno;
     if(!media::valid()){errno=EIO;break;}
-    if (n < 0 && errno == EINTR) continue;
-    if (n == 0) errno = EIO;
-    if (n <= 0) break;
+    if (n < 0 && saved == EINTR) continue;
+    if (n <= 0) {
+      errno=(n<0 && saved)?saved:EIO;
+      confirmFailure(errno);
+      break;
+    }
     bytes += n;
     remaining -= n;
   }
@@ -238,13 +275,26 @@ bool nextSegment(int& fd, uint32_t family, unsigned segment, uint64_t mountUs, u
   if (syncFile(fd) != 0) return false;
   const int old = fd;
   fd = -1;
-  if (close(old) != 0) return false;
-  if (segment > 0xfff) { errno = EFBIG; return false; }
+  errno=0;
+  if (close(old) != 0) {
+    const int saved=errno;
+    if (media::valid()) confirmFailure(saved);
+    errno=saved;
+    return false;
+  }
+  if (segment > 0xfff) { confirmFailure(EFBIG); errno=EFBIG; return false; }
   char path[25];
   snprintf(path, sizeof(path), "/sdcard/%08lX.%03X", (unsigned long)family, segment);
   if(!media::valid()){errno=EIO;return false;}
+  errno=0;
   fd = open(path, O_WRONLY | O_CREAT | O_EXCL, 0666);
-  return fd >= 0 && writeHeader(fd, mountUs, seed,family,segment);
+  if (fd<0) {
+    const int saved=errno;
+    if (media::valid()) confirmFailure(saved);
+    errno=saved;
+    return false;
+  }
+  return writeHeader(fd, mountUs, seed,family,segment);
 }
 
 // Single producer/consumer handoff. All file operations run on the SD worker.
@@ -316,6 +366,10 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
   unsigned target = untilBoundary;
   uint32_t lastWrite = millis(), lastSync = lastWrite, lastSpace = lastWrite;
   bool dirty = false;
+  // A sector may end inside a multi-record event. Track the dequeue
+  // boundary separately from the last successful write boundary.
+  unsigned fragmentsLeft = 0;
+  bool splitWrite = false;
   uint32_t remaining = limit - headerSlots;
   unsigned segment = 0;
   uint32_t chain = initialChainSeed(family, mountUs);
@@ -328,6 +382,7 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
     if (activeAttempt && !activeAttempt->data.load()) activeAttempt->data.store(bootStamp());
     if (!dataUs.load()) dataUs.store(bootStamp());
     awaitingSync += count;
+    splitWrite = fragmentsLeft != 0;
     recordsWritten += count;
     advanced.store(millis());hasProgress.store(true);
     // Preserve the next sector end after any partial or multi-sector write.
@@ -348,10 +403,13 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
     }
     if (got) {
       if (sample.session == current) {
-        // CAN FD frames and calibration snapshots each reserve a contiguous
-        // group. No independently readable segment starts with a continuation.
-        const bool group = sample.sample[1] == 'F' || sample.sample[1] == 'K';
-        const unsigned needed = sample.sample[1]=='J' ? 3u : group ? 1u + sample.sample[27] : 1u;
+        // CAN FD frames, calibration snapshots, oil calculations and
+        // provisional GPS fixes reserve contiguous groups. Keep a group
+        // together in one segment and one durable telemetry prefix.
+        const auto type=sample.sample[1];
+        const bool counted=type=='F' || type=='K';
+        const bool triple=type=='J' || (type=='T' && sample.sample[2]=='2');
+        const unsigned needed=triple ? 3u : counted ? 1u + sample.sample[27] : 1u;
         if (needed > remaining) {
           if (!flushBatch() || !nextSegment(fd, family, ++segment, mountUs, chain)) {
             ++abandoned;  // This dequeued sample has not entered a write batch.
@@ -370,6 +428,8 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
             target = sectors * sectorRecords;
           }
         }
+        if (!fragmentsLeft) fragmentsLeft=needed;
+        --fragmentsLeft;
         --remaining;
         chain = sealChained(sample.sample, chain);
         batch[count++] = sample.sample;
@@ -380,7 +440,12 @@ bool writeSession(int& fd, uint32_t current, uint32_t family, uint64_t mountUs, 
     if (count != 0 && (count == target || now - lastWrite >= 100)) {
       if (!flushBatch()) return false;
     }
-    if (dirty && now - lastSync >= 1000) {
+    if (dirty && now - lastSync >= 1000 && (!splitWrite || !fragmentsLeft)) {
+      // If a sector ended mid-event, drain at most six continuations
+      // before committing. The final fragment can still be in RAM.
+      // A failed tail write retires its batch in flushBatch. The prefix
+      // stays in awaitingSync for loss accounting by the worker.
+      if (splitWrite && !flushBatch()) return false;
       if (syncFile(fd) != 0 || !media::valid()) {
         abandoned += count;
         return false;
@@ -513,7 +578,8 @@ void worker(void*) {
     }
     if (activeAttempt) activeAttempt->access.store(bootStamp());
     const bool pinsReady = media::valid();
-    bool ok = false, failedWhileValid = false;
+    confirmedFailure=0;
+    bool ok = false, failedWhileValid = false, retired = false;
     if (pinsReady) {
       lastMountClockKHz.store(clockKHz);
       if (clockKHz == recoveryClockKHz) {recovering.store(true);++slowerMountAttempts;}
@@ -551,8 +617,8 @@ void worker(void*) {
       if (ok && media::valid()) {
         hasProgress.store(false);hasSync.store(false);recovering.store(false);
         publishMark(generation,0);
-        admissionStarted.store(true);
         session.store(generation);
+        admissionStarted.store(true);
         cardState.store(REV1_SD_READY);
         ok = writeSession(fd, generation, family, mountUs);
         if (!ok) {
@@ -569,23 +635,37 @@ void worker(void*) {
         // transaction gate is still latched off, including implicit flushes.
         if(!media::valid())isolateSocket();
         exchangeFile.closeDirectory();
-        // Retire the old mount before accepting another. An already-running
-        // producer can still enqueue its old tag, checked again at readout.
-        Pending leftover;
-        while (xQueueReceive(queue, &leftover, 0) == pdTRUE) ++abandoned;
+        retired=true;
       }
       if (!ok && !failure) failure = errno;
       if(!media::valid())isolateSocket();
-      if (fd >= 0 && close(fd) != 0) {
-        ok = false;
-        if (!failure) failure = errno;
-        if(media::valid()) failedWhileValid=true;
+      if (fd >= 0) {
+        errno=0;
+        if (close(fd) != 0) {
+          const int saved=errno;
+          ok=false;
+          if (!failure) failure=saved;
+          if (media::valid()) confirmFailure(saved);
+        }
       }
     } else {
       ok = false;
     }
     const bool interrupted=!media::valid();
     powerOff();
+    if (retired) {
+      // session is already zero and the socket is off. A sender that has
+      // not yet announced itself must recheck the generation, so it cannot
+      // append behind this final drain, even on a terminal card fault.
+      while (submitting.load()==generation) delay(1);
+      Pending leftover;
+      while (xQueueReceive(queue,&leftover,0)==pdTRUE) ++abandoned;
+    }
+    if (confirmedFailure) {
+      ok=false;
+      failure=confirmedFailure;
+      failedWhileValid=true;
+    }
     if(interrupted && !failedWhileValid){
       if(fd<0)++interruptedInsertions;
       cardState.store(probing);
@@ -603,8 +683,14 @@ void worker(void*) {
       lastMediaError.store(failure);
       // A timeout or temporarily busy device may recover after power cycling.
       // Unclassified EIO can indicate damaged media. Leave it for inspection.
-      if (!seatedRetryUsed && (failure == ETIMEDOUT || failure == EAGAIN) &&
-          digitalRead(board::sdDetectN) == LOW) {
+      if (!seatedRetryUsed && retryable(failure)) {
+        // A contact glitch after a confirmed timeout must neither suppress
+        // the one allowed retry nor replenish it. Only sustained removal
+        // starts a new budget and restores the initial clock.
+        if (newInsertion()) {
+          waitThrough(deadline(socketDischargeMs));
+          continue;
+        }
         seatedRetryUsed = true;
         recovering.store(true);
         ++seatedRetries;
@@ -655,47 +741,56 @@ void begin() {
   }
 }
 
-void capture(Record sample) {
-  const uint32_t number = sequence++;
-  const uint32_t current = activeSession();
-  if (!current) {
-    missed(1);
-    return;
-  }
-  rev1_put_u32(sample.data() + 4, number);
-  Pending pending{sample, current};
-  if (xQueueSend(queue, &pending, 0) != pdTRUE) ++overflow;
-}
-
 namespace {
-// One acquisition-loop producer. The SD worker only removes items. Bind all
-// fragments to the same mount even if removal occurs during queue submission.
-bool enqueueGroup(Record* records, unsigned count, uint32_t current) {
+// The generation marker and the second session read are sequentially
+// consistent with retirement. The losing side either counts its records
+// here or leaves exactly the enqueued prefix for the worker to account.
+bool enqueueGroup(Record* records, unsigned count, Admission ticket) {
   const uint32_t first = sequence;
   sequence += count;
-  if (!current) { missed(count); return false; }
-  if (uxQueueSpacesAvailable(queue) < count) { overflow += count; return false; }
-  for (unsigned i = 0; i < count; ++i) {
-    rev1_put_u32(records[i].data() + 4, first + i);
-    Pending pending{records[i], current};
-    if (xQueueSend(queue, &pending, 0) != pdTRUE) { overflow += count - i; return false; }
+  if (!ticket.id) {
+    offline+=count;
+    if (ticket.started) offlineAfterStart+=count;
+    return false;
   }
-  return true;
+  submitting.store(ticket.id);
+  if (session.load()!=ticket.id) {
+    abandoned+=count;
+    submitting.store(0);
+    return false;
+  }
+  unsigned sent=0;
+  if (count==1 || uxQueueSpacesAvailable(queue)>=count) {
+    for (;sent<count;++sent) {
+      rev1_put_u32(records[sent].data()+4,first+sent);
+      Pending pending{records[sent],ticket.id};
+      if (xQueueSend(queue,&pending,0)!=pdTRUE) break;
+    }
+  }
+  overflow+=count-sent;
+  submitting.store(0);
+  return sent==count;
 }
+}
+
+void capture(Record sample) {
+  enqueueGroup(&sample,1,admission());
 }
 
 uint32_t captureFix(Record (&group)[3]) {
-  const uint32_t current = activeSession();
-  return enqueueGroup(group, 3, current) ? current : 0;
+  const auto ticket=admission();
+  return enqueueGroup(group,3,ticket)?ticket.id:0;
 }
 
 void captureDisposition(Record decision, uint32_t mount) {
-  // Keep the snapshot token through enqueue even if the worker remounts.
-  if (mount) enqueueGroup(&decision, 1, activeSession()==mount ? mount : 0);
+  if (!mount) return;
+  auto ticket=admission();
+  if (ticket.id!=mount) ticket.id=0;
+  enqueueGroup(&decision,1,ticket);
 }
 
 void captureCan2Group(Record* records, unsigned count) {
-  if (count && count <= 7) enqueueGroup(records, count, activeSession());
+  if (count && count<=7) enqueueGroup(records,count,admission());
 }
 
 void captureCan1Diagnostics(uint64_t observedUs, uint64_t missed, uint64_t overrun,
@@ -704,7 +799,8 @@ void captureCan1Diagnostics(uint64_t observedUs, uint64_t missed, uint64_t overr
   // each new mount, then emit changes at the sketch's diagnostic cadence.
   static uint32_t reportedMount = 0;
   static std::array<uint64_t, 4> reported{};
-  const uint32_t current = activeSession();
+  const auto ticket=admission();
+  const uint32_t current=ticket.id;
   if (!current) return;
   if (current != reportedMount) {
     reported.fill(0);
@@ -715,16 +811,17 @@ void captureCan1Diagnostics(uint64_t observedUs, uint64_t missed, uint64_t overr
     if (totals[lane] == reported[lane]) continue;
     Record row = event('Y', static_cast<uint8_t>(lane), observedUs);
     rev1_put_u64(row.data() + 16, totals[lane]);
-    if (enqueueGroup(&row, 1, current)) reported[lane] = totals[lane];
+    if (enqueueGroup(&row, 1, ticket)) reported[lane] = totals[lane];
   }
 }
 
 void captureOil(Record sample, const oil::Calibration& calibration, uint32_t revision, const OilInputs* inputs, float alpha) {
   static uint32_t describedMount = 0, describedRevision = 0;
-  const uint32_t current = activeSession();
+  const auto ticket=admission();
+  const uint32_t current=ticket.id;
   if (current && (current != describedMount || revision != describedRevision)) {
     auto info = calibrationRecords(calibration, rev1_get_u64(sample.data() + 8));
-    if (enqueueGroup(info.data(), info.size(), current)) {
+    if (enqueueGroup(info.data(), info.size(), ticket)) {
       describedMount = current;
       describedRevision = revision;
     }
@@ -733,8 +830,8 @@ void captureOil(Record sample, const oil::Calibration& calibration, uint32_t rev
   // identifies the calibration, and the next reading retries a missing snapshot.
   if (inputs && inputs->calculated && inputs->revision==revision) {
     Record group[3];inputs->describe(group,alpha);group[2]=sample;
-    enqueueGroup(group,3,current);
-  } else enqueueGroup(&sample, 1, current);
+    enqueueGroup(group,3,ticket);
+  } else enqueueGroup(&sample, 1, ticket);
 }
 
 uint64_t capture(const twai_message_t& can) {

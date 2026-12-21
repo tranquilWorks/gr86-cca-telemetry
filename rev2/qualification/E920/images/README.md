@@ -2,7 +2,7 @@
 
 Both lots remain on hold. No device was contacted or flashed. Use these files for engineering comparison only. Programming requires the reviewed board binding, station and operator sequence, blank-device evidence and independent approval.
 
-The [source manifest](../firmware-source/firmware/rev1/SOURCE_MANIFEST.json) pins 57 logger inputs and the profile 7 H2 recipe. The [build check](build-check-HOLD.txt) verifies the entire 8 MiB Arduino merged output. The logger embeds source ID `71005786a8edc943` once at byte 199768, little endian. The 871,888-byte application leaves 2,470,448 bytes in its 0x330000-byte slot.
+The [source manifest](../firmware-source/firmware/rev1/SOURCE_MANIFEST.json) pins 58 logger inputs and the profile 7 H2 recipe. The [build check](build-check-HOLD.txt) verifies the entire 8 MiB Arduino merged output. The logger embeds source ID `c95b3acbc4a154d9` once at byte 200136, little endian. The 872,944-byte application leaves 2,469,392 bytes in its 0x330000-byte slot.
 
 Two logger compilations used separate source trees, fresh build directories and different parallelism. The [comparison](rebuild-parity-HOLD.csv) checks the application, bootloader, partition table, flash arguments, ELF and entire merged file. The [display recipe](../../E9/display/build.sh) produced the same Waveshare 28141 image as the held display package, including the application, loader, partitions, full 16 MiB reconstruction and embedded ELF identity. The display has one new compilation, so its second-build column is empty. Its partition map uses the low 8 MiB. The [station clock](worker.csv) is a separate compiled host control.
 
@@ -30,5 +30,7 @@ init="$ESP32_CORE/tools/partitions/boot_app0.bin"
 python3 -B images/verify.py --build "$work/a" --init "$init"
 python3 -B images/rebuild.py "$work/a" "$work/b" "$work/display" "$init"
 ~~~
+
+Also run the [driver disassembly check](../auxiliary/slot_driver.py) on each ELF, passing the installed ESP32 package tools directory as the second argument. The [build script](../firmware-source/firmware/rev1/build.sh) checks the archive, S3 register and HAL headers, and extracted driver object. The pinned Xtensa objcopy adds an alias for the original divider helper and permits a source-level override in a disposable object. No installed SDK files are edited or replaced. Only that temporary link input and the verified build receive the override. The recipe checks the actual ELF calls into the override and original helper. A direct IDE compile omitting these operations is unsupported. Requalify any change to the compiler, core or pins. See the [rate and phase controls](../recorder/README.md#sd-clock-controls).
 
 The [rebuild comparator](rebuild.py) rejects shared logger outputs and compares each target to the issued files. Regeneration uses `verify.py --refresh` with the same build and initialization file, followed by `rebuild.py --record` with both logger builds and the display. A new design or firmware change needs reviewed pins, fresh binding of both packages, the traveler, station and inspection identities, and renewed qualification. Keep the [logger package](logger-blank-HOLD.zip) and [display package](display-blank-HOLD.zip) separate. Preserve all prior evidence and never use blank provisioning on a commissioned board.

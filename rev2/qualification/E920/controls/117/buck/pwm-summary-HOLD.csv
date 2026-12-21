@@ -1,0 +1,267 @@
+width,study,count,misses,measure,statistic,value,row_in_subset,detail
+0.9,loop base,3394,0,PM_deg,min,46.6453055,71,
+0.9,loop base,3394,0,clockwise_dB,min,6.83608271,1656,
+0.9,loop base,3394,0,fc_over_fsw,max,0.0744547023,1440,
+0.9,loop old-C139,214,0,PM_deg,min,47.4950037,14,
+0.9,loop old-C139,214,0,clockwise_dB,min,6.39743109,140,
+0.9,loop old-C139,214,0,fc_over_fsw,max,0.0752454464,114,
+0.9,loop excess-ESR,214,21,PM_deg,min,53.0471789,14,
+0.9,loop excess-ESR,214,21,clockwise_dB,min,5.88333623,136,
+0.9,loop excess-ESR,214,21,fc_over_fsw,max,0.110216008,136,
+0.9,loop remote-under,214,0,PM_deg,min,46.6453055,14,
+0.9,loop remote-under,214,0,clockwise_dB,min,6.83608271,136,
+0.9,loop remote-under,214,0,fc_over_fsw,max,0.0744547023,114,
+0.9,trace design V,12,0,spare,min,0.0228287069,6,U403 DC
+0.9,trace design mOhm,112,0,spare,min,0.0774380045,91,X mutual
+0.9,trace design ohm,8,0,spare,min,0.0077986288,6,analog plus 0.96
+0.9,trace design uV,4,0,spare,min,3.97819432,0,feedback at 400uA
+0.9,trace adverse mOhm,4,3,spare,min,-2.83972224,0,Y remote plus 59.0
+0.9,trace adverse ohm,4,1,spare,min,-0.0122013712,3,analog plus 0.94
+0.9,pulse train,256,0,shunt_spare_mA,min,15.10429,0,B0
+0.9,pulse train,256,0,winding_spare_mA,min,100.04044,0,B0
+0.9,pulse train,256,0,minimum_guard_mV,min,0.6026368,210,B210
+0.9,pulse train,256,0,X_spare_mV,min,3.56285,0,B0
+0.9,pulse train,256,0,Y_spare_mV,min,28.896,0,B0
+0.9,pulse train,256,0,chargingFloor,min,4.70836571,0,B0
+0.9,pulse train,256,0,idleFloor,min,4.71403139,180,B180
+0.9,pulse train,256,0,postMax,max,4.90936820,194,B194
+0.9,pulse train,256,0,vclock,min,4.36167593,0,B0
+0.9,pulse latest,64,0,shunt_spare_mA,min,15.10429,0,B192
+0.9,pulse latest,64,0,winding_spare_mA,min,100.04044,0,B192
+0.9,pulse latest,64,0,minimum_guard_mV,min,0.6026368,18,B210
+0.9,pulse latest,64,0,X_spare_mV,min,3.56285,0,B192
+0.9,pulse latest,64,0,Y_spare_mV,min,28.896,0,B192
+0.9,pulse latest,64,0,chargingFloor,min,4.70836571,0,B192
+0.9,pulse latest,64,0,idleFloor,min,4.72207976,60,B252
+0.9,pulse latest,64,0,postMax,max,4.90936820,2,B194
+0.9,pulse latest,64,0,vclock,min,4.36167593,0,B192
+0.9,pulse prior,64,17,shunt_spare_mA,min,-35.62667,51,B243
+0.9,pulse prior,64,17,winding_spare_mA,min,100.04044,0,B192
+0.9,pulse prior,64,17,minimum_guard_mV,min,-0.17879608,18,B210
+0.9,pulse prior,64,17,X_spare_mV,min,3.56285,0,B192
+0.9,pulse prior,64,17,Y_spare_mV,min,28.896,0,B192
+0.9,pulse prior,64,17,chargingFloor,min,4.70848870,0,B192
+0.9,pulse prior,64,17,idleFloor,min,4.72219393,60,B252
+0.9,pulse prior,64,17,postMax,max,4.90936820,2,B194
+0.9,pulse prior,64,17,vclock,min,4.36178695,0,B192
+0.9,pulse alternate,12,0,shunt_spare_mA,min,15.10429,0,B194
+0.9,pulse alternate,12,0,winding_spare_mA,min,100.04044,0,B194
+0.9,pulse alternate,12,0,minimum_guard_mV,min,0.6026368,3,B210
+0.9,pulse alternate,12,0,X_spare_mV,min,3.56285,0,B194
+0.9,pulse alternate,12,0,Y_spare_mV,min,28.896,0,B194
+0.9,pulse alternate,12,0,chargingFloor,min,4.70836571,0,B194
+0.9,pulse alternate,12,0,idleFloor,min,4.72280550,3,B210
+0.9,pulse alternate,12,0,postMax,max,4.90936820,0,B194
+0.9,pulse alternate,12,0,vclock,min,4.36167593,0,B194
+0.9,startup 162.736,8,0,shunt_spare_mA,min,16.25189,5,B49
+0.9,startup 162.736,8,0,winding_spare_mA,min,100.09299,5,B49
+0.9,startup 162.736,8,0,minimum_guard_mV,min,1.63255126,5,B49
+0.9,startup 162.736,8,0,chargingFloor,min,4.71670102,0,B48
+0.9,startup 173.362,8,0,shunt_spare_mA,min,16.25189,5,B49
+0.9,startup 173.362,8,0,winding_spare_mA,min,100.09299,5,B49
+0.9,startup 173.362,8,0,minimum_guard_mV,min,1.63255126,5,B49
+0.9,startup 173.362,8,0,chargingFloor,min,4.70831376,0,B48
+0.9,startup 180.0,8,0,shunt_spare_mA,min,16.25189,5,B49
+0.9,startup 180.0,8,0,winding_spare_mA,min,95.25656,5,B49
+0.9,startup 180.0,8,0,minimum_guard_mV,min,1.63255126,5,B49
+0.9,startup 180.0,8,0,chargingFloor,min,4.70307624,0,B48
+0.9,startup 185.0,8,0,shunt_spare_mA,min,4.23266,5,B49
+0.9,startup 185.0,8,0,winding_spare_mA,min,80.34511,5,B49
+0.9,startup 185.0,8,0,minimum_guard_mV,min,1.63255126,5,B49
+0.9,startup 185.0,8,0,chargingFloor,min,4.69913214,0,B48
+0.9,startup 198.136,8,4,shunt_spare_mA,min,-35.22697,5,B49
+0.9,startup 198.136,8,4,winding_spare_mA,min,41.16935,5,B49
+0.9,startup 198.136,8,4,minimum_guard_mV,min,1.63255126,5,B49
+0.9,startup 198.136,8,4,chargingFloor,min,4.68877414,0,B48
+0.9,sync,56,0,shunt_spare_mA,min,15.10221,17,
+0.9,sync,56,0,winding_spare_mA,min,100.04019,20,
+0.9,sync,56,0,minimum_guard_mV,min,1.60968038,17,
+0.9,sync,56,0,X_spare_mV,min,3.56268,17,
+0.9,sync,56,0,Y_spare_mV,min,28.7783,34,
+0.9,sync,56,0,vclock,min,4.35471444,43,
+0.9,recovery,32,0,shunt_spare_mA,min,16.25189,10,B243
+0.9,recovery,32,0,winding_spare_mA,min,100.09299,10,B243
+0.9,recovery,32,0,minimum_guard_mV,min,1.30981062,17,B210
+0.9,recovery,32,0,X_spare_mV,min,3.64973,10,B243
+0.9,recovery,32,0,Y_spare_mV,min,28.79223,0,B243
+0.9,recovery,32,0,vclock,min,4.05505621,14,B243
+0.9,dwell True,106,0,shunt_spare_mA,min,9.1187,100,
+0.9,dwell True,106,0,winding_spare_mA,min,100.02815,91,
+0.9,dwell True,106,0,minimum_guard_mV,min,1.45532927,29,
+0.9,dwell True,106,0,X_spare_mV,min,3.41314,58,
+0.9,dwell True,106,0,Y_spare_mV,min,28.06392,58,
+0.9,dwell True,106,0,vclock,min,4.36610877,64,
+0.9,dwell False,36,9,shunt_spare_mA,min,-20.27469,13,
+0.9,dwell False,36,9,winding_spare_mA,min,66.68921,18,
+0.9,dwell False,36,9,minimum_guard_mV,min,1.70216219,27,
+0.9,dwell False,36,9,X_spare_mV,min,1.9503,13,
+0.9,dwell False,36,9,Y_spare_mV,min,19.79792,13,
+0.9,dwell False,36,9,vclock,min,4.36635586,13,
+0.9,warning 1.3,50,,spare_us,min,5.55618667,24,
+0.9,warning 1.3,50,,to6_raw_us,min,-36.8337299,0,
+0.9,warning 1.3,50,,to6_mean_us,min,0.126641211,8,
+0.9,warning 2.2,50,,spare_us,min,4.65618667,24,
+0.9,warning 2.2,50,,to6_raw_us,min,-37.7337299,0,
+0.9,warning 2.2,50,,to6_mean_us,min,-0.773358789,8,
+0.9,warning 2.45,50,,spare_us,min,4.40618667,24,
+0.9,warning 2.45,50,,to6_raw_us,min,-37.9837299,0,
+0.9,warning 2.45,50,,to6_mean_us,min,-1.02335879,8,
+0.9,warning 3,50,,spare_us,min,3.85618667,24,
+0.9,warning 3,50,,to6_raw_us,min,-38.5337299,0,
+0.9,warning 3,50,,to6_mean_us,min,-1.57335879,8,
+0.9,warning 10,50,,spare_us,min,-3.14381333,24,
+0.9,warning 10,50,,to6_raw_us,min,-45.5337299,0,
+0.9,warning 10,50,,to6_mean_us,min,-8.57335879,8,
+0.9,filter short,64,,spare_to_1_V_us,min,0.839335673,52,
+0.9,filter short,64,,VDD_pp_mV,max,0.132612037,60,
+0.9,filter short,64,,rec_low_spare,min,4.97308246,56,
+0.9,filter short,64,,rec_high_spare,min,22.3072463,36,
+0.9,filter fitted,128,,spare_to_1_V_us,min,0.574986459,120,
+0.9,filter fitted,128,,VDD_pp_mV,max,0.340378768,104,
+0.9,filter fitted,128,,rec_low_spare,min,4.97301119,112,
+0.9,filter fitted,128,,rec_high_spare,min,22.3071359,72,
+0.9,filter surface,64,,spare_to_1_V_us,min,0.455469897,36,
+0.9,filter surface,64,,VDD_pp_mV,max,0.442983232,60,
+0.9,filter surface,64,,rec_low_spare,min,4.97296843,56,
+0.9,filter surface,64,,rec_high_spare,min,22.307103,36,
+0.9,filter wide,64,,spare_to_1_V_us,min,-2.59106842,36,
+0.9,filter wide,64,,VDD_pp_mV,max,2.4214653,36,
+0.9,filter wide,64,,rec_low_spare,min,4.97218659,56,
+0.9,filter wide,64,,rec_high_spare,min,22.3061222,36,
+0.9,filter bypass,64,,spare_to_1_V_us,min,-53.9294933,36,
+0.9,filter bypass,64,,VDD_pp_mV,max,36.502515,52,
+0.9,filter bypass,64,,rec_low_spare,min,4.95544509,56,
+0.9,filter bypass,64,,rec_high_spare,min,22.2899427,36,
+0.8,loop base,3394,0,PM_deg,min,46.6910911,71,
+0.8,loop base,3394,0,clockwise_dB,min,6.81505575,1656,
+0.8,loop base,3394,0,fc_over_fsw,max,0.0748327496,1440,
+0.8,loop old-C139,214,0,PM_deg,min,47.5409804,14,
+0.8,loop old-C139,214,0,clockwise_dB,min,6.39384703,140,
+0.8,loop old-C139,214,0,fc_over_fsw,max,0.0756385809,114,
+0.8,loop excess-ESR,214,22,PM_deg,min,53.0921248,14,
+0.8,loop excess-ESR,214,22,clockwise_dB,min,5.86771242,136,
+0.8,loop excess-ESR,214,22,fc_over_fsw,max,0.110470813,136,
+0.8,loop remote-under,214,0,PM_deg,min,46.6910911,14,
+0.8,loop remote-under,214,0,clockwise_dB,min,6.81505575,136,
+0.8,loop remote-under,214,0,fc_over_fsw,max,0.0748327496,114,
+0.8,trace design V,12,0,spare,min,0.0222642874,0,U403 DC
+0.8,trace design mOhm,112,0,spare,min,0.06426161,57,P bypass 140
+0.8,trace design ohm,8,0,spare,min,0.0077986288,6,analog plus 0.96
+0.8,trace design uV,4,0,spare,min,2.9494128,0,feedback at 400uA
+0.8,trace adverse mOhm,4,3,spare,min,-2.94594804,2,Y remote plus 59.0
+0.8,trace adverse ohm,4,1,spare,min,-0.0122013712,3,analog plus 0.94
+0.8,pulse train,256,0,shunt_spare_mA,min,15.56182,0,B0
+0.8,pulse train,256,0,winding_spare_mA,min,100.03211,0,B0
+0.8,pulse train,256,0,minimum_guard_mV,min,0.51188874,210,B210
+0.8,pulse train,256,0,X_spare_mV,min,3.35182,0,B0
+0.8,pulse train,256,0,Y_spare_mV,min,27.95247,0,B0
+0.8,pulse train,256,0,chargingFloor,min,4.70739428,0,B0
+0.8,pulse train,256,0,idleFloor,min,4.71306259,180,B180
+0.8,pulse train,256,0,postMax,max,4.90934277,194,B194
+0.8,pulse train,256,0,vclock,min,4.36075820,0,B0
+0.8,pulse latest,64,0,shunt_spare_mA,min,15.56182,0,B192
+0.8,pulse latest,64,0,winding_spare_mA,min,100.03211,0,B192
+0.8,pulse latest,64,0,minimum_guard_mV,min,0.51188874,18,B210
+0.8,pulse latest,64,0,X_spare_mV,min,3.35182,0,B192
+0.8,pulse latest,64,0,Y_spare_mV,min,27.95247,0,B192
+0.8,pulse latest,64,0,chargingFloor,min,4.70739428,0,B192
+0.8,pulse latest,64,0,idleFloor,min,4.72112689,60,B252
+0.8,pulse latest,64,0,postMax,max,4.90934277,2,B194
+0.8,pulse latest,64,0,vclock,min,4.36075820,0,B192
+0.8,pulse prior,64,18,shunt_spare_mA,min,-34.68401,51,B243
+0.8,pulse prior,64,18,winding_spare_mA,min,100.03211,0,B192
+0.8,pulse prior,64,18,minimum_guard_mV,min,-0.27393269,18,B210
+0.8,pulse prior,64,18,X_spare_mV,min,3.35182,0,B192
+0.8,pulse prior,64,18,Y_spare_mV,min,27.95247,0,B192
+0.8,pulse prior,64,18,chargingFloor,min,4.70751783,0,B192
+0.8,pulse prior,64,18,idleFloor,min,4.72124160,60,B252
+0.8,pulse prior,64,18,postMax,max,4.90934277,2,B194
+0.8,pulse prior,64,18,vclock,min,4.36086973,0,B192
+0.8,pulse alternate,12,0,shunt_spare_mA,min,15.56182,0,B194
+0.8,pulse alternate,12,0,winding_spare_mA,min,100.03211,0,B194
+0.8,pulse alternate,12,0,minimum_guard_mV,min,0.51188874,3,B210
+0.8,pulse alternate,12,0,X_spare_mV,min,3.35182,0,B194
+0.8,pulse alternate,12,0,Y_spare_mV,min,27.95247,0,B194
+0.8,pulse alternate,12,0,chargingFloor,min,4.70739428,0,B194
+0.8,pulse alternate,12,0,idleFloor,min,4.72185406,3,B210
+0.8,pulse alternate,12,0,postMax,max,4.90934277,0,B194
+0.8,pulse alternate,12,0,vclock,min,4.36075820,0,B194
+0.8,startup 162.736,8,0,shunt_spare_mA,min,16.64285,5,B49
+0.8,startup 162.736,8,0,winding_spare_mA,min,100.07767,5,B49
+0.8,startup 162.736,8,0,minimum_guard_mV,min,1.52842465,5,B49
+0.8,startup 162.736,8,0,chargingFloor,min,4.71576601,0,B48
+0.8,startup 173.362,8,0,shunt_spare_mA,min,16.64285,5,B49
+0.8,startup 173.362,8,0,winding_spare_mA,min,100.07767,5,B49
+0.8,startup 173.362,8,0,minimum_guard_mV,min,1.52842465,5,B49
+0.8,startup 173.362,8,0,chargingFloor,min,4.70734076,0,B48
+0.8,startup 180.0,8,0,shunt_spare_mA,min,16.64285,5,B49
+0.8,startup 180.0,8,0,winding_spare_mA,min,95.55424,5,B49
+0.8,startup 180.0,8,0,minimum_guard_mV,min,1.52842465,5,B49
+0.8,startup 180.0,8,0,chargingFloor,min,4.70207953,0,B48
+0.8,startup 185.0,8,0,shunt_spare_mA,min,4.99396,5,B49
+0.8,startup 185.0,8,0,winding_spare_mA,min,80.651,5,B49
+0.8,startup 185.0,8,0,minimum_guard_mV,min,1.52842465,5,B49
+0.8,startup 185.0,8,0,chargingFloor,min,4.69811757,0,B48
+0.8,startup 198.136,8,4,shunt_spare_mA,min,-34.44707,5,B49
+0.8,startup 198.136,8,4,winding_spare_mA,min,41.49641,5,B49
+0.8,startup 198.136,8,4,minimum_guard_mV,min,1.52842465,5,B49
+0.8,startup 198.136,8,4,chargingFloor,min,4.68771257,0,B48
+0.8,sync,56,0,shunt_spare_mA,min,15.55974,17,
+0.8,sync,56,0,winding_spare_mA,min,100.03192,17,
+0.8,sync,56,0,minimum_guard_mV,min,1.50852578,17,
+0.8,sync,56,0,X_spare_mV,min,3.35157,17,
+0.8,sync,56,0,Y_spare_mV,min,27.83234,34,
+0.8,sync,56,0,vclock,min,4.35376274,43,
+0.8,recovery,32,0,shunt_spare_mA,min,16.64285,10,B243
+0.8,recovery,32,0,winding_spare_mA,min,100.07767,10,B243
+0.8,recovery,32,0,minimum_guard_mV,min,1.21999865,17,B210
+0.8,recovery,32,0,X_spare_mV,min,3.43493,10,B243
+0.8,recovery,32,0,Y_spare_mV,min,27.85098,0,B243
+0.8,recovery,32,0,vclock,min,4.05423253,14,B243
+0.8,dwell True,106,0,shunt_spare_mA,min,9.11876,100,
+0.8,dwell True,106,0,winding_spare_mA,min,100.01437,14,
+0.8,dwell True,106,0,minimum_guard_mV,min,1.34925333,29,
+0.8,dwell True,106,0,X_spare_mV,min,3.20328,58,
+0.8,dwell True,106,0,Y_spare_mV,min,27.11914,58,
+0.8,dwell True,106,0,vclock,min,4.36516444,64,
+0.8,dwell False,36,9,shunt_spare_mA,min,-19.74634,13,
+0.8,dwell False,36,9,winding_spare_mA,min,66.67595,18,
+0.8,dwell False,36,9,minimum_guard_mV,min,1.60447012,21,
+0.8,dwell False,36,9,X_spare_mV,min,1.73549,13,
+0.8,dwell False,36,9,Y_spare_mV,min,18.81093,13,
+0.8,dwell False,36,9,vclock,min,4.36539057,13,
+0.8,warning 1.3,50,,spare_us,min,5.36173635,12,
+0.8,warning 1.3,50,,to6_raw_us,min,-36.8337299,0,
+0.8,warning 1.3,50,,to6_mean_us,min,0.126641211,8,
+0.8,warning 2.2,50,,spare_us,min,4.46173635,12,
+0.8,warning 2.2,50,,to6_raw_us,min,-37.7337299,0,
+0.8,warning 2.2,50,,to6_mean_us,min,-0.773358789,8,
+0.8,warning 2.45,50,,spare_us,min,4.21173635,12,
+0.8,warning 2.45,50,,to6_raw_us,min,-37.9837299,0,
+0.8,warning 2.45,50,,to6_mean_us,min,-1.02335879,8,
+0.8,warning 3,50,,spare_us,min,3.66173635,12,
+0.8,warning 3,50,,to6_raw_us,min,-38.5337299,0,
+0.8,warning 3,50,,to6_mean_us,min,-1.57335879,8,
+0.8,warning 10,50,,spare_us,min,-3.33826365,12,
+0.8,warning 10,50,,to6_raw_us,min,-45.5337299,0,
+0.8,warning 10,50,,to6_mean_us,min,-8.57335879,8,
+0.8,filter short,64,,spare_to_1_V_us,min,0.839335673,52,
+0.8,filter short,64,,VDD_pp_mV,max,0.139687548,60,
+0.8,filter short,64,,rec_low_spare,min,4.97307802,56,
+0.8,filter short,64,,rec_high_spare,min,22.3072463,36,
+0.8,filter fitted,128,,spare_to_1_V_us,min,0.562288856,120,
+0.8,filter fitted,128,,VDD_pp_mV,max,0.352650562,120,
+0.8,filter fitted,128,,rec_low_spare,min,4.97300764,112,
+0.8,filter fitted,128,,rec_high_spare,min,22.3071359,72,
+0.8,filter surface,64,,spare_to_1_V_us,min,0.455469897,36,
+0.8,filter surface,64,,VDD_pp_mV,max,0.439684602,60,
+0.8,filter surface,64,,rec_low_spare,min,4.97296219,56,
+0.8,filter surface,64,,rec_high_spare,min,22.307103,36,
+0.8,filter wide,64,,spare_to_1_V_us,min,-2.59106842,36,
+0.8,filter wide,64,,VDD_pp_mV,max,2.4214653,36,
+0.8,filter wide,64,,rec_low_spare,min,4.97213694,56,
+0.8,filter wide,64,,rec_high_spare,min,22.3061222,36,
+0.8,filter bypass,64,,spare_to_1_V_us,min,-53.9294933,36,
+0.8,filter bypass,64,,VDD_pp_mV,max,37.2642383,44,
+0.8,filter bypass,64,,rec_low_spare,min,4.95449255,56,
+0.8,filter bypass,64,,rec_high_spare,min,22.2899427,36,

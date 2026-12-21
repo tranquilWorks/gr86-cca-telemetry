@@ -1,52 +1,35 @@
 net,E919,E920,delta,status
-+3V3,6,9,3,HOLD
-/GPS/GPS_STORE,2,2,0,HOLD
-/GPS/VBACKUP,1,1,0,HOLD
-3V3_FB_ADJ,2,2,0,HOLD
-3V3_ISO_CT,1,1,0,HOLD
-3V3_ISO_ENABLE,4,4,0,HOLD
-3V3_SOURCE,1,1,0,HOLD
-3V3_VIN,4,5,1,HOLD
++3V3,6,0,-6,no open reported
+/GPS/GPS_STORE,2,0,-2,no open reported
+/GPS/VBACKUP,1,0,-1,no open reported
+3V3_FB_ADJ,2,0,-2,no open reported
+3V3_ISO_CT,1,0,-1,no open reported
+3V3_ISO_ENABLE,4,0,-4,no open reported
+3V3_SOURCE,1,0,-1,no open reported
+3V3_VIN,4,0,-4,no open reported
 5V_BST,1,0,-1,no open reported
-5V_EN,4,3,-1,HOLD
+5V_EN,4,0,-4,no open reported
 5V_FB,3,0,-3,no open reported
 5V_FB_TRIM,1,0,-1,no open reported
-5V_SOURCE,3,2,-1,HOLD
+5V_SOURCE,3,0,-3,no open reported
 5V_SS,1,0,-1,no open reported
 5V_SUP_BIAS,4,0,-4,no open reported
-5V_SW,7,1,-6,HOLD
-5V_UV_RELEASE,6,3,-3,HOLD
+5V_SW,7,0,-7,no open reported
+5V_UV_RELEASE,6,0,-6,no open reported
 5V_UV_SENSE,5,0,-5,no open reported
-5V_VCC,2,1,-1,HOLD
-5V_VIN,11,9,-2,HOLD
-CAN1_STB,1,1,0,HOLD
-CAN_TX_MCU,1,1,0,HOLD
-CARD_MON,0,2,2,HOLD
-CORE_RAILS_GOOD,2,4,2,HOLD
-ESP_EN,3,3,0,HOLD
-GND,0,1,1,HOLD
-GPS_CHARGE_3V6,2,3,1,HOLD
-GPS_FIX_RAW,1,1,0,HOLD
-GPS_RX_MODULE,1,1,0,HOLD
-GPS_SEARCH_BUFFER,1,1,0,HOLD
-GPS_TX_RAW,1,1,0,HOLD
-INPUT_MON,0,2,2,HOLD
-SD_3V3,0,2,2,HOLD
-SD_BUS_ON,0,1,1,HOLD
-SD_CLEAR_N,0,1,1,HOLD
-SD_CLK,0,1,1,HOLD
-SD_CLK_LINK,0,1,1,HOLD
-SD_CLOCK_REQ,0,1,1,HOLD
-SD_CMD,0,1,1,HOLD
-SD_CMD_CARD,0,1,1,HOLD
-SD_DAT0,0,1,1,HOLD
-SD_DAT0_CARD,0,1,1,HOLD
-SD_MUX_VDD,0,1,1,HOLD
-SD_POWER_EN,0,2,2,HOLD
-SD_REF,0,3,3,HOLD
-SD_SLEW,1,1,0,HOLD
-SD_SWITCH_ON,0,2,2,HOLD
-STATUS_LED,1,1,0,HOLD
-UART0_RX,1,1,0,HOLD
-UART0_TX,1,1,0,HOLD
-USB_VBUS_VALID,1,1,0,HOLD
+5V_VCC,2,0,-2,no open reported
+5V_VIN,11,0,-11,no open reported
+CAN1_STB,1,0,-1,no open reported
+CAN_TX_MCU,1,0,-1,no open reported
+CORE_RAILS_GOOD,2,0,-2,no open reported
+ESP_EN,3,0,-3,no open reported
+GPS_CHARGE_3V6,2,0,-2,no open reported
+GPS_FIX_RAW,1,0,-1,no open reported
+GPS_RX_MODULE,1,0,-1,no open reported
+GPS_SEARCH_BUFFER,1,0,-1,no open reported
+GPS_TX_RAW,1,0,-1,no open reported
+SD_SLEW,1,0,-1,no open reported
+STATUS_LED,1,0,-1,no open reported
+UART0_RX,1,0,-1,no open reported
+UART0_TX,1,0,-1,no open reported
+USB_VBUS_VALID,1,0,-1,no open reported

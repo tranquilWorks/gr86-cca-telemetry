@@ -1,6 +1,7 @@
 """Challenge sampled collapse around the local slew maxima."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import os
 import sys
 from protection import ramp
 from inlet import write
@@ -20,7 +21,7 @@ def run(dest,folder):
            for v,rate in [(16,.20),(16,.204),(16,.22),(12.6,.204),(12.6,.20),(8,.204)]
            for cap,th in [('typ',.8),('typ',2.4),('junction',.8),('junction',2.4)]
            for delay,sink in [(9.9,.003),(9.9,.005),(14.,.005),(20.,.010)]]
-    with ProcessPoolExecutor(max_workers=2) as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("EN_JOBS","2"))) as pool:
         rows=list(pool.map(solve,[(folder,n,case)for n,case in enumerate(cases)]))
     write(dest/'intermediate-HOLD.csv',rows)
 

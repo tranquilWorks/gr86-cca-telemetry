@@ -55,7 +55,7 @@ struct sdmmc_command_t {unsigned opcode,arg;int flags,error;unsigned timeout_ms;
 enum {SCF_CMD_BC=32,SCF_RSP_R0=0};
 int sdmmc_host_set_card_clk(int,unsigned);
 int sdmmc_host_get_real_freq(int,int*);
-struct sdmmc_host_t {unsigned flags,max_freq_khz; int(*do_transaction)(int,sdmmc_command_t*);};
+struct sdmmc_host_t {unsigned flags,max_freq_khz; int(*do_transaction)(int,sdmmc_command_t*); int slot=1; int(*set_card_clk)(int,uint32_t);};
 struct sdmmc_slot_config_t {int width,clk,cmd,d0;};
 struct esp_vfs_fat_sdmmc_mount_config_t {bool format_if_mount_failed; int max_files;};
 #define SDMMC_HOST_DEFAULT() {}
@@ -64,6 +64,15 @@ enum {SDMMC_HOST_FLAG_1BIT=1,SDMMC_HOST_FLAG_DEINIT_ARG=2};
 int sdmmc_host_do_transaction(int,sdmmc_command_t*);
 int esp_vfs_fat_sdmmc_mount(const char*,sdmmc_host_t*,sdmmc_slot_config_t*,esp_vfs_fat_sdmmc_mount_config_t*,sdmmc_card_t**);
 int esp_vfs_fat_sdcard_unmount(const char*,sdmmc_card_t*);
+""",
+    "soc/clk_tree_defs.h": "enum soc_periph_sdmmc_clk_src_t {SDMMC_CLK_SRC_PLL160M=6};\n",
+    "soc/sdmmc_struct.h": """
+struct sdmmc_dev_t {
+ union {struct {uint32_t phase_dout:3,phase_din:3,phase_core:3,div_factor_h:4,div_factor_l:4,div_factor_n:4,pad:2,clk_sel:1;};uint32_t val;} clock;
+ union {struct {uint32_t card0:2,card1:2;};uint32_t val;} clksrc;
+ union {struct {uint32_t div0:8,div1:8;};uint32_t val;} clkdiv;
+};
+extern sdmmc_dev_t SDMMC;
 """,
     "sdmmc_cmd.h": "",
     "sd_protocol_defs.h": "#define MMC_GO_IDLE_STATE 0\n",
@@ -159,11 +168,31 @@ int gpio_set_intr_type(int pin,int sense){
 int gpio_isr_handler_add(int pin,void(*handler)(void*),void*){
  (pin==48?pgLoss:cdLoss)=handler;return ESP_OK;
 }
+sdmmc_dev_t SDMMC={};
+extern "C" void gr86_native_sdmmc_dividers(uint32_t khz,int* h,int* d,soc_periph_sdmmc_clk_src_t* src){
+ assert(khz==320 || khz==10000 || khz==20000 || khz==400);
+ *src=SDMMC_CLK_SRC_PLL160M;
+ *h=khz==20000?8:khz==400?10:2;
+ *d=khz==320?125:khz==10000?4:khz==400?20:0;
+}
 int sdmmc_host_set_card_clk(int slot,unsigned khz){
- assert(slot==1 && socketPower && khz==320);return ESP_OK;
+ assert(slot==1 && socketPower && (khz==400 || khz==320 || khz==10000 || khz==20000));
+ int h=0,d=0;soc_periph_sdmmc_clk_src_t source;
+ sdmmc_host_get_clk_dividers(khz,&h,&d,&source);
+ const bool slow=khz==320 || khz==400;
+ assert(source==SDMMC_CLK_SRC_PLL160M && h==(slow?10:khz==10000?16:8) && d==(slow?25:0));
+ SDMMC.clock.val=0;
+ SDMMC.clock.clk_sel=1; SDMMC.clock.phase_dout=1;
+ SDMMC.clock.div_factor_n=SDMMC.clock.div_factor_l=h-1;
+ SDMMC.clock.div_factor_h=h/2-1;
+ SDMMC.clksrc.card1=1;SDMMC.clkdiv.div1=d;
+ return ESP_OK; // post-divider fault site
 }
 int sdmmc_host_get_real_freq(int slot,int* khz){
- assert(slot==1 && socketPower);*khz=320;return ESP_OK;
+ assert(slot==1 && socketPower && SDMMC.clksrc.card1==1);
+ int h=SDMMC.clock.div_factor_l+1,d=SDMMC.clkdiv.div1;
+ *khz=160000/h/(d?2*d:1);
+ return ESP_OK; // readback fault site
 }
 int sdmmc_host_do_transaction(int,sdmmc_command_t*){return ESP_OK;}
 sdmmc_host_t bound{};
@@ -174,7 +203,10 @@ int esp_vfs_fat_sdmmc_mount(const char* path,sdmmc_host_t* h,sdmmc_slot_config_t
  assert(SD_MMC.setPins(s->clk,s->cmd,s->d0));
  bound=*h;
  if(!SD_MMC.begin(path,true,false,h->max_freq_khz))return 1;
+ if(sdmmc_host_set_card_clk(1,400)!=ESP_OK)return 1;
  if(bound.do_transaction(1,nullptr)!=ESP_OK)return 2;
+ if(bound.set_card_clk(1,h->max_freq_khz)!=ESP_OK)return 3;
+ if(bound.do_transaction(1,nullptr)!=ESP_OK)return 4;
  *card=&storage;return ESP_OK;
 }
 int esp_vfs_fat_sdcard_unmount(const char*,sdmmc_card_t*){

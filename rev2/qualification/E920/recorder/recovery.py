@@ -49,7 +49,7 @@ edit('checkAccess("write");++writeCount;', '''checkAccess("write");++writeCount;
    if(kind("full")){errno=ENOSPC;return -1;}
    if(kind("again") || kind("timeout")){errno=kind("again")?EAGAIN:ETIMEDOUT;return -1;}
  }
- if(mountAttempts==2 && session.load() && (scenario=="timeout" || scenario=="again")){
+ if(mountAttempts==2 && session.load() && (scenario=="timeout" || scenario=="again" || scenario=="timeout-bump")){
    errno=kind("again")?EAGAIN:ETIMEDOUT;
    return -1;
  }''')
@@ -62,23 +62,25 @@ cases += [(name,low,high) for name in ("bad","io","full") for low,high in ((0,0)
 cases += [("bad",800,940),("bad",955,976),("bad-bounce",1200,1220)]
 cases += [(name,1200,1220) for name in ("timeout-once","again-once","timeout","again",
                                         "io-reseat","full-reseat","bad-reseat")]
+cases += [(name,t,t+duration) for name,stages in
+          (("bad-bump",(800,915,955)),("timeout-bump",(1100,1280,1320))) for t in stages for duration in (19,31)]
 cases += [(name,1500,1540) for name in ("timeout","again")]
 
 
-def build(root):
+def build(root,source_fixture=adapter,tree=d.F):
     for name,source in d.storage.HEADERS.items():
         path=root/name
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(source)
     sketch=(d.F/"cca_telemetry/cca_telemetry.ino").read_text()
     (root/"heartbeat.inc").write_text(sketch[sketch.index("static void storageHeartbeat() {"):sketch.index("void loop() {")])
-    identity=json.loads((d.F/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"][:16]
-    cmd=["g++","-std=c++17","-Wall","-Wextra","-Werror","-fsanitize=undefined",
+    identity=json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"][:16]
+    cmd=["g++","-std=c++17","-pthread","-Wall","-Wextra","-Werror","-fsanitize=undefined",
          "-fno-sanitize-recover=all","-DGR86_E9",f"-DGR86_SOURCE_ID=0x{identity}ULL"]
-    cmd += ["-I"+str(path) for path in (root,d.storage.SRC,proto,display)]
+    cmd += ["-I"+str(path) for path in (root,tree/"cca_telemetry/src",proto,display)]
     cmd += ["-Wl,--wrap="+name for name in ("open","close","write","fsync","fopen")]
     cmd += [str(proto/(name+".cpp")) for name in ("frame","endpoint","live")]
-    subprocess.run(cmd+["-x","c++","-","-o",root/"worker"],input=adapter,check=True,text=True)
+    subprocess.run(cmd+["-x","c++","-","-o",root/"worker"],input=source_fixture,check=True,text=True)
 
 
 def verify_payloads(rows,count):
@@ -99,7 +101,7 @@ def verify_payloads(rows,count):
 
 
 def execute(root,name,low,high):
-    folder=root/(name+str(low))
+    folder=root/(name+str(low)+"-"+str(high))
     folder.mkdir()
     prior=folder/"AABBCCDD.GR1"
     prior.write_bytes(b"previous session")
@@ -128,24 +130,30 @@ def execute(root,name,low,high):
         assert mounts[-1][0]>=2050+30+110 and mounts[-1][1]=="mount20"
     if name.startswith(("timeout","again")):
         assert mounts[1][0]-mounts[0][0]>=500+30+110
+    if name.endswith("-bump"):
+        assert [r[1] for r in mounts]==["mount20","mount10"]
+        assert int(summary[1])==0 and int(summary[2])==1
+        assert int(summary[5])==int(name=="timeout-bump")
+        assert int(summary[6])==1+int(name=="timeout-bump")
     if name in ("bad","io","full"):
         assert int(summary[1])==int(bool(low)) and int(summary[2])==0
         assert [r[1] for r in mounts]==(["mount20","mount10"] if name=="bad" else ["mount20"])
     return [name,low,high," ".join(f"{t}/{clock[-2:]}" for t,clock in mounts),*summary[1:]]
 
 
-with tempfile.TemporaryDirectory() as tmp:
-    root=Path(tmp)
-    build(root)
-    evidence=io.StringIO()
-    rows=csv.writer(evidence,lineterminator="\n")
-    rows.writerow("case pg_or_cd_start_ms return_ms mounts_ms_MHz pg_edges contact_edges mount_count slow_mounts seated_retries errors boot_sync_us session session_first_sync_us offline_after_start losses state".split())
-    for case in cases:
-        result=execute(root,*case)
-        rows.writerow(result)
-        print(*result)
-    path=here/"recovery-HOLD.csv"
-    if sys.argv[1:]:
-        path.write_text(evidence.getvalue())
-    assert path.read_bytes()==evidence.getvalue().encode()
-    print("PASS",len(cases),"candidate recovery cases. Host only, both lots HOLD.")
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        build(root)
+        evidence=io.StringIO()
+        rows=csv.writer(evidence,lineterminator="\n")
+        rows.writerow("case pg_or_cd_start_ms return_ms mounts_ms_MHz pg_edges contact_edges mount_count slow_mounts seated_retries errors boot_sync_us session session_first_sync_us offline_after_start losses state".split())
+        for case in cases:
+            result=execute(root,*case)
+            rows.writerow(result)
+            print(*result)
+        path=here/"recovery-HOLD.csv"
+        if sys.argv[1:]:
+            path.write_text(evidence.getvalue())
+        assert path.read_bytes()==evidence.getvalue().encode()
+        print("PASS",len(cases),"candidate recovery cases. Host only, both lots HOLD.")

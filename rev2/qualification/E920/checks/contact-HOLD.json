@@ -1,0 +1,29 @@
+{
+  "at_or_below_control": {
+    "margin_100um": 0,
+    "margin_125um": 10,
+    "margin_175um": 26
+  },
+  "basis": {
+    "challenge": 92,
+    "reflow": 168,
+    "sheet": 362
+  },
+  "corners": 19904,
+  "electrolytic_separate": [
+    "C131",
+    "C136",
+    "C1404",
+    "C1405",
+    "C162",
+    "C507"
+  ],
+  "manufacturing": "HOLD",
+  "maximum_yaw_deg": 2,
+  "minimum_patch_mm": [
+    0.075,
+    0.1
+  ],
+  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a"
+}

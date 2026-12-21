@@ -2,6 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from itertools import product
+import os
 import sys
 from tolerance import solve
 from inlet import write
@@ -28,7 +29,7 @@ def run(dest,folder):
         case[7]=.025
         case[9]=vth
         jobs.append((folder,len(jobs),60,case,(1,-1,-1,-1,side)))
-    with ProcessPoolExecutor(max_workers=3)as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("EN_JOBS","3")))as pool:
         rows=list(pool.map(solve,jobs))
     write(dest/'dense-HOLD.csv',rows)
 

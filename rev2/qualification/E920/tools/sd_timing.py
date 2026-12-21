@@ -6,7 +6,7 @@ units. Its synthetic captures live only in the staged test fixture.
 from decimal import Decimal
 
 
-def verify(rows, history, observations, tick, check):
+def verify(rows, history, observations, tick, check, worker, synced, closed):
     """Require a real ramp and 74 full clock periods for EVERY accessed card."""
     tick=Decimal(tick)
     pair=2*tick
@@ -15,6 +15,7 @@ def verify(rows, history, observations, tick, check):
           "SD J801 access coverage")
     n=0
     prior=None
+    coverage=None
     for index,a in enumerate(history,1):
         last=prior
         if a["enable"] is not None:
@@ -29,20 +30,33 @@ def verify(rows, history, observations, tick, check):
               "SD J801 fields or order")
         off,on=row["off_us"],a["enable"]
         err=row["error_mv"]
-        check(err>0 and 0<=row["off_max_mv"]<=300-err and on-off>=1000+pair and
+        check(err>0 and 0<=row["off_max_mv"]<=300-err and worker+pair<=off and on-off>=1000+pair and
               (last is None or last+pair<=off<=last+140000-pair),
               "SD J801 discharge")
+        # The previous powered window cannot still promise 2.7 V when
+        # this independently sampled off interval already promises 0.30 V.
+        check(coverage is None or coverage+pair<=off,"SD J801 overlapping discharge")
+        coverage=row["through_us"]
+        if a.get("abort") is not None:
+            check(coverage+2*pair<=a["abort"]+140000,"SD J801 impossible shutdown")
         lo,half,hi,stable=(row[k] for k in ("t10_us","v05_us","t90_us","stable_us"))
         check(on+pair<=lo and lo+pair<=half and half+pair<=hi and hi+pair<=stable,
               "SD J801 ramp order")
         check(100+pair<=stable-half<=35000-pair,"SD J801 ramp duration")
         check(2700+err<=row["min_mv"]<=row["max_mv"]<=3600-err and
-              row["through_us"]>=(a["sync"] or a["abort"])+pair,"SD J801 VDD coverage")
+              closed-pair>=row["through_us"]>=(max(a["sync"],synced) if a["sync"] else a["abort"])+pair,"SD J801 VDD coverage")
         edges=row["rising_ns"]
         de=row["edge_error_ns"]
         check(type(edges) is list and len(edges)==75 and all(type(t) is int for t in edges)
               and de>0 and all(2500+2*de<=y-x<=10000-2*de for x,y in zip(edges,edges[1:])),
               "SD J801 clock periods")
+        # Preserve the broad startup range. Separately match the fitted
+        # 320 kHz selector, including ±0.5% and the error on both edges.
+        # Integer cross-products avoid rounding a failing rate into range.
+        def supported(span,periods):
+            return (318400*(span+2*de)<=1_000_000_000*periods<=321600*(span-2*de))
+        check(supported(edges[-1]-edges[0],74),"SD J801 selector average")
+        check(all(supported(y-x,1) for x,y in zip(edges,edges[1:])),"SD J801 selector period")
         # Relative edge uncertainty guards each clock period. The common
         # edge time budget must also include the entire relative error.
         first=Decimal(edges[0])/1000

@@ -1,4 +1,5 @@
 """R126 production tolerance at nominal R140. Retain the old 2.20k failures in E919."""
+import os
 import sys
 from pathlib import Path
 from itertools import product
@@ -20,7 +21,7 @@ def run(dest,folder):
         jobs.append((folder,len(jobs),60,case,(1,-1,-1,-1,0,r)))
     for n,r in product((101,102,103,104,105,131,152,172),(1950,2050)):
         jobs.append((folder,len(jobs),n,cases[n],(-1,1,1,1,0,r)))
-    with ProcessPoolExecutor(max_workers=3)as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("EN_JOBS","3")))as pool:
         rows=list(pool.map(solve,jobs))
     write(dest/'pull-HOLD.csv',rows)
 

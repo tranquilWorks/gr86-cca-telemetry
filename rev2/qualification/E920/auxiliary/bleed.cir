@@ -1,0 +1,1029 @@
+E920 R414, delayed disable and R413 current sign
+.options method=gear reltol=1e-7 abstol=1e-13 vntol=1e-10
+Vctl ctl 0 PWL(0 1 9.99999m 1 10m 0)
+Bcharge0 0 o0 I=v(ctl)*(3.83-v(o0))/.1
+Rbleed0 o0 0 967000.0
+Ioff0 o0 0 -0.25u
+Resr0 o0 c0 .20
+C409x0 c0 0 1.5u IC=3.83
+R413x0 o0 s0 171.0
+Rstore0 s0 x0 .8
+Cstore0 x0 0 0.2961 IC=2.05
+Iself0 x0 0 150u
+R412x0 s0 p0 340.89
+C406x0 p0 0 156n IC=2.05
+Ipin0 p0 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas0 m0 0 V=1e6*v(o0,s0)/171.0
+.meas tran hi0 MAX v(m0) FROM=25m TO=60m
+.meas tran lo0 MIN v(m0) FROM=25m TO=60m
+.meas tran edge0 FIND v(m0) AT=25m
+Bcharge1 0 o1 I=v(ctl)*(3.83-v(o1))/.1
+Rbleed1 o1 0 967000.0
+Ioff1 o1 0 -0.25u
+Resr1 o1 c1 .20
+C409x1 c1 0 1.5u IC=3.83
+R413x1 o1 s1 171.0
+Rstore1 s1 x1 .8
+Cstore1 x1 0 0.2961 IC=2.05
+Iself1 x1 0 150u
+R412x1 s1 p1 340.89
+C406x1 p1 0 156n IC=2.05
+Ipin1 p1 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas1 m1 0 V=1e6*v(o1,s1)/171.0
+.meas tran hi1 MAX v(m1) FROM=25m TO=60m
+.meas tran lo1 MIN v(m1) FROM=25m TO=60m
+.meas tran edge1 FIND v(m1) AT=25m
+Bcharge2 0 o2 I=v(ctl)*(3.83-v(o2))/.1
+Rbleed2 o2 0 967000.0
+Ioff2 o2 0 4.0u
+Resr2 o2 c2 .20
+C409x2 c2 0 1.5u IC=3.83
+R413x2 o2 s2 171.0
+Rstore2 s2 x2 .8
+Cstore2 x2 0 0.2961 IC=2.05
+Iself2 x2 0 150u
+R412x2 s2 p2 340.89
+C406x2 p2 0 156n IC=2.05
+Ipin2 p2 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas2 m2 0 V=1e6*v(o2,s2)/171.0
+.meas tran hi2 MAX v(m2) FROM=25m TO=60m
+.meas tran lo2 MIN v(m2) FROM=25m TO=60m
+.meas tran edge2 FIND v(m2) AT=25m
+Bcharge3 0 o3 I=v(ctl)*(3.83-v(o3))/.1
+Rbleed3 o3 0 967000.0
+Ioff3 o3 0 4.0u
+Resr3 o3 c3 .20
+C409x3 c3 0 1.5u IC=3.83
+R413x3 o3 s3 171.0
+Rstore3 s3 x3 .8
+Cstore3 x3 0 0.2961 IC=2.05
+Iself3 x3 0 150u
+R412x3 s3 p3 340.89
+C406x3 p3 0 156n IC=2.05
+Ipin3 p3 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas3 m3 0 V=1e6*v(o3,s3)/171.0
+.meas tran hi3 MAX v(m3) FROM=25m TO=60m
+.meas tran lo3 MIN v(m3) FROM=25m TO=60m
+.meas tran edge3 FIND v(m3) AT=25m
+Bcharge4 0 o4 I=v(ctl)*(3.83-v(o4))/.1
+Rbleed4 o4 0 1033000.0
+Ioff4 o4 0 -0.25u
+Resr4 o4 c4 .20
+C409x4 c4 0 1.5u IC=3.83
+R413x4 o4 s4 171.0
+Rstore4 s4 x4 .8
+Cstore4 x4 0 0.2961 IC=2.05
+Iself4 x4 0 150u
+R412x4 s4 p4 340.89
+C406x4 p4 0 156n IC=2.05
+Ipin4 p4 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas4 m4 0 V=1e6*v(o4,s4)/171.0
+.meas tran hi4 MAX v(m4) FROM=25m TO=60m
+.meas tran lo4 MIN v(m4) FROM=25m TO=60m
+.meas tran edge4 FIND v(m4) AT=25m
+Bcharge5 0 o5 I=v(ctl)*(3.83-v(o5))/.1
+Rbleed5 o5 0 1033000.0
+Ioff5 o5 0 -0.25u
+Resr5 o5 c5 .20
+C409x5 c5 0 1.5u IC=3.83
+R413x5 o5 s5 171.0
+Rstore5 s5 x5 .8
+Cstore5 x5 0 0.2961 IC=2.05
+Iself5 x5 0 150u
+R412x5 s5 p5 340.89
+C406x5 p5 0 156n IC=2.05
+Ipin5 p5 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas5 m5 0 V=1e6*v(o5,s5)/171.0
+.meas tran hi5 MAX v(m5) FROM=25m TO=60m
+.meas tran lo5 MIN v(m5) FROM=25m TO=60m
+.meas tran edge5 FIND v(m5) AT=25m
+Bcharge6 0 o6 I=v(ctl)*(3.83-v(o6))/.1
+Rbleed6 o6 0 1033000.0
+Ioff6 o6 0 4.0u
+Resr6 o6 c6 .20
+C409x6 c6 0 1.5u IC=3.83
+R413x6 o6 s6 171.0
+Rstore6 s6 x6 .8
+Cstore6 x6 0 0.2961 IC=2.05
+Iself6 x6 0 150u
+R412x6 s6 p6 340.89
+C406x6 p6 0 156n IC=2.05
+Ipin6 p6 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas6 m6 0 V=1e6*v(o6,s6)/171.0
+.meas tran hi6 MAX v(m6) FROM=25m TO=60m
+.meas tran lo6 MIN v(m6) FROM=25m TO=60m
+.meas tran edge6 FIND v(m6) AT=25m
+Bcharge7 0 o7 I=v(ctl)*(3.83-v(o7))/.1
+Rbleed7 o7 0 1033000.0
+Ioff7 o7 0 4.0u
+Resr7 o7 c7 .20
+C409x7 c7 0 1.5u IC=3.83
+R413x7 o7 s7 171.0
+Rstore7 s7 x7 .8
+Cstore7 x7 0 0.2961 IC=2.05
+Iself7 x7 0 150u
+R412x7 s7 p7 340.89
+C406x7 p7 0 156n IC=2.05
+Ipin7 p7 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas7 m7 0 V=1e6*v(o7,s7)/171.0
+.meas tran hi7 MAX v(m7) FROM=25m TO=60m
+.meas tran lo7 MIN v(m7) FROM=25m TO=60m
+.meas tran edge7 FIND v(m7) AT=25m
+Bcharge8 0 o8 I=v(ctl)*(3.83-v(o8))/.1
+Rbleed8 o8 0 967000.0
+Ioff8 o8 0 -0.25u
+Resr8 o8 c8 .20
+C409x8 c8 0 1.5u IC=3.83
+R413x8 o8 s8 189.0
+Rstore8 s8 x8 .8
+Cstore8 x8 0 0.2961 IC=2.05
+Iself8 x8 0 150u
+R412x8 s8 p8 340.89
+C406x8 p8 0 156n IC=2.05
+Ipin8 p8 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas8 m8 0 V=1e6*v(o8,s8)/189.0
+.meas tran hi8 MAX v(m8) FROM=25m TO=60m
+.meas tran lo8 MIN v(m8) FROM=25m TO=60m
+.meas tran edge8 FIND v(m8) AT=25m
+Bcharge9 0 o9 I=v(ctl)*(3.83-v(o9))/.1
+Rbleed9 o9 0 967000.0
+Ioff9 o9 0 -0.25u
+Resr9 o9 c9 .20
+C409x9 c9 0 1.5u IC=3.83
+R413x9 o9 s9 189.0
+Rstore9 s9 x9 .8
+Cstore9 x9 0 0.2961 IC=2.05
+Iself9 x9 0 150u
+R412x9 s9 p9 340.89
+C406x9 p9 0 156n IC=2.05
+Ipin9 p9 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas9 m9 0 V=1e6*v(o9,s9)/189.0
+.meas tran hi9 MAX v(m9) FROM=25m TO=60m
+.meas tran lo9 MIN v(m9) FROM=25m TO=60m
+.meas tran edge9 FIND v(m9) AT=25m
+Bcharge10 0 o10 I=v(ctl)*(3.83-v(o10))/.1
+Rbleed10 o10 0 967000.0
+Ioff10 o10 0 4.0u
+Resr10 o10 c10 .20
+C409x10 c10 0 1.5u IC=3.83
+R413x10 o10 s10 189.0
+Rstore10 s10 x10 .8
+Cstore10 x10 0 0.2961 IC=2.05
+Iself10 x10 0 150u
+R412x10 s10 p10 340.89
+C406x10 p10 0 156n IC=2.05
+Ipin10 p10 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas10 m10 0 V=1e6*v(o10,s10)/189.0
+.meas tran hi10 MAX v(m10) FROM=25m TO=60m
+.meas tran lo10 MIN v(m10) FROM=25m TO=60m
+.meas tran edge10 FIND v(m10) AT=25m
+Bcharge11 0 o11 I=v(ctl)*(3.83-v(o11))/.1
+Rbleed11 o11 0 967000.0
+Ioff11 o11 0 4.0u
+Resr11 o11 c11 .20
+C409x11 c11 0 1.5u IC=3.83
+R413x11 o11 s11 189.0
+Rstore11 s11 x11 .8
+Cstore11 x11 0 0.2961 IC=2.05
+Iself11 x11 0 150u
+R412x11 s11 p11 340.89
+C406x11 p11 0 156n IC=2.05
+Ipin11 p11 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas11 m11 0 V=1e6*v(o11,s11)/189.0
+.meas tran hi11 MAX v(m11) FROM=25m TO=60m
+.meas tran lo11 MIN v(m11) FROM=25m TO=60m
+.meas tran edge11 FIND v(m11) AT=25m
+Bcharge12 0 o12 I=v(ctl)*(3.83-v(o12))/.1
+Rbleed12 o12 0 1033000.0
+Ioff12 o12 0 -0.25u
+Resr12 o12 c12 .20
+C409x12 c12 0 1.5u IC=3.83
+R413x12 o12 s12 189.0
+Rstore12 s12 x12 .8
+Cstore12 x12 0 0.2961 IC=2.05
+Iself12 x12 0 150u
+R412x12 s12 p12 340.89
+C406x12 p12 0 156n IC=2.05
+Ipin12 p12 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas12 m12 0 V=1e6*v(o12,s12)/189.0
+.meas tran hi12 MAX v(m12) FROM=25m TO=60m
+.meas tran lo12 MIN v(m12) FROM=25m TO=60m
+.meas tran edge12 FIND v(m12) AT=25m
+Bcharge13 0 o13 I=v(ctl)*(3.83-v(o13))/.1
+Rbleed13 o13 0 1033000.0
+Ioff13 o13 0 -0.25u
+Resr13 o13 c13 .20
+C409x13 c13 0 1.5u IC=3.83
+R413x13 o13 s13 189.0
+Rstore13 s13 x13 .8
+Cstore13 x13 0 0.2961 IC=2.05
+Iself13 x13 0 150u
+R412x13 s13 p13 340.89
+C406x13 p13 0 156n IC=2.05
+Ipin13 p13 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas13 m13 0 V=1e6*v(o13,s13)/189.0
+.meas tran hi13 MAX v(m13) FROM=25m TO=60m
+.meas tran lo13 MIN v(m13) FROM=25m TO=60m
+.meas tran edge13 FIND v(m13) AT=25m
+Bcharge14 0 o14 I=v(ctl)*(3.83-v(o14))/.1
+Rbleed14 o14 0 1033000.0
+Ioff14 o14 0 4.0u
+Resr14 o14 c14 .20
+C409x14 c14 0 1.5u IC=3.83
+R413x14 o14 s14 189.0
+Rstore14 s14 x14 .8
+Cstore14 x14 0 0.2961 IC=2.05
+Iself14 x14 0 150u
+R412x14 s14 p14 340.89
+C406x14 p14 0 156n IC=2.05
+Ipin14 p14 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas14 m14 0 V=1e6*v(o14,s14)/189.0
+.meas tran hi14 MAX v(m14) FROM=25m TO=60m
+.meas tran lo14 MIN v(m14) FROM=25m TO=60m
+.meas tran edge14 FIND v(m14) AT=25m
+Bcharge15 0 o15 I=v(ctl)*(3.83-v(o15))/.1
+Rbleed15 o15 0 1033000.0
+Ioff15 o15 0 4.0u
+Resr15 o15 c15 .20
+C409x15 c15 0 1.5u IC=3.83
+R413x15 o15 s15 189.0
+Rstore15 s15 x15 .8
+Cstore15 x15 0 0.2961 IC=2.05
+Iself15 x15 0 150u
+R412x15 s15 p15 340.89
+C406x15 p15 0 156n IC=2.05
+Ipin15 p15 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas15 m15 0 V=1e6*v(o15,s15)/189.0
+.meas tran hi15 MAX v(m15) FROM=25m TO=60m
+.meas tran lo15 MIN v(m15) FROM=25m TO=60m
+.meas tran edge15 FIND v(m15) AT=25m
+Bcharge16 0 o16 I=v(ctl)*(3.83-v(o16))/.1
+Rbleed16 o16 0 967000.0
+Ioff16 o16 0 -0.25u
+Resr16 o16 c16 .20
+C409x16 c16 0 1.5u IC=3.83
+R413x16 o16 s16 171.0
+Rstore16 s16 x16 .8
+Cstore16 x16 0 0.2961 IC=3.78
+Iself16 x16 0 150u
+R412x16 s16 p16 340.89
+C406x16 p16 0 156n IC=3.78
+Ipin16 p16 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas16 m16 0 V=1e6*v(o16,s16)/171.0
+.meas tran hi16 MAX v(m16) FROM=25m TO=60m
+.meas tran lo16 MIN v(m16) FROM=25m TO=60m
+.meas tran edge16 FIND v(m16) AT=25m
+Bcharge17 0 o17 I=v(ctl)*(3.83-v(o17))/.1
+Rbleed17 o17 0 967000.0
+Ioff17 o17 0 -0.25u
+Resr17 o17 c17 .20
+C409x17 c17 0 1.5u IC=3.83
+R413x17 o17 s17 171.0
+Rstore17 s17 x17 .8
+Cstore17 x17 0 0.2961 IC=3.78
+Iself17 x17 0 150u
+R412x17 s17 p17 340.89
+C406x17 p17 0 156n IC=3.78
+Ipin17 p17 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas17 m17 0 V=1e6*v(o17,s17)/171.0
+.meas tran hi17 MAX v(m17) FROM=25m TO=60m
+.meas tran lo17 MIN v(m17) FROM=25m TO=60m
+.meas tran edge17 FIND v(m17) AT=25m
+Bcharge18 0 o18 I=v(ctl)*(3.83-v(o18))/.1
+Rbleed18 o18 0 967000.0
+Ioff18 o18 0 4.0u
+Resr18 o18 c18 .20
+C409x18 c18 0 1.5u IC=3.83
+R413x18 o18 s18 171.0
+Rstore18 s18 x18 .8
+Cstore18 x18 0 0.2961 IC=3.78
+Iself18 x18 0 150u
+R412x18 s18 p18 340.89
+C406x18 p18 0 156n IC=3.78
+Ipin18 p18 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas18 m18 0 V=1e6*v(o18,s18)/171.0
+.meas tran hi18 MAX v(m18) FROM=25m TO=60m
+.meas tran lo18 MIN v(m18) FROM=25m TO=60m
+.meas tran edge18 FIND v(m18) AT=25m
+Bcharge19 0 o19 I=v(ctl)*(3.83-v(o19))/.1
+Rbleed19 o19 0 967000.0
+Ioff19 o19 0 4.0u
+Resr19 o19 c19 .20
+C409x19 c19 0 1.5u IC=3.83
+R413x19 o19 s19 171.0
+Rstore19 s19 x19 .8
+Cstore19 x19 0 0.2961 IC=3.78
+Iself19 x19 0 150u
+R412x19 s19 p19 340.89
+C406x19 p19 0 156n IC=3.78
+Ipin19 p19 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas19 m19 0 V=1e6*v(o19,s19)/171.0
+.meas tran hi19 MAX v(m19) FROM=25m TO=60m
+.meas tran lo19 MIN v(m19) FROM=25m TO=60m
+.meas tran edge19 FIND v(m19) AT=25m
+Bcharge20 0 o20 I=v(ctl)*(3.83-v(o20))/.1
+Rbleed20 o20 0 1033000.0
+Ioff20 o20 0 -0.25u
+Resr20 o20 c20 .20
+C409x20 c20 0 1.5u IC=3.83
+R413x20 o20 s20 171.0
+Rstore20 s20 x20 .8
+Cstore20 x20 0 0.2961 IC=3.78
+Iself20 x20 0 150u
+R412x20 s20 p20 340.89
+C406x20 p20 0 156n IC=3.78
+Ipin20 p20 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas20 m20 0 V=1e6*v(o20,s20)/171.0
+.meas tran hi20 MAX v(m20) FROM=25m TO=60m
+.meas tran lo20 MIN v(m20) FROM=25m TO=60m
+.meas tran edge20 FIND v(m20) AT=25m
+Bcharge21 0 o21 I=v(ctl)*(3.83-v(o21))/.1
+Rbleed21 o21 0 1033000.0
+Ioff21 o21 0 -0.25u
+Resr21 o21 c21 .20
+C409x21 c21 0 1.5u IC=3.83
+R413x21 o21 s21 171.0
+Rstore21 s21 x21 .8
+Cstore21 x21 0 0.2961 IC=3.78
+Iself21 x21 0 150u
+R412x21 s21 p21 340.89
+C406x21 p21 0 156n IC=3.78
+Ipin21 p21 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas21 m21 0 V=1e6*v(o21,s21)/171.0
+.meas tran hi21 MAX v(m21) FROM=25m TO=60m
+.meas tran lo21 MIN v(m21) FROM=25m TO=60m
+.meas tran edge21 FIND v(m21) AT=25m
+Bcharge22 0 o22 I=v(ctl)*(3.83-v(o22))/.1
+Rbleed22 o22 0 1033000.0
+Ioff22 o22 0 4.0u
+Resr22 o22 c22 .20
+C409x22 c22 0 1.5u IC=3.83
+R413x22 o22 s22 171.0
+Rstore22 s22 x22 .8
+Cstore22 x22 0 0.2961 IC=3.78
+Iself22 x22 0 150u
+R412x22 s22 p22 340.89
+C406x22 p22 0 156n IC=3.78
+Ipin22 p22 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas22 m22 0 V=1e6*v(o22,s22)/171.0
+.meas tran hi22 MAX v(m22) FROM=25m TO=60m
+.meas tran lo22 MIN v(m22) FROM=25m TO=60m
+.meas tran edge22 FIND v(m22) AT=25m
+Bcharge23 0 o23 I=v(ctl)*(3.83-v(o23))/.1
+Rbleed23 o23 0 1033000.0
+Ioff23 o23 0 4.0u
+Resr23 o23 c23 .20
+C409x23 c23 0 1.5u IC=3.83
+R413x23 o23 s23 171.0
+Rstore23 s23 x23 .8
+Cstore23 x23 0 0.2961 IC=3.78
+Iself23 x23 0 150u
+R412x23 s23 p23 340.89
+C406x23 p23 0 156n IC=3.78
+Ipin23 p23 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas23 m23 0 V=1e6*v(o23,s23)/171.0
+.meas tran hi23 MAX v(m23) FROM=25m TO=60m
+.meas tran lo23 MIN v(m23) FROM=25m TO=60m
+.meas tran edge23 FIND v(m23) AT=25m
+Bcharge24 0 o24 I=v(ctl)*(3.83-v(o24))/.1
+Rbleed24 o24 0 967000.0
+Ioff24 o24 0 -0.25u
+Resr24 o24 c24 .20
+C409x24 c24 0 1.5u IC=3.83
+R413x24 o24 s24 189.0
+Rstore24 s24 x24 .8
+Cstore24 x24 0 0.2961 IC=3.78
+Iself24 x24 0 150u
+R412x24 s24 p24 340.89
+C406x24 p24 0 156n IC=3.78
+Ipin24 p24 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas24 m24 0 V=1e6*v(o24,s24)/189.0
+.meas tran hi24 MAX v(m24) FROM=25m TO=60m
+.meas tran lo24 MIN v(m24) FROM=25m TO=60m
+.meas tran edge24 FIND v(m24) AT=25m
+Bcharge25 0 o25 I=v(ctl)*(3.83-v(o25))/.1
+Rbleed25 o25 0 967000.0
+Ioff25 o25 0 -0.25u
+Resr25 o25 c25 .20
+C409x25 c25 0 1.5u IC=3.83
+R413x25 o25 s25 189.0
+Rstore25 s25 x25 .8
+Cstore25 x25 0 0.2961 IC=3.78
+Iself25 x25 0 150u
+R412x25 s25 p25 340.89
+C406x25 p25 0 156n IC=3.78
+Ipin25 p25 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas25 m25 0 V=1e6*v(o25,s25)/189.0
+.meas tran hi25 MAX v(m25) FROM=25m TO=60m
+.meas tran lo25 MIN v(m25) FROM=25m TO=60m
+.meas tran edge25 FIND v(m25) AT=25m
+Bcharge26 0 o26 I=v(ctl)*(3.83-v(o26))/.1
+Rbleed26 o26 0 967000.0
+Ioff26 o26 0 4.0u
+Resr26 o26 c26 .20
+C409x26 c26 0 1.5u IC=3.83
+R413x26 o26 s26 189.0
+Rstore26 s26 x26 .8
+Cstore26 x26 0 0.2961 IC=3.78
+Iself26 x26 0 150u
+R412x26 s26 p26 340.89
+C406x26 p26 0 156n IC=3.78
+Ipin26 p26 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas26 m26 0 V=1e6*v(o26,s26)/189.0
+.meas tran hi26 MAX v(m26) FROM=25m TO=60m
+.meas tran lo26 MIN v(m26) FROM=25m TO=60m
+.meas tran edge26 FIND v(m26) AT=25m
+Bcharge27 0 o27 I=v(ctl)*(3.83-v(o27))/.1
+Rbleed27 o27 0 967000.0
+Ioff27 o27 0 4.0u
+Resr27 o27 c27 .20
+C409x27 c27 0 1.5u IC=3.83
+R413x27 o27 s27 189.0
+Rstore27 s27 x27 .8
+Cstore27 x27 0 0.2961 IC=3.78
+Iself27 x27 0 150u
+R412x27 s27 p27 340.89
+C406x27 p27 0 156n IC=3.78
+Ipin27 p27 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas27 m27 0 V=1e6*v(o27,s27)/189.0
+.meas tran hi27 MAX v(m27) FROM=25m TO=60m
+.meas tran lo27 MIN v(m27) FROM=25m TO=60m
+.meas tran edge27 FIND v(m27) AT=25m
+Bcharge28 0 o28 I=v(ctl)*(3.83-v(o28))/.1
+Rbleed28 o28 0 1033000.0
+Ioff28 o28 0 -0.25u
+Resr28 o28 c28 .20
+C409x28 c28 0 1.5u IC=3.83
+R413x28 o28 s28 189.0
+Rstore28 s28 x28 .8
+Cstore28 x28 0 0.2961 IC=3.78
+Iself28 x28 0 150u
+R412x28 s28 p28 340.89
+C406x28 p28 0 156n IC=3.78
+Ipin28 p28 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas28 m28 0 V=1e6*v(o28,s28)/189.0
+.meas tran hi28 MAX v(m28) FROM=25m TO=60m
+.meas tran lo28 MIN v(m28) FROM=25m TO=60m
+.meas tran edge28 FIND v(m28) AT=25m
+Bcharge29 0 o29 I=v(ctl)*(3.83-v(o29))/.1
+Rbleed29 o29 0 1033000.0
+Ioff29 o29 0 -0.25u
+Resr29 o29 c29 .20
+C409x29 c29 0 1.5u IC=3.83
+R413x29 o29 s29 189.0
+Rstore29 s29 x29 .8
+Cstore29 x29 0 0.2961 IC=3.78
+Iself29 x29 0 150u
+R412x29 s29 p29 340.89
+C406x29 p29 0 156n IC=3.78
+Ipin29 p29 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas29 m29 0 V=1e6*v(o29,s29)/189.0
+.meas tran hi29 MAX v(m29) FROM=25m TO=60m
+.meas tran lo29 MIN v(m29) FROM=25m TO=60m
+.meas tran edge29 FIND v(m29) AT=25m
+Bcharge30 0 o30 I=v(ctl)*(3.83-v(o30))/.1
+Rbleed30 o30 0 1033000.0
+Ioff30 o30 0 4.0u
+Resr30 o30 c30 .20
+C409x30 c30 0 1.5u IC=3.83
+R413x30 o30 s30 189.0
+Rstore30 s30 x30 .8
+Cstore30 x30 0 0.2961 IC=3.78
+Iself30 x30 0 150u
+R412x30 s30 p30 340.89
+C406x30 p30 0 156n IC=3.78
+Ipin30 p30 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas30 m30 0 V=1e6*v(o30,s30)/189.0
+.meas tran hi30 MAX v(m30) FROM=25m TO=60m
+.meas tran lo30 MIN v(m30) FROM=25m TO=60m
+.meas tran edge30 FIND v(m30) AT=25m
+Bcharge31 0 o31 I=v(ctl)*(3.83-v(o31))/.1
+Rbleed31 o31 0 1033000.0
+Ioff31 o31 0 4.0u
+Resr31 o31 c31 .20
+C409x31 c31 0 1.5u IC=3.83
+R413x31 o31 s31 189.0
+Rstore31 s31 x31 .8
+Cstore31 x31 0 0.2961 IC=3.78
+Iself31 x31 0 150u
+R412x31 s31 p31 340.89
+C406x31 p31 0 156n IC=3.78
+Ipin31 p31 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas31 m31 0 V=1e6*v(o31,s31)/189.0
+.meas tran hi31 MAX v(m31) FROM=25m TO=60m
+.meas tran lo31 MIN v(m31) FROM=25m TO=60m
+.meas tran edge31 FIND v(m31) AT=25m
+Bcharge32 0 o32 I=v(ctl)*(3.83-v(o32))/.1
+Rbleed32 o32 0 967000.0
+Ioff32 o32 0 -0.25u
+Resr32 o32 c32 .20
+C409x32 c32 0 7.332u IC=3.83
+R413x32 o32 s32 171.0
+Rstore32 s32 x32 .8
+Cstore32 x32 0 0.2961 IC=2.05
+Iself32 x32 0 150u
+R412x32 s32 p32 340.89
+C406x32 p32 0 156n IC=2.05
+Ipin32 p32 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas32 m32 0 V=1e6*v(o32,s32)/171.0
+.meas tran hi32 MAX v(m32) FROM=25m TO=60m
+.meas tran lo32 MIN v(m32) FROM=25m TO=60m
+.meas tran edge32 FIND v(m32) AT=25m
+Bcharge33 0 o33 I=v(ctl)*(3.83-v(o33))/.1
+Rbleed33 o33 0 967000.0
+Ioff33 o33 0 -0.25u
+Resr33 o33 c33 .20
+C409x33 c33 0 7.332u IC=3.83
+R413x33 o33 s33 171.0
+Rstore33 s33 x33 .8
+Cstore33 x33 0 0.2961 IC=2.05
+Iself33 x33 0 150u
+R412x33 s33 p33 340.89
+C406x33 p33 0 156n IC=2.05
+Ipin33 p33 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas33 m33 0 V=1e6*v(o33,s33)/171.0
+.meas tran hi33 MAX v(m33) FROM=25m TO=60m
+.meas tran lo33 MIN v(m33) FROM=25m TO=60m
+.meas tran edge33 FIND v(m33) AT=25m
+Bcharge34 0 o34 I=v(ctl)*(3.83-v(o34))/.1
+Rbleed34 o34 0 967000.0
+Ioff34 o34 0 4.0u
+Resr34 o34 c34 .20
+C409x34 c34 0 7.332u IC=3.83
+R413x34 o34 s34 171.0
+Rstore34 s34 x34 .8
+Cstore34 x34 0 0.2961 IC=2.05
+Iself34 x34 0 150u
+R412x34 s34 p34 340.89
+C406x34 p34 0 156n IC=2.05
+Ipin34 p34 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas34 m34 0 V=1e6*v(o34,s34)/171.0
+.meas tran hi34 MAX v(m34) FROM=25m TO=60m
+.meas tran lo34 MIN v(m34) FROM=25m TO=60m
+.meas tran edge34 FIND v(m34) AT=25m
+Bcharge35 0 o35 I=v(ctl)*(3.83-v(o35))/.1
+Rbleed35 o35 0 967000.0
+Ioff35 o35 0 4.0u
+Resr35 o35 c35 .20
+C409x35 c35 0 7.332u IC=3.83
+R413x35 o35 s35 171.0
+Rstore35 s35 x35 .8
+Cstore35 x35 0 0.2961 IC=2.05
+Iself35 x35 0 150u
+R412x35 s35 p35 340.89
+C406x35 p35 0 156n IC=2.05
+Ipin35 p35 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas35 m35 0 V=1e6*v(o35,s35)/171.0
+.meas tran hi35 MAX v(m35) FROM=25m TO=60m
+.meas tran lo35 MIN v(m35) FROM=25m TO=60m
+.meas tran edge35 FIND v(m35) AT=25m
+Bcharge36 0 o36 I=v(ctl)*(3.83-v(o36))/.1
+Rbleed36 o36 0 1033000.0
+Ioff36 o36 0 -0.25u
+Resr36 o36 c36 .20
+C409x36 c36 0 7.332u IC=3.83
+R413x36 o36 s36 171.0
+Rstore36 s36 x36 .8
+Cstore36 x36 0 0.2961 IC=2.05
+Iself36 x36 0 150u
+R412x36 s36 p36 340.89
+C406x36 p36 0 156n IC=2.05
+Ipin36 p36 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas36 m36 0 V=1e6*v(o36,s36)/171.0
+.meas tran hi36 MAX v(m36) FROM=25m TO=60m
+.meas tran lo36 MIN v(m36) FROM=25m TO=60m
+.meas tran edge36 FIND v(m36) AT=25m
+Bcharge37 0 o37 I=v(ctl)*(3.83-v(o37))/.1
+Rbleed37 o37 0 1033000.0
+Ioff37 o37 0 -0.25u
+Resr37 o37 c37 .20
+C409x37 c37 0 7.332u IC=3.83
+R413x37 o37 s37 171.0
+Rstore37 s37 x37 .8
+Cstore37 x37 0 0.2961 IC=2.05
+Iself37 x37 0 150u
+R412x37 s37 p37 340.89
+C406x37 p37 0 156n IC=2.05
+Ipin37 p37 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas37 m37 0 V=1e6*v(o37,s37)/171.0
+.meas tran hi37 MAX v(m37) FROM=25m TO=60m
+.meas tran lo37 MIN v(m37) FROM=25m TO=60m
+.meas tran edge37 FIND v(m37) AT=25m
+Bcharge38 0 o38 I=v(ctl)*(3.83-v(o38))/.1
+Rbleed38 o38 0 1033000.0
+Ioff38 o38 0 4.0u
+Resr38 o38 c38 .20
+C409x38 c38 0 7.332u IC=3.83
+R413x38 o38 s38 171.0
+Rstore38 s38 x38 .8
+Cstore38 x38 0 0.2961 IC=2.05
+Iself38 x38 0 150u
+R412x38 s38 p38 340.89
+C406x38 p38 0 156n IC=2.05
+Ipin38 p38 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas38 m38 0 V=1e6*v(o38,s38)/171.0
+.meas tran hi38 MAX v(m38) FROM=25m TO=60m
+.meas tran lo38 MIN v(m38) FROM=25m TO=60m
+.meas tran edge38 FIND v(m38) AT=25m
+Bcharge39 0 o39 I=v(ctl)*(3.83-v(o39))/.1
+Rbleed39 o39 0 1033000.0
+Ioff39 o39 0 4.0u
+Resr39 o39 c39 .20
+C409x39 c39 0 7.332u IC=3.83
+R413x39 o39 s39 171.0
+Rstore39 s39 x39 .8
+Cstore39 x39 0 0.2961 IC=2.05
+Iself39 x39 0 150u
+R412x39 s39 p39 340.89
+C406x39 p39 0 156n IC=2.05
+Ipin39 p39 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas39 m39 0 V=1e6*v(o39,s39)/171.0
+.meas tran hi39 MAX v(m39) FROM=25m TO=60m
+.meas tran lo39 MIN v(m39) FROM=25m TO=60m
+.meas tran edge39 FIND v(m39) AT=25m
+Bcharge40 0 o40 I=v(ctl)*(3.83-v(o40))/.1
+Rbleed40 o40 0 967000.0
+Ioff40 o40 0 -0.25u
+Resr40 o40 c40 .20
+C409x40 c40 0 7.332u IC=3.83
+R413x40 o40 s40 189.0
+Rstore40 s40 x40 .8
+Cstore40 x40 0 0.2961 IC=2.05
+Iself40 x40 0 150u
+R412x40 s40 p40 340.89
+C406x40 p40 0 156n IC=2.05
+Ipin40 p40 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas40 m40 0 V=1e6*v(o40,s40)/189.0
+.meas tran hi40 MAX v(m40) FROM=25m TO=60m
+.meas tran lo40 MIN v(m40) FROM=25m TO=60m
+.meas tran edge40 FIND v(m40) AT=25m
+Bcharge41 0 o41 I=v(ctl)*(3.83-v(o41))/.1
+Rbleed41 o41 0 967000.0
+Ioff41 o41 0 -0.25u
+Resr41 o41 c41 .20
+C409x41 c41 0 7.332u IC=3.83
+R413x41 o41 s41 189.0
+Rstore41 s41 x41 .8
+Cstore41 x41 0 0.2961 IC=2.05
+Iself41 x41 0 150u
+R412x41 s41 p41 340.89
+C406x41 p41 0 156n IC=2.05
+Ipin41 p41 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas41 m41 0 V=1e6*v(o41,s41)/189.0
+.meas tran hi41 MAX v(m41) FROM=25m TO=60m
+.meas tran lo41 MIN v(m41) FROM=25m TO=60m
+.meas tran edge41 FIND v(m41) AT=25m
+Bcharge42 0 o42 I=v(ctl)*(3.83-v(o42))/.1
+Rbleed42 o42 0 967000.0
+Ioff42 o42 0 4.0u
+Resr42 o42 c42 .20
+C409x42 c42 0 7.332u IC=3.83
+R413x42 o42 s42 189.0
+Rstore42 s42 x42 .8
+Cstore42 x42 0 0.2961 IC=2.05
+Iself42 x42 0 150u
+R412x42 s42 p42 340.89
+C406x42 p42 0 156n IC=2.05
+Ipin42 p42 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas42 m42 0 V=1e6*v(o42,s42)/189.0
+.meas tran hi42 MAX v(m42) FROM=25m TO=60m
+.meas tran lo42 MIN v(m42) FROM=25m TO=60m
+.meas tran edge42 FIND v(m42) AT=25m
+Bcharge43 0 o43 I=v(ctl)*(3.83-v(o43))/.1
+Rbleed43 o43 0 967000.0
+Ioff43 o43 0 4.0u
+Resr43 o43 c43 .20
+C409x43 c43 0 7.332u IC=3.83
+R413x43 o43 s43 189.0
+Rstore43 s43 x43 .8
+Cstore43 x43 0 0.2961 IC=2.05
+Iself43 x43 0 150u
+R412x43 s43 p43 340.89
+C406x43 p43 0 156n IC=2.05
+Ipin43 p43 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas43 m43 0 V=1e6*v(o43,s43)/189.0
+.meas tran hi43 MAX v(m43) FROM=25m TO=60m
+.meas tran lo43 MIN v(m43) FROM=25m TO=60m
+.meas tran edge43 FIND v(m43) AT=25m
+Bcharge44 0 o44 I=v(ctl)*(3.83-v(o44))/.1
+Rbleed44 o44 0 1033000.0
+Ioff44 o44 0 -0.25u
+Resr44 o44 c44 .20
+C409x44 c44 0 7.332u IC=3.83
+R413x44 o44 s44 189.0
+Rstore44 s44 x44 .8
+Cstore44 x44 0 0.2961 IC=2.05
+Iself44 x44 0 150u
+R412x44 s44 p44 340.89
+C406x44 p44 0 156n IC=2.05
+Ipin44 p44 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas44 m44 0 V=1e6*v(o44,s44)/189.0
+.meas tran hi44 MAX v(m44) FROM=25m TO=60m
+.meas tran lo44 MIN v(m44) FROM=25m TO=60m
+.meas tran edge44 FIND v(m44) AT=25m
+Bcharge45 0 o45 I=v(ctl)*(3.83-v(o45))/.1
+Rbleed45 o45 0 1033000.0
+Ioff45 o45 0 -0.25u
+Resr45 o45 c45 .20
+C409x45 c45 0 7.332u IC=3.83
+R413x45 o45 s45 189.0
+Rstore45 s45 x45 .8
+Cstore45 x45 0 0.2961 IC=2.05
+Iself45 x45 0 150u
+R412x45 s45 p45 340.89
+C406x45 p45 0 156n IC=2.05
+Ipin45 p45 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas45 m45 0 V=1e6*v(o45,s45)/189.0
+.meas tran hi45 MAX v(m45) FROM=25m TO=60m
+.meas tran lo45 MIN v(m45) FROM=25m TO=60m
+.meas tran edge45 FIND v(m45) AT=25m
+Bcharge46 0 o46 I=v(ctl)*(3.83-v(o46))/.1
+Rbleed46 o46 0 1033000.0
+Ioff46 o46 0 4.0u
+Resr46 o46 c46 .20
+C409x46 c46 0 7.332u IC=3.83
+R413x46 o46 s46 189.0
+Rstore46 s46 x46 .8
+Cstore46 x46 0 0.2961 IC=2.05
+Iself46 x46 0 150u
+R412x46 s46 p46 340.89
+C406x46 p46 0 156n IC=2.05
+Ipin46 p46 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas46 m46 0 V=1e6*v(o46,s46)/189.0
+.meas tran hi46 MAX v(m46) FROM=25m TO=60m
+.meas tran lo46 MIN v(m46) FROM=25m TO=60m
+.meas tran edge46 FIND v(m46) AT=25m
+Bcharge47 0 o47 I=v(ctl)*(3.83-v(o47))/.1
+Rbleed47 o47 0 1033000.0
+Ioff47 o47 0 4.0u
+Resr47 o47 c47 .20
+C409x47 c47 0 7.332u IC=3.83
+R413x47 o47 s47 189.0
+Rstore47 s47 x47 .8
+Cstore47 x47 0 0.2961 IC=2.05
+Iself47 x47 0 150u
+R412x47 s47 p47 340.89
+C406x47 p47 0 156n IC=2.05
+Ipin47 p47 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas47 m47 0 V=1e6*v(o47,s47)/189.0
+.meas tran hi47 MAX v(m47) FROM=25m TO=60m
+.meas tran lo47 MIN v(m47) FROM=25m TO=60m
+.meas tran edge47 FIND v(m47) AT=25m
+Bcharge48 0 o48 I=v(ctl)*(3.83-v(o48))/.1
+Rbleed48 o48 0 967000.0
+Ioff48 o48 0 -0.25u
+Resr48 o48 c48 .20
+C409x48 c48 0 7.332u IC=3.83
+R413x48 o48 s48 171.0
+Rstore48 s48 x48 .8
+Cstore48 x48 0 0.2961 IC=3.78
+Iself48 x48 0 150u
+R412x48 s48 p48 340.89
+C406x48 p48 0 156n IC=3.78
+Ipin48 p48 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas48 m48 0 V=1e6*v(o48,s48)/171.0
+.meas tran hi48 MAX v(m48) FROM=25m TO=60m
+.meas tran lo48 MIN v(m48) FROM=25m TO=60m
+.meas tran edge48 FIND v(m48) AT=25m
+Bcharge49 0 o49 I=v(ctl)*(3.83-v(o49))/.1
+Rbleed49 o49 0 967000.0
+Ioff49 o49 0 -0.25u
+Resr49 o49 c49 .20
+C409x49 c49 0 7.332u IC=3.83
+R413x49 o49 s49 171.0
+Rstore49 s49 x49 .8
+Cstore49 x49 0 0.2961 IC=3.78
+Iself49 x49 0 150u
+R412x49 s49 p49 340.89
+C406x49 p49 0 156n IC=3.78
+Ipin49 p49 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas49 m49 0 V=1e6*v(o49,s49)/171.0
+.meas tran hi49 MAX v(m49) FROM=25m TO=60m
+.meas tran lo49 MIN v(m49) FROM=25m TO=60m
+.meas tran edge49 FIND v(m49) AT=25m
+Bcharge50 0 o50 I=v(ctl)*(3.83-v(o50))/.1
+Rbleed50 o50 0 967000.0
+Ioff50 o50 0 4.0u
+Resr50 o50 c50 .20
+C409x50 c50 0 7.332u IC=3.83
+R413x50 o50 s50 171.0
+Rstore50 s50 x50 .8
+Cstore50 x50 0 0.2961 IC=3.78
+Iself50 x50 0 150u
+R412x50 s50 p50 340.89
+C406x50 p50 0 156n IC=3.78
+Ipin50 p50 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas50 m50 0 V=1e6*v(o50,s50)/171.0
+.meas tran hi50 MAX v(m50) FROM=25m TO=60m
+.meas tran lo50 MIN v(m50) FROM=25m TO=60m
+.meas tran edge50 FIND v(m50) AT=25m
+Bcharge51 0 o51 I=v(ctl)*(3.83-v(o51))/.1
+Rbleed51 o51 0 967000.0
+Ioff51 o51 0 4.0u
+Resr51 o51 c51 .20
+C409x51 c51 0 7.332u IC=3.83
+R413x51 o51 s51 171.0
+Rstore51 s51 x51 .8
+Cstore51 x51 0 0.2961 IC=3.78
+Iself51 x51 0 150u
+R412x51 s51 p51 340.89
+C406x51 p51 0 156n IC=3.78
+Ipin51 p51 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas51 m51 0 V=1e6*v(o51,s51)/171.0
+.meas tran hi51 MAX v(m51) FROM=25m TO=60m
+.meas tran lo51 MIN v(m51) FROM=25m TO=60m
+.meas tran edge51 FIND v(m51) AT=25m
+Bcharge52 0 o52 I=v(ctl)*(3.83-v(o52))/.1
+Rbleed52 o52 0 1033000.0
+Ioff52 o52 0 -0.25u
+Resr52 o52 c52 .20
+C409x52 c52 0 7.332u IC=3.83
+R413x52 o52 s52 171.0
+Rstore52 s52 x52 .8
+Cstore52 x52 0 0.2961 IC=3.78
+Iself52 x52 0 150u
+R412x52 s52 p52 340.89
+C406x52 p52 0 156n IC=3.78
+Ipin52 p52 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas52 m52 0 V=1e6*v(o52,s52)/171.0
+.meas tran hi52 MAX v(m52) FROM=25m TO=60m
+.meas tran lo52 MIN v(m52) FROM=25m TO=60m
+.meas tran edge52 FIND v(m52) AT=25m
+Bcharge53 0 o53 I=v(ctl)*(3.83-v(o53))/.1
+Rbleed53 o53 0 1033000.0
+Ioff53 o53 0 -0.25u
+Resr53 o53 c53 .20
+C409x53 c53 0 7.332u IC=3.83
+R413x53 o53 s53 171.0
+Rstore53 s53 x53 .8
+Cstore53 x53 0 0.2961 IC=3.78
+Iself53 x53 0 150u
+R412x53 s53 p53 340.89
+C406x53 p53 0 156n IC=3.78
+Ipin53 p53 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas53 m53 0 V=1e6*v(o53,s53)/171.0
+.meas tran hi53 MAX v(m53) FROM=25m TO=60m
+.meas tran lo53 MIN v(m53) FROM=25m TO=60m
+.meas tran edge53 FIND v(m53) AT=25m
+Bcharge54 0 o54 I=v(ctl)*(3.83-v(o54))/.1
+Rbleed54 o54 0 1033000.0
+Ioff54 o54 0 4.0u
+Resr54 o54 c54 .20
+C409x54 c54 0 7.332u IC=3.83
+R413x54 o54 s54 171.0
+Rstore54 s54 x54 .8
+Cstore54 x54 0 0.2961 IC=3.78
+Iself54 x54 0 150u
+R412x54 s54 p54 340.89
+C406x54 p54 0 156n IC=3.78
+Ipin54 p54 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas54 m54 0 V=1e6*v(o54,s54)/171.0
+.meas tran hi54 MAX v(m54) FROM=25m TO=60m
+.meas tran lo54 MIN v(m54) FROM=25m TO=60m
+.meas tran edge54 FIND v(m54) AT=25m
+Bcharge55 0 o55 I=v(ctl)*(3.83-v(o55))/.1
+Rbleed55 o55 0 1033000.0
+Ioff55 o55 0 4.0u
+Resr55 o55 c55 .20
+C409x55 c55 0 7.332u IC=3.83
+R413x55 o55 s55 171.0
+Rstore55 s55 x55 .8
+Cstore55 x55 0 0.2961 IC=3.78
+Iself55 x55 0 150u
+R412x55 s55 p55 340.89
+C406x55 p55 0 156n IC=3.78
+Ipin55 p55 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas55 m55 0 V=1e6*v(o55,s55)/171.0
+.meas tran hi55 MAX v(m55) FROM=25m TO=60m
+.meas tran lo55 MIN v(m55) FROM=25m TO=60m
+.meas tran edge55 FIND v(m55) AT=25m
+Bcharge56 0 o56 I=v(ctl)*(3.83-v(o56))/.1
+Rbleed56 o56 0 967000.0
+Ioff56 o56 0 -0.25u
+Resr56 o56 c56 .20
+C409x56 c56 0 7.332u IC=3.83
+R413x56 o56 s56 189.0
+Rstore56 s56 x56 .8
+Cstore56 x56 0 0.2961 IC=3.78
+Iself56 x56 0 150u
+R412x56 s56 p56 340.89
+C406x56 p56 0 156n IC=3.78
+Ipin56 p56 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas56 m56 0 V=1e6*v(o56,s56)/189.0
+.meas tran hi56 MAX v(m56) FROM=25m TO=60m
+.meas tran lo56 MIN v(m56) FROM=25m TO=60m
+.meas tran edge56 FIND v(m56) AT=25m
+Bcharge57 0 o57 I=v(ctl)*(3.83-v(o57))/.1
+Rbleed57 o57 0 967000.0
+Ioff57 o57 0 -0.25u
+Resr57 o57 c57 .20
+C409x57 c57 0 7.332u IC=3.83
+R413x57 o57 s57 189.0
+Rstore57 s57 x57 .8
+Cstore57 x57 0 0.2961 IC=3.78
+Iself57 x57 0 150u
+R412x57 s57 p57 340.89
+C406x57 p57 0 156n IC=3.78
+Ipin57 p57 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas57 m57 0 V=1e6*v(o57,s57)/189.0
+.meas tran hi57 MAX v(m57) FROM=25m TO=60m
+.meas tran lo57 MIN v(m57) FROM=25m TO=60m
+.meas tran edge57 FIND v(m57) AT=25m
+Bcharge58 0 o58 I=v(ctl)*(3.83-v(o58))/.1
+Rbleed58 o58 0 967000.0
+Ioff58 o58 0 4.0u
+Resr58 o58 c58 .20
+C409x58 c58 0 7.332u IC=3.83
+R413x58 o58 s58 189.0
+Rstore58 s58 x58 .8
+Cstore58 x58 0 0.2961 IC=3.78
+Iself58 x58 0 150u
+R412x58 s58 p58 340.89
+C406x58 p58 0 156n IC=3.78
+Ipin58 p58 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas58 m58 0 V=1e6*v(o58,s58)/189.0
+.meas tran hi58 MAX v(m58) FROM=25m TO=60m
+.meas tran lo58 MIN v(m58) FROM=25m TO=60m
+.meas tran edge58 FIND v(m58) AT=25m
+Bcharge59 0 o59 I=v(ctl)*(3.83-v(o59))/.1
+Rbleed59 o59 0 967000.0
+Ioff59 o59 0 4.0u
+Resr59 o59 c59 .20
+C409x59 c59 0 7.332u IC=3.83
+R413x59 o59 s59 189.0
+Rstore59 s59 x59 .8
+Cstore59 x59 0 0.2961 IC=3.78
+Iself59 x59 0 150u
+R412x59 s59 p59 340.89
+C406x59 p59 0 156n IC=3.78
+Ipin59 p59 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas59 m59 0 V=1e6*v(o59,s59)/189.0
+.meas tran hi59 MAX v(m59) FROM=25m TO=60m
+.meas tran lo59 MIN v(m59) FROM=25m TO=60m
+.meas tran edge59 FIND v(m59) AT=25m
+Bcharge60 0 o60 I=v(ctl)*(3.83-v(o60))/.1
+Rbleed60 o60 0 1033000.0
+Ioff60 o60 0 -0.25u
+Resr60 o60 c60 .20
+C409x60 c60 0 7.332u IC=3.83
+R413x60 o60 s60 189.0
+Rstore60 s60 x60 .8
+Cstore60 x60 0 0.2961 IC=3.78
+Iself60 x60 0 150u
+R412x60 s60 p60 340.89
+C406x60 p60 0 156n IC=3.78
+Ipin60 p60 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas60 m60 0 V=1e6*v(o60,s60)/189.0
+.meas tran hi60 MAX v(m60) FROM=25m TO=60m
+.meas tran lo60 MIN v(m60) FROM=25m TO=60m
+.meas tran edge60 FIND v(m60) AT=25m
+Bcharge61 0 o61 I=v(ctl)*(3.83-v(o61))/.1
+Rbleed61 o61 0 1033000.0
+Ioff61 o61 0 -0.25u
+Resr61 o61 c61 .20
+C409x61 c61 0 7.332u IC=3.83
+R413x61 o61 s61 189.0
+Rstore61 s61 x61 .8
+Cstore61 x61 0 0.2961 IC=3.78
+Iself61 x61 0 150u
+R412x61 s61 p61 340.89
+C406x61 p61 0 156n IC=3.78
+Ipin61 p61 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas61 m61 0 V=1e6*v(o61,s61)/189.0
+.meas tran hi61 MAX v(m61) FROM=25m TO=60m
+.meas tran lo61 MIN v(m61) FROM=25m TO=60m
+.meas tran edge61 FIND v(m61) AT=25m
+Bcharge62 0 o62 I=v(ctl)*(3.83-v(o62))/.1
+Rbleed62 o62 0 1033000.0
+Ioff62 o62 0 4.0u
+Resr62 o62 c62 .20
+C409x62 c62 0 7.332u IC=3.83
+R413x62 o62 s62 189.0
+Rstore62 s62 x62 .8
+Cstore62 x62 0 0.2961 IC=3.78
+Iself62 x62 0 150u
+R412x62 s62 p62 340.89
+C406x62 p62 0 156n IC=3.78
+Ipin62 p62 0 PWL(0 0.0u 24.9999m 0.0u 25m 45.0u 39.999m 45.0u 40m 0.0u)
+Bmeas62 m62 0 V=1e6*v(o62,s62)/189.0
+.meas tran hi62 MAX v(m62) FROM=25m TO=60m
+.meas tran lo62 MIN v(m62) FROM=25m TO=60m
+.meas tran edge62 FIND v(m62) AT=25m
+Bcharge63 0 o63 I=v(ctl)*(3.83-v(o63))/.1
+Rbleed63 o63 0 1033000.0
+Ioff63 o63 0 4.0u
+Resr63 o63 c63 .20
+C409x63 c63 0 7.332u IC=3.83
+R413x63 o63 s63 189.0
+Rstore63 s63 x63 .8
+Cstore63 x63 0 0.2961 IC=3.78
+Iself63 x63 0 150u
+R412x63 s63 p63 340.89
+C406x63 p63 0 156n IC=3.78
+Ipin63 p63 0 PWL(0 45.0u 24.9999m 45.0u 25m 0.0u 39.999m 0.0u 40m 45.0u)
+Bmeas63 m63 0 V=1e6*v(o63,s63)/189.0
+.meas tran hi63 MAX v(m63) FROM=25m TO=60m
+.meas tran lo63 MIN v(m63) FROM=25m TO=60m
+.meas tran edge63 FIND v(m63) AT=25m
+.tran 2u 60.01m 0 2u uic
+.end

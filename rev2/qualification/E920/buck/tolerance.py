@@ -1,7 +1,12 @@
 """Break the common scaling of C132, C134, C135 and C141 at the EN extrema."""
+C132_PF=1500
+C135_PF=22
+C134_PF=1000
+C141_PF=1000
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
+import os
 import sys
 import protection
 from inlet import require,write
@@ -16,7 +21,7 @@ def solve(job):
     values={}
     def independent(*args):
         lines=original(*args).splitlines()
-        for ref,base,drift,d in zip(('C132','C134','C135','C141'),(1500,1000,22,1000),
+        for ref,base,drift,d in zip(('C132','C134','C135','C141'),(C132_PF,C134_PF,C135_PF,C141_PF),
                                     (.02,.06,.06,.06),cap_signs,strict=True):
             found=[i for i,s in enumerate(lines)if s.startswith(ref+' ')]
             require(len(found)==1,ref)
@@ -46,7 +51,7 @@ def run(dest,folder):
     jobs=[(folder,index,number,source[number],corners)
         for index,(number,*corner) in enumerate(product((60,101,105,172),(-1,1),(-1,1),(-1,1),(-1,1)))
         for corners in [tuple(corner)]]
-    with ProcessPoolExecutor(max_workers=2) as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("EN_JOBS","2"))) as pool:
         data=list(pool.map(solve,jobs))
     write(dest/'tolerance-HOLD.csv',data)
 

@@ -1,0 +1,54 @@
+feature,trial,category,measure,margin_mm,conditions,status
+Molex,nominal,artwork,copper over 0.254,0.161,concentric nominal dimensions,HOLD
+Molex,published size stress,adverse,finished copper over 0.254,-0.06006602,+0.130 bore and independent ±0.075 per axis with 0.050 land loss,HOLD
+Molex,tighter size alone,adverse,finished copper over 0.254,0.02493398,+0.050 bore and independent ±0.075 per axis with 0.005 land loss,HOLD
+Molex,registered size,conditional,finished copper over 0.254,0.066,+0.050 bore and 0.065 total radial error with 0.005 land loss,HOLD
+Molex,"wide hole, controlled registration",sensitivity,finished copper over 0.254,0.016,1.150 size sensitivity beyond part layout bounds with 0.075 radial and 0.005 loss,HOLD
+Molex,legacy precision,sensitivity,finished copper over 0.254,0.151,finished bore 1.000 and radial error 0.015 with 0.005 land loss,HOLD
+Molex,legacy shift,sensitivity,finished copper over 0.254,0.149,finished bore 1.000 and radial error 0.017 with 0.005 land loss,HOLD
+Molex,published minimum,adverse,insertion radial,-0.08254834,min bore 0.940 and corner diameter 0.905097 with 0.100 radial mismatch,HOLD
+Molex,pitch extremes,adverse,insertion radial,-0.06754834,min bore 0.970 and corner diameter 0.905097 with 0.100 radial mismatch,HOLD
+Molex,generic 0.89 square,adverse,insertion radial,-0.14432504,min bore 0.970 and corner diameter 1.258650 with 0.000 radial mismatch,HOLD
+Molex,retained 0.980 control,control,insertion radial,0.005,min bore 0.980 and corner diameter 0.910000 with 0.030 radial mismatch,HOLD
+Molex,registered fixture,conditional,insertion radial,0.015,min bore 1.000 and corner diameter 0.910000 with 0.030 radial mismatch,HOLD
+Wurth,nominal,artwork,copper over 0.254,0.146,concentric nominal dimensions,HOLD
+Wurth,published size stress,adverse,finished copper over 0.254,-0.07506602,+0.130 bore and independent ±0.075 per axis with 0.050 land loss,HOLD
+Wurth,tighter size alone,adverse,finished copper over 0.254,0.00993398,+0.050 bore and independent ±0.075 per axis with 0.005 land loss,HOLD
+Wurth,registered size,conditional,finished copper over 0.254,0.051,+0.050 bore and 0.065 total radial error with 0.005 land loss,HOLD
+Wurth,published minimum,adverse,insertion radial,-0.12361436,min bore 1.120 and square 0.790 with 0.125 radial mismatch,HOLD
+Wurth,nominal at full pin,adverse,insertion radial,0.04138564,min bore 1.200 and square 0.790 with 0.000 radial mismatch,HOLD
+Wurth,manufacturer maximum,adverse,insertion radial,-0.05861436,min bore 1.250 and square 0.790 with 0.125 radial mismatch,HOLD
+Wurth,registered full pin,adverse,insertion radial,-0.10861436,min bore 1.150 and square 0.790 with 0.125 radial mismatch,HOLD
+Wurth,registered fixture,conditional,insertion radial,0.01502525,min bore 1.150 and square 0.700 with 0.065 radial mismatch,HOLD
+GCT14,nominal,artwork,copper over 0.254,0.106,concentric nominal dimensions,HOLD
+GCT14,published size stress,adverse,finished copper over 0.254,-0.11506602,+0.130 bore and independent ±0.075 per axis with 0.050 land loss,HOLD
+GCT14,tighter size alone,adverse,finished copper over 0.254,-0.03006602,+0.050 bore and independent ±0.075 per axis with 0.005 land loss,HOLD
+GCT14,registered size,conditional,finished copper over 0.254,0.011,+0.050 bore and 0.065 total radial error with 0.005 land loss,HOLD
+GCT14,published minimum,adverse,insertion radial,-0.17114593,"slot (-0.080/+0.130), tab 0.530 × 0.950, residual 0.106 radial, yaw 0.5°",HOLD
+GCT14,registered full tab,adverse,insertion radial,-0.06273741,"slot (-0.050/+0.050), tab 0.530 × 0.950, residual 0.040 radial, yaw 0.5°",HOLD
+GCT14,registered fixture,conditional,insertion radial,0.03473225,"slot (-0.050/+0.050), tab 0.380 × 0.800, residual 0.040 radial, yaw 0.5°",HOLD
+GCT14,double placement error,adverse,insertion radial,-0.00526775,"slot (-0.050/+0.050), tab 0.380 × 0.800, residual 0.080 radial, yaw 0.5°",HOLD
+GCT14,guarded opening,conditional,positive exposed rim,0.085722,"plotted minimum less 0.025 bore radial growth, 0.065 relative registration and 0.020 mask encroachment",HOLD
+GCT17,nominal,artwork,copper over 0.254,0.106,concentric nominal dimensions,HOLD
+GCT17,published size stress,adverse,finished copper over 0.254,-0.11506602,+0.130 bore and independent ±0.075 per axis with 0.050 land loss,HOLD
+GCT17,tighter size alone,adverse,finished copper over 0.254,-0.03006602,+0.050 bore and independent ±0.075 per axis with 0.005 land loss,HOLD
+GCT17,registered size,conditional,finished copper over 0.254,0.011,+0.050 bore and 0.065 total radial error with 0.005 land loss,HOLD
+GCT17,published minimum,adverse,insertion radial,-0.1722305,"slot (-0.080/+0.130), tab 0.530 × 1.250, residual 0.106 radial, yaw 0.5°",HOLD
+GCT17,registered full tab,adverse,insertion radial,-0.06392121,"slot (-0.050/+0.050), tab 0.530 × 1.250, residual 0.040 radial, yaw 0.5°",HOLD
+GCT17,registered fixture,conditional,insertion radial,0.03346728,"slot (-0.050/+0.050), tab 0.380 × 1.100, residual 0.040 radial, yaw 0.5°",HOLD
+GCT17,double placement error,adverse,insertion radial,-0.00653272,"slot (-0.050/+0.050), tab 0.380 × 1.100, residual 0.080 radial, yaw 0.5°",HOLD
+GCT17,guarded opening,conditional,positive exposed rim,0.085722,"plotted minimum less 0.025 bore radial growth, 0.065 relative registration and 0.020 mask encroachment",HOLD
+C407,nominal,artwork,copper over 0.254,0.296,concentric nominal dimensions,HOLD
+C407,published size stress,adverse,finished copper over 0.254,0.07493398,+0.130 bore and independent ±0.075 per axis with 0.050 land loss,HOLD
+C407,floating fixture,conditional,continuous radial lower bound,0.06753707,"1.42 min bore, Ø0.52 lead, 11.3 to 12.3 pitch, pitch error per leg per axis 0.075, fixture 0.025 per axis, yaw 0.5°",HOLD
+C407,two degree,adverse,continuous radial lower bound,-0.02342345,"1.42 min bore, Ø0.52 lead, 11.3 to 12.3 pitch, pitch error per leg per axis 0.075, fixture 0.025 per axis, yaw 2.0°",HOLD
+C407,datum only,adverse,continuous radial lower bound,-0.03281802,"1.42 min bore, Ø0.52 lead, 11.3 to 12.3 pitch, pitch error per leg per axis 0.075, fixture 0.100 per axis, yaw 0.5°",HOLD
+C407,rear edge,conditional,height under board boundary,0.55468681,"Maximum 17.3 × 9 body, 0.5° yaw, 0.075 common plus 0.025 fixture shift and 0.20 edge allowance",HOLD
+GCT post,full post,adverse,insertion radial,-0.05,post 0.650 and hole min 0.600 with 0.025 offset,HOLD
+GCT post,screened post,conditional,insertion radial,0.02,post 0.510 and hole min 0.600 with 0.025 offset,HOLD
+GCT assembly,registered shell,conditional,coupled insertion radial,0.01641864,"Both Ø0.51 posts, 0.38 × 0.8/1.1 tabs, shared origin, total pre-rotation residual ≤0.015, yaw 0.20°",HOLD
+GCT assembly,half-degree rigid shell,adverse,coupled insertion radial,-0.0139533,"Both Ø0.51 posts, 0.38 × 0.8/1.1 tabs, shared origin, total pre-rotation residual ≤0.025, yaw 0.50°",HOLD
+GCT assembly,double error,adverse,coupled insertion radial,-0.00197669,"Both Ø0.51 posts, 0.38 × 0.8/1.1 tabs, shared origin, total pre-rotation residual ≤0.030, yaw 0.25°",HOLD
+GCT stake,minimum reach,adverse,tip projection,-0.96,"0.95 ±0.15 stake, board upper stress 1.76, seated",HOLD
+GCT stake,maximum reach,adverse,tip projection,-0.34,"0.95 ±0.15 stake, board lower stress 1.44, seated",HOLD
+Wurth tail,minimum reach,conditional,tip projection,1.04,"3.00 ±0.20 tail, board upper stress 1.76, seated before trim",HOLD

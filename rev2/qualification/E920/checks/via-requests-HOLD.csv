@@ -1,0 +1,72 @@
+side,net,x,y,drill,od,drill_mask_mm,exposed_mm2,annulus_mask_mm,action
+Bottom,GND,14.71,9.5,0.3,0.6,0.16,0.0,0.01,fill and cap
+Bottom,OIL_EFUSE_RTN,17.4,23.5,0.2,0.6,0.25,0.0,0.05,fill and cap
+Bottom,OIL_EFUSE_RTN,17.4,27.5,0.2,0.6,0.25,0.0,0.05,fill and cap
+Bottom,OIL_EFUSE_RTN,19.6,23.5,0.2,0.6,0.25,0.0,0.05,fill and cap
+Bottom,OIL_EFUSE_RTN,19.6,27.5,0.2,0.6,0.25,0.0,0.05,fill and cap
+Bottom,+3V3,20.350547,60.789234,0.3,0.6,0.225424,0.0,0.075424,confirm tent or cap
+Bottom,OIL_EFUSE_OUT,21.6,28.3,0.2,0.6,0.2,0.0,0.0,fill and cap
+Bottom,OIL_EFUSE_OUT,22.27669,28.302049,0.3,0.6,0.200298,0.0,0.050298,confirm tent or cap
+Bottom,GND,24.45,29.5,0.3,0.6,0.15,0.0,0.0,fill and cap
+Bottom,GND,26.55,20.9,0.3,0.6,0.2,0.0,0.05,fill and cap
+Bottom,GND,27.85,29.5,0.3,0.6,0.225,0.0,0.075,confirm tent or cap
+Bottom,GND,33.52,10.92,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Bottom,GND,33.52,12.08,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Bottom,GND,34.68,10.92,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Bottom,GND,34.68,12.08,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Bottom,3V3_SOURCE,35.55,23.35,0.3,0.6,0.160153,0.0,0.010153,fill and cap
+Bottom,GND,38.6,21.6,0.3,0.6,0.2,0.0,0.05,fill and cap
+Bottom,GND,41.6,22.725,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Bottom,GND,45.625,19.0,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Bottom,GPS_TX_MCU,61.69,21.0,0.3,0.6,0.165991,0.0,0.015991,fill and cap
+Bottom,GND,64.2,12.8,0.3,0.6,0.203553,0.0,0.053553,confirm tent or cap
+Bottom,GND,65.775,6.525,0.3,0.6,0.125,0.0,-0.025,fill and cap
+Bottom,GND,65.775,11.075,0.3,0.6,0.125,0.0,-0.025,fill and cap
+Bottom,GND,66.425,18.0,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Bottom,GND,69.7071,39.9071,0.3,0.6,0.103602,0.0,-0.046398,fill and cap
+Bottom,GND,74.239659,34.910943,0.3,0.6,0.202622,0.0,0.052622,confirm tent or cap
+Bottom,SUP_RESET_DELAY,75.3,6.8,0.3,0.6,0.17596,0.0,0.02596,fill and cap
+Bottom,GND,85.125,36.5,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,16.2125,2.2,0.3,0.6,0.175,0.0,0.025,fill and cap
+Top,GND,20.0,38.8,0.3,0.6,0.103611,0.0,-0.046389,fill and cap
+Top,3V3_SOURCE,25.59,15.76,0.3,0.6,0.12308,0.0,-0.02692,fill and cap
+Top,DISPLAY_EFUSE_RTN,27.14,66.459999,0.2,0.6,0.209999,0.0,0.009999,fill and cap
+Top,DISPLAY_EFUSE_RTN,28.66,66.459999,0.2,0.6,0.209999,0.0,0.009999,fill and cap
+Top,GND,28.7336,18.2095,0.3,0.6,0.2336,0.0,0.0836,confirm tent or cap
+Top,3V3_SOURCE,35.5,44.0,0.3,0.6,0.13,0.0,-0.02,fill and cap
+Top,GND,43.0,6.525,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,44.88,72.1,0.3,0.6,0.197523,0.0,0.047523,fill and cap
+Top,GND,45.3,12.75,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,45.625,19.0,0.3,0.6,0.0,0.0,-0.15,fill and cap
+Top,GND,45.7,39.7,0.3,0.6,0.103611,0.0,-0.046389,fill and cap
+Top,GND,46.6,23.915,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,46.6,25.055,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,46.6,26.195,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,46.6,27.335,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,47.6,23.915,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,47.6,25.055,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,47.6,26.195,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,GND,47.6,27.335,0.2,0.6,0.0,0.03141,-0.2,fill and cap
+Top,5V_SOURCE,55.48,39.16,0.3,0.6,0.226118,0.0,0.076118,confirm tent or cap
+Top,GND,59.25,19.85,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,60.475,38.0,0.3,0.6,0.245,0.0,0.095,confirm tent or cap
+Top,GND,62.35,18.85,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,62.35,20.35,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,63.7,3.75,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,64.55,18.85,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,64.55,20.35,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,67.65,19.35,0.3,0.6,0.25,0.0,0.1,confirm tent or cap
+Top,GND,77.469766,20.825,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,77.469766,22.175,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,78.369766,20.375,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,78.369766,21.275,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,78.369766,22.175,0.2,0.6,0.218198,0.0,0.018198,fill and cap
+Top,SD_3V3,78.73,64.64,0.3,0.6,0.23,0.0,0.08,confirm tent or cap
+Top,GND,78.819766,20.825,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,79.269766,22.175,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,79.719766,20.375,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,79.719766,21.275,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,79.719766,22.625,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,80.169766,20.825,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,80.169766,22.175,0.2,0.6,0.125,0.0,-0.075,fill and cap
+Top,GND,87.5648,14.25,0.3,0.6,0.200034,0.0,0.050034,confirm tent or cap

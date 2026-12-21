@@ -58,7 +58,7 @@ void present(uint32_t expected,bool latched,bool end) {
 }
 
 bool kind(const char* prefix){return scenario.rfind(prefix,0)==0;}
-bool isDetect(){return scenario=="gap-detect";}
+bool isDetect(){return scenario=="gap-detect" || scenario.find("-bump")!=std::string::npos;}
 bool openNow(){
   if(isDetect())return now()>=drop && now()<rise;
   if(scenario.find("-reseat")!=std::string::npos)return now()>=1750 && now()<2050;
@@ -147,7 +147,11 @@ int main(int argc,char** argv){
   }else{
     assert(!activeSession() && !mark.first && !mark.generation && !socketPower);
     assert(!hasSync && !healthyUs);
-    assert(media::contacts.load()==unsigned(scenario=="bad-bounce"));
+    assert(media::contacts.load()==unsigned(isDetect() || scenario=="bad-bounce"));
+    if(isDetect()){
+      assert(!media::trips.load() && lastMountClockKHz==10000);
+      assert(interruptedInsertions.load()==unsigned(drop>=(kind("bad")?909u:1273u)));
+    }
     if(kind("bad")){
       assert(mountFailures==2 && writeErrors==1 && mountAttempts==2 && slowerMountAttempts==1);
     }else if(kind("timeout") || kind("again")){

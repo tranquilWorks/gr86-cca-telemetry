@@ -1,6 +1,8 @@
-# E9.20 · U121 enable · engineering HOLD
+# E9.20 · isolated R126 substitution control
 
-Fit only R126 as [CRCW06032K00FKEA](https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Vishay-Intertech-CRCW06032K00FKEA_C844924.html), 2.00 kΩ. Keep R166, R901 and R902 at 2.20 kΩ. The [LM76002-Q1](https://www.ti.com/lit/ds/symlink/lm76002-q1.pdf) needs EN between 0 V and local VIN during operation. Apply the absolute −0.300 V to VIN + 0.300 V envelope at all times. Evaluate every saved integration point, including the fall below 3.5 V. Absolute and recommended checks remain separate.
+**This control reproduces the supplied E9.19 circuit with only R126 changed.** The issued E9.20 circuit uses the R126 correction and a revised U123 network. For acceptance use [the current input evaluation](INPUT.md), [issued R126 replays](gate/independent-EN-HOLD.csv) and [the bench procedure](COUPON.md).
+
+Within this control fit only R126 as [CRCW06032K00FKEA](https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_Vishay-Intertech-CRCW06032K00FKEA_C844924.html), 2.00 kΩ. The control retains R166, R901 and R902 at 2.20 kΩ. R166 is separately changed to 680 Ω for [the different 3.3 V controller](../auxiliary/README.md). The [LM76002-Q1](https://www.ti.com/lit/ds/symlink/lm76002-q1.pdf) needs EN between 0 V and local VIN during operation. Apply the absolute −0.300 V to VIN + 0.300 V envelope at all times. Evaluate every saved integration point, including the fall below 3.5 V. Absolute and recommended checks remain separate.
 
 ## Comparison
 
@@ -9,6 +11,8 @@ Fit only R126 as [CRCW06032K00FKEA](https://www.lcsc.com/product-detail/Chip-Res
 These tests cross four capacitor signs independently with both R126 and R140 signs, plus the 0.8–2.4 V Q121 threshold sensitivity, drain leakage through 30 µA, ±200 nA EN loading, KP 0.04–0.10, differential junction charge, deglitch timing, sink current and 1–200 µs retries. They include a ±4% installed resistance allowance in addition to the original ±2.5% study. The [wider slew controls](slew-HOLD.csv) still show an operating violation under faster forced collapse. The imposed local slew contract remains ≤0.25 V/µs fall and ≤0.020 V/µs rise. Installation must also meet the voltage limits directly, since a slew bound alone cannot establish the full waveform.
 
 The [R126-only loaded inlet](r126-only-HOLD.csv) and [plus 1 mA upstream monitor allowance](coupled-HOLD.csv) each cover 18 cases at 6.02875 W converter input demand and 0.9 A display. The latter gives ≤0.202251 V/µs fall, ≤0.018957 V/µs rise, ≥9.658 mV to ground and ≥9.516 mV to local VIN while powered. The worst D101 spare above its 20 mV reserve is +5.823 mV at the 700 mV ceiling. Loaded peak is 718.188 mA and 55–64 ms RMS is 551.759 mA. Preserve the [inlet](inlet-HOLD.csv) and [power ceiling](ceiling-HOLD.csv) controls. The 12.2 V source with assumed wiring fails the F1 installation floor. The 12.6 V source clears the tested installation cases. Spike, reverse and off-product sensitivities remain exclusions pending physical protection evidence.
+
+The [distributed input](vin-route-HOLD.csv) resolves a provisional R812 tap, U121.21, C121/C122/C123/C129 and Q121 gate-drive branches. The added resistance reveals small but very fast local VIN changes when the behavioral source instantaneously changes load. The unchanged absolute and recommended EN limits pass these controls. The pointwise **VIN slew** limits fail. The [finite-current model](vin-transition-HOLD.csv) and [refinements](vin-resolution-HOLD.csv) assess sensitivity only. The [engineering assessment](INPUT.md) retains an open gate on the true waveform.
 
 ## DC and temperature
 

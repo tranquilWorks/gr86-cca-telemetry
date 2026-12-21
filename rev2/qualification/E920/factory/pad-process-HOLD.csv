@@ -1,0 +1,9 @@
+face,first,second,common_net,native_copper_mm,nominal_mask_mm,disposition,status,min_web_face_mm,min_other_net_face_mm,joint_GND_spare_mm
+F,U1401.10,U1401.11,False,0.16,0.26,verify SMD process,HOLD,0.15,0.135499,
+F,U1401.10,U1401.9,False,0.16,0.26,verify SMD process,HOLD,0.15,0.135499,
+F,U1401.12,U1401.13,True,0.15,0.25,intentional joined opening,HOLD,0.15,0.135499,
+F,U1401.7,U1401.8,True,0.15,0.25,intentional joined opening,HOLD,0.15,0.135499,
+B,J1201.A1,J1201.S1,True,0.16,0.32,common GND pour,HOLD,0.2,0.135499,0.070654
+B,J1201.A12,J1201.S1,True,0.16,0.32,common GND pour,HOLD,0.2,0.135499,0.070654
+B,J1201.B1,J1201.S1,True,0.16,0.32,common GND pour,HOLD,0.2,0.135499,0.070654
+B,J1201.B12,J1201.S1,True,0.16,0.32,common GND pour,HOLD,0.2,0.135499,0.070654

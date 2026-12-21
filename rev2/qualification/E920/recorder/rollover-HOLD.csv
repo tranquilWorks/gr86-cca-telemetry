@@ -1,0 +1,9 @@
+case,shift_from_2pow32,loss_before,loss_after,retained_warning,new_warning,last_sequence,first_sequence,records_per_s,seconds,hours,disposition
+observers,-1,4294967287,4294967295,1,1,4294967292,5,,,,HOLD. Prior loss visible
+observers,0,4294967288,0,1,0,4294967292,5,,,,HOLD. Fresh observer alias
+observers,1,4294967289,1,1,1,4294967292,5,,,,HOLD. Prior loss visible
+1 krec/s,,,,,,,,1000.000000,4294967.296000,1193.046471,HOLD. Sensitivity only
+CAN1 ideal,,,,,,,,10638.297872,403726.925824,112.146368,HOLD. Sensitivity only
+CAN2 service,,,,,,,,21000.000000,204522.252190,56.811737,HOLD. Sensitivity only
+normal stress,,,,,,,,34433.297872,124732.963770,34.648045,HOLD. Sensitivity only
+loop overcount,,,,,,,,250202.000000,17165.999057,4.768333,HOLD. Sensitivity only

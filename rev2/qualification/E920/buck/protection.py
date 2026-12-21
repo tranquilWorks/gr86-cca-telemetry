@@ -23,14 +23,14 @@ def dc(v,zener,part,e):
     return d,a,b,max((v-d)/r7-iq-(d-a)/r4,0.)
 
 
-def limits(spread=.025):
+def limits(spread=.025,pulldown=18000.,installed=None,top=180000.,feedback=1500000.,bottom=11000.):
     rows=[]
     for case in ('pickup','release','drop','run8','run16','40cold','40hot','60cold','60hot'):
         values=[]
         for signs in itertools.product((-1,1),repeat=10):
             parts=[v*(1+e*s) for v,e,s in zip(
-                [180000,11000,1500000,10000,18000,2000,4700],
-                [.005,.005,.020,.005,.005,spread,.025],signs)]
+                [top,bottom,feedback,10000,pulldown,2000,4700],
+                installed or [.005,.005,.020,.005,.005,spread,.025],signs)]
             # Include 50 nA gate and 300 nA OUTA, 11 uA maximum supply +1
             # uA leakage sensitivity. Ignore leakage only on the high sweep.
             e=[25e-9*signs[7],200e-9*signs[8],350e-9*signs[9],12e-6 if signs[9]>0 else 0.]
@@ -92,6 +92,9 @@ def follower(delay,ratio,cap,threshold,leak,kp,sink):
         block+='Ben EN 0 I={200n*clip(v(VIN5),0,1)}\n'
     return block
 
+
+R133_BASE=180000.
+R134_BASE=11000.
 
 def ramp(folder,n,case):
     label,start,fall,ratio,bank,delay,rise,dt,cap,threshold,leak,kp,sink,retry=case
@@ -170,7 +173,7 @@ quit
             maxOut=max(maxOut,a)
             minSense=min(minSense,b);maxSense=max(maxSense,b)
             minVgs=min(minVgs,a-en);maxVgs=max(maxVgs,a-en)
-            kick=max(kick,max(b-v*11/191,0.))
+            kick=max(kick,max(b-v*R134_BASE/(R133_BASE+R134_BASE),0.))
             if label in ('refined','adverse','restart') and start==16 and fall==100 and 2540<=t<=2640:
                 trace.append(dict(row=n,case=label,us=t,VIN=v,VDD=d,OUTA=a,INA=b,
                                   EN=en,EN_minus_VIN=en-v,follower_A=iq,active=state))

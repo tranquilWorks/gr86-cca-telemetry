@@ -100,7 +100,7 @@
 
 
 
-(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu") (uuid "38da972c-a7fd-497b-8227-6da56ee1dde6") (hatch full 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints not_allowed)) (placement (enabled no) (sheetname "")) (fill (thermal_gap 0.508) (thermal_bridge_width 0.508)) (polygon (pts (xy -24.0 -6.75) (xy 24.0 -6.75) (xy 24.0 -27.75) (xy -24.0 -27.75))))
+(zone (net 0) (net_name "") (layers "*.Cu") (uuid "38da972c-a7fd-497b-8227-6da56ee1dde6") (hatch full 0.508) (connect_pads (clearance 0)) (min_thickness 0.254) (filled_areas_thickness no) (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints not_allowed)) (placement (enabled no) (sheetname "")) (fill (thermal_gap 0.508) (thermal_bridge_width 0.508)) (polygon (pts (xy -24.0 -6.75) (xy 24.0 -6.75) (xy 24.0 -27.75) (xy -24.0 -27.75))))
 (embedded_fonts no)
 (model "${KIPRJMOD}/models/REVIEW_E912_ESP32_S3_WROOM_1_RVB22_U201_TH48.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

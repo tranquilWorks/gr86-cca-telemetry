@@ -1,0 +1,37 @@
+{
+  "decision": "HOLD",
+  "rows": {
+    "cold": 52,
+    "dc": 288,
+    "key": 64,
+    "pulse": 366
+  },
+  "sha256": {
+    "buck/inlet.py": "0ae7d69f7db3d5ab839a2656f72148ec43dd764ee49709f98e197843442f8e6d",
+    "buck/input_check.py": "3f922a1754683fca8162c4e19ba6c257cd9d01182e52cb4c33d3f23f2bb59605",
+    "buck/input_clamp.py": "bb4ed2ed14465f8b4353d6cfd02312c4cc5a48be128e1972954818a0c31f0ad5",
+    "buck/input_derate.py": "e9e01515146ce0ff2fa43ad9f8b45a94ca465a774eab15543cf8062a5c8bb3c0",
+    "buck/input_display.py": "e124cc97c4001d6cd7000405463c8566ec8754a604bff5443ebf05c2e82af7e4",
+    "buck/input_keyed.py": "23fe459e91020892bdf4ec632d79b498fac6cb1e44c786547d5be361564f8f8d",
+    "buck/input_protected.py": "5f96b55e77dfe31ccef9d432648eaf85654a8e90af2fa84f215f4338bf3067c0",
+    "buck/input_slew.py": "dac7e69f0ea4041c806c5c40378c9ebd05e4f2997b8a76935c1c0b591dcafa80",
+    "buck/input_surge.py": "5dda3808dc28846b061aad979288a576c3d29d62f9c6290077d79fb092c0f934",
+    "buck/protection.py": "165d0967a1172e7928b6f5a9bcf462762cbca210c00785371afb484707782aca",
+    "buck/watch-tvslead-HOLD.csv": "bc591314fbb29c3b1a0e3dd94552d614f745398ac8071dca0d93cf5e95f18999",
+    "cad/GR86_Rev1.kicad_pcb": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+    "checks/native.xml": "249441149c91a4bf1651e68289d8de2f4b877964873b237987b9611704e2bcc9",
+    "checks/tracker-DC-HOLD.csv": "276f83375005e567ced1dc1bf2702abe18f54e508d3902373acf09db31743cd7",
+    "checks/tracker-cold-HOLD.csv": "6f4bdfba03eebb9a485629dbce66a80580cf6537dfce45eadf36d7fe3dde5abb",
+    "checks/tracker-key-HOLD.csv": "06f00eb3409232eff6dfd66a0bdf70a8318de7fb5b33de41f857d4c65ceeeafc",
+    "checks/tracker-live-HOLD.csv": "3deb5b9868676a700f57288fb13c05b123e6859ed7244686d045a49ca8fda528",
+    "design/prereg.py": "ef9279d02a0bccfd9a5e56cebb45acf0967af98b8b8ad6f5b879fdc3526371c8",
+    "design/tracker.py": "b3d0495acb2f7269934ef2cb2774d41de56e139680fff7350fe1c8c83c0deaac",
+    "design/tracker_model.py": "a908e3aa6e59b014e457ae304d304cc19b5d45fb4ecc7b14af0956734b338b2b",
+    "parts.json": "9b3cccec3ed5c3b9f7caea4bc1dc7a02a9fb6458cc1d3699372e53ee8b6e3a7e",
+    "thermal/additional-HOLD.csv": "14e7e85bf4fba2a3769d3907598eb4291c719fbbb71fb35cbd2440e9ed21696e",
+    "thermal/loads.py": "427b6141d0caf2117fc1852c66f2e551cc1d9eb2637dcfe8bf1002593db3c9a2",
+    "thermal/supply-HOLD.csv": "a34fe49a6a3e73522dadd58069cf51db7cfaa00f506e66adf2d1c35bce767591"
+  },
+  "simulations": 738,
+  "trials": "input stages excluded from fitted design"
+}

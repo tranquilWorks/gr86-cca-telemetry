@@ -1,0 +1,372 @@
+E920 divided clock supply and input slew verification
+.options method=gear reltol=0.0002
+Vy0 y0 0 SIN(3.6 .1 560k)
+Rf0 y0 clk0 363.0
+Cf0 clk0 0 0.156u
+Id0 clk0 0 297u
+Vp0 p0 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw0 drv0 0 V=.100+-0.02+v(p0)*(v(clk0)-.20)
+Rd0 drv0 out0 90
+Bsupply0 clk0 0 I=max(0,v(p0)*v(drv0,out0)/90)
+Cout0 out0 0 5p
+Rupper0 out0 sync0 2420.0
+Vreturn0 g0 0 -0.02
+Rlower0 sync0 g0 9000.0
+Rbias0 clk0 sync0 103500
+Rpull0 sync0 0 25000.0
+Cpin0 sync0 0 25.0p
+Iloss0 0 sync0 -10.0u
+.meas tran vplus0 MIN v(clk0) FROM=2u TO=30u
+.meas tran vv0 MAX v(clk0) FROM=2u TO=30u
+.meas tran hipeak0 MAX v(sync0) FROM=2u TO=30u
+.meas tran lopeak0 MIN v(sync0) FROM=2u TO=30u
+.meas tran high0 FIND v(sync0) AT=19684.285714285717n
+.meas tran low0 FIND v(sync0) AT=20441.428571428572n
+.meas tran avg0 AVG i(Vy0) FROM=15u TO=30u
+Vy1 y1 0 SIN(3.6 .1 560k)
+Rf1 y1 clk1 363.0
+Cf1 clk1 0 0.156u
+Id1 clk1 0 297u
+Vp1 p1 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw1 drv1 0 V=.100+-0.02+v(p1)*(v(clk1)-.20)
+Rd1 drv1 out1 90
+Bsupply1 clk1 0 I=max(0,v(p1)*v(drv1,out1)/90)
+Cout1 out1 0 5p
+Rupper1 out1 sync1 2420.0
+Vreturn1 g1 0 -0.02
+Rlower1 sync1 g1 9000.0
+Rbias1 clk1 sync1 103500
+Rpull1 sync1 0 25000.0
+Cpin1 sync1 0 250.0p
+Iloss1 0 sync1 -10.0u
+.meas tran vplus1 MIN v(clk1) FROM=2u TO=30u
+.meas tran vv1 MAX v(clk1) FROM=2u TO=30u
+.meas tran hipeak1 MAX v(sync1) FROM=2u TO=30u
+.meas tran lopeak1 MIN v(sync1) FROM=2u TO=30u
+.meas tran high1 FIND v(sync1) AT=19684.285714285717n
+.meas tran low1 FIND v(sync1) AT=20441.428571428572n
+.meas tran avg1 AVG i(Vy1) FROM=15u TO=30u
+Vy2 y2 0 SIN(3.6 .1 440k)
+Rf2 y2 clk2 363.0
+Cf2 clk2 0 0.035u
+Id2 clk2 0 297u
+Vp2 p2 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw2 drv2 0 V=.100+-0.02+v(p2)*(v(clk2)-.20)
+Rd2 drv2 out2 90
+Bsupply2 clk2 0 I=max(0,v(p2)*v(drv2,out2)/90)
+Cout2 out2 0 5p
+Rupper2 out2 sync2 2420.0
+Vreturn2 g2 0 -0.02
+Rlower2 sync2 g2 9000.0
+Rbias2 clk2 sync2 103500
+Rpull2 sync2 0 25000.0
+Cpin2 sync2 0 25.0p
+Iloss2 0 sync2 -10.0u
+.meas tran vplus2 MIN v(clk2) FROM=2u TO=30u
+.meas tran vv2 MAX v(clk2) FROM=2u TO=30u
+.meas tran hipeak2 MAX v(sync2) FROM=2u TO=30u
+.meas tran lopeak2 MIN v(sync2) FROM=2u TO=30u
+.meas tran high2 FIND v(sync2) AT=19684.285714285717n
+.meas tran low2 FIND v(sync2) AT=20441.428571428572n
+.meas tran avg2 AVG i(Vy2) FROM=15u TO=30u
+Vy3 y3 0 SIN(3.6 .1 440k)
+Rf3 y3 clk3 363.0
+Cf3 clk3 0 0.035u
+Id3 clk3 0 297u
+Vp3 p3 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw3 drv3 0 V=.100+-0.02+v(p3)*(v(clk3)-.20)
+Rd3 drv3 out3 90
+Bsupply3 clk3 0 I=max(0,v(p3)*v(drv3,out3)/90)
+Cout3 out3 0 5p
+Rupper3 out3 sync3 2420.0
+Vreturn3 g3 0 -0.02
+Rlower3 sync3 g3 9000.0
+Rbias3 clk3 sync3 103500
+Rpull3 sync3 0 25000.0
+Cpin3 sync3 0 250.0p
+Iloss3 0 sync3 -10.0u
+.meas tran vplus3 MIN v(clk3) FROM=2u TO=30u
+.meas tran vv3 MAX v(clk3) FROM=2u TO=30u
+.meas tran hipeak3 MAX v(sync3) FROM=2u TO=30u
+.meas tran lopeak3 MIN v(sync3) FROM=2u TO=30u
+.meas tran high3 FIND v(sync3) AT=19684.285714285717n
+.meas tran low3 FIND v(sync3) AT=20441.428571428572n
+.meas tran avg3 AVG i(Vy3) FROM=15u TO=30u
+Vy4 y4 0 SIN(3.6 .1 560k)
+Rf4 y4 clk4 363.0
+Cf4 clk4 0 0.156u
+Id4 clk4 0 297u
+Vp4 p4 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw4 drv4 0 V=.100+-0.02+v(p4)*(v(clk4)-.20)
+Rd4 drv4 out4 90
+Bsupply4 clk4 0 I=max(0,v(p4)*v(drv4,out4)/90)
+Cout4 out4 0 5p
+Rupper4 out4 sync4 2420.0
+Vreturn4 g4 0 -0.02
+Rlower4 sync4 g4 9000.0
+Rbias4 clk4 sync4 103500
+Rpull4 sync4 0 25000.0
+Cpin4 sync4 0 25.0p
+Iloss4 0 sync4 -10.0u
+.meas tran vplus4 MIN v(clk4) FROM=2u TO=30u
+.meas tran vv4 MAX v(clk4) FROM=2u TO=30u
+.meas tran hipeak4 MAX v(sync4) FROM=2u TO=30u
+.meas tran lopeak4 MIN v(sync4) FROM=2u TO=30u
+.meas tran high4 FIND v(sync4) AT=19770.000000000004n
+.meas tran low4 FIND v(sync4) AT=20441.428571428572n
+.meas tran avg4 AVG i(Vy4) FROM=15u TO=30u
+Vy5 y5 0 SIN(3.6 .1 560k)
+Rf5 y5 clk5 363.0
+Cf5 clk5 0 0.156u
+Id5 clk5 0 297u
+Vp5 p5 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw5 drv5 0 V=.100+-0.02+v(p5)*(v(clk5)-.20)
+Rd5 drv5 out5 90
+Bsupply5 clk5 0 I=max(0,v(p5)*v(drv5,out5)/90)
+Cout5 out5 0 5p
+Rupper5 out5 sync5 2420.0
+Vreturn5 g5 0 -0.02
+Rlower5 sync5 g5 9000.0
+Rbias5 clk5 sync5 103500
+Rpull5 sync5 0 25000.0
+Cpin5 sync5 0 250.0p
+Iloss5 0 sync5 -10.0u
+.meas tran vplus5 MIN v(clk5) FROM=2u TO=30u
+.meas tran vv5 MAX v(clk5) FROM=2u TO=30u
+.meas tran hipeak5 MAX v(sync5) FROM=2u TO=30u
+.meas tran lopeak5 MIN v(sync5) FROM=2u TO=30u
+.meas tran high5 FIND v(sync5) AT=19770.000000000004n
+.meas tran low5 FIND v(sync5) AT=20441.428571428572n
+.meas tran avg5 AVG i(Vy5) FROM=15u TO=30u
+Vy6 y6 0 SIN(3.6 .1 440k)
+Rf6 y6 clk6 363.0
+Cf6 clk6 0 0.035u
+Id6 clk6 0 297u
+Vp6 p6 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw6 drv6 0 V=.100+-0.02+v(p6)*(v(clk6)-.20)
+Rd6 drv6 out6 90
+Bsupply6 clk6 0 I=max(0,v(p6)*v(drv6,out6)/90)
+Cout6 out6 0 5p
+Rupper6 out6 sync6 2420.0
+Vreturn6 g6 0 -0.02
+Rlower6 sync6 g6 9000.0
+Rbias6 clk6 sync6 103500
+Rpull6 sync6 0 25000.0
+Cpin6 sync6 0 25.0p
+Iloss6 0 sync6 -10.0u
+.meas tran vplus6 MIN v(clk6) FROM=2u TO=30u
+.meas tran vv6 MAX v(clk6) FROM=2u TO=30u
+.meas tran hipeak6 MAX v(sync6) FROM=2u TO=30u
+.meas tran lopeak6 MIN v(sync6) FROM=2u TO=30u
+.meas tran high6 FIND v(sync6) AT=19770.000000000004n
+.meas tran low6 FIND v(sync6) AT=20441.428571428572n
+.meas tran avg6 AVG i(Vy6) FROM=15u TO=30u
+Vy7 y7 0 SIN(3.6 .1 440k)
+Rf7 y7 clk7 363.0
+Cf7 clk7 0 0.035u
+Id7 clk7 0 297u
+Vp7 p7 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw7 drv7 0 V=.100+-0.02+v(p7)*(v(clk7)-.20)
+Rd7 drv7 out7 90
+Bsupply7 clk7 0 I=max(0,v(p7)*v(drv7,out7)/90)
+Cout7 out7 0 5p
+Rupper7 out7 sync7 2420.0
+Vreturn7 g7 0 -0.02
+Rlower7 sync7 g7 9000.0
+Rbias7 clk7 sync7 103500
+Rpull7 sync7 0 25000.0
+Cpin7 sync7 0 250.0p
+Iloss7 0 sync7 -10.0u
+.meas tran vplus7 MIN v(clk7) FROM=2u TO=30u
+.meas tran vv7 MAX v(clk7) FROM=2u TO=30u
+.meas tran hipeak7 MAX v(sync7) FROM=2u TO=30u
+.meas tran lopeak7 MIN v(sync7) FROM=2u TO=30u
+.meas tran high7 FIND v(sync7) AT=19770.000000000004n
+.meas tran low7 FIND v(sync7) AT=20441.428571428572n
+.meas tran avg7 AVG i(Vy7) FROM=15u TO=30u
+Vy8 y8 0 SIN(5.4 .1 560k)
+Rf8 y8 clk8 297.0
+Cf8 clk8 0 0.156u
+Id8 clk8 0 297u
+Vp8 p8 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw8 drv8 0 V=.100+0.02+v(p8)*(v(clk8)-.20)
+Rd8 drv8 out8 90
+Bsupply8 clk8 0 I=max(0,v(p8)*v(drv8,out8)/90)
+Cout8 out8 0 5p
+Rupper8 out8 sync8 1980.0
+Vreturn8 g8 0 0.02
+Rlower8 sync8 g8 11000.0
+Rbias8 clk8 sync8 96500
+Rpull8 sync8 0 1000000.0
+Cpin8 sync8 0 25.0p
+Iloss8 0 sync8 10.0u
+.meas tran vplus8 MIN v(clk8) FROM=2u TO=30u
+.meas tran vv8 MAX v(clk8) FROM=2u TO=30u
+.meas tran hipeak8 MAX v(sync8) FROM=2u TO=30u
+.meas tran lopeak8 MIN v(sync8) FROM=2u TO=30u
+.meas tran high8 FIND v(sync8) AT=19684.285714285717n
+.meas tran low8 FIND v(sync8) AT=20441.428571428572n
+.meas tran avg8 AVG i(Vy8) FROM=15u TO=30u
+Vy9 y9 0 SIN(5.4 .1 560k)
+Rf9 y9 clk9 297.0
+Cf9 clk9 0 0.156u
+Id9 clk9 0 297u
+Vp9 p9 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw9 drv9 0 V=.100+0.02+v(p9)*(v(clk9)-.20)
+Rd9 drv9 out9 90
+Bsupply9 clk9 0 I=max(0,v(p9)*v(drv9,out9)/90)
+Cout9 out9 0 5p
+Rupper9 out9 sync9 1980.0
+Vreturn9 g9 0 0.02
+Rlower9 sync9 g9 11000.0
+Rbias9 clk9 sync9 96500
+Rpull9 sync9 0 1000000.0
+Cpin9 sync9 0 250.0p
+Iloss9 0 sync9 10.0u
+.meas tran vplus9 MIN v(clk9) FROM=2u TO=30u
+.meas tran vv9 MAX v(clk9) FROM=2u TO=30u
+.meas tran hipeak9 MAX v(sync9) FROM=2u TO=30u
+.meas tran lopeak9 MIN v(sync9) FROM=2u TO=30u
+.meas tran high9 FIND v(sync9) AT=19684.285714285717n
+.meas tran low9 FIND v(sync9) AT=20441.428571428572n
+.meas tran avg9 AVG i(Vy9) FROM=15u TO=30u
+Vy10 y10 0 SIN(5.4 .1 440k)
+Rf10 y10 clk10 297.0
+Cf10 clk10 0 0.035u
+Id10 clk10 0 297u
+Vp10 p10 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw10 drv10 0 V=.100+0.02+v(p10)*(v(clk10)-.20)
+Rd10 drv10 out10 90
+Bsupply10 clk10 0 I=max(0,v(p10)*v(drv10,out10)/90)
+Cout10 out10 0 5p
+Rupper10 out10 sync10 1980.0
+Vreturn10 g10 0 0.02
+Rlower10 sync10 g10 11000.0
+Rbias10 clk10 sync10 96500
+Rpull10 sync10 0 1000000.0
+Cpin10 sync10 0 25.0p
+Iloss10 0 sync10 10.0u
+.meas tran vplus10 MIN v(clk10) FROM=2u TO=30u
+.meas tran vv10 MAX v(clk10) FROM=2u TO=30u
+.meas tran hipeak10 MAX v(sync10) FROM=2u TO=30u
+.meas tran lopeak10 MIN v(sync10) FROM=2u TO=30u
+.meas tran high10 FIND v(sync10) AT=19684.285714285717n
+.meas tran low10 FIND v(sync10) AT=20441.428571428572n
+.meas tran avg10 AVG i(Vy10) FROM=15u TO=30u
+Vy11 y11 0 SIN(5.4 .1 440k)
+Rf11 y11 clk11 297.0
+Cf11 clk11 0 0.035u
+Id11 clk11 0 297u
+Vp11 p11 0 PULSE(0 1 2000.0n 30n 30n 641.4285714285714n 1428.5714285714287n)
+Braw11 drv11 0 V=.100+0.02+v(p11)*(v(clk11)-.20)
+Rd11 drv11 out11 90
+Bsupply11 clk11 0 I=max(0,v(p11)*v(drv11,out11)/90)
+Cout11 out11 0 5p
+Rupper11 out11 sync11 1980.0
+Vreturn11 g11 0 0.02
+Rlower11 sync11 g11 11000.0
+Rbias11 clk11 sync11 96500
+Rpull11 sync11 0 1000000.0
+Cpin11 sync11 0 250.0p
+Iloss11 0 sync11 10.0u
+.meas tran vplus11 MIN v(clk11) FROM=2u TO=30u
+.meas tran vv11 MAX v(clk11) FROM=2u TO=30u
+.meas tran hipeak11 MAX v(sync11) FROM=2u TO=30u
+.meas tran lopeak11 MIN v(sync11) FROM=2u TO=30u
+.meas tran high11 FIND v(sync11) AT=19684.285714285717n
+.meas tran low11 FIND v(sync11) AT=20441.428571428572n
+.meas tran avg11 AVG i(Vy11) FROM=15u TO=30u
+Vy12 y12 0 SIN(5.4 .1 560k)
+Rf12 y12 clk12 297.0
+Cf12 clk12 0 0.156u
+Id12 clk12 0 297u
+Vp12 p12 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw12 drv12 0 V=.100+0.02+v(p12)*(v(clk12)-.20)
+Rd12 drv12 out12 90
+Bsupply12 clk12 0 I=max(0,v(p12)*v(drv12,out12)/90)
+Cout12 out12 0 5p
+Rupper12 out12 sync12 1980.0
+Vreturn12 g12 0 0.02
+Rlower12 sync12 g12 11000.0
+Rbias12 clk12 sync12 96500
+Rpull12 sync12 0 1000000.0
+Cpin12 sync12 0 25.0p
+Iloss12 0 sync12 10.0u
+.meas tran vplus12 MIN v(clk12) FROM=2u TO=30u
+.meas tran vv12 MAX v(clk12) FROM=2u TO=30u
+.meas tran hipeak12 MAX v(sync12) FROM=2u TO=30u
+.meas tran lopeak12 MIN v(sync12) FROM=2u TO=30u
+.meas tran high12 FIND v(sync12) AT=19770.000000000004n
+.meas tran low12 FIND v(sync12) AT=20441.428571428572n
+.meas tran avg12 AVG i(Vy12) FROM=15u TO=30u
+Vy13 y13 0 SIN(5.4 .1 560k)
+Rf13 y13 clk13 297.0
+Cf13 clk13 0 0.156u
+Id13 clk13 0 297u
+Vp13 p13 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw13 drv13 0 V=.100+0.02+v(p13)*(v(clk13)-.20)
+Rd13 drv13 out13 90
+Bsupply13 clk13 0 I=max(0,v(p13)*v(drv13,out13)/90)
+Cout13 out13 0 5p
+Rupper13 out13 sync13 1980.0
+Vreturn13 g13 0 0.02
+Rlower13 sync13 g13 11000.0
+Rbias13 clk13 sync13 96500
+Rpull13 sync13 0 1000000.0
+Cpin13 sync13 0 250.0p
+Iloss13 0 sync13 10.0u
+.meas tran vplus13 MIN v(clk13) FROM=2u TO=30u
+.meas tran vv13 MAX v(clk13) FROM=2u TO=30u
+.meas tran hipeak13 MAX v(sync13) FROM=2u TO=30u
+.meas tran lopeak13 MIN v(sync13) FROM=2u TO=30u
+.meas tran high13 FIND v(sync13) AT=19770.000000000004n
+.meas tran low13 FIND v(sync13) AT=20441.428571428572n
+.meas tran avg13 AVG i(Vy13) FROM=15u TO=30u
+Vy14 y14 0 SIN(5.4 .1 440k)
+Rf14 y14 clk14 297.0
+Cf14 clk14 0 0.035u
+Id14 clk14 0 297u
+Vp14 p14 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw14 drv14 0 V=.100+0.02+v(p14)*(v(clk14)-.20)
+Rd14 drv14 out14 90
+Bsupply14 clk14 0 I=max(0,v(p14)*v(drv14,out14)/90)
+Cout14 out14 0 5p
+Rupper14 out14 sync14 1980.0
+Vreturn14 g14 0 0.02
+Rlower14 sync14 g14 11000.0
+Rbias14 clk14 sync14 96500
+Rpull14 sync14 0 1000000.0
+Cpin14 sync14 0 25.0p
+Iloss14 0 sync14 10.0u
+.meas tran vplus14 MIN v(clk14) FROM=2u TO=30u
+.meas tran vv14 MAX v(clk14) FROM=2u TO=30u
+.meas tran hipeak14 MAX v(sync14) FROM=2u TO=30u
+.meas tran lopeak14 MIN v(sync14) FROM=2u TO=30u
+.meas tran high14 FIND v(sync14) AT=19770.000000000004n
+.meas tran low14 FIND v(sync14) AT=20441.428571428572n
+.meas tran avg14 AVG i(Vy14) FROM=15u TO=30u
+Vy15 y15 0 SIN(5.4 .1 440k)
+Rf15 y15 clk15 297.0
+Cf15 clk15 0 0.035u
+Id15 clk15 0 297u
+Vp15 p15 0 PULSE(0 1 2000.0n 30n 30n 727.1428571428572n 1428.5714285714287n)
+Braw15 drv15 0 V=.100+0.02+v(p15)*(v(clk15)-.20)
+Rd15 drv15 out15 90
+Bsupply15 clk15 0 I=max(0,v(p15)*v(drv15,out15)/90)
+Cout15 out15 0 5p
+Rupper15 out15 sync15 1980.0
+Vreturn15 g15 0 0.02
+Rlower15 sync15 g15 11000.0
+Rbias15 clk15 sync15 96500
+Rpull15 sync15 0 1000000.0
+Cpin15 sync15 0 250.0p
+Iloss15 0 sync15 10.0u
+.meas tran vplus15 MIN v(clk15) FROM=2u TO=30u
+.meas tran vv15 MAX v(clk15) FROM=2u TO=30u
+.meas tran hipeak15 MAX v(sync15) FROM=2u TO=30u
+.meas tran lopeak15 MIN v(sync15) FROM=2u TO=30u
+.meas tran high15 FIND v(sync15) AT=19770.000000000004n
+.meas tran low15 FIND v(sync15) AT=20441.428571428572n
+.meas tran avg15 AVG i(Vy15) FROM=15u TO=30u
+.tran 1n 30u 0 1n
+.end

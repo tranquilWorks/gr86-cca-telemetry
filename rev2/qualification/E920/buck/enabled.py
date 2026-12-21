@@ -12,6 +12,11 @@ from inlet import HERE, require, write
 import protection
 
 
+C132_PF=1500
+C135_PF=22
+C134_PF=1000
+C141_PF=1000
+
 def tests():
     # The reviewed case uses .8 V threshold, cold-to-hot KP probes and
     # 64 us on the positive tail. Cross both R signs, including 4% allowance
@@ -49,7 +54,7 @@ def tests():
 def install(block,cap,r6,r0,input_bias):
     lines=block.splitlines()
     parts={}
-    for ref,base,drift,d in zip(('C132','C134','C135','C141'),(1500,1000,22,1000),
+    for ref,base,drift,d in zip(('C132','C134','C135','C141'),(C132_PF,C134_PF,C135_PF,C141_PF),
                                 (.02,.06,.06,.06),cap,strict=True):
         parts[ref]=base*(1+d*drift)
     parts.update(R126=r6,R140=r0)

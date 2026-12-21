@@ -1,0 +1,47 @@
+# Return paths, antennas and fast edges
+
+**Engineering HOLD.** Use [the two plotted copper reconstructions](../checks/plated-HOLD.json), [native walks](../checks/si/paths-HOLD.csv) and [individual legs](../checks/si/legs-HOLD.csv) together. The paths include real component land centres and vertical travel between used layers. Unused plated length contributes capacitance even on a short flight. These checks bound selected geometric and linear models. Measure real drivers, loading and cable behavior before qualifying the assembly.
+
+## Reference continuity
+
+- [returns.py](returns.py) examines all 4,702 copper segments. [Every run](../checks/si/runs-HOLD.csv), [gap inventory](../checks/si/gaps-HOLD.csv), [field slices](../checks/si/fields-HOLD.csv), [summary](../checks/si/return-audit-HOLD.json). Among 1,757 selected segments on 135 nets the cuts comprise 577 local antipads and 15 on the isolated DISPLAY_EFUSE_RTN. Joining uninterrupted cuts along a path gives 4.271812 mm maximum and 0.450500 mm for CAN2_SCK. No unaccounted nonlocal cut on the selected signals. Across the wider inventory retain the four small extensions beyond the local clearance model on GPS_STORE, DISPLAY_LIMITED and DISPLAY_VIN_PROTECTED, maximum 0.084638 mm. No credit for bridging isolated returns with ground stitching.
+- The 592 selected transverse field slices and ten refinements compare each actual section with the reference restored. The smallest ratio is .282546. The largest refinement change is .013708. Charge residual ≤2.31 × 10⁻⁶ and the parallel-plate check validate the numerical reduction. A low ratio near an antipad still describes a real discontinuity. A transverse quasi-static solution alone does not bound radiation or the 3D current loop.
+- All 350 ground barrels have annular coverage and continuous 0.23 mm radius rings on the two plotted shields. [Nearest stitches](../checks/si/return-stitches-HOLD.csv) cover 519 other vias. The USB data maximum is 1.817412 mm, SD prefix 3.668208 mm and CAN2_SCK 1.150703 mm. These are centre distances. DISPLAY_LINE_GOOD is a much slower control with a 9.0642 mm separation. Inspect harness immunity and local ground potential on actual transitions.
+- [USB overlap](../checks/si/usb-return-HOLD.csv) gives 0 mm uncovered away from launches on both reference checks. [radio.py](radio.py) checks the entire width of [five In3 traces](../checks/si/antenna-paths-HOLD.csv) in the patch projection against both In1 and In4. The smaller remaining shield clearance is 0.78859 mm. Retain the 0.019635 mm² STATUS_LED exception on the additional In2 copper at the box edge. The two continuous shields are independent of that fill. No signal via is added under the patch.
+- The [module alignment and copper exclusions](../checks/si/antenna-HOLD.json) apply to the actual edge and locator bores. Nearest metal at the ESP antenna exclusion is the zone at +0.254766 mm. Keep the enclosure, heat spreader, cable, mounts and external environment out of the antenna regions. U401 is owner-fitted. First operating configuration uses the onboard patch with J401 empty. The optional external feed, exposed connector, ESD, module RF bias and enclosure require separate RF and transient qualification before external use.
+
+## Expansion CAN controller
+
+The longer lines are on the controller side of U1001. CAN2_H and CAN2_L run 10.249 and 11.794 mm on board and require an actual terminated harness. The corresponding SPI routes are 50.33–67.99 mm. Place R1008 on SCK 2.085 mm from U201, R1007 on MOSI 4.454 mm from U201, R1010 on CS 3.428 mm from U201 and R1009 on MISO 4.011 mm from U1001. **MISO is driven from the other end.** The [native graph and source locations](pathways.py) are checked before the electrical test.
+
+[Line solver](line_steps.py) · [Field inputs](../checks/si/termination-fields-HOLD.csv) · [1,920 steps](../checks/si/spi-steps-HOLD.csv) · [69 refinements](../checks/si/spi-fine-HOLD.csv) · [Peak, pulse and timing gates](../checks/si/spi-gates-HOLD.json)
+
+Use independent 1/3/6 ns linear full edges, 15/30/45/60 Ω drivers, 2/5/15/50 pF ends, two field profiles, the actual source and sink flights, 7.1 ps/mm vertical delay and .5 pF per via. A unit step scaled to 3.46 V covers the complementary fall by superposition in the linear network. Clamp diodes and data-dependent drive are outside this approximation. Maximum absolute far-end overshoot in the retained controls is 1.77045 V bypassed and .55200 V at 22 Ω. The 54.6/56/57.4 Ω fitted range has one crossing per step and ≤1.214 mV excursion. The spare to 3.60 V is ≥138.78 mV at either end. Repeating the extrema from 5 to 1.25 ps steps changes the far peak by at most .154 mV and settling by .00438 ns.
+
+The 56 Ω [CRCW0402 grade](https://www.vishay.com/docs/20035/dcrcwe3.pdf) sees up to 109.66 mW instantaneous, .28434 nJ per edge and 2.2861 mW averaged at 4.02 MHz. Preserve these independently. The [pulse application guide](https://www.vishay.com/docs/28810/pulseloadhandling.pdf) does not establish a nanosecond repetitive guarantee. Confirm the repetitive rating and actual edge at the terminations.
+
+The test reads 4 MHz mode 0, drive check and three 1 µs delays from the actual exchange routine. With the [MCP2518FD timing table](https://ww1.microchip.com/downloads/en/DeviceDoc/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf#page=80), full 5% settling of each leg and a 3.98–4.02 MHz clock screen, the longest settle is 25.053 ns. SDI setup and hold retain +94.586 and +94.326 ns. The SDO return leaves 54.963 ns for MCU sampling and skew after charging clock flight, controller delay and MISO flight. Verify actual GPIO, oscillator and interrupt behavior against the [module specification](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) and captures.
+
+[Parallel runs](../checks/si/parallel-HOLD.csv) · [1,440 coupled cases](../checks/si/coupled-HOLD.csv) · [13 refinements](../checks/si/coupled-fine-HOLD.csv) · [Coupled extrema](../checks/si/coupled-gates-HOLD.json)
+
+The modal screen collapses each same-layer overlap to a contiguous section. It exercises SCK against MOSI and INT with active and weak victim terminations and mirrored matched controls. Check the modal transformer against independent odd and even solutions, residual 3.47 pV or less. Maximum coupled victim excursion is 123.581 mV at the receiver and 125.366 mV at the other end. The smaller spare is **+14.615 mV** against 3.60 V. The finer run changes the selected peaks by ≤.020 mV. Verify simultaneously switching outputs, actual pull-up, nonlinear clamps and ground bounce. Do not count this margin twice.
+
+## USB, both plug orientations
+
+[Skew and ESD distances](../checks/si/skew-HOLD.csv) · [Cross section solver](channel.py) · [Process summary](../checks/si/channel-HOLD.csv) · [New sections](../checks/si/channel-new-HOLD.csv) · [Grid controls](../checks/si/channel-mesh-HOLD.csv)
+
+Pad-centre lengths A are 79.582887/79.583048 mm and B are 80.082887/80.082801 mm for D+/D−. The geometric mismatch is ≤.000162 mm. The longest path from a plug pin to D1201 is 5.499085 mm. Those distances include the launches. Propagation still depends on layer and surroundings. The odd-mode calculation binds identical cross sections to hashed [E9.12 controls](../../E912/checks/lines/process.csv), adds 105 new sections, reruns four anchors and adds two fine solves. Test 90 Ω differential ±10% separately from the finished minimum trace/space rules.
+
+| Section | Requested width / dielectric / copper in µm | Dk | Request Ω | Spare after a further mesh change |
+|---|---|---|---|---:|
+| Top | 220 / 203 / 70 | 4.3–4.5 | 82.437–94.203 | +1.222 Ω |
+| Bottom | 210 / 203 / 70 | 4.3–4.5 | 82.347–95.726 | +1.124 Ω |
+| Inner design | 150 / 160 / 35 | 4.5–4.7 | 85.331–93.024 | +4.031 Ω |
+| Alternative 7628B | 150 / 150 / 30 | 4.5–4.7 | 85.465–93.024 | +4.131 Ω |
+| Alternative 203, unchanged | 150 / 203 / 30 | 4.3–4.5 | 92.670–101.085 | **−2.433 Ω** |
+
+The request uses ±5 µm line width, ±3% dielectric thickness and ±5% foil. Wider process stresses fail on top, bottom and inner sections. A 175 µm inner rework on 203 µm dielectric is only a cross-section proposal. A different stack requires route, clearance, electrical, thermal and coupon checks with actual artwork. Require the supplier's finished stack, etched sections and impedance readback. No blanket width substitutions.
+
+[1,056 plug trials](../checks/si/usb-steps-HOLD.csv) · [18 refinements](../checks/si/usb-fine-HOLD.csv) · [Geometry and extrema](../checks/si/usb-step-gates-HOLD.json)
+
+Walk the exact tee and both arms, including the unused open pad, six via transitions, 22 Ω ±2.5% resistors, 2/8 pF terminations, 4/10 ns edges, alternate adjacent copper and [.7 pF typical D1201](https://www.ti.com/lit/ds/symlink/tpd2eusb30a.pdf). Use [USB 2.0 §7.1.1.1](https://www.alsa-project.org/files/pub/manuals/usb/usb_20.pdf#page=152) for the source impedance comparison. Include 28–44 Ω and the high-speed-capable source endpoints 40.5/49.5 Ω in the receive screen. Peak receive excursion ≤116.446 mV and spare **+23.553 mV** at 3.46 V including the fine-grid change. Maximum half-crossing mismatch is 52 ps. The extra 15 Ω receive challenge misses by 158.353 mV. The 45 Ω transmit termination represents the first flight only. Test both plug orientations, common mode, full cable and host, ESD path, actual receiver clamps, USB activity during logging and radiated and conducted emissions.

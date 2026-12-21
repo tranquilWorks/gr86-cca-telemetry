@@ -7,6 +7,7 @@
 #include <driver/sdmmc_host.h>
 #include <sdmmc_cmd.h>
 #include <sd_protocol_defs.h>
+#include "sd_dividers.h"
 #else
 #include <SD_MMC.h>
 #endif
@@ -30,7 +31,10 @@ struct EdgeCount {
   }
 } trips,contacts;
 std::atomic<uint32_t> qualified{0}, seated{0};
-std::atomic<bool> armed{false};
+// Only the worker issues a new lease. Other callers can invalidate
+// the one they sampled, even if they were suspended during a GPIO read.
+uint32_t nextLease=0;
+std::atomic<uint32_t> armed{0};
 sdmmc_card_t* card=nullptr;
 bool usable=true;
 void IRAM_ATTR trip(void*) {trips.latch();}
@@ -46,7 +50,7 @@ bool install(){
          gpio_isr_handler_add(cd,removeCard,nullptr)==ESP_OK;
 }
 void startDwell(){
-  armed.store(false);
+  armed.store(0);
   qualified.store(trips.load());
   seated.store(contacts.load());
 }
@@ -55,15 +59,19 @@ bool stable(){
          trips.load()==qualified.load() && contacts.load()==seated.load();
 }
 bool valid(){
-  if(armed.load() && stable())return true;
-  armed.store(false);
+  auto lease=armed.load();
+  if(!lease)return false;
+  if(stable())return armed.load()==lease;
+  // An old PG or contact sample must never disarm a later insertion.
+  armed.compare_exchange_strong(lease,0);
   return false;
 }
 bool arm(){
-  armed.store(usable && stable());
+  if(++nextLease==0)++nextLease;
+  armed.store(usable && stable()?nextLease:0);
   return valid();
 }
-void inhibit(){armed.store(false);}
+void inhibit(){armed.store(0);}
 // ESP-IDF 5.5 probes SDIO with CMD52 before its CMD0. On the S3,
 // the driver's CMD0 requests the controller's 80-clock initialization
 // sequence. Issue one first at 320 kHz, away from the 400 kHz ceiling.
@@ -71,18 +79,35 @@ void inhibit(){armed.store(false);}
 // ignore failures, so a failed attempt stays blocked through unmount.
 enum class Probe { fresh, failed, ready };
 Probe probe=Probe::failed;
+uint32_t requestedKHz=0,activeKHz=0;
+bool clockReadback(int slot){
+  int actual=0;
+  return clockPattern(slot,activeKHz) && sdmmc_host_get_real_freq(slot,&actual)==ESP_OK &&
+         actual==int(activeKHz);
+}
+bool programClock(int slot,uint32_t khz){
+  if(slot!=1)return false;
+  activeKHz=khz;
+  return valid() && sdmmc_host_set_card_clk(slot,khz)==ESP_OK &&
+         valid() && clockReadback(slot) && valid();
+}
+esp_err_t dataClock(int slot,uint32_t khz){
+  if(probe==Probe::ready && khz==requestedKHz && programClock(slot,khz))return ESP_OK;
+  // A clock/configuration fault is a media failure. Do not label it
+  // a power loss or bypass the one-retry terminal lock.
+  probe=Probe::failed;
+  return ESP_ERR_INVALID_STATE;
+}
 bool startup(int slot){
   probe=Probe::failed;
-  constexpr int khz=320;
-  int actual=0;
-  if(!valid() || sdmmc_host_set_card_clk(slot,khz)!=ESP_OK ||
-     !valid() || sdmmc_host_get_real_freq(slot,&actual)!=ESP_OK || actual!=khz)return false;
+  activeKHz=320;
+  if(!valid() || !clockReadback(slot) || !programClock(slot,320))return false;
   sdmmc_command_t idle{};
   idle.opcode=MMC_GO_IDLE_STATE;
   idle.flags=SCF_CMD_BC | SCF_RSP_R0;
   idle.timeout_ms=100;
   if(!valid() || sdmmc_host_do_transaction(slot,&idle)!=ESP_OK ||
-     idle.error!=ESP_OK || !valid())return false;
+     idle.error!=ESP_OK || !valid() || !clockPattern(slot,activeKHz))return false;
   probe=Probe::ready;
   return true;
 }
@@ -92,14 +117,19 @@ bool startup(int slot){
 esp_err_t command(int slot,sdmmc_command_t* cmd){
   if(probe==Probe::fresh && !startup(slot))return ESP_ERR_INVALID_STATE;
   if(probe!=Probe::ready || !valid())return ESP_ERR_INVALID_STATE;
-  const auto rc=sdmmc_host_do_transaction(slot,cmd);
-  return valid()?rc:ESP_ERR_INVALID_STATE;
+  if(clockPattern(slot,activeKHz) && valid()){
+    const auto rc=sdmmc_host_do_transaction(slot,cmd);
+    if(valid() && clockPattern(slot,activeKHz))return rc;
+  }
+  probe=Probe::failed;
+  return ESP_ERR_INVALID_STATE;
 }
 bool mount(unsigned clock){
   sdmmc_host_t host=SDMMC_HOST_DEFAULT();
   host.flags=SDMMC_HOST_FLAG_1BIT | SDMMC_HOST_FLAG_DEINIT_ARG;
   host.max_freq_khz=clock;
   host.do_transaction=command;
+  host.set_card_clk=dataClock;
   sdmmc_slot_config_t slot=SDMMC_SLOT_CONFIG_DEFAULT();
   slot.width=1;
   slot.clk=gpio_num_t(board::sdClock);
@@ -107,9 +137,13 @@ bool mount(unsigned clock){
   slot.d0=gpio_num_t(board::sdData0);
   esp_vfs_fat_sdmmc_mount_config_t cfg{};
   cfg.max_files=5; // format_if_mount_failed stays false
-  if(!valid() || card)return false;
+  if(!valid() || card || host.slot!=1 || (clock!=10000 && clock!=20000))return false;
+  requestedKHz=clock;
+  activeKHz=0;
   probe=Probe::fresh;
-  return esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK && card && probe==Probe::ready && valid();
+  return esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK &&
+         card && probe==Probe::ready && valid() && activeKHz==requestedKHz &&
+         clockReadback(host.slot) && valid();
 }
 void end(){
   inhibit();

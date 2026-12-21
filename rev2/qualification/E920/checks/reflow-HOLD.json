@@ -1,0 +1,19 @@
+{
+  "groups": {
+    "CGA3": 3,
+    "CGA4": 5,
+    "KEMET06": 5,
+    "KEMET08": 3,
+    "KEMET12": 1,
+    "Murata18": 63,
+    "Murata32": 2,
+    "TNPW06": 2
+  },
+  "lands": 168,
+  "manufacturing": "HOLD",
+  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+  "negative_tests": 504,
+  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "shift_per_axis_mm": 0.175,
+  "yaw_degrees": 2
+}

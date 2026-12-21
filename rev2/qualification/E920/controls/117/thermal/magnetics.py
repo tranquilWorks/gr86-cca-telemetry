@@ -1,0 +1,145 @@
+"""Independent DC magnetic and fault slopes. Neither is a control-loop simulation."""
+from itertools import product
+from math import sqrt
+from common import HERE,E,require,read
+from loads import fitted
+
+# Current comparison points from the manufacturers, not minimum guarantees.
+# None of the saturation entries specify dynamic short-circuit SOA.
+PARAM={
+ 'L121':dict(uh=22.,r=.0247*1.10,tref=20.,hot=155.,s10=3.,s30=6.5,
+    rated=6.,rise=50.,trip=5.3,trip_min=3.2,v=(8.,10.,12.,16.),out=(4.9005,5.0995),
+    load=(fitted(),.930),f=(440.,500.,560.),hs=.150,ls=.085),
+ 'L151':dict(uh=6.8,r=.0295,tref=25.,hot=165.,s10=3.2,s30=7.3,
+    rated=8.2,rise=40.,trip=4.41,trip_min=3.18,v=(4.55,4.67,5.,5.10),
+    out=(3.11605,3.3547,3.46),load=(.6616,.990),
+    f=(450.,469.,490.,15770./25.5,775.,790.),hs=.186,ls=.122)}
+
+
+def dcr(p,t):
+    return p['r']*(1.+.00393*(t-p['tref']))
+
+
+def winding():
+    for ref,p in PARAM.items():
+        for t,l,v,vo,f,i in product((-40.,25.,125.,p['hot']),(.8*.7,.8*.8,.8,1.,1.2),
+                                   p['v'],p['out'],p['f'],p['load']):
+            r=dcr(p,t)
+            inductance=l*p['uh']
+            on=v-vo-i*(p['hs']+r)
+            off=vo+i*(p['ls']+r)
+            d=off/(on+off)
+            require(0<d<1,'DC duty')
+            change=d*on*1000/(inductance*f)
+            require(abs(change-(1-d)*off*1000/(inductance*f))<1.e-12,'volt second balance')
+            rms=sqrt(i*i+change**2/12)
+            high=i+change/2
+            coil=rms**2*r
+            fet=rms**2*(d*p['hs']+(1-d)*p['ls'])
+            active=ref=='L121'or(490<=f<=775 and i<=.6616)
+            yield dict(ref=ref,coil_C=t,line_V=v,out_V=vo,DC_A=i,kHz=f,uh=inductance,
+                addressed=active and l>=.64 and t<=125,hot_DCR_mOhm=r*1000,
+                duty=d,ripple_A=change,RMS_A=rms,peak_A=high,valley_A=i-change/2,
+                trip_min_spare_A=p['trip_min']-high,ten_pct_typ_spare_A=p['s10']-high,
+                thirty_pct_typ_spare_A=p['s30']-high,
+                current_1250mA_spare_A=1.25-high if ref=='L121'else 'n/a',
+                power_link_mW=coil*1000,semiconductors_mW=fet*1000,
+                maker_test_scale_K=p['rise']*(rms/p['rated'])**2,
+                continuous_hot_headroom_K=p['hot']-t)
+
+
+def conversion():
+    # Worst conduction, ripple and switching terms grouped at each
+    # operating point with all DC resistance and temperature corners.
+    groups={}
+    for row in winding():
+        if not row['addressed']:continue
+        k=tuple(row[j]for j in ('ref','line_V','kHz','DC_A'))
+        groups.setdefault(k,[]).append(row)
+    for (ref,v,f,i),rows in groups.items():
+        for edge,extra in product((10.,40.,50.,80.),(0.,100.,400.,800.)):
+            def loss(r):
+                return (r['power_link_mW']+r['semiconductors_mW'])*.001+(
+                    .5*v*r['peak_A']*edge+extra)*f*1.e-6
+            worst=max(rows,key=loss)
+            # Independent envelope, including all added energy in the
+            # magnetic hot spot as a bounding stress.
+            cap=min(i*r['out_V']*.25 for r in rows)
+            total=loss(worst)
+            fixed=total-extra*f*1.e-6
+            power=worst['power_link_mW']*.001+extra*f*1.e-6
+            temp=PARAM[ref]['hot']
+            useful=cap*4.
+            yield dict(ref=ref,input_V=v,kHz=f,dc_A=i,edge_ns=edge,core_plus_other_nJ=extra,
+                worst_loss_W=total,at_least_eta=useful/(useful+total),
+                eta80_room_mW=1.e3*(cap-total),
+                max_extra_nJ_for_eta80=1.e6*(cap-fixed)/f,forced_magnet_W=power,
+                max_coil_path_at_105C_K_W=(temp-105.)/power,
+                entire_loss_60K_W_at_60_C=60.+total*60.,
+                entire_loss_70K_W_at_60_C=60.+total*70.)
+
+
+def fault():
+    # During a bolted short set VO, HS loss and winding loss to zero.
+    # The short-time slope is then bounded only for the stated minimum
+    # incremental inductance. Do not extrapolate the normal model into
+    # uncharacterized saturation or assume asynchronous fault clearance.
+    for ref,p in PARAM.items():
+        source=(8.,12.,16.,24.,40.,60.)if ref=='L121'else(4.55,5.10,6.,16.)
+        for v,retain,delay in product(source,(.8,.7,.5,.2),(0.,150.,300.,600.,1200.)):
+            inductance=p['uh']*.8*retain
+            slope=v/inductance
+            trip=p['trip']
+            high=trip+slope*delay*.001
+            yield dict(ref=ref,vin_V=v,retain_fraction=retain,floor_uH=inductance,
+                  threshold_A=trip,extra_delay_ns=delay,slope_A_us=slope,
+                  post_trip_peak_A=high,margin_to_10pct_A=p['s10']-high,
+                  margin_to_30pct_A=p['s30']-high,
+                  max_delay_to_30pct_ns=1.e3*(p['s30']-trip)/slope,
+                  required_min_uH=(v*delay*.001)/(p['s30']-trip),
+                  stored_at_peak_uJ=.5*inductance*high**2,
+                  instantaneous_copper_W=dcr(p,p['hot'])*high**2,
+                  qualified=False)
+
+
+def derating():
+    table=next(q for q in read(E/'buck/thresholds4-HOLD.csv')if q['case']=='run16')
+    # Upper power, P70, end temperature. Use the 0.1625 W project
+    # limit as well as the component curve where it applies.
+    tests={'R126':(float(table['R126_upper_W_max']),.125,155.),
+           'R128':(.930**2*.042,.25,170.),'R151':(.800**2*.159,.25,170.),
+           'R153':(.6616**2*.108,.40,155.),'R177':(.6616**2*.038,.40,155.),
+           'R175':(5.8**2/(25500*.967),.100,155.),'R176':(.45**2*.035,.40,155.),
+           'R181':(.001**2*363.,.100,155.),'R178':(1.1**2/72540.,.100,155.),
+           'R179':(5.5**2*2420./(1980.+9000.)**2,.100,155.),
+           'R180':(5.5**2/9000.,.100,155.),'R182':(5.5**2/90000.,.100,155.),
+           'R1405':(3.49**2/173700.,.100,155.),'R1406':(3.49**2/173700.,.100,155.),
+           'R413':(3.83**2/171.,.25,155.),'R414':(3.83**2/967000,.125,155.),
+           'R131':(.45**2*.050,.40,155.),'R136':(.45**2*.050,.40,155.)}
+    for ref,(watts,base,stop) in tests.items():
+        for ambient in (60.,70.,85.,105.,115.,125.,140.,155.):
+            limit=base*max(0.,min(1.,(stop-ambient)/(stop-70.)))
+            if ref in ('R128','R151','R176'):limit=min(limit,.1625)
+            yield dict(ref=ref,ambient_C=ambient,applied_mW=watts*1000,
+                 assumed_P70_mW=base*1000,zero_at_C=stop,limit_mW=limit*1000,
+                 margin_mW=(limit-watts)*1000,maximum_ambient_C=stop-(stop-70.)*watts/base)
+
+
+def discharge():
+    for q in read(E/'auxiliary/pulse-HOLD.csv'):
+        n=lambda key:float(q[key])
+        cap=n('onboard_uF')+n('sd_uF')
+        energy=n('total_mJ')
+        base=cap*3.46**2*.0005+n('magnetic_plus_overlap_mJ')
+        require(energy>=base and energy-base<.01,'discharge energy')
+        for period in (140.,500.,2000.):
+            mean=energy/period
+            pulse=n('peak_W')
+            yield dict(onboard_uF=n('onboard_uF'),socket_uF=n('sd_uF'),peak_winding_A=n('IL_A'),
+                  cap_plus_overlap_mJ=base,applied_mJ=energy,assumed_period_ms=period,
+                  mean_mW=mean*1000,peak_W=pulse,energy_equivalent_us=1000.*energy/pulse,
+                  preheat_150K_W_K=150.*(mean+n('tail_W')),
+                  Zth_limit_60C_K_W=(60.-150.*(mean+n('tail_W')))/pulse,
+                  stuck_theta_limit_60C_K_W=60./pulse,
+                  energy_only_spare_us=n('energy_only_spare_us'),
+                  freewheel_spare_us=n('freewheel_spare_us'))
