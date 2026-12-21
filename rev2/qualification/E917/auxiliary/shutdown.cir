@@ -1,0 +1,385 @@
+E917 U153 cutoff and PMOS discharge check
+.options method=gear reltol=1e-6 abstol=1e-12
+.model pm PMOS (LEVEL=1 VTO=-.9 KP=7 RD=.025 RS=.025 IS=1e-13)
+.model shed SW (RON=.001 ROFF=1e10 VT=.5 VH=.01)
+.model shunt SW (RON=.750 ROFF=1e10 VT=2.5 VH=.001)
+.model u153 SW (RON=.05 ROFF=1e10 VT=.5 VH=.01)
+Vrail supply 0 3.46
+Vrun en 0 PWL(0 1 .99999m 1 1m 0)
+Vdisc disc 0 PWL(0 0 1.00001m 0 1.00002m 1 5.200m 1 5.201m 0)
+Ven0 ctl0 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc0 supply src0 en 0 shed
+Clocal0 src0 0 50u
+R154x0 src0 0 1033
+Vdr0 dr0 0 PWL(0 0 1.1499899999999998m 0 1.15m 0.0 1.16m 0.0 1.16001m 0)
+Sdis0 src0 q0 disc 0 shed
+S156x0 bleeder0 0 dr0 0 shunt
+R173x0 cell0 draind0 4.982
+Vsh0 draind0 bleeder0 0
+R165x0 q0 0 4.418
+R172x0 src0 gate0 103.3k
+B155x0 ctl155x0 0 V=.5+.5*tanh((3.116-v(tap0))/.001)
+Rlat0 ctl155x0 det0 30k
+Clat0 det0 0 1n
+Bsink0 gate0 0 I=v(gate0)*(1e-10+(.5+.5*tanh((v(det0)-.63)/.015))/150)
+Cgs0 gate0 tap0 2n
+Cgd0 gate0 cell0 .4n
+S153x0 src0 out0 ctl0 0 u153
+Coff0 out0 0 100p
+Csn0 tap0 0 22p
+Brev0 out0 src0 I=11u*(1-v(ctl0))
+R158x0 out0 met0 4.418
+Vmet0 met0 tap0 0
+R168x0 tap0 0 1002.5
+M155x0 cell0 gate0 tap0 tap0 pm W=1u L=1u
+R171x0 tap0 cell0 340.89
+Resr0 cell0 core0 .018
+C206x0 core0 0 816u
+.meas tran lo0 MIN i(Vmet0) FROM=1m TO=1.05m
+.meas tran hi0 MAX v(src0) FROM=5.2m TO=141m
+.meas tran cell0 FIND v(core0) AT=141m
+.meas tran flush0 FIND v(core0) AT=5.2m
+.meas tran pk0 MAX i(Vsh0) FROM=1m TO=5.2m
+.meas tran heat0 INTEG par('v(cell0)*i(Vsh0)') FROM=1m TO=5.2m
+Ven1 ctl1 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc1 supply src1 en 0 shed
+Clocal1 src1 0 150u
+R154x1 src1 0 1033
+Vdr1 dr1 0 PWL(0 0 1.1499899999999998m 0 1.15m 0.0 1.16m 0.0 1.16001m 0)
+Sdis1 src1 q1 disc 0 shed
+S156x1 bleeder1 0 dr1 0 shunt
+R173x1 cell1 draind1 4.982
+Vsh1 draind1 bleeder1 0
+R165x1 q1 0 5.731
+R172x1 src1 gate1 103.3k
+B155x1 ctl155x1 0 V=.5+.5*tanh((3.116-v(tap1))/.001)
+Rlat1 ctl155x1 det1 30k
+Clat1 det1 0 1n
+Bsink1 gate1 0 I=v(gate1)*(1e-10+(.5+.5*tanh((v(det1)-.63)/.015))/150)
+Cgs1 gate1 tap1 2n
+Cgd1 gate1 cell1 .4n
+S153x1 src1 out1 ctl1 0 u153
+Coff1 out1 0 100p
+Csn1 tap1 0 22p
+Brev1 out1 src1 I=11u*(1-v(ctl1))
+R158x1 out1 met1 4.418
+Vmet1 met1 tap1 0
+R168x1 tap1 0 1002.5
+M155x1 cell1 gate1 tap1 tap1 pm W=1u L=1u
+R171x1 tap1 cell1 340.89
+Resr1 cell1 core1 .018
+C206x1 core1 0 816u
+.meas tran lo1 MIN i(Vmet1) FROM=1m TO=1.05m
+.meas tran hi1 MAX v(src1) FROM=5.2m TO=141m
+.meas tran cell1 FIND v(core1) AT=141m
+.meas tran flush1 FIND v(core1) AT=5.2m
+.meas tran pk1 MAX i(Vsh1) FROM=1m TO=5.2m
+.meas tran heat1 INTEG par('v(cell1)*i(Vsh1)') FROM=1m TO=5.2m
+Ven2 ctl2 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc2 supply src2 en 0 shed
+Clocal2 src2 0 150u
+R154x2 src2 0 1033
+Vdr2 dr2 0 PWL(0 0 1.1499899999999998m 0 1.15m 0.0 1.16m 0.0 1.16001m 0)
+Sdis2 src2 q2 disc 0 shed
+S156x2 bleeder2 0 dr2 0 shunt
+R173x2 cell2 draind2 4.982
+Vsh2 draind2 bleeder2 0
+R165x2 q2 0 5.731
+R172x2 src2 gate2 103.3k
+B155x2 ctl155x2 0 V=.5+.5*tanh((3.116-v(tap2))/.001)
+Rlat2 ctl155x2 det2 30k
+Clat2 det2 0 1n
+Bsink2 gate2 0 I=v(gate2)*(1e-10+(.5+.5*tanh((v(det2)-.63)/.015))/150)
+Cgs2 gate2 tap2 2n
+Cgd2 gate2 cell2 .4n
+S153x2 src2 out2 ctl2 0 u153
+Coff2 out2 0 100p
+Csn2 tap2 0 22p
+Brev2 out2 src2 I=11u*(1-v(ctl2))
+R158x2 out2 met2 4.418
+Vmet2 met2 tap2 0
+R168x2 tap2 0 1002.5
+M155x2 cell2 gate2 tap2 tap2 pm W=1u L=1u
+R171x2 tap2 cell2 340.89
+Resr2 cell2 core2 .018
+C206x2 core2 0 1432.08u
+.meas tran lo2 MIN i(Vmet2) FROM=1m TO=1.05m
+.meas tran hi2 MAX v(src2) FROM=5.2m TO=141m
+.meas tran cell2 FIND v(core2) AT=141m
+.meas tran flush2 FIND v(core2) AT=5.2m
+.meas tran pk2 MAX i(Vsh2) FROM=1m TO=5.2m
+.meas tran heat2 INTEG par('v(cell2)*i(Vsh2)') FROM=1m TO=5.2m
+Ven3 ctl3 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc3 supply src3 en 0 shed
+Clocal3 src3 0 300u
+R154x3 src3 0 1033
+Vdr3 dr3 0 PWL(0 0 1.1499899999999998m 0 1.15m 0.0 1.16m 0.0 1.16001m 0)
+Sdis3 src3 q3 disc 0 shed
+S156x3 bleeder3 0 dr3 0 shunt
+R173x3 cell3 draind3 4.982
+Vsh3 draind3 bleeder3 0
+R165x3 q3 0 5.731
+R172x3 src3 gate3 103.3k
+B155x3 ctl155x3 0 V=.5+.5*tanh((3.116-v(tap3))/.001)
+Rlat3 ctl155x3 det3 30k
+Clat3 det3 0 1n
+Bsink3 gate3 0 I=v(gate3)*(1e-10+(.5+.5*tanh((v(det3)-.63)/.015))/150)
+Cgs3 gate3 tap3 2n
+Cgd3 gate3 cell3 .4n
+S153x3 src3 out3 ctl3 0 u153
+Coff3 out3 0 100p
+Csn3 tap3 0 22p
+Brev3 out3 src3 I=11u*(1-v(ctl3))
+R158x3 out3 met3 4.418
+Vmet3 met3 tap3 0
+R168x3 tap3 0 1002.5
+M155x3 cell3 gate3 tap3 tap3 pm W=1u L=1u
+R171x3 tap3 cell3 340.89
+Resr3 cell3 core3 .018
+C206x3 core3 0 1432.08u
+.meas tran lo3 MIN i(Vmet3) FROM=1m TO=1.05m
+.meas tran hi3 MAX v(src3) FROM=5.2m TO=141m
+.meas tran cell3 FIND v(core3) AT=141m
+.meas tran flush3 FIND v(core3) AT=5.2m
+.meas tran pk3 MAX i(Vsh3) FROM=1m TO=5.2m
+.meas tran heat3 INTEG par('v(cell3)*i(Vsh3)') FROM=1m TO=5.2m
+Ven4 ctl4 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc4 supply src4 en 0 shed
+Clocal4 src4 0 330u
+R154x4 src4 0 1033
+Vdr4 dr4 0 PWL(0 0 1.1499899999999998m 0 1.15m 0.0 1.16m 0.0 1.16001m 0)
+Sdis4 src4 q4 disc 0 shed
+S156x4 bleeder4 0 dr4 0 shunt
+R173x4 cell4 draind4 4.982
+Vsh4 draind4 bleeder4 0
+R165x4 q4 0 5.731
+R172x4 src4 gate4 103.3k
+B155x4 ctl155x4 0 V=.5+.5*tanh((3.116-v(tap4))/.001)
+Rlat4 ctl155x4 det4 30k
+Clat4 det4 0 1n
+Bsink4 gate4 0 I=v(gate4)*(1e-10+(.5+.5*tanh((v(det4)-.63)/.015))/150)
+Cgs4 gate4 tap4 2n
+Cgd4 gate4 cell4 .4n
+S153x4 src4 out4 ctl4 0 u153
+Coff4 out4 0 100p
+Csn4 tap4 0 22p
+Brev4 out4 src4 I=11u*(1-v(ctl4))
+R158x4 out4 met4 4.418
+Vmet4 met4 tap4 0
+R168x4 tap4 0 1002.5
+M155x4 cell4 gate4 tap4 tap4 pm W=1u L=1u
+R171x4 tap4 cell4 340.89
+Resr4 cell4 core4 .018
+C206x4 core4 0 1432.08u
+.meas tran lo4 MIN i(Vmet4) FROM=1m TO=1.05m
+.meas tran hi4 MAX v(src4) FROM=5.2m TO=141m
+.meas tran cell4 FIND v(core4) AT=141m
+.meas tran flush4 FIND v(core4) AT=5.2m
+.meas tran pk4 MAX i(Vsh4) FROM=1m TO=5.2m
+.meas tran heat4 INTEG par('v(cell4)*i(Vsh4)') FROM=1m TO=5.2m
+Ven5 ctl5 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc5 supply src5 en 0 shed
+Clocal5 src5 0 50u
+R154x5 src5 0 1033
+Vdr5 dr5 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 5.199999999999999m 2.6 5.200009999999999m 0)
+Sdis5 src5 q5 dr5 0 shed
+S156x5 bleeder5 0 dr5 0 shunt
+R173x5 cell5 draind5 4.982
+Vsh5 draind5 bleeder5 0
+R165x5 q5 0 4.418
+R172x5 src5 gate5 103.3k
+B155x5 ctl155x5 0 V=.5+.5*tanh((3.116-v(tap5))/.001)
+Rlat5 ctl155x5 det5 30k
+Clat5 det5 0 1n
+Bsink5 gate5 0 I=v(gate5)*(1e-10+(.5+.5*tanh((v(det5)-.63)/.015))/150)
+Cgs5 gate5 tap5 2n
+Cgd5 gate5 cell5 .4n
+S153x5 src5 out5 ctl5 0 u153
+Coff5 out5 0 100p
+Csn5 tap5 0 22p
+Brev5 out5 src5 I=11u*(1-v(ctl5))
+R158x5 out5 met5 4.418
+Vmet5 met5 tap5 0
+R168x5 tap5 0 1002.5
+M155x5 cell5 gate5 tap5 tap5 pm W=1u L=1u
+R171x5 tap5 cell5 340.89
+Resr5 cell5 core5 .018
+C206x5 core5 0 816u
+.meas tran lo5 MIN i(Vmet5) FROM=1m TO=1.05m
+.meas tran hi5 MAX v(src5) FROM=5.2m TO=141m
+.meas tran cell5 FIND v(core5) AT=141m
+.meas tran flush5 FIND v(core5) AT=5.2m
+.meas tran pk5 MAX i(Vsh5) FROM=1m TO=5.2m
+.meas tran heat5 INTEG par('v(cell5)*i(Vsh5)') FROM=1m TO=5.2m
+Ven6 ctl6 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc6 supply src6 en 0 shed
+Clocal6 src6 0 150u
+R154x6 src6 0 1033
+Vdr6 dr6 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 5.199999999999999m 2.6 5.200009999999999m 0)
+Sdis6 src6 q6 dr6 0 shed
+S156x6 bleeder6 0 dr6 0 shunt
+R173x6 cell6 draind6 4.982
+Vsh6 draind6 bleeder6 0
+R165x6 q6 0 5.731
+R172x6 src6 gate6 103.3k
+B155x6 ctl155x6 0 V=.5+.5*tanh((3.116-v(tap6))/.001)
+Rlat6 ctl155x6 det6 30k
+Clat6 det6 0 1n
+Bsink6 gate6 0 I=v(gate6)*(1e-10+(.5+.5*tanh((v(det6)-.63)/.015))/150)
+Cgs6 gate6 tap6 2n
+Cgd6 gate6 cell6 .4n
+S153x6 src6 out6 ctl6 0 u153
+Coff6 out6 0 100p
+Csn6 tap6 0 22p
+Brev6 out6 src6 I=11u*(1-v(ctl6))
+R158x6 out6 met6 4.418
+Vmet6 met6 tap6 0
+R168x6 tap6 0 1002.5
+M155x6 cell6 gate6 tap6 tap6 pm W=1u L=1u
+R171x6 tap6 cell6 340.89
+Resr6 cell6 core6 .018
+C206x6 core6 0 816u
+.meas tran lo6 MIN i(Vmet6) FROM=1m TO=1.05m
+.meas tran hi6 MAX v(src6) FROM=5.2m TO=141m
+.meas tran cell6 FIND v(core6) AT=141m
+.meas tran flush6 FIND v(core6) AT=5.2m
+.meas tran pk6 MAX i(Vsh6) FROM=1m TO=5.2m
+.meas tran heat6 INTEG par('v(cell6)*i(Vsh6)') FROM=1m TO=5.2m
+Ven7 ctl7 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc7 supply src7 en 0 shed
+Clocal7 src7 0 150u
+R154x7 src7 0 1033
+Vdr7 dr7 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 5.199999999999999m 2.6 5.200009999999999m 0)
+Sdis7 src7 q7 dr7 0 shed
+S156x7 bleeder7 0 dr7 0 shunt
+R173x7 cell7 draind7 4.982
+Vsh7 draind7 bleeder7 0
+R165x7 q7 0 5.731
+R172x7 src7 gate7 103.3k
+B155x7 ctl155x7 0 V=.5+.5*tanh((3.116-v(tap7))/.001)
+Rlat7 ctl155x7 det7 30k
+Clat7 det7 0 1n
+Bsink7 gate7 0 I=v(gate7)*(1e-10+(.5+.5*tanh((v(det7)-.63)/.015))/150)
+Cgs7 gate7 tap7 2n
+Cgd7 gate7 cell7 .4n
+S153x7 src7 out7 ctl7 0 u153
+Coff7 out7 0 100p
+Csn7 tap7 0 22p
+Brev7 out7 src7 I=11u*(1-v(ctl7))
+R158x7 out7 met7 4.418
+Vmet7 met7 tap7 0
+R168x7 tap7 0 1002.5
+M155x7 cell7 gate7 tap7 tap7 pm W=1u L=1u
+R171x7 tap7 cell7 340.89
+Resr7 cell7 core7 .018
+C206x7 core7 0 1432.08u
+.meas tran lo7 MIN i(Vmet7) FROM=1m TO=1.05m
+.meas tran hi7 MAX v(src7) FROM=5.2m TO=141m
+.meas tran cell7 FIND v(core7) AT=141m
+.meas tran flush7 FIND v(core7) AT=5.2m
+.meas tran pk7 MAX i(Vsh7) FROM=1m TO=5.2m
+.meas tran heat7 INTEG par('v(cell7)*i(Vsh7)') FROM=1m TO=5.2m
+Ven8 ctl8 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc8 supply src8 en 0 shed
+Clocal8 src8 0 150u
+R154x8 src8 0 1033
+Vdr8 dr8 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 2.15m 2.6 2.15001m 0)
+Sdis8 src8 q8 disc 0 shed
+S156x8 bleeder8 0 dr8 0 shunt
+R173x8 cell8 draind8 4.982
+Vsh8 draind8 bleeder8 0
+R165x8 q8 0 5.731
+R172x8 src8 gate8 103.3k
+B155x8 ctl155x8 0 V=.5+.5*tanh((3.116-v(tap8))/.001)
+Rlat8 ctl155x8 det8 30k
+Clat8 det8 0 1n
+Bsink8 gate8 0 I=v(gate8)*(1e-10+(.5+.5*tanh((v(det8)-.63)/.015))/150)
+Cgs8 gate8 tap8 2n
+Cgd8 gate8 cell8 .4n
+S153x8 src8 out8 ctl8 0 u153
+Coff8 out8 0 100p
+Csn8 tap8 0 22p
+Brev8 out8 src8 I=11u*(1-v(ctl8))
+R158x8 out8 met8 4.418
+Vmet8 met8 tap8 0
+R168x8 tap8 0 1002.5
+M155x8 cell8 gate8 tap8 tap8 pm W=1u L=1u
+R171x8 tap8 cell8 340.89
+Resr8 cell8 core8 .018
+C206x8 core8 0 816u
+.meas tran lo8 MIN i(Vmet8) FROM=1m TO=1.05m
+.meas tran hi8 MAX v(src8) FROM=5.2m TO=141m
+.meas tran cell8 FIND v(core8) AT=141m
+.meas tran flush8 FIND v(core8) AT=5.2m
+.meas tran pk8 MAX i(Vsh8) FROM=1m TO=5.2m
+.meas tran heat8 INTEG par('v(cell8)*i(Vsh8)') FROM=1m TO=5.2m
+Ven9 ctl9 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc9 supply src9 en 0 shed
+Clocal9 src9 0 150u
+R154x9 src9 0 1033
+Vdr9 dr9 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 5.199999999999999m 2.6 5.200009999999999m 0)
+Sdis9 src9 q9 dr9 0 shed
+S156x9 bleeder9 0 dr9 0 shunt
+R173x9 cell9 draind9 4.982
+Vsh9 draind9 bleeder9 0
+R165x9 q9 0 5.731
+R172x9 src9 gate9 103.3k
+B155x9 ctl155x9 0 V=.5+.5*tanh((3.116-v(tap9))/.001)
+Rlat9 ctl155x9 det9 30k
+Clat9 det9 0 1n
+Bsink9 gate9 0 I=v(gate9)*(1e-10+(.5+.5*tanh((v(det9)-.63)/.015))/150)
+Cgs9 gate9 tap9 2n
+Cgd9 gate9 cell9 .4n
+S153x9 src9 out9 ctl9 0 u153
+Coff9 out9 0 100p
+Csn9 tap9 0 22p
+Brev9 out9 src9 I=11u*(1-v(ctl9))
+R158x9 out9 met9 4.418
+Vmet9 met9 tap9 0
+R168x9 tap9 0 1002.5
+M155x9 cell9 gate9 tap9 tap9 pm W=1u L=1u
+R171x9 tap9 cell9 340.89
+Resr9 cell9 core9 .018
+C206x9 core9 0 544u
+.meas tran lo9 MIN i(Vmet9) FROM=1m TO=1.05m
+.meas tran hi9 MAX v(src9) FROM=5.2m TO=141m
+.meas tran cell9 FIND v(core9) AT=141m
+.meas tran flush9 FIND v(core9) AT=5.2m
+.meas tran pk9 MAX i(Vsh9) FROM=1m TO=5.2m
+.meas tran heat9 INTEG par('v(cell9)*i(Vsh9)') FROM=1m TO=5.2m
+Ven10 ctl10 0 PWL(0 1 1049.99u 1 1050u 0)
+Ssrc10 supply src10 en 0 shed
+Clocal10 src10 0 330u
+R154x10 src10 0 1033
+Vdr10 dr10 0 PWL(0 0 1.1499899999999998m 0 1.15m 2.6 5.199999999999999m 2.6 5.200009999999999m 0)
+Sdis10 src10 q10 dr10 0 shed
+S156x10 bleeder10 0 dr10 0 shunt
+R173x10 cell10 draind10 4.982
+Vsh10 draind10 bleeder10 0
+R165x10 q10 0 5.731
+R172x10 src10 gate10 103.3k
+B155x10 ctl155x10 0 V=.5+.5*tanh((3.116-v(tap10))/.001)
+Rlat10 ctl155x10 det10 30k
+Clat10 det10 0 1n
+Bsink10 gate10 0 I=v(gate10)*(1e-10+(.5+.5*tanh((v(det10)-.63)/.015))/150)
+Cgs10 gate10 tap10 2n
+Cgd10 gate10 cell10 .4n
+S153x10 src10 out10 ctl10 0 u153
+Coff10 out10 0 100p
+Csn10 tap10 0 22p
+Brev10 out10 src10 I=11u*(1-v(ctl10))
+R158x10 out10 met10 4.418
+Vmet10 met10 tap10 0
+R168x10 tap10 0 1002.5
+M155x10 cell10 gate10 tap10 tap10 pm W=1u L=1u
+R171x10 tap10 cell10 340.89
+Resr10 cell10 core10 .018
+C206x10 core10 0 1432.08u
+.meas tran lo10 MIN i(Vmet10) FROM=1m TO=1.05m
+.meas tran hi10 MAX v(src10) FROM=5.2m TO=141m
+.meas tran cell10 FIND v(core10) AT=141m
+.meas tran flush10 FIND v(core10) AT=5.2m
+.meas tran pk10 MAX i(Vsh10) FROM=1m TO=5.2m
+.meas tran heat10 INTEG par('v(cell10)*i(Vsh10)') FROM=1m TO=5.2m
+.tran 5u 141m 0 5u
+.end

@@ -1,0 +1,106 @@
+100 native component bindings and two refusal controls checked
+62 switched cases, 460 phases, 24 inlet cases. Controls and open findings retained.
+service14
+fine14
+causal10
+hot16
+front 0 0.2127 0.6726 -0.0 11.5078 9.8814 11.0573
+hotFine16
+upper16
+upperLowC16
+lowHighC16
+combined912
+extraLocal912
+stacked912
+stackedHigh
+prebias25
+front 1 0.375 0.666 -0.0 11.5123 9.8404 11.2103
+prebias51
+partialSS
+control8
+crank5
+crankLate
+front 2 0.2329 0.6678 -0.0 11.5081 9.8565 11.1807
+crankLow
+chatter5
+noFF
+guideFF
+directBackup
+front 3 0.2127 0.6726 -0.0 11.5048 9.8801 11.0573
+delayedBackup
+maxLDO
+front 4 0.3278 0.666 -0.0 11.5092 9.84 11.2103
+fastLDO
+nomLDO
+hot12
+slow16
+slopeStress
+fitted912
+veryLight
+isolatedLimit
+lumped912
+front 5 0.1587 0.2365 0.0 15.6788 13.4841 15.3214
+double912
+loss912
+lowerDuty
+upperDuty
+lowerDutyLoss
+lumped16
+offPWM
+stress14
+prior100
+front 6 0.3814 0.2275 0.0 15.6818 13.4412 15.4198
+prior100hot
+source22
+source100
+source22low
+source22high
+exact912
+returnEN
+front 7 0.2387 0.2296 0.0 15.6775 13.4573 15.4034
+front 8 0.1587 0.2365 0.0 15.6739 13.4813 15.3214
+returnFine
+front 9 0.3348 0.2275 0.0 15.6769 13.4412 15.4198
+priorReturn
+front 10 0.2363 0.3805 0.0 23.4752 15.6683 13.319
+returnSlow
+front 11 0.2363 0.3805 0.0 28.2849 18.1037 13.319
+front 12 0.2363 0.3805 0.0 29.4681 18.1425 13.319
+hotRefine
+front 13 0.2363 0.3805 0.0 13.6138 11.6755 13.319
+front 14 0.2363 0.3805 0.0 13.6138 11.6755 13.319
+serviceRefine
+front 15 0.2363 0.3805 0.0 13.6138 11.6755 13.319
+oldTrim_maxLDO
+oldTrim_hotFine16
+oldTrim_upperLowC16
+oldTrim_service14
+front 16 0.2058 0.6714 -0.0 11.907 10.2268 11.4728
+retained_crank5
+retained_crankLate
+front 17 0.3288 0.6649 -0.0 11.9082 10.1864 11.6198
+front 18 0.375 0.666 -0.0 11.5123 9.8404 11.2103
+returnFiner
+front 19 0.1587 0.2365 0.0 15.6788 13.4841 15.3216
+front 20 0.3748 0.7763 0.0 11.4025 9.7451 11.0976
+front 21 0.2058 0.6714 -0.0 11.907 10.2268 11.4728
+front 22 0.2337 0.6667 -0.0 11.9073 10.2026 11.5914
+front 23 0.2058 0.6714 -0.0 11.904 10.2254 11.4728
+62 switched cases, 460 phases, 24 inlet cases. Controls and open findings retained.
+Fresh numerical replay matched 14 tables
+Evidence integrity only. HOLD.
+P_low_mV 2.32446 maxLDO
+P_high_mV 2.8199 upperLowC16
+A_low_mV 2.39772 maxLDO
+A_high_mV 4.0185 upperLowC16
+S_low_mV 2.09928 maxLDO
+S_high_mV 3.86586 upperLowC16
+T_low_mV 1.92133 maxLDO
+T_high_mV 3.78096 upperLowC16
+mean_IL_spare_mA 68.2435 crankLow
+peak_transfer_spare_mA 24.7369 lumped16
+period_spare_ns 584.714 crankLate
+off_spare_ns -1.1e-07 crankLate
+write_FB_spare_mV -12.8887 returnSlow
+storage_spare_mV -111.522 crankLate
+Comparison preserved. HOLD.

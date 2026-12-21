@@ -1,0 +1,32 @@
+HEAD 2e0a90109e6c6dde6daa28c60942c682a6dc0326
+balanced-0.625 write cuts, short, after guard, with CORE (0, 720, 17, 0)
+balanced-1.25 write cuts, short, after guard, with CORE (0, 720, 18, 0)
+control-1.25 write cuts, short, after guard, with CORE (138, 0, 0, 0)
+low-reserve-0.3125 write cuts, short, after guard, with CORE (0, 0, 0, 0)
+low-slow-soft-0.625 write cuts, short, after guard, with CORE (0, 0, 0, 0)
+orig-0.625 write cuts, short, after guard, with CORE (0, 720, 18, 0)
+orig-1.25 write cuts, short, after guard, with CORE (0, 719, 17, 0)
+idle5 write cuts, short, after guard, with CORE (0, 405, 13, 0)
+work5 write cuts, short, after guard, with CORE (0, 442, 13, 0)
+work8 write cuts, short, after guard, with CORE (0, 0, 0, 0)
+slow write cuts, short, after guard, with CORE (0, 0, 0, 0)
+step write cuts, short, after guard, with CORE (0, 0, 0, 0)
+line14 write cuts, short, after guard, with CORE (0, 0, 0, 0)
+issued write cuts, short, after guard, with CORE (192, 0, 0, 0)
+late5 write cuts, short, after guard, with CORE (0, 0, 0, 0)
+ride5 write cuts, short, after guard, with CORE (0, 512, 13, 0)
+slowFine write cuts, short, after guard, with CORE (0, 0, 0, 0)
+stepFine write cuts, short, after guard, with CORE (0, 0, 0, 0)
+idleFine write cuts, short, after guard, with CORE (0, 406, 13, 0)
+workFine write cuts, short, after guard, with CORE (0, 513, 14, 0)
+Proposed LM76002-Q1 divider sensitivity, V
+typical PWM 5.01994 with illustrative +2% offset 5.1203388
+Top resistor bounds, ohms, worst low PWM ≥ 39754.026967522834 illustrative auto ≤ 39594.0109178914
+Ideal nominal boundary at 14 V, mA 178.57142857142856
+C206 680 uF. Min ms spare 0.35671291234058966 misses 0 / 216
+C206 816 uF. Min ms spare 0.03476684566830368 misses 0 / 216
+C206 1432.08 uF. Min ms spare -1.419658763621026 misses 60 / 216
+First retention misses 1560 / 2560
+Candidate capacitor leakage sensitivity at lower capacitance, uA 160.11741790061933
+Inferred restart epoch in us 1797206422000000 invalid outage starts 6.7 s later
+FAIL. The gap checker accepted an impossible reset attribution in review-only mode.

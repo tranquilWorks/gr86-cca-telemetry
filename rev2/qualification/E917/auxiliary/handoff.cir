@@ -1,0 +1,202 @@
+E917 Q155 handoff and U153 cutoff challenge
+.options method=gear reltol=1e-6 abstol=1e-12
+.model pm PMOS (LEVEL=1 VTO=-.5 KP=7 RD=.025 RS=.025 IS=1e-13)
+.model rst SW (RON=500 ROFF=1e10 VT=.5 VH=.1)
+Vctl0 en0 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail0 rail0 0 PWL(0 3.35 0.001 3.35 0.001001 3.29 0.00102 3.29
++ 0.001021 3.35 0.001028 3.35 0.00103 3.35)
+R201x0 rail0 cpu0 10k
+R203x0 cpu0 raw0 1k
+Cpin0 cpu0 0 20p
+S202x0 raw0 0 en0 0 rst
+R172x0 raw0 gate0 100000
+Cgs0 gate0 tap0 2n
+Cgd0 gate0 cell0 .4n
+R158x0 rail0 met0 4.468
+Vmet0 met0 tap0 0
+R168x0 tap0 0 990
+M155x0 cell0 gate0 tap0 tap0 pm W=1u L=1u
+R171x0 tap0 cell0 319.11
+Resr0 cell0 loss0 .018
+Vcharge0 loss0 core0 0
+C206x0 core0 0 544u
+Ileak0 cell0 0 428.4u
+.meas tran ca0 MAX i(Vcharge0) FROM=.995m TO=3.1m
+.meas tran hi0 MAX i(Vmet0) FROM=.995m TO=3.1m
+.meas tran lo0 MIN i(Vmet0) FROM=.995m TO=3.1m
+.meas tran cpu0 WHEN v(cpu0)=2.5125 RISE=1
+.meas tran gate0 WHEN v(gate0)=2.98 RISE=1
+Vctl1 en1 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail1 rail1 0 PWL(0 3.35 0.002 3.35 0.002001 3.29 0.00202 3.29
++ 0.0020210000000000002 3.37 0.002028 3.37 0.00203 3.35)
+R201x1 rail1 cpu1 10k
+R203x1 cpu1 raw1 1k
+Cpin1 cpu1 0 20p
+S202x1 raw1 0 en1 0 rst
+R172x1 raw1 gate1 100000
+Cgs1 gate1 tap1 2n
+Cgd1 gate1 cell1 .4n
+R158x1 rail1 met1 4.468
+Vmet1 met1 tap1 0
+R168x1 tap1 0 990
+M155x1 cell1 gate1 tap1 tap1 pm W=1u L=1u
+R171x1 tap1 cell1 319.11
+Resr1 cell1 loss1 .018
+Vcharge1 loss1 core1 0
+C206x1 core1 0 544u
+Ileak1 cell1 0 428.4u
+.meas tran ca1 MAX i(Vcharge1) FROM=.995m TO=3.1m
+.meas tran hi1 MAX i(Vmet1) FROM=.995m TO=3.1m
+.meas tran lo1 MIN i(Vmet1) FROM=.995m TO=3.1m
+.meas tran cpu1 WHEN v(cpu1)=2.5125 RISE=1
+.meas tran gate1 WHEN v(gate1)=2.98 RISE=1
+Vctl2 en2 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail2 rail2 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.355 0.0010329999999999998 3.355 0.001035 3.35)
+R201x2 rail2 cpu2 10k
+R203x2 cpu2 raw2 1k
+Cpin2 cpu2 0 20p
+S202x2 raw2 0 en2 0 rst
+R172x2 raw2 gate2 100000
+Cgs2 gate2 tap2 2n
+Cgd2 gate2 cell2 .4n
+R158x2 rail2 met2 4.468
+Vmet2 met2 tap2 0
+R168x2 tap2 0 990
+M155x2 cell2 gate2 tap2 tap2 pm W=1u L=1u
+R171x2 tap2 cell2 319.11
+Resr2 cell2 loss2 .018
+Vcharge2 loss2 core2 0
+C206x2 core2 0 544u
+Ileak2 cell2 0 428.4u
+.meas tran ca2 MAX i(Vcharge2) FROM=.995m TO=3.1m
+.meas tran hi2 MAX i(Vmet2) FROM=.995m TO=3.1m
+.meas tran lo2 MIN i(Vmet2) FROM=.995m TO=3.1m
+.meas tran cpu2 WHEN v(cpu2)=2.5125 RISE=1
+.meas tran gate2 WHEN v(gate2)=2.98 RISE=1
+Vctl3 en3 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail3 rail3 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.37 0.0010329999999999998 3.37 0.001035 3.35)
+R201x3 rail3 cpu3 10k
+R203x3 cpu3 raw3 1k
+Cpin3 cpu3 0 20p
+S202x3 raw3 0 en3 0 rst
+R172x3 raw3 gate3 100000
+Cgs3 gate3 tap3 2n
+Cgd3 gate3 cell3 .4n
+R158x3 rail3 met3 4.468
+Vmet3 met3 tap3 0
+R168x3 tap3 0 990
+M155x3 cell3 gate3 tap3 tap3 pm W=1u L=1u
+R171x3 tap3 cell3 319.11
+Resr3 cell3 loss3 .018
+Vcharge3 loss3 core3 0
+C206x3 core3 0 544u
+Ileak3 cell3 0 428.4u
+.meas tran ca3 MAX i(Vcharge3) FROM=.995m TO=3.1m
+.meas tran hi3 MAX i(Vmet3) FROM=.995m TO=3.1m
+.meas tran lo3 MIN i(Vmet3) FROM=.995m TO=3.1m
+.meas tran cpu3 WHEN v(cpu3)=2.5125 RISE=1
+.meas tran gate3 WHEN v(gate3)=2.98 RISE=1
+Vctl4 en4 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail4 rail4 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.37 0.0010329999999999998 3.37 0.001035 3.35)
+R201x4 rail4 cpu4 10k
+R203x4 cpu4 raw4 1k
+Cpin4 cpu4 0 20p
+S202x4 raw4 0 en4 0 rst
+R172x4 raw4 gate4 10000
+Cgs4 gate4 tap4 2n
+Cgd4 gate4 cell4 .4n
+R158x4 rail4 met4 4.468
+Vmet4 met4 tap4 0
+R168x4 tap4 0 990
+M155x4 cell4 gate4 tap4 tap4 pm W=1u L=1u
+R171x4 tap4 cell4 319.11
+Resr4 cell4 loss4 .018
+Vcharge4 loss4 core4 0
+C206x4 core4 0 544u
+Ileak4 cell4 0 428.4u
+.meas tran ca4 MAX i(Vcharge4) FROM=.995m TO=3.1m
+.meas tran hi4 MAX i(Vmet4) FROM=.995m TO=3.1m
+.meas tran lo4 MIN i(Vmet4) FROM=.995m TO=3.1m
+.meas tran cpu4 WHEN v(cpu4)=2.5125 RISE=1
+.meas tran gate4 WHEN v(gate4)=2.98 RISE=1
+Vctl5 en5 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail5 rail5 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.37 0.0010329999999999998 3.37 0.001035 3.35)
+R201x5 rail5 cpu5 10k
+R203x5 cpu5 raw5 1k
+Cpin5 cpu5 0 20p
+S202x5 raw5 0 en5 0 rst
+R172x5 raw5 gate5 4700
+Cgs5 gate5 tap5 2n
+Cgd5 gate5 cell5 .4n
+R158x5 rail5 met5 4.468
+Vmet5 met5 tap5 0
+R168x5 tap5 0 990
+M155x5 cell5 gate5 tap5 tap5 pm W=1u L=1u
+R171x5 tap5 cell5 319.11
+Resr5 cell5 loss5 .018
+Vcharge5 loss5 core5 0
+C206x5 core5 0 544u
+Ileak5 cell5 0 428.4u
+.meas tran ca5 MAX i(Vcharge5) FROM=.995m TO=3.1m
+.meas tran hi5 MAX i(Vmet5) FROM=.995m TO=3.1m
+.meas tran lo5 MIN i(Vmet5) FROM=.995m TO=3.1m
+.meas tran cpu5 WHEN v(cpu5)=2.5125 RISE=1
+.meas tran gate5 WHEN v(gate5)=2.98 RISE=1
+Vctl6 en6 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail6 rail6 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.37 0.0010329999999999998 3.37 0.001035 3.35)
+R201x6 rail6 cpu6 10k
+R203x6 cpu6 raw6 1k
+Cpin6 cpu6 0 20p
+S202x6 raw6 0 en6 0 rst
+R172x6 rail6 gate6 100000
+S155x6 gate6 0 gs6 0 rst
+Vgs6 gs6 0 0
+Cgs6 gate6 tap6 2n
+Cgd6 gate6 cell6 .4n
+R158x6 rail6 met6 4.468
+Vmet6 met6 tap6 0
+R168x6 tap6 0 990
+M155x6 cell6 gate6 tap6 tap6 pm W=1u L=1u
+R171x6 tap6 cell6 319.11
+Resr6 cell6 loss6 .018
+Vcharge6 loss6 core6 0
+C206x6 core6 0 544u
+Ileak6 cell6 0 428.4u
+.meas tran ca6 MAX i(Vcharge6) FROM=.995m TO=3.1m
+.meas tran hi6 MAX i(Vmet6) FROM=.995m TO=3.1m
+.meas tran lo6 MIN i(Vmet6) FROM=.995m TO=3.1m
+.meas tran cpu6 WHEN v(cpu6)=2.5125 RISE=1
+.meas tran gate6 FIND v(gate6) AT=1.028m
+Vctl7 en7 0 PWL(0 1 1m 1 1.0001m 0)
+Vrail7 rail7 0 PWL(0 3.35 0.0010049999999999998 3.35 0.0010059999999999997 3.29 0.0010249999999999999 3.29
++ 0.0010259999999999998 3.37 0.0010329999999999998 3.37 0.001035 3.35)
+R201x7 rail7 cpu7 10k
+R203x7 cpu7 raw7 1k
+Cpin7 cpu7 0 20p
+S202x7 raw7 0 en7 0 rst
+R172x7 rail7 gate7 100000
+S155x7 gate7 0 gs7 0 rst
+Vgs7 gs7 0 1
+Cgs7 gate7 tap7 2n
+Cgd7 gate7 cell7 .4n
+R158x7 rail7 met7 4.468
+Vmet7 met7 tap7 0
+R168x7 tap7 0 990
+M155x7 cell7 gate7 tap7 tap7 pm W=1u L=1u
+R171x7 tap7 cell7 319.11
+Resr7 cell7 loss7 .018
+Vcharge7 loss7 core7 0
+C206x7 core7 0 544u
+Ileak7 cell7 0 428.4u
+.meas tran ca7 MAX i(Vcharge7) FROM=.995m TO=3.1m
+.meas tran hi7 MAX i(Vmet7) FROM=.995m TO=3.1m
+.meas tran lo7 MIN i(Vmet7) FROM=.995m TO=3.1m
+.meas tran cpu7 WHEN v(cpu7)=2.5125 RISE=1
+.meas tran gate7 FIND v(gate7) AT=1.028m
+.tran .25u 3.2m 0 .25u
+.end

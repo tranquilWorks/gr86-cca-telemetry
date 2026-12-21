@@ -1,0 +1,41 @@
+{
+  "C407": [
+    {
+      "aspect_spare": 0.05,
+      "fit_spare": 0.011332,
+      "flat_spare": 0.149766,
+      "registration": 0.015,
+      "ring_spare": 0.051,
+      "slot_major_min": 1.85,
+      "slot_minor_max": 0.9,
+      "yaw_deg": 0.5
+    },
+    {
+      "aspect_spare": 0.05,
+      "fit_spare": -0.042332,
+      "flat_spare": 0.149063,
+      "registration": 0.015,
+      "ring_spare": 0.051,
+      "slot_major_min": 1.85,
+      "slot_minor_max": 0.9,
+      "yaw_deg": 1
+    },
+    {
+      "aspect_spare": 0.05,
+      "fit_spare": 0.011332,
+      "flat_spare": 0.149766,
+      "registration": 0.075,
+      "ring_spare": -0.009,
+      "slot_major_min": 1.85,
+      "slot_minor_max": 0.9,
+      "yaw_deg": 0.5
+    }
+  ],
+  "criteria": "Dimensions mm. Negative controls retain the tighter requirements. HOLD.",
+  "header_diametral_spare": 0.01,
+  "header_ring_spare": [
+    0.001,
+    -0.001,
+    -0.014
+  ]
+}

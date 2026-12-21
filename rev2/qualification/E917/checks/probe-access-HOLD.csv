@@ -1,0 +1,41 @@
+reference,sheet,name,side,net,X_native_mm,Y_native_mm,connection,function,nearest_court,center_to_court_mm,status
+TP101,03,Input_Protection,Top,RAW_12V,15.00,26.70,F1.3,Raw input ahead of F101,F101,1.925,HOLD
+TP102,03,Input_Protection,Top,PROTECTED_12V,26.00,24.50,Q101.3,Protected rail before R109,C103,1.905,HOLD
+TP103,03,Input_Protection,Top,GND,19.00,38.80,U101.4,Input ground,J203,1.655,HOLD
+TP104,03,Input_Protection,Bottom,INPUT_FAULT_N,40.00,39.05,U101.6,"Input fault, active low",R108,1.325,HOLD
+TP121,04,Power_5V,Top,+5V,72.12,38.08,R128.2,Distributed 5 V rail,R128,1.295,HOLD
+TP122,04,Power_5V,Top,5V_SOURCE,54.20,38.80,R128.1,Converter side of R128,C127,1.465,HOLD
+TP123,04,Power_5V,Top,GND,44.70,39.70,U121.24,5 V converter ground,R126,1.980215,HOLD
+TP124,04,Power_5V,Top,CORE_RAILS_GOOD,50.50,38.80,U121.16,Shared power-good line,TP122,2.452494,HOLD
+TP151,05,Power_3V3,Bottom,3V3_SOURCE,30.00,6.70,R153.1,Converter side of R153,TP152,1.454828,HOLD
+TP152,05,Power_3V3,Bottom,GND,30.00,4.00,U151.10,3.3 V converter ground,TP151,1.454827,HOLD
+TP153,05,Power_3V3,Bottom,CORE_RAILS_GOOD,34.00,4.00,U151.8,Shared power-good line,U154,1.415,HOLD
+TP154,05,Power_3V3,Top,3V3_ISO_ENABLE,33.00,-1.00,U152.4,Input switch enable,C168,1.466168,HOLD
+TP201,06,ESP32,Bottom,ESP_EN,80.00,4.00,U201.3,ESP32 enable and reset,R169,1.405,HOLD
+TP202,06,ESP32,Bottom,ESP_GPIO0,83.00,4.00,U201.27,ROM boot strap,R170,1.405,HOLD
+TP203,06,ESP32,Top,+3V3,86.50,2.50,U201.2,ESP32 logic supply,U201,1.759766,HOLD
+TP211,07,Programming_Debug,Bottom,UART0_TX,78.00,7.00,J201.5,ESP32 TX to fixture RX,R204,1.675,HOLD
+TP212,07,Programming_Debug,Bottom,UART0_RX,81.00,7.00,J201.4,Fixture TX to ESP32 RX,TP213,1.752494,HOLD
+TP213,07,Programming_Debug,Bottom,GND,84.00,7.00,J201.3,Programming ground,R173,1.455,HOLD
+TP1001,15,Expansion_CAN,Bottom,CAN2_CLKO,47.50,64.00,U1001.3,CAN2 clock or SOF output,C1002,2.275,HOLD
+TP1301,18,Motion,Top,IMU_INT2,56.00,57.25,U1301.9,IMU second interrupt,C1402,2.106763,HOLD
+TP301,08,CAN,Bottom,CANH,7.00,6.00,U301.7,Vehicle CAN high,R113,1.767442,HOLD
+TP302,08,CAN,Bottom,CANL,6.00,14.00,U301.6,Vehicle CAN low,R112,1.385,HOLD
+TP303,08,CAN,Bottom,CAN_TXD,26.80,2.40,U301.1,TX input after fitted R301,TP152,2.33483,HOLD
+TP304,08,CAN,Bottom,CAN_RXD,29.00,9.90,U301.4,RX output before R302,C153,1.375,HOLD
+TP305,08,CAN,Bottom,GND,18.00,19.50,U301.2,CAN transceiver ground,U501,3.255,HOLD
+TP401,09,GPS,Top,GPS_TX_RAW,43.20,14.70,U401.9,GNSS TX before buffer,TP402,1.254999,HOLD
+TP402,09,GPS,Top,GPS_RX_MODULE,43.20,17.20,U401.10,GNSS RX after R404,TP401,1.255,HOLD
+TP403,09,GPS,Top,GPS_PPS_RAW,64.80,14.00,U401.13,Pulse per second before buffer,U401,1.255,HOLD
+TP404,09,GPS,Top,GPS_3V3,40.00,2.00,U401.1,GNSS module supply,U403,2.305,HOLD
+TP405,09,GPS,Top,GND,40.50,11.00,U401.3,GNSS ground,R401,2.526114,HOLD
+TP501,10,Oil_Pressure,Bottom,OIL_SIG,86.50,39.00,J701.3,Raw oil sensor signal,TP502,1.754644,HOLD
+TP502,10,Oil_Pressure,Bottom,OIL_FILTERED,86.50,36.00,U502.3,Filtered amplifier input,R512,1.525,HOLD
+TP503,10,Oil_Pressure,Bottom,ADC_OIL_AIN0,87.00,31.20,U905.11,ADC channel 0 input,R513,1.425,HOLD
+TP504,10,Oil_Pressure,Bottom,GND,69.00,39.20,U502.4,Analog ground,C513,2.298467,HOLD
+TP505,10,Oil_Pressure,Bottom,OIL_5V,68.40,34.50,R507.2,Excitation after R507,C521,1.648105,HOLD
+TP506,10,Oil_Pressure,Bottom,ADC_EXC_REFP,86.60,23.40,U905.9,ADC positive reference,R525,1.675187,HOLD
+TP507,10,Oil_Pressure,Bottom,CORE_RAILS_GOOD,13.80,36.00,U501.7,Shared power-good line,R503,2.275,HOLD
+TP508,10,Oil_Pressure,Bottom,PORT_FAULT_N,19.80,40.00,U501.14,"Port fault, active low",R506,1.275,HOLD
+TP509,10,Oil_Pressure,Bottom,OIL_EFUSE_RTN,18.50,35.50,U501.8,"eFuse RTN, separate from GND",R506,1.775,HOLD
+TP510,10,Oil_Pressure,Top,OIL_EFUSE_OUT,23.70,14.20,R507.1,eFuse output before R507,R507,2.375,HOLD

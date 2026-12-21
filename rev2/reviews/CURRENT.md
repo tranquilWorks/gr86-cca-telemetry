@@ -1,8 +1,14 @@
-# GR86 Rev 2 · E9.17 redesign assignment · HOLD
+# GR86 Rev 2 • E9.17 editable redesign • HOLD
 
-**[Start the E9.17 redesign](B3-E9/e6a6e9c/PERSISTENT.md)** on `design/asc-r2d-e917-power-redesign`. [Independent review](B3-E9/e6a6e9c/INDEPENDENT.md) · [Input check](B3-E9/e6a6e9c/check_inputs.sh) · [Reproduction](B3-E9/e6a6e9c/GR86_E916_Checks_e6a6e9c.py) · [Original engineering brief](B3-E9/8d9e71d/PERSISTENT.md)
+**Do not order or manufacture either lot.** [Decision and remaining work](B3-E9/e6a6e9c/RESULTS.md) on `design/asc-r2d-e917-power-redesign`. [Circuit and placement](../qualification/E917/README.md) · [Schematic PDF](../qualification/E917/checks/E917-HOLD.pdf) · [Power evidence](../qualification/E917/buck/README.md) · [Reservoir and GNSS](../qualification/E917/auxiliary/README.md) · [Inspection](../qualification/E917/inspection/README.md) · [Two-lot plan](../qualification/E917/factory/README.md) · [Verification](../qualification/E917/VERIFICATION.md)
 
-The [newer E9.16 evidence](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/e6a6e9c6355325e79b450f044093fbc212917817/rev2/reviews/B3-E9/f4c8288/RESULTS.md) lives on a separate branch. Use the two inputs independently. This handoff adds no hardware revision or order approval.
+The 14 V forced write no longer hits the modeled current limit. C206 misses the inherited readiness requirement. Resolve that conflict first. The board has 96 open connections awaiting engineering and stack decisions. E9.13 remains the historical physical control. No replacement manufacturing archive is authorized.
+
+## Assignment and inputs
+
+**[E9.17 assignment](B3-E9/e6a6e9c/PERSISTENT.md)** on `design/asc-r2d-e917-power-redesign`. [Independent review](B3-E9/e6a6e9c/INDEPENDENT.md) · [Input check](B3-E9/e6a6e9c/check_inputs.sh) · [Reproduction](B3-E9/e6a6e9c/GR86_E916_Checks_e6a6e9c.py) · [Original engineering brief](B3-E9/8d9e71d/PERSISTENT.md)
+
+The [newer E9.16 evidence](https://github.com/tranquilWorks/gr86-cca-telemetry/blob/e6a6e9c6355325e79b450f044093fbc212917817/rev2/reviews/B3-E9/f4c8288/RESULTS.md) lives on a separate branch. Use the two inputs independently. The incoming handoff is retained below the E9.17 results.
 
 ## Previous E9.16 baseline on this branch
 

@@ -1,0 +1,161 @@
+E917 U153 idealized CT + Q155 reset bypass. Vth and channel sensitivity.
+.options method=gear reltol=1e-6 abstol=1e-12
+Vrail rail 0 3.46
+Vcmd0 cmd0 0 PWL(0 0 0.0001 0 0.058516045 3.46)
+Vraw0 raw0 0 0.1
+R172x0 rail gate0 100k
+.model latch0 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer0 0 t0 I=u(v(tap0)-3.02395)/0.012-(1-u(v(tap0)-3.02395))*v(t0)*20000
+Ctimer0 t0 0 1 IC=0
+S155x0 gate0 raw0 0 t0 latch0
+Cgs0 gate0 tap0 2n
+Cgd0 gate0 cell0 .4n
+Bct0 0 out0 I=max(0,(v(cmd0)-v(out0))/.050)
+R158x0 out0 m0 4.418
+Vmeas0 m0 tap0 0
+R168x0 tap0 0 990
+M155x0 cell0 gate0 tap0 tap0 p0 W=1u L=1u
+.model p0 PMOS (LEVEL=1 VTO=-0.5 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x0 tap0 cell0 330
+Resr0 cell0 core0 .018
+C206x0 core0 0 544u IC=0.0
+Bcell0 cell0 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell0)/.05))
+.meas tran trip0 WHEN v(tap0)=3.02395 RISE=1
+.meas tran quiet0 WHEN v(gate0)=3.20 RISE=1
+.meas tran peak0 MAX i(Vmeas0) FROM=10u TO=179.99m
+.meas tran tail0 MAX i(Vmeas0) FROM=158m TO=179.99m
+.meas tran vcell0 FIND v(cell0) AT=158m
+.meas tran end0 FIND v(cell0) AT=700m
+.meas tran after0 MAX i(Vmeas0) FROM=191m TO=700m
+Vcmd1 cmd1 0 PWL(0 0 0.0003 0 0.08271719999999999 3.46)
+Vraw1 raw1 0 0.1
+R172x1 rail gate1 100k
+.model latch1 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer1 0 t1 I=u(v(tap1)-3.196)/0.028-(1-u(v(tap1)-3.196))*v(t1)*20000
+Ctimer1 t1 0 1 IC=0
+S155x1 gate1 raw1 0 t1 latch1
+Cgs1 gate1 tap1 2n
+Cgd1 gate1 cell1 .4n
+Bct1 0 out1 I=max(0,(v(cmd1)-v(out1))/.050)
+R158x1 out1 m1 4.7
+Vmeas1 m1 tap1 0
+R168x1 tap1 0 990
+M155x1 cell1 gate1 tap1 tap1 p1 W=1u L=1u
+.model p1 PMOS (LEVEL=1 VTO=-0.7 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x1 tap1 cell1 330
+Resr1 cell1 core1 .018
+C206x1 core1 0 680u IC=0.0
+Bcell1 cell1 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell1)/.05))
+.meas tran trip1 WHEN v(tap1)=3.196 RISE=1
+.meas tran quiet1 WHEN v(gate1)=3.20 RISE=1
+.meas tran peak1 MAX i(Vmeas1) FROM=10u TO=179.99m
+.meas tran tail1 MAX i(Vmeas1) FROM=158m TO=179.99m
+.meas tran vcell1 FIND v(cell1) AT=158m
+.meas tran end1 FIND v(cell1) AT=700m
+.meas tran after1 MAX i(Vmeas1) FROM=191m TO=700m
+Vcmd2 cmd2 0 PWL(0 0 0.012199999999999999 0 0.120882925 3.46)
+Vraw2 raw2 0 0.4
+R172x2 rail gate2 100k
+.model latch2 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer2 0 t2 I=u(v(tap2)-3.196)/0.028-(1-u(v(tap2)-3.196))*v(t2)*20000
+Ctimer2 t2 0 1 IC=0
+S155x2 gate2 raw2 0 t2 latch2
+Cgs2 gate2 tap2 2n
+Cgd2 gate2 cell2 .4n
+Bct2 0 out2 I=max(0,(v(cmd2)-v(out2))/.050)
+R158x2 out2 m2 4.982
+Vmeas2 m2 tap2 0
+R168x2 tap2 0 990
+M155x2 cell2 gate2 tap2 tap2 p2 W=1u L=1u
+.model p2 PMOS (LEVEL=1 VTO=-0.9 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x2 tap2 cell2 330
+Resr2 cell2 core2 .018
+C206x2 core2 0 816u IC=0.0
+Bcell2 cell2 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell2)/.05))
+.meas tran trip2 WHEN v(tap2)=3.196 RISE=1
+.meas tran quiet2 WHEN v(gate2)=3.20 RISE=1
+.meas tran peak2 MAX i(Vmeas2) FROM=10u TO=179.99m
+.meas tran tail2 MAX i(Vmeas2) FROM=158m TO=179.99m
+.meas tran vcell2 FIND v(cell2) AT=158m
+.meas tran end2 FIND v(cell2) AT=700m
+.meas tran after2 MAX i(Vmeas2) FROM=191m TO=700m
+Vcmd3 cmd3 0 PWL(0 0 0.012199999999999999 0 0.120882925 3.46)
+Vraw3 raw3 0 0.4
+R172x3 rail gate3 100k
+.model latch3 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer3 0 t3 I=u(v(tap3)-3.02395)/0.012-(1-u(v(tap3)-3.02395))*v(t3)*20000
+Ctimer3 t3 0 1 IC=0
+S155x3 gate3 raw3 0 t3 latch3
+Cgs3 gate3 tap3 2n
+Cgd3 gate3 cell3 .4n
+Bct3 0 out3 I=max(0,(v(cmd3)-v(out3))/.050)
+R158x3 out3 m3 4.982
+Vmeas3 m3 tap3 0
+R168x3 tap3 0 990
+M155x3 cell3 gate3 tap3 tap3 p3 W=1u L=1u
+.model p3 PMOS (LEVEL=1 VTO=-0.9 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x3 tap3 cell3 330
+Resr3 cell3 core3 .018
+C206x3 core3 0 816u IC=2.9
+Bcell3 cell3 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell3)/.05))
+.meas tran trip3 WHEN v(tap3)=3.02395 RISE=1
+.meas tran quiet3 WHEN v(gate3)=3.20 RISE=1
+.meas tran peak3 MAX i(Vmeas3) FROM=10u TO=179.99m
+.meas tran tail3 MAX i(Vmeas3) FROM=158m TO=179.99m
+.meas tran vcell3 FIND v(cell3) AT=158m
+.meas tran end3 FIND v(cell3) AT=700m
+.meas tran after3 MAX i(Vmeas3) FROM=191m TO=700m
+Vcmd4 cmd4 0 PWL(0 0 0.062200000000000005 0 0.17088292500000002 3.46)
+Vraw4 raw4 0 0.4
+R172x4 rail gate4 100k
+.model latch4 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer4 0 t4 I=u(v(tap4)-3.196)/0.028-(1-u(v(tap4)-3.196))*v(t4)*20000
+Ctimer4 t4 0 1 IC=0
+S155x4 gate4 raw4 0 t4 latch4
+Cgs4 gate4 tap4 2n
+Cgd4 gate4 cell4 .4n
+Bct4 0 out4 I=max(0,(v(cmd4)-v(out4))/.050)
+R158x4 out4 m4 4.982
+Vmeas4 m4 tap4 0
+R168x4 tap4 0 990
+M155x4 cell4 gate4 tap4 tap4 p4 W=1u L=1u
+.model p4 PMOS (LEVEL=1 VTO=-0.9 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x4 tap4 cell4 330
+Resr4 cell4 core4 .018
+C206x4 core4 0 816u IC=0.0
+Bcell4 cell4 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell4)/.05))
+.meas tran trip4 WHEN v(tap4)=3.196 RISE=1
+.meas tran quiet4 WHEN v(gate4)=3.20 RISE=1
+.meas tran peak4 MAX i(Vmeas4) FROM=10u TO=179.99m
+.meas tran tail4 MAX i(Vmeas4) FROM=158m TO=179.99m
+.meas tran vcell4 FIND v(cell4) AT=158m
+.meas tran end4 FIND v(cell4) AT=700m
+.meas tran after4 MAX i(Vmeas4) FROM=191m TO=700m
+Vcmd5 cmd5 0 PWL(0 0 0.012199999999999999 0 0.120882925 3.46)
+Vraw5 raw5 0 0.4
+R172x5 rail gate5 100k
+.model latch5 sw (RON=10 ROFF=1e10 VT=-1 VH=.001)
+Btimer5 0 t5 I=u(v(tap5)-3.196)/0.028-(1-u(v(tap5)-3.196))*v(t5)*20000
+Ctimer5 t5 0 1 IC=0
+S155x5 gate5 raw5 0 t5 latch5
+Cgs5 gate5 tap5 2n
+Cgd5 gate5 cell5 .4n
+Bct5 0 out5 I=max(0,(v(cmd5)-v(out5))/.050)
+R158x5 out5 m5 4.982
+Vmeas5 m5 tap5 0
+R168x5 tap5 0 990
+M155x5 cell5 gate5 tap5 tap5 p5 W=1u L=1u
+.model p5 PMOS (LEVEL=1 VTO=-0.9 KP=7 RD=.025 RS=.025 IS=1e-13)
+R171x5 tap5 cell5 330
+Resr5 cell5 core5 .018
+C206x5 core5 0 1432.08u IC=0.0
+Bcell5 cell5 0 I=(0.0004284+.0000606*exp(-time/.10))*min(1,max(0,v(cell5)/.05))
+.meas tran trip5 WHEN v(tap5)=3.196 RISE=1
+.meas tran quiet5 WHEN v(gate5)=3.20 RISE=1
+.meas tran peak5 MAX i(Vmeas5) FROM=10u TO=179.99m
+.meas tran tail5 MAX i(Vmeas5) FROM=158m TO=179.99m
+.meas tran vcell5 FIND v(cell5) AT=158m
+.meas tran end5 FIND v(cell5) AT=700m
+.meas tran after5 MAX i(Vmeas5) FROM=191m TO=700m
+.tran 10u 700m 0 10u uic
+.end

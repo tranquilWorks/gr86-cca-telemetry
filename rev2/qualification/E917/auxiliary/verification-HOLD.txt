@@ -1,0 +1,50 @@
+Native auxiliary model pins and 38 MPNs match
+Gate shared pF / logic pF / Z 2100 1000 False max us -2.169 8.441 14.48 62.09 min RCB window us 35.07
+Gate shared pF / logic pF / Z 2100 1000 True max us -2.169 9.66 18.81 40.878 min RCB window us 30.74
+Gate shared pF / logic pF / Z 2100 2800 False max us -4.049 21.219 36.496 87.395 min RCB window us 13.054
+Gate shared pF / logic pF / Z 2100 2800 True max us -4.915 24.322 46.836 75.517 min RCB window us 2.714
+Gate shared pF / logic pF / Z 4200 1000 False max us -2.127 8.441 14.218 101.032 min RCB window us 35.332
+Gate shared pF / logic pF / Z 4200 1000 True max us -2.127 9.66 18.25 58.411 min RCB window us 31.3
+Gate shared pF / logic pF / Z 4200 2800 False max us -5.096 21.219 36.054 125.24 min RCB window us 13.496
+Gate shared pF / logic pF / Z 4200 2800 True max us -5.176 24.322 46.093 91.363 min RCB window us 3.457
+C162 retained minima mV 60.056534954407766 134.91579452887638
+Shunt spare at 5 ms, 140 ms and pulse bound mJ 1.1288282929417737 1.2956546107586537 5.0200592975409695
+Mismatch mV 17.764847645866055 191.63196073270018 all miss the former 2 mV readiness witness.
+Q154 conditional gate Vgs headroom 0.1814 V. Active sink cutoff spare 15.581 us
+Fitted conditional decay max 2.3026 ms. Reverse -0.1416 A. CRM freewheel reference 2.1779 ms
+No-shunt control rearm spare at 3.20 V 0.1503 V, earliest trip -0.4663 V
+NGspice storage signed deviation uV -0.002680120911342104 3.6233785444899187
+Backup 1600 corners, worst 52.552 mV. Extra leakage 8.383 uA. Need 218.407 s enabled.
+120 100-rest conditions incl misses. Max charge 22.105 mA, resistor 83.558 mW
+Four-port 20 harmonic peak mA {'issued': 4.902963762003481, 'fast': 0.4000193118249704, 'metered': 0.0072439956954597874}
+Rejected U202 shared reset conditional maxima mA 4.916855307945787 0.47190581299629264
+Independent timer 1332 corners, worst dwell guard 1.6500 ms, residual 0.1718 mA, R158 3.7404 mA
+card minimum reserves {'charge_spare_mA': 0.38787736401226697, 'branch_spare_mA': 0.634967512026825, 'average_bus_spare_V': 0.06556255030435665, 'average_source_spare_V': 0.03339464660953384}
+stress + failures minimum reserves {'charge_spare_mA': -7.913964720539062, 'branch_spare_mA': -7.591538416481547, 'average_bus_spare_V': -0.05633496211282685, 'average_source_spare_V': -0.108088975608994}
+Continuous and retry screening 0 misses 0.19163023407151453 0.27900949064546854
+Precharge 0 {'trip': 0.0538415, 'quiet': 0.0664554, 'peak': 0.08370989, 'tail': 0.003699319, 'vcell': 3.379907, 'end': 3.304944, 'after': 0.003894509}
+Precharge 1 {'trip': 0.0800629, 'quiet': 0.108696, 'peak': 0.08783593, 'tail': 0.00360197, 'vcell': 3.412573, 'end': 3.310193, 'after': 0.00387455}
+Precharge 2 {'trip': 0.117263, 'quiet': 0.145872, 'peak': 0.1030893, 'tail': 0.003536054, 'vcell': 3.433387, 'end': 3.317173, 'after': 0.003849494}
+Precharge 3 {'trip': 0.111789, 'quiet': 0.124377, 'peak': 0.02963567, 'tail': 0.003715503, 'vcell': 3.367904, 'end': 3.308155, 'after': 0.003876276}
+Precharge 4 {'trip': 0.167261, 'quiet': 0.195879, 'peak': 0.1030599, 'tail': 0.02966106, 'vcell': 2.898687, 'end': 3.320996, 'after': 0.0041257}
+Precharge 5 {'trip': 0.120473, 'quiet': 0.149091, 'peak': 0.1404233, 'tail': 0.003526203, 'vcell': 3.432161, 'end': 3.341669, 'after': 0.003776743}
+handoff 0 {'ca': 0.0001299106, 'hi': 0.003897897, 'lo': -0.009276871, 'cpu': 0.00100034, 'gate': 0.0015749}
+handoff 1 {'ca': 2.803283e-05, 'hi': 0.003795111, 'lo': 0.003112016, 'cpu': 0.00100033, 'gate': 0.00157464}
+handoff 2 {'ca': 0.001216853, 'hi': 0.00498546, 'lo': -0.009273597, 'cpu': 0.00100033, 'gate': 0.0015749}
+handoff 3 {'ca': 0.004479892, 'hi': 0.008248816, 'lo': -0.009273597, 'cpu': 0.00100033, 'gate': 0.00157487}
+handoff 4 {'ca': 0.004499498, 'hi': 0.008202247, 'lo': -0.009258344, 'cpu': 0.00103034, 'gate': 0.00110939}
+handoff 5 {'ca': 0.004482341, 'hi': 0.008173015, 'lo': -0.009251073, 'cpu': 0.00103414, 'gate': 0.00108204}
+handoff 6 {'ca': 8.737979e-05, 'hi': 0.003902163, 'lo': 0.003531824, 'cpu': 0.0010003, 'gate': 3.365504}
+handoff 7 {'ca': 0.004462093, 'hi': 0.008259108, 'lo': -0.009283679, 'cpu': 0.0010003, 'gate': 0.01694379}
+cutoff 0 {'hi': 0.0104777, 'lo': -0.00792582, 'cell': 2.901223, 'flush': 3.427043, 'pk': 3.44464e-10, 'heat': 4.95806e-12}
+cutoff 1 {'hi': 0.02551493, 'lo': 0.0005577494, 'cell': 2.901338, 'flush': 3.427179, 'pk': 3.44464e-10, 'heat': 4.95845e-12}
+cutoff 2 {'hi': 0.02551496, 'lo': 0.0005577447, 'cell': 3.123727, 'flush': 3.43468, 'pk': 3.44464e-10, 'heat': 4.96914e-12}
+cutoff 3 {'hi': 0.2968109, 'lo': 0.0006372494, 'cell': 3.123838, 'flush': 3.4348, 'pk': 3.44464e-10, 'heat': 4.96945e-12}
+cutoff 4 {'hi': 0.3710492, 'lo': 0.0006445955, 'cell': 3.123853, 'flush': 3.434816, 'pk': 3.44464e-10, 'heat': 4.96949e-12}
+cutoff 5 {'hi': 0.01046398, 'lo': 0.0007136306, 'cell': 1.222971, 'flush': 1.445709, 'pk': 0.5990455, 'heat': 0.00395212}
+cutoff 6 {'hi': 0.03035465, 'lo': 0.000717317, 'cell': 1.222987, 'flush': 1.445727, 'pk': 0.5990456, 'heat': 0.00395221}
+cutoff 7 {'hi': 0.03035557, 'lo': 0.0007173169, 'cell': 1.909861, 'flush': 2.100391, 'pk': 0.5990756, 'heat': 0.00528934}
+cutoff 8 {'hi': 0.02550676, 'lo': 0.0005577494, 'cell': 2.344145, 'flush': 2.769372, 'pk': 0.5990417, 'heat': 0.00167254}
+cutoff 9 {'hi': 0.03035434, 'lo': 0.0007173172, 'cell': 0.7703661, 'flush': 0.9365886, 'pk': 0.5990107, 'heat': 0.00296143}
+cutoff 10 {'hi': 0.4016139, 'lo': 0.0007183243, 'cell': 1.90987, 'flush': 2.1004, 'pk': 0.5990756, 'heat': 0.00528938}
+PASS auxiliary calculations and adverse controls. HOLD both lots.

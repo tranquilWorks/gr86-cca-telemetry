@@ -1,0 +1,44 @@
+PASS frozen products, handoffs, E915 checksums and pinned replay provenance
+PASS 303 local links and anchors in 18 documents
+PASS 20 simulations, 6397628 adjacent pairs indexed, 142 windows, 7 native comparisons and 4 complete edge-window replays. HOLD.
+PASS guarded 24-interval duty arithmetic, 16 divider corners and 56 replacement targets.
+HS/LS relative to 24 V test only. No installed efficiency, load, stability or protection proof. HOLD.
+304.64 216 over 4.2 ms 0 minimum ms spare 1.251171
+544.0 216 over 4.2 ms 0 minimum ms spare 0.679394
+680.0 216 over 4.2 ms 0 minimum ms spare 0.356713
+816.0 216 over 4.2 ms 0 minimum ms spare 0.034767
+1432.08 216 over 4.2 ms 60 minimum ms spare -1.419659
+Limiting row {'local_uF': 150.0, 'bulk_uF': 1432.08, 'series_ohm': 0.3, 'R165_ohm': 4.982, 'other_ohm': 0.75, 'threshold_V': 2.2256294300478805, 'delay_us': 50.0, 'off_ms': 3.8230536075267993, 'rail_off_V': 2.213895924400534, 'bank_off_V': 2.3192339928872334, 'reverse_A': -0.5120491544241605, 'R165_mJ': 4.698425974892184, 'series_mJ': 0.21280916159985194, 'residual_J': 1.7889335846010823e-18, 'total_ms': 5.619658763621026, 'spare_ms': -1.419658763621026, 'held_if_forced_off_ms': 2.1805185500415103, 'status': 'SENSITIVITY HOLD'}
+Worst isolated ms 2.1805185500415103 R165 mJ 5.330732327702641 reverse A -0.7085148726707535
+PASS 162 MPN / 366 references / two lots, 52 factory joints and 46 priority lines.
+PASS 42 pins, 9 pegs, 2835 process samples and 56 refinements. Approvals open.
+PASS 1200 conditional corners. Worst signed V 0.063419 initial mA 22.105263 latest pickup s 142.9266
+5 ngspice comparisons including 2 mandatory misses. HOLD.
+detect-bounce NO SYNC. Block.
+detect-bounce-stays 1977000 us, spare before additional delays and errors 1726963.859 us
+header NO SYNC. Block.
+normal 1872000 us, spare before additional delays and errors 1831963.859 us
+power-bounce NO SYNC. Block.
+power-bounce-stays 2069000 us, spare before additional delays and errors 1634963.859 us
+retry-failed NO SYNC. Block.
+retry-good NO SYNC. Block.
+retry-good-stays 2087000 us, spare before additional delays and errors 1616963.859 us
+retry-removed NO SYNC. Block.
+retry-removed-stays 2084000 us, spare before additional delays and errors 1619963.859 us
+seated-data 2460000 us, spare before additional delays and errors 1243963.859 us
+seated-persistent NO SYNC. Block.
+seated-sync 3448000 us, spare before additional delays and errors 255963.859 us
+sync NO SYNC. Block.
+PASS fresh paired decode, UTC witness 9000000 +/- 700 us. Eight refusals. Synthetic only.
+PASS unfilled forms and raw packer. Refused duplicate or short cycles, overwrite and nonblank media.
+PASS both actual offline CLI flows, 9 members reopened, 20 refusals. Synthetic captures only. No device I/O.
+PASS external traveler entry, 2 drafts and 10 invalid owner groups
+PASS U401-only E9.16 population and 24 refused identity, owner, part and stencil cases
+PASS first crank characterized, 30-minute floor enforced, 13 rejected faults
+PASS empty and synthetic evidence blocked and all 59 limit breaches rejected
+PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
+PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
+PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '864000', 'mount': '864000', 'write': '879000', 'sync': '1872000'}
+PASS negative controls and all 16 physical dispositions remain blocked
+PASS 97 E916 files plus inventory. HOLD.
