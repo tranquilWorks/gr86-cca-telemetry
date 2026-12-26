@@ -56,6 +56,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--trace-out", type=Path, help="write raw notifications emitted by the compiled CCA")
     group.add_argument("--replay", type=Path, help="read RX records from an actual dash USB serial capture")
+    parser.add_argument("--monitor-trace-out", type=Path, help="write three-node ATT traffic from the phone simulation")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="gr86-dash-") as tmp:
         work = Path(tmp)
@@ -64,31 +65,41 @@ def main():
         compiler = [os.environ.get("CXX", "c++"), "-std=c++17", "-Wall", "-Wextra", "-Werror",
                     "-fsanitize=undefined", "-fno-sanitize-recover=all", "-DGR86_E9", "-pthread",
                     "-I", str(DASH), "-I", str(HERE), "-I", str(LOGGER), "-I", str(work)]
-        shared = [DASH / "link.cpp", DASH / "radio.cpp", HERE / "cca.cpp",
-                  LOGGER / "src/gps_nmea.cpp", LOGGER / "src/protocol/live.cpp"]
+        cca = [HERE / "cca.cpp", LOGGER / "src/gps_nmea.cpp", LOGGER / "src/protocol/live.cpp"]
+        shared = [DASH / "link.cpp", DASH / "radio.cpp", *cca]
         subprocess.run([*compiler, *shared, HERE / "main.cpp", "-o", binary], check=True)
         opts = ["--replay", args.replay] if args.replay else ["--trace-out", args.trace_out] if args.trace_out else []
         subprocess.run([binary, *opts], check=True)
         if args.replay:
             return
 
+        monitor = [DASH / "phone_monitor.cpp", DASH / "monitor_text.cpp"]
+        three = work / "three-node"
+        subprocess.run([*compiler, *monitor, *cca, HERE / "three_node.cpp", "-o", three], check=True)
+        subprocess.run([three, *([args.monitor_trace_out] if args.monitor_trace_out else [])], check=True)
+
         # Fresh processes share only NVS. Hardware I/O is stubbed, Arduino entry points,
         # USB command/capture code, the radio client and the CCA publish functions are real.
         boot = work / "boot"
-        subprocess.run([*compiler, "-I", str(HERE / "boot"), *shared, HERE / "boot/main.cpp",
+        subprocess.run([*compiler, "-I", str(HERE / "boot"), *shared, *monitor, HERE / "boot/main.cpp",
                         "-x", "c++", DASH / "dash_link.ino", "-o", boot], check=True)
         nvs = work / "nvs"
         env = dict(os.environ, DASH_TEST_NVS=str(nvs))
-        for scenario in ("cold", "return", "cold", "attach", "pinned", "phone"):
+        for scenario in ("cold", "return", "cold", "attach", "pinned", "phone", "hold", "monitor-boot",
+                         "leave-monitor", "monitor-usb", "leave-monitor", "phone"):
             log = subprocess.check_output([boot, scenario], env=env, text=True)
             if scenario in ("attach", "pinned"):
                 assert "psi=51.20" in log and "BOOT DASH" in log
                 usb = work / "boot-usb.txt"
                 usb.write_text(log)
                 subprocess.run([binary, "--replay", usb], check=True)
-        assert (nvs / "gr86-dash/direct").read_bytes() == b"\0"
+        assert (nvs / "gr86-dash/mode").read_bytes() == b"\0"
         assert not (nvs / "gr86-dash/peer").exists()
-        print("PASS sketch boot, double-tap in both modes, NVS power cycle, saved peer, USB trace/PHONE/FORGET")
+        # Old images only stored the 'direct' bool. An existing direct-mode installation must boot in Dash.
+        (nvs / "gr86-dash/mode").unlink()
+        (nvs / "gr86-dash/direct").write_bytes(b"\x01")
+        assert "BOOT DASH" in subprocess.check_output([boot, "return"], env=env, text=True)
+        print("PASS sketch boot, double-tap/hold, USB mode selection, NVS reboot and migration, peer and trace")
 
 
 if __name__ == "__main__":

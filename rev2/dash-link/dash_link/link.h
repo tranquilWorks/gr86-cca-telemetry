@@ -47,13 +47,14 @@ struct Snapshot {
     uint32_t sessions = 0;
 };
 
-class DoubleTap {
+enum class Mode : uint8_t { phone, direct, monitor };
+enum class Gesture { none, doubleTap, hold };
+class ModeGesture {
 public:
-    // Feed completed touch reports. A long press or multiple fingers cancels the gesture.
-    bool report(unsigned contacts, uint64_t now);
-    void cancel() { down = first = false; }
+    Gesture report(unsigned contacts, uint64_t now);
+    void cancel() { down = first = false; blocked = true; }
 private:
-    bool down = false, first = false;
+    bool down = false, first = false, blocked = false;
     uint64_t pressed = 0, released = 0;
 };
 

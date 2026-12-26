@@ -4,7 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-python3 "$here/sim/run.py" --trace-out "${1:-$work/notifications.txt}"
+python3 "$here/sim/run.py" --trace-out "${1:-$work/notifications.txt}" \
+    --monitor-trace-out "${2:-$work/three-node.txt}"
 logger="$here/../qualification/E920/firmware-source/firmware/rev1"
 protocol="$logger/cca_telemetry/src/protocol"
 wired="$here/../qualification/E9/display"

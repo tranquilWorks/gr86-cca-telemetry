@@ -110,10 +110,16 @@ struct NimBLEClient {
         if (cb) cb->onDisconnect(this, 0);
     }
 };
+#include "monitor_gatt.h"
 struct NimBLEDevice {
     static inline NimBLEClient client;
     static inline NimBLEScan scan;
+    static inline NimBLEServer server;
+    static inline NimBLEAdvertising advertising;
     static bool init(const char*) { return true; }
     static NimBLEClient* createClient() { return &client; }
     static NimBLEScan* getScan() { return &scan; }
+    static NimBLEServer* createServer() { return &server; }
+    static NimBLEAdvertising* getAdvertising() { return &advertising; }
+    static bool setCustomGapHandler(int (*fn)(ble_gap_event*, void*)) { sim::gapHandler = fn; return true; }
 };

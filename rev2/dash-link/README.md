@@ -1,19 +1,38 @@
 # GR86 Rev 2 standalone dash link
 
-This display candidate gives the Waveshare ESP32-S3-Touch-LCD-4.3B-BOX, SKU 28141, a direct BLE connection to the GR86 CCA. It also runs the project's existing RS-485 dash when the phone owns BLE. It targets logger E9.20, ESP32-S3-N8R2, profile 7, harness H2, at commit `2f4d50347df56832feaa0b52b1447b6ebb5bea5b`. The separate integration branch is `feature/e920-standalone-dash-link`.
+This display candidate gives the Waveshare ESP32-S3-Touch-LCD-4.3B-BOX, SKU 28141, three telemetry paths. The display can receive RaceChrono lap and vehicle data over BLE, receive packets directly from the CCA over BLE, or run the issued RS-485 dash. It targets logger E9.20, ESP32-S3-N8R2, profile 7, harness H2, at commit `2f4d50347df56832feaa0b52b1447b6ebb5bea5b`. The separate integration branch is `feature/e920-standalone-dash-link`.
 
 ## Operating it
 
-On a new display configuration, boot enters **Phone** mode. RaceChrono can connect to the CCA and the display runs the issued wired dash. **Double-tap anywhere on the glass** to select **Dash**. The display saves the mode and restarts. The BOOT key shares GPIO0 with LCD green data. The capacitive gesture leaves that pin to the panel.
+On first boot the display enters **Phone** mode. Hold one finger anywhere on the glass for about two seconds and release to select **Monitor**. Another hold returns to Phone. A one-finger double-tap from Phone selects **Dash**. A double-tap from either wireless mode returns to Phone. Each selection saves the mode and restarts the display. Existing installations retain their selected mode and direct CCA peer after updating.
 
-Disconnect the RaceChrono device on the phone first if it owns the CCA. The logger stops advertising while connected. The screen waits for its advertisement and retries. A second double-tap returns BLE ownership to the phone. RaceChrono can reconnect after the previous link closes. A subsequent display power cycle restores the selected mode.
+For **Dash** mode, disconnect RaceChrono from the CCA first if it owns the connection. The logger stops advertising while connected. The screen waits for the CCA to advertise and retries. In **Monitor** and **Phone** modes RaceChrono owns the CCA connection.
 
-First attachment requires one connectable **CAN Telemetry** advertisement with service `1FF8`. The display checks the GATT service, characteristics and notification descriptors, writes the filters, subscribes and waits for a recognized notification. It remembers the peer's address **and type** after receiving traffic. If more than one eligible CCA is in range on first use, power the intended one separately for that first attachment. An established display retries only its saved CCA. The existing logger uses an unbonded GATT connection.
+The first direct attachment requires one connectable **CAN Telemetry** advertisement with service `1FF8`. The display checks the GATT service, characteristics and notification descriptors, writes the filters, subscribes and waits for a recognized notification. It remembers the peer's address **and type** after receiving traffic. If more than one eligible CCA is in range on first use, power the intended one separately for that first attachment. An established display retries only its saved CCA. The existing logger uses an unbonded GATT connection.
 
 | Mode | Telemetry path | What appears on screen |
 | --- | --- | --- |
 | Phone | CCA → RaceChrono over BLE. CCA → display over J705 RS-485 if available. | Original wired dash, including its pressure validity checks, recorder status and fresh RaceChrono Monitor lap number and delta. |
 | Dash | CCA → Waveshare directly over BLE. Independent display USB power works for the bench. | Connection state, CAN/GPS counts, oil psi, GPS mph, rpm and lap availability. Temperatures are also available in the decoded snapshot and USB status. |
+| Monitor | CCA → RaceChrono over BLE. RaceChrono → Waveshare over a second BLE link. | Current lap and elapsed time, previous and best times, signed delta, GPS mph, oil psi and rpm. The display can run on its own USB supply. |
+
+## Three nodes with RaceChrono
+
+1. Power the E9.20 CCA and the Waveshare. Select Monitor on the Waveshare with the hold gesture or the USB serial command `MONITOR`.
+2. In RaceChrono settings open **Add other device → RaceChrono DIY → Bluetooth LE**. Use the existing **CAN Telemetry** device entry if it is already present. Select GPS and CAN-Bus for that device. For this setup, clear its Monitor checkbox.
+3. Add **GR86 Dash** as a second RaceChrono DIY Bluetooth LE device. Select only Monitor. Start a recording session and select the track and the GR86 vehicle profile. The display changes from `WAITING FOR PHONE` to `ADDING CHANNELS` and then `MONITOR`. At 115200 baud the USB console prints decoded fields and masks. With all eight equations accepted, it prints `enabled=ff rejected=00`.
+4. Check the GPS speed source in the app. Map the two CAN channels below in **Settings → Vehicle profile → CAN-Bus channels**. The Monitor requests their unpostfixed identifiers. A missing or rejected vehicle channel can be investigated independently of the lap fields. For the wired Phone arrangement, select Monitor on **CAN Telemetry** so the CCA can forward phone-generated lap data over J705.
+
+| RaceChrono channel | E9.20 PID and equation | Check with the RaceChrono channel editor |
+| --- | --- | --- |
+| Engine oil pressure | `0x710` (1808), `if(C == 0 && bytesToUInt(raw,0,2) <= 1500, bytesToUInt(raw,0,2) * 0.6894757293, NaN)` | `01 A7 00 00 00 00 00 00` gives 291.65 kPa or 42.3 psi. `FF FF 20 00 00 00 00 00` is unavailable. All zero bytes represent a valid zero. |
+| Engine RPM | `0x040` (64), `bytesToUIntLe(raw,2,2) & 0x3fff` | `10 0D FA 06 00 00 00 C3` gives 1786 rpm. |
+
+Monitor IDs 1–8 are lap number, current milliseconds, delta milliseconds, previous milliseconds, best milliseconds, GPS cm/s, tenths of kPa and rpm. The display advertises service `1FF8` with `0005` (indicate and write) and `0006` (write without response). It negotiates each equation after subscription, tracks both ATT confirmation and the app result, then requests a refresh every second. It blanks fields after 2.5 seconds without a corresponding write and clears every field on phone disconnect. The app owns the lap clock. A held sensor value re-sent by the app still counts as a phone write. The wired dash carries CCA acquisition age and sensor advisory status.
+
+For a new circuit, record a couple of laps and use **Select track → New track → Edit → Add trap → Start/Finish** on the saved session. Place the line across the track and point its arrow in the driving direction. RaceChrono recalculates the recorded laps and uses the saved track on subsequent sessions. A passenger can also set it live from **Map → Create new → Add trap → Start/Finish** using the current position and heading. The start/finish line lives on the phone in this mode. [RaceChrono custom tracks](https://racechrono.com/article/1923)
+
+RaceChrono documents the Monitor protocol and the channel equations used by these settings. [BLE DIY](https://github.com/aollin/racechrono-ble-diy-device) · [Equation identifiers](https://racechrono.com/support/equations/identifiers) · [Vehicle profile](https://racechrono.com/article/faq/how-do-i-log-can-bus-messages) · [Equation units](https://racechrono.com/forum/d/2015-2015)
 
 ## Packet contract
 
@@ -33,7 +52,7 @@ For the field definitions, see the [CCA publisher](../qualification/E920/firmwar
 From the repository root, run the following on Linux or WSL with Python 3 and a C++17 compiler.
 
 ```bash
-bash rev2/dash-link/check.sh /tmp/cca-notifications.txt
+bash rev2/dash-link/check.sh /tmp/cca-notifications.txt /tmp/three-node.txt
 python3 rev2/dash-link/sim/run.py --replay /tmp/cca-notifications.txt
 ```
 
@@ -47,6 +66,8 @@ The simulator compiles the pinned CCA filter parser, CAN cache and scheduler, no
 | `0003 20000048141dd760bd3e28001d5625b800640cff` | Valid fix, 96.56 km/h, 60.00 mph |
 
 The 60-second steady interval produces 3,000 oil, 1,500 RPM, 600 temperature and 600 GPS notifications. Startup, fault and fix-loss cases bring the raw trace to 5,708 frames. These are firmware-generated packets with simulated inputs. The first-article capture is outstanding.
+
+The three-node test runs the same CCA publishers and the display's actual Monitor server, negotiation, decoder and text formatter. A phone fixture connects to both, applies the specified vehicle mapping to the logger packets, and returns scripted RaceChrono lap values in 5-byte records. The test checks 42.3 psi, 60.0 mph, 1786 rpm, lap 4 at 0:12.345, previous 1:27.432, best 1:26.210 and delta −0.287 s. It exercises optional equation rejection, both orders of ATT and app acknowledgement, dropped confirmations, independent link loss, stale channels and a display power cycle. `three-node.txt` records characteristic, direction, time and payload on both simulated links. The commercial phone app, physical radios and an actual timed crossing are bench and field checks.
 
 ## Build the bench image
 
@@ -76,7 +97,8 @@ Here COM7 is an example port. The four segments preserve the NVS region that hol
 | Build | The display cross-build, four-segment package check, host boot, BLE handoff, data replay and wired regressions run offline. E9.20 source ID begins `c95b3acbc4a154d9`. Its locally reproduced full 8 MiB image matches the repository digest `5dcd2a672b7ae7f99be80389a498cf0784393c43777e49eb97c21997447da11d`. |
 | Physical boot and ownership | Use the 28141 display on its USB-C bench port and a commissioned E9.20 CCA. On the display, install the candidate using the package's normal segments. Verify Phone → double-tap → Dash, a cold boot in Dash, and Dash → Phone. Check that a connected phone retains its session until released and that RaceChrono reconnects on return. |
 | Physical data | On USB CDC at 115200, send `TRACE ON`. Record serial output while the CCA supplies oil, CAN and a GNSS fix. Exercise a lost fix and a disconnected CCA. Save the raw log and replay it with `sim/run.py --replay <log>`. Compare the dash with the bench inputs, verify clearing and reconnect, and check for `TRACE GAP` in the log. |
+| Three-node bench and track | Start an actual RaceChrono session with both devices. Compare speed and calibrated pressure with the app. Exercise a pressure fault, lost GPS fix, display power cycle and phone disconnect/reconnect. Cross the saved line twice in the same direction on a closed course and compare last lap and signed delta with RaceChrono. Record app version, console output and the session. |
 | GUI | Bind the layout to `Snapshot` readings, freshness and source availability. Decide whether phone-free lap timing is required. If selected, test start/finish crossings on recorded track data before exposing lap times. |
 | Integration | Review the branch after the bench session. Merge and update the issued display package through the project's normal qualification process. |
 
-USB commands end with a newline. `DASH` and `PHONE` select the same persistent modes as touch. `FORGET` in Phone mode clears the saved CCA. `TRACE ON` and `TRACE OFF` control raw notifications in Dash mode. Each RX line carries the connection session, receiver monotonic milliseconds, 16-bit characteristic and original value bytes. `TRACE GAP` reports a capture drop. GPS payloads include position, so choose the destination for a field capture accordingly.
+USB commands end with a newline. `DASH`, `PHONE` and `MONITOR` select the same persistent modes as touch. `FORGET` in Phone mode clears the saved CCA. `TRACE ON` and `TRACE OFF` control raw notifications in Dash mode. Each RX line carries the connection session, receiver monotonic milliseconds, 16-bit characteristic and original value bytes. `TRACE GAP` reports a capture drop. GPS payloads include position, so choose the destination for a field capture accordingly.

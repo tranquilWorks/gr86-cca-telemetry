@@ -26,5 +26,9 @@ public:
         uint8_t value = initial;
         getBytes(key,&value,1); return value != 0;
     }
-    size_t putBool(const char* key, bool b) { uint8_t value = b; return putBytes(key,&value,1); }
+    uint8_t getUChar(const char* key, uint8_t initial) const {
+        uint8_t value = initial;
+        getBytes(key,&value,1); return value;
+    }
+    size_t putUChar(const char* key, uint8_t value) { return putBytes(key,&value,1); }
 };

@@ -113,7 +113,12 @@ void show(const dashlink::Snapshot& state) {
     line(260, "LAP       -- / PHONE REQUIRED");
     snprintf(buf, sizeof(buf), "RX CAN %u  GPS %u", v.canPackets, v.gpsPackets);
     line(335, buf, 0x37dc);
-    line(415, "DOUBLE TAP FOR PHONE", 0x37dc);
+    line(415, "DOUBLE TAP PHONE / HOLD MONITOR", 0x37dc);
+    esp_lcd_panel_draw_bitmap(lcd, 0, 0, width, height, frame);
+}
+void showMonitor(const phone_monitor::Lines& rows) {
+    memset(frame, 0, width * height * sizeof(*frame));
+    for (int i = 0; i < 8; ++i) line(15 + 59*i, rows[i], i == 0 || i == 7 ? 0x37dc : 0xffff);
     esp_lcd_panel_draw_bitmap(lcd, 0, 0, width, height, frame);
 }
 }  // namespace panel

@@ -22,14 +22,18 @@ std::ofstream trace;
 void advance(unsigned ms) { clockMs += ms; serviceRadio(); }
 
 void checkGesture() {
-    DoubleTap tap;
-    assert(!tap.report(0, 0));
-    assert(!tap.report(1, 100) && !tap.report(1, 125) && !tap.report(0, 170));
-    assert(!tap.report(1, 250) && tap.report(0, 320));
-    assert(!tap.report(0, 400) && !tap.report(1, 500) && !tap.report(0, 1100));
-    assert(!tap.report(1, 2000) && !tap.report(0, 2050));
+    ModeGesture tap;
+    const auto idle = Gesture::none;
+    assert(tap.report(0, 0) == idle);
+    assert(tap.report(1, 100) == idle && tap.report(1, 125) == idle && tap.report(0, 170) == idle);
+    assert(tap.report(1, 250) == idle && tap.report(0, 320) == Gesture::doubleTap);
+    assert(tap.report(0, 400) == idle && tap.report(1, 500) == idle && tap.report(0, 1100) == idle);
+    assert(tap.report(1, 1200) == idle && tap.report(0, 2500) == Gesture::hold);
+    assert(tap.report(1, 2600) == idle && tap.report(2, 2800) == idle &&
+           tap.report(1, 3000) == idle && tap.report(0, 4600) == idle);
+    assert(tap.report(1, 5000) == idle && tap.report(0, 5500) == idle);
     tap.cancel();
-    assert(!tap.report(1, 2150) && !tap.report(0, 2200));
+    assert(tap.report(1, 5600) == idle && tap.report(0, 7200) == idle);
 }
 
 void runSession() {

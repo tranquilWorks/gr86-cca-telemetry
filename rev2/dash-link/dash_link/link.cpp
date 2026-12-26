@@ -70,18 +70,23 @@ const char* phaseName(Phase phase) {
     return "UNKNOWN";
 }
 
-bool DoubleTap::report(unsigned contacts, uint64_t now) {
-    if (contacts > 1) { cancel(); return false; }
+Gesture ModeGesture::report(unsigned contacts, uint64_t now) {
+    if (contacts > 1) cancel();
+    if (blocked) { if (!contacts) blocked = false; return Gesture::none; }
     if (contacts == 1) {
         if (!down) { down = true; pressed = now; }
-        return false;
+        return Gesture::none;
     }
-    if (!down) return false;
+    if (!down) return Gesture::none;
     down = false;
-    if (now - pressed < 35 || now - pressed > 400) { first = false; return false; }
+    const auto duration = now - pressed;
+    if (duration < 35 || duration > 400) {
+        first = false;
+        return duration >= 1200 && duration <= 3000 ? Gesture::hold : Gesture::none;
+    }
     const bool pair = first && pressed - released >= 50 && now - released <= 650;
     released = now;
     first = !pair;
-    return pair;
+    return pair ? Gesture::doubleTap : Gesture::none;
 }
 }  // namespace dashlink

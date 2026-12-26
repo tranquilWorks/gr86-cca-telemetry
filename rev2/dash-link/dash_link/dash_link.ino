@@ -7,8 +7,9 @@
 namespace {
 using namespace dashlink;
 Preferences prefs;
-bool direct = false, screenReady = false, prefsReady = false;
-DoubleTap gesture;
+Mode mode = Mode::phone;
+bool screenReady = false, prefsReady = false;
+ModeGesture gesture;
 struct Record {
     uint64_t at;
     uint32_t session;
@@ -20,30 +21,40 @@ QueueHandle_t records = nullptr;
 std::atomic<bool> tracing{false};
 std::atomic<uint32_t> traceLost{0};
 
-void setMode(bool next) {
-    if (next == direct) return;
-    if (!prefsReady || prefs.putBool("direct", next) != 1) {
+const char* modeName(Mode value) {
+    switch (value) {
+    case Mode::phone: return "PHONE";
+    case Mode::direct: return "DASH";
+    case Mode::monitor: return "MONITOR";
+    }
+    return "PHONE";
+}
+
+void setMode(Mode next) {
+    if (next == mode) return;
+    if (!prefsReady || prefs.putUChar("mode", uint8_t(next)) != 1) {
         Serial.println("ERROR could not save mode");
         return;
     }
-    Serial.println(next ? "MODE DASH" : "MODE PHONE");
+    Serial.printf("MODE %s\n", modeName(next));
     // Reboot only this display. Each mode owns its UART/radio and framebuffer.
     ESP.restart();
 }
 
 void command(const char* line) {
-    if (!strcmp(line, "DASH")) setMode(true);
-    else if (!strcmp(line, "PHONE")) setMode(false);
-    else if (!strcmp(line, "FORGET") && !direct && prefsReady) {
+    if (!strcmp(line, "DASH")) setMode(Mode::direct);
+    else if (!strcmp(line, "PHONE")) setMode(Mode::phone);
+    else if (!strcmp(line, "MONITOR")) setMode(Mode::monitor);
+    else if (!strcmp(line, "FORGET") && mode == Mode::phone && prefsReady) {
         const bool ok = !prefs.isKey("peer") || prefs.remove("peer");
         Serial.println(ok ? "PEER CLEARED" : "ERROR could not clear peer");
-    } else if (!strcmp(line, "TRACE ON") && direct && records) {
+    } else if (!strcmp(line, "TRACE ON") && mode == Mode::direct && records) {
         tracing = true;
         Serial.println("TRACE ON");
     } else if (!strcmp(line, "TRACE OFF")) {
         tracing = false;
         Serial.println("TRACE OFF");
-    } else Serial.println("DASH | PHONE | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
+    } else Serial.println("DASH | PHONE | MONITOR | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
 }
 
 void serialInput() {
@@ -86,9 +97,28 @@ void controls(void*) {
         const uint64_t now = nowMs();
         const int points = panel::touchReport();
         if (points == -2) gesture.cancel();
-        if (points >= 0 && gesture.report(unsigned(points), now)) setMode(!direct);
+        if (points >= 0) {
+            const auto action = gesture.report(unsigned(points), now);
+            if (action == Gesture::hold)
+                setMode(mode == Mode::monitor ? Mode::phone : Mode::monitor);
+            if (action == Gesture::doubleTap)
+                setMode(mode == Mode::phone ? Mode::direct : Mode::phone);
+        }
         serialInput();
-        if (direct) {
+        if (mode == Mode::monitor && now - lastDraw >= 80) {
+            const auto s = phone_monitor::snapshot();
+            phone_monitor::Lines rows;
+            phone_monitor::format(s, now, rows);
+            if (screenReady) panel::showMonitor(rows);
+            if (now - lastStatus >= 1000) {
+                Serial.printf("MONITOR enabled=%02x rejected=%02x", s.enabled, s.rejected);
+                for (unsigned i = 0; i < 7; ++i) Serial.printf(" | %s", rows[i]);
+                Serial.println("");
+                lastStatus = now;
+            }
+            lastDraw = now;
+        }
+        if (mode == Mode::direct) {
             drainTrace();
             const Snapshot s = snapshot();
             if (screenReady && now - lastDraw >= 80) { panel::show(s); lastDraw = now; }
@@ -128,13 +158,17 @@ void tracePacket(uint32_t session, uint64_t at, uint16_t ch, const uint8_t* byte
 void setup() {
     Serial.begin(115200);
     prefsReady = prefs.begin("gr86-dash", false);
-    direct = prefsReady && prefs.getBool("direct", false);
-    Serial.println(direct ? "BOOT DASH" : "BOOT PHONE / DOUBLE TAP FOR DASH");
-    if (!direct) wiredSetup();
+    const uint8_t stored = prefsReady ? prefs.getUChar("mode", prefs.getBool("direct", false) ? 1 : 0) : 0;
+    mode = stored <= uint8_t(Mode::monitor) ? Mode(stored) : Mode::phone;
+    Serial.printf("BOOT %s\n", modeName(mode));
+    if (mode == Mode::phone) wiredSetup();
     panel::beginTouch();
-    if (direct) {
+    if (mode != Mode::phone) {
         screenReady = panel::beginScreen();
         if (!screenReady) Serial.println("ERROR RGB panel unavailable");
+    }
+    if (mode == Mode::monitor) phone_monitor::begin();
+    if (mode == Mode::direct) {
         records = xQueueCreate(96, sizeof(Record));
         dashlink::Peer peer{};
         const bool known = prefs.getBytesLength("peer") == sizeof(peer) &&
@@ -145,6 +179,8 @@ void setup() {
         Serial.println("ERROR controls task unavailable");
 }
 void loop() {
-    if (direct) { dashlink::serviceRadio(); delay(5); }
-    else wiredLoop();
+    if (mode == Mode::phone) { wiredLoop(); return; }
+    if (mode == Mode::monitor) phone_monitor::service();
+    else dashlink::serviceRadio();
+    delay(5);
 }

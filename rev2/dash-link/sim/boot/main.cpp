@@ -19,10 +19,18 @@ void wiredLoop() { ++wireCycles; }
 void panel::beginTouch() {}
 bool panel::beginScreen() { rendering = true; return true; }
 void panel::show(const dashlink::Snapshot&) { ++draws; }
+void panel::showMonitor(const phone_monitor::Lines& rows) {
+    assert(std::string(rows[0]) == "RACECHRONO / WAITING FOR PHONE");
+    ++draws;
+}
 int panel::touchReport() {
     if (scenario == "cold" || scenario == "return") {
         if (ticks == 2 || ticks == 11) return 1;
         if (ticks == 6 || ticks == 15) return 0;
+    }
+    if (scenario == "hold" || scenario == "leave-monitor") {
+        if (ticks == 2) return 1;
+        if (ticks == 92) return 0;
     }
     return -1;
 }
@@ -40,6 +48,11 @@ void host::tick() {
             if (scenario == "attach") throw Stop{};
             feedSerial("phone\n");
         }
+    } else if (scenario == "monitor-usb") {
+        if (ticks == 5) feedSerial("MONITOR\n");
+    } else if (scenario == "monitor-boot" && ticks == 75) {
+        assert(draws && NimBLEDevice::advertising.onAir && !sim::scans && !wireCycles);
+        throw Stop{};
     } else if (scenario == "phone") {
         if (ticks == 1) feedSerial("FORGET\n");
         if (ticks == 5) { assert(wireCycles && !sim::scans); throw Stop{}; }
@@ -49,14 +62,15 @@ void host::tick() {
 int main(int argc, char** argv) {
     assert(argc == 2);
     scenario = argv[1];
-    const bool phone = scenario == "cold" || scenario == "phone";
+    const bool phone = scenario == "cold" || scenario == "phone" || scenario == "hold" || scenario == "monitor-usb";
     sim::air = scenario == "pinned" ? std::vector<NimBLEAdvertisedDevice>{other,car} :
                                      std::vector<NimBLEAdvertisedDevice>{car};
     setup();
     assert(wired == phone && rendering != phone && host::controls);
     try { host::controls(nullptr); }
     catch (const host::Restart&) {
-        assert(scenario == "cold" || scenario == "pinned" || scenario == "return");
+        assert(scenario == "cold" || scenario == "pinned" || scenario == "return" ||
+               scenario == "hold" || scenario == "leave-monitor" || scenario == "monitor-usb");
         if (phone) assert(!sim::scans && wireCycles);
         return 0;
     }
