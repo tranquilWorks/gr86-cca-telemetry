@@ -18,6 +18,16 @@ def selection():
         'inspection/population-HOLD.csv','bench/first-article/ITP.md','bench/first-article/ATP.md',
         'bench/first-article/ROUTINE.md','sourcing/quantities-HOLD.csv','sourcing/priorities-HOLD.csv',
         'factory/response-20261226-HOLD.csv','factory/CATALOGUE.md','factory/MODELS.md',
+        'README.md','VERIFY.md','quote/fill-HOLD.csv','interfaces/H2-HOLD.pdf','interfaces/contacts-HOLD.csv',
+        'interfaces/README.md','interfaces/USB.md','audit/sheets-HOLD.csv','checks/placement-index-HOLD.csv',
+        'images/README.md','images/build-check-HOLD.txt','images/provisioning-HOLD.json',
+        'images/logger-blank-HOLD.zip','images/display-blank-HOLD.zip',
+        'operator/SEQUENCE.md','operator/TRAVELER.md','operator/INTERLOCK.md',
+        'bench/first-article/record.csv','bench/first-article/CAPTURES.md','bench/first-article/run-template.json',
+        'power/README.md','power/MEASURE.md','display/EXPIRY.md','system/TRIP.md','dash-link/README.md',
+        'case/WALL.md','inspection/README.md','access/README.md','sourcing/DECISIONS.md','sourcing/ORDER.md',
+        'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
+        'sourcing/public-HOLD.json','sourcing/recheck-HOLD.csv',
     ):
         files.add(E/source)
     f=E/'factory/RFQ.md'
@@ -47,6 +57,7 @@ def manifest(root,items):
 def review(folder):
     items=selection()
     text=manifest(E,items)
+    assert (Q/'internal-HOLD.sha256').read_text()==text,'reconcile the reviewed manifest'
     assert not folder.exists() and not folder.is_symlink()
     assert not folder.resolve().is_relative_to(E.parents[2])
     folder.mkdir(mode=0o700)
@@ -57,7 +68,7 @@ def review(folder):
     assert manifest(folder,items)==text
     (folder/'HOLD.sha256').write_text(text)
     (folder/'START-HERE.md').write_text('# Internal review only · E9.21 HOLD\n\n'
-        'Open [the index](quote/README.md) alongside the matching engineering tree. '
+        'Open [the decision record](README.md) and [factory index](quote/README.md) alongside the matching engineering tree. '
         'No submissions, manufacture, purchasing or programming. '
         'The native board here binds the quote inputs. Use the complete project in Git for editing. '
         'Historical references and linked instructions resolve in the repository.\n')
@@ -69,6 +80,8 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--out',type=Path,help='new directory outside repository, private parent')
     o=ap.parse_args()
-    if o.out:review(o.out.resolve())
+    if o.out:
+        assert not o.out.is_symlink()
+        review(o.out.resolve())
     else:
         with tempfile.TemporaryDirectory() as d:review(Path(d)/'internal-HOLD')

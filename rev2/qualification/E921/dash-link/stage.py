@@ -23,7 +23,7 @@ def between(source, start, end):
 
 def stage_publisher(work, device=False):
     source = checked(LOGGER / "cca_telemetry.ino",
-                     "acd3aaa2b20b5b16be9922d2a9ff48f308856ca8f74838f4f853aacf4cad9a13")
+                     "db44cfa6fa88e7c61f9f7aab7b16dccffb2f01e3085f3034ebee46a947560acb")
 
     def section(start, end):
         return between(source, start, end)
@@ -59,14 +59,20 @@ def stage_publisher(work, device=False):
                 '  const bool g_oilHaveValidSample=oilInputs.signal.present;\n' +
                 section('  static bool reportedValid = false;', '\n  }\n}') + '\n  }\n}\n'])
     (work / "cca_publishers.inc").write_text('\n'.join(out))
+    # Retain a second boundary at the actual import. GPIO and USB changes
+    # must not move the GATT or scheduler sections with a source repin.
+    checked(work / "cca_publishers.inc",
+            "dff49dd325f673771eeb61ab5977ece12749c3d7d844bf79a1304372c7b9647e" if device else
+            "e2a04866515ebe44250911b94039f8e8d18228011ed6d4e6a105a91c39c7fc8a")
 
 
 def stage_ports(work):
     # Use the original poll, turnaround, TX-complete and RX window service on the physical bus.
-    ports = checked(PROTOCOL / "ports.cpp", "8437c72ad20a4ff0ba6778e302d37c3f8c4ccc634fca157dc2783d31911c3e9d")
+    ports = checked(PROTOCOL / "ports.cpp", "d8d6f1df2d5111e12567389726828bec964004b226358af395fc0bdbbb36957f")
     code = between(ports, "enum Phase { Own", "void resetUsb()")
     code += between(ports, "void receiveWindow(", "\n}\n\nuint64_t bootIdentity")
     (work / "cca_ports.inc").write_text(code + '\n')
+    checked(work / "cca_ports.inc", "bdfcb88e59f20cb27e7ee0a218276216a528f221bf6904ce723c7b5324df4813")
 
 
 def stage_target(work):

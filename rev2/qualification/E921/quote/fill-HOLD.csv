@@ -1,0 +1,8 @@
+tool,diameter_mm,kind,round_hits,slots,minimum_caps,tent_or_cap,via_bores_within_350um,requested_caps,request,status
+T1,0.200,ViaDrill,68,0,31,0,34,68,"resin fill, planar copper caps, both faces",HOLD
+T2,0.300,ViaDrill,821,0,25,12,119,821,"resin fill, planar copper caps, both faces",HOLD
+T3,0.400,ViaDrill,14,0,0,0,0,14,"resin fill, planar copper caps, both faces",HOLD
+T4,0.600,ComponentDrill,0,4,0,0,0,0,leave open for insertion,HOLD
+T5,1.020,ComponentDrill,42,0,0,0,0,0,leave open for insertion,HOLD
+T6,1.200,ComponentDrill,4,0,0,0,0,0,leave open for insertion,HOLD
+T7,1.500,ComponentDrill,2,0,0,0,0,0,leave open for insertion,HOLD

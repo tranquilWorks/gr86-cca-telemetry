@@ -54,12 +54,25 @@ done
 "$K9" pcb export gerbers --layers F.Paste,B.Paste -o "$work/readback/films/" stencil/GR86_Rev1.kicad_pcb
 "$CAM" -B "$E/design/geometry.py" "$work" "$@"
 python3 -B "$E/design/fit.py" "$@"
-for program in plotted reflow contact radio returns pathways channel discharge bridge fringe; do
-    "$CAM" -B "$E/design/$program.py" "$work" "$@"
-done
-"$CAM" -B "$E/design/views.py" "$work" "$@"
-for stage in spi coupled usb; do
-    "$CAM" -B "$E/design/line_steps.py" "$work" "$stage" "$@"
-done
+"$CAM" -B "$E/design/plotted.py" "$work" "$@"
+# Read-only checks use the same fresh plots and ground meshes. Keep
+# regeneration ordered. Each field solve has its own scratch files.
+if test "$#" = 0 && test "${GR86_THREADS:-1}" -gt 1; then
+    export CAM E work
+    printf '%s\n' discharge usb fringe channel coupled bridge radio returns pathways spi reflow contact views |
+        xargs -n 1 -P "$GR86_THREADS" bash -ec '
+            case $1 in
+                spi|coupled|usb) exec "$CAM" -B "$E/design/line_steps.py" "$work" "$1" ;;
+                *) exec "$CAM" -B "$E/design/$1.py" "$work" ;;
+            esac
+        ' check
+else
+    for program in reflow contact radio returns pathways channel discharge bridge fringe views; do
+        "$CAM" -B "$E/design/$program.py" "$work" "$@"
+    done
+    for stage in spi coupled usb; do
+        "$CAM" -B "$E/design/line_steps.py" "$work" "$stage" "$@"
+    done
+fi
 "$CAM" -B "$E/quote/generate.py" "$work/readback" "$@"
 echo 'E9.21 native sources, independent copper and HOLD checks verified.'
