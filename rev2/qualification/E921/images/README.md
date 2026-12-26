@@ -19,3 +19,5 @@ bash images/replay.sh
 ```
 
 The commands check files offline. The last command requires external scratch and the [pinned toolchain](../../E920/VERIFICATION.md). The [inherited slot auditor](../../E920/auxiliary/slot_driver.py) takes the E9.21 ELF with an explicit E9.21 application path. The [matrix trace](matrix-HOLD.csv) checks routing setup before CLK. The [publication trace](worker-lock-HOLD.csv) checks the linked producer sequence and both stack loads, critical sections, barriers and storage of generation and admission. A real clock capture at J801 remains mandatory. The mock [worker trace](worker.csv) exercises chronology in the station and carries no physical timing credit.
+
+The same replay builds the [GR86RX10 receiver observer](../characterize/README.md) separately and checks the pinned application and ELF identity. Use the issued BOX for the [three-mode capture](../display/EXPIRY.md). The spare sender and observer are different instruments.

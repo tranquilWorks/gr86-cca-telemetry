@@ -15,6 +15,10 @@ void ccaNmea(const std::string&);
 void ccaTick();
 
 namespace {
+extern uint64_t stampOil,stampRpm,offerOil,offerRpm;
+}
+
+namespace {
 using namespace phone_monitor;
 uint64_t clockMs = 1000;
 std::ofstream trace;
@@ -109,9 +113,13 @@ void subscribeToCca() {
         assert(notification && n == 12); record("cca>phone",1,p,n); ++canCount;
         const uint32_t pid = p[0] | (uint32_t(p[1])<<8) | (uint32_t(p[2])<<16) | (uint32_t(p[3])<<24);
         if (pid == 0x710) {
+            stampOil=offerOil;
             const int word = p[4]*256 + p[5];
             channels[pressure] = !p[6] && word <= 1500 ? int32_t(std::lround(word * 6.894757293)) : INT32_MAX;
-        } else if (pid == 0x40) channels[rpm] = (p[6] + p[7]*256) & 0x3fff;
+        } else if (pid == 0x40) {
+            stampRpm=offerRpm;
+            channels[rpm] = (p[6] + p[7]*256) & 0x3fff;
+        }
     };
     auto gps = [&](auto*, uint8_t* p, size_t n, bool notification) {
         assert(notification && n == 20); record("cca>phone",3,p,n); ++gpsCount;
@@ -138,7 +146,8 @@ void forceAll() {
     phoneWrite(values(),pack({best,speed,pressure,rpm}));
 }
 
-void run() {
+#include "monitor_cadence.h"
+void run(std::ostream* cadence=nullptr) {
     begin(); service();
     assert(server.service.id == 0x1ff8 && adv.serviceId == 0x1ff8 && adv.name == "GR86 Dash");
     assert(server.service.chars.size() == 2);
@@ -158,6 +167,7 @@ void run() {
     forceAll();
     const auto view = snapshot();
     assert(view.enabled == 0xff && view.rejected == 0);
+    if (cadence) {simulateMonitor(*cadence);return;}
     for (unsigned i = 0; i < count; ++i)
         assert(view.field[i].fresh(clockMs,freshMs) && view.field[i].value == channels[i]);
     Lines lines;
@@ -218,6 +228,12 @@ void run() {
 
 namespace dashlink { uint64_t nowMs() { return clockMs; } }
 int main(int argc, char** argv) {
+    if (argc==3 && std::string(argv[1])=="--cadence") {
+        std::ofstream out(argv[2]);
+        assert(out);
+        run(&out);
+        return 0;
+    }
     if (argc == 2) { trace.open(argv[1]); assert(trace); }
     run();
 }

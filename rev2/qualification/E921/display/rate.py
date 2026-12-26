@@ -5,7 +5,7 @@ blackouts and screen resets have separate reports. All conversion values,
 UART, frame timing and draw times are synthetic, including resets with zero
 boot time. A06 on the assembled pair is still required.
 
-In checks/240, display.csv exercises port delays without obstructing oil,
+In scratch, display.csv exercises port delays without obstructing oil,
 oil_stalls.csv compares blocked CPU and frozen publication, rejoin.csv
 contains the phase sweep, and display_controls.csv preserves the two
 originally unpaired E9.6 counterexamples. reset_phase_ms is -2 for no
@@ -19,6 +19,9 @@ The rate model assumes fixed draw cost and panel response. Neither
 test models actual LCD light output.
 """
 from pathlib import Path
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import tempfile
 
@@ -70,7 +73,20 @@ constexpr int ESP_OK=0,port=0;
 
 """ + globals_ + r"""
 uint64_t T,busy,busUs,rxReady,replyUs;
+#ifdef E921_ROUTES
+#include "routes.h"
+dashlink::Route routed;
+Dash& connected=routed.wire;
+std::vector<dashlink::Route> routeHistory;
+bool receipt(const FrameView& m,uint64_t now,Packet& reply,unsigned used=0){
+ return routed.frame(m,now,reply,used);
+}
+#else
 Dash connected;
+bool receipt(const FrameView& m,uint64_t now,Packet& reply,unsigned used=0){
+ return connected.frame(m,now,reply,used);
+}
+#endif
 Packet pending{};
 bool loaded=false;
 constexpr int healthy=-2, atHello=-1, firstSample=0;
@@ -108,7 +124,7 @@ int uart_write_bytes(int,unsigned char*data,size_t n){
      assert(!connected.valid(2,resetAt/1000));
    }
    Packet response{};
-   if(connected.frame(msg,busy/1000,response,1500) && loaded){
+   if(receipt(msg,busy/1000,response,1500) && loaded){
      unsigned grant=rev1_get_u32(msg.payload+8);
      unsigned duration=response.length*40;
      assert(!pending.length && 1500+240+duration+400<grant);
@@ -117,7 +133,12 @@ int uart_write_bytes(int,unsigned char*data,size_t n){
      minGuard=std::min({minGuard,240u-8,grant-1500-240-duration-8});
    }
    if(msg.type!=REV1_SAMPLE_BATCH)continue;
+#ifdef E921_ROUTES
+   assert(rev1_get_u16(msg.payload)==8);
+   routeHistory.push_back(routed);
+#else
    assert(rev1_get_u16(msg.payload)==6);
+#endif
    assert(rev1_get_u16(msg.payload+4)==REV1_CH_OIL_PRESSURE);
    const auto age=rev1_get_u32(msg.payload+12);
    const auto pressure=rev1_get_i32(msg.payload+8);
@@ -142,6 +163,9 @@ int uart_write_bytes(int,unsigned char*data,size_t n){
 }
 
 """ + service + r"""
+#ifdef E921_ROUTES
+#include "optical.h"
+#endif
 int main(int argc, char**argv){
  assert(argc==14);
  const bool cpu=atoi(argv[10]),freeze=atoi(argv[12]);
@@ -153,9 +177,9 @@ int main(int argc, char**argv){
  uint8_t status[32]={1,2},lap[28]={};State state{123,0,nullptr,lap,status};
  display.attach();rsReady=true;announced=true;nextPoll=50000;
  assert(display.next(0,state,packet));
- for(size_t i=0;i<packet.length;i++) if(d.feed(packet.bytes[i],msg)) connected.frame(msg,0,resp);
+ for(size_t i=0;i<packet.length;i++) if(d.feed(packet.bytes[i],msg)) receipt(msg,0,resp);
  assert(display.poll(++pollId,0,packet));
- for(size_t i=0;i<packet.length;i++)if(d.feed(packet.bytes[i],msg)) assert(connected.frame(msg,0,resp));
+ for(size_t i=0;i<packet.length;i++)if(d.feed(packet.bytes[i],msg)) assert(receipt(msg,0,resp));
  for(size_t i=0;i<resp.length;i++)if(recv.feed(resp.bytes[i],reply))display.command(reply,state);
  assert(display.replyPending());
  // The E9.6 counterexamples started with a separate, unpaired receiver
@@ -216,6 +240,10 @@ int main(int argc, char**argv){
  assert(busUs+replyUs<61000000ULL*55/100);
  if(loaded)assert(connected.joined && minGuard>=200 && replyUs>0);
  if(resetPhase!=healthy)assert(restored>resetAt && resetAt);
+#ifdef E921_ROUTES
+ assert(testPeriod==32 && changing && loaded && !stall && resetPhase==healthy);
+ optical(period,late,every);
+#endif
  printf("\nLINK %llu %u %d\n",(unsigned long long)replyUs,loaded?minGuard:0,int(loaded));
  printf("LOAD %u %llu\n",stall,(unsigned long long)busUs);
  int count=0,maxgap=0,duplicates=0,wire_bins[60]={},rejected=0;
@@ -313,12 +341,15 @@ int main(int argc, char**argv){
     compile_probe(tmp / "rate", rate_program,
                   [protocol / name for name in ("endpoint.cpp", "live.cpp", "frame.cpp")], includes)
     import sys,csv,bisect
-    sys.path.insert(0,str(e9/'bench/first-article'))
+    sys.path.insert(0,str(e9/'tools'))
+    import bench
+    station=bench.scope['stage'](tmp/'E921')
+    sys.path.insert(0,str(station))
     from inspect_run import display_acceptance,D
     scenarios=[(1000,1000),(950,1050),(1000,1300),(3000,3000),(5050,5050),(1000,5050)]
     grid=[(i,i) for i in range(3600,5050,10)]
     data=[]
-    evidence=e9/'checks/240'
+    evidence=tmp/'reports'
     evidence.mkdir(parents=True,exist_ok=True)
     columns=('service_us jitter_us subscription_ms hold_us render_us delay_us every adc_age_us rpm '
              'repeats visible_min phase_us second sub20_bins min_changes max_changes wire_min '
@@ -389,7 +420,7 @@ int main(int argc, char**argv){
             else:
                 assert result['changes']==1628
                 for name,rows in [('wire',wire),('render',frames)]:
-                    with (e9/f'checks/82e/{name}.csv').open() as f:
+                    with (e9.parent/'E9'/f'checks/82e/{name}.csv').open() as f:
                         assert list(csv.DictReader(f))==[{k:str(v) for k,v in row.items()} for row in rows]
             prev,r=next((x,y) for x,y in zip(wire,wire[1:]) if x['source_us']==y['source_us'])
             for key,bad in [('pressure_Pa',str(int(r['pressure_Pa'])+1)),('id',prev['id']),
@@ -436,7 +467,50 @@ int main(int argc, char**argv){
     assert b['rejected']==32 and (b['lost'],b['reset_to_valid_us'])==(32,1003940) and b['wire_min']<20 and b['visible_min']<20,b
     save('display_controls',data)
     print('PASS previous unpaired controls, 754 invalid and 32 unaccepted batches excluded')
+    routed(e9,tmp,rate_program,protocol,includes,grid,scenarios)
+
+def routed(e9,tmp,program,protocol,includes,grid,scenarios):
+    import csv,io
+    src=e9/'dash-link/dash_link'
+    # Build before including any modified test header. This test has no
+    # period override. It uses the integrated eight-channel subscription.
+    build=tmp/'integrated'
+    build.mkdir()
+    compile_probe(build/'route','#define E921_ROUTES\n'+program,
+        [*(protocol / name for name in ('endpoint.cpp','live.cpp','frame.cpp')),
+         *(src / name for name in ('routes.cpp','lap_timer.cpp','monitor_text.cpp'))],
+        [*includes,src,e9/'display'])
+    def check(args):
+        a,b,render,delay,every=args
+        answer=subprocess.check_output([build/'route',*map(str,(
+            a,b-a,32,0,render,delay,every,5500,1,0,-2,0,0))],text=True)
+        line,=[l.split()[1:] for l in answer.splitlines() if l.startswith('OPTICAL ')]
+        fields='phases rpm_min oil_min rpm_20_us oil_20_us max_age_us invalid skew'.split()
+        return dict(service_us=a,worst_us=b,render_us=render,delay_us=delay,every=every,
+                    **dict(zip(fields,map(int,line),strict=True)))
+    jobs=[(a,b,30000,0,2)for a,b in scenarios+grid]
+    jobs+=[(a,a,30000,d,e)for a in (1000,3850,4710,4970,5040,5050)for d in (500,1000,2000)for e in (2,5)]
+    jobs.extend([(4970,4970,60000,0,2),(5040,5040,40000,1000,2)])
+    with ThreadPoolExecutor(max_workers=int(os.getenv('GR86_THREADS','4'))) as ex:
+        table=list(ex.map(check,jobs))
+    def ok(r):
+        return (not r['invalid'] and not r['skew'] and min(r['rpm_min'],r['oil_min'])>=20 and
+                max(r['rpm_20_us'],r['oil_20_us'])+26008<=1000000 and r['max_age_us']<=250000)
+    for i,r in enumerate(table):
+        r['case']='challenge' if i>=len(table)-2 else 'service'
+        r['result']='meets' if ok(r) else 'miss'
+    s=io.StringIO()
+    writer=csv.DictWriter(s,list(table[0]),lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(table)
+    target=e9/'display/route-rate-HOLD.csv'
+    failures=[r for r in table if r['result']=='miss' and r['case']=='service']
+    print('Eight-channel display timing',len(table),'cases',len(failures),'service misses',failures[:1])
+    if sys.argv[1:]==['--write']:target.write_text(s.getvalue())
+    assert s.getvalue()==target.read_text()
+    assert not ok(table[-2]) and not failures
 
 if __name__ == "__main__":
+    assert __debug__ and sys.argv[1:] in ([],['--write'])
     with tempfile.TemporaryDirectory() as d:
         run(Path(__file__).resolve().parents[1],Path(d))

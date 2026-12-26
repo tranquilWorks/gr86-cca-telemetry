@@ -766,7 +766,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 09a3e2d8d716f6a9b79b2f7dd3a3ed5b45635429dc79f036b4a9ada56d0d15ae 1d9635bc24e26241c4549210ac7ab9ec6f0b018834256080f5facd491b5b798b
+Full parent and child SHA256 5f3a345221201db4143ac460cb891cc19605fa3a01ca67d1343b702f1e26ed20 564e6657c6dba342e9d6d2fc39dcc773c8b7202a1c29ba8e9ce6a07f072332c6
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked
@@ -1737,6 +1737,9 @@ refused extra parent display read before_registered
 exit=0
 $ python3 -B experiments/overlap_trial.py
 Warm PG supplement. Both positive controls, 82 refusals. HOLD
+exit=0
+$ python3 -B operator/visibility_trial.py
+PASS three 60 s A06 camera controls, 23 refusals, boundary and live CLI. Synthetic HOLD.
 exit=0
 $ python3 -B images/verify.py
 PASS logger source 6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3 profile 7 H2 58 manifest pins

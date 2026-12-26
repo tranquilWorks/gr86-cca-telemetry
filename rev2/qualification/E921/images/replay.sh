@@ -21,4 +21,5 @@ python3 -B images/verify.py --build "$work/a" --box "$work/box-a" --init "$init"
 python3 -B images/rebuild.py "$work/a" "$work/b" "$work/box-a" "$work/box-b" "$init"
 BUILD_JOBS="${GR86_THREADS:-3}" bash dash-link/build.sh "$work/sender" bench_cca
 test "$(sha256sum "$work/sender/bench_cca.ino.bin" | cut -d' ' -f1)" = "$(cat images/sender-HOLD.sha256)"
+bash characterize/build.sh "$work/observer"
 printf 'Two logger and two BOX builds verified. Bench sender kept separate. HOLD.\n'

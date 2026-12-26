@@ -43,6 +43,10 @@ def main():
         three = work / "three-node"
         subprocess.run([*compiler, *monitor, *cca, HERE / "three_node.cpp", "-o", three], check=True)
         subprocess.run([three, *([args.monitor_trace_out] if args.monitor_trace_out else [])], check=True)
+        samples=work/'timing.csv'
+        subprocess.run([three,'--cadence',samples],check=True)
+        archived=HERE/'monitor-cadence-HOLD.csv'
+        assert samples.read_bytes()==archived.read_bytes()
 
         # Fresh processes share only NVS. Hardware I/O is stubbed, Arduino entry points,
         # USB command/capture code, the radio client and the CCA publish functions are real.

@@ -106,6 +106,27 @@ def bind_population(p,table):
         dest.parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(HOME/rel,dest)
     app=product.FW/product.IMAGE_IDS["display"]
+    # GR86RX10 is a separate, instrumented version of the six-channel
+    # PHONE receiver. It cannot substitute for the issued three-mode BOX.
+    observer=HOME/'characterize'
+    profile=observer/'profile.json'
+    token='092428d0bc24a6314d6957971731d897ee8a3b590703bc50ecec2b646efeca7f'
+    product.require(product.pin(profile)==token,'observer profile')
+    cfg=json.loads(profile.read_bytes())
+    name='GR86RX10-bench-only.bin'
+    binary=observer/name
+    product.require(cfg['role']=='characterization only' and
+                    cfg['sources']['dash.h']==product.pin(HOME/'display/dash/dash.h') and
+                    cfg['application_sha256']==product.pin(binary)!=FIELDS['display_sha'] and
+                    cfg['elf_sha256']==binary.read_bytes()[176:208].hex() and
+                    cfg['partition_sha256']==product.pin(images/'dash_link.ino.partitions.bin'),
+                    'observer receiver or descriptor drift')
+    for path in (profile,binary):
+        shutil.copyfile(path,p/'trace'/path.name)
+    reader=p/'box_trace.py'
+    marker="PROFILE=loads((BENCH/'profile.json').read_bytes())"
+    reader.write_text(change(reader.read_text(),marker,
+        "check(digest(BENCH/'profile.json')=="+repr(token)+",'E9.21 observer identity')\n"+marker))
     issued=product.load()["images"]["display"]
     record=dict(role="issued",sources=sources,files={
         "bin":product.pin(app),"elf":app.read_bytes()[176:208].hex(),

@@ -353,6 +353,7 @@ JOBS={
         "refused sustained deficit with plausible single bins","healthy I05 parent, claims, pack and review",
         *("refused extra parent display read before_"+s for s in ("begin","logger_claim","display_begin","display_claim","pack","registered"))],
     "experiments/overlap_trial.py":["Warm PG supplement. Both positive controls, 82 refusals. HOLD"],
+    "operator/visibility_trial.py":["PASS three 60 s A06 camera controls, 23 refusals, boundary and live CLI. Synthetic HOLD."],
     "images/verify.py":["PASS GR1 source ID","PASS logger 8 MiB expected readback",
                         "PASS display 16 MiB expected readback","Verified two targets and 44 negative cases"],
     "../E917/tools/bench.py setup":["PASS U401-only E9.13 control population","Compiled clock fixture us"],
@@ -369,8 +370,9 @@ def digest(p):
 
 
 def source_hashes():
-    tracked=[p for d in (HERE,E/"operator",E/"images",E/"recorder",E/"factory",Q) for p in d.iterdir()
+    tracked=[p for d in (HERE,E/"operator",E/"images",E/"recorder",E/"factory",E/"characterize",Q) for p in d.iterdir()
              if p.is_file() and p!=SUM and not p.name.endswith(".pyc")]
+    tracked.append(E/"display/EXPIRY.md")
     tracked.extend(E/"firmware-source/firmware/rev1"/path for path in
                    ("tests/test_storage_worker.py","tests/test_heartbeat.py","tests/sensor_bus_fixture.py","protocol/rev1_codec.py",
                     "tools/read_session.py","tools/read_can_log.py"))
@@ -393,6 +395,10 @@ def guard(record=False):
         for name in ("ITP.md","ATP.md","CAPTURES.md","ROUTINE.md","README.md","record.csv","run-template.json"):
             require((p/name).read_bytes()==(Q/name).read_bytes(),("stale form",name))
     rows=list(csv.DictReader((Q/"record.csv").open()))
+    a06=next(line for line in (Q/"ATP.md").read_text().splitlines() if line.startswith("| A06 |"))
+    require(all(t in a06 for t in ("../../characterize/README.md","../../display/EXPIRY.md",
+                "20 RPM changes","20 distinct displayed oil","same 60 s","independent source time")),
+                "A06 missing independent acquisitions or route timing")
     require(len(rows)==16 and all(r["result"]=="BLOCKED" and not r["measured"]
                                   and not r["sign_date"] for r in rows),"physical disposition changed")
     doc=json.loads((Q/"run-template.json").read_bytes())
@@ -472,7 +478,8 @@ def guard(record=False):
         if file.is_file():
             require(not re.search(r"R155 and R156 check 4\.70|both U151 inputs|any ganged pads|U156|LTC6990|U151.7 SYNC|R125 18.7|R175 25.5|R175 400 kΩ|400 kΩ R175|R133 178 kΩ|R134 11 kΩ|C134 4.7 nF|C0603C512F5GACTU|BZT52H-C24-QX|C810 150 pF|C135 220 pF|U151 at 400–600 kHz|C170 330|R808 14\.7 kΩ|U802\.1 (?:is |stay )?grounded|R808 22 kΩ|R818 22 kΩ|R164 4\.?70? kΩ|R826 40\.2 kΩ|R825|U202\.5 supervisor|U202\.5 becomes valid|C206|R158|150 µV|FMR0|U153|U122|reset_and_bulk|charge_upper_mA|c206_|WSL1206R0200FEA|18 to 23 mΩ|separate 33 mΩ|68 pF across R123|18 µH|≥90 ms",file.read_text()),
                     ("removed channel or part",file.name))
-    for file in [*HERE.glob("*.md"),*(E/"operator").glob("*.md"),*(E/"images").glob("*.md"),*Q.glob("*.md")]:
+    for file in [*HERE.glob("*.md"),*(E/"operator").glob("*.md"),*(E/"images").glob("*.md"),*Q.glob("*.md"),
+                 E/"display/EXPIRY.md",E/"characterize/README.md"]:
         for link in re.findall(r"\]\(([^)\n]+)\)",file.read_text()):
             if link.startswith("https://"):
                 continue

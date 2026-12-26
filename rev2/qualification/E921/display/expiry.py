@@ -54,8 +54,8 @@ def main(extra):
     assert first<=last<=DRAW+TICK+PERIOD+SLIP
     assert last+AFTER<=UPPER<LIMIT
     print(result,end='')
-    print('E911 | expiry | compiled queue, number and LOW |',n,'sweeps | first STALE us',first,last)
-    print('E911 | expiry | provisional optical upper us',UPPER,'reserve',LIMIT-UPPER)
+    print('E921 | expiry | compiled queue, number and LOW |',n,'sweeps | first STALE us',first,last)
+    print('E921 | expiry | provisional optical upper us',UPPER,'reserve',LIMIT-UPPER)
     if extra:
         # An extra interval after the final in-budget view is counted once.
         # Cross-check the budget against a last permissible draw at tick end.
@@ -63,9 +63,9 @@ def main(extra):
             first_invalid=DRAW+TICK+PERIOD+SLIP
             confirmed=first_invalid+AFTER+(LIMIT-UPPER)+d
             assert (confirmed<=LIMIT)==(d<=0)
-            print('E911 | expiry | corrected us',confirmed,'|','IN LIMIT' if d<=0 else 'REJECT')
+            print('E921 | expiry | corrected us',confirmed,'|','IN LIMIT' if d<=0 else 'REJECT')
         assert DRAW+TICK+2*PERIOD+SLIP+AFTER>LIMIT
-        print('E911 | expiry | missed full refresh | REJECT')
+        print('E921 | expiry | missed full refresh | REJECT')
 
 
 if __name__=='__main__':

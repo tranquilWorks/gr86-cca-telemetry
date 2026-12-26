@@ -261,6 +261,13 @@ def alter(rows,qty):
                 "uncertainty and signed human review. Check both sides of INT, SCK, MOSI, CS and MISO, "
                 "3.60 V screen, actual receiver setup, hold and single crossings. No false INT, bus contention "
                 "or automatic acceptance. A missing case, negative margin or unresolved limit keeps both lots blocked.")
+        if test=="A06":
+            a=a.replace("../../../E9/bench/first-article/trace/README.md","../../characterize/README.md")
+            a+=(" Use the E9.21 observer for legacy PHONE receiver characterization only. "
+                "Require the [three-mode supplement](../../display/EXPIRY.md) on the issued image, "
+                "including at least 20 distinct displayed oil changes and 20 RPM changes in every "
+                "second of the same 60 s for each mode and independent source time through extinction. "
+                "Missing upstream evidence, stale or ambiguous glyphs or negative timing margins block disposition.")
         if test=="A07":
             a=a.replace("Oil valid ≤3 s with valid input.", "Oil valid ≤3 s with valid input. Time calibrated validity from F1 application with a known good pressure source installed before power-up. Include rail rise, resets and sampling. Separately time each recovery from valid stimulus restoration. Do not restart the clock at excitation or software readiness.")
             a=a.replace("Board rail 4.90–5.10 V","Check P, A, S and T at 4.9005–5.0995 V in regulation. At the pressure interface require board excitation 4.90–5.10 V")
