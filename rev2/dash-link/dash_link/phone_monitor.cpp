@@ -24,6 +24,7 @@ NimBLEAdvertising* advertising = nullptr;
 NimBLECharacteristic* config = nullptr;
 std::mutex guard;
 Snapshot view;
+unsigned requested = count;
 uint16_t peer = none;
 uint32_t generation = 0;
 uint64_t nextAdvert = 0;
@@ -56,7 +57,7 @@ void resolve(int result, uint64_t now) {
     else view.rejected |= mask;
     tx.retries = 0;
     tx.due = now;
-    if (++tx.field == count) view.phase = view.enabled ? Phase::active : Phase::noChannels;
+    if (++tx.field == requested) view.phase = view.enabled ? Phase::active : Phase::noChannels;
 }
 
 void confirmation(bool ok, uint64_t now) {
@@ -191,7 +192,8 @@ int onGap(ble_gap_event* event, void*) {
 }
 }  // namespace
 
-void begin() {
+void begin(bool lapsOnly) {
+    requested = lapsOnly ? speed : count;
     if (!NimBLEDevice::init(name)) return;
     server = NimBLEDevice::createServer();
     if (!server) return;

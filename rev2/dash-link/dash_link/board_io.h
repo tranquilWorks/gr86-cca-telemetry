@@ -11,3 +11,12 @@ void showMonitor(const phone_monitor::Lines& lines);
 }
 void wiredSetup();
 void wiredLoop();
+
+namespace route_io {
+void begin(dashlink::Mode mode, bool prefsReady);
+void service();
+void draw(uint64_t now, bool screenReady, bool log);
+void command(const char* line);
+void mark(bool replace);
+void clear();
+}

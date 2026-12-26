@@ -15,7 +15,7 @@ constexpr unsigned freshMs = 2500;
 const char* phaseName(Phase phase);
 using Lines = char[8][34];
 void format(const Snapshot& data, uint64_t now, Lines& lines);
-void begin();
+void begin(bool lapsOnly = false);
 void service();
 Snapshot snapshot();
 }  // namespace phone_monitor

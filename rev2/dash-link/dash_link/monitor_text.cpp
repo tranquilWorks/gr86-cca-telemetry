@@ -50,6 +50,6 @@ void format(const Snapshot& v, uint64_t now, Lines& lines) {
     std::snprintf(lines[5], size, "MPH %.9s   OIL PSI %.8s", a, b);
     number(a, v.field[rpm], now, 1, 0);
     std::snprintf(lines[6], size, "RPM       %s", a);
-    std::snprintf(lines[7], size, "HOLD FOR WIRED PHONE MODE");
+    std::snprintf(lines[7], size, "TWO FINGERS FOR HYBRID");
 }
 }  // namespace phone_monitor

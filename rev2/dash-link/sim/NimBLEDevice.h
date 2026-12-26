@@ -116,10 +116,13 @@ struct NimBLEDevice {
     static inline NimBLEScan scan;
     static inline NimBLEServer server;
     static inline NimBLEAdvertising advertising;
-    static bool init(const char*) { return true; }
+    static inline NimBLEServer logger;
+    static inline NimBLEAdvertising loggerAdv;
+    static inline bool sender = false;
+    static bool init(const char* name) { sender = std::string(name) == "GR86 Bench"; return true; }
     static NimBLEClient* createClient() { return &client; }
     static NimBLEScan* getScan() { return &scan; }
-    static NimBLEServer* createServer() { return &server; }
-    static NimBLEAdvertising* getAdvertising() { return &advertising; }
+    static NimBLEServer* createServer() { return sender ? &logger : &server; }
+    static NimBLEAdvertising* getAdvertising() { return sender ? &loggerAdv : &advertising; }
     static bool setCustomGapHandler(int (*fn)(ble_gap_event*, void*)) { sim::gapHandler = fn; return true; }
 };

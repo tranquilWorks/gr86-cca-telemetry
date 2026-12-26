@@ -1,27 +1,91 @@
-# GR86 Rev 2 standalone dash link
+# GR86 Rev 2 dash and bench sender
 
-This display candidate gives the Waveshare ESP32-S3-Touch-LCD-4.3B-BOX, SKU 28141, three telemetry paths. The display can receive RaceChrono lap and vehicle data over BLE, receive packets directly from the CCA over BLE, or run the issued RS-485 dash. It targets logger E9.20, ESP32-S3-N8R2, profile 7, harness H2, at commit `2f4d50347df56832feaa0b52b1447b6ebb5bea5b`. The separate integration branch is `feature/e920-standalone-dash-link`.
+Use one display image for all three routes. Use the separate **GR86 Bench** image on an ESP32-S3 dev board to stand in for the E9.20 logger. No vehicle, fabricated CCA, SD card, GPS receiver or analog sensors are required. The display has a text diagnostic view for bring-up. The dashboard layout is a later pass.
 
-## Operating it
+| Display selection | Speed, oil pressure and RPM | Lap number, current, last, best and delta | Bench equipment |
+| --- | --- | --- | --- |
+| `MONITOR` (full BLE) | S3 → RaceChrono → dash, both links BLE | RaceChrono over BLE | Both boards and phone |
+| `HYBRID` | S3 → dash over RS-485 | S3 → RaceChrono over BLE, RaceChrono → dash over BLE | Both boards, phone and either USB relay or transceiver |
+| `WIRED` | S3 → dash over RS-485 | Display times crossings from the S3's position and clock | Both boards and either USB relay or transceiver. No phone needed |
 
-On first boot the display enters **Phone** mode. Hold one finger anywhere on the glass for about two seconds and release to select **Monitor**. Another hold returns to Phone. A one-finger double-tap from Phone selects **Dash**. A double-tap from either wireless mode returns to Phone. Each selection saves the mode and restarts the display. Existing installations retain their selected mode and direct CCA peer after updating.
+A short **two-finger tap** cycles Monitor → Hybrid → Wired → Monitor. A fresh display starts in the earlier `PHONE` mode for compatibility. Two fingers enter Monitor from there. Each change saves the mode and restarts only the display. Alternatively send the uppercase selection above with a newline over the display's native USB serial port at 115200. Allow the port to reappear after a restart.
 
-For **Dash** mode, disconnect RaceChrono from the CCA first if it owns the connection. The logger stops advertising while connected. The screen waits for the CCA to advertise and retries. In **Monitor** and **Phone** modes RaceChrono owns the CCA connection.
+## First bench run on Windows
 
-The first direct attachment requires one connectable **CAN Telemetry** advertisement with service `1FF8`. The display checks the GATT service, characteristics and notification descriptors, writes the filters, subscribes and waits for a recognized notification. It remembers the peer's address **and type** after receiving traffic. If more than one eligible CCA is in range on first use, power the intended one separately for that first attachment. An established display retries only its saved CCA. The existing logger uses an unbonded GATT connection.
+1. Download the **GR86 dash link** Actions artifact for this branch. Extract the outer archive, then unpack each inner ZIP in its own folder. Verify the files against each `SHA256SUMS`. Keep the two `flash_args` files with their own binaries. Back up any existing firmware you want to keep before flashing.
+2. Identify the two **native USB** ports, using one device at a time if necessary. The examples assume COM7 is the Waveshare ESP32-S3-Touch-LCD-4.3B-BOX (SKU 28141, 16 MiB flash, OPI PSRAM). COM8 is a spare S3 with 8 MiB flash, targeting the CCA's N8R2 class with PSRAM disabled. Check the dev board marking and available pins before use. Leave the actual CCA untouched.
+3. From PowerShell install the tools once. Run each flash command inside the corresponding extracted folder. These four segments leave the normal NVS region intact. Reset each board after flashing if it stays in the bootloader.
 
-| Mode | Telemetry path | What appears on screen |
+```powershell
+py -m pip install "esptool>=5,<6" pyserial
+
+# In the extracted dash-link-28141.zip directory, display only
+py -m esptool --chip esp32s3 --port COM7 write-flash "@flash_args"
+
+# In the extracted bench-cca-s3.zip directory, spare S3 only
+py -m esptool --chip esp32s3 --port COM8 write-flash "@flash_args"
+```
+
+Start with **Wired over USB**. Select `WIRED`, close both serial monitors and run this from the outer artifact folder. Use the ports as they appear after boot.
+
+```powershell
+py bridge.py --sender COM8 --display COM7 --mark-after 3 --seconds 68
+```
+
+Watch for `WIRED USB SIM`, then `TIMING`, 60.0 mph and changing oil pressure and RPM. Expect two laps near 30 seconds after the mark. If the link takes too long to acquire, tap once after `NO LINE` appears with moving GPS and allow another minute. For an open-ended run omit `--seconds 68`. The script prints frame counts and reports a one-way or missing link. Check the on-screen values as well.
+
+Next, stop the relay and test **Monitor** with RaceChrono using the instructions below. For **Hybrid**, select that mode, reconnect RaceChrono and run the relay again without the mark.
+
+```powershell
+py bridge.py --sender COM8 --display COM7
+```
+
+Check that disconnecting the phone clears laps while sensors continue. Stopping the relay with Ctrl+C should withdraw those sensors while the phone continues to supply laps. A screen marked `USB SIM` uses an independent temporary line. The relay wraps complete E9.20 frames in `BUS <hex>` and sends a keepalive every second. On shutdown or after three seconds without a keepalive the display discards simulated data, restores the saved physical line and resumes UART. Use USB simulation on a disconnected bench. It exercises the protocol and application logic. It bypasses differential signaling and physical turnaround timing.
+
+## Physical RS-485 bench
+
+The Waveshare has its own auto-direction transceiver. The spare ESP32-S3 needs a **3.3 V logic, half-duplex RS-485 transceiver** to test the actual A/B pair. With power disconnected, wire the dev kit as follows. Leave the USB relay stopped. Power each board over its own USB cable.
+
+| Spare S3 | Transceiver | Waveshare |
 | --- | --- | --- |
-| Phone | CCA → RaceChrono over BLE. CCA → display over J705 RS-485 if available. | Original wired dash, including its pressure validity checks, recorder status and fresh RaceChrono Monitor lap number and delta. |
-| Dash | CCA → Waveshare directly over BLE. Independent display USB power works for the bench. | Connection state, CAN/GPS counts, oil psi, GPS mph, rpm and lap availability. Temperatures are also available in the decoded snapshot and USB status. |
-| Monitor | CCA → RaceChrono over BLE. RaceChrono → Waveshare over a second BLE link. | Current lap and elapsed time, previous and best times, signed delta, GPS mph, oil psi and rpm. The display can run on its own USB supply. |
+| GPIO17, UART TX | DI | — |
+| GPIO18, UART RX | RO | — |
+| GPIO21, RTS | DE and /RE tied together | — |
+| 3V3 | VCC on a 3.3 V module | — |
+| GND | GND | Signal ground |
+| — | A, B | Corresponding RS-485 A, B on the display |
 
-## Three nodes with RaceChrono
+Check the transceiver's polarity labels against its datasheet. Never put A/B or a 5 V receiver output on an S3 GPIO. The display uses RX43/TX44 at 250000 8N1. See the [Waveshare pinout](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4.3B) and [Espressif DevKitC-1 headers](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide.html). Repeat Hybrid and Wired with `485` in the header. Confirm replies within grants and check framing, bus direction and pressure expiry on the bench.
 
-1. Power the E9.20 CCA and the Waveshare. Select Monitor on the Waveshare with the hold gesture or the USB serial command `MONITOR`.
-2. In RaceChrono settings open **Add other device → RaceChrono DIY → Bluetooth LE**. Use the existing **CAN Telemetry** device entry if it is already present. Select GPS and CAN-Bus for that device. For this setup, clear its Monitor checkbox.
-3. Add **GR86 Dash** as a second RaceChrono DIY Bluetooth LE device. Select only Monitor. Start a recording session and select the track and the GR86 vehicle profile. The display changes from `WAITING FOR PHONE` to `ADDING CHANNELS` and then `MONITOR`. At 115200 baud the USB console prints decoded fields and masks. With all eight equations accepted, it prints `enabled=ff rejected=00`.
-4. Check the GPS speed source in the app. Map the two CAN channels below in **Settings → Vehicle profile → CAN-Bus channels**. The Monitor requests their unpostfixed identifiers. A missing or rejected vehicle channel can be investigated independently of the lap fields. For the wired Phone arrangement, select Monitor on **CAN Telemetry** so the CCA can forward phone-generated lap data over J705.
+## Bench signals and fault controls
+
+The sender generates a counterclockwise 30 s circle centred at 33.750000, −112.000000, radius about 128 m, at 60.0 mph with 10 Hz fixes. At boot it starts on the east edge moving north. The simulated UTC clock begins at 2026-01-01 12:00. Use a separate test session and check that RaceChrono accepts this clock and external position. The following engine stages repeat every 30 s.
+
+| Seconds from boot modulo 30 | RPM | Oil psi | Oil °C | Coolant °C |
+| --- | ---: | ---: | ---: | ---: |
+| 0–5 | 1786 | 42.3 | 100 | 85 |
+| 5–10 | 3420 | 57.0 | 102 | 86 |
+| 10–15 | 5630 | 68.5 | 105 | 87 |
+| 15–20 | 6500 | 74.2 | 108 | 89 |
+| 20–25 | 5300 | 63.1 | 106 | 88 |
+| 25–30 | 2950 | 49.8 | 103 | 86 |
+
+With the relay closed, send newline-terminated commands to **the spare S3** at 115200. `STATUS` reports BLE connection, UART startup, polls and decode errors. `OIL FAULT` / `OIL OK` change the sensor validity, `GPS LOST` / `GPS OK` change fix status and `WIRE OFF` / `WIRE ON` pause and resume the wire publishers. In Hybrid the display never fills a missing wired value from the phone. In both wired routes, oil retains the issued receiver's pressure validity checks and GPS speed expires at 500 ms including reported sample age.
+
+## Add a start point in Wired
+
+With a fresh moving fix, **tap once** while `NO LINE` is shown. The display saves the centre and recent approach in NVS and starts lap 1 at the latest sample. A normal tap cannot replace an existing line. Hold two fingers for about three seconds and release to clear. The display commands `MARK` (explicit set or replacement) and `CLEAR` provide the same controls over USB. Clear a physical bench line before using a different circuit. RaceChrono tracks and the display's line are independent.
+
+The candidate uses a 30 m line perpendicular to travel. It requires at least 4 m/s and 3 m of approach, 50 m away to rearm, forward travel within 60° of the line normal and at least 10 s between counted crossings. It interpolates the crossing between two matching position/speed epochs using E9.20 observation times recovered from the sample ages. The displayed millisecond precision does not establish on-track accuracy. E9.20 timestamps RMC arrival, so GNSS latency and jitter still need measurement.
+
+Loss of fix, a time reversal or a gap over 400 ms cancels the partial lap. After recovery or reboot, `ARMED` means the next valid crossing starts a new lap. The following crossing completes it. Completed laps and best times are session-only. `LAST-BEST` compares the last completed lap with the previous best, available after two laps. Only the RaceChrono routes can show its live delta.
+
+## RaceChrono setup for Monitor and Hybrid
+
+1. Select `MONITOR` or `HYBRID` on the display. In RaceChrono open **Add other device → RaceChrono DIY → Bluetooth LE**.
+2. Add **GR86 Bench** as GPS and CAN-Bus. Leave Monitor unchecked on that device. For the vehicle use **CAN Telemetry** in its place. Use a single active external GPS source.
+3. Add **GR86 Dash** as a second DIY BLE device. Enable only Monitor for it. Start recording with the GR86 profile and a track. With all channels accepted the display console shows `enabled=ff rejected=00` in Monitor and `enabled=1f rejected=00` in Hybrid. Hybrid requests only the five lap channels.
+4. Map the following unpostfixed channels under **Settings → Vehicle profile → CAN-Bus channels** for full BLE. For simulated laps, record at least two circuits, create a custom track on that trace with a northbound start/finish at its east edge and use that track in the next session. Check that the minimum lap setting permits 30 s laps. The device negotiates numeric fields and draws its own text view.
 
 | RaceChrono channel | E9.20 PID and equation | Check with the RaceChrono channel editor |
 | --- | --- | --- |
@@ -34,14 +98,19 @@ For a new circuit, record a couple of laps and use **Select track → New track 
 
 RaceChrono documents the Monitor protocol and the channel equations used by these settings. [BLE DIY](https://github.com/aollin/racechrono-ble-diy-device) · [Equation identifiers](https://racechrono.com/support/equations/identifiers) · [Vehicle profile](https://racechrono.com/article/faq/how-do-i-log-can-bus-messages) · [Equation units](https://racechrono.com/forum/d/2015-2015)
 
-## Packet contract
+## Earlier compatibility modes and direct BLE packets
+
+The `PHONE` command runs the issued J705 wired consumer. In that setup enable Monitor on **CAN Telemetry** to forward laps via the CCA. `DASH` selects the earlier phone-free, sensor-only BLE client. Double-tap with one finger from Phone for Dash, or from Dash or Monitor to return to Phone. A one-finger hold of about two seconds selects Monitor or returns from Monitor to Phone.
+
+For Dash, release RaceChrono's CCA connection first. The client waits for a single **CAN Telemetry** advertisement with service `1FF8`. It validates characteristics and subscriptions, then remembers the address and type after receiving recognized traffic. `FORGET` in Phone clears the direct peer. **GR86 Bench** uses a different name so a display cannot accidentally learn it as the vehicle. This older direct client is outside the three-route sender test.
+
 
 | Field | E9.20 source | Direct receiver |
 | --- | --- | --- |
 | Oil pressure | CAN notification `0001`, little-endian PID `0x710`, eight data bytes | First two payload bytes are big-endian tenths of a psi. Any fault flag, `FFFF`, out-of-range value or malformed oil packet suppresses the number. A calibrated zero remains a real zero. |
 | Speed | GPS notification `0003`, 20 bytes | Requires the E9.20 valid-fix bit. Bytes 14–15 encode km/h at fine or coarse scale. Convert to mph by dividing km/h by 1.609344. Repeated GPS epochs cannot renew an expired speed. |
 | RPM and temperatures | CAN `0x040`, `0x345` | RPM uses little-endian bytes 2–3 masked to 14 bits. Oil and coolant use bytes 3 and 4 minus 40 °C. Short DLCs withdraw the affected fields. |
-| Lap time | RaceChrono computes lap fields and writes them into its Monitor characteristics. The CCA forwards them on the wired link. | Direct mode displays an unavailable lap. Autonomous lap timing would need configured start/finish geometry, a direction and a validated GNSS crossing algorithm. |
+| Lap time | RaceChrono computes lap fields and writes them into its Monitor characteristics. The CCA forwards them on the wired link. | Direct mode displays an unavailable lap. Select Wired for local timing. |
 
 Filter writes to `0002` deny all, then request oil every 20 ms, RPM every 40 ms and temperatures every 100 ms. The client subscribes to CAN and GPS with acknowledged CCCD writes. A quiet connection is recycled after 3.5 seconds. Each disconnection clears all readings. Numeric display windows from receipt are 100 ms for oil/RPM and 500 ms for GNSS/temperatures. The BLE CAN envelope has no acquisition timestamp and the CCA can retain pending CAN frames for 500 ms. Treat BLE pressure as a diagnostic reading. The issued wired path carries acquisition age and retains its own pressure expiry and advisory logic.
 
@@ -69,36 +138,26 @@ The 60-second steady interval produces 3,000 oil, 1,500 RPM, 600 temperature and
 
 The three-node test runs the same CCA publishers and the display's actual Monitor server, negotiation, decoder and text formatter. A phone fixture connects to both, applies the specified vehicle mapping to the logger packets, and returns scripted RaceChrono lap values in 5-byte records. The test checks 42.3 psi, 60.0 mph, 1786 rpm, lap 4 at 0:12.345, previous 1:27.432, best 1:26.210 and delta −0.287 s. It exercises optional equation rejection, both orders of ATT and app acknowledgement, dropped confirmations, independent link loss, stale channels and a display power cycle. `three-node.txt` records characteristic, direction, time and payload on both simulated links. The commercial phone app, physical radios and an actual timed crossing are bench and field checks.
 
-## Build the bench image
+## Simulate the two images and build locally
 
-Use Arduino CLI **1.3.1**, `esp32:esp32@3.3.6` and the project's vendored NimBLE-Arduino **2.3.6**. The display has 16 MiB flash and OPI PSRAM. The profile enables hardware USB CDC for the bench console. The build stages the original wired sketch and the matching logger frame codec into a temporary directory.
+The same `check.sh` run also compiles the bench sketch against the display receiver and timer. It runs both endpoints on a simulated clock, including the original poll windows, and exercises the PC relay separately. The BLE phone fixture supplies scripted lap fields. The wired timer derives its laps from the simulated GPS trace. The expected results include two 30.000 s laps, restored start line after a power cycle, rejection of reverse or offset crossings, loss of GPS, independent phone and sensor outages, invalid pressure and USB return to physical UART.
+
+The targets use E9.20 profile 7, harness H2, at engineering baseline `2f4d50347df56832feaa0b52b1447b6ebb5bea5b` on the separate `feature/e920-standalone-dash-link` branch. [stage.py](stage.py) checks the logger sketch and port source digests before extracting the CAN filters, scheduler, oil block, GPS publisher, BLE callbacks and RS-485 service. It stages the matching vehicle decoder, protocol endpoint and codecs. Synthetic observations replace physical inputs. The bench image omits vehicle and storage drivers, production bond cleanup and radio power qualification. The issued sources remain unchanged.
+
+Use Arduino CLI **1.3.1**, `esp32:esp32@3.3.6` and the project's vendored NimBLE-Arduino **2.3.6**. Set `ARDUINO_CLI` and `ARDUINO_CLI_CONFIG` for an existing installation.
 
 ```bash
 index=https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli core update-index --additional-urls "$index"
 arduino-cli core install esp32:esp32@3.3.6 --additional-urls "$index"
-bash rev2/dash-link/build.sh /tmp/gr86-display-build
+bash rev2/dash-link/build.sh /tmp/gr86-display-build dash_link
+bash rev2/dash-link/build.sh /tmp/gr86-sender-build bench_cca
 ```
 
-Set `ARDUINO_CLI` and `ARDUINO_CLI_CONFIG` to use an existing local installation. The build produces `dash-link-28141.zip` with the four normal flash segments, the tool-generated `flash_args` and a checksum list. The packager compares every segment with the full 16 MiB merged output. The branch's GitHub Actions workflow runs the checks and builds the same package on push. Its artifact also includes the native check log and generated packet trace.
+The packager checks the chip ID and all four flash segments against each target's full merged image. GitHub Actions uploads both ZIPs with the relay, this guide, the check log and two packet traces.
 
-For an authorized display bench flash, extract the archive, check its SHA256SUMS and run esptool 5 from that directory. Supply the port of the Waveshare display.
+## Remaining verification
 
-```bash
-python -m esptool --chip esp32s3 --port COM7 write-flash @flash_args
-```
-
-Here COM7 is an example port. The four segments preserve the NVS region that holds the display mode and peer.
-
-## Bench handoff and GUI pass
-
-| Stage | Evidence or next acceptance |
-| --- | --- |
-| Build | The display cross-build, four-segment package check, host boot, BLE handoff, data replay and wired regressions run offline. E9.20 source ID begins `c95b3acbc4a154d9`. Its locally reproduced full 8 MiB image matches the repository digest `5dcd2a672b7ae7f99be80389a498cf0784393c43777e49eb97c21997447da11d`. |
-| Physical boot and ownership | Use the 28141 display on its USB-C bench port and a commissioned E9.20 CCA. On the display, install the candidate using the package's normal segments. Verify Phone → double-tap → Dash, a cold boot in Dash, and Dash → Phone. Check that a connected phone retains its session until released and that RaceChrono reconnects on return. |
-| Physical data | On USB CDC at 115200, send `TRACE ON`. Record serial output while the CCA supplies oil, CAN and a GNSS fix. Exercise a lost fix and a disconnected CCA. Save the raw log and replay it with `sim/run.py --replay <log>`. Compare the dash with the bench inputs, verify clearing and reconnect, and check for `TRACE GAP` in the log. |
-| Three-node bench and track | Start an actual RaceChrono session with both devices. Compare speed and calibrated pressure with the app. Exercise a pressure fault, lost GPS fix, display power cycle and phone disconnect/reconnect. Cross the saved line twice in the same direction on a closed course and compare last lap and signed delta with RaceChrono. Record app version, console output and the session. |
-| GUI | Bind the layout to `Snapshot` readings, freshness and source availability. Decide whether phone-free lap timing is required. If selected, test start/finish crossings on recorded track data before exposing lap times. |
-| Integration | Review the branch after the bench session. Merge and update the issued display package through the project's normal qualification process. |
-
-USB commands end with a newline. `DASH`, `PHONE` and `MONITOR` select the same persistent modes as touch. `FORGET` in Phone mode clears the saved CCA. `TRACE ON` and `TRACE OFF` control raw notifications in Dash mode. Each RX line carries the connection session, receiver monotonic milliseconds, 16-bit characteristic and original value bytes. `TRACE GAP` reports a capture drop. GPS payloads include position, so choose the destination for a field capture accordingly.
+1. Verify actual boot, touch, USB enumeration, BLE discovery and RaceChrono channel negotiation on the purchased hardware. Save app version, console output and a test session. Run all three routes and the fault checks above.
+2. Repeat on the actual E9.20 CCA. Confirm physical bus timing, calibrated pressure handling and loss/recovery. For raw direct BLE capture use `TRACE ON` and `TRACE OFF` in Dash. Save USB output, check for `TRACE GAP` and replay using the command above. Treat GNSS captures as location data.
+3. Compare crossing times against recorded track data and an independent timing reference on a closed course. Evaluate the line width and approach thresholds before relying on them. Bind the later dashboard layout to the validated fields, their source and freshness. Keep the branch separate pending review.

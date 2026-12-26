@@ -3,6 +3,7 @@
 #include <esp_timer.h>
 #include <atomic>
 #include "board_io.h"
+#include "bench_wire.h"
 
 namespace {
 using namespace dashlink;
@@ -26,6 +27,8 @@ const char* modeName(Mode value) {
     case Mode::phone: return "PHONE";
     case Mode::direct: return "DASH";
     case Mode::monitor: return "MONITOR";
+    case Mode::hybrid: return "HYBRID";
+    case Mode::wired: return "WIRED";
     }
     return "PHONE";
 }
@@ -45,6 +48,11 @@ void command(const char* line) {
     if (!strcmp(line, "DASH")) setMode(Mode::direct);
     else if (!strcmp(line, "PHONE")) setMode(Mode::phone);
     else if (!strcmp(line, "MONITOR")) setMode(Mode::monitor);
+    else if (!strcmp(line, "HYBRID")) setMode(Mode::hybrid);
+    else if (!strcmp(line, "WIRED")) setMode(Mode::wired);
+    else if ((mode == Mode::hybrid || mode == Mode::wired) &&
+             (!strcmp(line,"MARK") || !strcmp(line,"CLEAR") || !strncmp(line,"BENCH ",6) || !strncmp(line,"BUS ",4)))
+        route_io::command(line);
     else if (!strcmp(line, "FORGET") && mode == Mode::phone && prefsReady) {
         const bool ok = !prefs.isKey("peer") || prefs.remove("peer");
         Serial.println(ok ? "PEER CLEARED" : "ERROR could not clear peer");
@@ -54,24 +62,10 @@ void command(const char* line) {
     } else if (!strcmp(line, "TRACE OFF")) {
         tracing = false;
         Serial.println("TRACE OFF");
-    } else Serial.println("DASH | PHONE | MONITOR | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
+    } else Serial.println("MONITOR | HYBRID | WIRED | MARK | CLEAR | DASH | PHONE | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
 }
 
-void serialInput() {
-    static char line[32];
-    static size_t used = 0;
-    static bool overflow = false;
-    for (unsigned i = 0; i < 64 && Serial.available(); ++i) {
-        const int c = Serial.read();
-        if (c == '\r' || c == '\n') {
-            if (used && !overflow) { line[used] = 0; command(line); }
-            used = 0;
-            overflow = false;
-        } else if (used < sizeof(line) - 1) {
-            line[used++] = char(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
-        } else overflow = true;
-    }
-}
+bench::Console console;
 
 void drainTrace() {
     Record r;
@@ -98,13 +92,27 @@ void controls(void*) {
         const int points = panel::touchReport();
         if (points == -2) gesture.cancel();
         if (points >= 0) {
-            const auto action = gesture.report(unsigned(points), now);
+            const auto action = gesture.report(unsigned(points), now, mode == Mode::wired);
+            if (action == Gesture::cycle) {
+                if (mode == Mode::monitor) setMode(Mode::hybrid);
+                else if (mode == Mode::hybrid) setMode(Mode::wired);
+                else setMode(Mode::monitor);
+            }
+            if (action == Gesture::tap) route_io::mark(false);
+            if (action == Gesture::clear && mode == Mode::wired) route_io::clear();
             if (action == Gesture::hold)
                 setMode(mode == Mode::monitor ? Mode::phone : Mode::monitor);
             if (action == Gesture::doubleTap)
                 setMode(mode == Mode::phone ? Mode::direct : Mode::phone);
         }
-        serialInput();
+        console.read(Serial,command);
+        if (mode == Mode::hybrid) phone_monitor::service();
+        if ((mode == Mode::hybrid || mode == Mode::wired) && now - lastDraw >= 30) {
+            const bool log = now - lastStatus >= 1000;
+            route_io::draw(now,screenReady,log);
+            lastDraw = now;
+            if (log) lastStatus = now;
+        }
         if (mode == Mode::monitor && now - lastDraw >= 80) {
             const auto s = phone_monitor::snapshot();
             phone_monitor::Lines rows;
@@ -156,10 +164,12 @@ void tracePacket(uint32_t session, uint64_t at, uint16_t ch, const uint8_t* byte
 }  // namespace dashlink
 
 void setup() {
+    Serial.setRxBufferSize(4096);
+    Serial.setTxBufferSize(2048);
     Serial.begin(115200);
     prefsReady = prefs.begin("gr86-dash", false);
     const uint8_t stored = prefsReady ? prefs.getUChar("mode", prefs.getBool("direct", false) ? 1 : 0) : 0;
-    mode = stored <= uint8_t(Mode::monitor) ? Mode(stored) : Mode::phone;
+    mode = stored <= uint8_t(Mode::wired) ? Mode(stored) : Mode::phone;
     Serial.printf("BOOT %s\n", modeName(mode));
     if (mode == Mode::phone) wiredSetup();
     panel::beginTouch();
@@ -167,7 +177,8 @@ void setup() {
         screenReady = panel::beginScreen();
         if (!screenReady) Serial.println("ERROR RGB panel unavailable");
     }
-    if (mode == Mode::monitor) phone_monitor::begin();
+    if (mode == Mode::monitor || mode == Mode::hybrid) phone_monitor::begin(mode == Mode::hybrid);
+    if (mode == Mode::hybrid || mode == Mode::wired) route_io::begin(mode,prefsReady);
     if (mode == Mode::direct) {
         records = xQueueCreate(96, sizeof(Record));
         dashlink::Peer peer{};
@@ -175,11 +186,12 @@ void setup() {
                            prefs.getBytes("peer", &peer, sizeof(peer)) == sizeof(peer);
         dashlink::beginRadio(known ? &peer : nullptr);
     }
-    if (xTaskCreatePinnedToCore(controls, "link-controls", 6144, nullptr, 1, nullptr, 0) != pdPASS)
+    if (xTaskCreatePinnedToCore(controls, "link-controls", 10240, nullptr, 1, nullptr, 0) != pdPASS)
         Serial.println("ERROR controls task unavailable");
 }
 void loop() {
     if (mode == Mode::phone) { wiredLoop(); return; }
+    if (mode == Mode::hybrid || mode == Mode::wired) { route_io::service(); return; }
     if (mode == Mode::monitor) phone_monitor::service();
     else dashlink::serviceRadio();
     delay(5);

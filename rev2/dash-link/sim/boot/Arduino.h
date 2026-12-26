@@ -18,7 +18,12 @@ struct Stop {};
 void tick();
 }
 struct SerialPort {
+    std::string written;
+    void setRxBufferSize(unsigned) {}
+    void setTxBufferSize(unsigned) {}
     void begin(int) {}
+    int availableForWrite() const { return 4096; }
+    void write(const uint8_t* p, size_t n) { written.append(reinterpret_cast<const char*>(p),n); }
     int available() { return int(host::input.size()); }
     int read() { char c = host::input.front(); host::input.pop_front(); return c; }
     void println(const char* s) { std::puts(s); }
@@ -27,6 +32,30 @@ struct SerialPort {
     template<class... T> void printf(const char* fmt, T... args) { std::printf(fmt,args...); }
 };
 inline SerialPort Serial;
+inline SerialPort senderUsb;
+constexpr int SERIAL_8N1 = 1;
+inline uint32_t millis() { return uint32_t(host::clock); }
+inline uint32_t micros() { return uint32_t(host::clock * 1000); }
+inline void delayMicroseconds(unsigned) {}
+struct DisplaySerial {
+    bool started = false;
+    uint64_t readyAt = 0, arrival = 0;
+    std::deque<uint8_t> input;
+    std::deque<uint8_t> output;
+    void begin(unsigned baud, int, int rx, int tx) {
+        if (baud != 250000 || rx != 43 || tx != 44) throw std::runtime_error("wrong display UART");
+        started = true;
+    }
+    size_t available() const { return host::clock*1000 >= readyAt ? input.size() : 0; }
+    int read() { const int value = input.front(); input.pop_front(); return value; }
+    void write(const uint8_t* bytes, size_t size) {
+        if (!input.empty() || !output.empty()) throw std::runtime_error("bus collision");
+        output.assign(bytes,bytes+size);
+        arrival = host::clock*1000 + 240 + 40*size;
+    }
+    void flush() {}
+};
+inline DisplaySerial Serial1;
 struct Esp { void restart() { throw host::Restart{}; } };
 inline Esp ESP;
 struct Queue {

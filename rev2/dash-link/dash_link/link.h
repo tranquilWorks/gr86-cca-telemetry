@@ -47,14 +47,14 @@ struct Snapshot {
     uint32_t sessions = 0;
 };
 
-enum class Mode : uint8_t { phone, direct, monitor };
-enum class Gesture { none, doubleTap, hold };
+enum class Mode : uint8_t { phone, direct, monitor, hybrid, wired };
+enum class Gesture { none, doubleTap, hold, cycle, clear, tap };
 class ModeGesture {
 public:
-    Gesture report(unsigned contacts, uint64_t now);
-    void cancel() { down = first = false; blocked = true; }
+    Gesture report(unsigned contacts, uint64_t now, bool markTap = false);
+    void cancel() { down = first = two = false; blocked = true; }
 private:
-    bool down = false, first = false, blocked = false;
+    bool down = false, first = false, blocked = false, two = false;
     uint64_t pressed = 0, released = 0;
 };
 

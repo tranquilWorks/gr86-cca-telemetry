@@ -70,20 +70,28 @@ const char* phaseName(Phase phase) {
     return "UNKNOWN";
 }
 
-Gesture ModeGesture::report(unsigned contacts, uint64_t now) {
-    if (contacts > 1) cancel();
+Gesture ModeGesture::report(unsigned contacts, uint64_t now, bool markTap) {
+    if (contacts > 2) cancel();
     if (blocked) { if (!contacts) blocked = false; return Gesture::none; }
-    if (contacts == 1) {
+    if (contacts) {
+        if (contacts == 2) two = true;
         if (!down) { down = true; pressed = now; }
         return Gesture::none;
     }
     if (!down) return Gesture::none;
     down = false;
     const auto duration = now - pressed;
+    if (two) {
+        two = first = false;
+        if (duration >= 60 && duration <= 650) return Gesture::cycle;
+        if (duration >= 2500 && duration <= 5000) return Gesture::clear;
+        return Gesture::none;
+    }
     if (duration < 35 || duration > 400) {
         first = false;
         return duration >= 1200 && duration <= 3000 ? Gesture::hold : Gesture::none;
     }
+    if (markTap) return Gesture::tap;
     const bool pair = first && pressed - released >= 50 && now - released <= 650;
     released = now;
     first = !pair;

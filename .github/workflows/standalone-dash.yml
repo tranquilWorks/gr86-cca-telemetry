@@ -23,7 +23,7 @@ jobs:
             rev2/dash-link
             rev2/qualification/E9/display
             rev2/qualification/E920/firmware-source
-      - name: Exercise boot, phone Monitor, direct BLE, wired fallback and replay
+      - name: Test BLE, hybrid and standalone laps with the ESP32-S3 sender
         run: |
           mkdir -p "$RUNNER_TEMP/dash"
           bash rev2/dash-link/check.sh "$RUNNER_TEMP/dash/cca-notifications.txt" "$RUNNER_TEMP/dash/three-node.txt" | tee "$RUNNER_TEMP/dash/checks.txt"
@@ -41,11 +41,19 @@ jobs:
         shell: bash
         run: |
           ARDUINO_CLI="$RUNNER_TEMP/arduino-cli" bash rev2/dash-link/build.sh "$RUNNER_TEMP/dash"
+      - name: Compile and package the ESP32-S3 bench sender
+        shell: bash
+        run: |
+          ARDUINO_CLI="$RUNNER_TEMP/arduino-cli" bash rev2/dash-link/build.sh "$RUNNER_TEMP/sender" bench_cca
+          cp "$RUNNER_TEMP/sender/bench-cca-s3.zip" rev2/dash-link/bridge.py rev2/dash-link/README.md "$RUNNER_TEMP/dash/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: dash-link-28141-${{ github.sha }}
           path: |
             ${{ runner.temp }}/dash/dash-link-28141.zip
+            ${{ runner.temp }}/dash/bench-cca-s3.zip
+            ${{ runner.temp }}/dash/bridge.py
+            ${{ runner.temp }}/dash/README.md
             ${{ runner.temp }}/dash/checks.txt
             ${{ runner.temp }}/dash/cca-notifications.txt
             ${{ runner.temp }}/dash/three-node.txt

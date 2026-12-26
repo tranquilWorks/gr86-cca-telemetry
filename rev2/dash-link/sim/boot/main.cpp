@@ -20,7 +20,9 @@ void panel::beginTouch() {}
 bool panel::beginScreen() { rendering = true; return true; }
 void panel::show(const dashlink::Snapshot&) { ++draws; }
 void panel::showMonitor(const phone_monitor::Lines& rows) {
-    assert(std::string(rows[0]) == "RACECHRONO / WAITING FOR PHONE");
+    if (scenario == "hybrid" || scenario == "hybrid-usb") assert(!strncmp(rows[0],"HYBRID",6));
+    else if (scenario == "wired" || scenario == "wired-usb") assert(!strncmp(rows[0],"WIRED",5));
+    else assert(std::string(rows[0]) == "RACECHRONO / WAITING FOR PHONE");
     ++draws;
 }
 int panel::touchReport() {
@@ -31,6 +33,11 @@ int panel::touchReport() {
     if (scenario == "hold" || scenario == "leave-monitor") {
         if (ticks == 2) return 1;
         if (ticks == 92) return 0;
+    }
+    if (scenario == "cycle" || scenario == "hybrid" || scenario == "wired") {
+        if (ticks == 5 || ticks == 13) return 1;
+        if (ticks == 6) return 2;
+        if (ticks == 14) return 0;
     }
     return -1;
 }
@@ -48,6 +55,10 @@ void host::tick() {
             if (scenario == "attach") throw Stop{};
             feedSerial("phone\n");
         }
+    } else if (scenario == "select-hybrid" || scenario == "select-wired") {
+        if (ticks == 2) feedSerial(scenario == "select-hybrid" ? "HYBRID\n" : "WIRED\n");
+    } else if (scenario == "wired-usb" || scenario == "hybrid-usb") {
+        if (ticks == 10) feedSerial("PHONE\n");
     } else if (scenario == "monitor-usb") {
         if (ticks == 5) feedSerial("MONITOR\n");
     } else if (scenario == "monitor-boot" && ticks == 75) {
@@ -63,13 +74,21 @@ int main(int argc, char** argv) {
     assert(argc == 2);
     scenario = argv[1];
     const bool phone = scenario == "cold" || scenario == "phone" || scenario == "hold" || scenario == "monitor-usb";
+    const bool legacy = phone || scenario == "select-hybrid" || scenario == "select-wired";
+    const bool hybrid = scenario == "hybrid" || scenario == "hybrid-usb";
+    const bool local = scenario == "wired" || scenario == "wired-usb";
     sim::air = scenario == "pinned" ? std::vector<NimBLEAdvertisedDevice>{other,car} :
                                      std::vector<NimBLEAdvertisedDevice>{car};
     setup();
-    assert(wired == phone && rendering != phone && host::controls);
+    assert(wired == legacy && rendering != legacy && host::controls);
+    assert(Serial1.started == (hybrid || local));
     try { host::controls(nullptr); }
     catch (const host::Restart&) {
-        assert(scenario == "cold" || scenario == "pinned" || scenario == "return" ||
+        if (hybrid || local) {
+            assert(draws && !sim::scans && NimBLEDevice::advertising.onAir == hybrid);
+            return 0;
+        }
+        assert(legacy || scenario == "cycle" || scenario == "cold" || scenario == "pinned" || scenario == "return" ||
                scenario == "hold" || scenario == "leave-monitor" || scenario == "monitor-usb");
         if (phone) assert(!sim::scans && wireCycles);
         return 0;
