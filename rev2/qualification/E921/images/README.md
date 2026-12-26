@@ -4,7 +4,7 @@ Use these files only for offline comparison until a reviewed fixture, commission
 
 | Target | Application | Expected capacity | Initial profile |
 |---|---|---:|---|
-| ESP32-S3-N8R2 logger | [9e9078593c33ac52](logger-blank-HOLD.zip) | 8 MiB | 7 / H2 |
+| ESP32-S3-N8R2 logger | [fc6d14dc2bcdb8cb](logger-blank-HOLD.zip) | 8 MiB | 7 / H2 |
 | Optional 28141 BOX | [5acf9449717c2747](display-blank-HOLD.zip) | 16 MiB | OPI, default_8MB partition map |
 
 These are hash prefixes. The [build check](build-check-HOLD.txt) and [readback receipt](provisioning-HOLD.json) give full hashes. Compare the complete memory, gaps and tail before the first boot. The BOX application is now `dash_link.ino.bin` and supports three modes. The E9.20 display package and app are negative controls. Its loader and partition map must still match.

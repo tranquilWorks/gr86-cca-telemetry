@@ -13,6 +13,19 @@ with tempfile.TemporaryDirectory() as d:
     (w/'firmware-source').symlink_to(P/'firmware-source',target_is_directory=True)
     for p in [*OLD.glob('test_*.py'),OLD/'rmc_probe.py']:
         text=p.read_text().replace('E9.9','E9.21')
+        if p.stem=='test_replay':
+            # This older simulator repeats the last filename at end of
+            # directory. First reject it, then use FileExchange's empty EOF.
+            field='body=self.name+bytes(4)'
+            query='    reader=Reader(Mock(first))'
+            assert text.count(field)==text.count(query)==1
+            text=text.replace(field,'body=bytes(16) if status and self.empty_end else self.name+bytes(4)')
+            text=text.replace(query,"""    Mock.empty_end=False
+    try:list(Reader(Mock(first)).names())
+    except IOError as e:assert str(e)=='malformed directory reply'
+    else:raise AssertionError('terminal name accepted')
+    Mock.empty_end=True
+"""+query)
         if p.stem=='test_stops':
             # Old fixture placed the rollover between GL1 and GV1. Keep
             # that exact case as an adverse split on both boots in all

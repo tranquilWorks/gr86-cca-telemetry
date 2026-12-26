@@ -28,6 +28,10 @@ uint64_t bootId = 0, windowEnd = 0, nextPoll = 0, usbRetry = 0;
 enum class UsbStart { Idle, Starting, Ready };
 std::atomic<UsbStart> startup{UsbStart::Idle};
 bool vbus = false, attached = false, rsReady = false, announced = false;
+// Only this service task owns CDC. A storage transaction can outlive DTR.
+enum class FileOwner { None, Current, Detached };
+FileOwner fileOwner = FileOwner::None;
+uint64_t drainUntil = 0;
 enum Phase { Own, Sending, PollSending, Window };
 Phase phase = Own;
 uint32_t pollId = 0, unexpectedReplies = 0;
@@ -36,6 +40,7 @@ bool usedWindow = false;
 constexpr uart_port_t port = UART_NUM_2;  // UART0 recovery, UART1 PA1616D.
 
 void resetUsb() {
+  if (fileOwner == FileOwner::Current) fileOwner = FileOwner::Detached;
   if (usbTx.length && usbAt < usbTx.length) usb.dropped();
   usbTx.length = usbAt = 0;
   usbRx.reset();
@@ -88,18 +93,30 @@ void usbService(uint64_t now, const State& state) {
     attached = false;
     return;
   }
-  if (!attached) { usb.attach(); usbRx.reset(); attached = true; }
-  for (unsigned n=0; n<64 && !usb.replyPending() && cdc.available(); ++n) {
+  if (!attached) {
+    usb.attach(); usbRx.reset(); attached = true;
+    drainUntil = now + 250000;
+  }
+  uint8_t data[256];
+  if (fileOwner == FileOwner::Detached && recording::collectFile(data))
+    fileOwner = FileOwner::None;
+  // Leave the first request in the RX FIFO while the worker finishes. A
+  // stalled or absent card must never indefinitely block live commands.
+  const bool draining = fileOwner == FileOwner::Detached && now < drainUntil;
+  for (unsigned n=0; !draining && n<64 && !usb.replyPending() && cdc.available(); ++n) {
     const int byte=cdc.read();
     FrameView request{};
     if (byte>=0 && usbRx.feed(static_cast<uint8_t>(byte),request)) {
-      if(request.type==0x31 && request.flags==REV1_FLAG_REQUEST_REPLY)recording::requestFile(request.payload,request.length);
-      else usb.command(request,state);
+      if (request.type==0x31 && request.flags==REV1_FLAG_REQUEST_REPLY) {
+        if (fileOwner == FileOwner::None && recording::requestFile(request.payload,request.length))
+          fileOwner = FileOwner::Current;
+      } else usb.command(request,state);
     }
   }
   if (usbAt == usbTx.length) {
     usbAt = usbTx.length = 0;
-    uint8_t data[256];const size_t n=recording::collectFile(data);
+    const size_t n = fileOwner == FileOwner::Current ? recording::collectFile(data) : 0;
+    if (n) fileOwner = FileOwner::None;
     if (!usb.fileReply(now,data,n,usbTx) && !usb.next(now,state,usbTx)) return;
   }
   const size_t room = tud_cdc_n_write_available(0);

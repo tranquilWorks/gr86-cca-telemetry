@@ -1,8 +1,8 @@
-PASS logger source 6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3 profile 7 H2 58 manifest pins
+PASS logger source f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292 profile 7 H2 58 manifest pins
 PASS exact Arduino merged binary, file bytes, offsets and both deterministic ZIPs
-PASS GR1 source ID 6fd3628fe62e5d35 at byte 200252
-PASS logger 877072 application bytes 2465264 slot bytes free application SHA256 9e9078593c33ac52247bede6d055714b4847bf07298f870f4d43b48880b973ae
-PASS logger 8 MiB expected readback SHA256 74ec8024b6e73ee94c856a592dca56e933908c9b5b26b538500fa345cb5823b1
+PASS GR1 source ID f2f5d377c97bae56 at byte 200260
+PASS logger 877168 application bytes 2465168 slot bytes free application SHA256 fc6d14dc2bcdb8cbf8fceeaf5a084b7c3436864a79828f951ba23ab4d2fdf5bf
+PASS logger 8 MiB expected readback SHA256 ad95b58e16ba1e37b832a67ff621a6e3517057e58fb07486bc59c532c5435dfd
 PASS display 710736 application bytes 2631600 slot bytes free application SHA256 5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46
 PASS display 16 MiB expected readback SHA256 ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e
 Verified two targets and 44 negative cases

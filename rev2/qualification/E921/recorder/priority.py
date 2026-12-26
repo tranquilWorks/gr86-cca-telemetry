@@ -281,7 +281,7 @@ def evaluate(binary, params, candidate):
                 transcript_sha256=sha256(proc.stdout.encode()).hexdigest())
 
 
-CANDIDATE = "6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3"
+CANDIDATE = "f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292"
 
 
 def qualify(r):

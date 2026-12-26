@@ -7,7 +7,7 @@
   "arduino_cli": "1.3.1",
   "esp32_arduino": "3.3.6",
   "NimBLE_Arduino": "2.3.6",
-  "input_sha256": "6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3",
+  "input_sha256": "f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292",
   "source_files": {
     "firmware/rev1/build.sh": "e297c0226c4a83858564e766031e8b960c7d6ef283ac9b70f394c2b028ffcf6c",
     "firmware/rev1/cca_telemetry/cca_telemetry.ino": "acd3aaa2b20b5b16be9922d2a9ff48f308856ca8f74838f4f853aacf4cad9a13",
@@ -47,7 +47,7 @@
     "firmware/rev1/cca_telemetry/src/protocol/frame.h": "649b5b26aebb6197ece039c357b6bca43598c609a4477b232e89a9c56db064fe",
     "firmware/rev1/cca_telemetry/src/protocol/live.cpp": "5d8b008aa47079508a2cd62512e7c30021d5a98205bfc9eeb6586b7effa2edc3",
     "firmware/rev1/cca_telemetry/src/protocol/live.h": "a1b37444d7e85365d3164908ecefc17c73f41c78d4b7b006f42717a9ce70dc3d",
-    "firmware/rev1/cca_telemetry/src/protocol/ports.cpp": "8437c72ad20a4ff0ba6778e302d37c3f8c4ccc634fca157dc2783d31911c3e9d",
+    "firmware/rev1/cca_telemetry/src/protocol/ports.cpp": "590edc369a5dc3f8a9481bd01bc672407ce7c24a8c6a272c167399915841fcf1",
     "firmware/rev1/cca_telemetry/src/protocol/ports.h": "22454a6ba66315fd4841ed2d07dc7e3f72af54c3f425bcea06a35d0c0f54721d",
     "firmware/rev1/cca_telemetry/src/protocol/rev1_wire.h": "f63ffe9cd3ca5367378c88121056d85b03cd0a7e07dfa5c7ea672baca638b0c2",
     "firmware/rev1/cca_telemetry/src/racechrono_codec.h": "e64c3cde8f9cf70e85863ba66f780e5a7d84594d1cb0b9ebe1f2bea45c8cf412",

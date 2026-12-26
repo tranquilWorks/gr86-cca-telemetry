@@ -11,7 +11,7 @@ import read_session
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"protocol"))
 import rev1_codec as wire
 
-NAME=re.compile(r"[0-9A-F]{8}\.(?:GR1|[0-9A-F]{3})")
+NAME=re.compile(r"[0-9A-F]{8}\.(?:GR1|(?!000)[0-9A-F]{3})")
 class Reader:
     def __init__(self,port):
         self.port=port
@@ -37,6 +37,8 @@ class Reader:
             if p[1] not in (0,2,3) or (op==2 and (p[1]==3 or p[8:24]!=data[8:] or
                     (p[1]==0)!=(len(p)>24))):
                 raise IOError("media changed, refused or invalid response")
+            if op in (0,1) and (len(p)!=24 or any(p[20:]) or (p[1] and any(p[8:20]))):
+                raise IOError("malformed directory reply")
             return p[1],p[8:20].decode("ascii"),p[24:]
         raise TimeoutError("USB timeout. Restart listing or download to a new directory.")
 
@@ -75,7 +77,7 @@ class Reader:
             f.seek(0)
             segment=0 if name.endswith(".GR1") else int(name[-3:],16)
             identity=read_session.FamilyState(filename_family=name[:8],next_segment=segment)
-            if name.endswith(".000") or read_session.read(f,None,None,family=identity):
+            if read_session.read(f,None,None,family=identity):
                 raise ValueError("torn or corrupt recording retained as .partial")
         dest.hardlink_to(partial)
         partial.unlink()

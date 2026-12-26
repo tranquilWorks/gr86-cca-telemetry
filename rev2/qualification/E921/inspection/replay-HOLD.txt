@@ -766,7 +766,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 d661b9aadef5863d2f735971cf97f7b4f4dfe72acad9ac3eb86c0dd3a1ec64da 7c6e01b8b0ce07354bda3189f56ed3a83debd0b8a199f6253208795db675ea2f
+Full parent and child SHA256 1470d78d054a39a9d6f5a60c8a8c31c180acb537234a9d843532441c41d39547 acef058057965e7e2504257d69c0b289fe3492ee120fc92dafb866aa51df7251
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked
@@ -1742,10 +1742,10 @@ $ python3 -B operator/visibility_trial.py
 PASS three 60 s A06 camera controls, 23 refusals, boundary and live CLI. Synthetic HOLD.
 exit=0
 $ python3 -B images/verify.py
-PASS logger source 6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3 profile 7 H2 58 manifest pins
-PASS GR1 source ID 6fd3628fe62e5d35 at byte 200252
-PASS logger 877072 application bytes 2465264 slot bytes free application SHA256 9e9078593c33ac52247bede6d055714b4847bf07298f870f4d43b48880b973ae
-PASS logger 8 MiB expected readback SHA256 74ec8024b6e73ee94c856a592dca56e933908c9b5b26b538500fa345cb5823b1
+PASS logger source f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292 profile 7 H2 58 manifest pins
+PASS GR1 source ID f2f5d377c97bae56 at byte 200260
+PASS logger 877168 application bytes 2465168 slot bytes free application SHA256 fc6d14dc2bcdb8cbf8fceeaf5a084b7c3436864a79828f951ba23ab4d2fdf5bf
+PASS logger 8 MiB expected readback SHA256 ad95b58e16ba1e37b832a67ff621a6e3517057e58fb07486bc59c532c5435dfd
 PASS display 710736 application bytes 2631600 slot bytes free application SHA256 5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46
 PASS display 16 MiB expected readback SHA256 ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e
 Verified two targets and 44 negative cases

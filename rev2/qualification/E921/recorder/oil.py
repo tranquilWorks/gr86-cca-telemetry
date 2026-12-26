@@ -13,7 +13,7 @@ HERE=Path(__file__).resolve().parent
 FW=HERE.parent/"firmware-source/firmware/rev1"
 HEALTHY=2757082
 CONTROL="183ca597d35020522da3655815406d0aa6931d355b317d068f648b91c7784656"
-CANDIDATE="6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3"
+CANDIDATE="f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292"
 COLS=("reset_us local_valid_us last_calculation_us report_us last_invalid_us duplicate "
       "service_errors valid_frames emitted driver_faults local_fault_us report_fault_us "
       "local_recovered_us report_recovered_us").split()

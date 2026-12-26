@@ -54,25 +54,25 @@
       "readback_sha": "ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e"
     },
     "logger": {
-      "app_sha": "9e9078593c33ac52247bede6d055714b4847bf07298f870f4d43b48880b973ae",
+      "app_sha": "fc6d14dc2bcdb8cbf8fceeaf5a084b7c3436864a79828f951ba23ab4d2fdf5bf",
       "args_sha": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
-      "blank_zip_sha": "78105ae2f5f1f10cd9a7ae8e57b94361b64741331f8b62df5febba02aca73acb",
+      "blank_zip_sha": "97428e2c344265e0f444217d49e33025bc293a165b8a450527469b3ab3e6e2b4",
       "bootloader_sha": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
       "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
       "mib": 8,
       "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
       "profile": "ESP32-S3-N8R2/profile7/H2",
-      "readback_sha": "74ec8024b6e73ee94c856a592dca56e933908c9b5b26b538500fa345cb5823b1"
+      "readback_sha": "ad95b58e16ba1e37b832a67ff621a6e3517057e58fb07486bc59c532c5435dfd"
     }
   },
   "inspection": "E9.21",
   "logger_board": "B3-E9.21",
   "logger_inputs": {
-    "manifest_sha": "96b20c93eb5133dbf2d1fc5807fafe37f7d88de49626e511af822a711d358aaf",
-    "profiles_sha": "a92cdd6ebfe6da6973b01bce34c79ab219e99baaa9ded01b09d14817bbc5c47b",
-    "provisioning_sha": "776584d60680951fd10465f6d8bf45b9807613ba8fb936c76155626e71c9b21f",
-    "source_id": "6fd3628fe62e5d35",
-    "source_sha": "6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3",
+    "manifest_sha": "fc381048d6103582b428b3e31df7bb8874f722a8d355f32a41ef1d24cb2a7a0f",
+    "profiles_sha": "1dfbdb1c9a7aea26cbc136a07113e07740aa9f1e8cc454350a43023683efaadc",
+    "provisioning_sha": "a26c6bed8741706799ce18411893f3b5b6344a0b2b6efe7b7139746e2a61d814",
+    "source_id": "f2f5d377c97bae56",
+    "source_sha": "f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292",
     "worker_sha": "cb04ddc801c7e08b6008fe539bd146e5689c879f0c9a45a93427280494e20b68"
   },
   "netlist_sha": "e4171e95811c0358f55481df0b462eb9f82c4cc925ed04adb4e9a20e92d918e6",
