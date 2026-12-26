@@ -582,3 +582,19 @@ The clean auxiliary SPICE and full interlock check finished at 16:23:32 on `762c
 The first integrated finite-drive command exposed a module-name collision with the original interlock checker. Renaming the new arithmetic check to [sink_check.py](../../../qualification/E920/experiments/current-sink/sink_check.py) restored access to the interlock routines. At 16:27:52 the [full integrated replay](../../../qualification/E920/experiments/current-sink/replay.py) matched all 80 results byte for byte. The separate arithmetic check confirms the twelve original controls and eight finer steps. All 44 finite-drive observations exceed 244 mA. No supervisor, shunt or storage option reached the point of replacing fitted hardware.
 
 Keep all earlier evidence. Verify an overlay on `c5efe037ecab08906e33776a872a04261ccd730a` in a clean full checkout, including inventory, provenance, station identities and local links. Both lots stay on HOLD.
+
+### 2026-12-26 16:42 UTC · issue 257 closure and remote readback
+
+**Offline review complete for this scope. Both lots remain on HOLD.** The [engineering disposition](RESULTS.md#issue-257-power-decisions) retains the issued hardware, firmware and inspection population. The native trials expose why a later layout decision requires external device and service evidence.
+
+The clean full checkout passed `python3 -B verify.py --group all --jobs 3` at 16:32:28. The CUDA and NumPy charge-event reductions agreed. A normal update from `c5efe037ecab08906e33776a872a04261ccd730a` published `ed89df0885f3dd5f0c573f83cca7b53f548b07c7` on `design/asc-r2d-e920-power-recovery`. GitHub and the subsequent fetch agreed on tree `d5322584478dd4f74eabe465628d72145f4c7b03`. Handoff `bccfd6d42f0589786d39de29fa98440afcbbd344` is an ancestor. Rechecked all 4,821 inventoried files, 3,428 internal links, historical inputs, 87 resolved connections, zero remaining opens, 450 factory placements and U401 as the only owner placement. The E920 tree is `0f08dd988f34d1598c30dbab50de7a8d5fdcc8ec`. All 16 physical dispositions remain blocked.
+
+The remaining three jobs finished without a comparison failure.
+
+* At 16:35:22 the longer auxiliary and historical control run completed on `39d489a7b4c04c5250d4d011fe27d59d2af0403f`. That run used the earlier slot driver and recorder. Use the later SPICE and interlock replay on `762c7bce3e9a982a75ff0753385aab879ad520ff` for those affected checks, together with the matched firmware builds and staged inspection. The auxiliary readback reproduced the adverse 0.9214 mV shortfall in the U804B stress control.
+* At 16:40:48 the independent [balanced network](../../../qualification/E920/experiments/b-mesh/README.md) reconstruction finished. All 129 receipt entries match.
+* At 16:41:43 the [mixed and paired regression](../../../qualification/E920/experiments/PAIRED.md) ended with a clean checkout on `238d91313e3b2a0c3737866e4f23b6d6f43bca32`. Its affected generators and electrical models match issue 257. The independent discharge comparison retained the 116.941 mV control at 54.632 µF against the separate 100 mV restart test.
+
+No fitted Gerber, assembly, BOM, image or qualification identity changed in issue 257. The review-file whitespace check is clean. The imported trials have 48 end-of-file blank-line advisories against the previous commit. Kept the received files byte-for-byte where their checksums form part of the evidence. The final log update changes only this review file.
+
+For a first-article decision, obtain U152 conduction and recognition limits through partial power, U801 and card behavior during host release, mounted capacitance and ESR over life, the sensor and vehicle input waveforms, and the supplier process and two-lot cost evidence in [RESULTS.md](RESULTS.md). Keep any physical work subject to separate authorization. No main merge, supplier contact, purchase, target operation or manufacturing release.
