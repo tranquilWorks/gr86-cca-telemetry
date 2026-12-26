@@ -43,7 +43,15 @@ constexpr int UART_NUM_2=2,UART_DATA_8_BITS=8,UART_PARITY_DISABLE=0,UART_STOP_BI
 struct uart_config_t{int baud_rate,data_bits,parity,stop_bits,flow_ctrl,source_clk;};
 int uart_driver_install(int p,int a,int b,int,void*,int){assert(p==2&&a==1024&&b==1024);return ESP_OK;}
 int uart_param_config(int p,uart_config_t* c){assert(p==2&&c->baud_rate==250000&&c->data_bits==8&&c->parity==0&&c->stop_bits==1);return ESP_OK;}
-int uart_set_pin(int p,int a,int b,int c,int d){assert(p==2&&a==35&&b==36&&c==21&&d==-1);return ESP_OK;}
+static bool rtsLow;
+int uart_set_rts(int p,int n){assert(p==2&&n==1);rtsLow=true;return ESP_OK;}
+int uart_set_pin(int p,int a,int b,int c,int d){
+ assert(p==2&&a==35&&b==36&&c==21&&d==-1);
+#ifndef PREVIOUS_LINK
+ assert(rtsLow);
+#endif
+ return ESP_OK;
+}
 int uart_set_mode(int p,int m){assert(p==2&&m==3);return ESP_OK;}
 static uint64_t stop=0,releaseAt=0,endRx=0,minGuard=UINT64_MAX;
 static unsigned polls=0,batches=0;

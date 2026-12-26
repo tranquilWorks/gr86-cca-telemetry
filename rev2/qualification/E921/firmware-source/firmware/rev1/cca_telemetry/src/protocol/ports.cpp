@@ -7,6 +7,7 @@
 #include <USBCDC.h>
 #include <tusb.h>
 #include <driver/uart.h>
+#include <driver/gpio.h>
 #include <esp_random.h>
 #include <esp_timer.h>
 #include <algorithm>
@@ -179,7 +180,8 @@ uint64_t bootIdentity(){return bootId;}
 void beginPorts() {
   esp_fill_random(&bootId,sizeof(bootId));
   pinMode(board::usbVbusValid,INPUT);
-  digitalWrite(board::rs485De,LOW); pinMode(board::rs485De,OUTPUT);
+  gpio_set_level(gpio_num_t(board::rs485De),LOW);
+  pinMode(board::rs485De,OUTPUT);
   if (!board::wiredDisplay) {
     pinMode(board::rs485Rx,INPUT_PULLDOWN);
     pinMode(board::rs485Tx,INPUT_PULLDOWN);
@@ -191,8 +193,9 @@ void beginPorts() {
   config.flow_ctrl=UART_HW_FLOWCTRL_DISABLE; config.source_clk=UART_SCLK_DEFAULT;
   rsReady = uart_driver_install(port,1024,1024,0,nullptr,0)==ESP_OK &&
       uart_param_config(port,&config)==ESP_OK &&
-      uart_set_pin(port,board::rs485Tx,board::rs485Rx,board::rs485De,UART_PIN_NO_CHANGE)==ESP_OK &&
-      uart_set_mode(port,UART_MODE_RS485_HALF_DUPLEX)==ESP_OK;
+      uart_set_mode(port,UART_MODE_RS485_HALF_DUPLEX)==ESP_OK &&
+      uart_set_rts(port,1)==ESP_OK &&  // IDF level 1 drives RTS low before routing it to DE.
+      uart_set_pin(port,board::rs485Tx,board::rs485Rx,board::rs485De,UART_PIN_NO_CHANGE)==ESP_OK;
   display.attach();
   nextPoll=esp_timer_get_time()+50000;  // Start the link with a HELLO.
 }

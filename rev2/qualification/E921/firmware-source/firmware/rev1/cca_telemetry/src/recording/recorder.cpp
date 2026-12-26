@@ -854,6 +854,9 @@ void identify(uint64_t device,uint64_t boot,uint8_t reset){
   deviceId=device;bootToken=boot;resetCode=reset;
 }
 void isolateAtBoot() {
+#ifdef GR86_E9
+  gpio_set_level(gpio_num_t(board::sdEnable), LOW);
+#endif
   pinMode(board::sdEnable, OUTPUT);
   isolateSocket();
 }

@@ -8,6 +8,7 @@ E=P.parent
 sys.path.insert(0,str(E/'recorder'))
 import recovery as worker
 F=worker.d.F
+pin_faults="pin-reset pin-dir tx-low pin-enable pin-oe pin-data pin-route pin-drive standby-after reattach".split()
 
 def stage(folder):
     sketch=(F/'cca_telemetry/cca_telemetry.ino').read_text()
@@ -47,11 +48,13 @@ def run(folder,scenario,length):
     q,=[list(map(int,row[1:])) for row in csvrows if row[0]=='RESULT']
     files=sorted(wd.glob('0000*.GR1'))
     assert len(files)==q[1] and q[10]==0 and sum(q[9:13])==q[13]
-    assert (q[3],q[4])=={'joined':(1,3),'stale':(1,2),'start':(501,2),'retry':(501,2)}.get(scenario,(1,1)), q
+    plan={'joined':(1,3),'stale':(1,2),'standby':(501,1),'live-remap':(1,2)}
+    plan.update({name:(501,2) for name in ["start","retry",*pin_faults]})
+    assert (q[3],q[4])==plan.get(scenario,(1,1)), q
     result=[]
     for i,p in enumerate(files):
         assert p.stem==f'{0x1235+i:08X}'
-        scan=verify(p,i,scenario=='joined')
+        scan=verify(p,i,scenario=='joined',scenario=='live-remap')
         result.append(scan)
     visible_loss=0
     if len(files)>1:
@@ -66,7 +69,7 @@ def run(folder,scenario,length):
             hashlib.sha256(b''.join(p.read_bytes() for p in files)).hexdigest()]
 
 
-def verify(path,index,joint):
+def verify(path,index,joint,remap):
     """Independent fixed-width and wire stimulus oracle. No logger codec imports."""
     raw=path.read_bytes()
     assert len(raw)%32==0
@@ -106,12 +109,14 @@ def verify(path,index,joint):
                 assert tick==expect_rpm and b&65535==0
                 expect_rpm+=10
                 if joint and expect_rpm==12510:expect_rpm+=500
+                if remap and expect_rpm==4510:expect_rpm+=500
             else:
                 assert tick==expect_side and a==extras[side] and (b&65535)==(42 if side!=3 else 0)
                 side=(side+1)%4
                 if not side:
                     expect_side+=100
                     if joint and expect_side==12600:expect_side+=500
+                    if remap and expect_side==4600:expect_side+=500
             if a==0x40000456:assert (b,c)==(0,0)
             else:assert b>>16==1200+tick//10%5500 and c==tick
             can+=1
@@ -167,11 +172,23 @@ if __name__=='__main__':
         path=Path(temp)
         stage(path)
         rows=[]
-        for scenario in ['alone','phone','joined','stale','start','retry','long']:
+        for scenario in ['alone','phone','joined','stale','start','retry',*pin_faults,'standby','live-remap','long']:
             row=run(path,scenario,4400000 if scenario=='long' else 20000)
             rows.append(row)
             print(row[0],row[17],'raw records in host file',row[14],'flagged',row[16],'absent',flush=True)
         assert rows[0][-1]==rows[1][-1] and not rows[0][8] and rows[1][8]==2000
+        # Stop the comparison at the last common tick. A different fill
+        # phase at power-off can leave a different unsynced tail.
+        remap,=[r for r in rows if r[0]=='live-remap']
+        def window(case):
+            fields=struct.iter_unpack('<3sBIQIIII',(path/case/'00001235.GR1').read_bytes()[64:])
+            return [(kind,t//1000-200,a,b,c) for kind,flag,seq,t,a,b,c,crc in fields
+                    if kind!=b'GY1' and t//1000-200<=19900]
+        base=window('alone')
+        expected=[r for r in base if not (r[0]==b'GC1' and 4510<=r[1]<5010)]
+        assert len(base)-len(expected)==70 and expected==window('live-remap')
+        assert rows[0][18]-remap[18]==76 and rows[0][19]-remap[19]==2
+        assert rows[0][20:24]==remap[20:24]
         from recovery_test import replay
         replay(path/'joined/00001235.GR1',path)
         out=io.StringIO()

@@ -204,7 +204,8 @@ void receive(uint32_t now) {
 }
 
 void begin() {
-  digitalWrite(board::can2Cs,HIGH);pinMode(board::can2Cs,OUTPUT);
+  gpio_set_level(gpio_num_t(board::can2Cs),HIGH);
+  pinMode(board::can2Cs,OUTPUT);
   pinMode(board::can2Int,INPUT);
   due=millis();
 }

@@ -15,6 +15,7 @@ for side in a b; do
   python3 -B ../E920/auxiliary/slot_driver.py "$elf" "$ESP32_TOOLS" --app images/cca_telemetry.ino.bin
   python3 -B images/route.py "$elf" "$ESP32_TOOLS"
   python3 -B images/worker_lock.py "$elf" "$ESP32_TOOLS"
+  python3 -B interfaces/silence.py "$work/$side"
 done
 init="$ESP32_CORE/tools/partitions/boot_app0.bin"
 python3 -B images/verify.py --build "$work/a" --box "$work/box-a" --init "$init" | cmp - images/build-check-HOLD.txt

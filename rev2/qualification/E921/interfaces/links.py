@@ -15,6 +15,7 @@ def stage(folder,before):
         path.parent.mkdir(parents=True,exist_ok=True)
         path.touch()
     for marker,body in [
+        ('int gpio_set_level(int pin,int level){','if(pin==board::rs485De){assert(!level);return ESP_OK;}'),
         ('int digitalRead(int pin){','if(pin==board::usbVbusValid)return hostPower?HIGH:LOW;'),
         ('void digitalWrite(int pin,int v){','if(pin==board::rs485De){assert(!v);return;}')]:
         assert source.count(marker)==1
@@ -24,6 +25,7 @@ def stage(folder,before):
     source=source.replace(hook,'if(scenario=="slow" && now()>=1800 && now()<1900)tick(350);\n '+hook)
     source='static bool hostPower=false;\n'+source+(P/'links.cpp').read_text()
     if before:
+        source='#define PREVIOUS_LINK\n'+source
         old=E.with_name('E920')/'firmware-source/firmware/rev1/cca_telemetry/src/protocol/ports.cpp'
         source=source.replace('"protocol/ports.cpp"','"'+str(old)+'"')
     r.build(folder,source,extra_wrap=('opendir',))

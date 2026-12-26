@@ -232,6 +232,7 @@ int gpio_set_pull_mode(int pin,int mode){
  return ESP_OK;
 }
 int gpio_set_level(int pin,int level){
+ if(pin==board::sdEnable){assert(!socketPower && level==0);return ESP_OK;}
 #ifdef GR86_SD_WITHDRAW_CLOCK
  assert(pin==39 && level==0 && (!socketPower || (socketRequested && !media::armed.load())));
 #else

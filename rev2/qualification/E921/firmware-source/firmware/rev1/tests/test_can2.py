@@ -41,6 +41,7 @@ using gpio_drive_cap_t=int;
 constexpr int ESP_OK=0,GPIO_DRIVE_CAP_DEFAULT=2,GPIO_DRIVE_CAP_1=1;
 int gpio_set_drive_capability(int,int);
 int gpio_get_drive_capability(int,int*);
+int gpio_set_level(int,int);
 """
 FIXTURE = """
 #include "driver/gpio.h"
@@ -59,7 +60,7 @@ FIXTURE = """
 #include <vector>
 #include <utility>
 uint32_t now=0xfffffe00u;
-bool high=true, initiating=false, absent=false, spiOK=false, osc=true, modesOK=true, rail=true, port=true, badPin=false;
+bool high=false, initiating=false, absent=false, spiOK=false, osc=true, modesOK=true, rail=true, port=true, badPin=false;
 bool upstream=true, feedbackValid=true, sensorFault=false;
 status_io::PowerStatus status_io::power(uint32_t){return {feedbackValid,upstream,port};}
 std::array<uint8_t,4096> reg{};
@@ -93,7 +94,8 @@ uint32_t counterOffset=0;
 uint32_t tbc(){return static_cast<uint32_t>(esp_timer_get_time())+counterOffset;}
 int digitalRead(int pin) {if(pin==board::can2Int)return objects.empty()?HIGH:LOW;assert(pin==board::coreRailsGood||pin==board::portFaultN);return pin==board::coreRailsGood?rail:!sensorFault;}
 void digitalWrite(int pin,int val){assert(pin==board::can2Cs); if(!val){assert(high && initiating && driveMask==3);guard=0;bytes.clear();} else if(initiating){assert(guard==2);} high=val;}
-void pinMode(int pin,int type){assert((pin==board::can2Cs && type==OUTPUT)||(pin==board::can2Int && type==INPUT));}
+int gpio_set_level(int pin,int level){assert(pin==board::can2Cs && level==HIGH && !initiating);high=true;return ESP_OK;}
+void pinMode(int pin,int type){assert((pin==board::can2Cs && type==OUTPUT && high)||(pin==board::can2Int && type==INPUT));}
 SPIClass::SPIClass(int portNumber){assert(portNumber==FSPI);}
 bool SPIClass::begin(int sck,int miso,int mosi,int ss){assert(sck==12&&miso==13&&mosi==11&&ss==40);return spiOK;}
 void SPIClass::beginTransaction(SPISettings s){assert(spiOK&&high&&!initiating&&s.hz==4000000&&s.order==MSBFIRST&&s.mode==SPI_MODE0);initiating=true;}

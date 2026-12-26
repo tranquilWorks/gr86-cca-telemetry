@@ -25,21 +25,65 @@ unsigned rxOverruns=0,missed=0,alerts=0,enabledAt=0;
 bool readError=false;
 std::deque<twai_message_t> inputs;
 struct Log : Print { void println(const char*){}; } g_log;
+// Explicit output matrix, separate enable bit and pad voltage. Driver
+// installation reclaims the TX output on every recovery attempt.
+enum : uint32_t { GPIO_FUNC5_OUT_SEL_CFG_REG=10, GPIO_ENABLE_REG=11, GPIO_FUNC5_OUT_SEL_M=0x1ff,
+  GPIO_FUNC5_OEN_SEL=1024, GPIO_FUNC5_OEN_INV_SEL=2048, GPIO_FUNC5_OUT_INV_SEL=512, SIG_GPIO_OUT_IDX=256 };
+constexpr int GPIO_MODE_INPUT=::GPIO_MODE_INPUT;
+uint32_t txRoute=256,txEnabled=0;
+bool forced=false;
+int digitalRead(int pin){
+    assert(pin==15);
+    if((scenario=="standby" && now()==1) || (scenario=="standby-after" && attempt==1 && running))return LOW;
+    return sleepPin?HIGH:LOW;
+}
+int gpio_reset_pin(int p){
+    assert(p==5 && installed && sleepPin);
+    if(scenario=="pin-reset" && attempt==1)return 1;
+    txEnabled=0;return ESP_OK;
+}
+int gpio_set_direction(int p,int mode){
+    assert(p==5 && mode==GPIO_MODE_INPUT && sleepPin);
+    return scenario=="pin-dir" && attempt==1 ? 1 : ESP_OK;
+}
+void delayMicroseconds(unsigned n){assert(n==5 && sleepPin);}
+int gpio_get_level(int p){assert(p==5);return !(scenario=="tx-low" && attempt==1);}
+uint32_t REG_READ(uint32_t a){
+    assert(a==GPIO_FUNC5_OUT_SEL_CFG_REG||a==GPIO_ENABLE_REG);
+    return a==GPIO_FUNC5_OUT_SEL_CFG_REG?txRoute:txEnabled;
+}
+void REG_WRITE(uint32_t a,uint32_t v){
+    assert(a==10 && v==1280 && sleepPin && installed && !running);
+    txRoute=v;
+    if(attempt==1){
+        if(scenario=="pin-enable")txEnabled=32;
+        if(scenario=="pin-oe")txRoute^=2048;
+        if(scenario=="pin-data")txRoute^=512;
+        if(scenario=="pin-route")txRoute=116;
+        if(scenario=="pin-drive")txRoute=256;
+    }
+}
 void digitalWrite(int pin,int v){
     assert(pin==15 && v==int(bool(v)));
     sleepPin=v;
-    if(!v){ assert(installed && running); if(!enabledAt)enabledAt=now(); }
+    if(!v){
+        assert(installed && running && !txEnabled && txRoute==1280 && gpio_get_level(5)==1);
+        if(!enabledAt)enabledAt=now();
+    }
 }
 int twai_driver_install(twai_general_config_t* g,unsigned* freq,unsigned* all){
     assert(sleepPin && !running && g->mode==TWAI_MODE_LISTEN_ONLY && *freq==500000 && *all==1);
     assert(g->tx==5 && g->rx==4 && !g->tx_queue_len && g->rx_queue_len==128);
     ++attempt;
+    txRoute=116;txEnabled=32;
     if(scenario=="stale" && attempt==1){installed=true;return ESP_ERR_INVALID_STATE;}
     if(scenario=="retry" && attempt==1)return 47;
     assert(!installed);installed=true;rxOverruns=missed=0;return ESP_OK;
 }
 int twai_start(){
     assert(installed && sleepPin && !running);
+    assert(txRoute==1280 && !txEnabled);
+    if(scenario=="reattach" && attempt==1)txRoute=116;
     if(scenario=="start" && attempt==1)return 49;
     running=true;return ESP_OK;
 }
@@ -84,7 +128,9 @@ void runBus(unsigned tick,bool cold){
         inputs.push_back({});inputs.push_back({});
         if(tick==6001)alerts|=TWAI_ALERT_BUS_OFF;else readError=true;
     }
+    if(scenario=="live-remap" && tick==4510){txRoute=116;forced=true;}
     serviceCanHealth(millis());
+    if(scenario=="live-remap" && tick==4510)assert(sleepPin&&!running);
     assert(sleepPin==!g_canRunning);
     subscribed=(scenario=="phone" || (scenario!="alone" && tick%12000>=3000 && tick%12000<8000));
     if(!running){
@@ -207,6 +253,7 @@ int main(int argc,char** argv){
     assert(sent==0 ? scenario=="alone" : scenario!="alone");
     assert(g_canRxMissedCount.total()>0 && g_canRxOverrunCount.total()>0);
     assert(!overflow && oldFile && healthyUs && healthyUs<=5000000 && counts>20);
+    if(scenario=="live-remap")assert(forced && busStops==1 && g_canFaultCount==1);
     if(scenario=="joined"){
         assert(sessions==2 && offlineAfterStart>0 && g_canBusOffCount==1 && g_canStatusReadFailures==1);
         assert(g_canRxDiscardedCount==4 && busStops==2 && activeMark().first<=(rise+200+5000ULL)*1000);

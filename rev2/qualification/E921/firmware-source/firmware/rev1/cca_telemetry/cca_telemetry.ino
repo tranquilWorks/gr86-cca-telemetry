@@ -34,6 +34,13 @@
 #include <esp_timer.h>
 
 #include <driver/twai.h>
+#include <driver/gpio.h>
+#include <soc/gpio_reg.h>
+#include <soc/gpio_sig_map.h>
+#include <soc/soc.h>
+#if !CONFIG_TWAI_ERRATA_FIX_LISTEN_ONLY_DOM
+#error "Keep the IDF ESP32-S3 listen-only dominant-bit workaround enabled."
+#endif
 #include <esp_err.h>
 #include <esp_heap_caps.h>
 #include <esp_system.h>
@@ -1186,9 +1193,34 @@ static void scheduleCanRestart(uint32_t now, const char* reason) {
   }
 }
 
+// R301 is fitted. The driver requires a TX GPIO even in listen-only mode.
+// Disconnect that matrix output under standby. Let R303 hold TXD recessive.
+static bool canTxIsolated() {
+  static_assert(board::canTx == 5, "Re-evaluate the ESP32-S3 matrix register for this board");
+  constexpr uint32_t mask = GPIO_FUNC5_OUT_SEL_M | GPIO_FUNC5_OEN_SEL |
+                            GPIO_FUNC5_OUT_INV_SEL | GPIO_FUNC5_OEN_INV_SEL;
+  return (REG_READ(GPIO_FUNC5_OUT_SEL_CFG_REG) & mask) == (SIG_GPIO_OUT_IDX | GPIO_FUNC5_OEN_SEL) &&
+         !(REG_READ(GPIO_ENABLE_REG) & (1u << board::canTx)) &&
+         gpio_get_level(gpio_num_t(board::canTx)) == HIGH;
+}
+
+static bool isolateCanTx() {
+  const auto pin = gpio_num_t(board::canTx);
+  if (gpio_reset_pin(pin) != ESP_OK || gpio_set_direction(pin, GPIO_MODE_INPUT) != ESP_OK) return false;
+  REG_WRITE(GPIO_FUNC5_OUT_SEL_CFG_REG, SIG_GPIO_OUT_IDX | GPIO_FUNC5_OEN_SEL);
+  delayMicroseconds(5);
+  return canTxIsolated();
+}
+
 static bool startCanDriver(uint32_t now) {
   digitalWrite(board::canStandby, HIGH);
   ++g_canStartAttempts;
+  delayMicroseconds(5);
+  if (digitalRead(board::canStandby) != HIGH) {
+    ++g_canStartFailures;
+    scheduleCanRestart(now, "standby failed");
+    return false;
+  }
 
   twai_general_config_t general = TWAI_GENERAL_CONFIG_DEFAULT(
       static_cast<gpio_num_t>(board::canTx),
@@ -1232,6 +1264,11 @@ static bool startCanDriver(uint32_t now) {
   g_canRxMissedCount.beginDriver();
   g_canRxOverrunCount.beginDriver();
 
+  if (!isolateCanTx()) {
+    ++g_canStartFailures;
+    scheduleCanRestart(now, "CAN TX isolation failed");
+    return false;
+  }
   const esp_err_t startResult = twai_start();
   if (startResult != ESP_OK) {
     ++g_canStartFailures;
@@ -1242,6 +1279,11 @@ static bool startCanDriver(uint32_t now) {
     return false;
   }
 
+  if (digitalRead(board::canStandby) != HIGH || !canTxIsolated()) {
+    ++g_canStartFailures;
+    scheduleCanRestart(now, "CAN before release");
+    return false;
+  }
   digitalWrite(board::canStandby, LOW);
   g_canRunning = true;
   g_canStartBackoffMs = 500;
@@ -1263,6 +1305,10 @@ static void serviceCanStart(uint32_t now) {
 
 static void serviceCanHealth(uint32_t now) {
   if (!g_canRunning || !g_canDriverInstalled) return;
+  if (!canTxIsolated()) {
+    scheduleCanRestart(now, "CAN TX isolation lost");
+    return;
+  }
   if (now - g_lastCanHealthMs < 1000u) return;
   g_lastCanHealthMs = now;
 
@@ -2945,7 +2991,8 @@ static void setupImpl() {
 
   pinMode(board::statusLed, OUTPUT);
   // R301 is fitted. Keep the PHY in standby through TWAI installation.
-  digitalWrite(board::canStandby, HIGH);
+  // Arduino-ESP32 3.3.6 ignores digitalWrite before GPIO registration.
+  gpio_set_level(gpio_num_t(board::canStandby), HIGH);
   pinMode(board::canStandby, OUTPUT);
   analog::begin();
   imu::begin();

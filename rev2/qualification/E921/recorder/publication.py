@@ -11,7 +11,7 @@ import retirement
 from prior import pre_publication
 
 HERE=Path(__file__).resolve().parent
-SOURCE="f2f5d377c97bae56f3bff67df44be4e6570f4a825118fa364a5e77a54fd1e292"
+SOURCE="a8d94ee8db2e86e2c29ce0a75b0e98557f4a9a70e27ea1afa97a2842a8d8c638"
 POINTS=("before","between","latched","published","closing","retired","snapshotted","old-ticket","announced")
 API=("one","eight","fd","fix","oil")
 EDGES=("pg","cd","pg-cd","cd-pg")
