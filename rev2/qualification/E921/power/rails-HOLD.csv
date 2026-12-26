@@ -1,0 +1,49 @@
+test,window,n,miss,extreme,limit,unit,spare,sense
+pwm-shape,forced front,24,15,950.36924,930,mA,-20.36924,ceiling
+pwm-ft,forced front,8,8,950.23313,930,mA,-20.23313,ceiling
+pwm80-shape,forced front,24,15,950.36861,930,mA,-20.36861,ceiling
+pwm80-ft,forced front,8,8,950.23249,930,mA,-20.23249,ceiling
+raw128_A,conditional,1592,0,918.19202,930,mA,11.80798,ceiling
+inclusive128_A,conditional,1592,0,918.5851,930,mA,11.4149,ceiling
+cycle128_A,conditional,1592,0,875.16638,930,mA,54.83362,ceiling
+sd128_A,conditional,1592,0,918.5851,930,mA,11.4149,ceiling
+write128_A,conditional,1592,0,902.48957,930,mA,27.51043,ceiling
+IL_high_A,conditional,1592,0,1150.20159,1250,mA,99.79841,ceiling
+minimum_guard_mV,conditional,1592,0,4.67373587,0,mV,4.67373587,floor
+minimum_effective_off_spare_ns,conditional,1592,0,144.6691592,0,ns,144.6691592,floor
+demand_minX,conditional,1592,0,4.87328846,4.87,V,0.00328846,floor
+demand_minY,conditional,1592,0,4.72161435,4.7,V,0.02161435,floor
+22 mOhm,retired,1,1,932.815,930,mA,-2.815,ceiling
+22 mOhm write,retired,1,0,917.171,930,mA,12.829,ceiling
+phase_margin_deg,AC extrema,25,0,51.7405882,45,deg,6.7405882,floor
+gain_margin_dB,AC extrema,25,0,7.48168582,6,dB,1.48168582,floor
+low,step extrema after 5 mV,240,0,2.18011,0,mV,2.18011,floor
+low,pickup after 5 mV,240,0,2.87975,0,mV,2.87975,floor
+low,redistributed,15,0,1.7514106,0,mV,1.7514106,floor
+low,severe,1,1,-4.3921287,0,mV,-4.3921287,floor
+high,step extrema after 5 mV,240,0,2.08832,0,mV,2.08832,floor
+high,pickup after 5 mV,240,0,2.45545,0,mV,2.45545,floor
+high,redistributed,15,0,1.5805042,0,mV,1.5805042,floor
+high,severe,1,1,-3.958264,0,mV,-3.958264,floor
+logic4p2_V,two shunts,8,0,0.0564222,0.3,V,0.2435778,ceiling
+logic_max_V,two shunts,8,0,0.2832366,0.3,V,0.0167634,ceiling
+SD140_V,two shunts,8,0,0.07853955,0.3,V,0.22146045,ceiling
+SD140_to560max_V,two shunts,8,0,0.07853657,0.3,V,0.22146343,ceiling
+early restart 80 ms,early,8,2,0.177228,0.1,V,-0.077228,ceiling
+socket wait 150 ms,separate off,8,0,0.09494066,0.1,V,0.00505934,ceiling
+local_uF,all temperatures,42,42,40.33319079,53,uF,-12.66680921,floor
+local_uF,-40 C 1 kHz,1,1,43.08928373,53,uF,-9.910716272,floor
+remote_uF,all temperatures,42,42,30.73609173,38,uF,-7.263908267,floor
+remote_uF,-40 C 1 kHz,1,1,32.1141382,38,uF,-5.885861796,floor
+switched_uF,all temperatures,42,22,10.1269027,12,uF,-1.873097304,floor
+switched_uF,-40 C 1 kHz,1,1,10.81592593,12,uF,-1.184074068,floor
+Q/V,reference,42,0,154.1467985,235,uF,80.8532015,ceiling
+peak dQ/dV,reference,42,0,176.1546443,235,uF,58.8453557,ceiling
+startup 1.5 ms,reference,42,0,727.2258131,930,mA,202.7741869,ceiling
+Q/V,initial-and-temperature,42,0,191.501834,235,uF,43.49816601,ceiling
+peak dQ/dV,initial-and-temperature,42,0,191.501834,235,uF,43.498166,ceiling
+startup 1.5 ms,initial-and-temperature,42,0,760.8760725,930,mA,169.1239275,ceiling
+Q/V,upper-stress,42,0,233.391834,235,uF,1.608166012,ceiling
+peak dQ/dV,upper-stress,42,0,233.391834,235,uF,1.608166,ceiling
+startup 1.5 ms,upper-stress,42,0,852.7241172,930,mA,77.2758828,ceiling
+two 47 uF,not fitted,42,42,1023.746974,930,mA,-93.746974,ceiling
