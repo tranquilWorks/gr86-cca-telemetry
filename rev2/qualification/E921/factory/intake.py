@@ -1,5 +1,6 @@
 """Exercise two-build sourcing constraints. No network, price assumptions or automatic release."""
 from collections import Counter
+from calendar import monthrange
 from datetime import date,timedelta,datetime,timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -195,6 +196,12 @@ def blank(lot):
          "quantity","landed_USD")})
 
 
+def month_six(first):
+    """Earliest month-six setup, clipping a missing day to the end of its month."""
+    year,month=divmod(first.year*12+first.month-1+6,12)
+    return date(year,month+1,min(first.day,monthrange(year,month+1)[1]))
+
+
 def evaluate(lots,received,today):
     """Check an optional single priced scenario for engineering review.
 
@@ -263,6 +270,7 @@ def evaluate(lots,received,today):
             need(re.fullmatch(r"(?:0|[1-9]\d{0,11})(?:\.\d{1,6})?",amount,re.ASCII) and Decimal(amount)>0,"unpriced lot")
             totals[tag]+=Decimal(amount)
         need(dates["B"]>dates["A"],"reversed builds")
+        need(dates["B"]>=month_six(dates["A"]),"second setup before month six")
         total=sum(q for q,_ in committed)
         if src["mode"]=="POOLED":
             need(purchased["A"]==purchased["B"],"pool purchase date mismatch")
@@ -419,6 +427,24 @@ def challenge(lots):
                 count+=1
             else:raise AssertionError((mpn,route,wrong))
     assert count==87
+    # A valid-looking complete quote cannot establish availability in
+    # month six if both setups consume the stock this week.
+    for first,second in (("2027-01-05","2027-07-05"),("2027-08-31","2028-02-29"),
+                         ("2028-08-31","2029-02-28"),("2027-12-31","2028-06-30")):
+        a,b=map(date.fromisoformat,(first,second))
+        assert month_six(a)==b
+        for mode in ("SEPARATE","POOLED"):
+            def shifted(end):
+                return [dict(r,build_date_A=first,usable_through_A=first,build_date_B=end,
+                             usable_through_B=end,mode=mode) for r in trials]
+            assert evaluate(lots,shifted(second),today)==totals
+            for bad_date in (a+timedelta(days=1),b-timedelta(days=1)):
+                try:evaluate(lots,shifted(bad_date.isoformat()),today)
+                except ValueError as exc:
+                    assert str(exc)=="second setup before month six"
+                    count+=1
+                else:raise AssertionError("premature second build accepted")
+    assert count==103
     print("PASS separate and pooled synthetic setups and",len(mutations)+3+count,"adverse intake cases")
 
 

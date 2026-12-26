@@ -6,26 +6,47 @@ Q=Path(__file__).resolve().parent
 E=Q.parent
 def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 
-def selection():
-    files={Q/'README.md',Q/'HOLD.sha256'}
-    for line in (Q/'HOLD.sha256').read_text().splitlines():
+def fabrication(lines):
+    files=set()
+    pending={'BOM-HOLD.csv','CAM-HOLD.zip','CPL-HOLD.csv','datums-HOLD.csv',
+             'electrical-HOLD.d356','fill-HOLD.csv','readback-HOLD.json','stack-HOLD.csv'}
+    for line in lines:
         key,name=line.split('  ')
-        assert Path(name).name==name and '-HOLD.'in name and digest(Q/name)==key
+        assert name in pending and digest(Q/name)==key
+        pending.remove(name)
         files.add(Q/name)
+    assert not pending, sorted(pending)
+    return files
+
+def selection():
+    lines=(Q/'HOLD.sha256').read_text().splitlines()
+    files=fabrication(lines)
+    # Challenge omissions, repeated items and foreign files even if their
+    # hashes are correct. Also challenge a corrupted digest of the real map.
+    entry,=[r for r in lines if r.endswith('  fill-HOLD.csv')]
+    foreign=digest(Q/'README.md')+'  README.md'
+    corrupt=('1' if entry[0]=='0' else '0')+entry[1:]
+    for bad in ([s for s in lines if s!=entry],lines+[entry],lines+[foreign],
+                [corrupt if s==entry else s for s in lines]):
+        try: fabrication(bad)
+        except AssertionError: continue
+        raise AssertionError('accepted an invalid fabrication manifest')
+    files.update({Q/'README.md',Q/'HOLD.sha256'})
     for source in (
         'checks/E921-HOLD.pdf','checks/placement-HOLD.pdf','factory/RFQ.md','factory/landmarks-HOLD.csv',
         'factory/stencil-HOLD.csv','factory/process-HOLD.csv','case/changed-HOLD.csv',
         'inspection/population-HOLD.csv','bench/first-article/ITP.md','bench/first-article/ATP.md',
         'bench/first-article/ROUTINE.md','sourcing/quantities-HOLD.csv','sourcing/priorities-HOLD.csv',
         'factory/response-20261226-HOLD.csv','factory/CATALOGUE.md','factory/MODELS.md',
-        'README.md','VERIFY.md','quote/fill-HOLD.csv','interfaces/H2-HOLD.pdf','interfaces/contacts-HOLD.csv',
+        'README.md','VERIFY.md','interfaces/H2-HOLD.pdf','interfaces/contacts-HOLD.csv',
         'interfaces/README.md','interfaces/USB.md','audit/sheets-HOLD.csv','checks/placement-index-HOLD.csv',
         'images/README.md','images/build-check-HOLD.txt','images/provisioning-HOLD.json',
         'images/logger-blank-HOLD.zip','images/display-blank-HOLD.zip',
         'operator/SEQUENCE.md','operator/TRAVELER.md','operator/INTERLOCK.md',
         'bench/first-article/record.csv','bench/first-article/CAPTURES.md','bench/first-article/run-template.json',
         'power/README.md','power/MEASURE.md','display/EXPIRY.md','system/TRIP.md','dash-link/README.md',
-        'case/WALL.md','inspection/README.md','access/README.md','sourcing/DECISIONS.md','sourcing/ORDER.md',
+        'case/WALL.md','inspection/README.md','inspection/CARD_SAG.md','access/README.md',
+        'sourcing/DECISIONS.md','sourcing/ORDER.md',
         'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
         'sourcing/public-HOLD.json','sourcing/recheck-HOLD.csv',
     ):

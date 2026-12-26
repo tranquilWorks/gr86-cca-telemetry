@@ -158,7 +158,9 @@ def archive(source,write):
 
 def store(write):
     files=sorted(p for p in Q.iterdir() if p.name.endswith(('.zip','.csv','.d356','.json')))
-    assert len(files)>=7
+    required={'BOM-HOLD.csv','CAM-HOLD.zip','CPL-HOLD.csv','datums-HOLD.csv',
+              'electrical-HOLD.d356','fill-HOLD.csv','readback-HOLD.json','stack-HOLD.csv'}
+    assert {f.name for f in files}==required and all(f.is_file() and not f.is_symlink() for f in files)
     put('HOLD.sha256',''.join(f"{digest(f.read_bytes())}  {f.name}\n" for f in files).encode(),write)
 
 if __name__=='__main__':
@@ -171,4 +173,6 @@ if __name__=='__main__':
     import examine
     evidence=examine.run(arg.readback/'geometry.json')
     put('readback-HOLD.json',(json.dumps(evidence,indent=2,sort_keys=True)+'\n').encode(),arg.write)
+    import fill
+    fill.verify(write=arg.write)
     store(arg.write)

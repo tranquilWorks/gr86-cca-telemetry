@@ -288,12 +288,19 @@ elif gate == 'inspection':
     section = trace.split('$ python3 -B tools/contradictions.py --cli\n')[1].split('exit=0')[0]
     negative = len(re.findall('^refused ',section,re.M))
     good = len(re.findall('^healthy ',section,re.M))
-    assert good and negative and 'Warm PG supplement.' in trace
-    report('PASS', f'{good} healthy CLI controls and {negative} contradiction refusals. Synthetic inspection only',
+    sag = trace.split('$ python3 -B inspection/card_sag_trial.py\n')[1].split('exit=0')[0]
+    survey = re.search(r'^PASS (\d+) U801 opening captures, (\d+) retained A08 files and (\d+) refusals\.',sag,re.M)
+    assert good >= 3 and negative >= 13 and 'Warm PG supplement.' in trace
+    assert survey and all(int(n) >= floor for n, floor in zip(survey.groups(),(216,42,68),strict=True))
+    assert 'PASS pre-cut 50 mV with opposing errors, 72 mV CLI refusal and original 300 mV whole-event limit' in sag
+    # Count the one healthy A08 CLI replay and its independently corrupted archive.
+    good += 1
+    negative += 1
+    report('PASS', f'{good} healthy CLI controls, {negative} CLI refusals. {survey[1]} synthetic U801 captures',
            'Keep actual parent receipts, instruments and all physical dispositions blocked pending independent evidence',
-           good,negative,'Alter supply, timing and custody records and run both isolated production entry points',
+           good,negative,'Alter supply, timing, pre-cut delivery and custody through isolated station entry points',
            0,'incorrect dispositions','inspection/replay-HOLD.txt','inspection/inspection-HOLD.sha256',
-           'inspection/witness-HOLD.json','inspection/population-HOLD.csv')
+           'inspection/witness-HOLD.json','inspection/population-HOLD.csv','inspection/card_sag_trial.py')
 
 elif gate == 'layout':
     check('design/expanded.py')

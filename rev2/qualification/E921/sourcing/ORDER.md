@@ -18,6 +18,12 @@ The second [217-line read](recheck-HOLD.csv) at about 21:09 UTC changed 36 publi
 
 The mixed case saves only $29.98 annually versus applying the same price-break search to every line with storage. One extra fee can erase it. Seek a single pooled purchase first where month-six recovery and pricing are guaranteed. If that fails, price the affected parts separately. Recheck quantities and real pack increments. A staged 2027 order cannot depend on today's public stock. There is no supported path to $150 complete based on these observations. Keep [the four electrical decisions](DECISIONS.md) even if the resulting price needs owner review.
 
+## F1101 machine placement
+
+Use F101 as a process comparison when requesting an exception. The [Littelfuse 885 drawing and packaging table](https://www.littelfuse.com/assetdocs/littelfuse-fuse-885-datasheet?assetguid=F4426CF6-2A53-41B3-B8DA-211F7A44FAD1) give one body and recommended land pattern, a lead-free reflow profile and a D reel of 1,500 pieces to EIA-481-D. The [public records](recheck-HOLD.csv) agree on the body and reel. JLCPCB lists [F101 0885001.DR](https://jlcpcb.com/partdetail/C2879865) for SMT and [F1101 08851.25DR](https://jlcpcb.com/partdetail/C3163938) for manual work. Both [placements](../factory/positions-HOLD.csv) use the same 885 footprint on top. Their [provisional angles](../quote/CPL-HOLD.csv) differ by 180°.
+
+Ask for the exact 1.25 A reel, feeder, pickup face, rotation overlay, profile and marking inspection against the 1 A station. Return two separate machine approvals and a wrong-rating check at first article. A common package does not establish machine eligibility. A 1 A substitution would change display protection. Keep the exception open until the factory accepts the correct rating and automated placement.
+
 ## Assembly and GNSS sensitivity
 
 [Per-start calculations](sensitivity-HOLD.csv) supplement the original $254.02 pooled scenario. They use the same [Standard PCBA schedule](https://jlcpcb.com/help/article/pcb-assembly-price), rechecked December 26, and change three assumptions.

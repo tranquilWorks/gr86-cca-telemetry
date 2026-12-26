@@ -310,6 +310,12 @@ def challenge(lots,public,requests,lookup):
         for mode in ('POOLED','SEPARATE'):
             q=validate(lookup,[dict(row,mode=mode) for row in rows],today,folder)
             require(q['A']==q['B']==Decimal('271.25'),'two-lot acceptance')
+            for early in ('2027-01-06','2027-07-04'):
+                altered=[dict(row,mode=mode,build_date_B=early,usable_through_B=early) for row in rows]
+                try:validate(lookup,altered,today,folder)
+                except ValueError as exc:
+                    require(str(exc)=='second setup before month six','unexpected schedule refusal')
+                else:raise AssertionError('month six untested')
         for ref,change in [('L121',dict(buy_status_resolved='')),('C1404 C1405',dict(OEM_trace='')),
               ('D101',dict(automated_SMT='')),('F1101',dict(automated_SMT='')),
               ('C177',dict(automated_SMT='')),('U406',dict(sku='C545926')),
@@ -344,7 +350,7 @@ def main():
     require(serialize([template(lot)for lot in lookup])==(F/'response-20261226-HOLD.csv').read_bytes(),
             'blank response changed')
     challenge(lots,public,requests,lookup)
-    print('217 public keys, 9 new lookups, 37 adverse controls',dict(sums))
+    print('217 public keys, 9 new lookups, 41 adverse controls',dict(sums))
     if opt.quote:
         print('Conditional two-lot arithmetic',validate(lookup,read(opt.quote),date.today(),opt.evidence))
     print('No supplier authorization, allocation or release. HOLD.')

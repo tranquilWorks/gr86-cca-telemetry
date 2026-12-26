@@ -118,7 +118,8 @@ PASS 2500 C406 fall traces against exhaustive endpoint pairs
 PASS retained zero and local under-reporting refused, guarded falling limit checked on both sides
 exit=0
 $ python3 -B inspection/card_sag_trial.py
-PASS 216 U801 opening captures, 42 retained A08 files and 61 refusals. Synthetic HOLD.
+PASS pre-cut 50 mV with opposing errors, 72 mV CLI refusal and original 300 mV whole-event limit
+PASS 216 U801 opening captures, 42 retained A08 files and 68 refusals. Synthetic HOLD.
 exit=0
 $ python3 -B inspection/interlock_trial.py
 PASS 24 isolation profiles and 12 actual phase records, six card-side controls, scope provenance and terminal clearance
@@ -766,7 +767,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 db23fb72df8c576cb69dc50687f0219198a3f46538086a62714c20a3b173ff8b f12eb44f810ec1bf0e27f8f49cdfe1b6f6c5ff5d2677898bcc472181b4d0c8f3
+Full parent and child SHA256 6135eb879a69d52b4862621a6e221b6f7a78807520f309a7f5321eb285dc2680 ed8d20874474ceeb84366a4d61cb2405829d1b353a10f34d617e93001f6096b8
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked

@@ -13,6 +13,12 @@ A socket supply interruption can coincide with the host unloading +3V3. Rising l
 
 ## Acquire every condition
 
+**Delivery while conducting.** Bound the largest positive C801 minus J801 drop to 50 mV including error on **both** rails. Preserve the 244 mA peak and the [independent 206.5 mΩ loss screen](../../E920/interlock/native_tracking.py). Report the current, the inferred loss and the actual maximum from simultaneous samples separately. A 244 mA feed meets the current ceiling exactly but gives 50.386 mV at that resistance. Do not apply the 50 mV positive limit to the negative sign or the isolated post-break sink. Keep the original 300 mV absolute bound through handover on both signs.
+
+Retain the opening marker boundary. Include an additional short band from that marker through **more than** the sum of the path timing error, acquisition edge error and skew. Split the subsequent isolated fall into a new band. The entire envelope of any band touching possible conduction must satisfy delivery. A coarse band spanning both states may be inconclusive and will be refused. This guards opposite errors in two times relative to the same comparator origin.
+
+The 8.00–8.16 µF falling fixture is a pressure control only. It cannot qualify the installed ≥12 µF socket or justify removing a bypass. Run the [installed release and recharge measurements](../power/MEASURE.md) separately. If the test setup cannot realize both regimes safely, record the missing evidence and retain HOLD.
+
 The [reader](card_sag.py) emits the ordered blank worksheet. Use 10 and 20 MHz. At each speed use all four post-opening socket draws below. For each draw run both stationary host controls and all 25 release offsets, **216 distinct acquisitions** in addition to the original 42 scopes. Retain additional phases if a transition or maximum needs more resolution. Do not discard a worse result. Repeat with new complete sets for service temperature, aging, fixture and load corners under the approved plan.
 
 | Target total after opening | Required measured fall after uncertainty |

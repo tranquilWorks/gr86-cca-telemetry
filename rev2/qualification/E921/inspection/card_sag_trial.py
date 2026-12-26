@@ -4,6 +4,8 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 
 import card_sag as sag
@@ -50,8 +52,11 @@ def healthy(c):
         values[k+"_start_ns"]=end-100 if release else 0
         values[k+"_end_ns"]=end if release else 0
     bands=[]
+    guarded=opening+error+gate["edge_err_ns"]+gate["skew_ns"]+1
+    transition=3330000-round(slope*(guarded-opening)/1000)
     for t0,t1,lo,hi in ((values["steady_ns"]-1000,opening,3330000,3330000),
-                        (opening,0,3106000,3330000),(0,900,3072000,3106000)):
+                        (opening,guarded,transition,3330000),
+                        (guarded,0,3106000,transition),(0,900,3072000,3106000)):
         bands.append(dict(zip(sag.RAIL,(t0,t1,3370000,3370000,lo,hi,
                                            3370000-hi,3370000-lo),strict=True)))
     return dict(c,event=gate,measure=values,bands=bands,checks=dict.fromkeys(sag.FLAGS,True))
@@ -65,7 +70,8 @@ def controls():
         def test(s=s,d=d,b=b):
             return sag.profile(c,d,s,b)
         result=test()
-        assert result==dict(delta_upper_uv=300000,break_upper_ns=391)
+        assert result["delta_upper_uv"]==300000 and result["break_upper_ns"]==391
+        assert 42000<result["delivery_upper_uv"]<42500
         seen.append(tuple(c.values()))
     assert len(set(seen))==len(seen)==216
     assert c["offset_ns"]==25000
@@ -110,6 +116,29 @@ def controls():
         refuse("U801 release offset",lambda:test(s=shifted(15)))
     moved=dict(s,c204_start_ns=s["c204_start_ns"]+7,c204_end_ns=s["c204_end_ns"]+7)
     refuse("U801 host alignment",lambda:test(s=moved))
+    # Change only the positive delivery maximum. All of these still
+    # clear the absolute mismatch limit. Include an interval starting
+    # at the nominal high-Z marker, when the break may still be pending.
+    for i in (0,1):
+        for extra in (0,1,22000):
+            bands=deepcopy(b)
+            p=bands[i]
+            p.update(source_max_uv=p["card_min_uv"]+48000+extra,delta_max_uv=48000+extra)
+            if not extra:
+                assert test(b=bands)["delivery_upper_uv"]==50000
+            else:
+                refuse("U801 pre-cut delivery",lambda:test(b=bands))
+    late=deepcopy(b)
+    late[1]["end_ns"]-=1
+    late[2]["start_ns"]-=1
+    refuse("U801 pre-cut delivery",lambda:test(b=late))
+    reverse=dict(b[0],card_max_uv=3440000,delta_min_uv=-70000)
+    assert test(b=[reverse,*b[1:]])["delivery_upper_uv"]<42500
+    # A compliant 244 mA peak can still miss the historical V=IR screen.
+    a=s["current_error_ua"]
+    assert test(s=dict(s,feed_peak_ua=242130-a))["screen_upper_nv"]==49999845
+    for ua in (242131,244000):
+        refuse("U801 206.5 mOhm delivery screen",lambda:test(s=dict(s,feed_peak_ua=ua-a)))
     for changes,why in ((dict(delta_max_uv=298001,card_min_uv=3071999),"absolute rail mismatch"),
                         (dict(delta_max_uv=297999),"impossible simultaneous delta"),
                         (dict(start_ns=1),"rail gap"),(dict(end_ns=376),"missing rail interval"),
@@ -176,8 +205,21 @@ def exercise(root):
         return path
     index=save(doc)
     result=sag.audit(run,index)
+    peak=max(x["bands"][1]["delta_max_uv"]+2000 for x in doc["cases"])
     assert result==dict(index=index.stem,cases=216,disposition="HOLD",
-                        maximum=dict(delta_upper_uv=300000,break_upper_ns=391))
+                        maximum=dict(delta_upper_uv=300000,delivery_upper_uv=peak,break_upper_ns=391,
+                                     feed_upper_ua=191050,screen_upper_nv=39451825))
+    def cli(key):
+        return subprocess.run([sys.executable,"-B",sag.__file__,str(run),str(key)],
+                              text=True,capture_output=True)
+    good=cli(index)
+    assert good.returncode==0 and json.loads(good.stdout)==result,good.stderr
+    adverse=deepcopy(doc)
+    adverse["cases"][-1]["bands"][0].update(source_max_uv=3400000,delta_max_uv=70000)
+    refused=cli(save(adverse))
+    assert refused.returncode!=0 and refused.stderr.rstrip().endswith("ValueError: U801 pre-cut delivery")
+    print("PASS pre-cut 50 mV with opposing errors, 72 mV CLI refusal and original 300 mV whole-event limit")
+    index=save(doc)
     raw=doc["cases"][-1]["scope"]
     owner=vault/(raw+".owner.json")
     scope=vault/(raw+".scope")

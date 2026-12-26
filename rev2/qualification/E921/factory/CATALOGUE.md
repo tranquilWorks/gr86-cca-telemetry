@@ -14,6 +14,8 @@ The [217 dated public lookups](public-20261226-HOLD.csv) correspond to the [450 
 
 ## Stop items
 
+For each offer require the first and second assembly dates across every line. The [two-start check](intake.py) now tests calendar month six, using the last day for a shorter destination month. For example, August 31, 2027 reaches February 29, 2028. A quote for two starts a day apart previously passed the quantity check. Such a quote cannot establish the required storage, shelf life and supply horizon. Each eligible allocation must remain usable through its actual start. Verify its custody and storage terms separately. Use the [second public observation and mixed-buy sensitivity](../sourcing/ORDER.md) to prioritize the response.
+
 | Site | Procurement decision |
 |---|---|
 | L121 | [7443551221](https://jlcpcb.com/partdetail/C1331247) shows a positive counter but purchasing disabled. Keep this inductor pending written factory Global intake of the correct reel or a corrected buy flag. Check [the same-land rejection and sourcing keys](../../E920/experiments/coil/README.md). |

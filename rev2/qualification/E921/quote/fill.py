@@ -81,7 +81,7 @@ def classify(text):
     return result
 
 
-def verify():
+def verify(write=False):
     name='GR86_Rev1-PTH.drl'
     with zipfile.ZipFile(Q/'CAM-HOLD.zip') as a:
         payload=a.read(name)
@@ -101,7 +101,7 @@ def verify():
     w=csv.DictWriter(s,fieldnames=rows[0],lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
-    if sys.argv[1:]: (Q/'fill-HOLD.csv').write_text(s.getvalue())
+    if write: (Q/'fill-HOLD.csv').write_text(s.getvalue())
     assert (Q/'fill-HOLD.csv').read_text()==s.getvalue()
     print(sum(x['via_bores_within_350um'] for x in rows),'via bores at most 350 um from an aperture.')
     print('903 matched POFV candidates, 52 open insertion features. Six drill mutations rejected. HOLD.')
@@ -109,4 +109,4 @@ def verify():
 
 if __name__=='__main__':
     assert __debug__ and sys.argv[1:] in ([],['--write'])
-    verify()
+    verify(write=bool(sys.argv[1:]))

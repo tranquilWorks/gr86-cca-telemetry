@@ -57,6 +57,11 @@ def voltages(bands,d,s,opening,end):
     require(type(bands)is list and 3<=len(bands)<=256,"rail coverage")
     first=None
     peak=0
+    delivery=0
+    # Oppose path marker and acquisition boundary errors. A coarse
+    # interval overlapping the latest possible break has to pass in full.
+    # The comparator origin is common to these relative times.
+    last_live=opening+s["timing_error_ns"]+edge
     stops=set()
     for band in bands:
         integers(band,RAIL)
@@ -71,11 +76,14 @@ def voltages(bands,d,s,opening,end):
         require(lo-ch<=minus<=min(lo-cl,hi-ch) and
                 max(lo-cl,hi-ch)<=plus<=hi-cl,"impossible simultaneous delta")
         peak=max(peak,abs(minus),abs(plus))
+        if a<=last_live:
+            delivery=max(delivery,plus)
         first=b
         stops.add(b)
     require({opening,0}<=stops and first>=end+2*edge,"missing rail interval")
     require(peak+2*u<=300000,"absolute rail mismatch")
-    return peak+2*u
+    require(delivery+2*u<=50000,"pre-cut delivery")
+    return peak+2*u,delivery+2*u
 
 
 def profile(c,d,s,bands):
@@ -110,6 +118,10 @@ def profile(c,d,s,bands):
             opening-e<=d["switch_idle_ns"]+d["switch_err_ns"]<sink-e,"path order")
     require(0<s["feed_peak_ua"]<=244000-a and
             s["start_ua"]<=s["feed_peak_ua"]+2*a,"upstream load")
+    # The independent delivery screen assumes 206.5 mOhm. Do not
+    # round the inferred drop to mV or use it as the measured drop.
+    feed=s["feed_peak_ua"]+a
+    require(feed*413<=2*50000000,"206.5 mOhm delivery screen")
     def target(value,goal,err=a):
         return 100*(abs(value-goal)+err)<=goal
     load=c["target_ua"]
@@ -153,7 +165,9 @@ def profile(c,d,s,bands):
     end=max(d[k] for k in ("clock_sel_ns","clock_open_ns","clock_vil_ns","bus_open_ns",
                            "last_pass_ns","sel4_ns","sel10_ns"))
     require(end+edge+origin<=800,"complete isolation")
-    return dict(delta_upper_uv=voltages(bands,d,s,opening,end),break_upper_ns=end+edge+origin)
+    mismatch,delivery=voltages(bands,d,s,opening,end)
+    return dict(delta_upper_uv=mismatch,delivery_upper_uv=delivery,break_upper_ns=end+edge+origin,
+                feed_upper_ua=feed,screen_upper_nv=(feed*413+1)//2)
 
 
 def parent(run):
