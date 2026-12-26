@@ -186,6 +186,7 @@ class FamilyState:
     filename_family: str | None = None
     oil_snapshot: dict | None = None
     chain: int | None = None
+    rmc_format: bytes | None = None
 
 
 def gjp_gen2_values(row):
@@ -209,6 +210,8 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
     continuation = bool(family and family.identity is not None)
     if family: family.verified_bytes = 0
     expected = family.expected if family else None
+    rmc_format = family.rmc_format if family else None
+    profile = None
     legacy = None
     chain = None
     oil_snapshot = family.oil_snapshot if family else None
@@ -270,7 +273,33 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
                 offset+=SIZE
                 continue
             consumed=raw
+            siblings=[]
             last_sequence=row.get("sequence",0)
+            # The GH2 worker reserves a complete fix on one segment. A
+            # correct per-record CRC does not prove the other two writes
+            # made it to media. GH1 and older GT1 streams are independent.
+            if profile==7:
+                if raw[:3] in (b"GT1",b"GT2"):
+                    if rmc_format is not None and rmc_format!=raw[:3]:
+                        raise ValueError("mixed RMC formats")
+                    rmc_format=raw[:3]
+                    if family is not None: family.rmc_format=rmc_format
+                if raw[:3] in (b"GL1",b"GV1") and rmc_format!=b"GT1":
+                    raise ValueError("orphan RMC fragment")
+                if raw[:3]==b"GT2":
+                    for kind in ("rmc_position","rmc_velocity"):
+                        chunk=source.read(SIZE)
+                        if len(chunk)!=SIZE:
+                            raise ValueError("short RMC group")
+                        part=decode(chunk,chain)
+                        if (part["kind"]!=kind or part["sequence"]!=(last_sequence+1)&0xffffffff
+                                or any(part[k]!=row[k] for k in ("mono_us","epoch_id","fix_valid"))):
+                            raise ValueError("inconsistent RMC group")
+                        last_sequence=part["sequence"]
+                        chain=struct.unpack_from("<I",chunk,28)[0]
+                        consumed+=chunk
+                        part["provisional"]=True
+                        siblings.append(part)
             if row["kind"]=="oil_filter":
                 raise ValueError("orphan oil filter")
             if row["kind"]=="oil_inputs":
@@ -357,6 +386,10 @@ def read(source, prefix, output, timing=None, family=None, gjp_gen2=False):
                 row["gjp_gen2_obd2_3_3_4"] = values
         if output is not None:
             print(json.dumps(row, separators=(",", ":"), allow_nan=False), file=output)
+        for part in siblings:
+            if timing is not None: timing.observe(part)
+            if output is not None:
+                print(json.dumps(part, separators=(",", ":"), allow_nan=False), file=output)
         offset += len(consumed)
         if family: family.verified_bytes=offset
     if offset==SIZE and not legacy and profile==7:

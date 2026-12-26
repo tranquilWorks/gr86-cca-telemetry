@@ -1,5 +1,6 @@
 """Bounded-memory cadence statistics for accepted binary-session records."""
 import datetime
+from collections import deque
 
 
 class Intervals:
@@ -76,6 +77,12 @@ class TimingReport:
     def __init__(self):
         self.header = None
         self.pending_fix=None
+        # PendingFix can confirm once. ConfirmedFixes can later void one
+        # of its 16 entries, even after newer epochs or a file rollover.
+        self.confirmed={}
+        self.no_fix=deque(maxlen=64)
+        self.uncertain=False
+        self.withdrawn=0
         self.rmc = self.valid = self.duplicate_utc = self.backward_utc = 0
         self.epoch_gaps = self.nonincreasing_arrival = self.target_intervals = 0
         self.pps = self.coalesced = self.cadence_flags = self.edge_gaps = 0
@@ -108,15 +115,47 @@ class TimingReport:
             if row["interval_us"]:
                 self.pulse.add(row["interval_us"])
             self.last_edge = row["edge_count"]
-        elif row["kind"] == "fix_disposition":
-            if self.pending_fix==(row["epoch_id"],row["date"],row["utc_ms_of_day"]):
-                self.valid+=int(row["confirmed"])
+        elif row["kind"]=="gga" and not row["fix_quality"] and row["utc_ms_of_day"] is not None:
+            time=row["utc_ms_of_day"]
+            at=row["mono_us"]
+            self.no_fix.append((time,at))
+            for key, (arrival,decision,valid) in self.confirmed.items():
+                if valid and key[2]==time and abs(at-arrival)<=500000:
+                    self.confirmed[key]=(arrival,decision,False)
+                    self.valid-=1
+                    self.withdrawn+=1
+        elif row["kind"]=="fix_disposition":
+            key=(row["epoch_id"],row["date"],row["utc_ms_of_day"])
+            at=row["mono_us"]
+            if self.pending_fix and key==self.pending_fix[0]:
+                _,arrival=self.pending_fix
                 self.pending_fix=None
+                if at<arrival or key in self.confirmed:
+                    self.uncertain=True
+                elif row["confirmed"]:
+                    valid=not any(time==key[2] and abs(t-arrival)<=500000 for time,t in self.no_fix)
+                    self.valid+=int(valid)
+                    self.withdrawn+=int(not valid)
+                    self.confirmed[key]=(arrival,at,valid)
+                    if len(self.confirmed)>16:
+                        del self.confirmed[next(iter(self.confirmed))]
+                else:
+                    self.withdrawn+=1
+            elif key in self.confirmed and not row["confirmed"]:
+                _,first,valid=self.confirmed.pop(key)
+                self.valid-=int(valid)
+                self.withdrawn+=int(valid)
+                if not 0<=at-first<=500000: self.uncertain=True
+            else:
+                # Orphan, wrong date/key, or attempted reconfirmation.
+                # Don't issue an exact count without the missing evidence.
+                self.uncertain=True
         elif row["kind"] == "rmc_utc":
             self.rmc += 1
             self.pending_fix=None
             if row.get("provisional"):
-                if row["fix_valid"]:self.pending_fix=(row["epoch_id"],row["date"],row["utc_ms_of_day"])
+                if row["fix_valid"]:
+                    self.pending_fix=((row["epoch_id"],row["date"],row["utc_ms_of_day"]),row["mono_us"])
             else:self.valid+=int(row["fix_valid"])
             day = datetime.date.fromisoformat(row["date"]).toordinal()
             utc = day * 86400000 + row["utc_ms_of_day"]
@@ -142,7 +181,9 @@ class TimingReport:
     def result(self, clean):
         return dict(complete_visible_prefix=clean, header=self.header, sequence_gap_events=self.sequence_gaps,
                     can1_driver_counters=self.can1_counters, flex_gpio=self.flex.result(),
-                    rmc=dict(records=self.rmc, valid_fix_epochs=self.valid, epoch_discontinuities=self.epoch_gaps,
+                    rmc=dict(records=self.rmc, valid_fix_epochs=None if self.uncertain else self.valid,
+                             withdrawn=self.withdrawn, disposition_conflict=self.uncertain,
+                             epoch_discontinuities=self.epoch_gaps,
                              duplicate_utc=self.duplicate_utc, backward_utc=self.backward_utc,
                              nonincreasing_arrival=self.nonincreasing_arrival, exact_100ms_intervals=self.target_intervals,
                              solution_intervals=self.utc.result(), parser_arrival_intervals=self.arrival.result()),

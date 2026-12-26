@@ -47,8 +47,8 @@ def stage_code(p):
     shutil.copyfile(HOME/"operator/sequence.py",p/"sequence.py")
     for module in ("gap.py","gap_archive.py"):
         shutil.copyfile(HOME/"operator"/module,p/module)
-    patch(p/"gap.py",'Path(__file__).resolve().parents[2]/"E9/desktop/reconstruct.py"',
-          'Path('+repr(str(HOME.with_name("E9")/"desktop/reconstruct.py"))+')')
+    patch(p/"gap.py",'Path(__file__).resolve().parents[1]/"desktop/reconstruct.py"',
+          'Path('+repr(str(HOME/"desktop/reconstruct.py"))+')')
     # The old canned prefixes always used family #4, even on later reboots.
     # Derive distinct names for the two synthetic GR1 recordings on one card.
     patch(p/"sd_test.py","seed=zlib.crc32(struct.pack('<IQ',4,mount))",

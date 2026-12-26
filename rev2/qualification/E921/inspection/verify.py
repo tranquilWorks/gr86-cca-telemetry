@@ -375,7 +375,8 @@ def source_hashes():
     tracked.append(E/"display/EXPIRY.md")
     tracked.extend(E/"firmware-source/firmware/rev1"/path for path in
                    ("tests/test_storage_worker.py","tests/test_heartbeat.py","tests/sensor_bus_fixture.py","protocol/rev1_codec.py",
-                    "tools/read_session.py","tools/read_can_log.py"))
+                    "tools/read_session.py","tools/read_can_log.py","tools/download.py","tools/session_timing.py"))
+    tracked.extend(E/"desktop"/name for name in ("analysis.py","clock_path.py","reconstruct.py","trip.py"))
     tracked.extend(E/"experiments"/name for name in ("overlap.py","overlap_trial.py","OVERLAP.md"))
     tracked.append(E/"tools/recheck_station.sh")
     tracked.extend(E/"case"/name for name in ("losses-HOLD.csv","exceptions-HOLD.csv","changed-HOLD.csv"))

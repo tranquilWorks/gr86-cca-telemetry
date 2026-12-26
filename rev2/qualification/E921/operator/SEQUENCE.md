@@ -106,10 +106,10 @@ The inspector can reject inconsistencies and replay. Quality must still authenti
 
 ## Timestamped recovery
 
-After a reset, retain the independent UTC window of the actual interruption, including measurement error. Keep logger and display power, boot, reset reason and challenge logs. Observe time reacquisition separately from the 5 s durable telemetry and BLE clocks. Copy the card read-only. Use the [E9 decoder](../../E9/desktop/reconstruct.py) to make a new trip template from all families on the copy. Identify the trip and unit, independently establish order and verify every segment hash. Retain signed plan, raw files, manifests, UTC endpoints, PPS, RMC, antenna state and edge-error calibration. Use the 16-hex-digit GB1 unit and distinct boot tokens corroborated by UART. Bind that unit to the MAC and serial in custody. Supply UTC bounds in integer microseconds since epoch. `EDGE_US` is the qualified positive edge bound in microseconds.
+After a reset, retain the independent UTC window of the actual interruption, including measurement error. Keep logger and display power, boot, reset reason and challenge logs. Observe time reacquisition separately from the 5 s durable telemetry and BLE clocks. Copy the card read-only. Use the [E9 decoder](../desktop/reconstruct.py) to make a new trip template from all families on the copy. Identify the trip and unit, independently establish order and verify every segment hash. Retain signed plan, raw files, manifests, UTC endpoints, PPS, RMC, antenna state and edge-error calibration. Use the 16-hex-digit GB1 unit and distinct boot tokens corroborated by UART. Bind that unit to the MAC and serial in custody. Supply UTC bounds in integer microseconds since epoch. `EDGE_US` is the qualified positive edge bound in microseconds.
 
 ~~~sh
-python3 -B ../E9/desktop/reconstruct.py "$CARD" "$NEW" --verified-edge-bound-us "$EDGE_US"
+python3 -B desktop/reconstruct.py "$CARD" "$NEW" --verified-edge-bound-us "$EDGE_US"
 # Attest trip, unit, order and every session in the generated template before joining.
 python3 -B operator/gap.py "$CARD" "$TRIP" --unit "$GB1_UNIT" --before "$PRE_BOOT" --after "$NEXT_BOOT" \
   --edge-us "$EDGE_US" --utc-start "$EARLIEST_LOSS" --utc-end "$LATEST_RETURN"

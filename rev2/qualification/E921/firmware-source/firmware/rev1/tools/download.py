@@ -73,7 +73,9 @@ class Reader:
             if f.read(3) not in (b"GH1",b"GH2"):
                 raise ValueError("missing header")
             f.seek(0)
-            if read_session.read(f,None,None):
+            segment=0 if name.endswith(".GR1") else int(name[-3:],16)
+            identity=read_session.FamilyState(filename_family=name[:8],next_segment=segment)
+            if name.endswith(".000") or read_session.read(f,None,None,family=identity):
                 raise ValueError("torn or corrupt recording retained as .partial")
         dest.hardlink_to(partial)
         partial.unlink()

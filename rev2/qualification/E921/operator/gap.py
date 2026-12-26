@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-DECODE=Path(__file__).resolve().parents[2]/"E9/desktop/reconstruct.py"
+DECODE=Path(__file__).resolve().parents[1]/"desktop/reconstruct.py"
 
 
 def require(ok,reason):
