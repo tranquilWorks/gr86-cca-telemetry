@@ -1,4 +1,4 @@
-# Reset, excitation and shutdown on issue 255
+# Reset, excitation and shutdown on issue 256
 
 **Both production lots remain on HOLD.** Use [the schematic](../checks/E920-HOLD.pdf), [test point index](../checks/probe-access-HOLD.csv) and [net assignments](../checks/native.xml). The figures below describe separate electrical clocks and conditional simulations. No instrument trace was collected.
 
@@ -46,7 +46,7 @@ The first design coupled ESP_EN and UART0_RX into U1404.4. Moving both runs help
 |---|---:|---:|---:|
 | 244, original routes | 33.434 mV | 53.843 mV | 110.522 mV |
 | 245, relocated traces without the filter | 9.116 mV | 10.831 mV | 37.336 mV |
-| 255, routed and filtered | 0.670 mV | 0.754 mV | 3.558 mV |
+| 256, routed and filtered | 0.670 mV | 0.754 mV | 3.558 mV |
 
 The finite-volume screen includes nearby rear and internal copper, via walls, registration, mask and fillet pressures. Increasing the first window changed coupling by −8.534%. Keep this failed convergence control. Successive wider windows changed it by −1.616% and +1.133%, and the extended-window 25 µm mesh changed it by +2.277%. Actual board, cable, probe, resin, assembly and package coupling remain uncharacterized. The static all-aggressor challenge reaches 4.765 mV. It retains +10.887 mV at the raw-zero floor but exceeds the independent 0.4 mV separation between maximum falling and minimum rising limits by 4.365 mV. A stable bias result cannot establish a single crossing.
 
@@ -75,6 +75,6 @@ Use the next longer uncertainty row and include residual probe and ground error 
 
 ## Pressure and protected outlets
 
-The old 47 µF ramp could take more than three seconds. C501 plus C533 now total 14.7 µF nominal. The [charge screen](../buck/CHARGE.md) and [port screen](../buck/PORTS.md) keep 11.2–18.4 µF fresh, 9.4 µF as a lower endurance challenge, 100 µF at C507, a larger input bypass and 1 µF per connector C534–C537. R1404 is 14 Ω with a 4.99 kΩ, 2 ppm/K upper leg at R1401. A [separate local divider](../auxiliary/oil-divider-HOLD.csv) of 27.4 and 22.6 kΩ controls U501. A card-only interruption need not restart the pressure ramp. Check OIL_ON at R532.1 with respect to TP509 using a differential probe. TP507 is the CORE observation.
+The old 47 µF ramp could take more than three seconds. C501 plus C533 now total 14.7 µF nominal. The [charge screen](../buck/CHARGE.md) and [port screen](../buck/PORTS.md) keep 11.2–18.4 µF fresh, 9.4 µF as a lower endurance challenge, 100 µF at C507, a larger input bypass and 1 µF per connector C534–C537. R1404 is 14.3 Ω with a 4.99 kΩ, 2 ppm/K upper leg at R1401. A [separate local divider](../auxiliary/oil-divider-HOLD.csv) of 27.4 and 22.6 kΩ controls U501. A card-only interruption need not restart the pressure ramp. Check OIL_ON at R532.1 with respect to TP509 using a differential probe. TP507 is the CORE observation.
 
 The [timing and inrush ledger](../buck/OIL.md) combines a 2,757.082 ms latest FLT release with up to 180 ms for valid acquisition and publication, leaving +62.918 ms at 3 s. Check initial and recovered readiness at the real task rates and across zero pressure, sensor disconnection and a loaded outlet. A high FLT reading below valid U501 bias gives no evidence of valid pressure. Verify the installed timing bank, UVLO overdrive, warm rearm, light-load retention, return lift and maximum current separately. The protected port can be charged long after logic goes dark. Include both amplifier input pins and the analog rail in the dropout capture.

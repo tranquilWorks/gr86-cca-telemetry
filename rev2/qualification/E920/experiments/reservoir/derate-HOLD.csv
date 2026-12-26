@@ -1,0 +1,43 @@
+type,C_uF,V,ESR_milliohm,DCL_uA,rated_max_C,test_degC,Vgraph,Vrated_interp,Vtable,graph_margin,margin,allow_voltage_only,max_leakage_mW,status
+PXTE,470,10,40,470,105,-40,10,10,10,4.9,4.9,True,23.97,unfitted pressure
+PXTE,470,10,40,470,105,25,10,10,10,4.9,4.9,True,23.97,unfitted pressure
+PXTE,470,10,40,470,105,85,10,10,10,4.9,4.9,True,23.97,unfitted pressure
+PXTE,470,10,40,470,105,105,10,10,10,4.9,4.9,True,23.97,unfitted pressure
+PXTE,470,10,40,470,105,110,10,10,10,4.9,4.9,False,23.97,unfitted pressure
+PXTE,470,10,40,470,105,111,10,10,10,4.9,4.9,False,23.97,unfitted pressure
+PXTE,470,10,40,470,105,125,10,10,10,4.9,4.9,False,23.97,unfitted pressure
+T591/598,470,10,25,470,125,-40,9,10,9,3.9,3.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,25,9,10,9,3.9,3.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,85,9,10,9,3.9,3.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,105,9,10,9,3.9,3.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,110,8.25,9.175,6,3.15,0.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,111,8.1,9.01,6,3,0.9,True,23.97,unfitted pressure
+T591/598,470,10,25,470,125,125,6,6.7,6,0.9,0.9,True,23.97,unfitted pressure
+parallel,940,10,12.5,940,125,-40,9,10,9,3.9,3.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,25,9,10,9,3.9,3.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,85,9,10,9,3.9,3.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,105,9,10,9,3.9,3.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,110,8.25,9.175,6,3.15,0.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,111,8.1,9.01,6,3,0.9,True,47.94,unfitted pressure
+parallel,940,10,12.5,940,125,125,6,6.7,6,0.9,0.9,True,47.94,unfitted pressure
+small,680,6.3,25,428.4,125,-40,5.67,6.3,5.67,0.57,0.57,True,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,25,5.67,6.3,5.67,0.57,0.57,True,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,85,5.67,6.3,5.67,0.57,0.57,True,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,105,5.67,6.3,5.67,0.57,0.57,True,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,110,5.1975,5.78025,3.78,0.0975,-1.32,False,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,111,5.103,5.6763,3.78,0.003,-1.32,False,21.8484,unfitted pressure
+small,680,6.3,25,428.4,125,125,3.78,4.221,3.78,-1.32,-1.32,False,21.8484,unfitted pressure
+680 requested,680,10,25,680,125,-40,9,10,9,3.9,3.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,25,9,10,9,3.9,3.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,85,9,10,9,3.9,3.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,105,9,10,9,3.9,3.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,110,8.25,9.175,6,3.15,0.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,111,8.1,9.01,6,3,0.9,True,34.68,unfitted pressure
+680 requested,680,10,25,680,125,125,6,6.7,6,0.9,0.9,True,34.68,unfitted pressure
+1000 requested,1000,10,25,1000,125,-40,9,10,9,3.9,3.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,25,9,10,9,3.9,3.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,85,9,10,9,3.9,3.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,105,9,10,9,3.9,3.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,110,8.25,9.175,6,3.15,0.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,111,8.1,9.01,6,3,0.9,True,51,unfitted pressure
+1000 requested,1000,10,25,1000,125,125,6,6.7,6,0.9,0.9,True,51,unfitted pressure

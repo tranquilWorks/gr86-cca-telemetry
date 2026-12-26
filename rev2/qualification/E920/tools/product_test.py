@@ -148,7 +148,11 @@ def native():
                        ("R509","CRCW060322K0FKEA"),("R818","CRCW060322K0FKEA"),("R808","CRCW060322K0FKEA"),
                        ("U807","74LVC1G175GV,125"),("U808","74AUP1T14GW,125"),("R828","CRCW0603220RFKEA"),
                        ("R201","RNCF0603TKW10K0"),("R826","TNPW060340K2BEEA"),("R826","TNPW060325K5BEEA"),
-                       ('C135', 'GCM1885C1H151FA16D'),('C810', 'GCM1885C1H471FA16D'),('C811', 'GCM1885C1H160FA16J'),('C816', 'GCM1885C1H270FA16D'),('R1401','RNCF0603TKY4K99'),('R1404','RT0603BRD0713R3L'),('R1404', 'CPF0603B14R3E1'),
+                       ('C135', 'GCM1885C1H151FA16D'),('C810', 'GCM1885C1H471FA16D'),('C811', 'GCM1885C1H160FA16J'),('C816', 'GCM1885C1H270FA16D'),('R1401','RNCF0603TKY4K99'),('R1404','RT0603BRD0713R3L'),('R1404','RT0603BRD0714RL'),('R1404','RT0603BRD0714R3L'),
+                       ('R511','RNCF0805TKY12K7'),('R521','RNCF0805TKY12K7'),
+                       ('R512','RNCF0603TKW1K00'),('R514','RNCF0603TKW1K00'),
+                       ('R522','RNCF0603TKW1K00'),('R524','RNCF0603TKW1K00'),
+                       ('R513','RNCF0805TKW10K0'),('R523','RNCF0805TKW10K0'),('R1404', 'CPF0603B14R3E1'),
                        ('R159','TNPW06031K24BEEA'),('R166','TNPW0603681RBEEA'),('R167','TNPW06032K55BEEA'),
                        ('R159', 'TNPW06031K30BEEA'),('R166', 'CRCW0603680RFKEA'),('R167', 'CRCW06032K70FKEA'),('R827', 'TNPW06034K53BEEA'),
                        ("R826","TNPW060324K9BEEA"),("C816","GCM1885C1H220FA16J"),
@@ -190,7 +194,11 @@ def native():
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong power or GNSS design")
             for ref,key,bad in (("C134","Footprint","RevB:C_0805_2012Metric"),
-                    ('C135', 'LCSC', 'C17493705'),('C810', 'LCSC', 'C3907937'),('C811', 'LCSC', 'C20042082'),('R1401','LCSC','C3942722'),('R1404','LCSC','C861122'),('R1404', 'LCSC', 'C1696796'),
+                    ('C135', 'LCSC', 'C17493705'),('C810', 'LCSC', 'C3907937'),('C811', 'LCSC', 'C20042082'),('R1401','LCSC','C3942722'),('R1404','LCSC','C861122'),('R1404','LCSC',''),('R1404','LCSC','C861134'),
+                    ('R511','LCSC','C4231814'),('R521','LCSC','C4231814'),
+                    ('R512','LCSC','C2601959'),('R514','LCSC','C2601959'),
+                    ('R522','LCSC','C2601959'),('R524','LCSC','C2601959'),
+                    ('R513','LCSC','C4161841'),('R523','LCSC','C4161841'),('R1404', 'LCSC', 'C1696796'),
                     ("L121","LCSC",""),("D122","LCSC",""),("C134","LCSC","C3875578"),
                     ("C810","LCSC","C17493705"),("R812","LCSC","C1858454"),("R810","LCSC","C844805"),("R810","LCSC","C4332029"),
                     ("R814","LCSC","C2089518"),("R811","LCSC","C844931"),("R816","LCSC","C2089518"),("R816","LCSC","C2088702"),("R816","LCSC","C4328187"),("R816","LCSC","C4071841"),("C811","LCSC","C3907937"),
@@ -214,6 +222,15 @@ def native():
                 x[ref][key]=bad
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong warning footprint or identity" if ref=="R1404" else "wrong clock switch land or membership")
+            for ref,key,bad in (("R1404","Value","14.3R /0.1% 25ppm"),
+                    ("R511","Footprint","RevB:R_0805_2012Metric"),
+                    ("R521","Footprint","RevB:R_0805_2012Metric"),
+                    ("R511","ProcurementURL","https://jlcpcb.com/partdetail/C4168086"),
+                    ("R522","ProcurementRoute","JLC_GLOBAL"),("R523","Value","16k /0.01% 5ppm")):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref][key]=bad
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong analog grade or catalog route "+ref)
             for ref in ("R831","U1404"):
                 x=json.loads(frozen["PARTS"].read_bytes())
                 x[ref]["Footprint"]="RevB:E920_SOT353_1"
@@ -543,16 +560,23 @@ def limits():
         for key,x in (("lower","4.9004999"),("upper","5.0995001")):
             fails(lambda:rails.operating(dict(sample,**{"v5"+name+"_"+key+"_V":x})),"5V service "+name)
     # t=4180 us is the last guard with two independent 10-us edge errors.
-    def cuts(t):
+    def cuts(t,terminal=140022,returned=400000000):
         for phase in rails.CUTS:
-            times=[*range(0,4101,100),t,*range(4200,5001,100)]
+            times=[*range(0,4101,100),t,*range(4200,min(5501,terminal),100),
+                   *range(6500,terminal,1000),terminal]
             for at in times:
                 v="3.34" if at<t else ".29"
                 yield dict(phase=phase,t_us=at,source_max_V=v,bus_max_V=v,error_V=".01",
-                           reset_n="0",sd_active="0",sd_max_V=v,sd_io_backfeed="0",en_over_vin_upper_V=".3",en_lower_V="-.30",vin_upper_V=2,restore_next=str(int(at==5000)),
-                           en_prebias_max_V="0.090" if at==5000 else "",en_prebias_error_V="0.010" if at==5000 else "")
+                           reset_n="0",sd_active="0",sd_max_V=v,sd_io_backfeed="0",en_over_vin_upper_V=".3",en_lower_V="-.30",vin_upper_V=2,restore_next=str(int(at==terminal)),
+                           on_low_ns=1960 if at==0 else 0,fast_err_ns=40 if at==0 else 0,raw_return_ns=returned if at==0 else 0,
+                           en_prebias_max_V="0.090" if at==terminal else "",en_prebias_error_V="0.010" if at==terminal else "")
     m=dict(time_uncertainty_ms=".01")
     rails.discharge(cuts(4180),m)
+    for terminal in (5000,140021):
+        fails(lambda:rails.discharge(cuts(4180,terminal),m),"incomplete SD coverage")
+    rails.discharge(cuts(4180,returned=320042040),m)
+    fails(lambda:rails.discharge(cuts(4180,returned=320042039),m),"U1402 reset GPIO permission")
+    print("PASS SD coverage and RAW return at one tick or ns either side")
     fails(lambda:rails.discharge(cuts(4181),m),"late discharge")
     rails.enable(dict(en_lower_V="-.3",en_over_vin_upper_V=".3",vin_upper_V=2),True)
     for low,upper,why in (("-.300001","0","EN absolute minimum"),("-.01","0","powered EN outside recommendation"),

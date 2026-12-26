@@ -1,4 +1,4 @@
-"""Oil sensor and reference network alternatives against issue 254.
+"""Oil sensor and reference network alternatives against issue 256.
 
 A/B is the input divider. C/D sets the non-inverting feedback gain.
 Ohms, kelvin, volts and dimensionless ratios unless a field says otherwise.
@@ -18,7 +18,7 @@ with (E / 'checks/oil-span-HOLD.csv').open() as fin:
 assert int(S['cells']) == 8717
 loom = max(float(q['loom_only_ratio']) for q in o.records('oil-wiring.csv.gz')
            if int(q['delta_K']) == 60 and float(q['oil_A']) == .010 and float(q['area_mm2']) == .518)
-LOW = o.slopes(o.RANGES[0])[0]
+LOW = o.slopes(o.ACTIVE)[0]
 assert abs(LOW-float(S['minimum_gain'])) < 1e-9
 width = (float(S['spare_uV'])*1e-6+.000251+.100002)/LOW
 ratio_head = .00570 - loom - .000380*10/4.9
@@ -87,9 +87,9 @@ def swing(x,rel):
     return relative(1)/relative(-1)
 
 
-def result(x,g,k,aging=0.,fnoise=0.,extra=0.,quick=False):
+def result(x,g,k,aging=0.,fnoise=0.,extra=0.,quick=False,terms=(0.,0.,0.,0.)):
     """Additional per-channel AIN-domain error in V and age stress fraction."""
-    rel = [t*k*1e-6+aging*(.0005+.01/r)+extra for t,r in zip(g,x)]
+    rel = [t*k*1e-6+aging*(.0005+.01/r)+extra+e for t,r,e in zip(g,x,terms,strict=True)]
     ee = tuple((1.+.0001)*(1.+d)-1 for d in rel)
     L,N,Z = o.finite(x,ee,40.e6)
     factor = swing(x,rel)*L**2
@@ -187,7 +187,7 @@ def noise(x,g,band):
 
 
 def span(x):
-    # Recheck actual 253 contact extrema over the continuous branch partition,
+    # Recheck actual 256 contact extrema over the continuous branch partition,
     # then the separately retained nominal 170 level table.
     r=test(x)
     nom=[k for k in csv.DictReader((E/'checks/oil-shunt-signs-HOLD.csv').open()) if k['network']=='issued']

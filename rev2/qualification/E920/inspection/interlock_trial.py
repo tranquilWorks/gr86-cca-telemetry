@@ -173,6 +173,14 @@ def checks():
             clock_open_ns=edge['clock_vil_ns']-11),mode,'actual'))
         refuse('clock clamp timing',lambda:gate.trial(dict(edge,
             bus_open_ns=edge['clock_open_ns']-1,last_pass_ns=edge['clock_open_ns']-1),mode,'actual'))
+        # A low CLK can be coincident with final break. Do not let
+        # reporting an earlier low hide a break past the same deadline.
+        match=dict(edge,clock_open_ns=edge["clock_vil_ns"],clock_vil_ns=edge["clock_vil_ns"]-12)
+        gate.trial(match,mode,"actual")
+        refuse("clock clamp timing",lambda:gate.trial(
+            dict(match,clock_vil_ns=match["clock_vil_ns"]-1),mode,"actual"))
+        refuse("clock clamp timing",lambda:gate.trial(
+            dict(match,clock_sel_ns=match["clock_sel_ns"]-1),mode,"actual"))
         legacy=edge.copy()
         legacy['sel1_ns']=legacy.pop('clock_sel_ns')
         refuse('event fields',lambda:gate.trial(legacy,mode,'actual'))
@@ -188,6 +196,14 @@ def checks():
         for mode in ("held","release"):
             data=sample(mode,speed=rate)
             gate.active(data,rate,"sync","actual")
+            # A real transfer cannot occur under an idle ceiling that
+            # already held before arm. Preserve power loss on stored energy.
+            gate.active(dict(data,switch_idle_ns=data["arm_ns"]+19),rate,"sync","actual")
+            for mark in (data["arm_ns"]+18,-160000000):
+                refuse("switch idle before arm",lambda:gate.active(
+                    dict(data,switch_idle_ns=mark),rate,"sync","actual"))
+            refuse("SD link impossible transfer count",lambda:gate.active(
+                dict(data,clock_open_ns=data["link_first_ns"]+500),rate,"sync","actual"))
             blank=dict(data,link_first_ns=0,link_last_ns=0)
             blank.update(dict.fromkeys(gate.sd_link.FIELDS,0))
             gate.active(blank,rate,"mount","actual")
@@ -264,7 +280,7 @@ def retained(stim,rate):
         gate_d_setup_ps=700,gate_d_hold_ps=200,gate_edge_ps=2800,gate_skew_ps=100,
         gate_ack_ps=200,gate_clear_ps=39800,gate_set_ns=origin+28,gate_sink_ns=origin+108,
         gate_low_ns=499000,gate_stub_uv=290000,gate_park_ns=511000,gate_pg_return_ns=550000,
-        gate_enable_ns=182000000,gate_sync_ns=4999998960,gate_time_err_ns=1000,
+        gate_enable_ns=185000000,gate_sync_ns=4999998960,gate_time_err_ns=1000,
         gate_span_ns=5000000960,gate_early=0,gate_rebound=0,gate_mask_errors=0,
         gate_unresolved=0,gate_reset=0,gate_false_credit=0)
 
@@ -275,6 +291,53 @@ def card_controls():
             x=retained(stim,rate)
             valid=dict(stimulus=stim,mode='held',trigger_nv=CARD[stim],speed_khz=rate,events=[x])
             gate.measure(valid)
+            def changed(**changes):
+                gate.measure(dict(valid,events=[dict(x,**changes)]))
+            # Exercise coincidence and one ns of resolved separation on
+            # both rates and all three independent card-origin stimuli.
+            changed(gate_set_ns=x["arm_ns"]+13)
+            low=x["clock_open_ns"]-12
+            changed(gate_low_ns=low,host_rises=0)
+            refuse("clock rises while parked",lambda:changed(gate_low_ns=low,host_rises=1))
+            changed(gate_low_ns=low+1,host_rises=1)
+            changed(gate_low_ns=x["link_last_ns"]+13)
+            for field,value,why in (
+                    ("gate_set_ns",x["arm_ns"]+12,"veto latency"),
+                    ("gate_set_ns",-160000000,"veto latency"),
+                    ("gate_low_ns",x["link_last_ns"]+12,"veto MCU withdrawal"),
+                    ("gate_low_ns",-5000000,"veto MCU withdrawal")):
+                refuse(why,lambda:changed(**{field:value}))
+            # Opposite rail polarity matters for both same-clock extrema.
+            changed(logic_max_uv=3150000)
+            refuse("veto rail mismatch",lambda:changed(logic_max_uv=3149999))
+            reverse=dict(clock_supply_max_uv=3450000,clk_over_uv=150000)
+            changed(clock_supply_min_uv=x["logic_min_uv"]+300000,**reverse)
+            refuse("veto rail mismatch",lambda:changed(
+                clock_supply_min_uv=x["logic_min_uv"]+300001,**reverse))
+            # Independent lower limits at 250 ppm. Count one truncated
+            # microsecond per contact deadline and one ms for millis().
+            # The old 182 ms synthetic target met 180 ms but cannot fit
+            # both physical deadlines in the issued worker.
+            enable=x["q_ns"]+500000+(183952000500-6250)//1000-1000+1
+            changed(gate_enable_ns=enable)
+            for t in (182000000,enable-1):
+                refuse("veto worker rearm",lambda:changed(gate_enable_ns=t))
+            # Separate Fraction result including 1,353 wire periods.
+            from fractions import Fraction
+            wire=Fraction(1353*10**9,321600)
+            elapsed=Fraction(111072125025,100)+wire
+            assert int(elapsed)==1114928339
+            first=x["gate_enable_ns"]+int(elapsed)-2000+1
+            changed(gate_sync_ns=first)
+            for t in (x["gate_enable_ns"]+110002000,x["gate_enable_ns"]+1110721250-2000+1,first-1):
+                refuse("veto worker sync",lambda:changed(gate_sync_ns=t))
+            for field,error in (("off_until_ns",6),("switch_through_ns",12),("gate_park_ns",6)):
+                limit=x["gate_sync_ns"]-x["gate_time_err_ns"]-error
+                extra=dict(through_ns=x["gate_span_ns"]+1000000)
+                changed(**extra,**{field:limit-998750251})
+                refuse("veto header timer",lambda:changed(**extra,**{field:limit-998750250}))
+                for val in (limit,x["gate_sync_ns"]+500000):
+                    refuse("veto recovery overlap",lambda:changed(**extra,**{field:val}))
             floor=x["clock_open_ns"]+25000-18
             gate.measure(dict(valid,events=[dict(x,switch_idle_ns=floor)]))
             refuse("switch extinction",lambda:gate.measure(

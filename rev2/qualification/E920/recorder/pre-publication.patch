@@ -1,0 +1,36 @@
+--- cca_telemetry/src/recording/recorder.cpp
++++ cca_telemetry/src/recording/recorder.cpp
+@@ -161,17 +161,6 @@
+ Admission admission() {
+-  // The latch is permanent. Once set, an invalid or changing lease is
+-  // always accountable, including while a later mount is being published.
+-  if (admissionStarted.load()) return {activeSession(),true};
+-  // Take a coherent first publication snapshot. A producer preempted after
+-  // this snapshot cannot turn a pre-admission event into a warning, or lose
+-  // one on a PG/contact edge between generation and latch publication.
+-#ifdef GR86_E9
+-  portENTER_CRITICAL(&markLock);
+-#endif
+-  const auto observed=session.load();
++  // Snapshot eligibility at the producer, before the worker can admit the
++  // first session. A delayed pre-mount sample stays diagnostic-only.
+   const bool started=admissionStarted.load();
+-#ifdef GR86_E9
+-  portEXIT_CRITICAL(&markLock);
+-#endif
+-  return {observed && media::valid()?observed:0,started};
++  return {activeSession(),started};
+ }
+@@ -708,12 +697,4 @@
+         publishMark(generation,0);
+-        // Pair these stores with the slow path in admission(). Keep all
+-        // GPIO, driver and queue operations outside this short section.
+-#ifdef GR86_E9
+-        portENTER_CRITICAL(&markLock);
+-#endif
+         session.store(generation);
+         admissionStarted.store(true);
+-#ifdef GR86_E9
+-        portEXIT_CRITICAL(&markLock);
+-#endif
+         cardState.store(REV1_SD_READY);

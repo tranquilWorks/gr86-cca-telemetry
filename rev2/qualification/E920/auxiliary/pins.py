@@ -97,17 +97,17 @@ def check(emit):
     parts.update(C502="GCM188R71E474KA64D",C503="CS2012X7R475K250NRE",C504="CL32B106KBJNNNE",
          C532="GRM1885C1H103JA01D",C507="16SVT100M",R1218="CRCW0603100KFKEA",
          C511="GCM188R71C105KA64D",C521="GCM188R71C105KA64D",U502="OPA2333AIDR",
-         R511="RNCF0805TKY12K7",R512="RNCF0603TKW1K00",R521="RNCF0805TKY12K7",
-         R522="RNCF0603TKW1K00",R906="CRCW06031R00FKEA",
+         R511="RU73X2A20KLTDF",R512="RNCF0603TKW499R",R521="RU73X2A20KLTDF",
+         R522="RNCF0603TKW499R",R906="CRCW06031R00FKEA",
          R507="WSL2512R0200FEA",D501="ESD752DBZR",D502="SS16HE3_B/H",
          D1203="BAS116,215",R1217="PHPA1206E1002BST1")
-    parts.update(R513="RNCF0805TKW10K0",R523="RNCF0805TKW10K0",
-        R514="RNCF0603TKW1K00",R524="RNCF0603TKW1K00",
+    parts.update(R513="RNCF0805TKW16K0",R523="RNCF0805TKW16K0",
+        R514="RNCF0603TKW499R",R524="RNCF0603TKW499R",
         R515="CRCW0603100RFKEA",R525="CRCW0603100RFKEA",
         C513="GRM1885C1H472JA01D",C523="GRM1885C1H472JA01D",
         U905="ADS112C04IPWR")
     parts.update(R1401="RNCF0603TKW4K99",R1402="PTFR0603B360RN9",
-                 R1403="RNCF0603TKW1K00",R1404="RT0603BRD0714RL",
+                 R1403="RNCF0603TKW1K00",R1404="RT0603WRB0714R3L",
                  C1409="C1210C224J3GACAUTO")
     ports=("C534","C535","C536","C537")
     for ref in ports:
@@ -270,18 +270,28 @@ def check(emit):
         require(rt.findtext(f"./fields/field[@name='{key}']")==value,("RT identity",key))
     components={c.get("ref"):c for c in root.iter("comp")}
     for pair,maker,value in (("R1401","SEI(Stackpole Elec)","4.99k /0.01% 2ppm"),
-                              ("R1404","Yageo","14R /0.1% 25ppm")):
+                              ("R1404","Yageo","14.3R /0.05% 10ppm")):
         require(components[pair].findtext("value")==value,("Oil feedback trim",pair))
-        for key,want in (("ProcurementRoute","JLC_GLOBAL"),("LCSC",""),
+        route,code=("JLC_GLOBAL","") if pair=="R1401" else ("JLC_LIBRARY_RECHECK","C3946734")
+        for key,want in (("ProcurementRoute",route),("LCSC",code),
                         ("Assembly","FACTORY_SMT"),("SupplierMPN",parts[pair]),
                         ("Manufacturer",maker)):
             require(components[pair].findtext(f"./fields/field[@name='{key}']")==want,
                     ("Oil trim assembly",pair,key))
+    for side in ("R51","R52"):
+        for j,(label,footprint) in enumerate((
+             ("20k /0.01% 2ppm","E920_RU73X_2A"),("499R /0.01% 2ppm","R_0603_1608Metric"),
+             ("16k /0.01% 2ppm","R_0805_2012Metric"),("499R /0.01% 2ppm","R_0603_1608Metric")),1):
+            p=side+str(j)
+            c=components[p]
+            require(c.findtext("value")==label and c.findtext("footprint")=="RevB:"+footprint and
+                    c.findtext("./fields/field[@name='SupplierMPN']")==parts[p],
+                    ("fitted oil divider",p))
     for p,stock in (("R1402","C2692831"),("R1403","C2601959"),("C1409",""),
-                    ("R511","C4231814"),("R521","C4231814"),
-                    ("R513","C4161841"),("R523","C4161841"),
-                    ("R512","C2601959"),("R522","C2601959"),
-                    ("R514","C2601959"),("R524","C2601959"),
+                    ("R511","C4047073"),("R521","C4047073"),
+                    ("R513","C7293491"),("R523","C7293491"),
+                    ("R512","C2601957"),("R522","C2601957"),
+                    ("R514","C2601957"),("R524","C2601957"),
                     ("R515","C844917"),("R525","C844917"),
                     ("C513","C85980"),("C523","C85980"),("U905","C701615"),
                     ("C534","C161212"),("C535","C161212"),("C536","C161212"),("C537","C161212"),
@@ -368,6 +378,11 @@ def check(emit):
                        ({},{"3V3_FB_ADJ":current["3V3_FB_ADJ"]-{"R174.2"}})]
     # Check every inventoried part, including a missing second top
     # resistor, and a fault on each individual TPS57112C-Q1 pin.
+    controls.append(({"R1404":"RT0603BRD0714RL"},{}))
+    for side in ("R51","R52"):
+        for j,old in enumerate(("RNCF0805TKY12K7","RNCF0603TKW1K00",
+                                "RNCF0805TKW10K0","RNCF0603TKW1K00"),1):
+            controls.append(({side+str(j):old},{}))
     controls.extend((({"R1401":"RNCF0603TKY4K99"},{}),({"R1404":"RT0603BRD0713R3L"},{}),
                      ({"C502":"GCM188R71H104KA57D"},{}),
                      ({"C505":parts["C504"]},{}),({"C506":parts["C504"]},{}),

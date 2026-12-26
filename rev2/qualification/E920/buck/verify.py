@@ -371,6 +371,10 @@ def system(folder):
             exact[3]['T-X_mOhm']=='22' and exact[3]['X_uF']=='16.44' and exact[3]['P_uF']=='28'
             and all(float(q['core_incl'])>930>float(q['write_incl']) for q in exact[2:5]),
             'exact baseline failure')
+    # Include the clock and preamble source contract in a quick replay.
+    with tempfile.TemporaryDirectory() as scratch:
+        sd_ramp.run(Path(scratch))
+        compare_file(Path(scratch),'sd-ramp')
     ramp=table('sd-ramp',folder)
     require(len(ramp)==60 and sum(q['within']=='True' for q in ramp)==54,'ramp inventory')
     for q in ramp:

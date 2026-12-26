@@ -95,7 +95,7 @@ def fixture(path,shift):
 
 
 def shot(shift=0):
-    return dict(bottom_leg_uohm=1014000000,catch_ns=4000+shift,settled_ns=399000+shift,cycle_count=30009,
+    return dict(bottom_leg_uohm=1014300000,catch_ns=4000+shift,settled_ns=399000+shift,cycle_count=30009,
                 error=dict(edge_ns=2,alignment_ns=20,uv=200,feed_ua=50,c1402_ua=25,
                            c1408_ua=25,r128_ua=100,load_ua=70,return_uv=50,bottom_leg_uohm=100000),
                 checks=dict.fromkeys(g.FLAGS,True))
@@ -115,10 +115,20 @@ def columns():
         d=shot()
         d["error"][k]=0
         reject("budget",lambda:g.limits(d["error"]))
-    g.lower_leg(1012852250,100000)
-    g.lower_leg(1015147750,100000)
-    reject("lower leg",lambda:g.lower_leg(1012852249,100000))
-    reject("lower leg",lambda:g.lower_leg(1015147751,100000))
+    g.lower_leg(1013231975,100000)
+    g.lower_leg(1015418025,100000)
+    reject("lower leg",lambda:g.lower_leg(1013231974,100000))
+    reject("lower leg",lambda:g.lower_leg(1015418026,100000))
+    # Recompute the fitted bounds with integer micro-ohms. Include both
+    # history terms, a 50 mΩ contact and a 0…50 mΩ copper path.
+    drift=14300000*(500+125*10+2*5000)//1000000+2*50000+50000
+    assert drift==318025 and 1014300000-850000-drift==1013131975
+    assert 1014300000+850000+drift+50000==1015518025
+    # Preserve the old 14 Ω lower edge and the wider adverse paths.
+    for measured in (1012752250,1013081975,1011810000,1011602000):
+        reject("lower leg",lambda:g.lower_leg(measured,1))
+    expected=(800000+shot()["error"]["uv"]+shot()["error"]["return_uv"])*10**6
+    assert g.feedback(800000,shot()["error"])==150+(expected+1011809)//1011810
     assert g.feedback(-1000,shot()["error"])==150
     assert 790000<g.feedback(800000,shot()["error"])<792000
     # External demand alone clears 85 mA. Add the separately

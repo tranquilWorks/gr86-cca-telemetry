@@ -24,8 +24,8 @@ TREE=ROOT/"firmware-source"
 MANIFEST=TREE/"firmware/rev1/SOURCE_MANIFEST.json"
 LEGACY_SOURCE="62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86"
 LEGACY_APP="ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255"
-CANDIDATE_SOURCE="562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85"
-CANDIDATE_APP="4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21"
+CANDIDATE_SOURCE="34592db3afd2cf8666f4152cbb3f642486622b04a82ad3713360b154c5036865"
+CANDIDATE_APP="dafb113e592f2639318a9ba575fb998f512e3ea7ca47c59fd3ade5e8970b703a"
 FACTORY=ROOT/"factory"
 MODELS=ROOT/"cad/models"
 COUNTS={"FACTORY_SMT":440,"FACTORY_THT":10,"OWNER":1,"DNP":5,"BARE_PCB":42}
@@ -122,7 +122,7 @@ def design():
         ('D802', 'BAV170,215'), ('U802', 'TMUX1511PWR'), ('U803', '74LVC1G175GV,125'),
         ('U804', 'TLV9022QDRQ1'), ('R185', 'RNCF0603TKW10K0'), ('R819', 'RNCF0603TKW10K0'),
         ('R820', 'RNCF0603TKW10K0'), ('C811', 'GCM1885C2A160FA16D'), ('R821', 'CPF0603B14R3E1'),
-        ('R1401', 'RNCF0603TKW4K99'), ('R162', 'RNCF0603TKY4K99'), ('R1404', 'RT0603BRD0714RL'), ('R809', 'TNPW06031K05BEEA'), ('U806', 'TS3USB221AQRSERQ1'),
+        ('R1401', 'RNCF0603TKW4K99'), ('R162', 'RNCF0603TKY4K99'), ('R1404', 'RT0603WRB0714R3L'), ('R809', 'TNPW06031K05BEEA'), ('U806', 'TS3USB221AQRSERQ1'),
         ('R807', 'CRCW060347R0FKEA'), ('R822', 'CRCW0603150RFKEAHP'), ('C812', 'GCM188R71H104KA57D'),
         ('C501','C0805C106J8RACAUTO'),('C533','CS2012X7R475K250NRE'),
         ('C502','GCM188R71E474KA64D'),('R531','RT0603BRD0727K4L'),('R532','TNPW060322K6BEEA'),
@@ -153,6 +153,10 @@ def design():
         ('R203', 'RNCF0603TKW1K00'), ('R204', 'TNPW060312K0BEEA'), ('R808', 'TNPW060353K6BEEA'),
         ('R826', 'TNPW060333K2BEEA'), ('R827', 'TNPW06031K00BEEA'), ('R828', 'CRCW0603220RFKEAHP'),
         ('U1403', '74AUP1G17GW,125'), ('U202', 'TPS389025QDSERQ1'), ('U805', '74AUP2G17GW,125'),
+        ('R511', 'RU73X2A20KLTDF'), ('R521', 'RU73X2A20KLTDF'),
+        ('R512', 'RNCF0603TKW499R'), ('R514', 'RNCF0603TKW499R'),
+        ('R522', 'RNCF0603TKW499R'), ('R524', 'RNCF0603TKW499R'),
+        ('R513', 'RNCF0805TKW16K0'), ('R523', 'RNCF0805TKW16K0'),
         ('U809', '74AUP1G06GW,125'))),
         "wrong power or GNSS design")
     require(all(parts[r]["MPN"]==m for r,m in (
@@ -166,8 +170,10 @@ def design():
             all(parts[r]["LCSC"]=="C482209" and parts[r]["Footprint"]=="RevB:E920_CRCW0402"
                 for r in ("R1007","R1008","R1009","R1010")) and
             all(parts[r]["LCSC"]==code for r,code in (
+                ("R511","C4047073"),("R521","C4047073"),("R513","C7293491"),("R523","C7293491"),
+                ("R512","C2601957"),("R514","C2601957"),("R522","C2601957"),("R524","C2601957"),
                 ("C811","C17345794"),("C802","C2404500"),("C805","C2404500"),
-                ("R811","C2075111"),("R816","C4088877"),("R821","C1696796"),("R1401",""),("R162","C3942722"),("R1404",""),("C135","C2176758"),("R812",""),
+                ("R811","C2075111"),("R816","C4088877"),("R821","C1696796"),("R1401",""),("R162","C3942722"),("R1404","C3946734"),("C135","C2176758"),("R812",""),
                 ("R133","C4071841"),("R814","C4071841"),("R810","C2075625"),
                 ("L121","C1331247"),("D122","C7507867"),("C134","C17345338"),("C810","C882573"))),
             "wrong E920 part code or 0805 pattern")
@@ -206,12 +212,23 @@ def design():
             all(parts[k]["Footprint"]=="RevB:E920_GCM18_C0G" for k in ("C810","C811")) and
             parts["R821"]["Footprint"]=="RevB:E912_CPF_0603" and
             parts["R1401"]["Footprint"]=="RevB:E95_R1401" and
-            all(parts[k]["ProcurementRoute"]=="JLC_GLOBAL" and parts[k]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1" for k in ("R1401","R1404")) and
+            all(parts[k]["ProcurementRoute"]=="JLC_GLOBAL" and parts[k]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1" for k in ("R1401",)) and
             parts["R1404"]["Footprint"]=="RevB:R_0603_1608Metric" and
             all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R809","R811")) and
             all(parts[k]["Footprint"]=="RevB:R_0603_1608Metric" and parts[k]["LCSC"]=="C2482678" and
                 parts[k]["MPN"]=="RNCF0603TKW10K0" for k in ("R123","R132","R185","R813","R815","R817","R819","R820")),
             "wrong warning footprint or identity")
+    for group,foot,grade in (
+            (("R511","R521"),"E920_RU73X_2A","20k /0.01% 2ppm"),
+            (("R512","R514","R522","R524"),"R_0603_1608Metric","499R /0.01% 2ppm"),
+            (("R513","R523"),"R_0805_2012Metric","16k /0.01% 2ppm"),
+            (("R1404",),"R_0603_1608Metric","14.3R /0.05% 10ppm")):
+        for site in group:
+            row=parts[site]
+            require(row["Footprint"]=="RevB:"+foot and row["Value"]==grade and
+                    row["ProcurementRoute"]=="JLC_LIBRARY_RECHECK" and
+                    row["ProcurementURL"]=="https://jlcpcb.com/partdetail/"+row["LCSC"],
+                    "wrong analog grade or catalog route "+site)
     # Keep the entire revised land population pinned, including three single-use
     # 1608 variants retired by this ECO. Matching erroneous CAD and inventory
     # would otherwise evade a parity-only screen.
@@ -239,13 +256,14 @@ def design():
         "PLTU0805":"R812",
         "PW0014A":"U802",
         "RN73H_1J":"R133 R814 R816",
+        "RU73X_2A":"R511 R521",
         "RSE0010A":"U806",
         "RTE0016F":"U151",
         "SOT353_1":"U1403 U808 U809",
         "SOT363_2":"U406 U805 U807",
         "TNPW_0603":"R1104 R1405 R1406 R159 R164 R166 R167 R201 R204 R416 R509 R532 R808 R809 R810 R811 R818 R826 R827 R829 R830",
     }
-    require(sum(len(group.split()) for group in land_groups.values())==131,"revised land count")
+    require(sum(len(group.split()) for group in land_groups.values())==133,"revised land count")
     for suffix,group in land_groups.items():
         name="RevB:E920_"+suffix
         expected=set(group.split())
@@ -363,6 +381,11 @@ def design():
         "C407":"/GPS/GPS_STORE GND", "R412":"/GPS/GPS_STORE /GPS/VBACKUP", "C406":"/GPS/VBACKUP GND",
         "U202":"+3V3 GND SENSOR_GOOD +3V3 SUP_RESET_DELAY SUP_RESET_RAW",
         "C501":"OIL_DVDT OIL_EFUSE_RTN","C533":"OIL_DVDT OIL_EFUSE_RTN",
+        "R511":"OIL_SIG OIL_FILTERED","R512":"OIL_FILTERED GND","R513":"OIL_AMP_OUT OIL_FB","R514":"OIL_FB GND",
+        "R521":"OIL_5V OIL_EXC_FILTERED","R522":"OIL_EXC_FILTERED GND","R523":"OIL_EXC_AMP_OUT OIL_EXC_FB","R524":"OIL_EXC_FB GND",
+        "U502":"OIL_AMP_OUT OIL_FB OIL_FILTERED GND OIL_EXC_FILTERED OIL_EXC_FB OIL_EXC_AMP_OUT 5V_ANALOG",
+        "C511":"OIL_FILTERED GND","C521":"OIL_EXC_FILTERED GND",
+        "R1403":"EXC_FB EXC_DIV_BOT","R1404":"EXC_DIV_BOT GND",
         "C502":"SENSOR_REG GND","R531":"SENSOR_REG OIL_ON","R532":"OIL_ON OIL_EFUSE_RTN",
         "C534":"OIL_5V GND","C535":"OIL_5V GND","C536":"OIL_5V GND","C537":"OIL_5V GND",
         "R201":"+3V3 ESP_EN","R203":"SUP_RESET_RAW ESP_EN","R204":"+3V3 SENSOR_GOOD",
@@ -634,7 +657,7 @@ def audit_factory(rows,footprints,parts):
     require(marks.keys()==fit|{"U401"},"wrong placement witnesses")
     require(pos.keys()==fit and proc.keys()==fit|dry and films.keys()==dry|{r["Reference"]for r in rows
             if r["Assembly"]=="FACTORY_SMT"},"wrong factory population")
-    require(lots.keys()==leads.keys()=={parts[r]["MPN"] for r in fit} and len(lots)==215,"wrong factory parts")
+    require(lots.keys()==leads.keys()=={parts[r]["MPN"] for r in fit} and len(lots)==217,"wrong factory parts")
     for r in rows:
         ref,role=r["Reference"],r["Assembly"]
         if ref in marks:

@@ -113,6 +113,18 @@ def challenge(folder,run,cli):
             ("warm prebias",lambda d:d["profiles"][2]["values"].update(cold_uv=-3751)),
             ("dVdT discharge",lambda d:d["profiles"][3]["protection"].update(dvdt_peak_ua=9901)),
             ("U502 input current",lambda d:d["profiles"][0]["protection"].update(peak5_ua=981)),
+            ("stimulus dwell",lambda d:d["profiles"][2]["protection"].update(minus_dwell_ns=10000399)),
+            ("excitation skew",lambda d:d["profiles"][3]["protection"].update(plus_span_uv=761)),
+            ("stimulus dwell",lambda d:d["profiles"][0]["protection"].update(plus_dwell_ns=99999999999)),
+            ("U502 extrema",lambda d:d["profiles"][1]["protection"].update(low3_uv=810000)),
+            ("U502 supply tail",lambda d:d["profiles"][4]["protection"].update(supply_min_uv=395001)),
+            ("U502 forced input",lambda d:d["profiles"][2]["protection"].update(bias3_pos_na=1,bias_err_na=999)),
+            ("U502 voltage",lambda d:d["profiles"][1]["protection"].update(over6_uv=295001)),
+            ("U502 input current",lambda d:d["profiles"][2]["protection"].update(peak2_ua=981)),
+            ("U502 test settings",lambda d:d["profiles"][3]["protection"].update(sender_set_uv=5250000)),
+            ("U502 return reversal",lambda d:d["profiles"][0]["protection"].update(before_uv=-44999)),
+            ("U502 forced input",lambda d:d["profiles"][4]["protection"].update(bias5_neg_na=-979)),
+            ("coverage",lambda d:d["profiles"][4]["checks"].update(common_return_reversal=False)),
             ("socket excitation",lambda d:d["profiles"][4]["steps"]["J704"]["down_1us"].update(low_uv=4904999)),
             ("duplicate or missing waveform",lambda d:d["profiles"][1].update(scope=d["profiles"][0]["scope"])),
             ("waveform ownership",lambda d:d["profiles"][0]["values"].update(first_ns=-9999999))]:
@@ -174,6 +186,9 @@ def challenge(folder,run,cli):
         trial("postflash",json.dumps(dict(a,load_index=sha)).encode(),
               label if label.startswith("interlock")else "A01 load "+label)
     a=doc("startup_uart")
+    b=copy.deepcopy(a)
+    b["B"]["opening_end_us"]=b["B"]["mapping"]["epoch_us"]
+    trial("startup_uart",json.dumps(b).encode(),"SD opening before recovery")
     for token in [doc("station")["before_boot"],doc("station")["after_boot"],
                   run["installed_boot"],a["A"]["boot_reply"].split()[-1]]:
         b=copy.deepcopy(a)
@@ -323,7 +338,7 @@ def challenge(folder,run,cli):
     bounded(reset,with_records((0,3155000)))
     bounded(exceeded,with_records((1,60000000)))
     bounded(reset,with_records((0,3155000),(1,60000000)))
-    # The historical acquisitions are 40 s and epoch B is 4.096 s in that
+    # The simulated acquisitions are 40 s and epoch B is 4.056 s in that
     # interval. Tick, alignment and accumulated drift must all be included.
     wb=w["windows"]["B"]
     assert wb["mapping"]["epoch_us"]==3396000
@@ -365,6 +380,46 @@ def challenge(folder,run,cli):
 def routine_cases(unit, changed):
     prewrite_cases(unit,changed)
     start=json.loads((unit/"startup").read_bytes())
+    from sd_start import functional
+    from sd_test import close
+    record=json.loads((unit/"unit.json").read_bytes())
+    packet=start["uart"]
+    # Run the same socket checks on a later routine unit and require
+    # rejection by the actual archive reader, not just the helper.
+    row=packet["bus"]["socket"][0]
+    for key,value,why in [
+            ("link_tx_edges",624,"identification frames"),
+            ("link_rx_edges",689,"identification frames"),
+            ("link_tx_edges",10**12,"identification capacity"),
+            ("link_rx_edges",10**12,"identification capacity"),
+            ("cmd_us",start["attempt"]["mount"]-20,"identification order"),
+            ("id_last_us",start["attempt"]["mount"]-19,"identification order"),
+            ("if_cond_us",row["idle_end_us"]+19015,"idle interval")]:
+        candidate=copy.deepcopy(start)
+        socket=candidate["uart"]["bus"]["socket"][0]
+        (socket["link"] if key.startswith("link_") else socket)[key]=value
+        changed("startup",json.dumps(candidate).encode(),"SD J801 "+why)
+    candidate=copy.deepcopy(start)
+    candidate["uart"]["bus"]["socket"][0]["if_cond_us"]=row["idle_end_us"]+19016
+    functional(record,candidate)
+    print("PASS 7 routine identification refusals and tick neighbor")
+    wire=(len(packet["commands"][0])+len(packet["boot_reply"]))*10000000
+    first=start["sync_us"]+(wire+115229)//115230-2*start["edge_error_us"]
+    functional(record,dict(start,uart=dict(packet,opening_end_us=first)))
+    for t in (packet["mapping"]["epoch_us"],start["sync_us"]+2*start["edge_error_us"],first-1):
+        changed("startup",json.dumps(dict(start,uart=dict(packet,opening_end_us=t))).encode(),
+                "SD opening before recovery")
+    # A queue can drain between its sample and the later written
+    # count. But 499 generated, three offline and one already synced
+    # cannot leave 496 queued in this acquisition.
+    for pending in (495,496):
+        b=dict(packet,stats_reply=packet["stats_reply"].replace("pending=0","pending="+str(pending)))
+        close(b)
+        if pending==495:
+            functional(record,dict(start,uart=b))
+        else:
+            changed("startup",json.dumps(dict(start,uart=b)).encode(),"SD pending above admitted")
+    print("PASS 4 routine recovery and pending count refusals with limiting neighbors")
     for patch,why in [
         (dict(synced=False),"routine BLE or sync deadline"),
         (dict(ble_automatic=False),"routine BLE or sync deadline"),
@@ -529,6 +584,27 @@ def native_faults(folder,run,trial,cli):
         table("power_cuts",why,lambda r:r["phase"]=="write" and r["restore_next"]=="1",**change)
     table("power_cuts","premature restart prebias",
           lambda r:r["phase"]=="ble" and r["t_us"]=="4400",en_prebias_max_V=".070")
+    # Preserve the measured early low sample, but omit the remainder
+    # of the 140 ms observation. All six traces must still be complete.
+    rows=list(csv.DictReader((folder/"power_cuts").read_text().splitlines()))
+    short=io.StringIO()
+    w=csv.DictWriter(short,list(rows[0]),lineterminator="\n")
+    w.writeheader()
+    for r in rows:
+        if r["phase"]=="sync":
+            if r["restore_next"]=="1":
+                r["t_us"]="85500"
+            elif int(r["t_us"])>=85500:
+                continue
+        w.writerow(r)
+    trial("power_cuts",short.getvalue().encode(),"incomplete SD coverage")
+    count+=1
+    cut=lambda r:r["phase"]=="write" and r["t_us"]=="0"
+    table("power_cuts","U1402 reset GPIO permission",cut,raw_return_ns="200000000",
+          charger_live_ns="200000250",charger_steady_ns="201450250")
+    table("power_cuts","U1402 enable before withdrawal",cut,
+          en_hi_ns="100",en_lo_ns="100",legacy_core_to_en_ns="45")
+    table("power_cuts","U1402 RUN orphan sensor",cut,orphan_en_ns="100")
     # Exercise the actual artifact reader. The raw bytes below belong
     # exclusively to the synthetic station created for this process.
     import os
@@ -559,6 +635,7 @@ def native_faults(folder,run,trial,cli):
                        ("clock terminal levels",dict(clk_over_uv=280001)),
                        ("clock drive",dict(slew_mv_ns=2991)),
                        ("clock drive",dict(clk_peak_ua=39501)),
+                       ("switch idle before arm",dict(switch_idle_ns=-160000000)),
                        ("switch extinction",dict(core75_ns=288)),
                        ("switch extinction",dict(switch_idle_ns=25098)),
                        ("switch extinction",dict(switch_err_ns=0)),
@@ -611,6 +688,16 @@ def native_faults(folder,run,trial,cli):
             (26, 'veto logic levels', {'gate_active_uv': 17999}),
             (27, 'veto PG and shunt', {'gate_pg_uv': 791000}),
             (28, 'forced gate origin', {'gate_slew_uv_us': 10000}),
+            (28, 'veto MCU withdrawal', {'gate_low_ns': -5000000}),
+            (28, 'veto latency', {'gate_set_ns': -160000000}),
+            (28, 'clock rises while parked', {'gate_low_ns': 0,'host_rises': 1}),
+            (26, 'veto worker rearm', {'gate_enable_ns': 182000000}),
+            (27, 'veto worker sync', {'gate_sync_ns': 305020000}),
+            (28, 'veto header timer', {'off_until_ns': 2100000000}),
+            (28, 'veto recovery overlap', {'switch_through_ns': 2200000000}),
+            (28, 'veto recovery overlap', {'off_until_ns': 2200000000}),
+            (28, 'veto rail mismatch', {'logic_max_uv': 3140000}),
+            (28, 'clock clamp timing', {'clock_open_ns': 125,'bus_open_ns': 125,'clock_vil_ns': 61}),
             (29, 'veto rail mismatch', {'gate_rail_delta_uv': 280001}),
             (30, 'veto capture aperture', {'gate_edge_ps': 2801}),
             (31, 'veto clear timing', {'gate_clear_ps': 39801}),

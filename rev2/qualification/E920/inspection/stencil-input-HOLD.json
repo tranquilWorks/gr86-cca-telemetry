@@ -1,22 +1,22 @@
 {
-  "board_sha": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
+  "board_sha": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
   "inputs": {
     "bores": "0a0b162e5d2ac1acc195b27effbb2377da2dd4082a875d40d7d8af1f975c1757",
     "contact-gauges": "c666195df8e81e0f05b23a454a223f9322838e28ad7954b78315a16dbc5bb811",
     "contact-pattern": "f191c7a1d7a4e575eb16c3d9060e6e3799a900f08f2981a88f84bae891ac4c8a",
     "header-setback": "2aa6dfe0d144b40037a8f677429c35a099f2b5eed26c286f2f41f5287b1c79ec",
-    "landmarks": "e1173a1425af342ddfd74cbd7ef79360f403da9b8074ee91915f163da4fdf0c2",
-    "lots": "255903c4be1d1d470088b63d27ae9a91a5fadd330a6d343e7404888b7d98f113",
+    "landmarks": "5fd62ca4af99a6b98546c37c9bc4bdc3ee7871bb4c80df0d39a126c709238d83",
+    "lots": "9518f1ba602247164077827547cc4d867210f5b0ef70714af4ce31aa73b87010",
     "pad-process": "934b78363a845ae5338e1f5a1f52f17778cfa24a014206c6e54e722bc6554096",
-    "positions": "cbebcb30164fae93e206dfcd2c9cf924df60c5bd8af46308b44830c3b0ce6a08",
-    "precision": "9ace0566323b0d73dce85dfc480ea96b3398a2c24f5d599a392ca8b4cd49e924",
-    "priority": "e504daaa94eb1396fb5769bfcb964f9068d689361854d08ed2ad2680b08f13f2",
-    "process": "114dbb938938a227b219a5b37d3473fce63478c51972d302dc5f19d2af78a925",
-    "requests": "19e139e55036e71cc98885651f1752af578f2a63bbec1b984ae8f3a330757311",
-    "routes": "208458345689d85d6f3acf19485437230c527f1f469143fc4481036c7c2c9600",
+    "positions": "49f16bf3d7aeabd113e43c7bfe372828830e56aa6b5c5f4519bf119aae0c66f5",
+    "precision": "699fa6187d0b532f6bf09c695d23893247ab2f227b0365d18b342f57c7e5503d",
+    "priority": "fdb2a9ba1a4b85e79b18d5574db5a8515b30e2406562ece30c33ce48cf9292c0",
+    "process": "2a9005823cb7e4ed70e0859ecd0bfeb7e21f46e875523b8a0f54a11fc386b151",
+    "requests": "ada1d015beb9779b1755b1c38bca31ae7377c1645f4b95f643ee6c83af84b987",
+    "routes": "38a65cae103d43fe3f560efcc164ad5eea849b9bff8e92ead7ef095f297ed901",
     "spi": "f61f7547898cce9922814b17396594519cfe1b862e02dcca9f44fab15e851272",
-    "stencil": "452cd52b7f26623dba70cfbd598f76c483b32d3179f714c40067c89f7e0595dd",
-    "step_sources": "d7a52f67b6fc98cd512009a7354d00f1173a87a9a9d2d8661fa560dfa71ab0e2",
+    "stencil": "b3b9493061c3d8fa8096c246160153f7d27aa6fb932054f6fb66c6975bd2c9e0",
+    "step_sources": "8ef8c2e7cec074aea3f14722ab2fe47942fc48c81dc8a33e8b0fb7bad6abc91e",
     "via-delta": "4938c3cdb02af6628acac89f93993c95b6c392f66dbceef5daee10b5ac5e3741",
     "via-drills": "bf62513fcf9f32d471587ad12a6e78f42cf8b1f0915712714a1004a93323a674"
   },
@@ -1674,7 +1674,7 @@
     [
       "R511",
       "B",
-      "RevB:R_0805_2012Metric"
+      "RevB:E920_RU73X_2A"
     ],
     [
       "R512",
@@ -1699,7 +1699,7 @@
     [
       "R521",
       "B",
-      "RevB:R_0805_2012Metric"
+      "RevB:E920_RU73X_2A"
     ],
     [
       "R522",

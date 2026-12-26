@@ -17,7 +17,9 @@ FLAGS=("pressure_before_f1 f1_origin physical_shutdown unbroken_boot true_cold_o
        "calibrated load_and_harness station_restored no_sampling_faults "
        "trip_visibility no_clip no_missing_samples dispatch_independent "
        "no_sd_restart_on_port no_oil_restart_on_sd no_phantom_with_flt_high "
-       "rate_readback all_pins_signed all_pulses_signed").split()
+       "rate_readback all_pins_signed all_pulses_signed "
+       "common_return_reversal separated_return_pressure precharged_and_remote "
+       "full_shutdown_trace restart_trace actual_oil_returns supply_and_clamps full_cadence paired_adc_loads").split()
 FIELDS=("first_ns last_ns edge_ns skew_ns drift_ppm high_ns ramp_start_ns ramp_end_ns "
         "flt_ns ask_ns answer_ns recovered_ns fault_ns fault_seen_ns sd_disabled_ns restored_ns "
         "gate_off_ns gate_high_uv gate_low_uv gate_rise_margin_ns gate_pf gate_err_pf "
@@ -162,16 +164,47 @@ def startup(d):
           "stimulus sequence")
 
 
-def protection(d):
+def protection(d,span_ns):
     numerics(d,LIMITS)
     e=d["voltage_err_uv"]
     check(e>0 and d["uvlo_uv"]+150000+2*e<=d["valid_low_uv"]<=d["valid_high_uv"]
           <=d["ovp_uv"]-150000-2*e and 0<d["uvlo_uv"]<d["ovp_uv"],"UVLO OVP")
     check(d["rtn_uv"]>=0 and d["rtn_uv"]+e<=50000,"private RTN")
     check(0<d["sink_err_ua"]<d["dvdt_peak_ua"]<=10000-d["sink_err_ua"],"dVdT discharge")
-    for pin in ("3","5"):
+    # Programmed stresses are nominal stimuli. Check that the measured
+    # stimulus agrees within its own uncertainty. Apply the rail and current
+    # limits to the complete traces, with independent signs for each pin.
+    check(d["sender_set_uv"]==5300000 and d["reversal_set_uv"]==100000
+          and d["bias_set_na"]==1000,"U502 test settings")
+    # The nominal disturbance must remain distinguishable from both
+    # a service stimulus and a stationary return at zero.
+    check(0<e<50000 and d["sender_uv"]-e>5250000 and abs(d["sender_uv"]-5300000)<=e
+          and d["before_uv"]+e<0<d["after_uv"]-e
+          and abs(d["before_uv"]+50000)<=e and abs(d["after_uv"]-50000)<=e,
+          "U502 return reversal")
+    b=d["bias_err_na"]
+    check(0<b<1000 and all(abs(d["bias"+pin+"_"+sign+"_na"])>b
+          and abs(d["bias"+pin+"_"+sign+"_na"]-target)<=b
+          for pin in ("3","5") for sign,target in (("pos",1000),("neg",-1000))),
+          "U502 forced input")
+    # All three runs include the complete sensor conversion cadence. Track
+    # the smallest deliberate pre-acquisition dwell and largest absolute
+    # rail change between paired apertures, independently per ADC load.
+    u,t=d["sample_err_uv"],d["settle_err_ns"]
+    for case in ("nominal","plus","minus"):
+        check(t>0 and 10000000+2*t<=d[case+"_dwell_ns"]<=span_ns-2*t,"stimulus dwell")
+        check(u>0 and 0<=d[case+"_span_uv"]<=1000-2*u,"excitation skew")
+    # At the simultaneous lowest VDD sample the pin voltage is at
+    # least the pin minimum and at most VDD + max(pin - VDD). Reject
+    # extrema that cannot coexist even with the most favorable signs
+    # of the three independent measurement errors.
+    tail=d["supply_min_uv"]
+    check(tail+e<=400000,"U502 supply tail")
+    for pin in ("2","3","5","6"):
         check(d["low"+pin+"_uv"]-e>=-300000 and d["over"+pin+"_uv"]+e<=300000,
               "U502 voltage")
+        check(d["low"+pin+"_uv"]-e<=tail+2*e+d["over"+pin+"_uv"],
+              "U502 extrema")
         # A measured signed peak at the actual pin remains the acceptance
         # witness. A calculated slew-only screen does not qualify a hard short.
         check(0<d["clamp_err_ua"]<d["peak"+pin+"_ua"]<=1000-d["clamp_err_ua"],
@@ -180,7 +213,11 @@ def protection(d):
 
 
 LIMITS=("uvlo_uv ovp_uv valid_low_uv valid_high_uv voltage_err_uv rtn_uv sink_err_ua "
-        "dvdt_peak_ua low3_uv low5_uv over3_uv over5_uv peak3_ua peak5_ua "
+        "dvdt_peak_ua low2_uv low3_uv low5_uv low6_uv over2_uv over3_uv over5_uv over6_uv "
+        "supply_min_uv sample_err_uv settle_err_ns nominal_dwell_ns plus_dwell_ns minus_dwell_ns "
+        "nominal_span_uv plus_span_uv minus_span_uv "
+        "peak2_ua peak3_ua peak5_ua peak6_ua sender_set_uv reversal_set_uv bias_set_na "
+        "sender_uv before_uv after_uv bias_err_na bias3_pos_na bias3_neg_na bias5_pos_na bias5_neg_na "
         "clamp_err_ua shutdown_uv_ms shutdown_err_uv_ms").split()
 
 
@@ -224,7 +261,8 @@ def verify_index(root,meta,token,proof,station,foreign=(),deployment=None):
             check(row["boot"]==proof["begin"]["reply"].strip(),"phase mismatch")
         d=row["values"]
         startup(d)
-        protection(row["protection"])
+        span=d["last_ns"]-d["first_ns"]-2*(d["edge_ns"]+d["skew_ns"])
+        protection(row["protection"],span)
         v=row["protection"]
         check(abs(d["sensor_low_uv"]-v["valid_low_uv"])<=
               d["excitation_err_uv"]+v["voltage_err_uv"] and

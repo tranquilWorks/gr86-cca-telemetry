@@ -19,7 +19,7 @@ def trials():
         yield ("forced-X-short",fall,.60,clamp,gamma,res)
 
 
-def net(item):
+def net(item,active=False):
     label,amt,start,knee,cf,series=item
     dt=.02 if label=="forced-X-short" else .05
     text=["U502 terminal ride-down sensitivity, local precharge from active OIL bank",
@@ -42,8 +42,9 @@ def net(item):
     # The direct 1 ohm resistance in the diode branch is a pressure
     # hypothesis. No clamp knee or pulse rating is guaranteed here.
     text+=["R906 x a .95","Ca a 0 2.135u",f".ic v(a)={start}","Vs sig 0 5.30"]
+    top,low=("19800","503.99") if active else ("12573","1010")
     for n in (1,2):
-        text+=[f"Rt{n} sig ref{n} 12573",f"Rb{n} ref{n} 0 1010",f"Cf{n} ref{n} 0 {cf}u",
+        text+=[f"Rt{n} sig ref{n} {top}",f"Rb{n} ref{n} 0 {low}",f"Cf{n} ref{n} 0 {cf}u",
                f"Rleg{n} ref{n} pin{n} {max(.001,series)}",
                f"Bdiode{n} pin{n} sense{n} I=max(0,v(pin{n})-v(a)-{knee})",
                f"Vi{n} sense{n} a 0"]
@@ -58,9 +59,9 @@ def net(item):
     return "\n".join(text)+"\n"
 
 
-def run(item):
+def run(item,active=False):
     label,amt,start,knee,cf,series=item
-    deck=net(item)
+    deck=net(item,active)
     with tempfile.TemporaryDirectory() as w:
         p=Path(w)/"analog.cir"
         p.write_text(deck)
@@ -77,15 +78,16 @@ def run(item):
         fall_300_to_50_V_ms=.00025/(m['t2']-m['t1']),deck=sha256(deck.encode()).hexdigest())
 
 
-def verify(emit,spice,write):
+def terminal(emit,spice,write,active):
+    stem="oil-256-terminal" if active else "oil-terminal"
     jobs=list(trials())
-    materialize("oil-terminal.cir",net(("redistributed",50.,.60,.3,1.56,0.)),write)
+    materialize(stem+".cir",net(("redistributed",50.,.60,.3,1.56,0.),active),write)
     if spice:
-        emit('oil-terminal',[run(job) for job in jobs])
-    with (HERE/'oil-terminal-HOLD.csv').open() as stream:
+        emit(stem,[run(job,active) for job in jobs])
+    with (HERE/(stem+'-HOLD.csv')).open() as stream:
         data=list(csv.DictReader(stream))
     for job,row in zip(jobs,data,strict=True):
-        require(row['deck']==sha256(net(job).encode()).hexdigest() and
+        require(row['deck']==sha256(net(job,active).encode()).hexdigest() and
                 job==(row['condition'],*(float(q) for q in tuple(row.values())[1:6])),
                 'terminal trial binding')
     def choose(label,loaded=False):
@@ -96,5 +98,15 @@ def verify(emit,spice,write):
     short=choose('forced-X-short')
     require(worst(normal)<1. and worst(short)>1. and worst(choose('forced-X-short',True))<1. and
        worst(choose('late-load'))>1. and len(data)==208,'input clip sensitivity')
-    print("Local U502 terminal tail up to 50 mA, pin mA",worst(normal),
+    if active:
+        # Zero-drop and finite-drop clamps are separate test hypotheses.
+        # At 200 mV or more the smaller passive signal never conducts
+        # in this fixture. Return displacement is covered separately.
+        high=[float(r["peak_each_mA"]) for r in data if float(r["assumed_knee_V"])>=.2]
+        require(max(high)<1.e-6 and len(high)==156,"fitted clamp controls")
+    print(stem,"Local U502 terminal tail up to 50 mA, pin mA",worst(normal),
        'forced short',worst(short),'unfitted limiter',worst(choose('forced-X-short',True)))
+
+def verify(emit,spice,write):
+    for active in (False,True):
+        terminal(emit,spice,write,active)

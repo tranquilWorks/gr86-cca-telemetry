@@ -1,6 +1,6 @@
 # Two 1 kΩ substitutions for engineering review
 
-**HOLD for both 25-board lots.** Keep the issued RNCF0603TKW1K00 at both sites. A future cost trial could use R163's PTFR0603Q1K00N9 at R203 and R154's CRCW06031K00FKEA at R1407. These two functions tolerate more initial error and temperature drift than the fitted precision parts consume. Neither swap has a qualified drawing, assembly, lifetime or physical approval here. The five other RNCF positions stay unchanged. No part, artwork, approval, test limit or purchase instruction is modified.
+**HOLD for both 25-board lots.** Keep the issued RNCF0603TKW1K00 at both sites. A future cost trial could use R163's PTFR0603Q1K00N9 at R203 and R154's CRCW06031K00FKEA at R1407. These two functions tolerate more initial error and temperature drift than the fitted precision parts consume. Neither swap has a qualified drawing, assembly, lifetime or physical approval here. R1403 remains the third issued 1 kΩ W position. The four oil divider bottoms now use a separate 499 Ω W part, excluded from this price trial. No part, artwork, approval, test limit or purchase instruction is modified.
 
 ## Purchasing sensitivity
 
@@ -8,13 +8,13 @@ The table covers only the four affected order codes together. It prices each par
 
 | R203 | R1407 | Net USD per 25 | Reduction per 25 | Reduction if 50 pooled |
 |---|---|---:|---:|---:|
-| RNCF | RNCF | 453.8150 | 0 | 0 |
-| RNCF | CRCW | 391.8625 | 61.9525 | 123.9050 |
-| PTFR | PTFR | 350.5525 | 103.2625 | 213.4650 |
-| **PTFR** | **CRCW** | **339.5775** | **114.2375** | **232.2300** |
-| TNPW | CRCW | 331.1875 | 122.6275 | 245.2550 |
+| RNCF | RNCF | 227.4350 | 0 | 0 |
+| RNCF | CRCW | 158.2125 | 69.2225 | 123.9050 |
+| PTFR | PTFR | 116.7800 | 110.6550 | 198.9250 |
+| **PTFR** | **CRCW** | **105.8050** | **121.6300** | **217.6900** |
+| TNPW | CRCW | 97.4150 | 130.0200 | 230.7150 |
 
-The primary pair leaves 125 RNCF, 50 PTFR, 100 TNPW and 450 CRCW placements per lot. Two separate lots would save USD 228.475 on net usage. The separate trial including displayed minimum and loss hints saves USD 114.3325 per lot or USD 232.4200 if pooled. It includes 3,112 CRCW and 165 TNPW for one setup. The RNCF public presale field remains zero with 125 parts still needed. Public fields establish neither factory inventory nor a feasible allocation. Confirm setup loss, MOQ, pack, reel, identity, trace, availability and JLCPCB intake for both builds. No owner assembly beyond PA1616D.
+The primary pair leaves 25 RNCF, 50 PTFR, 100 TNPW and 450 CRCW placements per lot. Two separate lots would save USD 243.26 on net usage. The separate trial including displayed minimum and loss hints saves USD 121.7250 per lot or USD 217.8800 if pooled. It includes 3,112 CRCW and 165 TNPW for one setup. The RNCF public presale field remains zero with 25 parts still needed. Public fields establish neither factory inventory nor a feasible allocation. Confirm setup loss, MOQ, pack, reel, identity, trace, availability and JLCPCB intake for both builds. No owner assembly beyond PA1616D.
 
 ## R203 connects U202.6 to ESP_EN and its programming contacts
 
@@ -56,3 +56,15 @@ python3 -B experiments/cost/study.py
 ```
 
 Both commands are read-only. Both call the issued operator product check with the original 498 records and six individual MPN and code substitutions in memory. All six must be rejected. The short form checks the issued inputs, five tables, reset and material calculations, warm gate challenge, all issued off-design handoff controls and the recorded 1 ns winners. The full form reruns the corner search and refinement. No live catalogue access is required.
+
+## Calibration after reboot
+
+A part saving cannot replace [per-unit I05 calibration](../../operator/SEQUENCE.md#installed-calibration). Use ≤50 µV total absolute uncertainty per channel as an advisory planning target for the complete setup. Record the actual bounds for every unit and enter the larger bound across both channels and both boots. The 400 µV controls below retain the original measurement errors to test reversals after restart. Run the separate offline test from E920 with `python3 -B experiments/cost/reboot.py`. It compares the [eight synthetic profiles](reboot-HOLD.csv) with a fresh run of the [staged station](../../tools/bench.py) and traveler in temporary storage. Use `--csv` to inspect fresh results on standard output. The test creates no physical receipt.
+
+Both meter channels share a +400 or −400 µV offset before reboot. After reboot the offset either persists or reverses. The switched trial applies it only with a shunt selected. The other trial includes open-contact measurements. All eight profiles clear the initial 0.00130 guard, issue both CAL VERIFY writes, reboot, retain an identical CAL SHOW response including CRC and report `ready=yes`.
+
+* Four stable controls pass the electrical replay and reach a synthetic I05 partial archive. A01 and physical release remain blocked.
+* Two reversals on switched readings fail the rebooted sweep. Two reversals that include open contacts fail during the open-signal check. The latter stop before the retest finishes, leaving the retest columns blank. Every case must leave the simulated power and stimulus off with both contacts open.
+* For each of those four failures, retry the original abort, a false success verdict and a false success verdict with the original bounds copied over the retest and a matching map hash. All 12 station audits and all 12 attempts to take I05 credit must fail. An unaltered abort can fail the station-completion check despite confirmed safe shutdown. A missing observation is independently fatal during replay.
+
+Keep a failed unit and its stored map quarantined. Retain the failed record and require authorized disposition and a complete new acquisition. The deterministic control uses software-generated samples and checks the issued design only. It provides no fixture uncertainty certificate or approval for the alternatives above.

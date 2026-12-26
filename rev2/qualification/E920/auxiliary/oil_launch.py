@@ -13,6 +13,7 @@ REFERENCE=.808
 BIAS=150.e-9
 RESHIGH=4990.
 RLOW=1000.
+TRIM=14.3
 VIN=4.65
 QIN=.005
 FF_MIN=.2068
@@ -24,13 +25,35 @@ PORT=.085
 LOCAL=.00207
 
 
-def network(n,low):
-    # R1401 2 ppm/K, R1402 10, R1403 2 and R1404 25.
-    # Add solder/contact and a 0.05 ohm copper allowance at the trim.
+def network(n,low,trim=TRIM,span=125.):
+    # The positive path is 0 to 50 milliohm beyond the solder allowance.
+    # Mirror its entire contribution for the independent pressure run.
     top=RESHIGH+360.
-    delta=RESHIGH*(.0001+125.*2.e-6+.0005)+360.*(.001+125.*10.e-6+.001)+.01
-    trim=14.*(.001+125.*25.e-6)+n*(.005*14.+.05)+.05+.05
-    return 1./(1./(top-delta)+1./40.e6),top+delta,RLOW+14.-low-trim
+    delta=RESHIGH*(.0001+span*2.e-6+.0005)+360.*(.001+span*10.e-6+.001)+.01
+    tol=(.0005+span*10.e-6 if trim==TRIM else .001+span*25.e-6)
+    spread=trim*tol+n*(.005*trim+.05)+.05+.05
+    return 1./(1./(top-delta)+1./40.e6),top+delta,RLOW+trim-low-spread
+
+
+def history(emit):
+    rows=[]
+    for trim,span,n,leg in product((14.,TRIM),(65.,125.),(1,2,3,6),(.85,2.)):
+        h,H,m=network(n,leg,trim,span)
+        upper=2.*(RLOW+trim)-m
+        lower=m+.05
+        mn=.792*(1.+h/upper)-BIAS*h
+        mx=.808*(1.+H/lower)+BIAS*H
+        rows.append(dict(trim_ohm=trim,TCR_K=span,rt_tests=n,R1403_delta=leg,
+            top_min=h,top_max=H,R1404_min=lower-RLOW+leg,R1404_max=upper-RLOW-leg,
+            bottom_low=lower,bottom_high=upper,opposed_copper_low=m,
+            dc_lower_V=mn,dc_upper_V=mx,
+            opposing_upper_V=.808*(1.+H/m)+BIAS*H))
+    emit('oil-network',rows)
+    pair=[r for r in rows if r['trim_ohm']==TRIM and r['TCR_K']==125.
+          and r['R1403_delta']==.85 and r['rt_tests'] in (2,3)]
+    for r,(a,b) in zip(pair,((13.981975,14.668025),(13.860475,14.789525)),strict=True):
+        require(abs(r["R1404_min"]-a)<1.e-9 and abs(r["R1404_max"]-b)<1.e-9
+                and 4.9<r["dc_lower_V"]<r["dc_upper_V"]<5.1,"installed RT history")
 
 
 def branch(H,L,c,C,ref,bias,begin,T,port):
@@ -42,8 +65,8 @@ def branch(H,L,c,C,ref,bias,begin,T,port):
     return v,v*(C*rate+ref/L+bias+LOCAL+(PORT if v>=port else 0.))
 
 
-def bound(n,low,begin,trip,C,eta):
-    h,H,L=network(n,low)
+def bound(n,low,begin,trip,C,eta,trim=TRIM):
+    h,H,L=network(n,low,trim)
     short=h*FF_MIN
     long=H*FF_MAX
     k=H/L
@@ -155,7 +178,7 @@ def piecewise(emit,bounds):
         h,H,L=network(n,delta)
         worst=-1.
         count=0
-        for R,B,C,T,ref,sign,delay in product((h,H),(L,2*1014.-L),(FF_MIN,FF_MAX),
+        for R,B,C,T,ref,sign,delay in product((h,H),(L,2.*(RLOW+TRIM)-L),(FF_MIN,FF_MAX),
                 (400.,487.5,850.,1079.75,1599.9,1600.,1600.001,6000.,20000.),
                 (.792,.808),(-1,1),(0.,.5,1.) if initial else (0.,)):
             tau=R*C
@@ -195,8 +218,14 @@ def piecewise(emit,bounds):
 
 
 def verify(emit):
-    rows=[bound(*x) for x in product((1,2,3,6),(.85,2.),(0.,.05,.10,.30,.35,.40),
-                  (0.,3.9,4.10,4.292),(173.,200.),(.65,.70))]
+    history(emit)
+    cases=list(product((1,2,3,6),(.85,2.),(0.,.05,.10,.30,.35,.40),
+                  (0.,3.9,4.10,4.292),(173.,200.),(.65,.70)))
+    rows=[bound(*x) for x in cases]
+    prior=[bound(*x,trim=14.) for x in cases]
+    emit("oil-launch-255",prior)
+    require(len(prior)==len(rows) and all(a["upper_A"]<b["upper_A"]
+            for a,b in zip(rows,prior,strict=True) if a["required"]),"prior launch reference")
     emit("oil-launch",rows)
     selected=[x for x in rows if x['required']]
     cold=[x for x in selected if x['initial_max_V']==0.]

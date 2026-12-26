@@ -34,6 +34,41 @@ def schedule(text):
     return probes
 
 
+def analog(xml,pins):
+    """Prove the reported physical gain and TP506 value independently of CAL."""
+    from fractions import Fraction
+    channels=[]
+    for start in (510,520):
+        values=[]
+        for i in range(1,5):
+            ref=f'R{start+i}'
+            component=xml.find(f"components/comp[@ref='{ref}']")
+            mark=component.findtext('value').split()[0]
+            assert mark[-1] in 'kR'
+            values.append(Fraction(mark[:-1])*(1000 if mark[-1]=='k' else 1))
+        assert values==[20000,499,16000,499]
+        a,b,c,d=values
+        channels.append(b/(a+b)*(1+c/d))
+    gain,other=channels
+    assert gain==other==Fraction(16499,20499)
+    assert pins['TP505','1']==pins['R521','1']=='OIL_5V'
+    assert pins['TP506','1']==pins['U905','9']=='ADC_EXC_REFP'
+    ratio=f'{float(gain):.5f}'
+    reference=f'{float(gain*5):.3f}'
+    checks=[
+        ('Oil_Pressure',f'DC gain = (499 / 20499) × (1 + 16000 / 499) = {ratio} V/V.','0.8029'),
+        ('Oil_Pressure',f'At 5.00 V on TP505, expect {reference} V nominal on TP506.','4.015 V'),
+        ('Analog_Acquisition',f'Oil and excitation DC gain = {ratio} V/V.','0.8029'),
+        ('Display_Interface','F1101 limits including error are 0.900 A peak and 0.750 A hot RMS.',
+         'intended 1 A display load')]
+    for name,required,old in checks:
+        notes=re.findall(r'^\(text "([^"]+)" ',(CAD/(name+'.kicad_sch')).read_text(),re.M)
+        def correct(lines):
+            return lines.count(required)==1 and not any(old in line for line in lines)
+        assert correct(notes) and not correct([old if line==required else line for line in notes])
+    print('Two physical gains',ratio,'V/V, TP506',reference,'V and F1101 peak and RMS. Four stale notes rejected.')
+
+
 def audit():
     data = (CAD / 'Test_Points.kicad_sch').read_text()
     probes = rows('probe-access-HOLD.csv')
@@ -61,6 +96,7 @@ def audit():
     assert pins['U501', '7'] == pins['R531', '2'] == pins['R532', '1'] == 'OIL_ON'
     assert pins['R532', '2'] == pins['TP509', '1'] == 'OIL_EFUSE_RTN'
     assert pins['TP507', '1'] == 'CORE_RAILS_GOOD'
+    analog(xml,pins)
     assert 'R532.1 and TP509' in data
     for ref, value, label in [('R128', 39, '39m'), ('R507', 20, '0.020R')]:
         part = xml.find(f"components/comp[@ref='{ref}']")

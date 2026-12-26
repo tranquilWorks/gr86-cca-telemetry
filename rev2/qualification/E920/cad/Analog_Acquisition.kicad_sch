@@ -74,7 +74,7 @@
 (text "Nominal transfer" (at 20.32 314.96 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "9f639024-30c0-5eb9-b295-5816da2f26c2"))
 (text "Each divider drives a non-inverting amplifier." (at 20.32 325.12 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "5d1fdf64-464f-54cc-a1f4-2387dcaa9387"))
 (text "Gain = (4.02k / 1004.02k) × (1 + 180k / 1k) = 0.725 V/V." (at 20.32 329.057 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "fd6c781b-a977-5407-95e4-f6868749da4f"))
-(text "Oil and excitation paths use a gain of 0.8029 V/V." (at 20.32 332.994 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "44ee9727-524d-5845-b3a6-241b4134c3e6"))
+(text "Oil and excitation DC gain = 0.80487 V/V." (at 20.32 332.994 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "44ee9727-524d-5845-b3a6-241b4134c3e6"))
 (text "Keep the 4.7 nF capacitors near the ADC input pins." (at 20.32 336.931 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "417edc4a-10b4-554b-8a11-618adcc7a20f"))
 (text "Channel assignments" (at 337.82 289.56 0) (effects (font (size 2.794 2.794) (bold yes) (color 0 99 93 1)) (justify left)) (uuid "f9c4e6b0-09bc-5d06-808b-1679d720854d"))
 (text "AIN0" (at 337.82 302.26 0) (effects (font (size 1.87452 1.87452)  (color 22 49 65 1)) (justify left)) (uuid "7f148437-c55f-52e1-9b9b-d011f7438df9"))

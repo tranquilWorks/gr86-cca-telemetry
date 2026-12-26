@@ -258,6 +258,8 @@
     "R416": 7.885,
     "R505": 27.402792,
     "R509": 39.103236,
+    "R511": 28.154272,
+    "R521": 24.061227,
     "R531": 32.144488,
     "R532": 28.847165,
     "R605": 17.645,
@@ -313,11 +315,11 @@
   },
   "geometry": {
     "land": {
-      "added": 630,
-      "current_sha256": "caca0417313fa30879c3bfaddfb590fcb6f026b4da36a2aab9924ea8dd941c53",
-      "inherited": 932,
+      "added": 634,
+      "current_sha256": "97016c12048a3f8489b018befe63c3bfcc7f7de3bb52749ac92c3729746518d8",
+      "inherited": 928,
       "original_sha256": "00720d9e515dfd155388b71cf8f18cac2287e7a0efeaac1a792ce966f633ed1b",
-      "removed": 343
+      "removed": 347
     },
     "segment": {
       "added": 2760,
@@ -1060,6 +1062,14 @@
       "D1101",
       1.11
     ],
+    "R511": [
+      "R512",
+      0.43
+    ],
+    "R521": [
+      "R510",
+      1.03
+    ],
     "R531": [
       "U501",
       0.155
@@ -1243,7 +1253,7 @@
     0,
     2191
   ],
-  "untouched_footprint_coordinates": 366,
+  "untouched_footprint_coordinates": 365,
   "via_distinct_drills": 68,
   "via_exposed": 12,
   "via_requests": {
@@ -1384,7 +1394,7 @@
       "OIL_EFUSE_RTN": 16.989897
     },
     {
-      "+3V3": 1558.579248,
+      "+3V3": 1558.579246,
       "+5V": 214.786957,
       "3V3_SOURCE": 150.467822,
       "3V3_VIN": 37.367219,
@@ -1402,7 +1412,7 @@
       "DISPLAY_EFUSE_RTN": 16.682608,
       "DISPLAY_FUSED_RAW": 38.780271,
       "DISPLAY_RECTIFIED": 114.900924,
-      "GND": 4569.936935,
+      "GND": 4569.936936,
       "OIL_EFUSE_RTN": 13.431355
     },
     {
@@ -1414,7 +1424,7 @@
       "3V3_SOURCE": 83.298492,
       "3V3_VIN": 11.660637,
       "DISPLAY_EFUSE_RTN": 8.89693,
-      "GND": 5529.92431,
+      "GND": 5529.898762,
       "OIL_EFUSE_RTN": 16.989897
     }
   ],

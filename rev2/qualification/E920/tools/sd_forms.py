@@ -9,7 +9,14 @@ number in `attempt`. Use absolute integer microseconds on the cycle clock
 for `off_us` (start of confirmed discharge), `t10_us`, `v05_us`
 (first 0.5 V crossing), `t90_us`, `stable_us` (last entry into valid
 supply), `through_us` (end of continuous valid coverage), and `cmd_us`
-(first command start). Decode the first command at the socket and enter
+(first sampled CMD0 bit). Also enter `idle_end_us` (last sampled bit of
+the driver's CMD0 following CMD52), `if_cond_us` (first sampled CMD8 bit)
+and `id_last_us` (last sampled transfer bit at the identification rate).
+On a failed initialization only, put zero for a driver marker never
+reached. Use the actual last sampled bit even on a truncated frame.
+On success require all markers in order with opposing timing errors.
+Retain the command decode, response lengths, elapsed clock intervals and
+the RTOS timing evidence. Decode the first command at the socket and enter
 its integer `cmd_index` and `cmd_arg`. Both must be zero. Include integer `off_max_mv` through enable,
 `min_mv` and `max_mv` from stable through coverage, and positive
 `error_mv` covering all voltage errors. Include `rising_ns`, the first
@@ -44,7 +51,13 @@ boot and remount attempts in the original captures.
 
 Add the object link to each access with the exact 25 link_* fields
 specified in [the timing instructions](../../operator/INTERLOCK.md#active-link).
-Measure at 320 kHz during identification, including first CMD0. Use
+Measure at 320 kHz from the first CMD0 through the last identification
+transfer. Count data bits including frame boundaries and checksums,
+excluding preamble, idle clocks and busy levels. Require complete
+command frames on successful mounts. See the
+[identification timing test](../../operator/INTERLOCK.md#identification-timing)
+for the transaction minimum and the independent driver idle interval.
+Use
 integer picoseconds for periods and edge margins. Require agreement
 with all 74 startup periods. Include link_setup_ps, link_hold_ps,
 link_tod_min_ps, link_tod_max_ps and both host margins after actual
@@ -73,7 +86,15 @@ a deliberate same-boot remount keep the original boot sync unchanged and
 verify the new generation and new stamp against the replacement family
 separately. Never use an earlier session to satisfy the active deadline.
 Require a real allocator/depth pair (16,384 entries in PSRAM or 256
-internal) and pending count within capacity. The sum of offline, written
+internal) and pending count within capacity. After successful recovery,
+send the opening BOOT challenge, SHOW STATS and closing BOOT in that order.
+Verify both UART directions on the raw trace. The last opening bit must
+follow durable sync after opposing errors. Even the most favorable
+interval at 115230 baud must accommodate the entire opening command
+and reply at ten bits per byte. Inspect the actual first command edge
+separately. Offline plus pending must leave at least one synced record.
+The worker may write queued records before it reports the written count.
+The sum of offline, written
 and abandoned records must fit within captured events. Require zero queue
 overflow throughout and zero abandoned records before any remount.
 Reconcile disrupted attempts and their loss counters separately.

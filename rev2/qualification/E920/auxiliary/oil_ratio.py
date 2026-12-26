@@ -8,6 +8,8 @@ from report import OLD,require
 
 RANGES=((12700.,1000.,10000.,1000.),(12700.,499.,10000.,499.),
         (22600.,1000.,18000.,1000.),(24900.,1000.,20000.,1000.))
+ACTIVE=(20000.,499.,16000.,499.)
+GEOMETRIES=RANGES+(ACTIVE,)
 SOURCE=OLD.parent/"sensors"
 BASEGAIN=.8047847652
 AL=10**5.3
@@ -52,7 +54,7 @@ def drift(parts,T,age,ppm):
 INPUTS={"trim-gates.csv":"83903b176035932918e58969f6efae56eaa5d7f49a2ee62c8927a18d88bff665",
     "oil-wiring.csv.gz":"fc4e109dc87583fc16b5c3c8dc6be4bc049b403523e6fcc3e7cc2105d9333c0f",
     "thermal-ratio.csv":"a2d3f7813985b6ee8cc6332217093c35823d2c0c827fda1066a8336a4ec82965"}
-GRADES=((5,2,2,2),(2,2,5,2),(5,2,3,2),(5,2,5,2),(10,2,2,2))
+GRADES=((5,2,2,2),(2,2,5,2),(5,2,3,2),(5,2,5,2),(10,2,2,2),(2,2,2,2))
 
 
 def records(name):
@@ -81,7 +83,7 @@ def acquisition(emit):
             "E912 acquisition cases")
     floor=slopes(RANGES[0])[0]
     trials=[]
-    for ps in RANGES:
+    for ps in GEOMETRIES:
         lo,hi,z=slopes(ps)
         series,rin=drive(ps)
         for nom in (BASEGAIN,gain(ps)):
@@ -106,12 +108,12 @@ def acquisition(emit):
                       adc_max_V=5.10*hi+z))
     emit("oil-trim",trials)
     require(min(t["span_margin_mV"] for t in trials)>0. and
-        all((t["load_spare_uA"]<0.)==(t["bottom_ohm"]==499.) for t in trials)
+        all((t["load_spare_uA"]<0.)==(t["bottom_ohm"]==499. and t["top_ohm"]==12700.) for t in trials)
         and min(t["raw_spare_mV"] for t in trials if t["centered"])>0. and
         min(t["raw_spare_mV"] for t in trials if t["top_ohm"]==24900.)<0.,
         "independent source current or meter centering")
     print("Historical trim minimum spans, recentered/legacy meter error mV")
-    for ps in RANGES:
+    for ps in GEOMETRIES:
         group=[r for r in trials if r['nominal']==gain(ps)]
         print(ps[:3],min(r['min_adc_span_V'] for r in group),
               *(1000.*max(r['upper_meter_error_V'] for r in group if r["centered"]==n)
@@ -143,9 +145,9 @@ def thermal(emit):
     require(len(harness)==144,"loaded 15 ft loom")
     loom=max(float(q["loom_only_ratio"]) for q in harness)
     rates=(0.,5.,10.,15.,22.,47.,100.)
-    estimates={(p,rs):wire(p,harness,rs) for p,rs in product(RANGES,rates)}
+    estimates={(p,rs):wire(p,harness,rs) for p,rs in product(GEOMETRIES,rates)}
     items=[]
-    for ps,tcr,k,old in product(RANGES,GRADES,(0,20,35,45,50,55,60,65,85,100,125),(False,True)):
+    for ps,tcr,k,old in product(GEOMETRIES,GRADES,(0,20,35,45,50,55,60,65,85,100,125),(False,True)):
         budget,noise,impedance,offset,cm=drift(ps,k,old,tcr)
         if ps==RANGES[0] and tcr==GRADES[0]:
             require(abs(budget-base[k,old])<1.e-13,"E912 drift regression")
@@ -176,7 +178,8 @@ def thermal(emit):
     require(len(both5)==2 and max(q["guard_ppm"] for q in both5)<0. and
             min(q["steady_spare_ppm"] for q in both5)>0.,
             "both 5 ppm/K grades require an independent driver bound")
-    fitted=[q for q in items if q['top_ppm']==5 and q['feedback_ppm']==2 and
+    fitted=[q for q in items if q['top_ppm']==(2 if q["top_ohm"]==20000. else 5)
+            and q['feedback_ppm']==2 and
             not q['endurance_pressure'] and q['delta_K']<=60 and q['driver_ohm']<=10.]
     require(min(r['guard_ppm'] for r in fitted)>0. and
             any(r['guard_ppm']<0. and r['driver_ohm']==10. and
@@ -184,16 +187,16 @@ def thermal(emit):
                 r['delta_K']==60 and r['endurance_pressure'] for r in items),
             'warm driver and independent endurance control')
     print('60 K and 10 ohm oil ratio minimum independent margins ppm',
-         *(min(r['guard_ppm'] for r in fitted if r['nominal']==gain(ps)) for ps in RANGES))
+         *(min(r['guard_ppm'] for r in fitted if r['nominal']==gain(ps)) for ps in GEOMETRIES))
 
 
 def linear(emit):
     # Simultaneous pressure and reference move together for normal
     # service. Keep independent rail separation as an interruption stress.
     data=[]
-    for ps,v,rail,gap,ratio,k in product(RANGES,(4.75,4.9,5.1,5.25),
+    for ps,v,rail,gap,ratio,k in product(GEOMETRIES,(4.75,4.9,5.1,5.25),
               (4.55,4.75,5.25),(.001,.05,.25),(.06,.94,1.),(60,125)):
-        rmax=tuple((1.+a)*(1.+b*1.e-6*k)-1. for a,b in zip(TOL,GRADES[0]))
+        rmax=tuple((1.+a)*(1.+b*1.e-6*k)-1. for a,b in zip(TOL,GRADES[-1] if ps==ACTIVE else GRADES[0]))
         vmin=min(corners(ps,rmax),key=gain)
         vmax=max(corners(ps,rmax),key=gain)
         finite_gain,noise,impedance=finite(ps,rmax,40.e6)
@@ -232,7 +235,7 @@ def linear(emit):
 
 def frequency(emit):
     data=[]
-    for ps,cap,drive,rc,sign,rate in product(RANGES,(.20,.35,1.,1.47,1.56),
+    for ps,cap,drive,rc,sign,rate in product(GEOMETRIES,(.20,.35,1.,1.47,1.56),
                  (.5,1.,1.5),(.95,1.05),DIR,(1.,10.,20.,50.,100.,150.,200.)):
         a,b,c,d=ps
         t1=1.e-6*cap*a*b/(a+b)*(1.+.002*sign)

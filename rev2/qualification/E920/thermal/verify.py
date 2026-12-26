@@ -516,7 +516,7 @@ def main():
     compare('branch-HOLD.csv',branch,opt.write)
     compare('branch-pulses-HOLD.csv',capture,opt.write)
     bindings=binding.check(opt.native)
-    require(len(bindings)==207,'binding inventory')
+    require(len(bindings)==213,'binding inventory')
     compare('bindings-HOLD.csv',bindings,opt.write)
     compare('summary-HOLD.csv',summarize(),opt.write)
     for k,d in sets.items():compare(k+'-HOLD.csv',d,opt.write)

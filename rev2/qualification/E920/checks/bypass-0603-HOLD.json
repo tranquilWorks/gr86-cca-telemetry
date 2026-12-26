@@ -20,12 +20,12 @@
   ],
   "reason": "85 C grade on both sites. Preserve 125 C stress.",
   "sha256": {
-    "cad/GR86_Rev1.kicad_pcb": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
-    "cad/Sensor_Supply.kicad_sch": "9c746c7041df3287f832730279cf4563d9f880c371727d06c06410227c14fcd1",
+    "cad/GR86_Rev1.kicad_pcb": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
+    "cad/Sensor_Supply.kicad_sch": "1541029a9e7fd4145a41ed1120656c681a2961b7ce5a6136a34c076c9634cef3",
     "cad/libraries/RevB.pretty/E920_MURATA_1608.kicad_mod": "75c74b6e096ed67484cdc329d6dc04b43a26d734a3f9a07ba0f20823e5bfe2f5",
-    "checks/native.xml": "98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6",
+    "checks/native.xml": "e157e8c3c099a1b55ac147596af99218538d85633315900344127d980c3acb29",
     "design/hf_trial.py": "74c785d60b641442f020fa413e21d73950e92e175dbca7df8e4cb709167c9294",
-    "parts.json": "d0ad88c5f03875424a679351a4cca9dce8a5f5037e23ad2b6ad7938ab5775505"
+    "parts.json": "ffa4449ad10b867866bce62a91e21b4ec12fcc7a5128c198ddee804553290c9f"
   },
   "status": "REJECT",
   "trial_sha256": "15cd03515d64e1b2ae3771444e6955720d361100ac4f982f37e07b3f8dda12d6"

@@ -173,8 +173,14 @@ def qualify(elf,tools,application):
     h8=re.search(r"\bbeq\s+a8, a5, ([0-9a-f]+) <",write)
     require(h8,"20 MHz arm")
     branch=int(h8[1],16)
+    # Link relaxation moves the branch body by two bytes and the
+    # final jump by one. Bind each measured layout to its function end.
+    base=int(re.search(r"^([0-9a-f]+) <"+arm+r">:",write,re.M)[1],16)
+    width={0x4f:0x8e,0x51:0x8f}.get(branch-base)
+    require(width and pinned_function(arm,width)==base,"divider branch layout")
+    end=base+width
     edge=subprocess.check_output([objdump,"-dr","--start-address="+hex(branch),
-           "--stop-address="+hex(branch+63),elf],text=True,timeout=60)
+           "--stop-address="+hex(end),elf],text=True,timeout=60)
     require(edge.count("s32i.")==1,"20 MHz arm single store")
     write="\n".join(s for s in write.splitlines() if not re.match(r"^[a-f0-9]+:",s) or int(s.split(":")[0],16)<branch)+"\n"+edge
     order(write,"60028000 <SDMMC>","a8, a2, 16","beqz","a11, 1",expected,
@@ -185,7 +191,11 @@ def qualify(elf,tools,application):
     require(len(re.findall(r"\bs32i(?:\.n)?\s",write))==1,"extra clock store")
     # The successful equality branch returns to the clock-off
     # recheck. A mismatch must reach the zero-result epilogue.
-    order(edge,"beq","a8, a7,",f"<{arm}+0x8b>","j",f"<{arm}+0x10>","j",f"<{arm}+0x32>")
+    order(write,f"{base+0x10:x}:","movi.n","a2, 0",f"{base+0x12:x}:","retw.n",
+          f"{base+0x32:x}:","memw","a8, a2, 16","bnez",f"{base+0x10:x} <{arm}+0x10>")
+    order(edge,f"{end-9:x}:","beq",f"a8, a7, {end-3:x} <{arm}+{width-3:#x}>",
+          f"{end-6:x}:","j",f"{base+0x10:x} <{arm}+0x10>",
+          f"{end-3:x}:","j",f"{base+0x32:x} <{arm}+0x32>")
     require(re.search(r"\bbnez\s+a8, [0-9a-f]+ <"+arm+r"\+0x10>",write),
             "clock enable must remain low")
     # Distinct barriers for command and update-clock paths. Require the

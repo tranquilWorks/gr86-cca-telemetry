@@ -64,7 +64,7 @@ def native():
     parts = json.loads((E / "parts.json").read_bytes())
     binding = {r["ref"]:r["MPN"] for r in rows(BUCK / "bindings-HOLD.csv")}
     expected = dict(U1401="TPS63070RNMR", R128="WSL1206R0390FEA", R1401="RNCF0603TKW4K99",
-                    R1404="RT0603BRD0714RL", C1408="C0805C106J8RACAUTO",
+                    R1404="RT0603WRB0714R3L", C1408="C0805C106J8RACAUTO",
                     C1402="CL32B106KBJNNNE", C1409="C1210C224J3GACAUTO",
                     L121="7443551221", L1401="XFL4020-152MEC")
     for k, v in expected.items():

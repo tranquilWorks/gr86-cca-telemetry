@@ -56,7 +56,7 @@ def coefficients(tag,ref,xgain,xdc,added):
     return resistance[rt],resistance[cap],common,terminal,x_foot,x_port
 
 
-def coupled(tag,ref,xgain,xdc,added,pulse):
+def coupled(tag,ref,xgain,xdc,added,pulse,electrode=None,legs=None):
     top,ff,foot,port,fx,px=coefficients(tag,ref,xgain,xdc,added)
     dc_start={}
     def initial(v,rt,rb,lead,start):
@@ -120,7 +120,38 @@ def coupled(tag,ref,xgain,xdc,added,pulse):
     guard=min'''),('return dict(TCJ','return dict(peak_time=float(hits[0]),error_uV=error,**local,TCJ')):
         require(src.count(old)==1,old)
         src=src.replace(old,new)
-    scope=dict(vars(plant),initial=initial,meters=meters,dc_start=dc_start)
+    if legs is not None:
+        # Keep the regular incremental-gain assumption in the original
+        # witness. This directed test uses the actual signed endpoints
+        # of the selected resistor histories in the feedback dynamics.
+        for old,new in (('        rt=5350*sr','        rt=legs[0]'),
+                        ('        bottom=(1000.+trim)*sh','        bottom=legs[1]')):
+            require(src.count(old)==1,old)
+            src=src.replace(old,new)
+    if electrode is not None:
+        # The physical branch is evaluated at the active connector. These
+        # updates solve the affine DC initial condition including divider
+        # and reciprocal load transfer before displacing the PWL sink.
+        old='    supply=.002 if internal>.00055 else 0.'
+        require(src.count(old)==1,'initial supply')
+        src=src.replace(old,'    supply=electrode[5]')
+        old='        v,ffinit,start=initial('
+        require(src.count(old)==1,'initial condition')
+        src=src.replace(old,'''        rtap,rtail,rmain,cf,bias,_=electrode
+        if rtap:
+            pin=wiring[0].split('.')[0]
+            branch=ends.index(pin)
+            rout=wiring[2]['resistance'][branch,branch]*.001
+            ix=min(supply,.00085)
+            for _ in range(6):
+                start=before+supply+v/(top+bottom)
+                reg=initial(setpoint,top,bottom,before+ix,start)[0]
+                vpre=reg-before*(rf+rs+rout)-ix*b['U501.1']
+                internal=bias+vpre*(1./(rtap+rtail)+1./rmain)
+                before,after=(internal,.075+internal) if sign<0 else (.075+internal,internal)
+            start=before+supply+v/(top+bottom)
+'''+old)
+    scope=dict(vars(plant),legs=legs,electrode=electrode,ends=port_path.ENDS,initial=initial,meters=meters,dc_start=dc_start)
     exec(compile(src,'<local-sense>', 'exec'),scope)
     return scope['stage']
 
@@ -133,7 +164,7 @@ def rows():
         optics={True:{k:v*factor for k,v in res.items()}}
         config=dict(sensor=98,common=22,c503=21,c507=45,harness=128,resistance=factor*film,
                    coupling=L,pad_esr=.003,ESL=.1,pad_uF=.35,network=port_path.portnet)
-        values=port_cold.dc(2,14.,2,125.)
+        values=port_cold.dc(2,14.3,2,125.,True)
         args=(.2,.2,.64,0.,.25 if sgn<0 else .001,2500,.5,.012,.1/6.,sgn,True,.1,206.8,
               .512,.020,optics,values)
         g=5.1/(4.65*.70)
@@ -149,7 +180,7 @@ def rows():
         for case,gain,dc,offset,width,level in choices:
             pulse=(level,center,width*1.e-6)
             solve=plant.stage if case=='control'else coupled(signal,pin,gain,dc,offset,pulse)
-            q=solve(args,14.,.00085 if sgn<0 else .00055,(pin+'.1',.2,config,.10,.003))
+            q=solve(args,14.3,.00085 if sgn<0 else .00055,(pin+'.1',.2,config,.10,.003))
             if case=='conversion':center=q['peak_time']
             bound=.005+q['peak_drive_A']*q['max_source_V']/(4.65*.70)
             under=.005+q['min_drive_A']*q['max_source_V']/(4.65*.70)
@@ -175,20 +206,21 @@ def trim_steps():
     allowance is made for a substitute land, unknown part drift or re-route.
     """
     materials=terminals.matrix()
-    options=((2,14.),(2,14.1),(2,14.2),(2,14.3),(5,14.3))
+    options=((2,14.,False),(2,14.1,False),(2,14.2,False),
+             (2,14.3,False),(5,14.3,False),(2,14.3,True))
     conditions=(('grid',1.,'cold',1,.012,.020),
                 ('nominal',.4,'cold',1,.012,.020),
                 ('fine',1.,'fine',-1,.096,.020),
                 ('fine',1.,'fine',-1,.096,.210))
     for pin,(label,factor,signal,sign,rb,te),ff,setting in product(
                       port_path.PLUGS,conditions,(206.8,233.2),options):
-        ppm,trim=setting
+        ppm,trim,fitted=setting
         film,res,L=materials[label]
         optics={True:{k:v*factor for k,v in res.items()}}
         config=dict(sensor=98,common=22,c503=21,c507=45,harness=128,
                    resistance=factor*film,coupling=L,pad_esr=.003,ESL=.1,
                    pad_uF=.35,network=port_path.portnet)
-        values=port_cold.dc(ppm,trim,2,125.)
+        values=port_cold.dc(ppm,trim,2,125.,fitted)
         args=(.2,.2,.64,0.,.25 if sign<0 else .001,2500,.5,rb,.1/6.,sign,True,.1,ff,
               .512,te,optics,values)
         g=5.1/(4.65*.70)
@@ -205,7 +237,7 @@ def trim_steps():
             high=gain*q['peak_drive_A']+dc
             margin=q['raw_guard_mV']-5.
             yield dict(mode=mode,profile=label,port=pin,scale=factor,sense=signal,
-                 upper_ppm=ppm,R1404=trim,sign=sign,Cff_nF=ff,esr507=rb,esr1404=te,
+                 fitted=fitted,upper_ppm=ppm,R1404=trim,sign=sign,Cff_nF=ff,esr507=rb,esr1404=te,
                  extra_foot_mV=offset*1000.,x_gain=gain,dc_A=dc,
                  start_reg_V=q['DC_V'],pre_step_foot_mV=1.e3*q['gfoot'],kcl_uV=q['error_uV'],
                  implied_peak_A=bound,applied_max_A=high,low=q['low_V'],high=q['high_V'],

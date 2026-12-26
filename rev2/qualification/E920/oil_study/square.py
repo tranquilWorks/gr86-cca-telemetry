@@ -1,11 +1,11 @@
-"""Conditional low-voltage CCM screen for the 253 U1401 launch."""
+"""Conditional low-voltage CCM screen for the 256 U1401 launch."""
 from math import exp,expm1,floor,sqrt
 from itertools import product
 from oil_launch import BIAS,PORT,LOCAL,REFERENCE,QIN,network
 from bleed import bisection
 
 H0,H1,B0=network(2,2)
-B1=2028.-B0
+B1=2028.6-B0
 V0=4.65
 V1=5.10
 

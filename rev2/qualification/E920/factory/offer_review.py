@@ -87,7 +87,7 @@ def review(e,read,save,parts,old):
                 other_units=max(options)[2] if len(options)>1 else "",
                 other_historical_USD=max(options)[0] if len(options)>1 else "",
                 requires_fresh_quote=True,status="HOLD"))
-    assert len(routes)==215 and len({r["mpn"] for r in routes})==215
+    assert len(routes)==217 and len({r["mpn"] for r in routes})==217
     assert {r["refs"] for r in routes if r["orderable_minus_A"]!="" and r["orderable_minus_A"]<0}=={"R165 R184"}
     assert {r["refs"] for r in routes if r["orderable_minus_pool"]!="" and r["orderable_minus_pool"]<0}=={"R165 R184","R503","F101"}
     assert all(r["mpn"] not in {"FMR0H104ZF","CPF1206B590KE1","LM4030AMF-4.096/NOPB"}

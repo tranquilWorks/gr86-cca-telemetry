@@ -1,0 +1,9 @@
+offset_scope,before_uV,after_uV,initial_ratio,initial_SIG_uV,initial_EXC_uV,retest_SIG_uV,retest_EXC_uV,outcome,refusals
+all,-400,-400,0.000960030414,2539,2301,2077,1801,synthetic sweep,0
+switched,-400,-400,0.001036693688,2539,2700,2383,2200,synthetic sweep,0
+all,-400,400,0.000960030414,2539,2301,,,open signal residual,6
+switched,-400,400,0.001036693688,2539,2700,2839,2601,reboot drift,6
+all,400,-400,0.000960030414,2539,2301,,,open signal residual,6
+switched,400,-400,0.001036885843,2539,2701,2838,2601,reboot drift,6
+all,400,400,0.000960030414,2539,2301,2077,1801,synthetic sweep,0
+switched,400,400,0.001036885843,2539,2701,2477,2201,synthetic sweep,0

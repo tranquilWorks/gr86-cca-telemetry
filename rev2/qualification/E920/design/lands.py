@@ -32,6 +32,7 @@ def libraries(cad,parts):
     # KOA RN73H §3-3 symmetric reflow, GCM18 (Murata Table 2), and
     # a separate PLTU 0805 review envelope for the e1 wraparound grade.
     for name,pitch,a,b,xmax,ymax,x,y,description in (
+            ('E920_RU73X_2A',1.,1.,1.35,1.75,.95,1.,.625,'TE RU73X 2A, 1773270-1 A1, symmetric reflow'),
             ('E920_RN73H_1J',.75,.50,.60,1.25,.70,.8,.4,'KOA RN73H 1J, symmetric reflow'),
             ('E920_GCM31_C0G',1.475,1.05,1.60,2.25,1.15,1.6,.80,'GCM31C5C1H823FA16-01A Table 2, 1206 C0G +/-0.2, reflow'),
             ('E920_GCM18_C0G',.675,.65,.75,1.25,.70,.8,.4,'Murata GCM18 C0G, reflow'),

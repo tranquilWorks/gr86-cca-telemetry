@@ -175,7 +175,7 @@ def portnet(config,port,wire,vin,pre,after,slew,load_cap,k,p,rb,esr):
 # Tuple elements give the population, geometric model, added nH/mm
 # (zero selects the strip-image approximation), capacitor parameters,
 # C502 allowance, harness capacitance and output slew duration.
-def settings():
+def primary_settings():
     for label,nh,cap,slew in product(('fine',),(0.,1.),(0.,.20,.35,.50,1.47),(.1,1.)):
         yield 'distributed',label,nh,cap,.003,.10,.10,0.,slew
     for cap in (0.,.20,.35,.44,.50,1.10,1.47):
@@ -191,6 +191,15 @@ def settings():
             yield 'parasitic',label,nh,.35,esr,esl,bulk,ext,slew
 
 
+def settings():
+    yield from primary_settings()
+    # The installed WRB-14R3 clears the 0.20 uF stress which previously
+    # failed at J704. Recompute the 255 control on the same 256 matrices.
+    for name,line,nh,cap,*tail in primary_settings():
+        if cap==.20:
+            yield ('prior14_'+name,line,nh,cap,*tail)
+
+
 def sweep(geom,root):
     import input_sensorac as ctl
     ctl.input_board.artwork.toolcheck()
@@ -198,9 +207,14 @@ def sweep(geom,root):
     rows=read('foil',root)
     traces=read('compare',root)
     lim={(float(x['min_V']),float(x['max_V']))for x in traces if
-         float(x['R1404'])==14. and x['top_ppm']=='2' and x['drifts']=='2' and float(x['nominal_bank_uF'])==100.}
+         float(x['R1404'])==14.3 and x['top_ppm']=='2' and x['rt_ppm']=='10' and float(x['initial'])==.0005 and x['drifts']=='2' and float(x['nominal_bank_uF'])==100.}
     require(len(lim)==1,'DC limits')
     bounds=lim.pop()
+    controls={(float(x['min_V']),float(x['max_V']))for x in traces if
+              float(x['R1404'])==14. and x['top_ppm']=='2' and x['rt_ppm']=='25' and
+              float(x['initial'])==.001 and x['drifts']=='2' and float(x['nominal_bank_uF'])==100.}
+    require(len(controls)==1,'prior DC bounds')
+    prior=controls.pop()
     film={k:resistance(rows,k)for k in ('nominal','thin','fine')}
     sets=list(settings())
     keys=sorted(set(('nominal'if w=='nominal'else '7628B',w,l)
@@ -218,11 +232,12 @@ def sweep(geom,root):
         # Use low regulation, hot FET and total local leakage on loading.
         # On unloading use high regulation and the low-loss branch.
         working=sign<0
+        legacy=group.startswith("prior14_")
         stated=.00085 if working else .00055
         step=min(.075,slew/6.)/divisor
         args=(.2,.2,.64,ext,.25 if working else .001,2500,.50,.096,step,
-              sign,True,slew,206.8,.512,.21,{True:dc(rows,label)},bounds)
-        r=ctl.plant.stage(args,14.,stated,
+              sign,True,slew,206.8,.512,.21,{True:dc(rows,label)},prior if legacy else bounds)
+        r=ctl.plant.stage(args,14. if legacy else 14.3,stated,
                   (port+'.1',nh or .20,config,bulk,.003))
         demand=r['max_source_V']*r['peak_drive_A']/(4.65*.70)+.005
         # Comparison to the original source envelope is one-sided. A
@@ -283,7 +298,7 @@ def convergence(rows,refined):
 
 
 def inspect(mesh,rows):
-    require(len(mesh)==500 and len(rows)==312,'terminal counts')
+    require(len(mesh)==500 and len(rows)==352,'terminal counts')
     turns={}
     for x in mesh:
         k=x['case'],float(x['manual_nH_mm']),x['drive'],x['read']
@@ -313,9 +328,18 @@ def inspect(mesh,rows):
         okay=margin>=5.-1.e-7 and charge>=0. and burden<=.480
         require(r['within']==str(okay) and (not use or okay),'mounted port response')
         if use:picked.append(r)
+    current=[r for r in rows[:312] if float(r['local_uF'])==.20]
+    legacy=rows[312:]
+    require(len(current)==len(legacy)==40 and len(picked)==216,
+            '0.20 uF current and historical control coverage')
+    for now,old in zip(current,legacy,strict=True):
+        require(old['group']=='prior14_'+now['group'] and all(now[k]==old[k]for k in
+                  ('geometry','port','override_nH_mm','edge_us','sign','local_uF')),
+                '0.20 uF paired controls')
     require(any(float(r['local_uF'])==0. and float(r['raw_guard_mV'])<0. for r in rows)
-        and any(float(r['local_uF'])==.20 and float(r['raw_guard_mV'])<5. for r in rows),
-        'missing port controls')
+            and any(o['port']=='J704' and float(o['raw_guard_mV'])<5. and
+                    float(n['raw_guard_mV'])>5. for o,n in zip(legacy,current,strict=True)),
+            'missing port controls')
     return picked
 
 
@@ -342,7 +366,7 @@ def check(update=False):
     fitted=inspect(m,r)
     convergence(r,retained(HERE/'sensor-term-refined-HOLD.csv'))
     for table,key,value in ((m,'R_mOhm','-1.'),(fitted,'low_V','4.80'),
-            (fitted,'design','False'),(fitted,'u501_peak','.090'),(r,'sign','0')):
+            (fitted,'design','False'),(fitted,'u501_peak','.090'),(r,'sign','0'),(r[312:],'group','distributed')):
         obj=table[0]
         old=obj[key]
         try:

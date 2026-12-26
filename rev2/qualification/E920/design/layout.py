@@ -31,6 +31,7 @@ def xy(v):return round(v.x/1e6,5),round(v.y/1e6,5)
 def iid(s):return str(uuid.uuid5(uuid.NAMESPACE_URL,'e920-layout/'+s))
 # Placement is explicit, including moved parts. All positions are in mm.
 pos={
+    'R521':(74.87,39.30,0,'B'),
     'C534':(73.32,80.435,0,'B'),
     'C535':(61.15,79.25,0,'B'),
     'C536':(48.45,78.9,0,'B'),

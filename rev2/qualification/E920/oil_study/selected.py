@@ -112,12 +112,12 @@ def paired(emit):
     emit('residual',tail)
 
 
-def dynamics(emit):
+def dynamics(emit, arm=choice, table="six"):
     # Monotone step response of three distinct first-order sections.
     # Independent bounds at all vertices and at the extremes of real time.
     rows=[]
     for x,src,c,speed,sgr,sgf in product(
-            (base,choice),(0.,10.),CAP,SPEED,(-1.,1.),(-1.,1.)):
+            (base,arm),(0.,10.),CAP,SPEED,(-1.,1.),(-1.,1.)):
         a,b,c0,d=x
         tau=(a+src)*b/(a+src+b)*c*(1.+.002*sgr)
         gain=1.+c0*(1.+.002*sgr)/(d*(1.-.002*sgr))
@@ -144,7 +144,7 @@ def dynamics(emit):
             exact_ms=exact*.001,conservative_ms=upper*.001,
             residual_after_5ms_uV=1.e6*error(5.e3),residual_after_10ms_uV=1.e6*error(1.e4),
             full_swing_source_slew_V_ms=5.1*1.e3/tau))
-    emit('six-dynamic',rows)
+    emit(table+"-dynamic",rows)
     assert max(r['conservative_ms'] for r in rows if r['A_ohm']==20000.)<10.
     # Compare independent capacitor extremes under arbitrary ramp timing.
     # For a source slope external to the ADC, mismatched pole delays
@@ -157,7 +157,7 @@ def dynamics(emit):
         lag.append(dict(source_ohm=src,skew_ms=skew,rail_mV_ms=rate,
             effective_ms=dt,skew_mV=rate*dt,max_rail_mV_ms_for_1mV=1./dt,
             valid_1mV=rate*dt<=1.))
-    emit('six-skew',lag)
+    emit(table+"-skew",lag)
 
 
 def returns(emit, ratio=32.):

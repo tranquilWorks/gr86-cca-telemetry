@@ -64,7 +64,7 @@ def scenarios():
                 yield f"send-{event}-{outcome}",stop
 
 
-def execute(root,name,stop):
+def execute(root,name,stop,*,trace=None):
     folder=root/(name+"-"+str(stop))
     folder.mkdir()
     old=folder/"AABBCCDD.GR1"
@@ -74,6 +74,7 @@ def execute(root,name,stop):
     assert result.returncode==0,(name,stop,result.stdout[-280:],result.stderr[-450:])
     assert old.read_bytes()==b"previous session"
     rows=list(csv.reader(result.stdout.splitlines()))
+    if trace is not None:trace.extend(rows)
     raw=rows[-1]
     assert raw[0]=="FINAL" and len(raw)==16,raw
     vals=list(map(int,raw[1:]))

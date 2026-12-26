@@ -19,9 +19,10 @@ def rows():
     config=dict(sensor=98,common=22,c503=21,c507=45,harness=128,
                 resistance=raw,coupling=L,pad_esr=.003,ESL=.1,pad_uF=.35,
                 network=pp.portnet)
-    for pin,ff,(ppm,trim) in product(pp.PLUGS,(206.8,233.2),
-            ((2,14.),(2,14.1),(2,14.2),(2,14.3),(5,14.3))):
-        lo,hi=t.port_cold.dc(ppm,trim,2,125.)
+    for pin,ff,(ppm,trim,fitted) in product(pp.PLUGS,(206.8,233.2),
+            ((2,14.,False),(2,14.1,False),(2,14.2,False),
+             (2,14.3,False),(5,14.3,False),(2,14.3,True))):
+        lo,hi=t.port_cold.dc(ppm,trim,2,125.,fitted)
         args=(.2,.2,.64,0.,.25,2500,.5,.096,.1/6.,-1,True,.1,ff,.512,.210,paths,(lo,hi))
         g=5.10/(4.65*.70)
         for mode,gain,dc,offset in (
@@ -33,7 +34,7 @@ def rows():
             bound=.005+q['peak_drive_A']*q['max_source_V']/(4.65*.70)
             high=gain*q['peak_drive_A']+dc
             margin=q['raw_guard_mV']-5.
-            yield dict(mode=mode,port=pin,upper_ppm=ppm,R1404=trim,Cff_nF=ff,
+            yield dict(mode=mode,port=pin,fitted=fitted,upper_ppm=ppm,R1404=trim,Cff_nF=ff,
                  extra_foot_mV=offset*1000.,x_gain=gain,dc_A=dc,
                  start_reg_V=q['DC_V'],pre_step_foot_mV=1.e3*q.get('gfoot',0.),
                  kcl_uV=q.get('error_uV',0.),implied_peak_A=bound,applied_max_A=high,

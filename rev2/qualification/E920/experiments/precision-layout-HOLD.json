@@ -1,0 +1,123 @@
+{
+  "DRC": 0,
+  "ERC": 0,
+  "codes": {
+    "LCSC": "C3956729",
+    "R415": "TNPW08053R30DEEA",
+    "approved": false
+  },
+  "etches": [
+    "as_drawn",
+    "foil80",
+    "extra75"
+  ],
+  "film": {
+    "Bottom": {
+      "apertures": 724,
+      "mask_web_mm": 0.15,
+      "positions": 263
+    },
+    "Top": {
+      "apertures": 591,
+      "mask_web_mm": 0.15,
+      "positions": 187
+    },
+    "added": [],
+    "lands": {
+      "R414": {
+        "corner_span_mm": 0.2,
+        "gap": 1.0,
+        "length": 0.9,
+        "margin_175_mm": 0.1966154,
+        "ratio_120": 2.4370661,
+        "width": 1.45
+      },
+      "R415": {
+        "corner_span_mm": 0.2,
+        "gap": 1.0,
+        "length": 0.9,
+        "margin_175_mm": 0.1966154,
+        "ratio_120": 2.4370661,
+        "width": 1.45
+      },
+      "R911": {
+        "corner_span_mm": 0.2,
+        "gap": 1.0,
+        "length": 0.9,
+        "margin_175_mm": 0.1966154,
+        "ratio_120": 2.4370661,
+        "width": 1.45
+      },
+      "R921": {
+        "corner_span_mm": 0.2,
+        "gap": 1.0,
+        "length": 0.9,
+        "margin_175_mm": 0.1966154,
+        "ratio_120": 2.4370661,
+        "width": 1.45
+      },
+      "R931": {
+        "corner_span_mm": 0.2,
+        "gap": 1.0,
+        "length": 0.9,
+        "margin_175_mm": 0.1966154,
+        "ratio_120": 2.4370661,
+        "width": 1.45
+      }
+    },
+    "physical": 68,
+    "removed": [],
+    "via_faces": 69
+  },
+  "geometry": "2ecf97e2d19e2fa0d376e706878047230ca20ae0a0be51637e8ad88ba548cf64",
+  "nets": 324,
+  "opens": 0,
+  "parent": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
+  "parity": 0,
+  "probe": {
+    "closest_probe": [
+      1.254999,
+      "TP401",
+      "TP402"
+    ],
+    "contact_count": 40,
+    "moved": null,
+    "nearest_courts": [
+      [
+        0.04,
+        "R415",
+        "R412"
+      ],
+      [
+        0.515,
+        "R931",
+        "C931"
+      ],
+      [
+        0.585,
+        "R911",
+        "C911"
+      ],
+      [
+        0.705,
+        "R414",
+        "R413"
+      ],
+      [
+        1.0475,
+        "R921",
+        "U903"
+      ]
+    ],
+    "opposite_pin": [
+      5.849376,
+      "F1",
+      "8"
+    ]
+  },
+  "status": "UNFITTED / HOLD",
+  "tools": [
+    "9.0.9",
+    "10.0.6"
+  ]
+}

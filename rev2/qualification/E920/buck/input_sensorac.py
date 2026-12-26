@@ -85,16 +85,17 @@ def capacity():
 
 def limits(out):
     rows=[]
-    for ppm,K,age,pcb,ir in product((10,25),(0,100,125),(False,True),(0,50),(None,400,40,5)):
-        candidates=[plant.fb(s,ppm,K,age,pcb,ir)for s in product((-1,1),repeat=6)]
+    for trim,ppm,initial in ((14.,10,.001),(14.,25,.001),(14.3,10,.0005)):
+      for K,age,pcb,ir in product((0,100,125),(False,True),(0,50),(None,400,40,5)):
+        candidates=[plant.fb(s,ppm,K,age,pcb,ir,trim_R=trim,initial=initial)for s in product((-1,1),repeat=6)]
         for bound,fn in (('low',min),('high',max)):
             r=fn(candidates,key=lambda q:q['reg_V'])
             for ff in (.2068,.220,.2332):
                 z=r['C1409_zero_Hz']/ff
                 p=r['C1409_pole_Hz']/ff
-                rows.append(dict(ppm=ppm,K=K,life=age,surface_nA=pcb,IR_Mohm=ir or 'open',bound=bound,
+                rows.append(dict(R1404=trim,initial=initial,ppm=ppm,K=K,life=age,surface_nA=pcb,IR_Mohm=ir or 'open',bound=bound,
                       C1409_uF=ff,Vout=r['reg_V'],zero_Hz=z,pole_Hz=p,leak_mV=r['IR_loss_mV'],
-                      power_mW=max(q['top_mW']for q in candidates),design=ir!=5,
+                      power_mW=max(q['top_mW']for q in candidates),design=ir!=5 and initial==.0005,
                       within=4.90<r['reg_V']<5.10 and max(q['top_mW']for q in candidates)<4.))
     write(out/'watch-oil-zero-HOLD.csv',rows)
     normal=[r['Vout']for r in rows if r['design']]
@@ -122,7 +123,7 @@ def frequency(res):
                 PM_ESR=worst['TCJ_esr'],PM_efuse=worst['U501_ohm'])
 
 
-def step(res,limits,trim=14.0):
+def step(res,limits,trim=14.3):
     for ff,te,k,ext,f,sign,damping in product(FF,(.02,.21),(.2,1.47),(0,100),
                                              (2500,8000,40000),(-1,1),(.5,1.)):
         params=.20,k,.64,ext,.25 if sign<0 else .001,f,damping,.096,.075,sign,True,1.,ff*1e3,.512,te
@@ -134,21 +135,24 @@ def controls(res,picks=None):
     # The previous 14.3-ohm branch and life controls share the same
     # instantaneous load, sensor placement and regulator hypothesis.
     picks=picks or ((14.3,1,0.,0.),(14.0,1,.05,.05),
-            (14.0,2,.05,.05),(14.0,3,.05,.05),(14.0,6,.05,.05))
+            (14.0,2,.05,.05),(14.0,3,.05,.05),(14.0,6,.05,.05),
+            *((14.3,h,.05,.05,2,10,.0005) for h in (1,2,3,6)))
     for selection in picks:
         trim,n,spread,path=selection[:4]
         # The 14.3-ohm predecessor also used the earlier 5 ppm upper leg.
         top=selection[4] if len(selection)>4 else (5 if trim==14.3 else 2)
-        c=[plant.fb(z,25,125,True,50.,ir,trim,n,spread,r,top)for z,ir,r in
+        ppm,initial=selection[5:] or (25,.001)
+        fitted=(trim,top,ppm,initial)==(14.3,2,10,.0005)
+        c=[plant.fb(z,ppm,125,True,50.,ir,trim,n,spread,r,top,initial) for z,ir,r in
             product(product((-1,1),repeat=6),(40,None),(0.,path))]
         lim=min(q['reg_V']for q in c),max(q['reg_V']for q in c)
         for ff,te,k,ext,sign in product(FF[:3],(.020,.210),(.20,1.47),(0,100),(-1,1)):
             p=(.20,k,.64,ext,.25 if sign<0 else .001,2500,.50,.096,.075,
                sign,True,1.,ff*1e3,.512,te,res,lim)
-            for fixed,bulk in product((.00055,.00085),(100.,82.,68.)if n==2 and trim==14.0 else (100.,)):
+            for fixed,bulk in product((.00055,.00085),(100.,82.,68.)if n==2 and (trim==14.0 or fitted) else (100.,)):
                 row=plant.stage((*p[:2],p[2]*bulk/100.,*p[3:]),trim,fixed)
-                yield dict(R1404=trim,top_ppm=top,drifts=n,additional_abs=spread,external_trace=path,
-                  min_V=lim[0],max_V=lim[1],nominal_bank_uF=bulk,design=bulk==100. and trim==14.0 and n<=2,**row)
+                yield dict(R1404=trim,rt_ppm=ppm,initial=initial,top_ppm=top,drifts=n,additional_abs=spread,external_trace=path,
+                  min_V=lim[0],max_V=lim[1],nominal_bank_uF=bulk,design=bulk==100. and fitted and n<=2,**row)
 
 
 def run(out,work,board):

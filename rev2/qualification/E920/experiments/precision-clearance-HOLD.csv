@@ -1,0 +1,6 @@
+ref,change,face,x_native_mm,y_native_mm,angle_deg,swept_neighbor,nominal_mm,radial_spare_mm,swept_gap_mm,status
+R414,land,B,52.8,-1.24,180.0,R413,1.825000,1.426669,1.568248,HOLD
+R415,replace,B,46.405,-5.86,90.0,C408,0.605000,0.199026,0.306767,HOLD
+R911,land,B,61.0,69.25,180.0,C911,1.025000,0.660236,0.755925,HOLD
+R921,land,B,66.7125,63.25,90.0,R932,1.640551,1.275786,1.338375,HOLD
+R931,land,B,73.0,68.05,180.0,C931,1.116524,0.751760,0.850312,HOLD

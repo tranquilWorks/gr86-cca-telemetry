@@ -11,7 +11,7 @@ def verify(rows, history, observations, tick, check, worker, synced, closed):
     """Require a real ramp and 74 full clock periods for EVERY accessed card."""
     tick=Decimal(tick)
     pair=2*tick
-    fields=set("attempt off_us off_max_mv t10_us v05_us t90_us stable_us through_us min_mv max_mv error_mv cmd_us cmd_index cmd_arg edge_error_ns rising_ns cmd_high monotone link park_ns parked_mv socket_idle_mv stray_clk".split())
+    fields=set("attempt off_us off_max_mv t10_us v05_us t90_us stable_us through_us min_mv max_mv error_mv cmd_us idle_end_us if_cond_us id_last_us cmd_index cmd_arg edge_error_ns rising_ns cmd_high monotone link park_ns parked_mv socket_idle_mv stray_clk".split())
     check(type(rows) is list and len(rows)==sum(a["access"] is not None for a in history),
           "SD J801 access coverage")
     n=0
@@ -77,6 +77,7 @@ def verify(rows, history, observations, tick, check, worker, synced, closed):
               "SD J801 clock parking")
         link=row["link"]
         reserve=verify_link(link,320,check,reply=bool(a["mount"]))
+        identification(row,a,pair,check)
         # Independent high-resolution summaries and the retained first
         # 74 periods must overlap even when separately rounded.
         low=link["link_period_min_ps"]-reserve
@@ -85,3 +86,56 @@ def verify(rows, history, observations, tick, check, worker, synced, closed):
         check(all((y-x-2*de)*10**9<=high*(1000000+ppm) and
                   low*(1000000-ppm)<=(y-x+2*de)*10**9
                   for x,y in zip(edges,edges[1:])),"SD J801 pulse mismatch")
+
+
+def identification(row,attempt,pair,check):
+    """Count only CMD and DAT0 transfer bits at the actual 320 kHz rate.
+
+    The clocks before each command, bus turnaround and an identification
+    timeout are not transferred bits. A native command occupies all 48 CMD
+    edges. Observe an interrupted attempt only through the prefix reached.
+    """
+    first,idle,cond,last=(row[k] for k in ("cmd_us","idle_end_us","if_cond_us","id_last_us"))
+    link=row["link"]
+    tx,rx=(link[k] for k in ("link_tx_edges","link_rx_edges"))
+    mounted=attempt["mount"] is not None
+    limit=attempt["mount"] if mounted else attempt["abort"]
+    check(first<=last<=limit-pair and idle>=0 and cond>=0 and
+          (not idle or first+pair<=idle<=last) and
+          (not cond or idle>0 and idle+pair<=cond<=last),"SD J801 identification order")
+
+    def places(span):
+        # A sampling window with N bits takes at least N-1 periods.
+        # Allow both timestamp errors when disproving impossible counts.
+        return 1+int((span+pair)*321600//1000000)
+
+    # Before clock selection the host sends commands on CMD only. Give
+    # an interrupted capture both lines for RX and every instant between
+    # endpoints, except the observed quiet interval, if already reached.
+    available=places(idle-first)+places(last-cond) if cond else places(last-first)
+    check(tx<=available and tx+rx<=2*available,"SD J801 identification capacity")
+    if idle:
+        # The logger's CMD0, the driver's CMD52 and then its own CMD0.
+        check(tx>=3*48 and (idle-first-pair)*321600>=143*1000000,
+              "SD J801 driver idle")
+    if cond:
+        # Successful native CMD0 waits 20 ticks before CMD8. A first
+        # partial tick costs one, then take 250 ppm off the remaining
+        # 19 ms. Require this measured gap. This is a commissioning
+        # criterion, not a wall-time guarantee under delayed tick service.
+        check(1000000*(cond-idle-pair)>=19000*999750,"SD J801 idle interval")
+    if not mounted:
+        return
+    # Mandatory SD-memory subset including IF_COND, CMD5, one ACMD41
+    # pair, CID, RCA, CSD, SELECT and one SCR pair and the first CMD13 status. Allow a failed SDIO
+    # probe and no CMD8 reply. CID/CSD are R2. SCR is 8 bytes plus start,
+    # CRC16 and end on DAT0. Ignore other responses in the lower bound.
+    check(idle and cond,"SD J801 missing driver chronology")
+    check(tx>=14*48 and tx%48==0 and rx>=7*48+2*136+82,
+          "SD J801 identification frames")
+    # CMD is half-duplex. Even granting the earliest possible retry
+    # before the quiet gap, at least these responses must fit after it.
+    before=places(idle-first)//48
+    commands=max(11*48,tx-before*48)
+    check((last-cond-pair)*321600 >= (commands+7*48+2*136-1)*1000000,
+          "SD J801 response interval")

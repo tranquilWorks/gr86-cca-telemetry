@@ -8,18 +8,22 @@ from itertools import product
 from math import exp,log,sqrt
 from report import require
 
-# Hypothetical pairs retain the fitted lower resistors. No availability,
+# Only the 20k/16k pair has 499 ohm lower arms. No availability,
 # temperature, analog noise or calibration credit follows from these trials.
-PAIRS=((12700.,10000.),(18000.,14300.),(22600.,18000.),(24900.,20000.))
+PAIRS=((12700.,10000.),(18000.,14300.),(22600.,18000.),(24900.,20000.),(20000.,16000.))
 RX=1./(1./(10000.+2490.+15.8)+1./(4990.+1000.))
 CXS=(13.2+128.+28.+6.65+2.135,66.+200.+44.+20.+6.1,
      102.96+288.+68.64+31.2+9.516)
 OILS=(64.+18.71*.2,100.+18.71,144.+18.71*1.1*1.15*1.02,144.+18.71*1.1*1.15*1.02+100.)
 
 
+def lower(top):
+    return 499. if top==20000. else 1000.
+
+
 def taps(top,local,shift):
     rt=top*.99
-    rb=1010.
+    rb=1.01*lower(top)
     ratio=rb/(rt+rb)
     # R1218 and the voltage divider, allowing 5% on R1218. No current
     # through the optional external harness or the ethanol pull-up.
@@ -37,13 +41,14 @@ def paired(top,cap,ioil,cx,current,release,tail,local=1.56,shift=0.,start=5.1):
     # explicitly. The divider resistor carries (Vo-Vf)/Rt, including
     # charge that flows back from the input capacitor on the descent.
     gt=1./(top*.99)
-    gb=1./1010.
+    rb=lower(top)*1.01
+    gb=1./rb
     gl=1./105000.
     tr=1000.*((gt+gl)/cap+(gt+gb)/local)
     det=1.e6*(gt*gb+gt*gl+gb*gl)/(cap*local)
     fast=.5*(tr+sqrt(tr*tr-4.*det))
     to,tf=fast/det,1./fast
-    ie=r*(ioil*.001-shift/(top*.99+1010.))
+    ie=r*(ioil*.001-shift/(top*.99+rb))
     tx=RX*cx*.001
     tp=tx*log((4.125+RX*current*.001)/(release+RX*current*.001))
     rt=1./(1./RX+tail*.001/release)
@@ -117,6 +122,19 @@ def paired_table(emit):
                        (0.,.25,.5,1.,2.,3.,5.,7.5,10.,20.,50.)):
         trials.append(paired(12700.,oil,load,cx,55.,1.8,tail))
     emit("oil-paired",trials)
+    # Hold loading, stored charge and return variation at their simultaneous
+    # adverse endpoints. Add 1 uA pin current and 100 mV reversal afterwards.
+    present=[]
+    for oil,load,cx,tail,shift in product(OILS,(0.,.3,1.,7.5,75.),CXS,
+                       (0.,.25,.5,1.,2.,3.,5.,7.5,10.,20.,50.),(0.,.05)):
+        point=paired(20000.,oil,load,cx,55.,1.8,tail,shift=shift,start=5.30)
+        # A constant 1 uA can lift the input by no more than Rb times
+        # the current even with the upper branch open.
+        point["guard_mV"]=point["margin_mV"]-100.-.50399
+        present.append(point)
+    emit("oil-256-paired",present)
+    require(min(r["guard_mV"] for r in present)>0. and len(present)==1320,
+            "passive input under joint charge and return reversal")
     cutoffs=[]
     for c,load,cx,active,release in product(OILS,(0.,.3,1.,7.5,75.),CXS,
                        (10.,55.),(1.8,2.7)):
@@ -144,7 +162,7 @@ def paired_table(emit):
           and r["oil_mA"]==0. for r in native) and
             all(not r["crossing_before_3V"] for r in native if r["oil_mA"]>=7.5),
             "live oil discharge cases")
-    print("U502 finite source crossings, no harness storage / 7.5mA or higher",
+    print("255 U502 finite source crossings, no harness storage / 7.5mA or higher",
         sum(r["crossing_before_3V"] for r in native),
         sum(r["crossing_before_3V"] for r in native if r["oil_mA"]>=7.5))
 
@@ -153,23 +171,24 @@ def choices(emit):
     out=[]
     for (top,feedback),external,shift in product(PAIRS,(5.10,5.15,5.30,5.55,9.,16.),
                                                            (0.,.015,.050)):
-        gain=(feedback+1000.)/(top+1000.)
+        lo=lower(top)
+        gain=(feedback+lo)/(top+lo)
         k,leak,tau,off=taps(top,1.56,shift)
         # Nominal first trim is checked against the logger's pre-existing
         # constant and against both signs of independent initial error.
         def nominal(sign):
             leg=top*(1.-sign*.0001)
             g=feedback*(1.+sign*.0001)
-            bottom=1000.*(1.+sign*.0001)
-            return bottom/(leg+bottom)*(1.+g/(1000.*(1.-sign*.0001)))
+            bottom=lo*(1.+sign*.0001)
+            return bottom/(leg+bottom)*(1.+g/(lo*(1.-sign*.0001)))
         low,high=nominal(-1.),nominal(1.)
         maximum=max(abs(v/.8047847652-1.) for v in (low,high))*5100.
         out.append(dict(input_top=top,feedback=feedback,external_V=external,
             GND_V=shift,gain=gain,gain_100ppm_low=low,gain_100ppm_high=high,
             trim_at_5V1_worst_mV=maximum,trim_spare_before_other_errors_mV=40.-maximum,
             unloaded_high_V=external*k+off,unloaded_300mV_spare_mV=(.30-external*k-off)*1000.,
-            abs_zero_sink_bound_uA=(external/(top*.99)+shift/990.)*1e6,
-            pin_lag_ms=tau,noise_gain=1.+feedback/1000.,
+            abs_zero_sink_bound_uA=(external/(top*.99)+shift/(lo*.99))*1e6,
+            pin_lag_ms=tau,noise_gain=1.+feedback/lo,
             oil_decay_R=leak))
     emit("oil-alternatives",out)
     by=lambda top:min(q["unloaded_300mV_spare_mV"] for q in out if
@@ -188,13 +207,14 @@ def candidates():
     # Resolve R906, R128, C168 and the individual input branches to
     # assess the common/fast-node approximation. Use the four observed
     # oil output groups and a calibrated screen just above the threshold.
-    for top,oil,curr,x,drop in product((12700.,22600.,24900.),OILS[1:3],
+    for top,oil,curr,x,drop in product((12700.,22600.,24900.,20000.),OILS[1:3],
          (0.,.30),(0.,7.5,20.),(None,.2,.3,.4)):
         row=paired(top,oil,curr,CXS[0],55.,1.8,x)
         dr=.0 if drop is None else drop
         tic=4.125*1000./5990.
         final=row['oil_to3V_ms']
-        begin=5.10*1010./(top*.99+1010.)
+        rb=1.01*lower(top)
+        begin=5.10*rb/(top*.99+rb)
         ctrl='0' if drop is None else f'max(0,V(pin)-V(a)-{drop})'
         net=f"""Oil finite charge after X isolation
 .options method=gear reltol=.00001 abstol=1e-11 vntol=1e-8
@@ -218,7 +238,7 @@ Bx x 0 i=.055*(1-v(mode))+v(mode)*max(0,V(x))*{x}m/1.8
 Co oil 0 {oil:.12g}u ic=5.10
 R1218 oil 0 105000
 R521 oil pin {top*.99:.12g}
-R522 pin 0 1010
+R522 pin 0 {rb:.12g}
 C521 pin 0 1.56u ic={begin:.12g}
 Io oil 0 {curr}m
 Bclamp pin sense i={ctrl}
@@ -242,6 +262,8 @@ def correlate(emit,spice,write):
     from tempfile import TemporaryDirectory
     jobs=list(candidates())
     materialize('oil-paired.cir',jobs[4][2],write)
+    current=next(net for r,d,net in jobs if r["top_ohm"]==20000. and d is None)
+    materialize("oil-256-paired.cir",current,write)
     if spice:
         out=[]
         with TemporaryDirectory() as w:
@@ -272,10 +294,13 @@ def correlate(emit,spice,write):
     unbound=[r for r in rows if sel(r) and float(r['tail_mA_at_1V8'])>0.]
     adverse=[float(r['voltage_guard_mV']) for r in unbound]
     delta=max(abs(float(r['deviation_mV'])) for r in unbound)
-    require(len(rows)==144 and min(adverse)<0. and max(adverse)>0. and
+    require(len(rows)==192 and min(adverse)<0. and max(adverse)>0. and
         delta<2. and max(float(r['injection_uA']) for r in rows)<1000. and
         min(float(r['voltage_guard_mV']) for r in rows if
-            float(r['input_ohm'])>=22600. or float(r['tail_mA_at_1V8'])==0.)>0.,
+            float(r['input_ohm'])>=20000. or float(r['tail_mA_at_1V8'])==0.)>0.,
           'charge transfer or voltage knee controls')
-    print("U502 paired X dip adverse, max nonzero-tail deviation mV",
+    fitted=[float(r['voltage_guard_mV']) for r in rows if float(r["input_ohm"])==20000.]
+    require(len(fitted)==48 and min(fitted)>150.,"passive fitted discharge")
+    print("256 U502 passive voltage spare mV",min(fitted))
+    print("255 U502 paired X dip adverse, max nonzero-tail deviation mV",
           min(adverse),delta)

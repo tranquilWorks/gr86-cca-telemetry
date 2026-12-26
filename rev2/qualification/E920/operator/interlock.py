@@ -202,8 +202,12 @@ def trial(event,mode,stimulus):
     # Bound the new RSE switch independently of the U802 data channels.
     # Clock-off and latest sustained VIL are both in TIMES. No second
     # grace period after the 1.30/2.20 us isolation deadline.
-    check(d['clock_open_ns']<=d['bus_open_ns'] and
-          d['clock_vil_ns']-d['clock_sel_ns']+span<=80 and
+    # An already-low clock uses the disconnection itself as the VIL
+    # marker. Allow both endpoint errors on coincidence, but neither
+    # timestamp can grant extra time to finish this handoff.
+    opened,low=d['clock_open_ns'],d['clock_vil_ns']
+    check(opened<=d['bus_open_ns'] and low+span>=opened and
+          max(opened,low)-d['clock_sel_ns']+span<=80 and
           (not d['clk_open_high'] or d['clock_vil_ns']>=d['clock_open_ns']+span),
           'clock clamp timing')
     check(2700000+u<=d['clock_supply_min_uv']<=d['clock_supply_max_uv']<=3600000-u and
@@ -272,13 +276,32 @@ def active(event,speed,phase,stim):
         check(event['host_rises']==0 and event['clk_open_high']==event['host_turn']==0,"SD link absent transfer")
         return
     sd_link.verify(d,speed,check)
-    span=2*(event["edge_err_ns"]+event["skew_ns"])
+    edge=event["edge_err_ns"]+event["skew_ns"]
+    span=2*edge
+    if "gate_low_ns" in event:
+        # Count only where a physical GPIO39 edge could still fit.
+        # Take the widest observation and shortest forced LOW span,
+        # with a possible boundary edge in each remaining piece.
+        first=event["clock_open_ns"]-edge
+        last=event["clock_open_ns"]+10000+edge
+        left=min(last,event["gate_low_ns"]+edge)
+        right=max(first,event["gate_park_ns"]-edge)
+        possible=sum(1+dt*speed*201//200000000 for dt in (left-first,last-right) if dt>0)
+        check(event["host_rises"]<=possible,"clock rises while parked")
+    # Every observed powered transaction needs a real load after arm.
+    # The discharged socket cannot start under the sustained 100 µA
+    # ceiling. R809 alone draws over 280 µA even at 0.30 V. A forced
+    # U801 interruption can precede the last bit on stored energy.
+    check(event["switch_idle_ns"]-event["switch_err_ns"]>event["arm_ns"]+edge,
+          "switch idle before arm")
     check(event["arm_ns"]+110000000+span<=begin<end and
           end+span<event["valid_to_ns"] and end<=event["last_pass_ns"] and
           1000*(end-begin-span)>=d["link_period_max_ps"],"SD link trace span")
     # CMD and DAT0 are the only data lines. Count qualified transfer
     # bits, each driven by one endpoint, including both boundary bits.
-    cycles=(end-begin+span)*speed*201//200000000+1
+    # CMD/DAT tails can outlast CLK. Neither line can add transfer
+    # bits after physical clock isolation, even with a later bus marker.
+    cycles=(min(end,event["clock_open_ns"])-begin+span)*speed*201//200000000+1
     check(d["link_tx_edges"]+d["link_rx_edges"]<=2*cycles,"SD link impossible transfer count")
 
 

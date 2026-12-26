@@ -32,6 +32,8 @@ Use the pinned toolchains and dependencies in the linked subsystem instructions.
 | `NGSPICE`, `RSVG` | ngspice 39 in batch mode and rsvg-convert. Keep the shared data/code-model libraries available. |
 | Native build | Bash, Git, GNU C++ compiler, OpenSSL, patch and the numerical Python dependencies in [power replay](buck/REPLAY.md) and [thermal replay](thermal/README.md) |
 | `ARDUINO_CLI`, `ARDUINO_CLI_CONFIG`, `ESP32_CORE`, `ESP32_TOOLS` | CLI 1.3.1, its configuration, esp32 3.3.6 core directory and Arduino esp32 tools. Keep the vendored NimBLE-Arduino 2.3.6 and the [specified image recipes](images/README.md). |
+| `TI_63070_MODEL`, `TS3USB221A_MODEL` | External TI model archives [SLVMBP8A](experiments/sensor/README.md) and [SCDM218](experiments/CLOCK.md). The latter supplies evidence for a different RF switch, with limits on transfer. |
+| `TY_MLCC_MODELS` | External directory of 259 public models with pinned responses, including the [133 baseline](experiments/BIAS.md) and [two sets of 63](experiments/TEN.md). |
 
 The following groups may be run separately against the **same clean tree**. Do not run the regeneration or recording variants that overwrite issued files as a check.
 
@@ -41,6 +43,7 @@ python3 -B verify.py --full --group station --jobs 4
 python3 -B verify.py --full --group main --jobs 4
 python3 -B verify.py --full --group auxiliary --jobs 4
 python3 -B verify.py --full --group case --jobs 4
+python3 -B verify.py --full --group experiments --jobs 4
 git status --short
 ```
 
@@ -49,6 +52,7 @@ git status --short
 * **Main** replays the [5 V path](buck/REPLAY.md), physical shunt and winding, startup and interruption, the input network and [heat transfer](thermal/README.md). Keep the signed margins for each width and the hot, low-efficiency and off-envelope cases.
 * **Auxiliary** reruns the [logic rail, GNSS and discharge](auxiliary/README.md) and [hardware inhibit](interlock/README.md) including the displaced controller as an adverse control. For interrupted long jobs use the subsystem's independent generation and comparison steps. A partial cache or unexamined successful process exit cannot attest an entire sweep.
 * **Case** checks [mechanical and thermal assumptions](case/README.md) and the independent [live source](case/SOURCE.md). Compare insulation, contact load, sink and enclosure limits with the exact proposed construction.
+* **Experiments** compares the issued design with [isolated circuit and layout trials](experiments/README.md), including 37 conductor meshes, four original native variants and three mixed-bank projects. It also runs the socket, startup, recharge, thermal, supplier and calibration controls. Full reproduction needs the pinned external data in the table above. Use the [separate commands](experiments/README.md#repeat-from-e920) to split the run. Preserve every group including any retained adverse case. A successful comparison means that the trials reproduced. The alternatives have no issued factory configuration.
 
 ## Controls and provenance
 

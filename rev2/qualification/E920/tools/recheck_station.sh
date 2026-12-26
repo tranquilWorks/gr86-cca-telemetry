@@ -62,7 +62,9 @@ python3 -B recorder/recovery.py
 python3 -B recorder/rollover.py
 python3 -B recorder/continuity.py
 python3 -B recorder/retirement.py
+python3 -B recorder/publication.py
 python3 -B recorder/debounce.py
+python3 -B recorder/priority.py
 python3 -B recorder/phase.py
 python3 -B recorder/receive.py
 python3 -B recorder/parking.py
@@ -84,6 +86,7 @@ if ((rebuild)); then
   for side in a b; do
     python3 -B auxiliary/slot_driver.py "$work/$side/cca_telemetry.ino.elf" "$ESP32_TOOLS"
     python3 -B images/route.py "$work/$side/cca_telemetry.ino.elf" "$ESP32_TOOLS"
+    python3 -B images/worker_lock.py "$work/$side/cca_telemetry.ino.elf" "$ESP32_TOOLS"
   done
 fi
 for step in ledger intake readback rfq; do

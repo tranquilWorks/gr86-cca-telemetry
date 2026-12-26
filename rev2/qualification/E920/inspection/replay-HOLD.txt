@@ -2,16 +2,17 @@ $ python3 -B inspection/launch_trial.py
 PASS 96 signed sub-sample launch integrations, cycle and sliding boundaries
 PASS cold and warm launch, signed displacement and a full 12 ms after each EN
 PASS reindexed pre-830 mV dropout, edge cuts and steady EN guards
-PASS 61 supplementary sensor refusals. Engineering HOLD only.
+PASS 65 supplementary sensor refusals. Engineering HOLD only.
 exit=0
 $ python3 -B operator/product.py
 PASS native board, netlist, full population, reference and both image/readback identities
 FACTORY 450 OWNER U401 only {'BARE_PCB': 42, 'DNP': 5, 'FACTORY_SMT': 440, 'FACTORY_THT': 10, 'OWNER': 1} HOLD
 exit=0
 $ python3 -B tools/product_test.py
-PASS 408 stale or internally inconsistent board, population, image and release identities refused
+PASS 434 stale or internally inconsistent board, population, image and release identities refused
 PASS 108 stale factory tables, wrong demand, owner, dry film, positions and processing refused
 PASS stale logger bundle, swapped applications and packages, historical GR1 ID and altered readback or source receipts refused
+PASS SD coverage and RAW return at one tick or ns either side
 PASS guarded electrical equalities, strict U202 floor, inclusive four-node bounds and 4180/4181 us discharge
 exit=0
 $ python3 -B tools/receipt_test.py
@@ -120,11 +121,11 @@ PASS 216 U801 opening captures, 42 retained A08 files and 61 refusals. Synthetic
 exit=0
 $ python3 -B inspection/interlock_trial.py
 PASS 24 isolation profiles and 12 actual phase records, six card-side controls, scope provenance and terminal clearance
-PASS 808 independent interlock refusals. Synthetic HOLD.
+PASS 950 independent interlock refusals. Synthetic HOLD.
 PASS 157 independent charger refusals and 9 ordered U406 release paths. Synthetic HOLD.
 PASS 102 independent A01 load refusals and staged energy survey. Synthetic HOLD.
 PASS F1 boot epoch, independent UART cuts and simultaneous conversion refusal
-PASS 134 independent A07 pressure refusals, archived scopes and first report timing
+PASS 200 independent A07 pressure refusals, archived scopes and first report timing
 exit=0
 $ python3 -B inspection/clock_trial.py
 PASS 256 compressed versus rational edge trials, refused 168 within screen 88
@@ -139,7 +140,8 @@ PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
-Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '954000', 'write': '969000', 'sync': '1962000'}
+PASS compressed 1 ms worker withheld from physical evidence
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '994000', 'write': '1009000', 'sync': '2002000'}
 E911 | BOX retained at_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
 E911 | BOX retained after_hello | REVIEW | 135008 us expiry 3000000 us recovery | manual only
 E911 | BOX power at_hello | REVIEW | 130008 us expiry 3000000 us recovery | manual only
@@ -161,7 +163,7 @@ E911 | BOX missing camera original | REJECT | outage original
 E911 | BOX disputed clock | REJECT | outage clock windows
 E911 | BOX replacement DARK summary | REJECT | outage summary
 E911 | BOX absent originals | REJECT | damaged outage archive
-E911 | SD 965 off, open [990,1040), detect 1117, sync 2275 ms, contact HOLD | REVIEW | manual only
+E911 | SD 1005 off, open [1030,1080), detect 1157, sync 2355 ms, contact HOLD | REVIEW | manual only
 E911 | SD only count changed to zero | REJECT | SD retry counters
 E911 | compiled ETIMEDOUT open 25-75 ms | clocks [20000, 20000] kHz | seated,slow,final,host_errno,errors,interrupted (1, 0, 20000, 110, 1, 0)
 E911 | SD ETIMEDOUT open 25-75 ms | REVIEW | manual only
@@ -365,6 +367,20 @@ E910 | SD J801 park boundary | REVIEW | manual only
 E910 | SD J801 socket residual | REJECT | clock parking
 E910 | SD J801 socket pre-edge | REJECT | clock parking
 E910 | SD J801 floating park | REJECT | fields or order
+E910 | SD J801 compressed enumeration | REJECT | identification order
+E910 | SD J801 unbounded command count | REJECT | identification capacity
+E910 | SD J801 unbounded reply count | REJECT | identification capacity
+E910 | SD J801 partial first command | REJECT | driver idle
+E910 | SD J801 truncated command | REJECT | identification frames
+E910 | SD J801 missing command | REJECT | identification frames
+E910 | SD J801 half duplex collision | REJECT | response interval
+E910 | SD J801 truncated reply | REJECT | identification frames
+E910 | SD J801 no driver observation | REJECT | missing driver chronology
+E910 | SD J801 no quiet interval | REJECT | idle interval
+E910 | SD J801 quiet interval guarded | REVIEW | manual only
+E910 | SD J801 short response | REJECT | response interval
+E910 | SD J801 CMD0 just before mount | REJECT | identification order
+E910 | SD J801 late identification | REJECT | identification order
 E910 | SD J801 unobserved aperture | REJECT | SD link host aperture
 E910 | SD J801 setup guard | REJECT | SD link card timing
 E910 | SD J801 hold guard | REJECT | SD link card timing
@@ -381,11 +397,11 @@ E910 | SD J801 missing ppm | REJECT | SD link uncertainty
 E910 | SD J801 mixed pulses | REJECT | pulse mismatch
 E910 | SD J801 not identification | REJECT | SD link period
 E910 | SD J801 command after mount | REJECT | command order
-E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=763000 data=778000 sync=1771000 | elapsed from F1 with errors 2168020 us
+E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=803000 data=818000 sync=1811000 | elapsed from F1 with errors 2208020 us
 E910 | SD compiled 0 ms delay | REVIEW | manual only
-E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=763000 data=778000 sync=1771000 | elapsed from F1 with errors 2168020 us
+E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=803000 data=818000 sync=1811000 | elapsed from F1 with errors 2208020 us
 E910 | SD compiled abandoned queue | REJECT | SD abandoned before remount
-E910 | SD worker delay 3100 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=3863000 data=3878000 sync=4871000 | elapsed from F1 with errors 5268020 us
+E910 | SD worker delay 3100 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=3903000 data=3918000 sync=4911000 | elapsed from F1 with errors 5308020 us
 E910 | SD compiled 3100 ms delay | REJECT | late recording
 E910 | SD mount +0 ms claimed sync after 25 ms | REJECT | durable sync timer
 E910 | SD mount +0 ms claimed sync after 40 ms | REJECT | durable sync timer
@@ -398,6 +414,8 @@ E910 | SD offline beyond total | REJECT | SD impossible record counts
 E910 | SD impossible depth | REJECT | SD UART queue
 E910 | SD allocator mismatch | REJECT | SD UART queue
 E910 | SD impossible backlog | REJECT | SD UART queue
+E910 | SD queued beyond reported | REJECT | SD pending above admitted
+E910 | SD no room for synced record | REJECT | SD pending above admitted
 E910 | SD missing active generation | REJECT | SD UART SD session
 E910 | SD invented active generation | REJECT | SD session generation
 E910 | SD zero active generation | REJECT | SD session generation
@@ -554,13 +572,13 @@ SD enabled=0 t=200000
 SD enabled=1 t=839000
 SD enabled=0 t=849000
 SD enabled=1 t=1036000
-SD enabled=0 t=2516000
-SD enabled=0 t=2516000
-SD enabled=0 t=2516000
+SD enabled=0 t=2556000
+SD enabled=0 t=2556000
+SD enabled=0 t=2556000
 worker,detect,enable,access,mount,write,sync
 200000,804000,839000,0,0,0,0
-200000,1001000,1036000,1150000,1151000,1166000,2159000
-E99 | P3 SD enable 839, open 847, off 849, detect 1001, sync 2159 ms | REVIEW | manual only
+200000,1001000,1036000,1150000,1191000,1206000,2199000
+E99 | P3 SD enable 839, open 847, off 849, detect 1001, sync 2199 ms | REVIEW | manual only
 E99 | P3 SD opening erased | REJECT | pre-access opening
 E99 | P3 SD before enable | REJECT | early SD enable
 E99 | P3 SD at enable | REJECT | early SD enable
@@ -577,12 +595,12 @@ E99 | P3 SD corrected discharge 150001 us | REVIEW | manual only
 E99 | P3 SD late measured off governs discharge | REJECT | early retry
 E99 | P3 SD fabricated access during power bounce | REJECT | attempt access
 E99 | P3 SD third seated initialization | REJECT | second mount failure needs removal
-E99 | P3 SD media retry None at 1465020 | REJECT | missing media error
-E99 | P3 SD media retry ENOSPC at 1465020 | REJECT | unauthorized seated
-E99 | P3 SD media retry EIO at 1465020 | REJECT | unauthorized seated
-E99 | P3 SD media retry EAGAIN at 1465019 | REJECT | early retry
-E99 | P3 SD media retry ETIMEDOUT at 1465020 | REVIEW | manual only
-E99 | P3 SD media retry EAGAIN at 1465021 | REVIEW | manual only
+E99 | P3 SD media retry None at 1505020 | REJECT | missing media error
+E99 | P3 SD media retry ENOSPC at 1505020 | REJECT | unauthorized seated
+E99 | P3 SD media retry EIO at 1505020 | REJECT | unauthorized seated
+E99 | P3 SD media retry EAGAIN at 1505019 | REJECT | early retry
+E99 | P3 SD media retry ETIMEDOUT at 1505020 | REVIEW | manual only
+E99 | P3 SD media retry EAGAIN at 1505021 | REVIEW | manual only
 E99 | P3 BLE before sync | REVIEW | manual only
 E99 | P3 BLE after sync with power held | REVIEW | manual only
 E99 | P3 BLE last covered microsecond | REVIEW | manual only
@@ -677,6 +695,19 @@ REJECT routine ['files'] sequence clock order or UTC day
 REJECT routine ['files'] premature receipt
 REJECT routine ['files'] unregistered provision archive
 PASS 35 prewrite, raw, station custody and shutdown refusals
+REJECT routine ['files'] SD J801 identification frames
+REJECT routine ['files'] SD J801 identification frames
+REJECT routine ['files'] SD J801 identification capacity
+REJECT routine ['files'] SD J801 identification capacity
+REJECT routine ['files'] SD J801 identification order
+REJECT routine ['files'] SD J801 identification order
+REJECT routine ['files'] SD J801 idle interval
+PASS 7 routine identification refusals and tick neighbor
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD pending above admitted
+PASS 4 routine recovery and pending count refusals with limiting neighbors
 REJECT routine ['files'] routine BLE or sync deadline
 REJECT routine ['files'] routine BLE or sync deadline
 REJECT routine ['files'] routine BLE or sync deadline
@@ -734,7 +765,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 f1de250c6dfd207e6086248b75b6367aaf203b03eb330e1f05825785285419ca ce7f57d173d4705e765bc9066b3371b8b70ab96064ff004fa9d4e5251c9df8af
+Full parent and child SHA256 9e2e7ebe2220803af59e6c6d83285927ba3a4a57f6c59f4df96abd57f14c9e30 1e42ec3280d91671167932b53fe5a3725fed2caabbd16903d1f3799ad65d60a1
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked
@@ -752,7 +783,8 @@ PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
-Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '954000', 'write': '969000', 'sync': '1962000'}
+PASS compressed 1 ms worker withheld from physical evidence
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '994000', 'write': '1009000', 'sync': '2002000'}
 REFUSED provision missing or ambiguous readback
 REFUSED provision pre-boot readback mismatch
 REFUSED provision nonblank flash, segregate and preserve
@@ -797,6 +829,18 @@ REFUSED phase A07 oil C501 C533 effective
 REFUSED phase A07 oil warm prebias
 REFUSED phase A07 oil dVdT discharge
 REFUSED phase A07 oil U502 input current
+REFUSED phase A07 oil stimulus dwell
+REFUSED phase A07 oil excitation skew
+REFUSED phase A07 oil stimulus dwell
+REFUSED phase A07 oil U502 extrema
+REFUSED phase A07 oil U502 supply tail
+REFUSED phase A07 oil U502 forced input
+REFUSED phase A07 oil U502 voltage
+REFUSED phase A07 oil U502 input current
+REFUSED phase A07 oil U502 test settings
+REFUSED phase A07 oil U502 return reversal
+REFUSED phase A07 oil U502 forced input
+REFUSED phase A07 oil coverage
 REFUSED phase A07 oil socket excitation
 REFUSED phase A07 oil duplicate or missing waveform
 REFUSED phase A07 oil waveform ownership
@@ -829,6 +873,7 @@ REFUSED postflash A01 load source exceeds branches rms
 REFUSED postflash A01 load source exceeds branches hot_rms
 REFUSED postflash A01 load source exceeds branches roll100
 REFUSED postflash A01 load integral or RMS F101
+REFUSED startup_uart SD opening before recovery
 REFUSED startup_uart SD boot identity or replay
 REFUSED startup_uart SD boot identity or replay
 REFUSED startup_uart SD boot identity or replay
@@ -929,6 +974,10 @@ REFUSED power_cuts restart prebias
 REFUSED power_cuts restart prebias
 REFUSED power_cuts restart prebias
 REFUSED power_cuts premature restart prebias
+REFUSED power_cuts incomplete SD coverage
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 enable before withdrawal
+REFUSED power_cuts U1402 RUN orphan sensor
 REFUSED power_cuts interlock index identity
 REFUSED power_cuts interlock index identity
 REFUSED power_cuts interlock index identity
@@ -949,6 +998,7 @@ REFUSED power_cuts interlock clock select and VIL
 REFUSED power_cuts interlock clock terminal levels
 REFUSED power_cuts interlock clock drive
 REFUSED power_cuts interlock clock drive
+REFUSED power_cuts interlock switch idle before arm
 REFUSED power_cuts interlock switch extinction
 REFUSED power_cuts interlock switch extinction
 REFUSED power_cuts interlock switch extinction
@@ -994,6 +1044,16 @@ REFUSED power_cuts interlock selector open overlaps sweep
 REFUSED power_cuts interlock veto logic levels
 REFUSED power_cuts interlock veto PG and shunt
 REFUSED power_cuts interlock forced gate origin
+REFUSED power_cuts interlock veto MCU withdrawal
+REFUSED power_cuts interlock veto latency
+REFUSED power_cuts interlock clock rises while parked
+REFUSED power_cuts interlock veto worker rearm
+REFUSED power_cuts interlock veto worker sync
+REFUSED power_cuts interlock veto header timer
+REFUSED power_cuts interlock veto recovery overlap
+REFUSED power_cuts interlock veto recovery overlap
+REFUSED power_cuts interlock veto rail mismatch
+REFUSED power_cuts interlock clock clamp timing
 REFUSED power_cuts interlock veto rail mismatch
 REFUSED power_cuts interlock veto capture aperture
 REFUSED power_cuts interlock veto clear timing
@@ -1342,7 +1402,7 @@ REFUSED power_cuts U1402 shutdown order
 REFUSED power_cuts U1402 false enable on shutdown
 REFUSED power_cuts U1402 false enable on shutdown
 REFUSED power_cuts late SD discharge
-PASS 467 native binding, 5V, rail dwell, shutdown and GNSS refusals
+PASS 482 native binding, 5V, rail dwell, shutdown and GNSS refusals
 REFUSED provision missing or ambiguous readback
 REFUSED provision missing or ambiguous readback
 REFUSED provision missing or ambiguous readback
@@ -1379,7 +1439,7 @@ REFUSED provision sequence clock order or UTC day
 REFUSED provision premature receipt
 REFUSED provision unregistered provision archive
 PASS 35 prewrite, raw, station custody and shutdown refusals
-PASS representative blank -> two targets -> station -> A01 -> installed phase, 614 refusals, automatic release False
+PASS representative blank -> two targets -> station -> A01 -> installed phase, 642 refusals, automatic release False
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
 $ python3 -B inspection/fit_trial.py
@@ -1395,7 +1455,8 @@ PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
-Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '954000', 'write': '969000', 'sync': '1962000'}
+PASS compressed 1 ms worker withheld from physical evidence
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '994000', 'write': '1009000', 'sync': '2002000'}
 REJECT routine ['qualification_sha256'] A09 predates independent inspection
 REJECT routine ['qualification_sha256'] routine order I02
 E910 | S3 signed A09 overlapping I07 and unit starting during A09 | REJECT | routine order
@@ -1443,6 +1504,19 @@ REJECT routine ['files'] sequence clock order or UTC day
 REJECT routine ['files'] premature receipt
 REJECT routine ['files'] unregistered provision archive
 PASS 35 prewrite, raw, station custody and shutdown refusals
+REJECT routine ['files'] SD J801 identification frames
+REJECT routine ['files'] SD J801 identification frames
+REJECT routine ['files'] SD J801 identification capacity
+REJECT routine ['files'] SD J801 identification capacity
+REJECT routine ['files'] SD J801 identification order
+REJECT routine ['files'] SD J801 identification order
+REJECT routine ['files'] SD J801 idle interval
+PASS 7 routine identification refusals and tick neighbor
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD opening before recovery
+REJECT routine ['files'] SD pending above admitted
+PASS 4 routine recovery and pending count refusals with limiting neighbors
 REJECT routine ['files'] routine BLE or sync deadline
 REJECT routine ['files'] routine BLE or sync deadline
 REJECT routine ['files'] routine BLE or sync deadline
@@ -1504,7 +1578,8 @@ PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
-Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '954000', 'write': '969000', 'sync': '1962000'}
+PASS compressed 1 ms worker withheld from physical evidence
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '994000', 'write': '1009000', 'sync': '2002000'}
 E911 | BOX measured rail ramps | REVIEW | manual only
 E911 | BOX power corrected expiry 250000 | REVIEW | manual only
 E911 | BOX power corrected expiry 250001 | REJECT | stale display
@@ -1565,15 +1640,15 @@ E911 | SD J801 retry VDD through off +5000 us | REJECT | SD J801 impossible shut
 E911 | SD unsupported EUNKNOWN | REJECT | SD unsupported media errno
 E911 | SD unsupported EWOULDBLOCK | REJECT | SD unsupported media errno
 E911 | SD unsupported EABCD116 | REJECT | SD unsupported media errno
-E911 | SD contact [967020,1040000) us | REJECT | SD ambiguous backoff
-E911 | SD contact [967021,1040000) us | REVIEW | manual only
-E911 | SD contact [990000,995019) us | REJECT | SD unverified removal
-E911 | SD contact [990000,1022019) us | REJECT | SD unverified removal
-E911 | SD contact [990000,1022020) us | REVIEW | manual only
-E911 | SD contact [990000,995020) us | REJECT | SD unverified removal
-E911 | SD contact [990000,1116981) us | REJECT | SD uncertain reinsertion
-E911 | SD contact [990000,1116980) us | REVIEW | manual only
-E911 | SD contact [990000,990000) us | REJECT | early retry
+E911 | SD contact [1007020,1080000) us | REJECT | SD ambiguous backoff
+E911 | SD contact [1007021,1080000) us | REVIEW | manual only
+E911 | SD contact [1030000,1035019) us | REJECT | SD unverified removal
+E911 | SD contact [1030000,1062019) us | REJECT | SD unverified removal
+E911 | SD contact [1030000,1062020) us | REVIEW | manual only
+E911 | SD contact [1030000,1035020) us | REJECT | SD unverified removal
+E911 | SD contact [1030000,1156981) us | REJECT | SD uncertain reinsertion
+E911 | SD contact [1030000,1156980) us | REVIEW | manual only
+E911 | SD contact [1030000,1030000) us | REJECT | early retry
 E911 | SD physical off governs 149999 us discharge | REJECT | early retry
 E911 | SD no error but last_errno=116 | REJECT | SD retry errno
 E911 | SD no error but errors=1 | REJECT | SD retry counters
@@ -1633,14 +1708,15 @@ PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
 PASS synthetic 25 and 50 quote checks and 12 rejected incomplete or invalid returns
 PASS owner cap, restricted exceptions, duplicate and wrong quote rejected
-Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '954000', 'write': '969000', 'sync': '1962000'}
+PASS compressed 1 ms worker withheld from physical evidence
+Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '839000', 'access': '953000', 'mount': '994000', 'write': '1009000', 'sync': '2002000'}
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
 $ python3 -B images/verify.py
-PASS logger source 562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85 profile 7 H2 58 manifest pins
-PASS GR1 source ID 562e93d69e09d2ad at byte 200216
-PASS logger 875712 application bytes 2466624 slot bytes free application SHA256 4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21
-PASS logger 8 MiB expected readback SHA256 78495a56d69ccfda498f30ea03e71ff37c7eb1a0f8b3776d847ebf37acc0c529
+PASS logger source 34592db3afd2cf8666f4152cbb3f642486622b04a82ad3713360b154c5036865 profile 7 H2 58 manifest pins
+PASS GR1 source ID 34592db3afd2cf86 at byte 200252
+PASS logger 876624 application bytes 2465712 slot bytes free application SHA256 dafb113e592f2639318a9ba575fb998f512e3ea7ca47c59fd3ade5e8970b703a
+PASS logger 8 MiB expected readback SHA256 ef105a9a89a1f4517623c6fcc836788df037e50223ce3ddac60d76ad20d6dc68
 PASS display 341552 application bytes 3000784 slot bytes free application SHA256 16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0
 PASS display 16 MiB expected readback SHA256 dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8
 Verified two targets and 40 negative cases

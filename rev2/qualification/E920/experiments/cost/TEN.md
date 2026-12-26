@@ -1,17 +1,17 @@
-# Ten-kilohm cost screen on issue 255
+# Ten-kilohm cost screen on issue 256
 
 **Keep all eight RNCF0603TKW10K0 positions.** Seek pricing through Global Sourcing for the exact Stackpole parts first. No substitution, allocation or order is authorized. All studies below are unfitted. Both lots remain on HOLD.
 
-Run `python3 -B experiments/cost/ten.py` from E920. It checks the board and netlist, reproduces all six result tables in memory and compares their bytes. The [1 kΩ study](README.md) and its two commands are unchanged.
+Run `python3 -B experiments/cost/ten.py` from E920. It checks the board and netlist, reproduces all six result tables in memory and compares their bytes. The [1 kΩ study](README.md) uses the new quantity of three W sites on the same two commands. The card tables keep the 255 designation for the unchanged 40.7 kΩ circuit and compare against 254.
 
 ## What a different purchasing route might save
 
 | Issued MPN | Net parts per 25 | JLC public USD | DigiKey index USD | Gross room for additional costs |
 |---|---:|---:|---:|---:|
 | [RNCF0603TKW10K0](https://jlcpcb.com/partdetail/C2482678) | 200 | 614.3400 | 381.2600 | $233.08 |
-| [RNCF0603TKW1K00](https://jlcpcb.com/partdetail/C2601959) | 175 | 434.3325 | 333.6025 | $100.73 |
+| [RNCF0603TKW1K00](https://jlcpcb.com/partdetail/C2601959) | 75 | 207.9525 | 190.6300 for 100 | $17.32 |
 
-**$333.81 per start of 25 or $667.62 for both** is a price comparison before overage, feeder loss, handling, allocation, freight and tax. The 1 kΩ saving overlaps the separate R203/R1407 study. Use one route per device. [One and two starts](ten-prices-HOLD.csv) also show rejected whole-line replacements so a volume discount cannot be credited to one eligible position.
+**$250.4025 per start of 25 or $500.8050 for two independent starts** is a comparison before feeder loss, handling, allocation, freight and tax. Only R203, R1403 and R1407 consume the 1 kΩ W feed. Four 499 Ω oil divider bottoms use a different order code. To avoid extrapolating the 100-piece tier to 75, charge for all 100 and credit none of the excess. The 175-piece $100.73 comparison remains a historical quantity check. If both starts pool material, 400 × 10 kΩ and 150 × 1 kΩ compare at **$552.50** combined headroom. No assumption about storage or sharing surplus is necessary for the separate-lot figure. The 1 kΩ saving overlaps the separate R203/R1407 study. Use one route per device. [One and two starts](ten-prices-HOLD.csv) also show rejected whole-line replacements so a volume discount cannot be credited to one eligible position.
 
 The [JLC snapshot](../../factory/public-20261226-HOLD.csv) and [two further listings](ten-sources-HOLD.csv) show zero public presale quantity on all four codes on 26 December 2026 UTC. Exact US DigiKey cut-tape entries [RNCF0603TKW10K0CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKW10K0/10290270) and [738-RNCF0603TKW1K00CT-ND](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKW1K00/12806800) were indexed about three and two months earlier, respectively. Both showed $1.90630 each at 100 pieces, next break at 500, with historical counts of 4,178 and 5,590. Direct anonymous reads returned HTTP 403. Treat these as historical leads only. JLC Global must confirm the exact suffix, documentary traceability, actual stock, quantity breaks, procurement and line fees, turn time and delivered price for each lot.
 

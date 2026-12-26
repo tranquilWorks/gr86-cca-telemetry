@@ -1,4 +1,4 @@
-"""Replay the private U502 networks in the issued synthetic station."""
+"""Replay the fitted and comparison U502 networks in the synthetic station."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
@@ -22,13 +22,12 @@ def station(emit):
     with TemporaryDirectory() as td:
         root = Path(td)
         model, lib = meter.prepare(root)
-        assert model.fitted_values == choices[0][1] and model.installed_fit == .00130
+        assert model.fitted_values == choices[-1][1] and model.installed_fit == .00130
         assert model.cal.GAIN == .8047847652
         for name, parts in choices:
             # The simulation module came from a transient sandbox. Modify
             # its default fixture only, preserving the original coefficients.
-            model.fitted_values = parts
-            model.components.__defaults__ = (model.fitted_limits, parts)
+            meter.set_network(model,parts,model.ppm)
             assert model.components((0,0,0,0)) == parts
             model.target = root / name
             model.target.mkdir()

@@ -85,7 +85,7 @@ def main(cad,write):
             assert '(layers "*.Cu")' in disk.read_text()
             assert za!=zones(item,active-{k.In3_Cu,k.In4_Cu})
         rows.append([ref,source,len(a),round(delta,6),len(za),sha256(disk.read_bytes()).hexdigest(),'HOLD'])
-    assert len({r[1]for r in rows})==116 and len(rows)==504
+    assert len({r[1]for r in rows})==117 and len(rows)==504
     assert sum(row[2] for row in rows)==1562 and sum(row[4] for row in rows)==10
     s=io.StringIO()
     out=csv.writer(s,lineterminator='\n')

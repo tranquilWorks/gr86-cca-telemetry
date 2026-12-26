@@ -1,7 +1,7 @@
 """Independent review of units, limits, challenge coverage and signed failures."""
 from collections import Counter, defaultdict
 from itertools import product
-from math import isclose, isfinite
+from math import floor, isclose, isfinite, log10
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -95,7 +95,7 @@ def check_thermal(d):
         for r in d['direct']),'wall perturbation')
     require(len(d['contact-replay'])==30 and all(r['matches_previous']=='True'
         for r in d['contact-replay']),'prior coupling')
-    # Pin the regenerated 255 predictions and require the original gates.
+    # Pin the regenerated 256 predictions and require the original gates.
     # The 0.5 K/W wall also fails at the largest contact loss. A result
     # merely having the same sign as the 190 control is insufficient.
     coupled=d['coupling']
@@ -110,16 +110,16 @@ def check_thermal(d):
             and (q['compatible']=='True')==(q['within']=='14')==(ok and q['transfer_le_source']=='True'),
             'contact gate or power balance')
     for mode,plate,spares in [
-            ('centered','1',(.2633348998,.07997866823,-.1741169688)),
-            ('guaranteed','1',(-.1316421599,-.3341258614,-.9554698377)),
-            ('guaranteed','0.5',(1.256260795,.684250286,-.1531624346))]:
+            ('centered','1',(.2636618946,.08029553542,-.1738141907)),
+            ('guaranteed','1',(-.131338664,-.333833517,-.955433122)),
+            ('guaranteed','0.5',(1.256620519,.6842928586,-.1531206694))]:
         for contact,spare in zip(('290.3094','340.3094','415.3094'),spares,strict=True):
             q=rows.get((mode,'all','10',contact,plate,'35','50'))
             require(q is not None and same(q['least_spare_K'],spare) and
                     int(q['within'])==(14 if spare>=0. else 7),'ideal contact')
     q=rows.get(('guaranteed','rear','10','290.3094','1','35','50'))
     require(q is not None and q['hot']=='C407' and q['within']=='0' and
-            same(q['least_spare_K'],-2.106080294),'rear only')
+            same(q['least_spare_K'],-2.10604196),'rear only')
 
     require(len(d['plate-check'])==18 and all(float(q['max_residual_W'])<1.e-8 and
         float(q['balance_W'])<1.e-6 and float(q['reciprocity_K_W'])<1.e-6 for q in d['plate-check']),
@@ -139,6 +139,26 @@ def check_thermal(d):
     require(len(rows)==26 and len(full)==14 and all(t['within']=='True'and
         float(t['spare_K'])>0. for t in full)and any(t['within']=='False'for t in rows),
         'independent links')
+    # The direct generator subtracts the serialized 35/50 plate result
+    # before rounding the direct result or the difference. Check that
+    # three independently stored values still describe the same run.
+    def key(r):
+        return tuple(r[k] for k in ('model','wall_K_W','fraction','profile'))
+
+    def rounding(value):
+        return 0. if value==0 else .5*10.**(floor(log10(abs(value)))-9)
+
+    plate={key(r):r for r in d['plate-paths'] if (r['U_K_W'],r['D_K_W'])==('35','50')}
+    direct=[r for r in rows if r['D_K_W']=='50']
+    errors=d['exchange-error']
+    require(len(direct)==len(errors)==len(set(map(key,direct)))==12,'distributed comparison coverage')
+    for a,c in zip(direct,errors,strict=True):
+        require(key(a)==key(c) and key(a) in plate and a['U_K_W']=='35','distributed comparison key')
+        b=plate[key(a)]
+        for field in ('spare_K','D1111_lead_C','U201_land_C','wall_C','U121_spare_K_W'):
+            x,y,diff=float(a[field]),float(b[field]),float(c['delta_'+field])
+            require(all(map(isfinite,(x,y,diff))) and
+                    abs((x-y)-diff)<=rounding(x)+rounding(diff)+1.e-12,'distributed '+field)
 
 
 def check_bond(d):
@@ -219,6 +239,9 @@ def guard(d):
         (check_thermal,'coupling','within','7'),
         (check_thermal,'plate-check','balance_W','0.1'),
         (check_thermal,'plate-paths','case_W','0'),
+        (check_thermal,'exchange-error','delta_spare_K','0.05073242367'),
+        (check_thermal,'exchange-error','wall_K_W','1'),
+        (check_thermal,'exchange-error','delta_wall_C','nan'),
         (check_bond,'bond-check','tab_F_mm2','1077'),
         (check_bond,'bond-paths','case_W','1'),
         (check_bond,'bond-direct','delta_spare_K','1'),

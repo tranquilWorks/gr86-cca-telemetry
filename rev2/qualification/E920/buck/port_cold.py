@@ -52,9 +52,11 @@ def table(profile):
 
 
 @lru_cache(None)
-def dc(upper,trim,count,temp):
+def dc(upper,trim,count,temp,grade=False):
     import input_sensor_control as plant
-    endpoints=[plant.fb(s,25.,temp,True,50.,ir,trim,count,.05,x,upper)
+    if grade:require(upper==2 and trim==14.3,'installed trim')
+    endpoints=[plant.fb(s,10. if grade else 25.,temp,True,50.,ir,trim,count,.05,x,upper,
+                        .0005 if grade else .001)
                for s,ir,x in product(product((-1,1),repeat=6),(40.,None),(0.,.05))]
     return min(x['reg_V'] for x in endpoints),max(x['reg_V']for x in endpoints)
 
@@ -67,15 +69,16 @@ def designs():
     # 125 K TCR excursion. 1 mOhm simultaneous polymer/tantalum ESR is
     # additional pressure beyond both E912 ranges.
     for pin,profile,i,sig in product(paths.PLUGS,PROFILES,range(len(BANK)),(-1,1)):
-        yield 'array',profile,2,14.,2,125.,pin,sig,.1,i,.35,.003,.1,1.
+        yield 'array',profile,2,14.3,2,125.,pin,sig,.1,i,.35,.003,.1,1.
     # Explicit nominal TCR excursion from 25 to -40 C vs 125 K stacked.
     # Compare increasing sums of independent data-sheet test allowances.
     for dx,n,p in product((65.,125.),(1,2,3,6),('grid','0.55','0.4')):
-        yield 'history',p,2,14.,n,dx,'J701',1,.1,0,.35,.003,.1,1.
+        yield 'history',p,2,14.3,n,dx,'J701',1,.1,0,.35,.003,.1,1.
+        yield 'held14',p,2,14.,n,dx,'J701',1,.1,0,.35,.003,.1,1.
     for n,p,div in product((2,3),('grid','0.55','0.4'),(2.,4.,8.)):
-        yield 'refine',p,2,14.,n,125.,'J701',1,.1,0,.35,.003,.1,div
+        yield 'refine',p,2,14.3,n,125.,'J701',1,.1,0,.35,.003,.1,div
     for site,c,e,l in product(paths.PLUGS,(.20,.35,1.47),(.001,.075),(.1,2.)):
-        yield 'bypass','grid',2,14.,2,125.,site,1,.1,0,c,e,l,1.
+        yield 'bypass','grid',2,14.3,2,125.,site,1,.1,0,c,e,l,1.
 
 
 def simulate(ctl,b,raw):
@@ -93,12 +96,12 @@ def simulate(ctl,b,raw):
         config=dict(sensor=98,common=22,c503=21,c507=45,harness=128,
                 resistance=film,coupling=layers,pad_esr=esr,ESL=esl,pad_uF=cap,
                 network=paths.portnet)
-        p=.2,.2,.64,0.,.25 if sign<0 else .001,2500,.5,rb,min(.075,slew/6.)/div,sign,True,slew,206.8,.512,te,resistance,dc(upper,trim,count,temp)
+        p=.2,.2,.64,0.,.25 if sign<0 else .001,2500,.5,rb,min(.075,slew/6.)/div,sign,True,slew,206.8,.512,te,resistance,dc(upper,trim,count,temp,trim==14.3)
         result=ctl.plant.stage(p,trim,.00085 if sign<0 else .00055,(pin+'.1',.2,config,.10,.003))
         peak=.005+result['peak_drive_A']*result['max_source_V']/(4.65*.70)
         within=result['with_5mV_reserve'] and peak<=.480 and result['u501_peak']<=.080
         margin=result['raw_guard_mV']-5.
-        selected=upper==2 and cap>=.35 and i<4 and count<=2
+        selected=upper==2 and trim==14.3 and cap>=.35 and i<4 and count<=2
         if index%32==0:print('Cold responses',index,'margin mV',margin,flush=True)
         yield dict(group=kind,case=profile,top_ppm=upper,R1404=trim,drifts=count,
              dK=temp,port=pin,pair=i,pad_uF=cap,pad_ESR=esr,pad_nH=esl,
@@ -133,7 +136,7 @@ def inspect(raw,steps,foil):
         require(fields==spec and BANK[int(f('pair'))]==(f('C507_ESR_ohm'),f('TCJ_ESR_ohm')),
                 'missing pressure')
         upper,cap,pair,n=f('top_ppm'),f('pad_uF'),f('pair'),f('drifts')
-        selected=upper==2 and cap>=.35 and pair<4 and n<=2
+        selected=upper==2 and f('R1404')==14.3 and cap>=.35 and pair<4 and n<=2
         margin=min(f('low_V')-4.9,5.1-f('high_V'))*1.e3-5.
         x=.005+f('peak_drive_A')*f('max_source_V')/(4.65*.70)
         within=margin>=-1.e-7 and x<=.48 and f('u501_peak')<=.080
@@ -148,6 +151,9 @@ def inspect(raw,steps,foil):
             if f('division')==8.:
                 require(abs(align[k]-margin)<.25,'cold convergence')
             align[k]=margin
+    legacy=[q for q in steps if q['group']=='held14']
+    require(len(legacy)==24 and any(q['within']=='False' and float(q['drifts'])==3. for q in legacy)
+            and all(q['within']=='True' for q in legacy if float(q['drifts'])<=2),'held 14 ohm')
     require(len(missed)==8 and len(align)==6 and any(q['group']=='history' and
            float(q['dK'])==125. and float(q['drifts'])>=3 and q['within']=='False'
            for q in steps),'cold controls')

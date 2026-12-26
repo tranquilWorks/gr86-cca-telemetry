@@ -15,6 +15,7 @@ LOCAL="${KIPRJMOD}/models/"
 # Local XY dimensions, height and X offset, in millimetres.
 # Review envelopes, no solder or mounting allowance. See MODELS.md.
 PATTERNS={
+    "E920_RU73X_2A":(2.15,1.40,.65,0),
     "E920_RN73H_1J":(1.80,.90,.55,0),
     "E920_GCM18_C0G":(1.8,1.0,1.0,0),
     "E920_CGA3":(1.8,1.,1.,0),

@@ -511,6 +511,12 @@ static uint32_t g_lastBleNotifyFailureMs = 0;
 static constexpr uint16_t BLE_TOKEN_CAPACITY = 24;
 static constexpr uint16_t BLE_TOKEN_RATE_PER_SECOND = 120;
 static io::TokenBucket g_bleBudget(BLE_TOKEN_CAPACITY, BLE_TOKEN_RATE_PER_SECOND);
+static constexpr uint16_t SENSOR_BURST = 3;  // GPS, time and oil
+static constexpr uint16_t STORAGE_PARTS = 5;
+// A new storage state can replace a report at any time. Limit even rapid
+// state changes to ten attempts in a burst and six per second thereafter.
+// Every attempt also consumes the shared radio budget.
+static io::TokenBucket g_storageBudget(2 * STORAGE_PARTS, 6);
 
 static bool isBleConnected() {
   return g_bleConnected && g_bleServer != nullptr &&
@@ -536,11 +542,17 @@ static bool notifyCharacteristic(NimBLECharacteristic* characteristic,
   }
 
   if (g_bleNotifyBackoff.pending(now)) return false;
-  const bool oilPacket = characteristic == g_canCharacteristic && length >= 4u &&
-      data[0] == 0x10u && data[1] == 0x07u && data[2] == 0 && data[3] == 0;
-  // Keep room for a coincident GPS solution, GPS time and oil update. This
-  // reserves burst capacity; the total120 notifications/s cap is unchanged.
-  const uint16_t reserve = characteristic == g_canCharacteristic && !oilPacket ? 3u : 0u;
+  // Ordinary CAN leaves enough credit for one storage report in addition
+  // to the existing GPS and oil reserve. The locally generated diagnostic
+  // also has access to this credit, at its existing two-second cadence.
+  uint16_t reserve = 0;
+  if (characteristic == g_canCharacteristic) {
+    const bool local = length >= 4u && data[1] == 0x07u && data[2] == 0 && data[3] == 0;
+    if (!local || data[0] != 0x10u) {
+      reserve = SENSOR_BURST;
+      if (!local || data[0] < 0x77u || data[0] > 0x7cu) reserve += STORAGE_PARTS;
+    }
+  }
   if (!takeBleToken(now, reserve)) return false;
 
   characteristic->setValue(data, length);
@@ -752,6 +764,7 @@ static void serviceBleEvents(uint32_t now) {
         ++g_bleConnectCount;
         g_bleNotifyBackoff.clear();
         g_bleBudget.reset(now);
+        g_storageBudget.reset(now);
         clearRaceChronoFilter();
         g_log.println("BLE: connected; awaiting subscriptions/filters");
         break;
@@ -943,6 +956,7 @@ struct CanSlot {
   uint8_t lastSentLength;
   uint8_t lastSentData[8];
   bool hasLastSent;
+  uint16_t sentIntervalMs;
   uint32_t lastRxMs;
   uint32_t lastSentMs;
   uint32_t receiveCount;
@@ -951,60 +965,121 @@ struct CanSlot {
 
 static constexpr size_t CAN_SLOT_COUNT = 96;
 static CanSlot g_canSlots[CAN_SLOT_COUNT] = {};
-static size_t g_canForwardCursor = 0;
+// Reserve oil, diagnostics and all storage fragments, even before their
+// first publication. Physical traffic cannot use those seven numeric IDs.
+static constexpr size_t ORDINARY_SLOTS = CAN_SLOT_COUNT - STORAGE_PARTS - 2;
+static size_t g_canForwardCursor = 0, g_canEvictionCursor = 0;
+
+// Remember admission order when periodic send and arrival phases align.
+// There are still only 96 samples. The extra entries carry no payload.
+// A waiting PID can only take its turn on another fresh, allowed arrival.
+struct Admission {
+  uint32_t pid, lastRxMs;
+};
+static constexpr size_t WAIT_COUNT = MAX_REQUESTED_PIDS - ORDINARY_SLOTS;
+static_assert(MAX_REQUESTED_PIDS > ORDINARY_SLOTS, "Admission queue size");
+static Admission g_waiting[WAIT_COUNT] = {};
+static size_t g_waitFirst = 0, g_waitSize = 0;
+static size_t g_waitSlot = CAN_SLOT_COUNT;
+
+static void retireWaiter() {
+  if (++g_waitFirst == WAIT_COUNT) g_waitFirst = 0;
+  --g_waitSize;
+  g_waitSlot = CAN_SLOT_COUNT;
+}
+
+static void expireWaiters(uint32_t now) {
+  // A discontinued source or a changed filter may leave a silent head.
+  // Expire it and any other expired heads in at most WAIT_COUNT steps.
+  while (g_waitSize && now - g_waiting[g_waitFirst].lastRxMs > CAN_MAX_CACHE_AGE_MS)
+    retireWaiter();
+}
+
+static bool admissionTurn(uint32_t pid, uint32_t now) {
+  expireWaiters(now);
+  size_t i = g_waitFirst;
+  for (size_t n = 0; n < g_waitSize; ++n) {
+    if (g_waiting[i].pid == pid) {
+      g_waiting[i].lastRxMs = now;
+      return n == 0;
+    }
+    if (++i == WAIT_COUNT) i = 0;
+  }
+  if (g_waitSize == WAIT_COUNT) return false;
+  g_waiting[i] = {pid, now};
+  ++g_waitSize;
+  return g_waitSize == 1;
+}
 
 static void discardCanCache() {
   memset(g_canSlots, 0, sizeof(g_canSlots));
-  g_canForwardCursor = 0;
+  g_canForwardCursor = g_canEvictionCursor = 0;
+  g_waitFirst = g_waitSize = 0;
+  g_waitSlot = CAN_SLOT_COUNT;
 }
 
-static CanSlot* findCanSlot(uint32_t pid, bool extended) {
-  for (size_t i = 0; i < CAN_SLOT_COUNT; ++i) {
-    if (g_canSlots[i].used && g_canSlots[i].pid == pid &&
-        g_canSlots[i].extended == extended) {
-      return &g_canSlots[i];
-    }
-  }
+static CanSlot* findCanSlot(uint32_t pid, bool /*extended*/) {
+  // RaceChrono serializes the numeric PID without an IDE bit. The phone
+  // sees one stream even if both CAN forms use the same numeric value.
+  // SD capture retains the original IDE on each received frame.
+  for (auto& slot : g_canSlots)
+    if (slot.used && slot.pid == pid) return &slot;
   return nullptr;
 }
 
-static CanSlot* acquireCanSlot(uint32_t pid,
-                               bool extended,
-                               uint32_t now) {
-  if (CanSlot* existing = findCanSlot(pid, extended)) return existing;
-
-  for (size_t i = 0; i < CAN_SLOT_COUNT; ++i) {
-    if (g_canSlots[i].used) continue;
-    memset(&g_canSlots[i], 0, sizeof(g_canSlots[i]));
-    g_canSlots[i].used = true;
-    g_canSlots[i].pid = pid;
-    g_canSlots[i].extended = extended;
-    g_canSlots[i].lastRxMs = now;
-    return &g_canSlots[i];
+static CanSlot* acquireCanSlot(uint32_t pid, bool extended, uint32_t now) {
+  if (CanSlot* existing = findCanSlot(pid, extended)) {
+    existing->extended = extended;
+    return existing;
   }
 
-  // Local oil/diagnostic state must survive physical-bus cache saturation.
-  // serviceCanReceive rejects physical standard IDs 0x710 and 0x777.
-  size_t oldestIndex = CAN_SLOT_COUNT;
-  uint32_t oldestAge = 0;
-  for (size_t i = 0; i < CAN_SLOT_COUNT; ++i) {
-    if (!g_canSlots[i].extended &&
-        (g_canSlots[i].pid == 0x710u || (g_canSlots[i].pid >= 0x777u && g_canSlots[i].pid <= 0x77cu))) continue;
-    const uint32_t age = now - g_canSlots[i].lastRxMs;
-    if (oldestIndex == CAN_SLOT_COUNT || age >= oldestAge) {
-      oldestAge = age;
-      oldestIndex = i;
+  size_t index = CAN_SLOT_COUNT;
+  if (pid == 0x710u) {
+    index = ORDINARY_SLOTS;
+  } else if (pid >= 0x777u && pid <= 0x77cu) {
+    index = ORDINARY_SLOTS + 1u + (pid - 0x777u);
+  } else {
+    if (!admissionTurn(pid, now)) {
+      ++g_canSlotEvictions;
+      return nullptr;
     }
+    uint32_t oldest = 0;
+    size_t i = g_canEvictionCursor;
+    index = g_waitSlot;
+    for (size_t checked = 0; g_waitSlot == CAN_SLOT_COUNT && checked < ORDINARY_SLOTS; ++checked) {
+      const CanSlot& slot = g_canSlots[i];
+      if (!slot.used) {
+        index = i;
+        break;
+      }
+      // Forgetting a PID must never let an immediate return bypass its
+      // send interval. Hold only to the end of the interval in force at
+      // the successful attempt. Use unsigned elapsed time across wrap.
+      const uint32_t age = now - slot.lastRxMs;
+      // Give fresh, admitted arrivals at least one chance at the radio
+      // instead of churning the same slots whenever the input is full.
+      if ((slot.hasLastSent ? now - slot.lastSentMs >= slot.sentIntervalMs
+                            : !slot.dirty || age > CAN_MAX_CACHE_AGE_MS) &&
+          (index == CAN_SLOT_COUNT || age > oldest)) {
+        oldest = age;
+        index = i;
+      }
+      if (++i == ORDINARY_SLOTS) i = 0;
+    }
+    // Count the displaced arrival too when every interval is protected.
+    if (index == CAN_SLOT_COUNT || g_canSlots[index].used) ++g_canSlotEvictions;
+    if (index == CAN_SLOT_COUNT) return nullptr;
+    retireWaiter();
+    g_canEvictionCursor = (index + 1u) % ORDINARY_SLOTS;
   }
 
-  if (oldestIndex == CAN_SLOT_COUNT) return nullptr;
-  ++g_canSlotEvictions;
-  memset(&g_canSlots[oldestIndex], 0, sizeof(g_canSlots[oldestIndex]));
-  g_canSlots[oldestIndex].used = true;
-  g_canSlots[oldestIndex].pid = pid;
-  g_canSlots[oldestIndex].extended = extended;
-  g_canSlots[oldestIndex].lastRxMs = now;
-  return &g_canSlots[oldestIndex];
+  CanSlot& slot = g_canSlots[index];
+  slot = {};
+  slot.used = true;
+  slot.pid = pid;
+  slot.extended = extended;
+  slot.lastRxMs = now;
+  return &slot;
 }
 
 static void cacheCanFrame(uint32_t pid,
@@ -1045,8 +1120,15 @@ static void publishVirtualCan(uint32_t pid,
 static void serviceGjpPhone(uint32_t nowMs) {
   const auto update = gjp::pollPhone(esp_timer_get_time(), g_bleConnected, g_bleSessionStartUs);
   if (update.clearSlot) {
-    for (auto& slot : g_canSlots)
-      if (slot.used && slot.pid == gjp::packetId) slot = {};
+    // A fault or source switch invalidates the pending sample, but the
+    // same PID still owes its interval within this phone connection.
+    if (CanSlot* slot = findCanSlot(gjp::packetId, false)) {
+      slot->dirty = false;
+      slot->receiveCount = 0;
+      slot->length = slot->lastSentLength = 0;
+      memset(slot->data, 0, sizeof(slot->data));
+      memset(slot->lastSentData, 0, sizeof(slot->lastSentData));
+    }
   }
   if (update.publish && routeDecision(gjp::packetId).allowed)
     publishVirtualCan(gjp::packetId, update.payload, sizeof(update.payload), nowMs);
@@ -1296,6 +1378,7 @@ static bool sendCanSlot(CanSlot& slot, uint32_t now) {
   memcpy(slot.lastSentData, slot.data, sizeof(slot.lastSentData));
   slot.hasLastSent = true;
   slot.lastSentMs = now;
+  slot.sentIntervalMs = routeDecision(slot.pid).minimumIntervalMs;
   slot.dirty = false;
   slot.receiveCount = 0;
   return true;
@@ -1307,29 +1390,76 @@ static void serviceCanForwarding(uint32_t now) {
 
   uint8_t sentThisPass = 0;
 
-  // Oil is locally sampled telemetry with a defined response time. Give its
-  // current value first access after GPS; other CAN IDs remain round-robin.
-  // RaceChrono's deny/request and minimum-interval rules still apply.
-  for (size_t i = 0; i < CAN_SLOT_COUNT; ++i) {
+  // The five fragments are a single snapshot. The acquisition loop
+  // replaces all five together. A successful send clears that slot only.
+  // Keep the newest unsent parts through backoff, respecting every PID's
+  // filter, interval and the same age limit as the rest of the cache.
+  CanSlot* parts[STORAGE_PARTS] = {};
+  CanSlot* diagnostic = nullptr;
+  unsigned pending = 0;
+  bool waiting = false;
+  uint32_t age = 0;
+  for (size_t i = ORDINARY_SLOTS; i < CAN_SLOT_COUNT; ++i) {
     CanSlot& slot = g_canSlots[i];
-    if (!slot.used || !slot.dirty || slot.pid != 0x710u) continue;
+    if (!slot.used || !slot.dirty || slot.extended) continue;
     if (now - slot.lastRxMs > CAN_MAX_CACHE_AGE_MS) {
       slot.dirty = false;
       ++g_canStaleDropCount;
       continue;
     }
     const RouteDecision decision = routeDecision(slot.pid);
-    if (!decision.allowed || (slot.hasLastSent &&
-        now - slot.lastSentMs < decision.minimumIntervalMs)) continue;
-    if (!sendCanSlot(slot, now)) return;
+    if (!decision.allowed) {
+      slot.dirty = false;
+      slot.receiveCount = 0;
+      continue;
+    }
+    if (slot.hasLastSent && now - slot.lastSentMs < decision.minimumIntervalMs) {
+      if (slot.pid >= 0x778u) waiting = true;
+      continue;
+    }
+    if (slot.pid == 0x710u) {
+      // Oil still has first CAN access after GPS.
+      if (!sendCanSlot(slot, now)) return;
+      ++sentThisPass;
+    } else if (slot.pid == 0x777u) {
+      diagnostic = &slot;
+    } else {
+      parts[slot.pid - 0x778u] = &slot;
+      ++pending;
+      age = now - slot.lastRxMs;
+    }
+  }
+
+  // An interval ending on the age limit could otherwise transmit only
+  // the first four parts and permanently split the group across periods.
+  // Allow 20 ms to finish a multi-pass start. Ordinary traffic continues
+  // while a report waits or expires. A selective filter may request less.
+  if (pending && !waiting &&
+      (pending + sentThisPass <= 4 || age <= CAN_MAX_CACHE_AGE_MS - 20u)) {
+    // Require credit for all eligible parts before starting. After the
+    // four-per-pass limit, continue with the remaining dirty parts first.
+    g_storageBudget.refill(now);
+    g_bleBudget.refill(now);
+    if (g_storageBudget.credit() >= 1000u * pending &&
+        g_bleBudget.credit() >= 1000u * (pending + SENSOR_BURST)) {
+      for (auto* slot : parts) {
+        if (!slot) continue;
+        if (!g_storageBudget.take(now) || !sendCanSlot(*slot, now)) return;
+        if (++sentThisPass == 4) return;
+      }
+    }
+  }
+  if (diagnostic) {
+    if (!sendCanSlot(*diagnostic, now)) return;
     ++sentThisPass;
   }
 
+  expireWaiters(now);
   for (size_t checked = 0;
-       checked < CAN_SLOT_COUNT && sentThisPass < 4;
+       checked < ORDINARY_SLOTS && sentThisPass < 4;
        ++checked) {
-    const size_t index = g_canForwardCursor % CAN_SLOT_COUNT;
-    g_canForwardCursor = (g_canForwardCursor + 1) % CAN_SLOT_COUNT;
+    const size_t index = g_canForwardCursor;
+    g_canForwardCursor = (index + 1u) % ORDINARY_SLOTS;
 
     CanSlot& slot = g_canSlots[index];
     if (!slot.used || !slot.dirty) continue;
@@ -1351,10 +1481,21 @@ static void serviceCanForwarding(uint32_t now) {
       continue;
     }
 
+    // Reserve at most one expired interval for the next waiting PID.
+    // Otherwise an exact-period repeat can always renew the same slot
+    // before that PID next arrives. Other slots continue to make progress.
+    if (g_waitSize && slot.hasLastSent && now - slot.lastSentMs >= slot.sentIntervalMs &&
+        (g_waitSlot == CAN_SLOT_COUNT || g_waitSlot == index)) {
+      g_waitSlot = index;
+      continue;
+    }
+
     if (sendCanSlot(slot, now)) {
       ++sentThisPass;
     } else {
-      // Keep the latest value dirty for a later pass; do not spin.
+      // A depleted bucket leaves this PID next in line. A real radio
+      // rejection starts backoff and lets the next PID try afterwards.
+      if (!g_bleNotifyBackoff.pending(now)) g_canForwardCursor = index;
       break;
     }
   }

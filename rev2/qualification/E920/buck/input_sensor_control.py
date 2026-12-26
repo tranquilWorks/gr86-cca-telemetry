@@ -37,7 +37,7 @@ def at_cross(x,y,threshold):
         yield float(y[i]+(y[i+1]-y[i])*t),float(hz[i]*(hz[i+1]/hz[i])**t)
 
 
-def study(paths,ff_set,fixed=False,pads=False):
+def study(paths,ff_set,fixed=False,pads=False,bottom=1014.3):
     for corner,hot,f,k,t,p,x,ef,ff in product((0,1),(True,False),(.20,1.47),(.20,1.47),(.512,1.716),
                             (.64,1.44),(0,100),(0,.001,.25),ff_set):
         if ef==0 and (k!=.2 or p!=.64 or x):continue
@@ -45,8 +45,8 @@ def study(paths,ff_set,fixed=False,pads=False):
         b=paths[hot]
         y=load(f,k,t,te,p,x,ef,rb,b,pads)
         upper=5350/(1+s*5350*ff*1e-6)
-        y+=1/(upper+1014.)
-        fb=(5350+1014.)/(upper+1014.)
+        y+=1/(upper+bottom)
+        fb=(5350+bottom)/(upper+bottom)
         c=(100.9 if fixed else 6.9*f+94*t)*1e-6
         for f0,damping in product((2500,8000,15000,40000),(.5,1.)):
             w=2*math.pi*f0
@@ -69,14 +69,14 @@ def study(paths,ff_set,fixed=False,pads=False):
                     negative_margin=margin<=0 or (gm is not None and gm<=0))
 
 
-def fb(signs,ppm,dK,age=True,pcb_nA=0,IR_Mohm=None,trim_R=14.0,
-       ntests=1,extra=0.,trace_R=0.,upper_ppm=2):
+def fb(signs,ppm,dK,age=True,pcb_nA=0,IR_Mohm=None,trim_R=14.3,
+       ntests=1,extra=0.,trace_R=0.,upper_ppm=2,initial=.001):
     a,b,c,d,e,l=signs
     # Track both PTFR absolute terms. RT drift is a separate installed bound.
     top=4990*(1+a*(.0001+upper_ppm*1.e-6*dK+.0005*age))
     series=360*(1+b*(.001+10e-6*dK+age*(.001+.01/360)))
     bottom=1000*(1+c*(.0001+2e-6*dK+age*.0005))
-    trim=trim_R*(1+d*(.001+ppm*1e-6*dK+age*ntests*(.005+.05/trim_R)))+d*extra+trace_R
+    trim=trim_R*(1+d*(initial+ppm*1e-6*dK+age*ntests*(.005+.05/trim_R)))+d*extra+trace_R
     vf=.8*(1+.01*e)
     leak=(100+pcb_nA)*1e-9*l
     i=vf/(bottom+trim)+leak
@@ -91,13 +91,14 @@ def fb(signs,ppm,dK,age=True,pcb_nA=0,IR_Mohm=None,trim_R=14.0,
        C1409_pole_Hz=(1/(bottom+trim)+1/rt)/(2*math.pi*1e-6))
 
 
-def stage(args,trim=14.0,internal=.00055,wiring=None):
+def stage(args,trim=14.3,internal=.00055,wiring=None):
     require(len(args) in (17,19),"stage inputs")
     f,k,p,ext,efuse,freq,zeta,rb,step,sign,hot,slew,feed,tf,te,res,limits=args[:17]
     v=limits[0 if sign<0 else 1]
     b=res[hot]
     # Include R521/R522 and R1218 even at no connector load. 0.55 mA
-    # permits 0.38 + 0.053 mA plus port protection and PCB leakage.
+    # retains the older 0.38 + 0.053 mA bound on a fitted 20 k / 499 Ω divider.
+    # See the launch study for the 0 and 300 µA lighter cases.
     # Repeat with the rated C507 leakage in addition and 2 mA on
     # SENSOR_REG for U501, UVLO/OVP/SHDN dividers and local leakage.
     supply=.002 if internal>.00055 else 0.

@@ -235,7 +235,7 @@ def model(rows,tag):
             require(close(g,f('guard_470_uF')) and r['within']==str(available) and
                     (r['design']!='True'or available),'output C')
     elif tag=='zero':
-        require(len(rows)==576 and min(float(r['Vout']) for r in rows if r['design']=='True')>4.90 and
+        require(len(rows)==864 and sum(q['design']=='True'for q in rows)==216 and min(float(r['Vout']) for r in rows if r['design']=='True')>4.90 and
                 max(float(r['Vout'])for r in rows if r['design']=='True')<5.10,'feedback IR')
     elif tag=='frequency':
         require(len(rows)==384 and sum(int(r['trials'])for r in rows)==104448,'AC WIP')
@@ -245,15 +245,17 @@ def model(rows,tag):
             q=[r for r in rows if float(r['C1409_uF'])==ff]
             require(len(q)==96 and sum(int(r['nonpositive']) for r in q)>0,'adverse surrogates missing')
     elif tag in ('steps','compare'):
-        require(len(rows)==(768 if tag=='steps'else 672)and Counter((float(r['fixed_A']),float(r['other_reg_A']))for r in rows)=={(.00055,0.):len(rows)//2,(.00085,.002):len(rows)//2},'step coverage')
+        require(len(rows)==(768 if tag=='steps'else 1248)and Counter((float(r['fixed_A']),float(r['other_reg_A']))for r in rows)=={(.00055,0.):len(rows)//2,(.00085,.002):len(rows)//2},'step coverage')
         if tag=='steps':
             require(all(r['with_5mV_reserve']=='True'for r in rows if float(r['C1409_nF'])<900.),
                    'mounted sensor step')
         else:
-            valid=cases(rows,(672,192),'with_5mV_reserve')
-            require(Counter(float(r['nominal_bank_uF']) for r in rows)=={100.:480,82.:96,68.:96},'C507 reductions')
-            require(all(float(r['R1404'])==14.0 and float(r['drifts'])<=2 for r in valid)
-                    and sum(float(r['R1404'])==14.3 for r in rows)==96
+            valid=cases(rows,(1248,192),'with_5mV_reserve')
+            require(Counter(float(r['nominal_bank_uF']) for r in rows)=={100.:864,82.:192,68.:192},'C507 reductions')
+            require(all(float(r['R1404'])==14.3 and r['top_ppm']=='2' and r['rt_ppm']=='10' and
+                        float(r['initial'])==.0005 and float(r['drifts'])<=2 for r in valid)
+                    and sum(float(r['R1404'])==14.3 and r['top_ppm']=='5'for r in rows)==96
+                    and sum(float(r['R1404'])==14.0 for r in rows)==576
                     and any(r['with_5mV_reserve']=='False'and float(r['drifts'])==6 for r in rows),
                     'old trim or stacked pressure')
             # The newly shortened lead now leaves 20 uV in the earlier

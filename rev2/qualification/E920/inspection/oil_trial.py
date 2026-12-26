@@ -145,6 +145,49 @@ def run():
                             ("over5_uv","U502 voltage",295001),("peak3_ua","U502 input current",981),
                             ("peak5_ua","U502 input current",981)):
             one(why,lambda w:w["protection"].update({key:val}))
+        # Exact uncertainty-limited acceptance and single-unit failures
+        # are independent for each input and for each forced stimulus.
+        def boundary(key,limit,step,why):
+            row=doc["profiles"][0]
+            v=row["values"]
+            span=v["last_ns"]-v["first_ns"]-2*(v["edge_ns"]+v["skew_ns"])
+            oil.protection(dict(row["protection"],**{key:limit}),span)
+            one(why,lambda w:w["protection"].update({key:limit+step}))
+        boundary("supply_min_uv",395000,1,"U502 supply tail")
+        row=doc["profiles"][0]
+        for pin in ("2","3","5","6"):
+            boundary("low"+pin+"_uv",row["protection"]["over"+pin+"_uv"]+16000,1,"U502 extrema")
+            boundary("over"+pin+"_uv",row["protection"]["low"+pin+"_uv"]-16000,-1,"U502 extrema")
+        for key,value in (("bias3_pos_na",1),("bias3_neg_na",-1),("bias5_pos_na",1),("bias5_neg_na",-1)):
+            one("U502 forced input",lambda w:w["protection"].update(bias_err_na=999,**{key:value}))
+        for key,value in (("sender_uv",5275000),("before_uv",-25000),("after_uv",25000)):
+            one("U502 return reversal",lambda w:w["protection"].update(
+                voltage_err_uv=25000,rtn_uv=0,**{key:value}))
+        for case in ("nominal","plus","minus"):
+            boundary(case+"_dwell_ns",5010000000-220-400,1,"stimulus dwell")
+            boundary(case+"_dwell_ns",10000400,-1,"stimulus dwell")
+            boundary(case+"_span_uv",760,1,"excitation skew")
+            boundary(case+"_span_uv",0,-1,"excitation skew")
+        for key,reason in (("sample_err_uv","excitation skew"),("settle_err_ns","stimulus dwell")):
+            one(reason,lambda w:w["protection"].update({key:0}))
+        for pin in ("2","3","5","6"):
+            boundary(f"low{pin}_uv",-295000,-1,"U502 voltage")
+            boundary(f"over{pin}_uv",295000,1,"U502 voltage")
+            boundary(f"peak{pin}_ua",980,1,"U502 input current")
+        for pin in ("3","5"):
+            boundary(f"bias{pin}_pos_na",980,-1,"U502 forced input")
+            boundary(f"bias{pin}_neg_na",-980,1,"U502 forced input")
+        for key,v in (("sender_uv",5300000),("before_uv",-50000),("after_uv",50000)):
+            for s in (1,-1):
+                boundary(key,v+s*5000,s,"U502 return reversal")
+        for key in ("sender_set_uv","reversal_set_uv","bias_set_na"):
+            one("U502 test settings",lambda w:w["protection"].update({key:0}))
+        one("U502 forced input",lambda w:w["protection"].update(bias_err_na=0))
+        one("U502 forced input",lambda w:w["protection"].update(bias_err_na=1000))
+        for key in ("common_return_reversal","separated_return_pressure","precharged_and_remote",
+                    "full_shutdown_trace","restart_trace","actual_oil_returns","supply_and_clamps",
+                    "full_cadence","paired_adc_loads"):
+            one("coverage",lambda w:w["checks"].update({key:False}))
         one("port coverage",lambda w:w["steps"].pop("J704"),-1)
         for pin in oil.PINS:
             for label in oil.PULSES:

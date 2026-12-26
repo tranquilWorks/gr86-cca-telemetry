@@ -27,13 +27,16 @@ SPECS={
     'Murata32':(2.05,1.05,2.20,2.9,3.5,2.30,.30),
     'CGA3':(.70,.75,.75,1.4,1.8,.60,.20),
     'CGA4':(1.,.85,1.15,1.8,2.2,1.05,.20),
-    'KEMET06':(.65,.95,1.,1.45,1.75,.65,.20),
-    'KEMET08':(.65,1.15,1.45,1.8,2.2,1.05,.25),
+    # The same library land covers both rigid and compliant terminations.
+    # Combine independent, adverse part-specific dimensions (MOUNTING.md).
+    'KEMET06':(.65,.95,1.,1.43,1.77,.65,.20),
+    'KEMET08':(.65,1.15,1.45,1.7,2.3,.95,.25),
     'KEMET12':(1.85,1.15,2.70,3.,3.4,2.3,.25),
     'CRCW06':(.75,.75,1.,1.50,1.65,.75,.10),
     'CRCW06HP':(.75,.75,1.,1.50,1.70,.75,.10),
     'TNPW06':(.70,.90,1.,1.5,1.6,.75,.10),
     'RN73H1J':(1.,.50,.60,1.4,1.8,.70,.20),
+    'RU73X2A':(1.,1.,1.35,1.85,2.15,1.10,.20),
 }
 def group(ref,p):
     m=p.get('MPN','')
@@ -44,6 +47,9 @@ def group(ref,p):
     if m=='GRM32EC72A106KE05L':return 'Murata32'
     if m.startswith(('CGA3','CGA4')):return m[:4]
     if m.startswith(('C0603','C0805','C1210')) and p['Manufacturer']=='KEMET':return 'KEMET'+m[1:3]
+    if ref in ('R511','R521'):
+        assert m=='RU73X2A20KLTDF'
+        return 'RU73X2A'
     if ref in ('R133','R814','R816'):
         assert m==('RN73H1JTTD4072A05' if ref=='R816' else 'RN73H1JTTD3322A05')
         return 'RN73H1J'
@@ -123,7 +129,7 @@ def main(work,write):
     selected={r:group(r,p) for r,p in parts.items()if r.startswith(('C','R')) and not p['dnp'] and group(r,p)}
     by_group=Counter(selected.values())
     print('Reflow checks',by_group)
-    assert by_group==dict(Murata18=75,Murata31=3,Murata32=2,CRCW12HP=1,CGA3=3,CGA4=5,KEMET06=6,KEMET08=4,KEMET12=2,TNPW06=21,RN73H1J=3,CRCW08HP=1,CRCW06HP=2,CRCW06=1)
+    assert by_group==dict(Murata18=75,Murata31=3,Murata32=2,CRCW12HP=1,CGA3=3,CGA4=5,KEMET06=6,KEMET08=4,KEMET12=2,TNPW06=21,RN73H1J=3,RU73X2A=2,CRCW08HP=1,CRCW06HP=2,CRCW06=1)
     plots={l:tuple(objects(work/'readback/films',e+s) for s in 'sp') for l,e in ((0,'t'),(5,'b'))}
     prior=json.loads((work/'e919.json').read_text())
     rows=[]

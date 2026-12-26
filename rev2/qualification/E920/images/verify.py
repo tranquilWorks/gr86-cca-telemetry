@@ -22,7 +22,7 @@ sys.path.insert(0,str(SOURCE/"firmware/rev1/tools"))
 from build_source_id import digest
 from flash_check import PROFILES, read_bundle, validate, check
 
-LOGGER="562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85"
+LOGGER="34592db3afd2cf8666f4152cbb3f642486622b04a82ad3713360b154c5036865"
 
 
 def source():

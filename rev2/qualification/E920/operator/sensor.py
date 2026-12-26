@@ -314,7 +314,7 @@ def comparator(d,run_hi,run,err,mr,q,u):
     expect(min(hi,od,h,l,en,buck,stop,strong)>=q and hi<=low and h<=l and
            max(hi,od,h,l,en,low,buck,stop)+q<=100000 and
            low+2*q<=50000 and low-hi+2*q<=60000 and l-od+2*q<=2000 and od-hi+2*q<=20000 and
-           en-min(h,hi,low)+2*q<=20000 and en-l+2*q<=4100,
+           h<=en+2*q and en-min(h,hi,low)+2*q<=20000 and en-l+2*q<=4100,
            "RUN orphan sensor")
     expect(max(buck,stop)-hi+2*q<30000 and
            max(buck,stop)+2*q<=strong<=hi+150000-2*q,"RUN orphan converter")
@@ -356,6 +356,9 @@ def withdrawal(d,a,b,r,s,c,e,run,err):
     expect(hi<=out+2*q and lo<=out+2*q and out<=mr+2*q and mr<=raw+2*q and raw<=cpu+2*q and
            out+2*q-lo<=500 and mr+2*q-out<=400 and raw+2*q-mr<=1000
            and s+e-(out-q)<=9000,'shutdown propagation')
+    # Reject resolved reversals on the RUN-first path. The analog EN
+    # node can start falling during RESET slew, before guaranteed LOW.
+    expect(r+e>=hi-q and s+e>=out-q,'enable before withdrawal')
     # RUN/PG can revoke the socket *before* raw reset. Test an
     # independent forced reset where GPIO42 is kept high through the
     # entire observation, plus loss at the fastest permitted rail decay.

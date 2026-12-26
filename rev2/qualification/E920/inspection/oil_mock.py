@@ -56,7 +56,12 @@ def attach_oil(folder,meta,token,unbound=None):
         row["protection"].update(uvlo_uv=4690000,ovp_uv=5400000,valid_low_uv=4970000,valid_high_uv=5050000,
           voltage_err_uv=5000,rtn_uv=38000,sink_err_ua=100,dvdt_peak_ua=9800,low3_uv=-50000,low5_uv=-60000,
           over3_uv=190000,over5_uv=180000,peak3_ua=900,peak5_ua=830,clamp_err_ua=20,
-          shutdown_uv_ms=275000,shutdown_err_uv_ms=24000)
+          supply_min_uv=1000,sample_err_uv=120,settle_err_ns=200,nominal_dwell_ns=18000000,plus_dwell_ns=16000000,
+          minus_dwell_ns=17000000,nominal_span_uv=300,plus_span_uv=560,minus_span_uv=630,
+          low2_uv=-18000,low6_uv=-16000,over2_uv=213000,over6_uv=204000,peak2_ua=450,peak6_ua=460,
+          sender_set_uv=5300000,reversal_set_uv=100000,bias_set_na=1000,sender_uv=5299300,
+          before_uv=-49800,after_uv=50100,bias_err_na=20,bias3_pos_na=998,bias3_neg_na=-995,
+          bias5_pos_na=1005,bias5_neg_na=-1002,shutdown_uv_ms=275000,shutdown_err_uv_ms=24000)
         for levels in row["steps"].values():
             for label,d in levels.items():
                 d.update(effective_nf=850,error_nf=30,load_ua=75200,load_err_ua=200,

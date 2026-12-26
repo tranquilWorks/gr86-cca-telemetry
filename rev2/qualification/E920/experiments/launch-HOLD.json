@@ -1,0 +1,133 @@
+{
+  "counts": {
+    "components": 501,
+    "fill_layers": 99,
+    "footprints": 507,
+    "nets": 325,
+    "pads": 1568,
+    "pin_keys": 1396,
+    "tracks": 5013,
+    "vias": 907
+  },
+  "drc": 0,
+  "erc": 0,
+  "etch": [
+    "as_drawn",
+    "foil80",
+    "extra75"
+  ],
+  "extracted": "1f13818da14d09b0d42b0685efafea7fd60fb68b73bb3e929f276e51ece26e23",
+  "opens": 0,
+  "parent": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "parity": 0,
+  "pins_added": {
+    "C1416": [
+      "SENSOR_REG",
+      "EXC_FB"
+    ],
+    "R1410": [
+      "SENSOR_DUMP_FOOT",
+      "GND"
+    ],
+    "R1411": [
+      "SENSOR_DUMP_FOOT",
+      "GND"
+    ]
+  },
+  "status": "UNFITTED / HOLD",
+  "study": "launch",
+  "tools": [
+    "9.0.9",
+    "10.0.6"
+  ],
+  "trial_parts": {
+    "C1409": {
+      "body": "RevB:E920_KEMET_1210",
+      "deg": 0.0,
+      "mpn": "C1210C224F3GACTU",
+      "side": 5,
+      "value": "220n /25V C0G 1%",
+      "xy": [
+        40.48,
+        70.16
+      ]
+    },
+    "C1411": {
+      "body": "RevB:E920_KEMET_0603",
+      "deg": -90.0,
+      "mpn": "C0603C272F5GACAUTO",
+      "side": 0,
+      "value": "2.7n /50V C0G 1%",
+      "xy": [
+        43.035,
+        61.29
+      ]
+    },
+    "C1416": {
+      "body": "RevB:E920_KEMET_1210",
+      "deg": 0.0,
+      "mpn": "C1210C184F3GACTU",
+      "side": 5,
+      "value": "180n /25V C0G 1%",
+      "xy": [
+        40.48,
+        73.395
+      ]
+    },
+    "R1404": {
+      "body": "RevB:E920_TNPW_0603",
+      "deg": 0.0,
+      "mpn": "TNPW060310R0BEEA",
+      "side": 0,
+      "value": "10R /0.1% 25ppm",
+      "xy": [
+        38.95,
+        72.13
+      ]
+    },
+    "R1408": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": 90.0,
+      "mpn": "RT0603BRD0720KL",
+      "side": 0,
+      "value": "20k /0.1% 25ppm",
+      "xy": [
+        49.96,
+        56.35
+      ]
+    },
+    "R1409": {
+      "body": "RevB:E920_CRCW1206HP",
+      "deg": 90.0,
+      "mpn": "CRCW120616R0FKEAHP",
+      "side": 0,
+      "value": "16R /1% HP",
+      "xy": [
+        40.12,
+        65.92
+      ]
+    },
+    "R1410": {
+      "body": "RevB:E920_TNPW_0603",
+      "deg": 0.0,
+      "mpn": "TNPW06038R20BEEA",
+      "side": 0,
+      "value": "8.2R /0.1% 25ppm",
+      "xy": [
+        39.5,
+        73.9
+      ]
+    },
+    "R1411": {
+      "body": "RevB:E920_TNPW_0603",
+      "deg": 180.0,
+      "mpn": "TNPW06038R20BEEA",
+      "side": 0,
+      "value": "8.2R /0.1% 25ppm",
+      "xy": [
+        36.05,
+        73.9
+      ]
+    }
+  }
+}

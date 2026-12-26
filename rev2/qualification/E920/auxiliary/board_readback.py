@@ -38,19 +38,20 @@ def native():
         data=(tmp/"evidence/board.json").read_bytes()
         digest=sha256(data).hexdigest()
         print("direct issued geometry",digest,flush=True)
-        if digest!="8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95":
+        if digest!="c92065075a192eb98ee6e96c7f24223b324fa8ebb20fd99f35a197ffd1dedffd":
             raise ValueError("geometry changed, verify independent readback")
-        # Preserve all fills for the actual solve. Relative to the 254
-        # control only R816, its two lands and nine zone arrays differ.
+        # Preserve all fills for the actual solve. Relative to 255,
+        # eight resistors in the two channels and one sensor regulator
+        # adjuster changed. Only the two input lands changed shape.
         before=json.loads(data)
-        r=before["fp"].pop("R816")
-        if (r["part"],r["value"])!=("RevB:E920_RN73H_1J","40.7k /0.05% 5ppm"):
-            raise ValueError("unexpected monitor value")
-        before["p"]=[p for p in before["p"] if p["ref"]!="R816"]
-        for index in (0,4,62,72,74,76,86,90,92):
+        changed={"R511","R512","R513","R514","R521","R522","R523","R524","R1404"}
+        for ref in changed:
+            del before["fp"][ref]
+        before["p"]=[p for p in before["p"] if p["ref"] not in changed]
+        for index in (4,62,74,76,86,90):
             del before["z"][index]["fill"]
-        if sha256(json.dumps(before).encode()).hexdigest()!="eae71c1caed5c9af16331b63c75fd26a11ef20641de8f223631b843c72ef8c07":
-            raise ValueError("unexpected change from issue 254")
+        if sha256(json.dumps(before).encode()).hexdigest()!="db56db6d70062202412624d249f6ad75a04c0f0d6ff23abf6bd388605c7e5a01":
+            raise ValueError("unexpected change from issue 255")
         return json.loads(data)
 
 

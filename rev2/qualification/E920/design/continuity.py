@@ -18,7 +18,8 @@ from foil import shape
 
 DESIGN = Path(__file__).resolve().parent
 CONTROL = '9eda69e12bbff267def9ca0df771fc9decd6083e93cc18e71e4b7463badb1e83'
-ISSUED = '8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95'
+ISSUED = 'c92065075a192eb98ee6e96c7f24223b324fa8ebb20fd99f35a197ffd1dedffd'
+CARD = '8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95'
 ROUTED = 'bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e'
 NET = 'SENSOR_REG'
 TARGET = 'R1401.1'
@@ -141,12 +142,14 @@ def replay(path):
     control = lzma.decompress((DESIGN/'controls/253.json.xz').read_bytes())
     routed = lzma.decompress((DESIGN/'controls/254.json.xz').read_bytes())
     assert sha256(routed).hexdigest() == ROUTED
+    card = lzma.decompress((DESIGN/'controls/255.json.xz').read_bytes())
+    assert sha256(card).hexdigest() == CARD
     issued = path.read_bytes()
     assert sha256(control).hexdigest() == CONTROL and sha256(issued).hexdigest() == ISSUED
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
     writer.writerow('issue test net width land_mm pour_mm common_mm pads tracks vias groups orphans isolated_pin R1401_line_distance_less_radius_um R1401_overlap_mm2'.split())
-    for issue, data in ((253, control), (254, routed), (255, issued)):
+    for issue, data in ((253, control), (254, routed), (255, card), (256, issued)):
         nets = by_net(json.loads(data))
         assert len(nets) == 324
         assert [sum(len(part[k]) for part in nets.values()) for k in 'ptv'] == [1408, 4992 if issue == 253 else 4994, 903]

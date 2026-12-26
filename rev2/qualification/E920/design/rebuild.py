@@ -130,10 +130,67 @@ def card_monitor(archive,issued):
     assert 1.18803<inside<1.18804 and outside<.000003,(inside,outside)
     print('254 to 255. R816 and two lands. Rear ground change %.8f mm², other refill differences %.4f µm².'%(inside,outside*1e6))
 
+def oil_and_trim(archive,issued):
+    """The exact 255→256 artwork change beside the 255 card monitor proof."""
+    a,b=map(json.loads,(archive,issued))
+    assert a.keys()==b.keys()
+    for k in a.keys()-{'fp','p','z'}:
+        assert a[k]==b[k],k
+    expected={'R1404':'14.3R /0.05% 10ppm'}
+    for first in (510,520):
+        for i,val in enumerate(('20k','499R','16k','499R'),1):
+            expected['R'+str(first+i)]=val+' /0.01% 2ppm'
+    assert a['fp'].keys()==b['fp'].keys()
+    assert {r for r in a['fp'] if a['fp'][r]!=b['fp'][r]}==expected.keys()
+    moved={'R511':(82.6,38.6,'OIL_SIG','OIL_FILTERED'),
+           'R521':(74.87,39.3,'OIL_5V','OIL_EXC_FILTERED')}
+    for r,v in expected.items():
+        prev=a['fp'][r]
+        now=b['fp'][r]
+        assert now['value']==v
+        if r in moved:
+            x,y,first,second=moved[r]
+            assert prev['xy']==[75. if r=='R521' else x,y]
+            assert now['xy']==[x,y] and now['l']==5 and now['angle']==0
+            assert prev['part']=='RevB:R_0805_2012Metric' and now['part']=='RevB:E920_RU73X_2A'
+            assert now['models']==1 and now['refvisible']
+            pads=[p for p in b['p'] if p['ref']==r]
+            for p,n,s,k in zip(pads,(first,second),(-1,1),'12',strict=True):
+                assert p['num']==k and p['n']==n and p['l']==[5]
+                assert p['xy']==[x+s,y] and p['size']==[1.,1.35]
+        else:
+            assert now==dict(prev,value=v)
+    assert [p for p in a['p'] if p['ref'] not in moved]==[p for p in b['p'] if p['ref'] not in moved]
+    u,v=map(fills,(a['z'],b['z']))
+    assert u.keys()==v.keys()
+    windows=sh.box(73.2,37.16,75.34,40.01)|sh.box(80.83,37.57,82.32,39.6)
+    inside=outside=0.
+    for key in u:
+        if u[key]==v[key]:continue
+        z=json.loads(key)
+        old,new=shape(u[key]),shape(v[key])
+        d=new.symmetric_difference(old)
+        if (z['n'],z['l'],z['name'])==('GND',5,'GND_OUTER_RETURN'):
+            inside+=d.intersection(windows).area
+            # Match every outside island and hole. Keep the same per-zone
+            # area and distance requirements used on a fresh KiCad refill.
+            bound(old-windows,new-windows)
+            d=d-windows
+        else:
+            bound(old,new)
+        outside+=d.area
+    # Pin the complete inter-issue delta, summed over every physical layer.
+    assert abs(inside-.3679829410674)<1e-10,inside
+    assert abs(outside-3.489298801322e-6)<1e-11,outside
+    print('255 to 256. Oil inputs and trim. Rear ground change %.8f mm², other refill differences %.4f µm².'%(inside,outside*1e6))
+
 def population(issued):
     """Bind the earlier copper comparisons to the full issued extraction."""
     import lzma
-    latest=(issued/'evidence/board.json').read_bytes()
+    active=(issued/'evidence/board.json').read_bytes()
+    assert sha256(active).hexdigest()=='c92065075a192eb98ee6e96c7f24223b324fa8ebb20fd99f35a197ffd1dedffd'
+    latest=lzma.decompress((Path(__file__).with_name('controls')/'255.json.xz').read_bytes())
+    oil_and_trim(latest,active)
     assert sha256(latest).hexdigest()=='8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95'
     current=lzma.decompress((Path(__file__).with_name('controls')/'254.json.xz').read_bytes())
     card_monitor(current,latest)

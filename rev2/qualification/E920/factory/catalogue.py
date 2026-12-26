@@ -24,7 +24,6 @@ OBSERVED = '2026-12-26'
 EXTRA = {"U406":"C545925",
          "R166":"C1694494",
          "R830":"C2079053",
-         "R1404":"C861136",
          "R812":"C4343501",
          "C1409":"C2180026",
          "R159":"C2080712",
@@ -144,7 +143,7 @@ def tiers(row):
 
 
 def combine(lots,public,requests):
-    require(len(lots)==len(public)==len(requests)==215,'parts count')
+    require(len(lots)==len(public)==len(requests)==217,'parts count')
     unique=set()
     count=Counter()
     prospective=[]
@@ -220,10 +219,10 @@ def combine(lots,public,requests):
             delta_A=avail-a,delta_AB=avail-ab,USD_at_net=net*quote(net),USD_at_annual_net=2*net*quote(2*net),
             USD_at_trial=a*quote(a),USD_at_pool=ab*quote(ab),confirmed_intake='',reserved='',status='HOLD'))
     require((count['units'],count['added'],count['manual'],count['mass'],count['no_flag'],count['no_brand'])==
-            (11250,10,3,4,1,1),'drift')
+            (11250,9,3,4,1,1),'drift')
     return prospective,rows,count
 
-SNAPSHOT='430028e49f57be622714e863fb26b7fcfa10971347689681944ff1f53a96039f'
+SNAPSHOT='bcc7095f35c10f040209c43af2fab69f147742a5a2b9ce190337af3b069b9eec'
 FLAGS=('buy_status_resolved','OEM_trace','automated_SMT')
 
 
@@ -270,6 +269,10 @@ def challenge(lots,public,requests,lookup):
     for ref,change in [('L121',dict(isBuyComponent='1',noBuyReason='')),
             ('L121',dict(listed_mpn='7443551181')),('D122',dict(listed_mpn='BZT52H-C24-QX')),
             ('U406',dict(code='C546099')),('R1401',dict(listed_mpn='RNCF0603TKY4K99')),
+            ('R1404',dict(code='C861136')),('R1404',dict(listed_mpn='RT0603BRD0714R3L')),
+            ('R1404',dict(code='C1696796')),('R511 R521',dict(listed_mpn='RU73X2A24K9LTDF')),
+            ('R511 R521',dict(code='C4231814')),('R512 R514 R522 R524',dict(code='C2601959')),
+            ('R513 R523',dict(code='C4161841')),('R513 R523',dict(listed_mpn='RNCF0805TKW10K0')),
             ('R816',dict(listed_mpn='TNPW060340K2BEEA')),('R816',dict(code='C2088702')),
             ('R816',dict(listed_mpn='RN73H1JTTD4072A10')),('R816',dict(code='C4071841')),
             ('C177',dict(process='smtWeld')),('C1404 C1405',dict(brand='KYOCERA AVX')),
@@ -305,7 +308,7 @@ def challenge(lots,public,requests,lookup):
             rows.append(item)
         for mode in ('POOLED','SEPARATE'):
             q=validate(lookup,[dict(row,mode=mode) for row in rows],today,folder)
-            require(q['A']==q['B']==Decimal('268.75'),'two-lot acceptance')
+            require(q['A']==q['B']==Decimal('271.25'),'two-lot acceptance')
         for ref,change in [('L121',dict(buy_status_resolved='')),('C1404 C1405',dict(OEM_trace='')),
               ('D101',dict(automated_SMT='')),('F1101',dict(automated_SMT='')),
               ('C177',dict(automated_SMT='')),('U406',dict(sku='C545926')),
@@ -340,7 +343,7 @@ def main():
     require(serialize([template(lot)for lot in lookup])==(F/'response-20261226-HOLD.csv').read_bytes(),
             'blank response changed')
     challenge(lots,public,requests,lookup)
-    print('215 public keys, 10 new lookups, 27 adverse controls',dict(sums))
+    print('217 public keys, 9 new lookups, 35 adverse controls',dict(sums))
     if opt.quote:
         print('Conditional two-lot arithmetic',validate(lookup,read(opt.quote),date.today(),opt.evidence))
     print('No supplier authorization, allocation or release. HOLD.')

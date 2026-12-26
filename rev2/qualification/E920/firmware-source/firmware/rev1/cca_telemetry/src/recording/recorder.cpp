@@ -159,10 +159,21 @@ struct Admission {
   bool started;
 };
 Admission admission() {
-  // Snapshot eligibility at the producer, before the worker can admit the
-  // first session. A delayed pre-mount sample stays diagnostic-only.
+  // The latch is permanent. Once set, an invalid or changing lease is
+  // always accountable, including while a later mount is being published.
+  if (admissionStarted.load()) return {activeSession(),true};
+  // Take a coherent first publication snapshot. A producer preempted after
+  // this snapshot cannot turn a pre-admission event into a warning, or lose
+  // one on a PG/contact edge between generation and latch publication.
+#ifdef GR86_E9
+  portENTER_CRITICAL(&markLock);
+#endif
+  const auto observed=session.load();
   const bool started=admissionStarted.load();
-  return {activeSession(),started};
+#ifdef GR86_E9
+  portEXIT_CRITICAL(&markLock);
+#endif
+  return {observed && media::valid()?observed:0,started};
 }
 
 #ifdef GR86_E9
@@ -695,8 +706,16 @@ void worker(void*) {
       if (ok && media::valid()) {
         hasProgress.store(false);hasSync.store(false);recovering.store(false);
         publishMark(generation,0);
+        // Pair these stores with the slow path in admission(). Keep all
+        // GPIO, driver and queue operations outside this short section.
+#ifdef GR86_E9
+        portENTER_CRITICAL(&markLock);
+#endif
         session.store(generation);
         admissionStarted.store(true);
+#ifdef GR86_E9
+        portEXIT_CRITICAL(&markLock);
+#endif
         cardState.store(REV1_SD_READY);
         ok = writeSession(fd, generation, family, mountUs);
         if (!ok) {

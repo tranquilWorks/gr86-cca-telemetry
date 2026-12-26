@@ -1,4 +1,4 @@
-"""Independent 255 oil-port analysis. All results carry HOLD status."""
+"""Independent 256 oil-port analysis. All results carry HOLD status."""
 from pathlib import Path
 import argparse
 import csv
@@ -42,6 +42,7 @@ DEPS = (
     'inspection/binding-HOLD.json images/cca_telemetry.ino.bin '
     'firmware-source/firmware/rev1/SOURCE_MANIFEST.json '
     '../E9/station/trim.py ../E9/station/host/commands.cpp '
+    'oil_study/four_site.py oil_study/fitted.py oil_study/fitted_limit.py oil_study/gain.py '
     'oil_study/station_trials.py oil_study/station-HOLD.csv'
 ).split()
 
@@ -130,7 +131,7 @@ def run():
     write_or_compare(pin, manifest())
     expected = set(counts) | {'station'}
     assert expected == {f.name[:-9] for f in HERE.glob('*-HOLD.csv')}
-    print('Oil alternatives only. HOLD.', len(counts), sum(counts.values()))
+    print('Oil circuit and alternatives. HOLD.', len(counts), sum(counts.values()))
 
 
 if __name__=='__main__':

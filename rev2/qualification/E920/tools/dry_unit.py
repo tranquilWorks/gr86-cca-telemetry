@@ -256,7 +256,10 @@ def paired_cards(folder,meta,uart):
     post=json.loads((folder/"postflash").read_bytes())
     keys=meta["cycle_ids"]
     assert keys==["A","B"]
-    origin=gap_archive.microseconds(post["power_on_utc"])+700000
+    # Shift this synthetic trigger 40 ms earlier to match the positive
+    # card mock. This preserves the UTC phase of its initial GR1 header
+    # and the two PPS observations before the simulated shutdown.
+    origin=gap_archive.microseconds(post["power_on_utc"])+660000
     witness=gap_archive.draft(keys)
     witness.update(serial=meta["serial"],acquisition_id=post["acquisition_id"],
                    clock=meta["channels"]["reset_and_rail"],zero_utc_us=origin,

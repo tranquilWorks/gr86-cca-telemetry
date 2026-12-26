@@ -89,11 +89,12 @@ def refresh():
     groups=validate(parts,xml)
     priorrows=read(E.with_name('E919')/'factory/lots-HOLD.csv')
     prior={r['mpn']:r for r in priorrows}
-    assert len(prior)==len(priorrows)==163 and len(groups)==215
+    assert len(prior)==len(priorrows)==163 and len(groups)==217
     assert groups["CRCW040256R0FKED"]==["R1007","R1008","R1009","R1010"]
     assert all(parts[r]["LCSC"]=="C482209" and parts[r]["Footprint"]=="RevB:E920_CRCW0402"
                for r in groups["CRCW040256R0FKED"])
     assert set(groups)-set(prior)=={
+        'RU73X2A20KLTDF','RNCF0603TKW499R','RNCF0805TKW16K0',
         'TNPW060333K2BEEA', 'CRCW08053R30FKEAHP', '74AUP1G97GW,125',
         '7443551221', '74AUP1G06GW,125', '74AUP1G14GW,125', '74AUP1G175GW,125',
         '74AUP1G17GW,125', '74AUP2G17GW,125', '74LVC1G175GV,125', 'AR05BTCW4003',
@@ -104,7 +105,7 @@ def refresh():
         'TNPW0603110KBEEA', 'TNPW060368K1BEEA', 'RT0603BRD07470KL', 'TLV4041R5DBVR', 'TNPW060319K6BEEA',
         'GCM1885C2A151FA16D', 'GCM1885C2A160FA16D', 'GCM1885C1H182FA16J', 'GCM1885C2A270FA16D',
         'GCM1885C2A471FA16D', 'GCM1885C2A330FA16J', 'GCM2195C1K512FA16J', 'GCM31C5C1H823FA16L',
-        'RNCF0603TKW4K99', 'GRM1885C1H222JA01D', 'PLTU0805U1003LST5', 'RN73H1JTTD3322A05', 'RT0603BRD0714RL', 'RT0603BRD0719K1L',
+        'RNCF0603TKW4K99', 'GRM1885C1H222JA01D', 'PLTU0805U1003LST5', 'RN73H1JTTD3322A05', 'RT0603WRB0714R3L', 'RT0603BRD0719K1L',
         'RT0603BRD0747KL', 'RT0805BRD07232KL', 'RTT032005FTP', 'TLV9022QDRQ1',
         'TMUX1511PWR', 'TNPU06032K87AZEN00', 'TNPU120619K1BZEN00', 'TNPW0603180KBEEA',
         'TNPW06031K05BEEA', 'TNPW06031K13BEEA', 'TNPW060322K6BEEA', 'RN73H1JTTD4072A05',
@@ -112,6 +113,7 @@ def refresh():
         'TPS389025QDSERQ1', 'TPS57112CQRTERQ1', 'TS3USB221AQRSERQ1', 'WSL1206R0390FEA',
         'WSLP0603R0470FEA','GCM188R71E474KA64D'}
     assert set(prior)-set(groups)=={
+        'RNCF0805TKW10K0',
         '7443551181', 'BZT52H-C24-QX', 'C0603C331F5GACAUTO', 'CRCW06031M50FKEA',
         'CRCW060322K0FKEA', 'CRCW06036K80FKEA', 'GRM1885C1H220JA01D', 'GRM1885C1H680JA01D',
         'LM63625DQPWPRQ1', 'RNCF0603TKW4K70', 'RT0603BRB07180KL', 'RT0603BRD0710KL',
@@ -126,7 +128,18 @@ def refresh():
     assert groups["CRCW06034K70FKEA"]==["R508"]
     assert all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R829","R830","R809","R811","R826","R827","R159","R166","R167","R164","R808","R204","R1405","R1406","R1104","R201","R416"))
     assert groups['TNPW06031K05BEEA']==['R809'] and parts['R809']['LCSC']=='C1870311'
-    assert groups['RNCF0603TKW1K00']==['R1403','R1407','R203','R512','R514','R522','R524']
+    assert groups['RNCF0603TKW1K00']==['R1403','R1407','R203']
+    for mpn,code,foot,sites in (
+        ("RU73X2A20KLTDF","C4047073","E920_RU73X_2A",["R511","R521"]),
+        ("RNCF0603TKW499R","C2601957","R_0603_1608Metric",["R512","R514","R522","R524"]),
+        ("RNCF0805TKW16K0","C7293491","R_0805_2012Metric",["R513","R523"]),
+        ("RT0603WRB0714R3L","C3946734","R_0603_1608Metric",["R1404"])):
+        assert groups[mpn]==sites
+        for site in sites:
+            q=parts[site]
+            assert q["LCSC"]==code and q["Footprint"]=="RevB:"+foot
+            assert q["ProcurementRoute"]=="JLC_LIBRARY_RECHECK"
+            assert q["ProcurementURL"]=="https://jlcpcb.com/partdetail/"+code
     assert parts['R822']['Footprint']=='RevB:E920_CRCW0603HP'
     assert groups['CRCW0603150RFKEAHP']==['R822'] and parts['R822']['LCSC']=='C843917'
     assert groups['CRCW060310R0FKEA']==['R106','R1125'] and parts['R807']['LCSC']=='C511383'
@@ -137,10 +150,10 @@ def refresh():
     assert groups["PLTU0805U1003LST5"]==["R812"] and parts["R812"]["Footprint"]=="RevB:E920_PLTU0805"
     assert groups["RN73H1JTTD3322A05"]==["R133","R814"]
     assert all(parts[x]["Footprint"]=="RevB:E920_RN73H_1J" and parts[x]["LCSC"]=="C4071841" for x in ("R133","R814"))
-    assert groups["RT0603BRD0714RL"]==["R1404"]
+    assert groups["RT0603WRB0714R3L"]==["R1404"]
     assert groups["RNCF0603TKW4K99"]==["R1401"] and parts["R1401"]["Footprint"]=="RevB:E95_R1401"
     assert groups["RNCF0603TKY4K99"]==["R162"] and parts["R162"]["LCSC"]=="C3942722"
-    for r in ("R1401","R1404"):
+    for r in ("R1401",):
         assert parts[r]["ProcurementRoute"]=="JLC_GLOBAL" and parts[r]["LCSC"]==""
         assert parts[r]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"
     assert parts["R1404"]["Footprint"]=="RevB:R_0603_1608Metric"
@@ -152,7 +165,7 @@ def refresh():
     assert groups["AR05BTCW4003"]==["R174"] and parts["R174"]["LCSC"]=="C3013969"
     assert groups["RT0603BRD0727K4L"]==["R1213","R501","R531"]
     assert 'RT0603BRB07180KL' not in groups
-    assert groups["RNCF0805TKY12K7"]==["R155","R157","R511","R521"]
+    assert groups["RNCF0805TKY12K7"]==["R155","R157"]
     assert parts["U151"]["Footprint"]=="RevB:E920_RTE0016F"
     for ref,mpn,code in [
             ('U202', 'TPS389025QDSERQ1', 'C2066931'),
@@ -218,7 +231,7 @@ def refresh():
     for ref,same in {"C501":"C801","C533":"C503","R531":"R501","R532":"R509",
                      "C534":"C902","C535":"C902","C536":"C902","C537":"C902"}.items():
         assert all(parts[ref][k]==parts[same][k] for k in ("Footprint","LCSC","MPN"))
-    for ref,same in {"C408":"C151","C410":"C1413","C1414":"C1413","C411":"C151","C813":"C812","C814":"C812","C815":"C812","R184":"R165","C179":"C155","C154":"C809","R157":"R521","C1413":"C809","C1410":"C809","C211":"C210","C212":"C210","R827":"R914","R201":"R204","C1411":"C132","R1407":"R512","Q1401":"Q121","R204":"R1104","R818":"R509","C812":"C809","R132":"R123","R815":"R123","R817":"R813"}.items():
+    for ref,same in {"C408":"C151","C410":"C1413","C1414":"C1413","C411":"C151","C813":"C812","C814":"C812","C815":"C812","R184":"R165","C179":"C155","C154":"C809","R157":"R155","C1413":"C809","C1410":"C809","C211":"C210","C212":"C210","R827":"R914","R201":"R204","C1411":"C132","R1407":"R1403","Q1401":"Q121","R204":"R1104","R818":"R509","C812":"C809","R132":"R123","R815":"R123","R817":"R813"}.items():
         assert parts[ref]["MPN"]==parts[same]["MPN"] and parts[ref]["LCSC"]==parts[same]["LCSC"]
     assert groups['CRCW06032K00FKEA']==['R126'] and groups['WSL1206R0390FEA']==['R128']
     assert parts['L121']['MPN']=='7443551221' and parts['D122']['MPN']=='BZT52H-A24-QX'
@@ -239,7 +252,7 @@ def refresh():
     assert groups['C0603C221F5GACAUTO']==['C170']
     assert groups['GRM1885C1H102JA01D']==sorted('C1201 C1202'.split())
     assert not {'LM5164DDAR','LM4030AMF-4.096/NOPB','FMR0H104ZF','RNCF0603TKY4K70','6TPE680MI','TPS22918DBVR'}&groups.keys()
-    assert {r for r,v in parts.items() if v.get('Assembly','').startswith('FACTORY_')and not v.get('LCSC')}=={'R812','C1409','U406','R159','R166','R167','R829','R830','R1401','R1404'}
+    assert {r for r,v in parts.items() if v.get('Assembly','').startswith('FACTORY_')and not v.get('LCSC')}=={'R812','C1409','U406','R159','R166','R167','R829','R830','R1401'}
     leads=read(F/'public-leads-HOLD.csv')
     references={l['mpn']:l for l in leads}
     assert len(leads)==len(references)
@@ -318,7 +331,10 @@ def refresh():
       'R175':'232k RT0805BRD07232KL C865315 at R175 only. 0805 0.1% 25 ppm/K. Confirm actual clock limits and drift.',
       'C175':'Eleven 22 uF sites, including C179, C408 and C411. Require effective capacitance and charging under operating bias for each use.',
       'C806':'New decoupling at C806 through C809 and C812 to C815. Check SD rail turn-off with the additional load. Include all shared loads and attrition in both quotes.',
-      'R512':'1k W 2 ppm/K grade across seven sites including R1407 and R203. Reject use at R809.',
+      'R511':'20k RU73X2A20KLTDF at R511 and R521. Require the TE land and 0.01% 2 ppm/K. Check loading, port decay and input clamps.',
+      'R513':'16k W 0.01% 2 ppm/K feedback, R513 and R523. Verify op-amp settling and signed gain after mounting.',
+      'R203':'1k W 2 ppm/K at R203 R1403 R1407 only. Separate 499 ohm and R809 reels. Verify reset and feedback limits.',
+      'R512':'499 ohm W 2 ppm/K at R512 R514 R522 R524. Keep all four distinct from the remaining 1k W sites. Confirm contacts and matched thermal drift.',
       'R809':'1.05k TNPW06031K05BEEA C1870311. Confirm 125mW basis, 25 ppm/K, 0.1% and installed drift. Reject 1k and 1.02k substitutions. Verify loaded discharge with U806.',
       'U807':'Nexperia 74AUP1G175GW,125 C545618. Require aT mark and SOT363-2 orientation, exact family, pulse-width and recovery proof over local rails and temperature.',
       'U809':'Nexperia 74AUP1G06GW,125 C554919. Require pR mark, SOT353-1 orientation and open-drain output. Check dynamic current, leakage and PG under power sequencing.',
@@ -330,11 +346,11 @@ def refresh():
       'R821':'14.3 ohm return trim after R813 only. Confirm C1696796, independent intake for both sites in time, post-install drift and Kelvin verification.',
       'R1401':'4.99k feedback high leg. Request JLC Global via 738-RNCF0603TKW4K99CT-ND. Require W 2 ppm/K and 0.01%. Segregate from R162 Y 5 ppm/K. Check both legs after reflow and at operating limits.',
       'R162':'Retain 4.99k RNCF0603TKY4K99 C3942722 Y grade exclusively at R162. Confirm feeder and segregate from R1401 W.',
-      'R1404':'14 ohm feedback trim via JLC Global 13-RT0603BRD0714RLCT-ND. Require 25 ppm/K and 0.1%. Reject 13.3 and 14.3 ohm carryover. Check installed drift, J701–J704 hot and cold load steps and release.',
+      'R1404':'14.3 ohm WRB trim C3946734. Require 0.05% and 10 ppm/K. Reject 13.3, 14, weaker 14.3 grades and the R821 reel. Confirm installed history and contact resistance.',
       'R156':'2k W, 0.01% 2 ppm/K. Verify exact suffix and post-install life error together with R155.',
       'R153':'100 mOhm 1% 400 mW WSLP. Verify width, 4-terminal process measurement and pulse behavior. Reject old 50 mOhm stock.',
       'R140':'680k EN bias. Confirm 1% and reverse-current behavior. Quote both setups.',
-      'R155':'12.7k Y grade 0.01% 5 ppm/K. R155 and R157 in parallel plus R511 and R521. Qualify post-reflow drift, matching and thermal gradients.',
+      'R155':'12.7k Y grade 0.01% 5 ppm/K at R155 and R157 only. Qualify the parallel pair for post-reflow drift, matching and divider behavior.',
       'R123':'Confirm all eight R123 R132 R185 R813 R815 R817 R819 R820 10k W, 0.01%, 2 ppm/K. Qualify with R122, R138, C139, aging and Kelvin return.',
       'R122':'Confirm 2.49k W, 0.01%, 2 ppm/K. Require assembled divider drift evidence.',
       'R138':'15.8 ohm 0.1% 25 ppm/K 0603. Retire 15 ohm reels and quote exact new suffix.',
@@ -369,7 +385,7 @@ def refresh():
     first=['L121','D122','R812','C1409','U406','R159','R166','R167','R829','R830','R1401','R1404','C210','U202','R133','R123','R821','R816','C802','U806','U807','U808','U809','R809','R822','R807']
     order=first+[r for r in notes if r not in first]
     priority={parts[r]['MPN']:(i,notes[r])for i,r in enumerate(order,1)}
-    assert {parts[r]['MPN'] for r in first[2:12]}=={m for m,g in groups.items() if not parts[g[0]]['LCSC']}
+    assert {parts[r]['MPN'] for r in first[2:11]}=={m for m,g in groups.items() if not parts[g[0]]['LCSC']}
     output=[]
     changes=[]
     triage=[]
@@ -435,9 +451,9 @@ def refresh():
           next_check=action,current_stock='',lifecycle='',approved_intake='',assembly_approved='',loss_A='',loss_B='',
           pack_multiple='',new_moq='',buy_A='',buy_B='',buy_pool='',allocation_A='',allocation_B='',
           date_code='',shelf_life='',reserve_month_6='',expiry='',landed_A_USD='',landed_B_USD='',status='HOLD'))
-    assert Counter(c["change"] for c in changes)=={"usage":31,"retired":16,"new":68}
-    assert len(triage)==len(references)==138
-    assert all(r["status"]=="HOLD" and r["review_date_UTC"]==("2026-12-26" if r["mpn"] in {"RN73H1JTTD4072A05","RT0603BRD0714RL","RNCF0603TKW4K99","RNCF0603TKY4K99","C0805C106J8RACAUTO","CL32B106KBJNNNE","CS2012X7R475K250NRE","GCM188R71E474KA64D","RT0603BRD0727K4L"} else "2026-12-25" if r["mpn"] in {"TNPW060368K1BEEA","TNPW060319K6BEEA","RT0603BRD07470KL"} else "2026-12-21") for r in leads)
+    assert Counter(c["change"] for c in changes)=={"usage":31,"retired":17,"new":71}
+    assert len(triage)==len(references)==140
+    assert all(r["status"]=="HOLD" and r["review_date_UTC"]==("2026-12-26" if r["mpn"] in {"RU73X2A20KLTDF","RNCF0603TKW499R","RNCF0805TKW16K0","RN73H1JTTD4072A05","RT0603WRB0714R3L","RNCF0603TKW4K99","RNCF0603TKY4K99","C0805C106J8RACAUTO","CL32B106KBJNNNE","CS2012X7R475K250NRE","GCM188R71E474KA64D","RT0603BRD0727K4L"} else "2026-12-25" if r["mpn"] in {"TNPW060368K1BEEA","TNPW060319K6BEEA","RT0603BRD07470KL"} else "2026-12-21") for r in leads)
     assert references.keys()=={r['mpn']for r in triage if r['E920_refs']}
     assert (unknown|single|pooled_short)&groups.keys() <= {r['mpn']for r in triage}
     assert all(r['assembly'].startswith('FACTORY_')and r['owner_work']=='none'for r in output)
@@ -445,15 +461,15 @@ def refresh():
     for r in output:
         if not r['historical_stock']:
             assert not r['old_stock_minus_A_floor'] and not r['old_stock_minus_pool_floor']
-    assert sum(not r['historical_stock'] for r in output)==100
-    assert sum(r['per_start'] for r in output if not r['historical_stock'])==133
-    assert sum(r['per_start'] for r in output if r['old_stock_minus_A_floor']!='' and r['old_stock_minus_A_floor']<0)==20
+    assert sum(not r['historical_stock'] for r in output)==102
+    assert sum(r['per_start'] for r in output if not r['historical_stock'])==135
+    assert sum(r['per_start'] for r in output if r['old_stock_minus_A_floor']!='' and r['old_stock_minus_A_floor']<0)==18
     assert [sum(r[k] for r in output) for k in ('A_floor','B_floor','pool_floor')]==[11411,11411,22651]
     assert pooled_short-single=={'0885001.DR','CRM2512-FX-4R70ELF'}
     evidence=read(F/'precision-HOLD.csv')
     by_part={r["mpn"]:r for r in evidence}
     required=[r for r in output if r["refs"].startswith("R") and "/0." in r["grade_as_drawn"]]
-    assert len(evidence)==len(required)==len(by_part)==59
+    assert len(evidence)==len(required)==len(by_part)==61
     assert sum(r["per_start"] for r in required)==100
     for part in required:
         row=by_part[part["mpn"]]
@@ -463,9 +479,10 @@ def refresh():
         grade=row["grade_as_drawn"]
         assert all("/"+row["tolerance_pct"]+"%" in text for text in grade.split(" | "))
         assert all(int(v)==int(row["TCR_ppm_K"]) for v in re.findall(r"(\d+)ppm",grade))
-        if row["mpn"].startswith("RNCF") and "TKW" in row["mpn"]:
+        if (row["mpn"].startswith("RNCF") and "TKW" in row["mpn"]) or row["mpn"]=="RU73X2A20KLTDF":
             assert (row["TCR_ppm_K"],row["tolerance_pct"])==("2","0.01")
-    print("Matched 59 public precision grades against 100 placements. Installed drift unknown.")
+    assert (by_part["RT0603WRB0714R3L"]["TCR_ppm_K"],by_part["RT0603WRB0714R3L"]["tolerance_pct"])==("10","0.05")
+    print("Matched 61 public precision grades against 100 placements. Installed drift unknown.")
     from offer_review import review
     from process import check
     check(E,parts,save)
@@ -595,6 +612,18 @@ def refresh():
                        ("R816","LCSC","C4071841"),("R814","MPN","RN73H1JTTD4072A05"),
                        ("R133","MPN","RN73H1JTTD4072A05")])
     assert len(challenges)==254
+    for sites,mpn,code in [
+        (("R511","R521"),"RNCF0805TKY12K7","C4231814"),
+        (("R512","R514","R522","R524"),"RNCF0603TKW1K00","C2601959"),
+        (("R513","R523"),"RNCF0805TKW10K0","C4161841"),
+        (("R1404",),"RT0603BRD0714RL","")]:
+        for site in sites:
+            challenges.extend(((site,"MPN",mpn),(site,"LCSC",code)))
+    challenges.extend([("R511","Footprint","RevB:R_0805_2012Metric"),
+                       ("R521","Footprint","RevB:R_0805_2012Metric"),
+                       ("R1404","MPN","RT0603BRD0714R3L"),("R1404","LCSC","C861134"),
+                       ("R1404","MPN","CPF0603B14R3E1"),("R1404","LCSC","C1696796")])
+    assert len(challenges)==278
     for ref,k,v in challenges:
         bad={**parts,ref:{**parts[ref],k:v}}
         try:validate(bad,xml)

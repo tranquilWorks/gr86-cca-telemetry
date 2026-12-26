@@ -35,7 +35,7 @@ def signed(value, terms, ohms=0., method="add"):
 
 def check_parts():
     parts = options.pins()
-    assert sha256((E/"checks/native.xml").read_bytes()).hexdigest()=="98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6"
+    assert sha256((E/"checks/native.xml").read_bytes()).hexdigest()=="e157e8c3c099a1b55ac147596af99218538d85633315900344127d980c3acb29"
     for ref,mpn,code in (("R816","RN73H1JTTD4072A05","C4088877"),
                          ("R502","TNPW060310K0BEEA","C844890"),
                          ("R202","CRCW060310K0FKEA","C844918")):
@@ -330,7 +330,7 @@ def feedback():
 
 
 def prices():
-    """Net only. Check all four tiers against the recorded JLC pages."""
+    """Check actual net tiers and account for cut tape above installed need."""
     public = options.index(F/"public-20261226-HOLD.csv","code")
     assert sha256((HERE/"ten-sources-HOLD.csv").read_bytes()).hexdigest()=="1f4726488fcf1fd993f7ae7b71be7bb39facf4b930194426280556335918f411"
     public.update(options.index(HERE/"ten-sources-HOLD.csv","code"))
@@ -347,12 +347,19 @@ def prices():
     result = []
     for starts in (1,2):
         qty = 25*starts
-        for code,count in (("C2482678",8),("C2601959",7)):
+        for code,count in (("C2482678",8),("C2601959",3)):
             n = qty*count
             quote = n*tiers(public[code])(n)
-            gross = indexed(n)
+            # No evidence of the DigiKey 75-piece price. Pay for 100,
+            # retaining the 25 excess with zero assigned salvage value.
+            buy = max(n,100)
+            gross = indexed(buy)
+            if code=="C2601959":
+                assert options.index(F/"lots-HOLD.csv","mpn")[parts[code]]["refs"].split()==["R1403","R1407","R203"]
+                assert tiers(public[code])(175)*175-indexed(175)==Decimal("100.7300")
+                assert (n,buy)==((75,100) if starts==1 else (150,150))
             result.append(dict(starts=starts,source="DigiKey index",replaced_code=code,
-                       alternative=parts[code],alternative_qty=n,original_JLC_USD=quote,
+                       alternative=parts[code],alternative_qty=buy,original_JLC_USD=quote,
                        trial_USD=gross,gross_delta_USD=quote-gross,status="HOLD"))
         for candidate,k in product(("C4069890","C4201504"),(1,8)):
             n = 8*qty
@@ -377,7 +384,8 @@ def prices():
         result.append(dict(starts=starts,source="JLC combined trial only",replaced_code="C2482678+C844890",
                    alternative=part["listed_mpn"],alternative_qty=4*qty,original_JLC_USD=pair(3),
                    trial_USD=pair(4),gross_delta_USD=pair(3)-pair(4),status="HOLD"))
-    assert sum(r["gross_delta_USD"] for r in result[:2])==Decimal("333.81")
+    assert sum(r["gross_delta_USD"] for r in result[:2])==Decimal("250.4025")
+    assert sum(r["gross_delta_USD"] for r in result if r["starts"]==2 and r["source"]=="DigiKey index")==Decimal("552.50")
     return result
 
 

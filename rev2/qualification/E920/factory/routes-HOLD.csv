@@ -125,16 +125,16 @@ RN73H1JTTD3322A05,R133 R814,KOA Speer,C4071841,check-library,,,,50,,verify catal
 RN73H1JTTD4072A05,R816,KOA Speer,C4088877,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0603BTE15R8,R138,SEI(Stackpole Elec),C2492548,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0603TKW10K0,R123 R132 R185 R813 R815 R817 R819 R820,SEI(Stackpole Elec),C2482678,check-library,,,,200,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
-RNCF0603TKW1K00,R1403 R1407 R203 R512 R514 R522 R524,SEI(Stackpole Elec),C2601959,global,,,,175,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW1K00,R1403 R1407 R203,SEI(Stackpole Elec),C2601959,global,,,,75,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0603TKW2K00,R156,SEI(Stackpole Elec),C6408099,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0603TKW499R,R512 R514 R522 R524,SEI(Stackpole Elec),C2601957,check-library,,,,100,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0603TKW4K99,R1401,SEI(Stackpole Elec),,global,,,,25,,request exact Global intake,Global intake only,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0603TKY4K99,R162,SEI(Stackpole Elec),C3942722,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
-RNCF0805TKW10K0,R513 R523,SEI(Stackpole Elec),C4161841,global,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0805TKW16K0,R513 R523,SEI(Stackpole Elec),C7293491,check-library,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RNCF0805TKW2K49,R122,SEI(Stackpole Elec),C6277563,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
-RNCF0805TKY12K7,R155 R157 R511 R521,SEI(Stackpole Elec),C4231814,preorder,,,,100,2026-12-18,below one setup,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RNCF0805TKY12K7,R155 R157,SEI(Stackpole Elec),C4231814,preorder,,,,50,2026-12-18,below one setup,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD07105KL,R103,YAGEO,C861072,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD0714K7L,R104,YAGEO,C705725,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
-RT0603BRD0714RL,R1404,Yageo,,global,,,,25,,request exact Global intake,Global intake only,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD07169KL,R1214,YAGEO,C861153,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD0716K9L,R1102 R1122 R1123,YAGEO,C861156,refresh-library,,,,75,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD0719K1L,R183,YAGEO,C861184,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
@@ -144,10 +144,12 @@ RT0603BRD0736K5L,R503,YAGEO,C861352,preorder,49,8,-33,41,2026-12-17,historical s
 RT0603BRD07470KL,R831,Yageo,C705778,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD0747KL,R1408,Yageo,C326725,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0603BRD07931RL,R161,YAGEO,C861600,global,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RT0603WRB0714R3L,R1404,Yageo,C3946734,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0805BRD07115KL,R505,YAGEO,C865147,refresh-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT0805BRD07232KL,R175,YAGEO,C865315,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RT1206BRC07590KL,R1121,YAGEO,C870221,preorder,,,,25,2026-12-17,below one setup,verify library / preorder then Global,,,,,90,90,90,90,9.08,True,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 RTT032005FTP,R135,RALEC,C332692,check-library,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
+RU73X2A20KLTDF,R511 R521,TE Connectivity,C4047073,check-library,,,,50,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 S5JHE3_A/H,D1111,Vishay,C511410,refresh-library,,,,25,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 SDT15150VP5-13D,D101,Diodes Incorporated,C7310058,preorder,,,,25,,verify catalog identity and both balances,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD
 SMAJ30A-E3/61,D102 D1112,Vishay Intertech,C435841,refresh-library,,,,50,2026-12-16,historical stock only,verify library / preorder then Global,,,,,,,,,,False,,,,,,False,,,,,,,,,,,,,,,,,,,,HOLD

@@ -48,8 +48,14 @@ KEYS={
         "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060390K9BEEA/1606990"),
     "RNCF0603TKW4K99":("738-RNCF0603TKW4K99CT-ND",
         "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKW4K99/12806811"),
-    "RT0603BRD0714RL":("13-RT0603BRD0714RLCT-ND",
-        "https://www.digikey.no/en/products/detail/yageo/RT0603BRD0714RL/1072256"),
+    "RT0603WRB0714R3L":("Yageo RT0603WRB0714R3L. Require WRB, 14.3 ohm 0.05% 10 ppm/K and mounted drift.",
+        "https://jlcpcb.com/partdetail/C3946734"),
+    "RU73X2A20KLTDF":("TE RU73X2A20KLTDF. Require 2 ppm/K, 0.01%, 2A and TDF.",
+        "https://jlcpcb.com/partdetail/C4047073"),
+    "RNCF0603TKW499R":("Stackpole RNCF0603TKW499R. Require 499 ohm 2 ppm/K 0.01%, no substitution with 499k.",
+        "https://jlcpcb.com/partdetail/C2601957"),
+    "RNCF0805TKW16K0":("Stackpole RNCF0805TKW16K0. Require 16k 2 ppm/K and 0.01%.",
+        "https://jlcpcb.com/partdetail/C7293491"),
     "GCM1885C2A270FA16D":("490-16411-1-ND",
         "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C2A270FA16D/7363393"),
     "GCM1885C2A151FA16D":("GCM1885C2A151FA16D",
@@ -373,7 +379,7 @@ def challenge(lots):
     # Both programmed allocations must be independent even for identical
     # quantities, assembly dates and quote evidence.
     missing={r["mpn"]:i for i,r in enumerate(trials) if not r["candidate_code"]}
-    assert set(missing)=={"RT0603BRD0714RL","RNCF0603TKW4K99","PLTU0805U1003LST5","C1210C224J3GACAUTO","74AUP1G97GW,125","TNPW06031K13BEEA","TNPW0603619RBEEA","TNPW06032K32BEEA","TNPW060368K1BEEA","TNPW060319K6BEEA"}
+    assert set(missing)=={"RNCF0603TKW4K99","PLTU0805U1003LST5","C1210C224J3GACAUTO","74AUP1G97GW,125","TNPW06031K13BEEA","TNPW0603619RBEEA","TNPW06032K32BEEA","TNPW060368K1BEEA","TNPW060319K6BEEA"}
     for mpn,i in missing.items():
         for route in ("JLC_INVENTORY","JLC_PREORDER"):
             try:evaluate(lots,altered({i:dict(route=route,sku=code)}),today)
@@ -386,13 +392,39 @@ def challenge(lots):
             try:evaluate(lots,altered({i:fault}),today)
             except ValueError:count+=1
             else:raise AssertionError((mpn,"accepted misdirected Global quote",fault))
+    assert count==71
+    # Preserve the outgoing 14 ohm Global-only route as a separate control.
+    old_i=next(i for i,r in enumerate(trials) if r["mpn"]=="RT0603WRB0714R3L")
+    archived=[dict(lot,catalog_lead="",mpn="RT0603BRD0714RL") if i==old_i else lot
+              for i,lot in enumerate(lots)]
+    old_trim=altered({old_i:dict(candidate_code="",mpn="RT0603BRD0714RL")})
+    assert evaluate(archived,old_trim,today)==totals
+    for fault in (dict(route="JLC_INVENTORY",sku=code),dict(route="JLC_PREORDER",sku=code),
+                  dict(sku=code),dict(sku=trials[0]["sku"]),dict(candidate_code=code),
+                  dict(allocation_B=trials[0]["allocation_A"])):
+        bad=list(old_trim)
+        bad[old_i]=dict(bad[old_i],**fault)
+        try:evaluate(archived,bad,today)
+        except ValueError:count+=1
+        else:raise AssertionError(("obsolete Global",fault))
     assert count==77
+    for mpn,wrong in [("RT0603WRB0714R3L","C861136"),("RT0603WRB0714R3L","C1696796"),
+                      ("RU73X2A20KLTDF","C4231814"),("RNCF0805TKW16K0","C4161841"),
+                      ("RNCF0603TKW499R","C2601959")]:
+        i=next(i for i,r in enumerate(trials) if r["mpn"]==mpn)
+        for route in ("JLC_INVENTORY","JLC_PREORDER"):
+            try:evaluate(lots,altered({i:dict(route=route,sku=wrong)}),today)
+            except ValueError as exc:
+                assert str(exc)=="wrong JLC library SKU"
+                count+=1
+            else:raise AssertionError((mpn,route,wrong))
+    assert count==87
     print("PASS separate and pooled synthetic setups and",len(mutations)+3+count,"adverse intake cases")
 
 
 def main():
     lots=read(F/"lots-HOLD.csv")
-    assert len(lots)==len({r["mpn"]for r in lots})==215
+    assert len(lots)==len({r["mpn"]for r in lots})==217
     if len(sys.argv)==3 and sys.argv[1]=="--review":
         with Path(sys.argv[2]).open(encoding="utf-8-sig",newline='') as fp:
             reader=csv.DictReader(fp)

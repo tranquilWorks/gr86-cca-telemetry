@@ -1,0 +1,349 @@
+trial,width,case,group,path,mOhm,min_mOhm,max_mOhm,spare_mOhm,within,status
+mixed,0.8,hot,copper,X to GPS,42.63323518,0,55.5,12.86676482,True,HOLD
+mixed,0.8,hot,copper,X to sensor,48.7241423,10,110,38.7241423,True,HOLD
+mixed,0.8,hot,copper,X mutual,0.203228369,0,1.5,0.203228369,True,HOLD
+mixed,0.8,hot,copper,C162,18.98098222,0,20,1.01901778,True,HOLD
+mixed,0.8,hot,mounted,C175 31.02,40.0355781,35,65,5.035578099,True,HOLD
+mixed,0.8,hot,mounted,C175 34.98,43.9955781,35,65,8.995578099,True,HOLD
+mixed,0.8,hot,mounted,C175 55.0,64.0155781,35,65,0.984421901,True,HOLD
+mixed,0.8,hot,pressure,C175 59.0,68.0155781,35,65,-3.015578099,False,HOLD
+mixed,0.8,hot,copper,R415 route to C408,27.08653289,0,136,27.08653289,True,HOLD
+mixed,0.8,hot,mounted,R415 to C408 plus 80 joints,3671.086533,3000,3700,28.91346711,True,HOLD
+mixed,0.8,hot,copper,R415 route to C411,29.04938863,0,136,29.04938863,True,HOLD
+mixed,0.8,hot,mounted,R415 to C411 plus 80 joints,3673.049389,3000,3700,26.95061137,True,HOLD
+mixed,0.8,hot,copper,R415 route to U405,29.09757833,0,136,29.09757833,True,HOLD
+mixed,0.8,hot,mounted,R415 to U405 plus 80 joints,3673.097578,3000,3700,26.90242167,True,HOLD
+mixed,0.8,hot,copper,C411 feed and distal return,19.75761742,0,60,19.75761742,True,HOLD
+mixed,0.8,hot,allowance,C409 portion of 200,11.60394906,0,200,11.60394906,True,HOLD
+mixed,0.8,hot,diagnostic,C409 via mutual,3.63409414,0,200,3.63409414,True,HOLD
+mixed,0.8,hot,allowance,C151 portion of 120,4.62549363,0,120,4.62549363,True,HOLD
+mixed,0.8,fine,copper,X to GPS,42.10846459,0,55.5,13.39153541,True,HOLD
+mixed,0.8,fine,copper,X to sensor,48.4781219,10,110,38.4781219,True,HOLD
+mixed,0.8,fine,copper,X mutual,0.188030609,0,1.5,0.188030609,True,HOLD
+mixed,0.8,fine,copper,C162,19.13421661,0,20,0.86578339,True,HOLD
+mixed,0.8,fine,mounted,C175 31.02,40.14717346,35,65,5.147173459,True,HOLD
+mixed,0.8,fine,mounted,C175 34.98,44.10717346,35,65,9.107173459,True,HOLD
+mixed,0.8,fine,mounted,C175 55.0,64.12717346,35,65,0.872826541,True,HOLD
+mixed,0.8,fine,pressure,C175 59.0,68.12717346,35,65,-3.127173459,False,HOLD
+mixed,0.8,fine,copper,R415 route to C408,26.9431454,0,136,26.9431454,True,HOLD
+mixed,0.8,fine,mounted,R415 to C408 plus 80 joints,3670.943145,3000,3700,29.0568546,True,HOLD
+mixed,0.8,fine,copper,R415 route to C411,28.62736021,0,136,28.62736021,True,HOLD
+mixed,0.8,fine,mounted,R415 to C411 plus 80 joints,3672.62736,3000,3700,27.37263979,True,HOLD
+mixed,0.8,fine,copper,R415 route to U405,28.96688951,0,136,28.96688951,True,HOLD
+mixed,0.8,fine,mounted,R415 to U405 plus 80 joints,3672.96689,3000,3700,27.03311049,True,HOLD
+mixed,0.8,fine,copper,C411 feed and distal return,19.47613134,0,60,19.47613134,True,HOLD
+mixed,0.8,fine,allowance,C409 portion of 200,12.14769418,0,200,12.14769418,True,HOLD
+mixed,0.8,fine,diagnostic,C409 via mutual,4.17783926,0,200,4.17783926,True,HOLD
+mixed,0.8,fine,allowance,C151 portion of 120,4.78378315,0,120,4.78378315,True,HOLD
+mixed,0.8,shift,copper,X to GPS,42.40794598,0,55.5,13.09205402,True,HOLD
+mixed,0.8,shift,copper,X to sensor,48.5566107,10,110,38.5566107,True,HOLD
+mixed,0.8,shift,copper,X mutual,0.190740546,0,1.5,0.190740546,True,HOLD
+mixed,0.8,shift,copper,C162,19.16880811,0,20,0.83119189,True,HOLD
+mixed,0.8,shift,mounted,C175 31.02,39.97605925,35,65,4.97605925,True,HOLD
+mixed,0.8,shift,mounted,C175 34.98,43.93605925,35,65,8.93605925,True,HOLD
+mixed,0.8,shift,mounted,C175 55.0,63.95605925,35,65,1.04394075,True,HOLD
+mixed,0.8,shift,pressure,C175 59.0,67.95605925,35,65,-2.95605925,False,HOLD
+mixed,0.8,shift,copper,R415 route to C408,26.80697735,0,136,26.80697735,True,HOLD
+mixed,0.8,shift,mounted,R415 to C408 plus 80 joints,3670.806977,3000,3700,29.19302265,True,HOLD
+mixed,0.8,shift,copper,R415 route to C411,28.81981267,0,136,28.81981267,True,HOLD
+mixed,0.8,shift,mounted,R415 to C411 plus 80 joints,3672.819813,3000,3700,27.18018733,True,HOLD
+mixed,0.8,shift,copper,R415 route to U405,28.82536512,0,136,28.82536512,True,HOLD
+mixed,0.8,shift,mounted,R415 to U405 plus 80 joints,3672.825365,3000,3700,27.17463488,True,HOLD
+mixed,0.8,shift,copper,C411 feed and distal return,19.82240092,0,60,19.82240092,True,HOLD
+mixed,0.8,shift,allowance,C409 portion of 200,12.09836299,0,200,12.09836299,True,HOLD
+mixed,0.8,shift,diagnostic,C409 via mutual,4.12850807,0,200,4.12850807,True,HOLD
+mixed,0.8,shift,allowance,C151 portion of 120,4.61320522,0,120,4.61320522,True,HOLD
+mixed,0.9,hot,copper,X to GPS,37.68844942,0,55.5,17.81155058,True,HOLD
+mixed,0.9,hot,copper,X to sensor,43.3889563,10,110,33.3889563,True,HOLD
+mixed,0.9,hot,copper,X mutual,0.184098691,0,1.5,0.184098691,True,HOLD
+mixed,0.9,hot,copper,C162,18.48129188,0,20,1.51870812,True,HOLD
+mixed,0.9,hot,mounted,C175 31.02,39.70191683,35,65,4.701916829,True,HOLD
+mixed,0.9,hot,mounted,C175 34.98,43.66191683,35,65,8.661916829,True,HOLD
+mixed,0.9,hot,mounted,C175 55.0,63.68191683,35,65,1.318083171,True,HOLD
+mixed,0.9,hot,pressure,C175 59.0,67.68191683,35,65,-2.681916829,False,HOLD
+mixed,0.9,hot,copper,R415 route to C408,26.3510518,0,136,26.3510518,True,HOLD
+mixed,0.9,hot,mounted,R415 to C408 plus 80 joints,3670.351052,3000,3700,29.6489482,True,HOLD
+mixed,0.9,hot,copper,R415 route to C411,27.94244858,0,136,27.94244858,True,HOLD
+mixed,0.9,hot,mounted,R415 to C411 plus 80 joints,3671.942449,3000,3700,28.05755142,True,HOLD
+mixed,0.9,hot,copper,R415 route to U405,28.10371123,0,136,28.10371123,True,HOLD
+mixed,0.9,hot,mounted,R415 to U405 plus 80 joints,3672.103711,3000,3700,27.89628877,True,HOLD
+mixed,0.9,hot,copper,C411 feed and distal return,18.66579589,0,60,18.66579589,True,HOLD
+mixed,0.9,hot,allowance,C409 portion of 200,11.60391111,0,200,11.60391111,True,HOLD
+mixed,0.9,hot,diagnostic,C409 via mutual,3.63409412,0,200,3.63409412,True,HOLD
+mixed,0.9,hot,allowance,C151 portion of 120,4.35592143,0,120,4.35592143,True,HOLD
+mixed,0.9,fine,copper,X to GPS,37.75927773,0,55.5,17.74072227,True,HOLD
+mixed,0.9,fine,copper,X to sensor,43.318821,10,110,33.318821,True,HOLD
+mixed,0.9,fine,copper,X mutual,0.175148003,0,1.5,0.175148003,True,HOLD
+mixed,0.9,fine,copper,C162,18.53438625,0,20,1.46561375,True,HOLD
+mixed,0.9,fine,mounted,C175 31.02,39.72542753,35,65,4.725427525,True,HOLD
+mixed,0.9,fine,mounted,C175 34.98,43.68542752,35,65,8.685427525,True,HOLD
+mixed,0.9,fine,mounted,C175 55.0,63.70542753,35,65,1.294572475,True,HOLD
+mixed,0.9,fine,pressure,C175 59.0,67.70542753,35,65,-2.705427525,False,HOLD
+mixed,0.9,fine,copper,R415 route to C408,25.97429702,0,136,25.97429702,True,HOLD
+mixed,0.9,fine,mounted,R415 to C408 plus 80 joints,3669.974297,3000,3700,30.02570298,True,HOLD
+mixed,0.9,fine,copper,R415 route to C411,27.47436441,0,136,27.47436441,True,HOLD
+mixed,0.9,fine,mounted,R415 to C411 plus 80 joints,3671.474364,3000,3700,28.52563559,True,HOLD
+mixed,0.9,fine,copper,R415 route to U405,27.60696938,0,136,27.60696938,True,HOLD
+mixed,0.9,fine,mounted,R415 to U405 plus 80 joints,3671.606969,3000,3700,28.39303062,True,HOLD
+mixed,0.9,fine,copper,C411 feed and distal return,18.21373943,0,60,18.21373943,True,HOLD
+mixed,0.9,fine,allowance,C409 portion of 200,11.32693536,0,200,11.32693536,True,HOLD
+mixed,0.9,fine,diagnostic,C409 via mutual,3.35711837,0,200,3.35711837,True,HOLD
+mixed,0.9,fine,allowance,C151 portion of 120,4.38269521,0,120,4.38269521,True,HOLD
+mixed,0.9,shift,copper,X to GPS,38.25849198,0,55.5,17.24150802,True,HOLD
+mixed,0.9,shift,copper,X to sensor,43.6706775,10,110,33.6706775,True,HOLD
+mixed,0.9,shift,copper,X mutual,0.180428593,0,1.5,0.180428593,True,HOLD
+mixed,0.9,shift,copper,C162,19.08683453,0,20,0.91316547,True,HOLD
+mixed,0.9,shift,mounted,C175 31.02,39.90125592,35,65,4.901255915,True,HOLD
+mixed,0.9,shift,mounted,C175 34.98,43.86125592,35,65,8.861255915,True,HOLD
+mixed,0.9,shift,mounted,C175 55.0,63.88125591,35,65,1.118744085,True,HOLD
+mixed,0.9,shift,pressure,C175 59.0,67.88125591,35,65,-2.881255915,False,HOLD
+mixed,0.9,shift,copper,R415 route to C408,26.19672779,0,136,26.19672779,True,HOLD
+mixed,0.9,shift,mounted,R415 to C408 plus 80 joints,3670.196728,3000,3700,29.80327221,True,HOLD
+mixed,0.9,shift,copper,R415 route to C411,27.79521487,0,136,27.79521487,True,HOLD
+mixed,0.9,shift,mounted,R415 to C411 plus 80 joints,3671.795215,3000,3700,28.20478513,True,HOLD
+mixed,0.9,shift,copper,R415 route to U405,27.93652174,0,136,27.93652174,True,HOLD
+mixed,0.9,shift,mounted,R415 to U405 plus 80 joints,3671.936522,3000,3700,28.06347826,True,HOLD
+mixed,0.9,shift,copper,C411 feed and distal return,18.49425461,0,60,18.49425461,True,HOLD
+mixed,0.9,shift,allowance,C409 portion of 200,11.22040787,0,200,11.22040787,True,HOLD
+mixed,0.9,shift,diagnostic,C409 via mutual,3.25059088,0,200,3.25059088,True,HOLD
+mixed,0.9,shift,allowance,C151 portion of 120,4.56748046,0,120,4.56748046,True,HOLD
+paired,0.8,hot,copper,X to GPS,46.15413148,0,55.5,9.34586852,True,HOLD
+paired,0.8,hot,copper,X to sensor,48.7241423,10,110,38.7241423,True,HOLD
+paired,0.8,hot,copper,X mutual,0.203228369,0,1.5,0.203228369,True,HOLD
+paired,0.8,hot,copper,C162,18.98758005,0,20,1.01241995,True,HOLD
+paired,0.8,hot,mounted,C175 31.02,40.03599246,35,65,5.035992459,True,HOLD
+paired,0.8,hot,mounted,C175 34.98,43.99599246,35,65,8.995992459,True,HOLD
+paired,0.8,hot,mounted,C175 55.0,64.01599246,35,65,0.984007541,True,HOLD
+paired,0.8,hot,pressure,C175 59.0,68.01599246,35,65,-3.015992459,False,HOLD
+paired,0.8,hot,copper,R415 route to C408,27.32618847,0,136,27.32618847,True,HOLD
+paired,0.8,hot,mounted,R415 to C408 plus 80 joints,3671.326188,3000,3700,28.67381153,True,HOLD
+paired,0.8,hot,copper,R415 route to C411,29.09044109,0,136,29.09044109,True,HOLD
+paired,0.8,hot,mounted,R415 to C411 plus 80 joints,3673.090441,3000,3700,26.90955891,True,HOLD
+paired,0.8,hot,copper,R415 route to U405,29.464858,0,136,29.464858,True,HOLD
+paired,0.8,hot,mounted,R415 to U405 plus 80 joints,3673.464858,3000,3700,26.535142,True,HOLD
+paired,0.8,hot,copper,R415 route to C412,25.34736434,0,136,25.34736434,True,HOLD
+paired,0.8,hot,mounted,R415 to C412 plus 80 joints,3669.347364,3000,3700,30.65263566,True,HOLD
+paired,0.8,hot,copper,C411 feed and distal return,20.03832526,0,60,20.03832526,True,HOLD
+paired,0.8,hot,allowance,C409 portion of 200,12.09914676,0,200,12.09914676,True,HOLD
+paired,0.8,hot,diagnostic,C409 via mutual,4.10411772,0,200,4.10411772,True,HOLD
+paired,0.8,hot,allowance,C151 portion of 120,4.6626027,0,120,4.6626027,True,HOLD
+paired,0.8,hot,allowance,C184 portion of 120,7.924154985,0,120,7.924154985,True,HOLD
+paired,0.8,hot,allowance,C412 portion of 120,18.43391804,0,120,18.43391804,True,HOLD
+paired,0.8,fine,copper,X to GPS,45.72187059,0,55.5,9.77812941,True,HOLD
+paired,0.8,fine,copper,X to sensor,48.4781219,10,110,38.4781219,True,HOLD
+paired,0.8,fine,copper,X mutual,0.188030602,0,1.5,0.188030602,True,HOLD
+paired,0.8,fine,copper,C162,19.14217192,0,20,0.85782808,True,HOLD
+paired,0.8,fine,mounted,C175 31.02,40.14901548,35,65,5.149015479,True,HOLD
+paired,0.8,fine,mounted,C175 34.98,44.10901548,35,65,9.109015479,True,HOLD
+paired,0.8,fine,mounted,C175 55.0,64.12901548,35,65,0.870984521,True,HOLD
+paired,0.8,fine,pressure,C175 59.0,68.12901548,35,65,-3.129015479,False,HOLD
+paired,0.8,fine,copper,R415 route to C408,27.22337992,0,136,27.22337992,True,HOLD
+paired,0.8,fine,mounted,R415 to C408 plus 80 joints,3671.22338,3000,3700,28.77662008,True,HOLD
+paired,0.8,fine,copper,R415 route to C411,29.45588565,0,136,29.45588565,True,HOLD
+paired,0.8,fine,mounted,R415 to C411 plus 80 joints,3673.455886,3000,3700,26.54411435,True,HOLD
+paired,0.8,fine,copper,R415 route to U405,29.38820554,0,136,29.38820554,True,HOLD
+paired,0.8,fine,mounted,R415 to U405 plus 80 joints,3673.388206,3000,3700,26.61179446,True,HOLD
+paired,0.8,fine,copper,R415 route to C412,25.13593248,0,136,25.13593248,True,HOLD
+paired,0.8,fine,mounted,R415 to C412 plus 80 joints,3669.135932,3000,3700,30.86406752,True,HOLD
+paired,0.8,fine,copper,C411 feed and distal return,20.5848913,0,60,20.5848913,True,HOLD
+paired,0.8,fine,allowance,C409 portion of 200,12.72980411,0,200,12.72980411,True,HOLD
+paired,0.8,fine,diagnostic,C409 via mutual,4.73477507,0,200,4.73477507,True,HOLD
+paired,0.8,fine,allowance,C151 portion of 120,4.82667823,0,120,4.82667823,True,HOLD
+paired,0.8,fine,allowance,C184 portion of 120,8.045215195,0,120,8.045215195,True,HOLD
+paired,0.8,fine,allowance,C412 portion of 120,18.42976375,0,120,18.42976375,True,HOLD
+paired,0.8,shift,copper,X to GPS,45.92688058,0,55.5,9.57311942,True,HOLD
+paired,0.8,shift,copper,X to sensor,48.5566107,10,110,38.5566107,True,HOLD
+paired,0.8,shift,copper,X mutual,0.190740543,0,1.5,0.190740543,True,HOLD
+paired,0.8,shift,copper,C162,19.18087572,0,20,0.81912428,True,HOLD
+paired,0.8,shift,mounted,C175 31.02,39.98131164,35,65,4.98131164,True,HOLD
+paired,0.8,shift,mounted,C175 34.98,43.94131164,35,65,8.94131164,True,HOLD
+paired,0.8,shift,mounted,C175 55.0,63.96131164,35,65,1.03868836,True,HOLD
+paired,0.8,shift,pressure,C175 59.0,67.96131164,35,65,-2.96131164,False,HOLD
+paired,0.8,shift,copper,R415 route to C408,27.12596209,0,136,27.12596209,True,HOLD
+paired,0.8,shift,mounted,R415 to C408 plus 80 joints,3671.125962,3000,3700,28.87403791,True,HOLD
+paired,0.8,shift,copper,R415 route to C411,29.26787975,0,136,29.26787975,True,HOLD
+paired,0.8,shift,mounted,R415 to C411 plus 80 joints,3673.26788,3000,3700,26.73212025,True,HOLD
+paired,0.8,shift,copper,R415 route to U405,29.25917689,0,136,29.25917689,True,HOLD
+paired,0.8,shift,mounted,R415 to U405 plus 80 joints,3673.259177,3000,3700,26.74082311,True,HOLD
+paired,0.8,shift,copper,R415 route to C412,25.03214743,0,136,25.03214743,True,HOLD
+paired,0.8,shift,mounted,R415 to C412 plus 80 joints,3669.032147,3000,3700,30.96785257,True,HOLD
+paired,0.8,shift,copper,C411 feed and distal return,20.58945234,0,60,20.58945234,True,HOLD
+paired,0.8,shift,allowance,C409 portion of 200,12.66073683,0,200,12.66073683,True,HOLD
+paired,0.8,shift,diagnostic,C409 via mutual,4.66570779,0,200,4.66570779,True,HOLD
+paired,0.8,shift,allowance,C151 portion of 120,4.66158343,0,120,4.66158343,True,HOLD
+paired,0.8,shift,allowance,C184 portion of 120,7.986486815,0,120,7.986486815,True,HOLD
+paired,0.8,shift,allowance,C412 portion of 120,18.48693482,0,120,18.48693482,True,HOLD
+paired,0.9,hot,copper,X to GPS,40.81155632,0,55.5,14.68844368,True,HOLD
+paired,0.9,hot,copper,X to sensor,43.3889563,10,110,33.3889563,True,HOLD
+paired,0.9,hot,copper,X mutual,0.184098688,0,1.5,0.184098688,True,HOLD
+paired,0.9,hot,copper,C162,18.48786845,0,20,1.51213155,True,HOLD
+paired,0.9,hot,mounted,C175 31.02,39.70246827,35,65,4.702468269,True,HOLD
+paired,0.9,hot,mounted,C175 34.98,43.66246827,35,65,8.662468269,True,HOLD
+paired,0.9,hot,mounted,C175 55.0,63.68246827,35,65,1.317531731,True,HOLD
+paired,0.9,hot,pressure,C175 59.0,67.68246827,35,65,-2.682468269,False,HOLD
+paired,0.9,hot,copper,R415 route to C408,26.56815319,0,136,26.56815319,True,HOLD
+paired,0.9,hot,mounted,R415 to C408 plus 80 joints,3670.568153,3000,3700,29.43184681,True,HOLD
+paired,0.9,hot,copper,R415 route to C411,28.35416461,0,136,28.35416461,True,HOLD
+paired,0.9,hot,mounted,R415 to C411 plus 80 joints,3672.354165,3000,3700,27.64583539,True,HOLD
+paired,0.9,hot,copper,R415 route to U405,28.43759125,0,136,28.43759125,True,HOLD
+paired,0.9,hot,mounted,R415 to U405 plus 80 joints,3672.437591,3000,3700,27.56240875,True,HOLD
+paired,0.9,hot,copper,R415 route to C412,24.539956,0,136,24.539956,True,HOLD
+paired,0.9,hot,mounted,R415 to C412 plus 80 joints,3668.539956,3000,3700,31.460044,True,HOLD
+paired,0.9,hot,copper,C411 feed and distal return,19.29461331,0,60,19.29461331,True,HOLD
+paired,0.9,hot,allowance,C409 portion of 200,12.09910881,0,200,12.09910881,True,HOLD
+paired,0.9,hot,diagnostic,C409 via mutual,4.10411771,0,200,4.10411771,True,HOLD
+paired,0.9,hot,allowance,C151 portion of 120,4.39166629,0,120,4.39166629,True,HOLD
+paired,0.9,hot,allowance,C184 portion of 120,7.51882107,0,120,7.51882107,True,HOLD
+paired,0.9,hot,allowance,C412 portion of 120,17.34984276,0,120,17.34984276,True,HOLD
+paired,0.9,fine,copper,X to GPS,40.75633573,0,55.5,14.74366427,True,HOLD
+paired,0.9,fine,copper,X to sensor,43.318821,10,110,33.318821,True,HOLD
+paired,0.9,fine,copper,X mutual,0.175148003,0,1.5,0.175148003,True,HOLD
+paired,0.9,fine,copper,C162,18.54231504,0,20,1.45768496,True,HOLD
+paired,0.9,fine,mounted,C175 31.02,39.7269231,35,65,4.726923105,True,HOLD
+paired,0.9,fine,mounted,C175 34.98,43.6869231,35,65,8.686923105,True,HOLD
+paired,0.9,fine,mounted,C175 55.0,63.70692311,35,65,1.293076895,True,HOLD
+paired,0.9,fine,pressure,C175 59.0,67.70692311,35,65,-2.706923105,False,HOLD
+paired,0.9,fine,copper,R415 route to C408,26.21393507,0,136,26.21393507,True,HOLD
+paired,0.9,fine,mounted,R415 to C408 plus 80 joints,3670.213935,3000,3700,29.78606493,True,HOLD
+paired,0.9,fine,copper,R415 route to C411,27.87467874,0,136,27.87467874,True,HOLD
+paired,0.9,fine,mounted,R415 to C411 plus 80 joints,3671.874679,3000,3700,28.12532126,True,HOLD
+paired,0.9,fine,copper,R415 route to U405,27.98397169,0,136,27.98397169,True,HOLD
+paired,0.9,fine,mounted,R415 to U405 plus 80 joints,3671.983972,3000,3700,28.01602831,True,HOLD
+paired,0.9,fine,copper,R415 route to C412,24.25717044,0,136,24.25717044,True,HOLD
+paired,0.9,fine,mounted,R415 to C412 plus 80 joints,3668.25717,3000,3700,31.74282956,True,HOLD
+paired,0.9,fine,copper,C411 feed and distal return,18.85369161,0,60,18.85369161,True,HOLD
+paired,0.9,fine,allowance,C409 portion of 200,11.84345345,0,200,11.84345345,True,HOLD
+paired,0.9,fine,diagnostic,C409 via mutual,3.84846235,0,200,3.84846235,True,HOLD
+paired,0.9,fine,allowance,C151 portion of 120,4.42422089,0,120,4.42422089,True,HOLD
+paired,0.9,fine,allowance,C184 portion of 120,7.46779357,0,120,7.46779357,True,HOLD
+paired,0.9,fine,allowance,C412 portion of 120,17.00621993,0,120,17.00621993,True,HOLD
+paired,0.9,shift,copper,X to GPS,41.38703148,0,55.5,14.11296852,True,HOLD
+paired,0.9,shift,copper,X to sensor,43.6706775,10,110,33.6706775,True,HOLD
+paired,0.9,shift,copper,X mutual,0.180428594,0,1.5,0.180428594,True,HOLD
+paired,0.9,shift,copper,C162,19.09885091,0,20,0.90114909,True,HOLD
+paired,0.9,shift,mounted,C175 31.02,39.90591609,35,65,4.905916085,True,HOLD
+paired,0.9,shift,mounted,C175 34.98,43.86591608,35,65,8.865916085,True,HOLD
+paired,0.9,shift,mounted,C175 55.0,63.88591608,35,65,1.114083915,True,HOLD
+paired,0.9,shift,pressure,C175 59.0,67.88591608,35,65,-2.885916085,False,HOLD
+paired,0.9,shift,copper,R415 route to C408,26.48249742,0,136,26.48249742,True,HOLD
+paired,0.9,shift,mounted,R415 to C408 plus 80 joints,3670.482497,3000,3700,29.51750258,True,HOLD
+paired,0.9,shift,copper,R415 route to C411,27.81838237,0,136,27.81838237,True,HOLD
+paired,0.9,shift,mounted,R415 to C411 plus 80 joints,3671.818382,3000,3700,28.18161763,True,HOLD
+paired,0.9,shift,copper,R415 route to U405,28.35061843,0,136,28.35061843,True,HOLD
+paired,0.9,shift,mounted,R415 to U405 plus 80 joints,3672.350618,3000,3700,27.64938157,True,HOLD
+paired,0.9,shift,copper,R415 route to C412,24.42670129,0,136,24.42670129,True,HOLD
+paired,0.9,shift,mounted,R415 to C412 plus 80 joints,3668.426701,3000,3700,31.57329871,True,HOLD
+paired,0.9,shift,copper,C411 feed and distal return,18.80319134,0,60,18.80319134,True,HOLD
+paired,0.9,shift,allowance,C409 portion of 200,11.65415571,0,200,11.65415571,True,HOLD
+paired,0.9,shift,diagnostic,C409 via mutual,3.65916461,0,200,3.65916461,True,HOLD
+paired,0.9,shift,allowance,C151 portion of 120,4.61449617,0,120,4.61449617,True,HOLD
+paired,0.9,shift,allowance,C184 portion of 120,7.70130432,0,120,7.70130432,True,HOLD
+paired,0.9,shift,allowance,C412 portion of 120,17.27963127,0,120,17.27963127,True,HOLD
+precision,0.8,hot,copper,X to GPS,42.63323518,0,55.5,12.86676482,True,HOLD
+precision,0.8,hot,copper,X to sensor,48.7241423,10,110,38.7241423,True,HOLD
+precision,0.8,hot,copper,X mutual,0.203228369,0,1.5,0.203228369,True,HOLD
+precision,0.8,hot,copper,C162,18.98089775,0,20,1.01910225,True,HOLD
+precision,0.8,hot,mounted,C175 31.02,40.03557979,35,65,5.035579789,True,HOLD
+precision,0.8,hot,mounted,C175 34.98,43.99557979,35,65,8.995579789,True,HOLD
+precision,0.8,hot,mounted,C175 55.0,64.01557979,35,65,0.984420211,True,HOLD
+precision,0.8,hot,pressure,C175 59.0,68.01557979,35,65,-3.015579789,False,HOLD
+precision,0.8,hot,copper,R415 route to C408,27.0869249,0,136,27.0869249,True,HOLD
+precision,0.8,hot,mounted,R415 to C408 plus 80 joints,3671.086925,3000,3700,28.9130751,True,HOLD
+precision,0.8,hot,copper,R415 route to C411,29.04957387,0,136,29.04957387,True,HOLD
+precision,0.8,hot,mounted,R415 to C411 plus 80 joints,3673.049574,3000,3700,26.95042613,True,HOLD
+precision,0.8,hot,copper,R415 route to U405,29.09797034,0,136,29.09797034,True,HOLD
+precision,0.8,hot,mounted,R415 to U405 plus 80 joints,3673.09797,3000,3700,26.90202966,True,HOLD
+precision,0.8,hot,copper,C411 feed and distal return,19.75773698,0,60,19.75773698,True,HOLD
+precision,0.8,hot,allowance,C409 portion of 200,11.60256814,0,200,11.60256814,True,HOLD
+precision,0.8,hot,diagnostic,C409 via mutual,3.63408605,0,200,3.63408605,True,HOLD
+precision,0.8,hot,allowance,C151 portion of 120,4.62549363,0,120,4.62549363,True,HOLD
+precision,0.8,fine,copper,X to GPS,42.10846459,0,55.5,13.39153541,True,HOLD
+precision,0.8,fine,copper,X to sensor,48.4781219,10,110,38.4781219,True,HOLD
+precision,0.8,fine,copper,X mutual,0.188030609,0,1.5,0.188030609,True,HOLD
+precision,0.8,fine,copper,C162,19.13413214,0,20,0.86586786,True,HOLD
+precision,0.8,fine,mounted,C175 31.02,40.14717515,35,65,5.147175149,True,HOLD
+precision,0.8,fine,mounted,C175 34.98,44.10717515,35,65,9.107175149,True,HOLD
+precision,0.8,fine,mounted,C175 55.0,64.12717515,35,65,0.872824851,True,HOLD
+precision,0.8,fine,pressure,C175 59.0,68.12717515,35,65,-3.127175149,False,HOLD
+precision,0.8,fine,copper,R415 route to C408,26.92302886,0,136,26.92302886,True,HOLD
+precision,0.8,fine,mounted,R415 to C408 plus 80 joints,3670.923029,3000,3700,29.07697114,True,HOLD
+precision,0.8,fine,copper,R415 route to C411,28.62280132,0,136,28.62280132,True,HOLD
+precision,0.8,fine,mounted,R415 to C411 plus 80 joints,3672.622801,3000,3700,27.37719868,True,HOLD
+precision,0.8,fine,copper,R415 route to U405,28.94677297,0,136,28.94677297,True,HOLD
+precision,0.8,fine,mounted,R415 to U405 plus 80 joints,3672.946773,3000,3700,27.05322703,True,HOLD
+precision,0.8,fine,copper,C411 feed and distal return,19.45124378,0,60,19.45124378,True,HOLD
+precision,0.8,fine,allowance,C409 portion of 200,12.14631326,0,200,12.14631326,True,HOLD
+precision,0.8,fine,diagnostic,C409 via mutual,4.17783117,0,200,4.17783117,True,HOLD
+precision,0.8,fine,allowance,C151 portion of 120,4.78378315,0,120,4.78378315,True,HOLD
+precision,0.8,shift,copper,X to GPS,42.40794598,0,55.5,13.09205402,True,HOLD
+precision,0.8,shift,copper,X to sensor,48.5566107,10,110,38.5566107,True,HOLD
+precision,0.8,shift,copper,X mutual,0.190740546,0,1.5,0.190740546,True,HOLD
+precision,0.8,shift,copper,C162,19.16872364,0,20,0.83127636,True,HOLD
+precision,0.8,shift,mounted,C175 31.02,39.97606094,35,65,4.97606094,True,HOLD
+precision,0.8,shift,mounted,C175 34.98,43.93606094,35,65,8.93606094,True,HOLD
+precision,0.8,shift,mounted,C175 55.0,63.95606094,35,65,1.04393906,True,HOLD
+precision,0.8,shift,pressure,C175 59.0,67.95606094,35,65,-2.95606094,False,HOLD
+precision,0.8,shift,copper,R415 route to C408,26.80524255,0,136,26.80524255,True,HOLD
+precision,0.8,shift,mounted,R415 to C408 plus 80 joints,3670.805243,3000,3700,29.19475745,True,HOLD
+precision,0.8,shift,copper,R415 route to C411,28.76562619,0,136,28.76562619,True,HOLD
+precision,0.8,shift,mounted,R415 to C411 plus 80 joints,3672.765626,3000,3700,27.23437381,True,HOLD
+precision,0.8,shift,copper,R415 route to U405,28.82363032,0,136,28.82363032,True,HOLD
+precision,0.8,shift,mounted,R415 to U405 plus 80 joints,3672.82363,3000,3700,27.17636968,True,HOLD
+precision,0.8,shift,copper,C411 feed and distal return,19.77047423,0,60,19.77047423,True,HOLD
+precision,0.8,shift,allowance,C409 portion of 200,12.09698207,0,200,12.09698207,True,HOLD
+precision,0.8,shift,diagnostic,C409 via mutual,4.12849998,0,200,4.12849998,True,HOLD
+precision,0.8,shift,allowance,C151 portion of 120,4.61320522,0,120,4.61320522,True,HOLD
+precision,0.9,hot,copper,X to GPS,37.68844942,0,55.5,17.81155058,True,HOLD
+precision,0.9,hot,copper,X to sensor,43.3889563,10,110,33.3889563,True,HOLD
+precision,0.9,hot,copper,X mutual,0.184098691,0,1.5,0.184098691,True,HOLD
+precision,0.9,hot,copper,C162,18.48120738,0,20,1.51879262,True,HOLD
+precision,0.9,hot,mounted,C175 31.02,39.70191845,35,65,4.701918449,True,HOLD
+precision,0.9,hot,mounted,C175 34.98,43.66191845,35,65,8.661918449,True,HOLD
+precision,0.9,hot,mounted,C175 55.0,63.68191845,35,65,1.318081551,True,HOLD
+precision,0.9,hot,pressure,C175 59.0,67.68191845,35,65,-2.681918449,False,HOLD
+precision,0.9,hot,copper,R415 route to C408,26.35144136,0,136,26.35144136,True,HOLD
+precision,0.9,hot,mounted,R415 to C408 plus 80 joints,3670.351441,3000,3700,29.64855864,True,HOLD
+precision,0.9,hot,copper,R415 route to C411,27.94263372,0,136,27.94263372,True,HOLD
+precision,0.9,hot,mounted,R415 to C411 plus 80 joints,3671.942634,3000,3700,28.05736628,True,HOLD
+precision,0.9,hot,copper,R415 route to U405,28.10410079,0,136,28.10410079,True,HOLD
+precision,0.9,hot,mounted,R415 to U405 plus 80 joints,3672.104101,3000,3700,27.89589921,True,HOLD
+precision,0.9,hot,copper,C411 feed and distal return,18.66591305,0,60,18.66591305,True,HOLD
+precision,0.9,hot,allowance,C409 portion of 200,11.60253017,0,200,11.60253017,True,HOLD
+precision,0.9,hot,diagnostic,C409 via mutual,3.63408604,0,200,3.63408604,True,HOLD
+precision,0.9,hot,allowance,C151 portion of 120,4.35592143,0,120,4.35592143,True,HOLD
+precision,0.9,fine,copper,X to GPS,37.75927773,0,55.5,17.74072227,True,HOLD
+precision,0.9,fine,copper,X to sensor,43.318821,10,110,33.318821,True,HOLD
+precision,0.9,fine,copper,X mutual,0.175148003,0,1.5,0.175148003,True,HOLD
+precision,0.9,fine,copper,C162,18.53430175,0,20,1.46569825,True,HOLD
+precision,0.9,fine,mounted,C175 31.02,39.72542914,35,65,4.725429145,True,HOLD
+precision,0.9,fine,mounted,C175 34.98,43.68542915,35,65,8.685429145,True,HOLD
+precision,0.9,fine,mounted,C175 55.0,63.70542914,35,65,1.294570855,True,HOLD
+precision,0.9,fine,pressure,C175 59.0,67.70542914,35,65,-2.705429145,False,HOLD
+precision,0.9,fine,copper,R415 route to C408,25.95520607,0,136,25.95520607,True,HOLD
+precision,0.9,fine,mounted,R415 to C408 plus 80 joints,3669.955206,3000,3700,30.04479393,True,HOLD
+precision,0.9,fine,copper,R415 route to C411,27.46980795,0,136,27.46980795,True,HOLD
+precision,0.9,fine,mounted,R415 to C411 plus 80 joints,3671.469808,3000,3700,28.53019205,True,HOLD
+precision,0.9,fine,copper,R415 route to U405,27.58787843,0,136,27.58787843,True,HOLD
+precision,0.9,fine,mounted,R415 to U405 plus 80 joints,3671.587878,3000,3700,28.41212157,True,HOLD
+precision,0.9,fine,copper,C411 feed and distal return,18.18975263,0,60,18.18975263,True,HOLD
+precision,0.9,fine,allowance,C409 portion of 200,11.32555442,0,200,11.32555442,True,HOLD
+precision,0.9,fine,diagnostic,C409 via mutual,3.35711029,0,200,3.35711029,True,HOLD
+precision,0.9,fine,allowance,C151 portion of 120,4.38269521,0,120,4.38269521,True,HOLD
+precision,0.9,shift,copper,X to GPS,38.25849198,0,55.5,17.24150802,True,HOLD
+precision,0.9,shift,copper,X to sensor,43.6706775,10,110,33.6706775,True,HOLD
+precision,0.9,shift,copper,X mutual,0.180428593,0,1.5,0.180428593,True,HOLD
+precision,0.9,shift,copper,C162,19.08675003,0,20,0.91324997,True,HOLD
+precision,0.9,shift,mounted,C175 31.02,39.90125753,35,65,4.901257535,True,HOLD
+precision,0.9,shift,mounted,C175 34.98,43.86125753,35,65,8.861257535,True,HOLD
+precision,0.9,shift,mounted,C175 55.0,63.88125754,35,65,1.118742465,True,HOLD
+precision,0.9,shift,pressure,C175 59.0,67.88125754,35,65,-2.881257535,False,HOLD
+precision,0.9,shift,copper,R415 route to C408,26.19474348,0,136,26.19474348,True,HOLD
+precision,0.9,shift,mounted,R415 to C408 plus 80 joints,3670.194743,3000,3700,29.80525652,True,HOLD
+precision,0.9,shift,copper,R415 route to C411,27.76270826,0,136,27.76270826,True,HOLD
+precision,0.9,shift,mounted,R415 to C411 plus 80 joints,3671.762708,3000,3700,28.23729174,True,HOLD
+precision,0.9,shift,copper,R415 route to U405,27.93453742,0,136,27.93453742,True,HOLD
+precision,0.9,shift,mounted,R415 to U405 plus 80 joints,3671.934537,3000,3700,28.06546258,True,HOLD
+precision,0.9,shift,copper,C411 feed and distal return,18.46376428,0,60,18.46376428,True,HOLD
+precision,0.9,shift,allowance,C409 portion of 200,11.21902693,0,200,11.21902693,True,HOLD
+precision,0.9,shift,diagnostic,C409 via mutual,3.2505828,0,200,3.2505828,True,HOLD
+precision,0.9,shift,allowance,C151 portion of 120,4.56748046,0,120,4.56748046,True,HOLD

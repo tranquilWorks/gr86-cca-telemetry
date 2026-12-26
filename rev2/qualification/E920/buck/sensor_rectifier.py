@@ -14,8 +14,10 @@ from sensor_aperture import window
 
 UC=(172.802,.2068)
 PARTS=((172.802,.2068),(172.802,.23324),(172.802,.26166),(147.5,.2068),(133.2,.2068))
-# E920 auxiliary oil_launch two service excursions and 2 ohm R1403
-# challenge plus 0.05 ohm solder, 0.05 copper, bias into the divider.
+# The 255 auxiliary oil_launch pressure used a 14 ohm trim, two
+# drift excursions, 998 ohms at R1403 and 0.05 ohm each for solder
+# and adverse trace. Keep its original value for HF comparisons.
+# ../launch_study/current.py exercises both 14.3 ohm histories.
 HI=5355.4215
 LO=1011.60225
 BIAS=.15e-6

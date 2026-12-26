@@ -44,11 +44,61 @@ def passes(r):
             and float(r['clock_kHz'])<=400 and float(r['wait_ms'])>=recorder.WAIT)
 
 
+def clock_contract(gate,helper):
+    # Keep the probe failed until a 320 kHz readback, CMD0 and the
+    # post-command checks. Verifying the source does not time card pins.
+    def body(sig,expected):
+        require(gate.count(sig)==1,'clock implementation '+sig)
+        seen=gate.split(sig,1)[1].split('\n}',1)[0]
+        require(''.join(seen.split())==''.join(expected.split()),'initial clock '+sig)
+
+    body('bool clockReadback(int slot){', """
+      int actual=0;
+      return clockPattern(slot,activeKHz) && sdmmc_host_get_real_freq(slot,&actual)==ESP_OK &&
+             actual==int(activeKHz);
+    """)
+    body('bool programClock(int slot,uint32_t khz){', """
+      if(slot!=1)return false;
+      activeKHz=khz;
+      return valid() && sdmmc_host_set_card_clk(slot,khz)==ESP_OK &&
+             valid() && clockReadback(slot) && valid();
+    """)
+    body('bool startup(int slot){', """
+      probe=Probe::failed;
+      activeKHz=320;
+      if(!valid() || !clockReadback(slot) || !programClock(slot,320))return false;
+      sdmmc_command_t idle{};
+      idle.opcode=MMC_GO_IDLE_STATE;
+      idle.flags=SCF_CMD_BC | SCF_RSP_R0;
+      idle.timeout_ms=100;
+      if(!valid() || sdmmc_host_do_transaction(slot,&idle)!=ESP_OK ||
+         idle.error!=ESP_OK || !valid() || !clockPattern(slot,activeKHz))return false;
+      probe=Probe::ready;
+      return true;
+    """)
+    for token in ('if(khz==400 && *host==10 && *card==20){*card=25;}',
+                  'if(khz==320 && *host==2 && *card==125){*host=10;*card=25;}',
+                  'if(khz==320)return h==10 && divider.div1==25;',
+                  'busKHz=khz==400?320:khz;'):
+        require(token in helper,'startup divider '+token)
+
+
 def trials():
     gate=recorder.SOURCE.with_name('media_gate.h').read_text()
+    helper=recorder.SOURCE.with_name('sd_dividers.h').read_text()
     recorder.timing()
-    for key in ('constexpr int khz=320;', 'actual!=khz', 'idle.opcode=MMC_GO_IDLE_STATE;'):
-        require(key in gate,'initial clock '+key)
+    clock_contract(gate,helper)
+    for g,h in ((gate.replace('activeKHz=320;', 'activeKHz=400;'),helper),
+                (gate.replace('programClock(slot,320)', 'programClock(slot,400)'),helper),
+                (gate.replace('actual==int(activeKHz)', 'actual<=400'),helper),
+                (gate.replace('idle.opcode=MMC_GO_IDLE_STATE;', ''),helper),
+                (gate.replace('idle.error!=ESP_OK', 'false'),helper),
+                (gate,helper.replace('divider.div1==25;', 'divider.div1==20;'))):
+        try:
+            clock_contract(g,h)
+        except ValueError:
+            continue
+        raise ValueError('startup mutation accepted')
     for ct,v,f,table in product((8836.,9400.,9964.),(3.11605,3.28,3.46),(.5,1.,2.),
                          ((3.6,1.2,1100),(3.8,1.6,1900))):
         yield scenario('fitted sensitivity',ct,v,f,*table,recorder.WAIT)

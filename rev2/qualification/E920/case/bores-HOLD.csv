@@ -114,7 +114,7 @@ x,y,side,net,diameter,land,mask_center_mm,bore_clear_mm,land_clear_mm,aperture_m
 38.65,23.92,B,5V_VIN,0.3,0.6,0.7980311576,0.64803116,0.49803116,0,False,False,outside previous subset,HOLD
 39.52,23.92,B,5V_VIN,0.3,0.6,0.98,0.83,0.68,0,False,False,outside previous subset,HOLD
 67.05284,39.700059,B,5V_VIN,0.3,0.6,1.261458797,1.1114588,0.9614588,0,False,False,outside previous subset,HOLD
-74.86,40.48,B,5V_VIN,0.3,0.6,0.6415863063,0.49158631,0.34158631,0,False,False,outside previous subset,HOLD
+74.86,40.48,B,5V_VIN,0.3,0.6,0.7554228995,0.6054229,0.4554229,0,False,False,outside previous subset,HOLD
 43.575,24.82,B,5V_VIN,0.3,0.6,0.8240297325,0.67402973,0.52402973,0,False,False,outside previous subset,HOLD
 37.695,16.85,B,5V_VIN,0.3,0.6,0.7852159337,0.63521593,0.48521593,0,False,False,outside previous subset,HOLD
 31.82,16.1,B,5V_VIN,0.3,0.6,0.8,0.65,0.5,0,False,False,outside previous subset,HOLD
@@ -183,7 +183,7 @@ x,y,side,net,diameter,land,mask_center_mm,bore_clear_mm,land_clear_mm,aperture_m
 28.865,14.595,B,GND,0.3,0.6,0.63,0.48,0.33,0,False,False,outside previous subset,HOLD
 19.3,-0.2,B,GND,0.3,0.6,0.5836308765,0.43363088,0.28363088,0,False,False,outside previous subset,HOLD
 75.564766,19.54,B,GND,0.2,0.6,4.111250583,4.01125058,3.81125058,0,False,False,outside previous subset,HOLD
-78.6095,40.519,B,GND,0.3,0.6,2.304108592,2.15410859,2.00410859,0,False,False,outside previous subset,HOLD
+78.6095,40.519,B,GND,0.3,0.6,2.333219755,2.18321976,2.03321976,0,False,False,outside previous subset,HOLD
 32.115,67.555,B,GND,0.3,0.6,1.52,1.37,1.22,0,False,False,outside previous subset,HOLD
 45.6,0.35,B,GND,0.3,0.6,0.6991136811,0.54911368,0.39911368,0,False,False,outside previous subset,HOLD
 82.406,49.292,B,GND,0.3,0.6,0.6942621983,0.5442622,0.3942622,0,False,False,outside previous subset,HOLD
@@ -629,7 +629,7 @@ x,y,side,net,diameter,land,mask_center_mm,bore_clear_mm,land_clear_mm,aperture_m
 76.7179,27.8092,B,CORE_GOOD_MCU,0.3,0.6,0.4858,0.3358,0.1858,0,False,False,outside previous subset,HOLD
 76.996169,37.36447,B,CORE_GOOD_MCU,0.3,0.6,0.9388898833,0.78888988,0.63888988,0,False,False,outside previous subset,HOLD
 73.175061,43.05,B,CORE_GOOD_MCU,0.3,0.6,0.575,0.425,0.275,0,False,False,outside previous subset,HOLD
-81.715,37.235,B,SD_CMD,0.3,0.6,0.665,0.515,0.365,0,False,False,outside previous subset,HOLD
+81.715,37.235,B,SD_CMD,0.3,0.6,0.69,0.54,0.39,0,False,False,outside previous subset,HOLD
 77.58,30.18,B,SD_CMD,0.3,0.6,0.6010452298,0.45104523,0.30104523,0,False,False,outside previous subset,HOLD
 70.6212,23.6706,B,SD_CD_N,0.3,0.6,3.804019301,3.6540193,3.5040193,0,False,False,outside previous subset,HOLD
 82.250478,25.747841,B,SD_CD_N,0.3,0.6,1.624522,1.474522,1.324522,0,False,False,outside previous subset,HOLD
@@ -654,9 +654,9 @@ x,y,side,net,diameter,land,mask_center_mm,bore_clear_mm,land_clear_mm,aperture_m
 86.799881,26.500404,B,ADC_OIL_AIN0,0.3,0.6,0.6013277048,0.4513277,0.3013277,0,False,False,outside previous subset,HOLD
 72.375,44.0375,B,ADC_OIL_AIN0,0.3,0.6,1.068287733,0.91828773,0.76828773,0,False,False,outside previous subset,HOLD
 72.000168,28.799963,B,ADC_OIL_AIN0,0.3,0.6,2.875168,2.725168,2.575168,0,False,False,outside previous subset,HOLD
-79.75,39.4,B,ADC_EXC_REFP,0.3,0.6,1.462337624,1.31233762,1.16233762,0,False,False,outside previous subset,HOLD
+79.75,39.4,B,ADC_EXC_REFP,0.3,0.6,1.372953022,1.22295302,1.07295302,0,False,False,outside previous subset,HOLD
 77.1,42.7,B,ADC_EXC_REFP,0.3,0.6,1.921885688,1.77188569,1.62188569,0,False,False,outside previous subset,HOLD
-77.1,38.5,B,ADC_EXC_REFP,0.3,0.6,0.7391622834,0.58916228,0.43916228,0,False,False,outside previous subset,HOLD
+77.1,38.5,B,ADC_EXC_REFP,0.3,0.6,0.7666505869,0.61665059,0.46665059,0,False,False,outside previous subset,HOLD
 68.5,47.4,B,ADC_EXC_REFP,0.3,0.6,0.7402291907,0.59022919,0.44022919,0,False,False,outside previous subset,HOLD
 85.1,26.64,B,ADC_EXC_REFP,0.3,0.6,0.6428590969,0.4928591,0.3428591,0,False,False,outside previous subset,HOLD
 80.55,36.48,B,ADC_EXC_REFP,0.3,0.6,0.8445280758,0.69452808,0.54452808,0,False,False,outside previous subset,HOLD
@@ -761,7 +761,7 @@ x,y,side,net,diameter,land,mask_center_mm,bore_clear_mm,land_clear_mm,aperture_m
 64.44937,53.748777,B,IMU_INT_MCU,0.3,0.6,0.523777,0.373777,0.223777,0,False,False,outside previous subset,HOLD
 57.487228,59.659728,B,IMU_INT_MCU,0.3,0.6,0.9588106955,0.8088107,0.6588107,0,False,False,outside previous subset,HOLD
 73.1794,44.0771,B,IMU_INT_MCU,0.3,0.6,1.6021,1.4521,1.3021,0,False,False,outside previous subset,HOLD
-78.4224,39.6387,B,IMU_INT_MCU,0.3,0.6,1.9974,1.8474,1.6974,0,False,False,outside previous subset,HOLD
+78.4224,39.6387,B,IMU_INT_MCU,0.3,0.6,2.0524,1.9024,1.7524,0,False,False,outside previous subset,HOLD
 76.702924,4.9341,B,IMU_INT_MCU,0.3,0.6,1.047976495,0.8979765,0.7479765,0,False,False,outside previous subset,HOLD
 71.644766,12.93,B,USB_DM_MCU,0.3,0.6,1.037576671,0.88757667,0.73757667,0,False,False,outside previous subset,HOLD
 70.374766,12.93,B,USB_DP_MCU,0.3,0.6,0.5480734777,0.39807348,0.24807348,0,False,False,outside previous subset,HOLD

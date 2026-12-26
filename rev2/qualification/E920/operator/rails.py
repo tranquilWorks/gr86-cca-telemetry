@@ -107,6 +107,15 @@ def discharge(rows,m):
             last=time
         check(sd_down,"SD discharge before return")
         check(down and last-2*tick>=4200,"incomplete discharge")
+        # A low early sample cannot exclude a rebound later in the
+        # 140 ms window. Include both slow endpoints and the separate
+        # fast-edge error. RAW stays low through restoration plus the
+        # minimum U202 delay, even if all other ramps were instantaneous.
+        edge=number(seq[0]["fast_err_ns"])
+        off=number(seq[0]["on_low_ns"])+edge
+        check((last-2*tick)*1000>=140000000+off,"incomplete SD coverage")
+        check(number(seq[0]["raw_return_ns"])-edge>=(last+2*tick)*1000+180000000,
+              "U1402 reset GPIO permission")
     check(seen==CUTS,"missing power cut phase")
 
 

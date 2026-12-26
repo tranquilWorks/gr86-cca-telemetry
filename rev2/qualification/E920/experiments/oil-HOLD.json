@@ -1,0 +1,170 @@
+{
+  "counts": {
+    "components": 502,
+    "fill_layers": 99,
+    "footprints": 508,
+    "nets": 324,
+    "pads": 1570,
+    "pin_keys": 1398,
+    "tracks": 5006,
+    "vias": 903
+  },
+  "drc": 0,
+  "erc": 0,
+  "etch": [
+    "as_drawn",
+    "foil80",
+    "extra75"
+  ],
+  "extracted": "b8a08c052e5b47e9178858e6dada043948226653348fde6773b2ce25cc01bee8",
+  "opens": 0,
+  "parent": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "parity": 0,
+  "pins_added": {
+    "R516": [
+      "OIL_FB",
+      "GND"
+    ],
+    "R517": [
+      "OIL_FB",
+      "GND"
+    ],
+    "R526": [
+      "OIL_EXC_FB",
+      "GND"
+    ],
+    "R527": [
+      "OIL_EXC_FB",
+      "GND"
+    ]
+  },
+  "status": "UNFITTED / HOLD",
+  "study": "oil",
+  "tools": [
+    "9.0.9",
+    "10.0.6"
+  ],
+  "trial_parts": {
+    "R1218": {
+      "body": "RevB:E920_TNPW_0603",
+      "deg": 90.0,
+      "mpn": "TNPW060333K2BEEA",
+      "side": 5,
+      "value": "33.2k /0.1% 25ppm",
+      "xy": [
+        24.6,
+        75.1
+      ]
+    },
+    "R511": {
+      "body": "RevB:OIL_TRIAL_P2TC0805",
+      "deg": 180.0,
+      "mpn": "P2TC0805D2002LNTA",
+      "side": 5,
+      "value": "20k /0.01% 2ppm",
+      "xy": [
+        83.45,
+        38.36
+      ]
+    },
+    "R512": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": 0.0,
+      "mpn": "RNCF0603TKW499R",
+      "side": 5,
+      "value": "499R /0.01% 2ppm",
+      "xy": [
+        80.0,
+        37.51
+      ]
+    },
+    "R513": {
+      "body": "RevB:OIL_TRIAL_P2TC0805",
+      "deg": 180.0,
+      "mpn": "P2TC0805D2002LNTA",
+      "side": 5,
+      "value": "20k /0.01% 2ppm",
+      "xy": [
+        84.0,
+        31.73
+      ]
+    },
+    "R516": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": -90.0,
+      "mpn": "RNCF0603TKW2K00",
+      "side": 5,
+      "value": "2k /0.01% 2ppm",
+      "xy": [
+        84.04,
+        35.8
+      ]
+    },
+    "R517": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": 0.0,
+      "mpn": "RNCF0603TKW10K0",
+      "side": 5,
+      "value": "10k /0.01% 2ppm",
+      "xy": [
+        85.22,
+        33.5
+      ]
+    },
+    "R521": {
+      "body": "RevB:OIL_TRIAL_P2TC0805",
+      "deg": 0.0,
+      "mpn": "P2TC0805D2002LNTA",
+      "side": 5,
+      "value": "20k /0.01% 2ppm",
+      "xy": [
+        75.0,
+        39.3
+      ]
+    },
+    "R522": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": 180.0,
+      "mpn": "RNCF0603TKW499R",
+      "side": 5,
+      "value": "499R /0.01% 2ppm",
+      "xy": [
+        75.0,
+        37.44
+      ]
+    },
+    "R523": {
+      "body": "RevB:OIL_TRIAL_P2TC0805",
+      "deg": 0.0,
+      "mpn": "P2TC0805D2002LNTA",
+      "side": 5,
+      "value": "20k /0.01% 2ppm",
+      "xy": [
+        72.95,
+        32.25
+      ]
+    },
+    "R526": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": 180.0,
+      "mpn": "RNCF0603TKW2K00",
+      "side": 5,
+      "value": "2k /0.01% 2ppm",
+      "xy": [
+        74.4,
+        35.8
+      ]
+    },
+    "R527": {
+      "body": "RevB:R_0603_1608Metric",
+      "deg": -90.0,
+      "mpn": "RNCF0603TKW10K0",
+      "side": 5,
+      "value": "10k /0.01% 2ppm",
+      "xy": [
+        76.7,
+        34.8
+      ]
+    }
+  }
+}

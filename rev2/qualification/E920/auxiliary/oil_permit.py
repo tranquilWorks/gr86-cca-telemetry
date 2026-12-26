@@ -256,7 +256,7 @@ def startup(emit):
     from hashlib import sha256
     f=HERE/"controls"/"oil-start-252-HOLD.csv"
     require(sha256(f.read_bytes()).hexdigest()=="0f260b9d3e08a3628fcf112fb1b6f575da922f7755910e3489508e6b09fc1c17","old oil launch cases")
-    ranges=((13.3,.0025),(14.,.0025),(14.,.0035),(14.3,.0025))
+    ranges=((13.3,.0025),(14.,.0025),(14.,.0035),(14.3,.0025),(14.3,.0035))
     # Independent cold sensor-rail challenge, including C502 above its
     # former 0.1uF ceiling and the full short-circuit R531 burden.
     # U1401's measured internal reference ramp is required, not inferred
@@ -286,7 +286,7 @@ def startup(emit):
              port_step_V=trip,port_mA=85,pre_mA=current*1000.,V_at_T=finish,
              slope_V_ms=1000.*rate,pre_W=before,open_W=after(0.),active_W=after(.085),
              upper_U1401_A=peak,spare_mA=1000.*(.48-peak),
-             service=trim==14. and spread==.0025 and c<=173. and ramp>=400. and eff>=.70))
+             service=trim==14.3 and spread==.0025 and c<=173. and ramp>=400. and eff>=.70))
     emit("oil-start",rows)
     val=[q for q in rows if q['service']]
     require(min(q['spare_mA'] for q in val)>0. and
@@ -298,7 +298,7 @@ def startup(emit):
 
 
 def analog(emit):
-    # U502.3 and .5 use identical external 12.7k/1k dividers and a
+    # Keep the 255 U502.3/.5 control with 12.7k/1k dividers and a
     # 1uF filter at the pin. Bound displacement separately from divider
     # current. Use the stricter 1mA table on SBOS351E p5. The 10mA
     # overload discussion cannot replace a pin-current qualification.
@@ -391,16 +391,16 @@ def residual(emit):
     # Ignore external loads unless guaranteed. A charged port alone
     # cannot prove that the sensor regulator or ADC is operational.
     rows=[]
-    for fit,poly,k,wire,source,load in product(
-         (("previous",34.71),("unbypassed",14.71),("four-local",18.71)),
+    for fg,poly,k,wire,source,load in product(
+         (("previous",34.71),("unbypassed",14.71),("four-local",18.71),("256",18.71)),
          (.64,1.2,1.44,1.56,1.716),(.2,.35,1.10*1.15*1.02,1.47,1.56),
          (0.,100.),(0.,11.,100.,500.),(0.,1.,75.)):
-        title,mlcc=fit
+        title,mlcc=fg
         cap=poly*100.+k*mlcc+wire
         # Give no credit for discharge of oil-filter charge via the
         # amplifier or R1217. Put the full 1.56 uF initial charge
         # above the rail. R1218 is an independent discharge path.
-        res=1./(1./(100000.*1.05)+1./(13700.*1.01+.025))
+        res=1./(1./(100000.*1.05)+1./((20499. if title=="256" else 13700.)*1.01+.025))
         equilibrium=res*(source*.001-load)*.001
         v0=5.1*(1.+1.56/cap)
         tau=res*cap*.001
@@ -416,7 +416,7 @@ def residual(emit):
             measured_voltage_is_enable_evidence=False))
     emit("oil-retention",rows)
     require(any(r["after_140ms_V"]>4.845 for r in rows if
-         r["revision"]=="four-local" and r["reverse_in_uA"]==r["sensor_mA"]==0. and
+         r["revision"]=="256" and r["reverse_in_uA"]==r["sensor_mA"]==0. and
          r["poly"]<=1.44 and r["ceramic"]<=1.30) and
          any(r["after_50ms_V"]==0. for r in rows if r["sensor_mA"]==75.),
          "oil heated/cold external shutdown controls")
@@ -458,6 +458,8 @@ def verify(emit,spice,write):
     for test in (stationary,input_trips,movement,fault,shutdown,pg,analog,startup,
                 residual,origin):
         test(emit)
+    from oil_active import verify as installed
+    installed(emit)
     from oil_launch import verify as launch
     launch(emit)
     from oil_terminal import verify as pins

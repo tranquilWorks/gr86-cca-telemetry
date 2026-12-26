@@ -1,36 +1,36 @@
 {
   "comparison": {
     "22.6/18 top": {
-      "error_spare_mV": 23.499869131,
-      "high_spare_mV": 5.256989191,
+      "error_spare_mV": 23.496272793,
+      "high_spare_mV": 5.368531162,
       "load_spare_uA": 162.465235556,
-      "low_spare_mV": 50.162708552,
+      "low_spare_mV": 50.164870715,
       "refused": 0,
-      "span_spare_uV": 1681.091571263
+      "span_spare_uV": 1625.973895401
     },
     "24.9/20 top": {
-      "error_spare_mV": -12.842768288,
-      "high_spare_mV": 5.256989191,
+      "error_spare_mV": -12.87112992,
+      "high_spare_mV": 5.368531162,
       "load_spare_uA": 181.694191472,
-      "low_spare_mV": 50.162708552,
+      "low_spare_mV": 50.164870715,
       "refused": 1360,
-      "span_spare_uV": 2404.875809656
+      "span_spare_uV": 2349.366770077
     },
     "499 bottoms": {
-      "error_spare_mV": -34.113430922,
-      "high_spare_mV": 5.256989191,
+      "error_spare_mV": -34.104778697,
+      "high_spare_mV": 5.368531162,
       "load_spare_uA": -8.16724304,
-      "low_spare_mV": 50.162708552,
+      "low_spare_mV": 50.164870715,
       "refused": 2720,
-      "span_spare_uV": 458.723654928
+      "span_spare_uV": 404.266936334
     },
     "issued": {
-      "error_spare_mV": 13.594454443,
-      "high_spare_mV": 5.256989191,
-      "load_spare_uA": 5.991208695,
-      "low_spare_mV": 50.162708552,
+      "error_spare_mV": 24.586999733,
+      "high_spare_mV": 5.368531162,
+      "load_spare_uA": 129.708793557,
+      "low_spare_mV": 50.164870715,
       "refused": 0,
-      "span_spare_uV": 1412.447468998
+      "span_spare_uV": 1590.737804741
     }
   },
   "controls": 10,
@@ -43,23 +43,23 @@
     "../E9/station/trim.py": "f19ca1280f98f611ba0e4aefbee515aff06d33856cf7a014dc13700359a29596",
     "../E912/checks/sensors/thermal-ratio.csv": "a2d3f7813985b6ee8cc6332217093c35823d2c0c827fda1066a8336a4ec82965",
     "../E912/tools/analog.py": "ca6cf2d49b8e57949ea8a40fb9601a1a34a216c6c779571480d3b27266d0e832",
-    "cad/GR86_Rev1.kicad_pcb": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
-    "checks/native.xml": "98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6",
-    "checks/oil-cells-HOLD.csv": "4f971ccbeb66ee00b0a32dcfc6b56f2a12d84b7fe8bb3a67c17c73c61197c27e",
-    "checks/oil-shunt-signs-HOLD.csv": "828a90f7f6e84a07c71e50db99e126db10e5462e0dd1be15b01f3d5cc228eda4",
-    "checks/oil-span-HOLD.csv": "ade365a6e11af17aded3edc11343123e5141efc54959404e8757c5ea43f8d4f4",
-    "checks/oil-station-HOLD.csv": "7e739d4e4d11dfd3008db9f7dedc4fb7841418196fa0c83c6f855372fca4d619",
+    "cad/GR86_Rev1.kicad_pcb": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
+    "checks/native.xml": "e157e8c3c099a1b55ac147596af99218538d85633315900344127d980c3acb29",
+    "checks/oil-cells-HOLD.csv": "25f60ed90c7ff9b3350c5eebe9689c9e5d031bb043cd21a8678b036d4982defc",
+    "checks/oil-shunt-signs-HOLD.csv": "b4759355390f98d049f2b874f2bb5c1ed92ef2a03c5f424d1f46159f83dd75c4",
+    "checks/oil-span-HOLD.csv": "1ff096cb5b3c481a519c10c5d810c231d226423195307ff0b108fccf303aa7c6",
+    "checks/oil-station-HOLD.csv": "b7cc5c992efac20080ec55c1a1e001df31aeb4aad32f8b570688bca47f421b74",
     "checks/oil-station-controls-HOLD.csv": "34faa5036e56b3420d9ce1fda5e6742edb6f8f0e89fbd04fb3e470f6ee615532",
-    "checks/oil-transition-HOLD.csv": "bbd5bdabce790afacedb74f04b2eabb8eca1d044ddaece8fc6c19072e4e9b0f1",
-    "checks/oil-trim-gates-HOLD.csv": "4b6e8411afe36a9940aab3bcc2f3823be9e0b36aaa76241d95520ecaccf46c9e",
+    "checks/oil-transition-HOLD.csv": "98ff51f2a95d4b0770873bf323092ceb49892cd1995c6b607ebd1d1ae00f99a8",
+    "checks/oil-trim-gates-HOLD.csv": "6f6f6cd2f50fd4a2f631b1d1e27adbc8621cfdcf3c17b203d1d29b96d45b7bb2",
     "checks/oil-window-controls-HOLD.csv": "6d4276ba487c02f5850eced1ff376000004342f30b120c387093d9cc8e63e66e",
-    "design/metrology.py": "8c5a0d06837d75c0faeca6d769f967b0856a7f52597617703851460b67ce9223",
-    "firmware-source/firmware/rev1/SOURCE_MANIFEST.json": "df1fa790e091e172369da60d71787d3f19a8a1960b260b5707322908d09c81d1",
-    "images/cca_telemetry.ino.bin": "4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21",
-    "inspection/binding-HOLD.json": "1ae13f42db86121bd955058153879b76f0ab34a3a506f8cd385dc4a74fba9018",
+    "design/metrology.py": "5a67af5c0bd11bc132c407e56e67e56ee8f25268664dc1f9cda5311eb969da98",
+    "firmware-source/firmware/rev1/SOURCE_MANIFEST.json": "0381615ac8889c280ede8928d507ab42d07b2ae0dcbbbc3d7110e103969b6b98",
+    "images/cca_telemetry.ino.bin": "dafb113e592f2639318a9ba575fb998f512e3ea7ca47c59fd3ade5e8970b703a",
+    "inspection/binding-HOLD.json": "d5e2ec594457feabf7c2617be05141327b9beec4a7f0b96901fc62b84e8124b8",
     "operator/fit_limits.py": "a638605c21f23fad1aa7c364f0efd1f1673fe84b06df146d46732c57d4e9d2b9",
-    "operator/product.py": "f15ee23015e49314f808688b92979039356ea0690a3861556089303f9db17140",
-    "parts.json": "d0ad88c5f03875424a679351a4cca9dce8a5f5037e23ad2b6ad7938ab5775505",
+    "operator/product.py": "d63295dc412110520230ba3c3199da08833de0e512c24a44b0b10b9874c10985",
+    "parts.json": "ffa4449ad10b867866bce62a91e21b4ec12fcc7a5128c198ddee804553290c9f",
     "tools/bench.py": "f5dcb0a60b8ae6dfeaf2a5697aa13ddcb57602d2bd053242fe640112b0936335",
     "tools/native_stage.py": "8cd9f7405cab3e512d79cf70e8bc0f8949604cc822291ec823ecb549e39716b0"
   },

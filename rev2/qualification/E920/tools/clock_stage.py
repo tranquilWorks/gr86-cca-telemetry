@@ -1,9 +1,10 @@
 """Explicit E9.20 timing deltas for a private copy of the pinned station.
 
 The new 9.4 nF CT requires 110 ms from each enable to the first access.
-The host's 5 ms polling and 2 ms guard yield 114 ms to the first clock and at least 115 ms to mount. A normal
-synthetic mount is 90 ms later than
-E9.18 for each powered attempt that completes this dwell. The 150 ms
+The host's 5 ms polling and 2 ms guard yield 114 ms to the first clock and a separate
+41 ms mock enumeration for a successful mount. The original 1 ms
+mock remains an independent compressed control. Only the disposable host
+timings change. No synthetic duration is a physical measurement. The 150 ms
 off interval, 30 ms detect qualification, 20 ms rail dwell, 5 s F1
 deadlines and all clock, tick and contact error tests are unchanged.
 """
@@ -102,7 +103,11 @@ def adjust(path,text):
     # A deliberate failed data attempt may leave abandoned entries. An
     # uninterrupted startup or one with only an initialization failure cannot.
     check(not abandoned or generation>=2,'SD abandoned before remount')
-    check(offline+written+abandoned<=events,'SD impossible record counts')""")
+    check(offline+written+abandoned<=events,'SD impossible record counts')
+    # The worker may drain the queue before the later written count is
+    # printed. Offline entries never entered this queue, and at least
+    # one record was already synced before pending was sampled.
+    check(offline+int(queue[2])<events,'SD pending above admitted')""")
         text=text.replace("return dict(summary=summary, opened=opened,", "return dict(summary=summary, generation=generation, session_sync=session_sync, opened=opened,")
         text=text.replace("    check(result['failures']==", """    check(final['sync']==summary['sync']==result['session_sync'],'SD session sync')
     check(result['failures']==""")
@@ -110,6 +115,13 @@ def adjust(path,text):
     generation=gr.decode(bytes.fromhex(bus['prefix_hex'])[32:64])['start']
     check(generation==('initial' if result['generation']==1 else 'remount'),'SD session family')
     check(max(edge['io_seen']""")
+        text=text.replace("    check(clock.origin<=opened<=start and", """    # One boot challenge and its full BOOT reply must fit between
+    # durable recovery and the last opening bit even at the fastest
+    # accepted line rate. The raw command edge remains a scope check.
+    wire=len(packet["commands"][0])+len(packet["boot_reply"])
+    check(opened-actual>2*tick and (opened-actual+2*tick)*115230>=wire*10000000,
+          'SD opening before recovery')
+    check(clock.origin<=opened<=start and""")
         old="a['enable']+20000+2*error<=a['access']"
         if text.count(old)!=1:
             raise ValueError("stale functional wait")
@@ -241,15 +253,22 @@ def compiled(meta, delay, stale=False):""")
                 off_max_mv=200,error_mv=20,t10_us=en+35000,v05_us=en+37000,
                 t90_us=en+54000,stable_us=en+57000,min_mv=3100,max_mv=3400,
                 through_us=(r["sync"] or r["abort"])+100,cmd_us=clk+500,cmd_index=0,cmd_arg=0,
+                idle_end_us=clk+1500 if r["mount"] else 0,
+                if_cond_us=clk+22000 if r["mount"] else 0,
+                id_last_us=clk+32000 if r["mount"] else clk+900,
                 edge_error_ns=5,rising_ns=[clk*1000+n*3125 for n in range(75)],
                 link=dict(link_sample_ps=20,link_threshold_ps=15,link_quant_ps=5,link_skew_ps=20,link_ppm=10,
                     link_level_uv=60000,link_error_uv=10000,link_card_ff=9800,link_total_ff=39500,link_err_ff=200,
                     link_period_min_ps=3125000,link_period_max_ps=3125000,link_high_ps=1540000,link_low_ps=1540000,
                     link_rise_ps=8300,link_fall_ps=9100,link_setup_ps=5101,link_hold_ps=5101,link_tod_min_ps=100,
                     link_tod_max_ps=49899,link_rx_setup_ps=5100,link_rx_hold_ps=101,
-                    link_tx_edges=70,link_rx_edges=42,link_unresolved=0),
+                    link_tx_edges=48*16 if r["mount"] else 48,
+                    link_rx_edges=2*136+10*48+82 if r["mount"] else 0,link_unresolved=0),
                 park_ns=8000,parked_mv=280,socket_idle_mv=280,stray_clk=0,
                 monotone=True,cmd_high=True))
+            if not r["mount"]:
+                for field in ("link_tod_min_ps","link_tod_max_ps","link_rx_setup_ps","link_rx_hold_ps"):
+                    items[-1]["link"][field]=0
         if r.get("enable"):
             prior=r.get("abort")
     return items
@@ -479,6 +498,20 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ('socket residual', {'socket_idle_mv': 281}, 'clock parking'),
             ('socket pre-edge', {'stray_clk': 1}, 'clock parking'),
             ('floating park', {'park_ns': 8.5}, 'fields or order'),
+            ('compressed enumeration', {'idle_end_us':'clk+975','if_cond_us':'clk+980','id_last_us':'clk+999'},'identification order'),
+            ('unbounded command count', {'link_tx_edges':10**12}, 'identification capacity'),
+            ('unbounded reply count', {'link_rx_edges':10**12}, 'identification capacity'),
+            ('partial first command', {'link_tx_edges':1}, 'driver idle'),
+            ('truncated command', {'link_tx_edges':767}, 'identification frames'),
+            ('missing command', {'link_tx_edges':624}, 'identification frames'),
+            ('half duplex collision', {'link_tx_edges':2976}, 'response interval'),
+            ('truncated reply', {'link_rx_edges':689}, 'identification frames'),
+            ('no driver observation', {'idle_end_us':0,'if_cond_us':0}, 'missing driver chronology'),
+            ('no quiet interval', {'if_cond_us':'clk+20515'}, 'idle interval'),
+            ('quiet interval guarded', {'if_cond_us':'clk+20516'}, ''),
+            ('short response', {'id_last_us':'clk+24500'}, 'response interval'),
+            ('CMD0 just before mount', {'cmd_us':'clk+40980'}, 'identification order'),
+            ('late identification', {'id_last_us':'clk+40981'}, 'identification order'),
             ('unobserved aperture', {'link_rx_hold_ps': 100}, 'SD link host aperture'),
             ('setup guard', {'link_setup_ps': 5100}, 'SD link card timing'),
             ('hold guard', {'link_hold_ps': 5100}, 'SD link card timing'),
@@ -537,6 +570,8 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ('impossible depth','depth=16384','depth=32768','SD UART queue'),
             ('allocator mismatch','memory=PSRAM','memory=internal','SD UART queue'),
             ('impossible backlog','pending=0','pending=16385','SD UART queue'),
+            ('queued beyond reported','pending=0','pending=16384','SD pending above admitted'),
+            ('no room for synced record','pending=0','pending=496','SD pending above admitted'),
             ('missing active generation','SD session generation=1','missing','SD UART SD session'),
             ('invented active generation','generation=1','generation=2','SD session generation'),
             ('zero active generation','generation=1','generation=0','SD session generation'),
@@ -553,7 +588,7 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             (1922,1832),(1070000,1160000),(1922000,1832000),(4069100,4159100),
             (4069500,4159500),(1681000,1771000),(1680100,1770100),
             (673000,763000),(688000,778000)])
-    return synthetic_cycle(name,text)
+    return enumeration(name,synthetic_cycle(name,text))
 
 
 def synthetic_cycle(name,text):
@@ -597,4 +632,91 @@ def synthetic_cycle(name,text):
         text=text.replace("us',reason,case)","us',reason,case,sd_s=2.21502)")
     elif name=="sd_test.py":
         text=text.replace("max(1.96302,min(","max(2.01802,min(")
+    return text
+
+
+def enumeration(name,text):
+    """Keep the old mock as a negative. Compile the same worker with a 41 ms card stub.
+
+    All adjustments below are to generated synthetic test files only. A
+    failed mock initialization still consumes its original six milliseconds.
+    Every validator sees the same schema and deadlines, with no mock flag.
+    """
+    if name=="sd_test.py":
+        text=text.replace("def clean_worker(source):",r'''
+def mounted_worker(source):
+    old=" ++clockMs;\n#endif\n if(scenario==\"retry-failed\""
+    assert source.count(old)==1
+    return source.replace(old,old.replace("++clockMs;","clockMs+=41;"))
+
+
+def clean_worker(source):''')
+        text=text.replace("text=old if stale else clean_worker(old)",
+                          "text=mounted_worker(old if stale else clean_worker(old))")
+        text=literals(text,[(x,x+40000) for x in (
+            4159000,4159400,4168019,4168020,1160000,4159100,4159500,
+            1771000,1770100,1770999,763000,778000)]+[
+            (1159,1199),(1832,1792),(1832000,1792000),("2.01802","2.05802")])
+        text=text.replace('clk+1001','clk+41001').replace("1800+delay","1840+delay")
+    elif name=="test.py":
+        text=text.replace("    stamps,=csv.DictReader(worker.splitlines())", """    # Retain and compare the compressed worker above, including its
+    # immutable timestamps. The old trace has only one millisecond
+    # for all commands. It cannot support a physical identification.
+    import sd_timing
+    from sd_test import socket_fixture
+    sample,=csv.DictReader(worker.splitlines())
+    sample={k:int(v) for k,v in sample.items()}
+    snap,=socket_fixture([sample])
+    snap.update(idle_end_us=0,if_cond_us=0,id_last_us=sample["mount"]-100)
+    snap["link"].update(link_tx_edges=70,link_rx_edges=42)
+    try:
+        sd_timing.identification(snap,sample,20,check)
+    except ValueError as error:
+        assert str(error)=="SD J801 missing driver chronology",error
+    else:
+        raise AssertionError("compressed initialisation counted as physical")
+    print("PASS compressed 1 ms worker withheld from physical evidence")
+    # Give the positive mock its own mount time.
+    import test_storage_worker as harness
+    from sd_test import mounted_worker
+    before=harness.FIXTURE
+    try:
+        harness.FIXTURE=mounted_worker(before.replace(">1800",">1840"))
+        StorageWorker.setUpClass()
+        with tempfile.TemporaryDirectory() as scratch:
+            (Path(scratch)/'AABBCCDD.GR1').write_text('old')
+            projected=subprocess.check_output([StorageWorker.e9,'normal'],cwd=scratch,text=True)
+    finally:
+        harness.FIXTURE=before
+        StorageWorker.tmp.cleanup()
+    stamps,=csv.DictReader(projected.splitlines())
+    compressed,=csv.DictReader(worker.splitlines())
+    assert all(int(stamps[k])-int(v)==(40000 if k in ('mount','write','sync') else 0) for k,v in compressed.items())""")
+        text=literals(text,[("2.16802","2.20802"),("2.10702","2.14702"),
+            ("2.32802","2.36802"),(3824,3784),(3825,3785),(1279,1319),
+            (6955,6915),(1264000,1304000),(1279000,1319000),(2272000,2312000),
+            (1962000,2002000)])
+        text=text.replace('ready=115','ready=155').replace('start+ready-(ready==115)',
+                                                               'start+(114 if ready==155 else ready)')
+    elif name=="routine_test.py":
+        text=literals(text,[(x,x+40000) for x in (1009000,1024000,2017000,
+                                                 1034000,1771000,788000)])
+    elif name=="backoff_test.py":
+        text=text.replace("from sd_test import clean_worker","from sd_test import clean_worker,mounted_worker")
+        text=text.replace("modified=clean_worker(old)","modified=mounted_worker(clean_worker(old))")
+        # This path mounts once before the simulated write fault and once
+        # after the retry. Move every contact challenge with its failed mount.
+        text=literals(text,[(2168020,2208020),(2275,2355),(965,1005),(990,1030),
+            (1040,1080),(1117,1157)]+[(t,t+40000) for t in (
+            1022019,1022020,1117000,1152000,990000,1040000,967020,967021,
+            995019,995020,1116981,1116980,965000,1115019,926000,924019)])
+    elif name=="recovery_test.py":
+        text=text.replace("        harness.StorageWorker.setUpClass()","""        from sd_test import mounted_worker
+        harness.FIXTURE=mounted_worker(harness.FIXTURE)
+        harness.StorageWorker.setUpClass()""")
+        text=literals(text,[(2300,2340),(2516000,2556000),(2159,2199),(2162,2202),(2159000,2199000),(1166,1206),
+            ("2.21502","2.25502"),("2.99402","3.03402"),("2.67902","2.75902"),
+            (965000,1005000),(115000,155000),(130000,170000),(1123000,1163000),
+            (130,170)]+[(t,t+40000) for t in (
+            1465019,1465020,1465021,1962600,1962980,1962981)])
     return text

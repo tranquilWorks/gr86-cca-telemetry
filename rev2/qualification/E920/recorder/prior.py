@@ -16,10 +16,39 @@ OLD_PHASE="c95b3acbc4a154d9a13fc4919a28727ddd2d1af176c1d1ef65fd0cd231c66d62"
 OLD_PARK="b16d870127c30ac3b043db6cdf3b308fa748bb34d1bb5815da7c31be29a88213"
 
 
-def pre_debounce(folder):
+def pre_publication(folder):
     dst=folder/"before"
     shutil.copytree(HERE.parent/"firmware-source",dst)
     tree=dst/"firmware/rev1"
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-publication.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==(
+        "4745297ffa86a14e2ce032c7220660142ee205703f16dc9a2e0326b6dcd47547")
+    return tree
+
+
+def restore_sketch(folder, patch, expected):
+    tree=pre_publication(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/patch],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==expected
+    return tree
+
+
+def pre_priority(folder):
+    return restore_sketch(folder, "pre-priority.patch",
+        "562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85")
+
+
+def pre_admission(folder):
+    return restore_sketch(folder, "pre-admission.patch",
+        "eb20d82c4eff0d1e92a23f7b7ddfcf39b1eb8664b96533da859238b20ea95c28")
+
+
+def pre_debounce(folder):
+    tree=pre_priority(folder)
     subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-debounce.patch"],
                    cwd=tree,check=True,capture_output=True)
     subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>cad/GR86_Rev1.kicad_sch</source>
-    <date>2026-12-26T05:51:54+0000</date>
+    <date>2026-12-26T06:23:58+0000</date>
     <tool>Eeschema 9.0.9</tool>
     <sheet number="1" name="/Vehicle_Interconnect/" tstamps="/a5504a57-4dd6-581d-ab8e-27ba62b099c2/">
       <title_block>
@@ -8068,67 +8068,67 @@
       <tstamps>f1ebc590-ebdb-548c-b76c-647501b10965</tstamps>
     </comp>
     <comp ref="R511">
-      <value>12.7k /0.01% 5ppm</value>
-      <footprint>RevB:R_0805_2012Metric</footprint>
-      <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>12.7k 5 ppm/K. Confirm sensor loading, shared returns and leakage over temperature.</description>
+      <value>20k /0.01% 2ppm</value>
+      <footprint>RevB:E920_RU73X_2A</footprint>
+      <datasheet>https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270-1_A1.pdf</datasheet>
+      <description>Limit input current during the decay of 5V_ANALOG. Verify sensor loading, hot drift and input bias.</description>
       <fields>
-        <field name="MPN">RNCF0805TKY12K7</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
-        <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C4231814</field>
+        <field name="MPN">RU73X2A20KLTDF</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="LCSC">C4047073</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_PREORDER</field>
-        <field name="ProcurementURL">https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0805TKY12K7/C4231814</field>
-        <field name="SupplierMPN">RNCF0805TKY12K7</field>
-        <field name="Height">0.75 mm review envelope</field>
-        <field name="Footprint">RevB:R_0805_2012Metric</field>
-        <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">12.7k 5 ppm/K. Confirm sensor loading, shared returns and leakage over temperature.</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C4047073</field>
+        <field name="SupplierMPN">RU73X2A20KLTDF</field>
+        <field name="Height">0.65 mm maximum</field>
+        <field name="Footprint">RevB:E920_RU73X_2A</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270-1_A1.pdf</field>
+        <field name="Description">Limit input current during the decay of 5V_ANALOG. Verify sensor loading, hot drift and input bias.</field>
       </fields>
       <libsource lib="H2" part="R_e1a86e8" description=""/>
-      <property name="MPN" value="RNCF0805TKY12K7"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
-      <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C4231814"/>
+      <property name="MPN" value="RU73X2A20KLTDF"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
+      <property name="Manufacturer" value="TE Connectivity"/>
+      <property name="LCSC" value="C4047073"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_PREORDER"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0805TKY12K7/C4231814"/>
-      <property name="SupplierMPN" value="RNCF0805TKY12K7"/>
-      <property name="Height" value="0.75 mm review envelope"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C4047073"/>
+      <property name="SupplierMPN" value="RU73X2A20KLTDF"/>
+      <property name="Height" value="0.65 mm maximum"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
       <sheetpath names="/Oil_Pressure/" tstamps="/10a4431b-b75e-5b80-9907-22de0cb05020/"/>
       <tstamps>82ed8abc-247e-5b6b-89a6-c68e2afdf3a6</tstamps>
     </comp>
     <comp ref="R512">
-      <value>1k /0.01% 2ppm</value>
+      <value>499R /0.01% 2ppm</value>
       <footprint>RevB:R_0603_1608Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>1k 2 ppm/K. Calibrate both channels after reflow and at temperature.</description>
+      <description>U502 divider return. Include hot return shift in ratio error.</description>
       <fields>
-        <field name="MPN">RNCF0603TKW1K00</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
+        <field name="MPN">RNCF0603TKW499R</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C2601959</field>
+        <field name="LCSC">C2601957</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
-        <field name="SupplierMPN">RNCF0603TKW1K00</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C2601957</field>
+        <field name="SupplierMPN">RNCF0603TKW499R</field>
         <field name="Height">0.65 mm review envelope</field>
         <field name="Footprint">RevB:R_0603_1608Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">1k 2 ppm/K. Calibrate both channels after reflow and at temperature.</field>
+        <field name="Description">U502 divider return. Include hot return shift in ratio error.</field>
       </fields>
       <libsource lib="H2" part="R_5d114dc" description=""/>
-      <property name="MPN" value="RNCF0603TKW1K00"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
+      <property name="MPN" value="RNCF0603TKW499R"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C2601959"/>
+      <property name="LCSC" value="C2601957"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
-      <property name="SupplierMPN" value="RNCF0603TKW1K00"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C2601957"/>
+      <property name="SupplierMPN" value="RNCF0603TKW499R"/>
       <property name="Height" value="0.65 mm review envelope"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
@@ -8136,67 +8136,67 @@
       <tstamps>970e3f96-e860-5d66-b4bb-3b59332ca6c0</tstamps>
     </comp>
     <comp ref="R513">
-      <value>10k /0.01%</value>
+      <value>16k /0.01% 2ppm</value>
       <footprint>RevB:R_0805_2012Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>10k 2 ppm/K feedback. Test ratio against metered input after calibration.</description>
+      <description>Set U502 feedback gain with the 499 ohm lower arm. Check loop stability and acquisition at temperature.</description>
       <fields>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
-        <field name="MPN">RNCF0805TKW10K0</field>
-        <field name="LCSC">C4161841</field>
-        <field name="SupplierMPN">RNCF0805TKW10K0</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
+        <field name="MPN">RNCF0805TKW16K0</field>
+        <field name="LCSC">C7293491</field>
+        <field name="SupplierMPN">RNCF0805TKW16K0</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C7293491</field>
         <field name="Assembly">FACTORY_SMT</field>
         <field name="Height">0.75 mm review envelope</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
         <field name="Footprint">RevB:R_0805_2012Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">10k 2 ppm/K feedback. Test ratio against metered input after calibration.</field>
+        <field name="Description">Set U502 feedback gain with the 499 ohm lower arm. Check loop stability and acquisition at temperature.</field>
       </fields>
       <libsource lib="H2" part="R_13ece48" description=""/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
-      <property name="MPN" value="RNCF0805TKW10K0"/>
-      <property name="LCSC" value="C4161841"/>
-      <property name="SupplierMPN" value="RNCF0805TKW10K0"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
+      <property name="MPN" value="RNCF0805TKW16K0"/>
+      <property name="LCSC" value="C7293491"/>
+      <property name="SupplierMPN" value="RNCF0805TKW16K0"/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C7293491"/>
       <property name="Assembly" value="FACTORY_SMT"/>
       <property name="Height" value="0.75 mm review envelope"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
       <sheetpath names="/Oil_Pressure/" tstamps="/10a4431b-b75e-5b80-9907-22de0cb05020/"/>
       <tstamps>86bd1bac-9407-5ed7-97e3-840a69d6b82f</tstamps>
     </comp>
     <comp ref="R514">
-      <value>1k /0.01% 2ppm</value>
+      <value>499R /0.01% 2ppm</value>
       <footprint>RevB:R_0603_1608Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>1k 2 ppm/K. Noise gain 11. Recalibrate every assembly.</description>
+      <description>U502 feedback return. Gain 33.0641. Check amplification of differential ground motion.</description>
       <fields>
-        <field name="MPN">RNCF0603TKW1K00</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
+        <field name="MPN">RNCF0603TKW499R</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C2601959</field>
+        <field name="LCSC">C2601957</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
-        <field name="SupplierMPN">RNCF0603TKW1K00</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C2601957</field>
+        <field name="SupplierMPN">RNCF0603TKW499R</field>
         <field name="Height">0.65 mm review envelope</field>
         <field name="Footprint">RevB:R_0603_1608Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">1k 2 ppm/K. Noise gain 11. Recalibrate every assembly.</field>
+        <field name="Description">U502 feedback return. Gain 33.0641. Check amplification of differential ground motion.</field>
       </fields>
       <libsource lib="H2" part="R_13ece48" description=""/>
-      <property name="MPN" value="RNCF0603TKW1K00"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
+      <property name="MPN" value="RNCF0603TKW499R"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C2601959"/>
+      <property name="LCSC" value="C2601957"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
-      <property name="SupplierMPN" value="RNCF0603TKW1K00"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C2601957"/>
+      <property name="SupplierMPN" value="RNCF0603TKW499R"/>
       <property name="Height" value="0.65 mm review envelope"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
@@ -8236,67 +8236,67 @@
       <tstamps>ce3c1ee2-b350-5681-91a4-ffc70c7c1578</tstamps>
     </comp>
     <comp ref="R521">
-      <value>12.7k /0.01% 5ppm</value>
-      <footprint>RevB:R_0805_2012Metric</footprint>
-      <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>12.7k 5 ppm/K. Confirm sensor loading, shared returns and leakage over temperature.</description>
+      <value>20k /0.01% 2ppm</value>
+      <footprint>RevB:E920_RU73X_2A</footprint>
+      <datasheet>https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270-1_A1.pdf</datasheet>
+      <description>Limit input current during the decay of 5V_ANALOG. Verify sensor loading, hot drift and input bias.</description>
       <fields>
-        <field name="MPN">RNCF0805TKY12K7</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
-        <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C4231814</field>
+        <field name="MPN">RU73X2A20KLTDF</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
+        <field name="Manufacturer">TE Connectivity</field>
+        <field name="LCSC">C4047073</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_PREORDER</field>
-        <field name="ProcurementURL">https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0805TKY12K7/C4231814</field>
-        <field name="SupplierMPN">RNCF0805TKY12K7</field>
-        <field name="Height">0.75 mm review envelope</field>
-        <field name="Footprint">RevB:R_0805_2012Metric</field>
-        <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">12.7k 5 ppm/K. Confirm sensor loading, shared returns and leakage over temperature.</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C4047073</field>
+        <field name="SupplierMPN">RU73X2A20KLTDF</field>
+        <field name="Height">0.65 mm maximum</field>
+        <field name="Footprint">RevB:E920_RU73X_2A</field>
+        <field name="Datasheet">https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270-1_A1.pdf</field>
+        <field name="Description">Limit input current during the decay of 5V_ANALOG. Verify sensor loading, hot drift and input bias.</field>
       </fields>
       <libsource lib="H2" part="R_e1a86e8" description=""/>
-      <property name="MPN" value="RNCF0805TKY12K7"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
-      <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C4231814"/>
+      <property name="MPN" value="RU73X2A20KLTDF"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
+      <property name="Manufacturer" value="TE Connectivity"/>
+      <property name="LCSC" value="C4047073"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_PREORDER"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/SEI_Stackpole_Elec-RNCF0805TKY12K7/C4231814"/>
-      <property name="SupplierMPN" value="RNCF0805TKY12K7"/>
-      <property name="Height" value="0.75 mm review envelope"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C4047073"/>
+      <property name="SupplierMPN" value="RU73X2A20KLTDF"/>
+      <property name="Height" value="0.65 mm maximum"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
       <sheetpath names="/Oil_Pressure/" tstamps="/10a4431b-b75e-5b80-9907-22de0cb05020/"/>
       <tstamps>5cf62e57-e01d-5d39-8faf-9a740bc23bfa</tstamps>
     </comp>
     <comp ref="R522">
-      <value>1k /0.01% 2ppm</value>
+      <value>499R /0.01% 2ppm</value>
       <footprint>RevB:R_0603_1608Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>1k 2 ppm/K. Calibrate both channels after reflow and at temperature.</description>
+      <description>U502 divider return. Include hot return shift in ratio error.</description>
       <fields>
-        <field name="MPN">RNCF0603TKW1K00</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
+        <field name="MPN">RNCF0603TKW499R</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C2601959</field>
+        <field name="LCSC">C2601957</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
-        <field name="SupplierMPN">RNCF0603TKW1K00</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C2601957</field>
+        <field name="SupplierMPN">RNCF0603TKW499R</field>
         <field name="Height">0.65 mm review envelope</field>
         <field name="Footprint">RevB:R_0603_1608Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">1k 2 ppm/K. Calibrate both channels after reflow and at temperature.</field>
+        <field name="Description">U502 divider return. Include hot return shift in ratio error.</field>
       </fields>
       <libsource lib="H2" part="R_5d114dc" description=""/>
-      <property name="MPN" value="RNCF0603TKW1K00"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
+      <property name="MPN" value="RNCF0603TKW499R"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C2601959"/>
+      <property name="LCSC" value="C2601957"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
-      <property name="SupplierMPN" value="RNCF0603TKW1K00"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C2601957"/>
+      <property name="SupplierMPN" value="RNCF0603TKW499R"/>
       <property name="Height" value="0.65 mm review envelope"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
@@ -8304,67 +8304,67 @@
       <tstamps>74548c6a-bb0a-578a-a81c-88814271675f</tstamps>
     </comp>
     <comp ref="R523">
-      <value>10k /0.01%</value>
+      <value>16k /0.01% 2ppm</value>
       <footprint>RevB:R_0805_2012Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>10k 2 ppm/K feedback. Test ratio against metered input after calibration.</description>
+      <description>Set U502 feedback gain with the 499 ohm lower arm. Check loop stability and acquisition at temperature.</description>
       <fields>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
-        <field name="MPN">RNCF0805TKW10K0</field>
-        <field name="LCSC">C4161841</field>
-        <field name="SupplierMPN">RNCF0805TKW10K0</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
+        <field name="MPN">RNCF0805TKW16K0</field>
+        <field name="LCSC">C7293491</field>
+        <field name="SupplierMPN">RNCF0805TKW16K0</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C7293491</field>
         <field name="Assembly">FACTORY_SMT</field>
         <field name="Height">0.75 mm review envelope</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
         <field name="Footprint">RevB:R_0805_2012Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">10k 2 ppm/K feedback. Test ratio against metered input after calibration.</field>
+        <field name="Description">Set U502 feedback gain with the 499 ohm lower arm. Check loop stability and acquisition at temperature.</field>
       </fields>
       <libsource lib="H2" part="R_13ece48" description=""/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
-      <property name="MPN" value="RNCF0805TKW10K0"/>
-      <property name="LCSC" value="C4161841"/>
-      <property name="SupplierMPN" value="RNCF0805TKW10K0"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
+      <property name="MPN" value="RNCF0805TKW16K0"/>
+      <property name="LCSC" value="C7293491"/>
+      <property name="SupplierMPN" value="RNCF0805TKW16K0"/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C7293491"/>
       <property name="Assembly" value="FACTORY_SMT"/>
       <property name="Height" value="0.75 mm review envelope"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
       <sheetpath names="/Oil_Pressure/" tstamps="/10a4431b-b75e-5b80-9907-22de0cb05020/"/>
       <tstamps>2ad276c5-5363-50a5-a4b6-b48ae934677d</tstamps>
     </comp>
     <comp ref="R524">
-      <value>1k /0.01% 2ppm</value>
+      <value>499R /0.01% 2ppm</value>
       <footprint>RevB:R_0603_1608Metric</footprint>
       <datasheet>https://seielect.com/Catalog/SEI-RNCF.pdf</datasheet>
-      <description>1k 2 ppm/K. Noise gain 11. Recalibrate every assembly.</description>
+      <description>U502 feedback return. Gain 33.0641. Check amplification of differential ground motion.</description>
       <fields>
-        <field name="MPN">RNCF0603TKW1K00</field>
-        <field name="Qualification">E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
+        <field name="MPN">RNCF0603TKW499R</field>
+        <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
         <field name="Manufacturer">SEI(Stackpole Elec)</field>
-        <field name="LCSC">C2601959</field>
+        <field name="LCSC">C2601957</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
-        <field name="SupplierMPN">RNCF0603TKW1K00</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C2601957</field>
+        <field name="SupplierMPN">RNCF0603TKW499R</field>
         <field name="Height">0.65 mm review envelope</field>
         <field name="Footprint">RevB:R_0603_1608Metric</field>
         <field name="Datasheet">https://seielect.com/Catalog/SEI-RNCF.pdf</field>
-        <field name="Description">1k 2 ppm/K. Noise gain 11. Recalibrate every assembly.</field>
+        <field name="Description">U502 feedback return. Gain 33.0641. Check amplification of differential ground motion.</field>
       </fields>
       <libsource lib="H2" part="R_5d114dc" description=""/>
-      <property name="MPN" value="RNCF0603TKW1K00"/>
-      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact suffix, allocation, assembly and first article."/>
+      <property name="MPN" value="RNCF0603TKW499R"/>
+      <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Manufacturer" value="SEI(Stackpole Elec)"/>
-      <property name="LCSC" value="C2601959"/>
+      <property name="LCSC" value="C2601957"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
-      <property name="SupplierMPN" value="RNCF0603TKW1K00"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C2601957"/>
+      <property name="SupplierMPN" value="RNCF0603TKW499R"/>
       <property name="Height" value="0.65 mm review envelope"/>
       <property name="Sheetname" value="Oil_Pressure"/>
       <property name="Sheetfile" value="Oil_Pressure.kicad_sch"/>
@@ -13491,18 +13491,18 @@
       <tstamps>b9fd8fbf-e494-5029-898c-b76a82433913</tstamps>
     </comp>
     <comp ref="R1404">
-      <value>14R /0.1% 25ppm</value>
+      <value>14.3R /0.05% 10ppm</value>
       <footprint>RevB:R_0603_1608Metric</footprint>
       <datasheet>https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l</datasheet>
       <description>Center the sensor regulator across line, temperature and port release. Check step and sense return.</description>
       <fields>
-        <field name="MPN">RT0603BRD0714RL</field>
+        <field name="MPN">RT0603WRB0714R3L</field>
         <field name="Manufacturer">Yageo</field>
-        <field name="LCSC"/>
+        <field name="LCSC">C3946734</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="ProcurementRoute">JLC_GLOBAL</field>
-        <field name="ProcurementURL">https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1</field>
-        <field name="SupplierMPN">RT0603BRD0714RL</field>
+        <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C3946734</field>
+        <field name="SupplierMPN">RT0603WRB0714R3L</field>
         <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
         <field name="Height">0.65 mm review envelope</field>
         <field name="Footprint">RevB:R_0603_1608Metric</field>
@@ -13510,13 +13510,13 @@
         <field name="Description">Center the sensor regulator across line, temperature and port release. Check step and sense return.</field>
       </fields>
       <libsource lib="H2" part="R_5d114dc" description=""/>
-      <property name="MPN" value="RT0603BRD0714RL"/>
+      <property name="MPN" value="RT0603WRB0714R3L"/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="LCSC" value=""/>
+      <property name="LCSC" value="C3946734"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="ProcurementRoute" value="JLC_GLOBAL"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1"/>
-      <property name="SupplierMPN" value="RT0603BRD0714RL"/>
+      <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C3946734"/>
+      <property name="SupplierMPN" value="RT0603WRB0714R3L"/>
       <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Height" value="0.65 mm review envelope"/>
       <property name="Sheetname" value="Sensor_Supply"/>

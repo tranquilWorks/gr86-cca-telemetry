@@ -55,8 +55,8 @@ def verify(d,stim,check):
     else:
         check(v==du==0 and abs(d["clock_sel_ns"])<=e+d["origin_err_ns"],"forced gate origin")
     check(0<=g("rail_delta_uv")<=300000-2*u and d["od15_ns"]==0 and
-          max(d["logic_min_uv"]-d["clock_supply_min_uv"],
-              d["logic_max_uv"]-d["clock_supply_max_uv"])<=g("rail_delta_uv")+2*u,
+          max(abs(d["logic_min_uv"]-d["clock_supply_min_uv"]),
+              abs(d["logic_max_uv"]-d["clock_supply_max_uv"]))<=g("rail_delta_uv")+2*u,
           "veto rail mismatch")
     # Direct differential CP/MR timing includes instrument skew at each end.
     t=g("skew_ps")
@@ -70,7 +70,7 @@ def verify(d,stim,check):
     # only with independent observation of the retained state and sink.
     sel=d["clock_sel_ns"]
     q,sink=g("set_ns"),g("sink_ns")
-    check(d["start_ns"]+span<=min(q,sink) and max(q,sink)<=d["through_ns"]-span and
+    check(d["arm_ns"]+span<q and max(q,sink)<=d["through_ns"]-span and
           q<=sel+40-span and sink<=sel+120-span and
           q+span<=sink and sink+span<=d["core_ns"] and
           max(d["core_ns"],d["clear_ns"])<=sel+400-span and d["on_ns"]<=sel+500-span,
@@ -85,7 +85,7 @@ def verify(d,stim,check):
     req=1000*d["q_ns"]+d["gpio_offset_ps"]
     unc=1000*e+d["gpio_err_ps"]
     check(0<=g("stub_uv")<=300000-u and
-          d["start_ns"]+span<=g("low_ns") and
+          d["link_last_ns"]+span<g("low_ns") and
           1000*(g("low_ns")+e)<req-unc and
           1000*(g("park_ns")-e)>=req+unc+2200000 and
           g("park_ns")+span<=d["through_ns"],"veto MCU withdrawal")
@@ -100,3 +100,28 @@ def verify(d,stim,check):
           sync-en>=110000000+2*reboot and
           sync+reboot+d["origin_err_ns"]<=5000000000 and covered-sync>=2*reboot,
           "veto automatic recovery")
+    # Timing plausibility in the issued worker, in addition to all
+    # independent measured minima above. One possible microsecond
+    # lost at each esp_timer_get_time deadline and the full 250 ppm
+    # correction. An early RTOS wake rechecks the same deadline.
+    ps_us=999750
+    dwell_ps=((152000-1)+(32000-1))*ps_us
+    check(1000*(en+reboot)-(req-unc)>dwell_ps,"veto worker rearm")
+    # writeSession starts its timer after the new segment header.
+    # millis() can lose nearly one millisecond at the lower edge.
+    # A full queue flushes writes, but does not commit this session.
+    commit_us=999000
+    # At least 74 periods precede the first command. Serialize the
+    # mandatory native command frames on CMD, including the shorter
+    # and R2 responses. No DAT0, turnaround or RTOS delay credit.
+    cycles=74+14*48+7*48+2*136-1
+    spare_ps=1000*(sync-en+2*reboot)-(112000-1+commit_us)*ps_us
+    check(spare_ps*321600>cycles*10**12,"veto worker sync")
+    # All three low intervals describe this interruption only. A fresh
+    # durable sync requires an operating clock and a recharged socket.
+    # Positive evidence ends before the new sync even after opposing
+    # endpoint errors. There is no inferred first bit at enable.
+    last=max(g("park_ns")+e,d["off_until_ns"]+e,
+             d["switch_through_ns"]+d["switch_err_ns"])
+    check(last<sync-reboot,"veto recovery overlap")
+    check(1000*(sync-reboot-last)>commit_us*ps_us,"veto header timer")

@@ -31,6 +31,15 @@ def trial(name):
     if name in ('source','extra','local'):
         import gates
         return list(gates.source_margin(extra=name=='extra',local=name=='local'))
+    if name in ('diode','current80','current90'):
+        import current
+        return list(current.points()if name=='diode'else current.shunt(name[-2:]))
+    if name=='electrode_ac':
+        import electrode_ac
+        return list(electrode_ac.rows())
+    if name=='lighter':
+        import lighter
+        return list(lighter.rows())
     if name=='trim_wear':
         import trim_wear
         return list(trim_wear.rows())
@@ -114,7 +123,7 @@ def replay(name,write):
 
 # Each count fixes a population and captures failures as permanent controls.
 COUNTS = {
-    'domains':9, 'coupled':192, 'upstream':32, 'local':1008, 'source':1260, 'extra':2016, 'charge':864, 'trim_steps':640, 'trim_wear':136, 'thin_steps':160, 'tracking':264, 'copper':913, 'estimates':1152, 'terminals':90, 'hot_edges':20, 'ground':18,
+    'domains':9, 'electrode_ac':48, 'diode':48,'current80':48,'current90':48, 'lighter':256, 'coupled':192, 'upstream':32, 'local':1008, 'source':1260, 'extra':2016, 'charge':864, 'trim_steps':768, 'trim_wear':164, 'thin_steps':192, 'tracking':264, 'copper':913, 'estimates':1152, 'terminals':90, 'hot_edges':20, 'ground':18,
     'timing':90, 'rebound':90, 'negative':90, 'timing20':90, 'negative20':90, 'loop':192, 'kelvin':40, 'kelvin20':40, 'kelvin33':40, 'collapse33':496, 'collapse20':496,
     'spice':128, 'harmonics':900, 'reference':576, 'stage':180,
     'adverse':1152, 'allocation':1152, 'bleed':1920, 'bounds':144, 'branches':231,
@@ -123,7 +132,7 @@ COUNTS = {
 }
 REQUIRED = {
     '../../../reviews/ASC-R2D-B3-E6-engineering/tools/extract.py',
-    '../design/controls/254.json.xz', '../design/foil.py','../design/foil.cpp','../thermal/artwork.py',
+    '../design/controls/254.json.xz','../design/controls/255.json.xz','../design/foil.py','../design/foil.cpp','../thermal/artwork.py',
     '../cad/GR86_Rev1.kicad_pcb', '../checks/native.xml', '../parts.json',
     '../thermal/geometry-HOLD.csv', '../hf_study/inputs-outputs.sha256',
     '../hf_study/solve.py', '../hf_study/transfer.py', '../hf_study/gain-HOLD.csv',
@@ -172,7 +181,10 @@ def dispositions(d):
     domains=d['domains']
     for row in domains:
         same=all(row[col+'254']==row[col+'255']for col in ('vertices','edges','digest'))
-        require(str(same)==row['identical'] and same==(row['domain']=='local'),
+        actual=all(row[col+'255']==row[col+'256']for col in ('vertices','edges','digest'))
+        require(str(same)==row['identical'] and same==(row['domain']=='local') and
+                str(actual)==row['match_256'] and
+                all(len(row['digest'+n])==64 for n in ('254','255','256')),
                 'domain equivalence')
     require({(r['domain'],r['profile']) for r in domains}==
             {('local',s)for s in ('thin','fine','ordinary','cold')}|
@@ -189,7 +201,7 @@ def dispositions(d):
         if (a,c,b)in matrix:
             require(abs(v-matrix[a,c,b])<2.e-6,'nonreciprocal transfer')
     require(15.<matrix['fine','R1401.1','R1401.1']<16.,'active sense connection')
-    for r in d['tracking']+d['trim_steps']+d['thin_steps']+d['trim_wear']:
+    for r in d['lighter']+d['tracking']+d['trim_steps']+d['thin_steps']+d['trim_wear']:
         margin=min(5.1-float(r['high']),float(r['low'])-4.9)*1000.-5.
         require(near(margin,r['margin_mV']) and str(margin>=0. and
                 float(r['max_U501_A'])<=.080 and float(r['implied_peak_A'])<=.480 and
@@ -199,38 +211,100 @@ def dispositions(d):
     for key in ('control','local','conversion','x140','x480','foot','offset_negative','host_low','host_high'):
         require(len({(r['profile'],r['sign'],r['port'])for r in d['tracking']
                 if r['case']==key})==24,'tracking population '+key)
+    for i,q in enumerate(d['diode']):
+        n=i//24
+        require(float(q['bottom_ohm']) in (1011.931975,1011.810475) and
+            int(q['tests'])==n+2 and int(q['index'])==i%24 and
+            float(q['bottom_ohm'])==(1011.810475 if n else 1011.931975) and
+            float(q['legacy_ohm'])==1011.60225 and
+            abs(float(q['legacy_A'])-float(q['early_sliding_A']))<.001 and
+            str(float(q['early_sliding_A'])<=.480)==q['early_pass'],
+            'fitted diode terms')
+    for width in ('80','90'):
+        bank=d['current'+width]
+        for i,q in enumerate(bank):
+            prior=d['diode'][i]
+            require(int(q['history'])==2+i//24 and int(q['index'])==i%24 and
+                    q['width']==width and q['bottom_ohm']==prior['bottom_ohm'] and
+                    q['early_pass']==prior['early_pass'] and
+                    near(q['early_sliding_A'],prior['early_sliding_A']) and
+                    near(float(q['shunt_spare_mA']),1000.*(.93-float(q['inclusive128_A'])))and
+                    float(q['cap3_high_uF'])==235. and float(q['additional_3V3_mA'])==1.3,
+                    'fitted shunt crossing')
+        for panel in (bank[:24],bank[24:]):
+            require(sum(r['early_pass']=='False'for r in panel)==18 and
+                any(float(r['inclusive128_A'])>.930 for r in panel)and
+                any(float(r['inclusive128_A'])<=.930 for r in panel),'shunt pressures')
+    ac=d['electrode_ac']
+    require(len({tuple(q[k]for k in ('history','top_ohm','bottom_ohm','electrode','ff_uF'))
+                  for q in ac})==48 and {q['electrode']for q in ac}=={'open','low','high'}
+                  and all(0<int(q['nonpositive'])<=int(q['miss'])<int(q['rows'])==384 for q in ac),
+                  'electrode AC treatments')
+    for q in ac:
+        n=int(q['history'])
+        delta=.85+14.3*.00175+n*(14.3*.005+.05)+.05
+        require(n in (2,3) and min(abs(float(q['bottom_ohm'])-v)for v in
+                  (1014.3-delta,1014.35+delta))<1.e-8,'AC lower trim')
+    tests=d['lighter']
+    require(len({tuple(r[k] for k in ('mode','port','Cff_nF','profile','esr1404'))
+                 for r in tests})==256 and {r['mode']for r in tests}
+            =={'open','300uA','321uA','spread_low','spread_high','legs2','legs3','legs6'},'load sweep')
+    for r in tests:
+        actual=float(r['quiescent_at_start_A'])
+        mode=r['mode']
+        if mode.startswith('legs'):
+            n=int(mode[-1])
+            sign=int(r['sign'])
+            spread=.85+.05+14.3*.00175+n*(14.3*.005+.05)
+            require(n==int(r['history']) and
+                    abs(float(r['lower_ohm'])-(1014.3-spread if sign>0 else 1014.35+spread))<1.e-7
+                    and abs(float(r['top_before_IR_ohm'])-(5350.+sign*5.4215))<1.e-7,
+                    'dynamic trim extremes')
+            mode='321uA'
+        require((actual=={'open':0.,'300uA':.0003,'321uA':.000321}[mode] if mode in ('open','300uA','321uA')
+              else .000275<actual-float(r['extra_A'])<.00033),'electrode output')
     test=d['trim_steps']
     require({(r['upper_ppm'],r['R1404'])for r in test}=={
             ('2','14'),('2','14.1'),('2','14.2'),('2','14.3'),('5','14.3')},'trim coverage')
-    require(len({tuple(q[k]for k in ('mode','profile','port','upper_ppm','R1404',
-         'sign','Cff_nF','esr507','esr1404')) for q in test})==640,'trim polarity')
+    require(len({tuple(q[k]for k in ('mode','profile','port','upper_ppm','R1404','fitted',
+         'sign','Cff_nF','esr507','esr1404')) for q in test})==768,'trim polarity')
     require(any(q['passed']=='False' for q in test),'trim outliers absent')
     thin=d['thin_steps']
     options={(q['upper_ppm'],q['R1404'])for q in test}
-    require(len({tuple(q[k]for k in ('mode','port','upper_ppm','R1404','Cff_nF'))
-            for q in thin})==160 and {(q['upper_ppm'],q['R1404'])for q in thin}==options and
+    require(len({tuple(q[k]for k in ('mode','port','upper_ppm','R1404','fitted','Cff_nF'))
+            for q in thin})==192 and {(q['upper_ppm'],q['R1404'])for q in thin}==options and
             {q['mode']for q in thin}=={'control','host','joint','offset'},'hot trim coverage')
     with (BASE/'buck/sensor-term-steps-HOLD.csv').open()as f:
         original={q['port']:q for q in csv.DictReader(f)if q['geometry']=='thin'
                   and float(q['edge_us'])==.1 and int(q['sign'])==-1}
-    baseline=[q for q in thin if q['mode']=='control' and q['R1404']=='14'
+    baseline=[q for q in thin if q['mode']=='control' and q['fitted']=='True'
               and q['Cff_nF']=='206.8']
     require(len(original)==len(baseline)==4 and
             all(abs(float(q['margin_mV'])-float(original[q['port']]['raw_guard_mV'])+5.)<=.0011
             for q in baseline),'baseline terminal cross-check')
-    bykey=lambda q:tuple(q[k]for k in ('mode','port','upper_ppm','R1404'))
+    bykey=lambda q:tuple(q[k]for k in ('mode','port','upper_ppm','R1404','fitted'))
     ref={bykey(q):q for q in thin+test if q.get('profile','grid')=='grid'
         and q['port'] in ('J701','J704') and q['Cff_nF']=='206.8'
         and (q['port']=='J701')==('profile'in q)}
     wear=d['trim_wear']
-    require(len({(bykey(q),q['refinement'],q['dK'],q['history'])for q in wear})==136
+    for panel,n in ((wear,28),(thin,32),(test,128)):
+        fitted=[q for q in panel if q['fitted']=='True']
+        require(len(fitted)==n and all(q['R1404']=='14.3' and q['upper_ppm']=='2'
+                for q in fitted),'RT W/10 coverage')
+        require(all(q['passed']=='True' for q in fitted if int(q.get('history','2'))<=2),
+                'mounted trim voltage/current')
+        require(any(q['R1404']=='14' and q['fitted']=='False' for q in panel),
+                'legacy RT pressure')
+    require(any(q['fitted']=='True' and q['history']=='6' and
+                q['passed']=='False'for q in wear),'six term life stress')
+    require(len({(bykey(q),q['refinement'],q['dK'],q['history'])for q in wear})==164
             and {q['history']for q in wear}=={'2','3','6'} and
             {q['dK']for q in wear}=={'65','125'},'RT histories')
     check=[q for q in wear if q['history']=='2' and q['dK']=='125' and q['refinement']=='1']
-    require(len(check)==30 and all(near(q['margin_mV'],ref[bykey(q)]['margin_mV'])
+    require(len(check)==36 and all(near(q['margin_mV'],ref[bykey(q)]['margin_mV'])
             for q in check),'RT history reference')
     directed=[q for q in wear if q['refinement']!='1']
-    require(len(directed)==16 and all(q['mode']=='host' and q['refinement']in('2','4')
+    require(len(directed)==20 and all(q['mode']=='host' and q['refinement']in('2','4')
              and q['dK']=='125' and q['history']=='2' and q['upper_ppm']=='2'
              for q in directed),'refined motion')
     require(any(q['passed']=='False' for q in wear if q['history']=='6') and
@@ -342,7 +416,9 @@ def fitted(circuit):
     # configuration due to an accidental BOM, pad or net mismatch.
     required={'C1409':'C1210C224J3GACAUTO','R1401':'RNCF0603TKW4K99',
               'R1402':'PTFR0603B360RN9','R1403':'RNCF0603TKW1K00',
-              'R1404':'RT0603BRD0714RL','U1401':'TPS63070RNMR',
+              'R1404':'RT0603WRB0714R3L','U1401':'TPS63070RNMR',
+              'C521':'GCM188R71C105KA64D','R521':'RU73X2A20KLTDF',
+              'R522':'RNCF0603TKW499R','R1218':'CRCW0603100KFKEA',
               'Q1401':'BSS123Q-7','Q1402':'DMG2302UKQ-7',
               'C1411':'C0603C152F5GACAUTO','R1408':'RT0603BRD0747KL',
               'R1409':'CRCW120620R0FKEAHP'}
@@ -354,7 +430,9 @@ def fitted(circuit):
         'EXC_DIV_TOP':'R1401.2 R1402.1',
         'EXC_DIV_BOT':'R1403.2 R1404.1',
         'EXC_FB':'C1409.2 R1402.2 R1403.1 U1401.5',
-        'GND':'C1402.2 C1408.2 C1411.2 Q1402.2 R1404.2 U1401.1 U1401.4 U1401.10 U1401.15',
+        'OIL_5V':'R521.1 R1218.1',
+        'OIL_EXC_FILTERED':'R521.2 R522.1 C521.1 U502.5',
+        'GND':'C521.2 R522.2 R1218.2 C1402.2 C1408.2 C1411.2 Q1402.2 R1404.2 U1401.1 U1401.4 U1401.10 U1401.15',
         '+5V':'C1402.1 C1408.1 R1408.1 U1401.12 U1401.13',
         '/Sensor_Supply/Sensor_Recovery/SENSOR_BLEED':'Q1402.3 R1409.2',
         '/Sensor_Supply/Sensor_Recovery/SENSOR_DUMP':'Q1401.3 Q1402.1 R1408.2 C1411.1'}
@@ -374,7 +452,10 @@ def build_check():
     fitted(xml)
     part=xml.find(".//comp[@ref='R1408']/fields/field[@name='MPN']")
     pin=xml.find(".//net[@name='GND']/node[@ref='R1404']")
-    for elt,attr,new in ((part,None,'RT0603BRD0720KL'),(pin,'pin','3')):
+    oldtrim=xml.find(".//comp[@ref='R1404']/fields/field[@name='MPN']")
+    oldleg=xml.find(".//comp[@ref='R521']/fields/field[@name='MPN']")
+    for elt,attr,new in ((part,None,'RT0603BRD0720KL'),(pin,'pin','3'),
+            (oldtrim,None,'RT0603BRD0714RL'),(oldleg,None,'RNCF0805TKW12K7')):
         old=elt.text if attr is None else elt.get(attr)
         if attr is None:elt.text=new
         else:elt.set(attr,new)
@@ -396,6 +477,7 @@ def quick():
     rejected=set()
     for trial_id,col,value in (
         ('domains','identical','False'),('domains','digest254','different'),
+        ('domains','match_256','missing'),('current80','shunt_spare_mA','90'),('electrode_ac','bottom_ohm','1000'),('diode','bottom_ohm','1011.60225'),('lighter','quiescent_at_start_A','.003'),('trim_steps','fitted','True'),
         ('thin_steps','R1404','14.2'),('trim_wear','history','6'),
         ('tracking','kcl_uV','2'),('coupled','pre_source_V','-.01'),('coupled','lead_ns','1'),
         ('trim_steps','low','4.88'),('timing20','margin','-1'),
@@ -418,7 +500,7 @@ def quick():
             raise ValueError('escaped mutation '+trial_id+':'+col)
         finally:
             tables[trial_id][0][col]=prior
-    require(len(rejected)==22,'mutation coverage')
+    require(len(rejected)==28,'mutation coverage')
     print('Launch screens',sum(COUNTS.values()),'records,',len(rejected),'rejected mutations. Experiment only. HOLD.')
 
 
@@ -432,10 +514,15 @@ def full():
                      MKL_NUM_THREADS='1',SD_JOBS='1',TMPDIR=tmp,TMP=tmp,TEMP=tmp)
             return subprocess.run([env['CAM'],'-B',str(HERE/'verify.py'),'--table',name],
                                    cwd=tmp,env=env).returncode
-    workers=min(2,max(1,int(os.environ.get('SD_JOBS','1'))))
+    workers=min(6,max(1,int(os.environ.get('SD_JOBS','1'))))
     failed=[]
+    # Start the longest independent tables first on a shared host.
+    # The serial run preserves the original table order.
+    first=('trim_steps','copper','tracking','domains','lighter','trim_wear') if workers>1 else ()
+    queued=first+tuple(k for k in COUNTS if k not in first)
+    require(len(queued)==len(COUNTS) and set(queued)==set(COUNTS),'complete replay queue')
     with ThreadPoolExecutor(max_workers=workers)as pool:
-        tasks={pool.submit(check,key):key for key in COUNTS}
+        tasks={pool.submit(check,key):key for key in queued}
         for job in as_completed(tasks):
             if job.result():
                 failed.append(tasks[job])

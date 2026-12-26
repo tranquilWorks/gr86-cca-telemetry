@@ -8,6 +8,11 @@ GRADES=(TINY,(5,2,2,2),(2,2,5,2))
 
 
 def compare(emit):
+    out=emit
+    saved={}
+    def emit(name, rows):
+        saved[name]=rows
+        out(name,rows)
     # Only the ratio in front of the differential ground error changes.
     # The common 0.21 bound, separate coefficient extremes and ratio
     # denominator carry forward with the *actual*, separate B and D lands.
@@ -43,6 +48,12 @@ def compare(emit):
             reference_output_uA=current,midrail_delta_uA=217.5-current,
             output_headroom_mV=load["swing_high_mV"]))
     emit("four-reserve",rows)
+    import fitted
+    fitted.tolerance(emit,rows)
+    fitted.insulation(emit,rows)
+    fitted.settling(emit)
+    from selected import dynamics
+    dynamics(emit, FOUR, "four")
     direct=[r for r in rows if r["start"]=="floating" and r["primary"] and r["n_sigma"]==3.]
     assert len(rows)==216 and len(direct)==12
     for r in direct:
@@ -72,6 +83,8 @@ def compare(emit):
                 added_ppm=extra*1.e6,extra_output_uV=distortion*1.e6,spare_ppm=spare))
     assert len(pressure)==720 and min(r["spare_ppm"] for r in pressure)<0<max(r["spare_ppm"] for r in pressure)
     emit("four-surface",pressure)
+    import fitted_limit
+    fitted_limit.limits(out,saved)
     q=test(FOUR)
     assert q["series_uA"]<380 and q["meter_mV"]<40 and q["droop_uV"]>500
     assert shutdown(FOUR)["dead_mV_cap_return_step"]<300

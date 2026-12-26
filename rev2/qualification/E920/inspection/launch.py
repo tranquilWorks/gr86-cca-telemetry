@@ -96,11 +96,11 @@ def feedback(uv,err):
     # secondary stress. Debit local offset, lead movement and 150 nA bias.
     # Do not give the load credit for a negative FB excursion.
     v=max(0,uv+err["uv"]+err["return_uv"])
-    return ceil(v*10**6,1011602)+150
+    return ceil(v*10**6,1011810)+150
 
 
 def lower_leg(measured,err):
-    must(type(measured)is int and 1012752250+err<=measured<=1015247750-err,
+    must(type(measured)is int and 1013131975+err<=measured<=1015518025-err,
          "lower leg outside fitted envelope")
 
 

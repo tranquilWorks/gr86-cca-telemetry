@@ -345,6 +345,28 @@ repeat('Q1401','Q121','Pull down the discharge gate while sensor operation is pe
 repeat('Q1402','Q152','Discharge the disabled sensor output through R1409. Check pulse energy and turn-off.',
        'DMG2302UKQ /DUMP','DMG2302UKQ')
 repeat('R1407','R512','Limit U1403 current into Q1401. Check startup and shutdown nonoverlap.')
+# Use identical networks for signal and excitation. The extra attenuation
+# limits residual U502 pin voltage after 5V_ANALOG falls. Check both
+# channels with the frozen calibration software.
+for pair in (510,520):
+    key=lambda i: 'R'+str(pair+i)
+    setpart(key(1),'20k /0.01% 2ppm','20k 0.01%',
+        'Limit input current during the decay of 5V_ANALOG. Verify sensor loading, hot drift and input bias.',
+        'RU73X2A20KLTDF','TE Connectivity','C4047073',
+        'https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270-1_A1.pdf',footprint='E920_RU73X_2A')
+    parts[key(1)]['Height']='0.65 mm maximum'
+    setpart(key(3),'16k /0.01% 2ppm','16k 0.01%',
+        'Set U502 feedback gain with the 499 ohm lower arm. Check loop stability and acquisition at temperature.',
+        'RNCF0805TKW16K0',parts['R513']['Manufacturer'],'C7293491','https://seielect.com/Catalog/SEI-RNCF.pdf')
+    for idx in (2,4):
+        setpart(key(idx),'499R /0.01% 2ppm','499R 0.01%',
+            ('U502 divider return. Include hot return shift in ratio error.' if idx==2 else
+             'U502 feedback return. Gain 33.0641. Check amplification of differential ground motion.'),
+            'RNCF0603TKW499R',parts['R512']['Manufacturer'],'C2601957','https://seielect.com/Catalog/SEI-RNCF.pdf')
+    for n in range(1,5):
+        # Existing sheet symbols display Value directly.
+        parts[key(n)].pop('Drawing')
+
 setpart('R1408','47k /0.1% 25ppm','47k 0.1%','Discharge gate pull-up from +5V. Include both transistor leakage limits.',
         'RT0603BRD0747KL','Yageo','C326725','https://www.lcsc.com/product-detail/C326725.html',copy='R503')
 setpart('R1409','20R /1% HP','20R 1% HP','Sensor discharge pulse load. Verify peak, repetition and temperature.',
@@ -352,14 +374,15 @@ setpart('R1409','20R /1% HP','20R 1% HP','Sensor discharge pulse load. Verify pe
         copy='R822',footprint='E920_CRCW1206HP')
 # Change the sensor divider only after R821 copied the original 14.3 ohm part.
 setpart('R1401','4.99k /0.01% 2ppm','4.99k / 0.01%','4.99k RNCF 2 ppm/K. Hold body, fillet and probe dimensions at the F98 contacts.')
-setpart('R1404','14R /0.1% 25ppm','14R / 0.1%','Center the sensor regulator across line, temperature and port release. Check step and sense return.',
+setpart('R1404','14.3R /0.05% 10ppm','14R3 / 0.05%','Center the sensor regulator across line, temperature and port release. Check step and sense return.',
         footprint='R_0603_1608Metric')
 for r,code,maker,url in (
         ('R1401','RNCF0603TKW4K99','SEI(Stackpole Elec)','https://seielect.com/Catalog/SEI-RNCF.pdf'),
-        ('R1404','RT0603BRD0714RL','Yageo','https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l')):
+        ('R1404','RT0603WRB0714R3L','Yageo','https://yageogroup.com/content/datasheet/asset/file/pyu-rt_1-to-0-01_rohs_l')):
     parts[r].update(MPN=code,SupplierMPN=code,Manufacturer=maker,LCSC='',Datasheet=url,
         ProcurementRoute='JLC_GLOBAL',ProcurementURL='https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1')
-parts['R1404']['Height']='0.65 mm review envelope'
+parts['R1404'].update(Height='0.65 mm review envelope',LCSC='C3946734',ProcurementRoute='JLC_LIBRARY_RECHECK',
+    ProcurementURL='https://jlcpcb.com/partdetail/C3946734')
 parts['R1409']['Height']='0.65 mm maximum'
 repeat('C1411','C132','Delay shunt closure until excitation stops. Include Q1402 gate charge and hot leakage.')
 setpart('C1412','33p /100V C0G 1%','33p C0G','Limit the EN edge. Check handoff from the shunt with the probe and parasitics.',
@@ -810,7 +833,7 @@ def reset(lines):
     return lines
 
 def sensor(lines):
-    lines=[l.replace('1.0143','1.0140').replace('Nominal output = 5.020 V','Nominal output = 5.021 V') if l.startswith('(text ') else l for l in lines]
+    # Preserve the 1.0143 kΩ and 5.020 V labels. R1404 is now the tighter W/10 grade.
     remove=('Enable and switching mode','CORE_RAILS_GOOD drives EN directly.',
         'share this signal with the sensor','PS/SYNC is tied','VSEL is low.')
     result=[l.replace('global_label "CORE_RAILS_GOOD"','global_label "SENSOR_GOOD"') if '(at 127 200.66 ' in l else l
@@ -1032,6 +1055,22 @@ def source_damping(lines):
 # Keep the human-readable probe schedule and recovery notes tied to the
 # same design as the routed netlist. These fields carry no connectivity.
 annotation = {
+    'Oil_Pressure': {
+        'Nominal DC gain = (1k / 13.7k) × (1 + 10k / 1k) = 0.8029 V/V.':
+            'DC gain = (499 / 20499) × (1 + 16000 / 499) = 0.80487 V/V.',
+        'With 5.00 V at TP505 the expected reference at TP506 is about 4.015 V.':
+            'At 5.00 V on TP505, expect 4.024 V nominal on TP506.',
+    },
+    'Analog_Acquisition': {
+        'Oil and excitation paths use a gain of 0.8029 V/V.':
+            'Oil and excitation DC gain = 0.80487 V/V.',
+    },
+    'Display_Interface': {
+        'DISPLAY_EN to energize J705. Verify surge response, trip thresholds and':
+            'DISPLAY_EN to energize J705. Check surge, trips and fuse coordination.',
+        'fuse coordination for the intended 1 A display load.':
+            'F1101 limits including error are 0.900 A peak and 0.750 A hot RMS.',
+    },
     'Test_Points': {
         'U151.10': 'U151.17',
         'U151.8': 'U151.14',

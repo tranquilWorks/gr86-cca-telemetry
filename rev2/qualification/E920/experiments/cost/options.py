@@ -31,7 +31,7 @@ def index(path, field):
 
 
 def pins():
-    assert sha256((E/"cad/GR86_Rev1.kicad_pcb").read_bytes()).hexdigest()=="5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0"
+    assert sha256((E/"cad/GR86_Rev1.kicad_pcb").read_bytes()).hexdigest()=="6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328"
     xml = ElementTree.parse(E/"checks/native.xml")
     nets = {n.get("name").split("/")[-1]:{p.get("ref")+"."+p.get("pin") for p in n}
             for n in xml.findall(".//net")}
@@ -110,7 +110,7 @@ def costs():
             assert Decimal(precision[mpn]["tolerance_pct"])*10000==initial
             assert Decimal(precision[mpn]["TCR_ppm_K"])==tcr
         units[grade] = len(locations)
-    assert units=={"RNCF":7,"PTFR":1,"TNPW":4,"CRCW":17}
+    assert units=={"RNCF":3,"PTFR":1,"TNPW":4,"CRCW":17}
     assert public["C2601959"]["canPresaleNumber"]=="0"
     rows = []
     # Require both codes in the same four-SKU basket for each variant.
@@ -120,7 +120,7 @@ def costs():
         count["RNCF"] -= 2
         count[reset] += 1
         count[gate] += 1
-        assert sum(count.values())==29 and count["RNCF"]>=5
+        assert sum(count.values())==25 and count["RNCF"]>=1
         total = [Decimal(0)]*4
         trial = {}
         for grade,qty in count.items():
@@ -140,7 +140,7 @@ def costs():
                              (net,*demand[2:],extended[0]),strict=True))
             total = [a+b for a,b in zip(total,extended,strict=True)]
         if not rows:
-            assert reset==gate=="RNCF" and total[0]==Decimal("453.815")
+            assert reset==gate=="RNCF" and total[0]==Decimal("227.435")
             base = total
         diff = [x-y for x,y in zip(base,total,strict=True)]
         fields = ["net25","net50","trial25","trial_pool"]

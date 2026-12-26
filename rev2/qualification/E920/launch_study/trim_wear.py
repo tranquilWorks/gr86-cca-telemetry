@@ -31,10 +31,11 @@ def rows():
         paths={True:pp.dc(table,case)}
         history=[(125.,n)for n in (2,3,6)]
         if not hot:history.extend([(65.,2),(65.,3)])
-        settings=((2,14.),(2,14.1),(2,14.2),(2,14.3),(5,14.3))
-        for (ppm,trim),(tk,n)in product(settings,history):
+        settings=((2,14.,False),(2,14.1,False),(2,14.2,False),
+             (2,14.3,False),(5,14.3,False),(2,14.3,True))
+        for (ppm,trim,fitted),(tk,n)in product(settings,history):
             g=5.10/(4.65*.70)
-            limits=t.port_cold.dc(ppm,trim,n,tk)
+            limits=t.port_cold.dc(ppm,trim,n,tk,fitted)
             for mode,gain,idle,offset in (
                     ('host',g,.005,.000075 if hot else -.000010),
                     ('offset',g,.005,-sign*.000100),('joint',0.,.480,-sign*.000100)):
@@ -47,7 +48,7 @@ def rows():
                     x=.005+q['peak_drive_A']*q['max_source_V']/(4.65*.70)
                     peak=gain*q['peak_drive_A']+idle
                     margin=q['raw_guard_mV']-5.
-                    yield dict(profile=case,port=pin,mode=mode,upper_ppm=ppm,R1404=trim,
+                    yield dict(profile=case,port=pin,mode=mode,fitted=fitted,upper_ppm=ppm,R1404=trim,
                         Cff_nF=cap,dK=tk,history=n,refinement=step,extra_foot_mV=offset*1000.,
                         dc_min_V=limits[0],dc_max_V=limits[1],start_reg_V=q['DC_V'],
                         pre_step_foot_mV=1.e3*q['gfoot'],kcl_uV=q['error_uV'],
