@@ -9,7 +9,7 @@ import clock_return,check,copper
 if __name__=='__main__':
     if not __debug__ or sys.argv[2:] not in ([],['--write']):raise SystemExit('expected extraction and optional --write')
     raw=Path(sys.argv[1]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest()=='9a66237acc6e94e3c7d3c7d281e4b178fb7fd6231aae0c5a808a4466b83355fa'
+    assert hashlib.sha256(raw).hexdigest()=='b897ce3f5992bac73de4b42fa3011fa4ddc9a68cbe84a0bad75a35a9b2b0b1c6'
     d=json.loads(raw)
     check.BASE=clock_return.BASE=HERE
     rows=[clock_return.line(d,n,*p) for n,p in clock_return.PINS.items()]

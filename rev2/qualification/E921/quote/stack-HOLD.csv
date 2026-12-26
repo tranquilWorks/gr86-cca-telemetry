@@ -1,0 +1,16 @@
+layer,kind,thickness_mm,material,Dk,loss_tangent,color,status
+F.SilkS,Top Silk Screen,,,,,,HOLD
+F.Mask,Top Solder Mask,0.01,,,,Green,HOLD
+F.Cu,copper,0.07,,,,,HOLD
+dielectric 1,prepreg,0.203,FR4 Tg170,4.4,0.02,,HOLD
+In1.Cu,copper,0.035,,,,,HOLD
+dielectric 2,core,0.16,FR4 Tg170,4.6,0.02,,HOLD
+In2.Cu,copper,0.035,,,,,HOLD
+dielectric 3,prepreg,0.574,FR4 Tg170,4.4,0.02,,HOLD
+In3.Cu,copper,0.035,,,,,HOLD
+dielectric 4,core,0.16,FR4 Tg170,4.6,0.02,,HOLD
+In4.Cu,copper,0.035,,,,,HOLD
+dielectric 5,prepreg,0.203,FR4 Tg170,4.4,0.02,,HOLD
+B.Cu,copper,0.07,,,,,HOLD
+B.Mask,Bottom Solder Mask,0.01,,,,Green,HOLD
+B.SilkS,Bottom Silk Screen,,,,,,HOLD

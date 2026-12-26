@@ -1,0 +1,74 @@
+"""Assemble a private review directory. No supplier operations."""
+import argparse,hashlib,json,os,re,tempfile,zipfile
+from pathlib import Path
+
+Q=Path(__file__).resolve().parent
+E=Q.parent
+def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+
+def selection():
+    files={Q/'README.md',Q/'HOLD.sha256'}
+    for line in (Q/'HOLD.sha256').read_text().splitlines():
+        key,name=line.split('  ')
+        assert Path(name).name==name and '-HOLD.'in name and digest(Q/name)==key
+        files.add(Q/name)
+    for source in (
+        'checks/E921-HOLD.pdf','checks/placement-HOLD.pdf','factory/RFQ.md','factory/landmarks-HOLD.csv',
+        'factory/stencil-HOLD.csv','factory/process-HOLD.csv','case/changed-HOLD.csv',
+        'inspection/population-HOLD.csv','bench/first-article/ITP.md','bench/first-article/ATP.md',
+        'bench/first-article/ROUTINE.md','sourcing/quantities-HOLD.csv','sourcing/priorities-HOLD.csv',
+        'factory/response-20261226-HOLD.csv','factory/CATALOGUE.md','factory/MODELS.md',
+    ):
+        files.add(E/source)
+    f=E/'factory/RFQ.md'
+    rows=re.findall(r'^\| \[.+?\]\(([^)]+)\) \| \x60([0-9a-f]{64})\x60 \|$',f.read_text(),re.M)
+    assert len(rows)>=20
+    for filename,key in rows:
+        path=(f.parent/filename).resolve()
+        assert path.is_relative_to(E) and digest(path)==key,filename
+        files.add(path)
+    assert E/'cad/GR86_Rev1.kicad_pcb' in files and E/'factory/positions-HOLD.csv' in files
+    r=json.loads((Q/'readback-HOLD.json').read_bytes())
+    assert r['status']=='HOLD' and digest(E/'cad/GR86_Rev1.kicad_pcb')==r['pcb_sha256']
+    with zipfile.ZipFile(Q/'CAM-HOLD.zip') as pack:
+        assert len(pack.namelist())==len(r['films'])==15
+        assert all(hashlib.sha256(pack.read(file)).hexdigest()==r['films'][file] for file in pack.namelist())
+    assert all(p.is_file() and not p.is_symlink() and p.stat().st_size for p in files)
+    return {p.relative_to(E).as_posix():digest(p) for p in sorted(files)}
+
+def manifest(root,items):
+    rows=[]
+    for n,h in sorted(items.items()):
+        file=root/n
+        assert file.resolve().is_relative_to(root) and digest(file)==h
+        rows.append(f'{h}  {n}\n')
+    return ''.join(rows)
+
+def review(folder):
+    items=selection()
+    text=manifest(E,items)
+    assert not folder.exists() and not folder.is_symlink()
+    assert not folder.resolve().is_relative_to(E.parents[2])
+    folder.mkdir(mode=0o700)
+    for name in items:
+        file=folder/name
+        file.parent.mkdir(parents=True,exist_ok=True)
+        file.write_bytes((E/name).read_bytes())
+    assert manifest(folder,items)==text
+    (folder/'HOLD.sha256').write_text(text)
+    (folder/'START-HERE.md').write_text('# Internal review only · E9.21 HOLD\n\n'
+        'Open [the index](quote/README.md) alongside the matching engineering tree. '
+        'No submissions, manufacture, purchasing or programming. '
+        'The native board here binds the quote inputs. Use the complete project in Git for editing. '
+        'Historical references and linked instructions resolve in the repository.\n')
+    print(len(items),'checked inputs, local review HOLD',hashlib.sha256(text.encode()).hexdigest())
+
+if __name__=='__main__':
+    assert __debug__
+    os.umask(0o077)
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--out',type=Path,help='new directory outside repository, private parent')
+    o=ap.parse_args()
+    if o.out:review(o.out.resolve())
+    else:
+        with tempfile.TemporaryDirectory() as d:review(Path(d)/'internal-HOLD')

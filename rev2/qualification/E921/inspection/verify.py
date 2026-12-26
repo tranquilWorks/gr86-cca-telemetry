@@ -376,6 +376,7 @@ def source_hashes():
                     "tools/read_session.py","tools/read_can_log.py"))
     tracked.extend(E/"experiments"/name for name in ("overlap.py","overlap_trial.py","OVERLAP.md"))
     tracked.append(E/"tools/recheck_station.sh")
+    tracked.extend(E/"case"/name for name in ("losses-HOLD.csv","exceptions-HOLD.csv","changed-HOLD.csv"))
     tracked.extend(E/"tools"/(name+".py") for name in
                    ("contradictions","bench","clock_stage","sd_forms","sd_timing","dry_unit","forms","gap_test","gate_test","sequence_test","native_stage","receipt_test","product_test"))
     return "".join(f"{digest(p)}  {p.relative_to(E)}\n" for p in sorted(tracked))

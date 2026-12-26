@@ -812,7 +812,7 @@
 				)
 			)
 		)
-		(property "Value" "100n /16V X7R"
+		(property "Value" "100n /50V X7R"
 			(at 0 1.28 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -836,7 +836,7 @@
 				)
 			)
 		)
-		(property "Description" "Murata GCM188R71H104KA57D / 100n /16V X7R"
+		(property "Description" "Murata GCM188R71H104KA57D / 100n /50V X7R"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -848,7 +848,7 @@
 				)
 			)
 		)
-		(property "Drawing" "100n / 16V"
+		(property "Drawing" "100n / 50V"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

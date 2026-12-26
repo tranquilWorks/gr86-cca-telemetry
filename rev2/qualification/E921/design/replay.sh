@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Disposable plots and extraction. Never edit the issued source or stage a CAM package.
+# Disposable plots and extraction, checked against the internal HOLD archive.
 set -euo pipefail
 unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -61,4 +61,5 @@ done
 for stage in spi coupled usb; do
     "$CAM" -B "$E/design/line_steps.py" "$work" "$stage" "$@"
 done
+"$CAM" -B "$E/quote/generate.py" "$work/readback" "$@"
 echo 'E9.21 native sources, independent copper and HOLD checks verified.'

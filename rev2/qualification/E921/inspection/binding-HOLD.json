@@ -1,6 +1,6 @@
 {
   "backup_part": "PHV-5R4V474-R",
-  "board_sha": "850649c09b11b72e7dd8eb3f24f36a52134e215d7b8f388cf9e83bbd53016e91",
+  "board_sha": "f79bf9eea6fd3c5834a2e32e804448757c8d59034c189308514750a7bc5fd741",
   "box_source_sha": "36bfe868a990478888ba80aaeef9af49296c716ba92f29d9d0db178cf8c8e9c2",
   "calibration": {
     "controls": {
@@ -26,7 +26,7 @@
     "contact-pattern": "f191c7a1d7a4e575eb16c3d9060e6e3799a900f08f2981a88f84bae891ac4c8a",
     "header-setback": "2aa6dfe0d144b40037a8f677429c35a099f2b5eed26c286f2f41f5287b1c79ec",
     "landmarks": "f1c3a71b9ffab6543fe538ee5d7bc3a4c263fe1a5460fad3bce5b2d331148585",
-    "lots": "f3f65e698924053bbb7e5b12a2193b3d12d6eb5fb59f5ff43f2189a2277c04eb",
+    "lots": "11faf493ea2918ecd1e83ec9ca13f4e36d8d43e13352be089a5ba2209385bc7b",
     "pad-process": "934b78363a845ae5338e1f5a1f52f17778cfa24a014206c6e54e722bc6554096",
     "positions": "e62586662d9daa5ee7a513ce666e9198a6bd817ab7497b29acae7dcc664d32a4",
     "precision": "43aaa1159f41035971d4d3bfc44e21e69ac07ce055cd73c6b167efcfbca255f9",
@@ -75,11 +75,11 @@
     "source_sha": "6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3",
     "worker_sha": "cb04ddc801c7e08b6008fe539bd146e5689c879f0c9a45a93427280494e20b68"
   },
-  "netlist_sha": "9b103caaf3d604dc8acf096e4d1c9c9f6707e401409441fad63504b9a6ac524f",
+  "netlist_sha": "e4171e95811c0358f55481df0b462eb9f82c4cc925ed04adb4e9a20e92d918e6",
   "owner_refs": "U401",
-  "parts": "443a05813cc43634d32b2e72af489bdb086b5697a283b8f1a76bb1d8b042bc40",
+  "parts": "c8f1c8ab79503cd6245e7dd6c3eff4ef463d3b996253d5c24bfac5beee14945d",
   "reference_sha": "d4d966433b801e52b44991dd839e77952358d101e67a19505359cd78b8377026",
-  "source_parts_sha": "a7b31bdd87c9047016107680b94dc3a31c8067af67e676e2ebe295ece393d83f",
+  "source_parts_sha": "babd697d998d18258f8fcb07293b3396df9728a8364ca6b08530e454779131e5",
   "status": "HOLD",
-  "stencil": "9e2317b6d28818cc4e956ecb3aca723f44ce1ab986303a9c649656d524022813"
+  "stencil": "112b5f9455992b061c8c19bf202b3a796a6fa8c6f9a9242f5e254607c0ec4228"
 }

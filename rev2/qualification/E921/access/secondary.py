@@ -212,11 +212,11 @@ def issue(name,rows,write):
 
 def main(work,write):
     refs={
-      E/"cad/GR86_Rev1.kicad_pcb":"850649c09b11b72e7dd8eb3f24f36a52134e215d7b8f388cf9e83bbd53016e91",
-      E/"parts.json":"a7b31bdd87c9047016107680b94dc3a31c8067af67e676e2ebe295ece393d83f",
+      E/"cad/GR86_Rev1.kicad_pcb":"f79bf9eea6fd3c5834a2e32e804448757c8d59034c189308514750a7bc5fd741",
+      E/"parts.json":"babd697d998d18258f8fcb07293b3396df9728a8364ca6b08530e454779131e5",
       E/"factory/landmarks-HOLD.csv":"f1c3a71b9ffab6543fe538ee5d7bc3a4c263fe1a5460fad3bce5b2d331148585",
       E/"checks/manual-joints-HOLD.csv":"260a125baabd7b7795c785fe637a8c59c6ca033879e596ed6eeebb1c5e1cabae",
-      work/"evidence/board.json":"9a66237acc6e94e3c7d3c7d281e4b178fb7fd6231aae0c5a808a4466b83355fa",
+      work/"evidence/board.json":"b897ce3f5992bac73de4b42fa3011fa4ddc9a68cbe84a0bad75a35a9b2b0b1c6",
     }
     for path,expected in refs.items():
         assert sha256(path.read_bytes()).hexdigest()==expected,path

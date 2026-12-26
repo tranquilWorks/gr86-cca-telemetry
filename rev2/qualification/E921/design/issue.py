@@ -33,9 +33,12 @@ for ref,old,mpn,number in (
     PARTS[ref].update(MPN=mpn,SupplierMPN=mpn,LCSC=number,
                       ProcurementURL='https://jlcpcb.com/partdetail/'+number)
 PARTS['C177']['Datasheet']='https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GCM1885C1H182FA16-01A-EN_PDF_CERAMICCAPACITORSMD'
+assert PARTS['C1105']['MPN']=='GCM188R71H104KA57D' and PARTS['C1105']['LCSC']=='C85864'
+PARTS['C1105'].update(Value='100n /50V X7R',Drawing='100n / 50V',
+                      Description='Murata GCM188R71H104KA57D / 100n /50V X7R')
 CHANGES={x:{key:v for key,v in p.items() if PREVIOUS[x][key]!=v}
          for x,p in PARTS.items() if p!=PREVIOUS[x]}
-assert set(CHANGES)==set(PATTERNS)|{'C177','D101'}
+assert set(CHANGES)==set(PATTERNS)|{'C177','D101','C1105'}
 
 def update(s):
     return (s.replace('B3-E9.20','B3-E9.21').replace('E9.20 engineering HOLD','E9.21 engineering HOLD')
@@ -55,6 +58,9 @@ def pads(s,x):
 
 def props(s,x,board):
     for key,v in CHANGES[x].items():
+        if key=='Drawing' and not board:
+            assert x=='C1105' and '(property "Drawing"' not in s
+            continue
         before=PREVIOUS[x][key]
         if key=='Footprint' and board:
             old=f'(footprint "{before}"'

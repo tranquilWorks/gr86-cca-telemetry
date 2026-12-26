@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>cad/GR86_Rev1.kicad_sch</source>
-    <date>2026-12-26T18:03:41+0000</date>
+    <date>2026-12-26T19:10:40+0000</date>
     <tool>Eeschema 9.0.9</tool>
     <sheet number="1" name="/Vehicle_Interconnect/" tstamps="/a5504a57-4dd6-581d-ab8e-27ba62b099c2/">
       <title_block>
@@ -11410,10 +11410,10 @@
       <tstamps>778d6521-c354-5478-909f-207221c44ba1</tstamps>
     </comp>
     <comp ref="C1105">
-      <value>100n /16V X7R</value>
+      <value>100n /50V X7R</value>
       <footprint>RevB:E920_MURATA_1608</footprint>
       <datasheet>https://www.murata.com/en-us/products/productdetail?partno=GCM188R71H104KA57D</datasheet>
-      <description>Murata GCM188R71H104KA57D / 100n /16V X7R</description>
+      <description>Murata GCM188R71H104KA57D / 100n /50V X7R</description>
       <fields>
         <field name="MPN">GCM188R71H104KA57D</field>
         <field name="LCSC">C85864</field>
@@ -11425,7 +11425,7 @@
         <field name="Qualification">E9.21 engineering HOLD. Verify exact suffix, allocation, assembly and first article.</field>
         <field name="Footprint">RevB:E920_MURATA_1608</field>
         <field name="Datasheet">https://www.murata.com/en-us/products/productdetail?partno=GCM188R71H104KA57D</field>
-        <field name="Description">Murata GCM188R71H104KA57D / 100n /16V X7R</field>
+        <field name="Description">Murata GCM188R71H104KA57D / 100n /50V X7R</field>
       </fields>
       <libsource lib="H2" part="C_c0ebb9c" description=""/>
       <property name="MPN" value="GCM188R71H104KA57D"/>

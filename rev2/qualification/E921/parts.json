@@ -1603,8 +1603,8 @@
  },
  "C1105": {
   "Reference": "C1105",
-  "Value": "100n /16V X7R",
-  "Drawing": "100n / 16V",
+  "Value": "100n /50V X7R",
+  "Drawing": "100n / 50V",
   "Footprint": "RevB:E920_MURATA_1608",
   "MPN": "GCM188R71H104KA57D",
   "LCSC": "C85864",
@@ -1617,7 +1617,7 @@
   "ProcurementRoute": "JLC_LIBRARY_RECHECK",
   "Qualification": "E9.21 engineering HOLD. Verify exact suffix, allocation, assembly and first article.",
   "Datasheet": "https://www.murata.com/en-us/products/productdetail?partno=GCM188R71H104KA57D",
-  "Description": "Murata GCM188R71H104KA57D / 100n /16V X7R"
+  "Description": "Murata GCM188R71H104KA57D / 100n /50V X7R"
  },
  "C1106": {
   "Reference": "C1106",

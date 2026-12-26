@@ -23,8 +23,14 @@ def review(before,after):
     assert set(parts)==set(now) and len(parts)==498
     chosen={'C177':('GCM1885C1H182FA16D','C17318160'),'D101':('SDT15150VP5-7','C7357199'),
             'R203':('PTFR0603Q1K00N9','C23067434'),'R1407':('CRCW06031K00FKEA','C844920')}
-    assert {k for k in now if diff(parts[k],now[k])-{'Qualification'}}==set(chosen)
+    assert {k for k in now if diff(parts[k],now[k])-{'Qualification'}}==set(chosen)|{'C1105'}
     for k,p in now.items():
+        if k=='C1105':
+            assert diff(parts[k],p)-{'Qualification'}=={'Value','Drawing','Description'}
+            assert p['MPN']=='GCM188R71H104KA57D' and p['LCSC']=='C85864'
+            for key in ('Value','Drawing','Description'):
+                assert '16V' in parts[k][key] and p[key]==parts[k][key].replace('16V','50V')
+            continue
         assert not diff(parts[k],p)&{'Assembly','id','Reference','dnp','Height','Drawing','Description'}
         if k in chosen:
             assert (p['MPN'],p['LCSC'])==chosen[k] and p['MPN']==p['SupplierMPN']
@@ -33,7 +39,8 @@ def review(before,after):
     a=json.loads(raw)
     b=json.loads(after.read_bytes())
     assert a.keys()==b.keys()
-    assert diff(a['fp'],b['fp'])=={'R1407','R203'}
+    assert diff(a['fp'],b['fp'])=={'R1407','R203','C1105'}
+    assert b['fp']['C1105']==dict(a['fp']['C1105'],value='100n /50V X7R')
     assert b['fp']['R203']['xy']==[72.625,9.3] and b['fp']['R203']['l']==5
     assert b['fp']['R1407']['xy']==a['fp']['R1407']['xy']==[45.875,59.43]
     assert a['v']==b['v'] and len(a['v'])==903

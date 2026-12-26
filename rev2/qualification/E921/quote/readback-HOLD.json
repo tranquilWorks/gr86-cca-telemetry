@@ -1,0 +1,46 @@
+{
+  "X2_native_pin_witnesses": 451,
+  "alternate_lookup": 9,
+  "apertures": 1311,
+  "bom_lines": 224,
+  "dry": 6,
+  "films": {
+    "GR86_Rev1-B_Cu.gbl": "a9e585415542cb098732034689e09cd50b8ec656d0b1cd65c3b45c0078201956",
+    "GR86_Rev1-B_Mask.gbs": "6938e5271101d0c058654a0748c305484627380be74e1438f774de9fcaca9f67",
+    "GR86_Rev1-B_Paste.gbp": "c7ce18c0c95e1a188cabf06891ef3b111597614f51d2df1de5f5bcb59b1108fa",
+    "GR86_Rev1-B_Silkscreen.gbo": "4616a90894e0430aa13cac7542b7c1cb50319e6a36cc293639a94d349e2f4439",
+    "GR86_Rev1-Edge_Cuts.gm1": "ddf5f18ca0d8111669cb443b9ff87bb5c0d9f240501e07a2d433cf42249ce1e3",
+    "GR86_Rev1-F_Cu.gtl": "422764d3fb686e7095f6f4ea9b0973c95790a39dd7cd21de4a07f13473a44c83",
+    "GR86_Rev1-F_Mask.gts": "abb4e3adf608e40b88115dfcb78dbe327808eb921ca41b589d9d816a542e6b9d",
+    "GR86_Rev1-F_Paste.gtp": "92d207fb42a048a7a26ef1609dd7c0cfdebc2c0a35c732cdab4b7d34f3333d55",
+    "GR86_Rev1-F_Silkscreen.gto": "326769a2c79225c36f672aaed82029aa27474f396bac401680eba75582e2c195",
+    "GR86_Rev1-In1_Cu.g1": "b7ffc1b4f2be0c36d9c12f6b259b0c44c0f0dfa2af95314ee7dc780f5f372ca6",
+    "GR86_Rev1-In2_Cu.g2": "592c9265419ace600685b01bd3a51686a326fea01e929a241b71259663ffc6f9",
+    "GR86_Rev1-In3_Cu.g3": "19b556d2cb3b47bdf4783ff4878a50aaae9f8b283bf0a736a9570f223bf2d351",
+    "GR86_Rev1-In4_Cu.g4": "1ff9a3070c0986b109a87238576c6708959fcecec2bf85e215597a2138c82237",
+    "GR86_Rev1-NPTH.drl": "bc766623d75b10c8b851554be3b7df91e2bc3d23beb9abb19b64b6d07a2035cf",
+    "GR86_Rev1-PTH.drl": "9d5035a6c5e88b5a35fe7ec63ab1a9b4e8d06cbb837ba01abfcd6049c98c35ba"
+  },
+  "flashes": 1315,
+  "library_approved": 0,
+  "mpns": 217,
+  "nets": 324,
+  "opens": {},
+  "part_table_negatives": 21,
+  "paste_negatives": 6,
+  "pasted": 440,
+  "pcb_sha256": "f79bf9eea6fd3c5834a2e32e804448757c8d59034c189308514750a7bc5fd741",
+  "placements": 450,
+  "plated_barrels": 955,
+  "roles": {
+    "FACTORY_SMT": 440,
+    "FACTORY_THT": 10
+  },
+  "shorts": [],
+  "sides": {
+    "Bottom": 263,
+    "Top": 187
+  },
+  "status": "HOLD",
+  "test_sha256": "289964c1aa59dc099af4075355c629260f2c6fbd9e9089dfd5e226adbb15c801"
+}
