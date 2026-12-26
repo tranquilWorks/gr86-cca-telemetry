@@ -1,0 +1,386 @@
+{
+  "engineering_commit": "46f7a376da78514fc500265aa48257d890195077",
+  "engineering_tree": "2639e2a355cf9b6e5149f429985de996ccd69311",
+  "internal_manifest_sha256": "343d1396754ae7a4acc72c499b28be68ea32bae67fba73b9d0814af22bd0c5f1",
+  "fabrication_manifest_sha256": "c53122d8b334e396ff20a4ca4656de0cbdb404e79d668b22cfc173035c3b7d47",
+  "release": "HOLD",
+  "runs": [
+    {
+      "header": {
+        "run": "465a1552-1c6b-4a77-b59a-27b73ab2a9cd",
+        "head": "46f7a376da78514fc500265aa48257d890195077",
+        "utc": "2026-12-26T21:44:27.841903+00:00",
+        "mode": "audit",
+        "complete": false,
+        "repeat": false,
+        "release": "HOLD"
+      },
+      "exit_code": 2,
+      "finished_utc": "2026-12-26T22:06:57+00:00",
+      "summary_sha256": "aa52b8b1d1ed9b6759ec0e2cdb41d24ff51eb634ca9104d38b08127fa9080618"
+    },
+    {
+      "header": {
+        "run": "1314e25e-0799-4a7c-8a09-ba1cdf53eda5",
+        "head": "46f7a376da78514fc500265aa48257d890195077",
+        "utc": "2026-12-26T21:50:58.737643+00:00",
+        "mode": "audit",
+        "complete": false,
+        "repeat": false,
+        "release": "HOLD"
+      },
+      "exit_code": 2,
+      "finished_utc": "2026-12-26T22:11:07+00:00",
+      "summary_sha256": "f5a8deaf79b5e1532cf42b324479eda7032892163d28ca521b896deca25dc6d5"
+    }
+  ],
+  "results": {
+    "native": {
+      "status": "PASS",
+      "finding": "Native electrical checks and factory position comparison",
+      "next": "Retain CAM and independent review"
+    },
+    "requirements": {
+      "gate": "requirements",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "BLOCKED",
+      "finding": "498 symbols indexed, 16 physical dispositions unproved",
+      "next": "Resolve the sheet-specific holds and perform authorized first article checks",
+      "cases": 23,
+      "adverse": 10,
+      "challenge": "Read references by printed number, including nested sheets",
+      "margin": -16,
+      "unit": "unproved dispositions",
+      "evidence": {
+        "audit/sheets-HOLD.csv": "383514a75139974f27d275b5a428a3c4ff31d060dd4395655f461bf2acaa80fe",
+        "checks/E921-HOLD.pdf": "97e272e1a46bdb2260cb2195c16b11f42d62c3cb9ad220a4dc87accc72467904",
+        "checks/placement-HOLD.pdf": "80e733ae1b77caa36d1147e48a40eb64969300a7441a0e2ec5b24c55a153f6ca",
+        "interfaces/H2-HOLD.pdf": "5a425572a27c42c80ea790f81e47d104fd87beb6de74b55648700ebb6f7b7a9c",
+        "bench/first-article/record.csv": "6a00e5c628ff909627a0e49b66bf9121d174004e2783636ffb9674294a928428"
+      }
+    },
+    "market": {
+      "gate": "market",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "BLOCKED",
+      "finding": "217 unquoted MPNs, 61 zero public counters, no authenticated allocations",
+      "next": "Obtain matched order, inventory, Global and machine eligibility exports with receipt files",
+      "cases": 217,
+      "adverse": 217,
+      "challenge": "Rejoin public identities against both 25-board starts and check duplicate allocations",
+      "margin": -217,
+      "unit": "unquoted MPNs",
+      "evidence": {
+        "factory/public-20261226-HOLD.csv": "f66d4657a071a8576f4c36549942228fc3116b1f6815d149a2531fc3d06205d6",
+        "factory/routes-HOLD.csv": "e6d110ad1b235287e8e814958b92fe1d46f63191c239d1e6cebca228457e6f81",
+        "factory/lots-HOLD.csv": "11faf493ea2918ecd1e83ec9ca13f4e36d8d43e13352be089a5ba2209385bc7b",
+        "sourcing/public-HOLD.json": "93654522d20a36ebd6faafb1c9797b4518fe0e9abcbccf1004e15069c1db15e1",
+        "sourcing/priorities-HOLD.csv": "7a1349ff5ed17c7a61367de87a8db6f9a17708bb3d406fe2d08e4bba77bba83e",
+        "sourcing/recheck-HOLD.csv": "6bdb4c1e89c687cfa92064ec6fa4e765460fa3d5796e55ad566f3c8e8ba5b85e"
+      }
+    },
+    "cost": {
+      "gate": "cost",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "BLOCKED",
+      "finding": "Pooled parts USD 217.41, indicative 254.02 before exclusions",
+      "next": "Price two setups with loss, storage, test and freight before deciding the premium",
+      "cases": 8,
+      "adverse": 8,
+      "challenge": "Test all public price breakpoints and both fitted resistor functions",
+      "margin": -104.019598,
+      "unit": "USD/board to 150",
+      "evidence": {
+        "sourcing/scenarios-HOLD.csv": "c00bc7d7ce1530e129be826dc6c7112a98c1e21317d4dc785244ce8000c7b9f0",
+        "sourcing/quantities-HOLD.csv": "c279f95ca791378ad3c2ca21f66b1660ffcb77eaf855b82465bb10ac33db27cc",
+        "sourcing/delta-HOLD.csv": "95f832ee93004b39bcb861cc08f0e1867f74143ead60b9b174a9ff07cb45bfff",
+        "sourcing/limits-HOLD.csv": "987e837d3e375019d59df9369f47c1a6184568224f7af6803c4b6e9e066a00df",
+        "sourcing/mix-HOLD.csv": "86900c6e337039be0e8861c2caf979c72c60efc130e5f2237d551ea707c8c900",
+        "sourcing/sensitivity-HOLD.csv": "d4849059d2bceea3482184fba19eafe242c2c120ef37d3f0d175d3227d44b406"
+      }
+    },
+    "sd_feed": {
+      "gate": "sd_feed",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "24/24 fitted release cases exceed 244 mA. Delivery spare -4.263 mV",
+      "next": "Capture synchronized host unloads, socket current, differential and effective socket storage",
+      "cases": 180,
+      "adverse": 24,
+      "challenge": "Separate processor releases and integrate signed charge against storage",
+      "margin": -35.23530877,
+      "unit": "mA",
+      "evidence": {
+        "power/socket-HOLD.csv": "20bf5300efa6c028bbe3d778a16d105b94fcf10a491c81d31b545ca1e65de46d"
+      }
+    },
+    "sensor": {
+      "gate": "sensor",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "18 complete starts, 10 incomplete or stalled. Sliding spare -116.598 nC",
+      "next": "Resolve the pin waveform, simultaneous output and thermal oil-ratio bounds on a fixture",
+      "cases": 28,
+      "adverse": 12,
+      "challenge": "Subtract both signed bypass currents and compare the independent R128 integration",
+      "margin": -162.137456,
+      "unit": "mA cycle",
+      "evidence": {
+        "power/launch-HOLD.csv": "264ed95c4b828e0031a16f40a80ba2f5647aee078e92b9d86ec52987ac41b821",
+        "power/shunt-HOLD.csv": "fba433b230c41527992202b47e3952a7fd87b9281ac4632725659221a054c017",
+        "interfaces/dual-HOLD.csv": "49a3c906ce12a2ee3563b9f9fe547807d7eaab9804c38fbe63a068a033878691"
+      }
+    },
+    "input": {
+      "gate": "input",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "Worst aggregate spare -213.967 mA. Individual branch also limiting",
+      "next": "Capture the installed two-return harness, vehicle and powered BOX refill currents over repeated excursions",
+      "cases": 58,
+      "adverse": 27,
+      "challenge": "Sum simultaneous currents before peaks and integrate RMS with repeated events",
+      "margin": -406.309979,
+      "unit": "mA limiting peak",
+      "evidence": {
+        "power/inlet-HOLD.csv": "edebe51ee2fd172f355730d4c53da6db629fc0d688658fb7ac795b5e992a6fdf",
+        "power/inlet-limits-HOLD.csv": "d87a21080deebf660030330dbb7efaf81ea2ab618ec7747063956424524d5652"
+      }
+    },
+    "reverse": {
+      "gate": "reverse",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "11 Y floor misses. Missing BIAS and reverse SOA evidence",
+      "next": "Get signed enabled, turn-off and rejoin limits, then capture local losses at both rails",
+      "cases": 365,
+      "adverse": 11,
+      "challenge": "Reconcile distributed bank charge versus the ideal isolation and restart counterexamples",
+      "margin": -258.065587225,
+      "unit": "mV guarded Y",
+      "evidence": {
+        "power/reverse-history-HOLD.csv": "74a9b1f1f9e82f3a3987cec1e6926582f3be61d033f842bdc838e0bdeaa4935e",
+        "power/transfer-HOLD.csv": "8c121fc18893dde4e9415253148e29d6c5f1693aded9f358a7366473d9bb3fc8",
+        "power/barrier-HOLD.csv": "83cb352e950499ec8cc7b02af184da50e44b179681b5be103799f8daa9602834",
+        "power/retry-HOLD.csv": "e77c2c2035aec3effb8c7c29e6a546fdbe89006114082e35055cb2ff2e9f2af9"
+      }
+    },
+    "clock": {
+      "gate": "clock",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "24 rises before clamp, 25 total. Last 30.045 ns on refined witness",
+      "next": "Obtain the real receiver aperture and capture through clamp, busy, power loss and rejoin",
+      "cases": 68,
+      "adverse": 29,
+      "challenge": "Independent line delay, integration and hysteresis on the original opening edge",
+      "margin": -25.06872575,
+      "unit": "mV refined socket guard",
+      "evidence": {
+        "power/handover-HOLD.csv": "caad331da8c675afa4f81189c99a56a03453deab94eeacfae507eebb079cf490"
+      }
+    },
+    "rails": {
+      "gate": "rails",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "R128 conditional +11.415 mA. Differential storage floors unproved, rapid retrigger unresolved",
+      "next": "Bound biased banks, actual startup charge, local loop margins and RUN history",
+      "cases": 1592,
+      "adverse": 106,
+      "challenge": "Separate integrated Q/V from local differential C and keep the 22 mOhm and forced-front controls",
+      "margin": -12.66680921,
+      "unit": "uF limiting bank",
+      "evidence": {
+        "power/rails-HOLD.csv": "fb40077d48cff591a2c132ff882c45f7eda3468d3d3c2c684bd295452eff10c0",
+        "power/storage-limits-HOLD.csv": "86bf7fa9bdb0fc6c3f3fa269b0a5cc09bb35f88dedec533232412258f01f650c",
+        "checks/si/reset-edges-HOLD.json": "a5105a42b7a5443aefc6129038067ad263ab024fbb61122965de3f1ba0f1caf4",
+        "checks/si/reset-retrigger-HOLD.json": "06f11a068b7b50b9f29904bff5dcc684c859187d7a53a9fcebcfacc4360c7a0f",
+        "checks/si/reset-envelope-HOLD.json": "be38fa35f491d596d14f57f176584f39a765a08a900fd17e10d628ab813750b5"
+      }
+    },
+    "navigation": {
+      "gate": "navigation",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "CONDITIONAL",
+      "finding": "8 in-budget retention controls. UTC, receiver, IMU and aged leakage remain unmeasured",
+      "next": "Verify PPS, inertial axes, cold and hot fix, backup and withdrawals on the actual assembly",
+      "cases": 8,
+      "adverse": 10,
+      "challenge": "Replay split and withdrawn GNSS groups and compare SPICE with leakage arithmetic",
+      "margin": 52.53434007,
+      "unit": "mV",
+      "evidence": {
+        "auxiliary/retention-HOLD.csv": "35bc0dfe706c565361ffca2bcd422cd22a2cb6115a6772abf8bb24940b52383c",
+        "system/desktop.py": "051580a96e9a2973378eab9a58d38700cb8a79dd50c55bd5807b133d344ab40f",
+        "system/trip-HOLD.csv": "f48cac96600ddc1d4304dc2ea44286396c02b6669725ef01f7d33dcf4464eb69"
+      }
+    },
+    "recorder": {
+      "gate": "recorder",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "PASS",
+      "finding": "39 recovery and 48 USB controls. 0 terminal EIO escapes in host replay",
+      "next": "Retain media, interruption timing and file durability tests on real hardware",
+      "cases": 39,
+      "adverse": 7,
+      "challenge": "Inject EIO at every tested reader then issue PG before removal",
+      "margin": 0,
+      "unit": "terminal faults missed",
+      "evidence": {
+        "recorder/recovery-HOLD.csv": "c1beb4905f9c6ba4eee0ffd098bdd0e0396a313024f73e24bef3565f288d7f09",
+        "recorder/read-faults-HOLD.csv": "b59c43df1d9ea3ecf91d45f45ef3572f3ba7d988d0bd779a2d80ccd0410f5f84",
+        "recorder/continuity-HOLD.csv": "b449a4250e3954b80d69cf705a383239d69b74365aede7ae0d6646d4c3fe20d8",
+        "recorder/card-trip-HOLD.csv": "640f6bddb9cd0f6e0f89921674f4bbd007b4551278553f04082373b47c4fed59",
+        "recorder/withdrawal-HOLD.csv": "6598534e9de036abb290a13c2823fd7d478764dbaadb8f6a24626c9180f70a6f"
+      }
+    },
+    "display": {
+      "gate": "display",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "187 wired and hybrid schedules at >= 22/s, Monitor oil can be 279 ms old at draw",
+      "next": "Bound RaceChrono acquisition delay and verify cadence and expiry optically on all three routes",
+      "cases": 187,
+      "adverse": 2,
+      "challenge": "Use delayed but frequent phone updates and drop a recorder transition",
+      "margin": -29,
+      "unit": "ms to oil age ceiling before scanout",
+      "evidence": {
+        "dash-link/sim/monitor-cadence-HOLD.csv": "c31b0f1b5b1cc95136121d4eaa1f9710f9a98302046efc45d301465f948513e1",
+        "display/route-rate-HOLD.csv": "0046a23395c3572d94dbc7a8611a7b9d49544480c9d388e4d40dcf09e83d623c",
+        "display/EXPIRY.md": "637b8462639bdcc0f7f71a5d7d2b96c084ea36af6c09bbd9d809cb1848f71e03"
+      }
+    },
+    "interfaces": {
+      "gate": "interfaces",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "FAIL",
+      "finding": "89 indexed lands, USB unscreened fresh spare -5.348 mV",
+      "next": "Verify actual H2, oil drift, USB screening yield, silent CAN and live accessories",
+      "cases": 24,
+      "adverse": 17,
+      "challenge": "Swap F1 returns, oppose sample extrema and restore every USB threshold sign",
+      "margin": -5.348262750642263,
+      "unit": "mV USB",
+      "evidence": {
+        "interfaces/dual-HOLD.csv": "49a3c906ce12a2ee3563b9f9fe547807d7eaab9804c38fbe63a068a033878691",
+        "interfaces/four-ground-HOLD.csv": "caab0501a202d1a6d102bb8c0ce3a5b649f2dd013449ee1dff880b5e3f457b70",
+        "interfaces/contacts-HOLD.csv": "739482a2c29baf98fa293c5ebfcea8f320083c2bff55698ab1cfa679c2a1ac50",
+        "interfaces/H2-HOLD.pdf": "5a425572a27c42c80ea790f81e47d104fd87beb6de74b55648700ebb6f7b7a9c",
+        "interfaces/limits.py": "7a7db71942134f1b9824f2c49d56e3454a8e395c97f0ba3e6efe1fa651bb67e4"
+      }
+    },
+    "inspection": {
+      "gate": "inspection",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "PASS",
+      "finding": "4 healthy CLI controls, 14 CLI refusals. 216 synthetic U801 captures",
+      "next": "Keep actual parent receipts, instruments and all physical dispositions blocked pending independent evidence",
+      "cases": 4,
+      "adverse": 14,
+      "challenge": "Alter supply, timing, pre-cut delivery and custody through isolated station entry points",
+      "margin": 0,
+      "unit": "incorrect dispositions",
+      "evidence": {
+        "inspection/replay-HOLD.txt": "f400316dbcecc6681f590d8231f251c95164bb2add2a720727a2c12569bb517c",
+        "inspection/inspection-HOLD.sha256": "fd09f04905806cdd0fdff2c9b7b61cc3798c6440a4ddbe57d64b696ae2637807",
+        "inspection/witness-HOLD.json": "4990adbec5064505768415f43ad408f397c2c031d4b7fd63a26ee7bef88e3407",
+        "inspection/population-HOLD.csv": "c8f1c8ab79503cd6245e7dd6c3eff4ef463d3b996253d5c24bfac5beee14945d",
+        "inspection/card_sag_trial.py": "191dba4042c451df2c3c79db7e645dc1e0e2edef34a253e7c35ed3d4cddc5fcf"
+      }
+    },
+    "layout": {
+      "gate": "layout",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "BLOCKED",
+      "finding": "4 ignored rule classes clean, actual stack, enclosure and coupling unproved",
+      "next": "Obtain finished stack, lid and contact tolerances and re-evaluate SI, fit and temperatures",
+      "cases": 27,
+      "adverse": 23,
+      "challenge": "Compare both plotters to plated connectivity and include weak enclosure paths and pitch mutations",
+      "margin": -12.10082073,
+      "unit": "K across housing trials",
+      "evidence": {
+        "checks/expanded-HOLD.json": "0f2ce0979da207de239bfc51e648b9704c21889f15a6ac47d3e59caae556256c",
+        "checks/plated-HOLD.json": "3f7be26016c1581660897004a430956385368f27c2be15f801d7c25fac0961a0",
+        "checks/outer-HOLD.csv": "14791fb3e8a67614495f93dd27b23fbea9d1fefee18e9777b5e9a81c88811349",
+        "checks/etch-HOLD.csv": "8a04eb5b5c081ed4a8eb8c97f06738b2eb060f840b083403dc0d0f6341f923b8",
+        "case/wall-HOLD.csv": "268d12aa6fbc39a5ca1f724737d8ff60c5ebb379afa83fdb19a71a59c90da4a1",
+        "quote/readback-HOLD.json": "5e71c464172afc7fbc9a03590e76040a15888480b2cdd934d2f0b1c14a033448"
+      }
+    },
+    "factory": {
+      "gate": "factory",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "BLOCKED",
+      "finding": "324 plotted nets, 1311 cuts. 0/450 accepted machine zeros",
+      "next": "Obtain the return overlay, panel, via process, stack, thermal profiles, stake and C407 dispositions",
+      "cases": 450,
+      "adverse": 27,
+      "challenge": "Read drilled and paste films back against X2 landmarks and a separate parts table",
+      "margin": -450,
+      "unit": "placement approvals",
+      "evidence": {
+        "quote/readback-HOLD.json": "5e71c464172afc7fbc9a03590e76040a15888480b2cdd934d2f0b1c14a033448",
+        "quote/HOLD.sha256": "c53122d8b334e396ff20a4ca4656de0cbdb404e79d668b22cfc173035c3b7d47",
+        "case/losses-HOLD.csv": "280ea62642bee08e1f49608ac04920131be8e121a30b52c5f5f1ebc2161b2860",
+        "factory/landmarks-HOLD.csv": "f1c3a71b9ffab6543fe538ee5d7bc3a4c263fe1a5460fad3bce5b2d331148585",
+        "factory/process-HOLD.csv": "5bd5d34d2921d98ba55ca1b1982a869ac9c296da43fc53e4041d73c5a863ad68",
+        "quote/fill-HOLD.csv": "2e4036e483cd7e7e5101bdce4c22a05547729c334e3c06c48c15c7f981362922",
+        "quote/internal-HOLD.sha256": "343d1396754ae7a4acc72c499b28be68ea32bae67fba73b9d0814af22bd0c5f1"
+      }
+    },
+    "build": {
+      "gate": "build",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "PASS",
+      "finding": "11 rebuild comparisons, 0 mismatches, 52 CAN route mutations rejected per build",
+      "next": "Retain full flash readback and reset checks for the first authorized unit",
+      "cases": 11,
+      "adverse": 96,
+      "challenge": "Build twice, change the logger build source path and parallelism and mutate linked CAN ordering",
+      "margin": 0,
+      "unit": "different artifacts",
+      "evidence": {
+        "images/rebuild-parity-HOLD.csv": "3f89233d3ff9b7c03c3cb946bea0b31eefcc92649de1661b1d4f61a3342891e9",
+        "images/build-check-HOLD.txt": "1700fabe26d66904ad35ab1d1a51a378e56d85dddd6a85759847ed101c9271aa",
+        "images/provisioning-HOLD.json": "7f170b23922eda18b4735d5c24e48dd244febd4b9ebd2ac431cbb17813cecb8f",
+        "images/sender-HOLD.sha256": "ad42d78b1ff421d3ea65d829eea17431efcaf7d2fc4da58270759abe5e44471b"
+      }
+    },
+    "system": {
+      "gate": "system",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "CONDITIONAL",
+      "finding": "19 host trips. 82 at-risk records reported. Physical F1 timing missing",
+      "next": "Exercise actual ignition, crank, oil, BLE, first sync and file recovery with a concurrent accessory load",
+      "cases": 19,
+      "adverse": 115,
+      "challenge": "Join PG loss, bus-off, controller fault, mount and byte-level recovery",
+      "margin": 0,
+      "unit": "warning count discrepancies",
+      "evidence": {
+        "system/trip-HOLD.csv": "f48cac96600ddc1d4304dc2ea44286396c02b6669725ef01f7d33dcf4464eb69",
+        "system/recovery_test.py": "7687b86efa5fda879358ada3209f062c10d877e5b205f0a12dc53bfa8c15edb7"
+      }
+    },
+    "challenge": {
+      "gate": "challenge",
+      "head": "46f7a376da78514fc500265aa48257d890195077",
+      "status": "PASS",
+      "finding": "CPU and CUDA summaries match for 84448 events, 52423 within original screens",
+      "next": "Retain every overload and independent hardware limit",
+      "cases": 52423,
+      "adverse": 32025,
+      "challenge": "Recalculate coincident load classes on CPU and device and run product substitution controls",
+      "margin": 0,
+      "unit": "CPU/CUDA classification summary differences",
+      "evidence": {
+        "operator/product.py": "23409a0397c87120e49234a0f7f61062bd1821a29552e2ef4fca7ca2e9b8931b",
+        "parts.json": "babd697d998d18258f8fcb07293b3396df9728a8364ca6b08530e454779131e5",
+        "experiments/OVERLAP.md": "ee6bd5cd76cf9a8e3a6cf67f66b1a4f33331552feb6d4701155b12ba0d017810"
+      }
+    }
+  }
+}
