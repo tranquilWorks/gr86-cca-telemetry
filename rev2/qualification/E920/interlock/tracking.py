@@ -33,33 +33,36 @@ def instrument(src):
         if(t>=first-25.){
             double f=*max_element(vf,vf+3),c=*min_element(vc,vc+3);
             auto spare=[](double v,double sd,double age){
-                double hi=.004125+age;
-                return sd/(1.+(40200*(1+hi)+.14)/(10000*(1-.00135)-.05))
+                double hi=.001125+age;
+                return sd/(1.+(40700*(1+hi)+.30)/(10000*(1-.00135)-.05))
                   -v/(1.+(33200*.997875+10000*.99865-.15)/(10000*1.00135+.05))-.005;
             };
             gapMax=max(gapMax,startv.u[3]-startv.u[4]);
             if(spare(f,c,.006)<ref_min){ref_min=spare(f,c,.006);tc=rel;}
-            double h40200=40200*(1+.001+.003125+.0057)+.14;
+            double h40700=40700*1.003125+.15;
             double l43200=33200*.996875+10000*.99765-.20;
             double l10k=10000*.99765-.05;
             double h10000=10000*(1+.0001+.00025+.002)+.05;
-            ref_life=min(ref_life,c/(1+h40200/l10k)-f/(1+l43200/h10000)-.005);
+            ref_life=min(ref_life,c/(1+h40700/l10k)-f/(1+l43200/h10000)-.005);
             // Dynamic misregistration at both U804B edges. Charge
             // lag on SD can make the falling edge falsely favorable.
             double lead=max(0.,*max_element(vc,vc+3)-startv.u[4]);
-            double bmin=1+(40200*.989875-.14)/(10000*1.00235+.05);
-            double refmax=1+(33200*1.003125+10000*1.00235+.20)/(10000*.99765-.05);
+            // Independent +/-6250ppm and 0.30 ohm on both 0603
+            // monitor tops include the 10 ppm/K, 125 K and 4500 ppm
+            // pressure cases. Each leg reaches its own adverse sign.
+            double bmin=1+(40700*.99375-.30)/(10000*1.00235+.05);
+            double refmax=1+(33200*1.00625+10000*1.00235+.35)/(10000*.99765-.05);
             for(int z=0;z<13;++z){
-                double diverging=40200*1.010125+.14;
+                double diverging=40700*1.00625+.30;
                 double dvlo=(trial[z]/refmax-.005)*bmin;
-                lat[z]=min(lat[z],c/(1+diverging/l10k)-trial[z]/(1+l43200/h10000)-.005);
+                lat[z]=min(lat[z],c/(1+diverging/l10k)-trial[z]/(1+(33200*.99375+10000*.99765-.35)/h10000)-.005);
                 off[z]=min(off[z],.30-startv.u[3]+dvlo-lead);
                 delta[z]=max(delta[z],startv.u[3]-trial[z]);
                 minimum[z]=min(minimum[z],trial[z]);
             }
             ref_raw=min(ref_raw,spare(startv.u[3],startv.u[4],.006));
             // Retain the predecessor's 1% opposed drift as an explicit
-            // control and stress the 40.2k leg at an extra 3% as well.
+            // control and stress the 40.7k leg at an extra 3% as well.
             double old=c/(1.+(36500*1.014125+.05)/(4990*.998275-.05))
                   -f/(1.+(36500*.985875-.05)/(4700*1.00135+.05))-.005;
             legacy=min(legacy,old);

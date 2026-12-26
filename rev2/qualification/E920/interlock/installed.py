@@ -16,7 +16,7 @@ ENDPOINTS={"late_V":6.76,"early_V":7.94,"eight_V":8.0,"mismatch_V":.3,
 
 
 def interval(a,b,pr,absolute,method,span=125.,change=None,trim=.0125,coef=0,
-             koa_tcr=5.,r816_drift=6000.):
+             koa_tcr=5.,r816_drift=None):
     def part(key,r,initial,tcr,after,ohm,extra=0.):
         if change and key in change[0]:
             after=change[1]
@@ -30,7 +30,7 @@ def interval(a,b,pr,absolute,method,span=125.,change=None,trim=.0125,coef=0,
     d.update(R812=part("R812",1.e5,100.,2.,a,absolute,coef*65.),
              R814=part("R814",33200.,500.,koa_tcr,b,absolute),
              R821=part("R821",14.3,0.,0.,trim*1.e6,.05),
-             R816=part("R816",40200.,1000.,25.,r816_drift,.14))
+             R816=part("R816",40700.,500.,koa_tcr,b if r816_drift is None else r816_drift,absolute))
     def gain(top,bottom):
         return tuple(sum(d[r][1-i] for r in bottom)/
                      (sum(d[r][i] for r in top)+sum(d[r][1-i] for r in bottom))
@@ -64,7 +64,7 @@ def screen(emit):
         kw={"coef":.10 if fault=="PLTU_type" else 1. if fault=="PLTU_10x" else 0.,
             "koa_tcr":10. if fault=="KOA_double_TCR" else 5.,
             "trim":.033 if fault=="foot" else .0125,
-            "r816_drift":8700 if fault=="R816_power" else 6000}
+            "r816_drift":8700 if fault=="R816_power" else q}
         result=interval(p,q,other,extra,method,temp,**kw)
         if method=="add" and fault=="none":
             def s(v):
@@ -77,7 +77,7 @@ def screen(emit):
         # and credit no additional discharge from the sense divider.
         bleed=1050*.9875
         bleed_hi=1050*1.0125
-        sense=40200*(1-(1000+25*temp+kw["r816_drift"])*1.e-6)-.14+10.e3*(1-(100+2*temp+other)*1.e-6)-.05
+        sense=40700*(1-(500+kw["koa_tcr"]*temp+kw["r816_drift"])*1.e-6)-extra+10.e3*(1-(100+2*temp+other)*1.e-6)-.05
         current=50.+3.46e6*(1/bleed+1/sense)
         inj=13.e-6*bleed_hi
         at_140=inj+(3.46-inj)*exp(-.140/(bleed_hi*34.788e-6))
@@ -102,7 +102,7 @@ def screen(emit):
     # independent. Unchanged arms keep their stated adverse values. Retain
     # raw endpoint + margin for the first failing integer ppm as well.
     groups={key:(key,) for key in BOTH+PRECISION+("R816",)}
-    groups.update(RNCF=PRECISION,both=BOTH,all=BOTH+PRECISION)
+    groups.update(RNCF=PRECISION,both=BOTH,all=BOTH+PRECISION+("R816",))
     for (p,q,absolute),pr,(key,group),method,coef in product(
             ((2000,2000,.15),(2000,4500,.30),(3500,3500,.25)),
             (2000,2500,3000),groups.items(),("add","product"),(0.,.1,1.)):
@@ -120,7 +120,7 @@ def screen(emit):
         # A branch which cannot threaten the retained upper search bound
         # would need a separate open-ended witness, never a false ceiling.
         require(next_case[name]<=0 and (low<0 or min(op(low).values())>0),"installed limit")
-        request=max(((p if k=="R812" else q if k=="R814" else 6000 if k=="R816" else pr)
+        request=max(((p if k=="R812" else q if k in ("R814","R816") else pr)
                      for k in group))
         data.append(dict(group=key,R812_background_ppm=p,R814_background_ppm=q,
             RNCF_background_ppm=pr,absolute_ohm=absolute,method=method,PLTU_ppm_V=coef,

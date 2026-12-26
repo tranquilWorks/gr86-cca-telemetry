@@ -88,8 +88,8 @@ def run(emit):
 def card_fall(v):
     # Lowest falling trip for B with 5 mV allowance and 10 mV overdrive.
     # Debounce-free B is still downstream of the path being monitored.
-    top=33200*1.003125+10000*1.00235+.2
-    bot=40200*(1-.009825)-.14
+    top=33200*1.00625+10000*1.00235+.35
+    bot=40700*.99375-.30
     ratio=1+top/(10000*(1-.00235)-.05)
     b=1+bot/(10000*(1+.00235)+.05)
     return (v/ratio-.015)*b

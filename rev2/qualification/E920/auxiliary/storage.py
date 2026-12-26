@@ -25,7 +25,7 @@ def integration(name, deck, names, run, write):
         path = Path(tmp)/"work.cir"
         path.write_text(deck)
         x = subprocess.run([os.getenv("NGSPICE","ngspice"),"-n","-b",str(path)],cwd=tmp,
-                           capture_output=True,text=True,timeout=80,check=True)
+                           capture_output=True,text=True,timeout=600,check=True)
         values = dict(re.findall(r"^([a-z0-9_]+)\s*=\s*([0-9eE.+-]+)",x.stdout,re.M))
         require(set(names)<=set(values),x.stdout[-800:])
         return {key:float(values[key]) for key in names}

@@ -2,7 +2,7 @@
 
 **Do not order either lot.** [Finding-by-finding decisions](B3-E9/7459032/RESULTS.md) · [Work log](B3-E9/7459032/PROGRESS.md) · [Candidate](../qualification/E920/README.md) · [Circuit](../qualification/E920/checks/E920-HOLD.pdf) · [Placements](../qualification/E920/checks/placement-HOLD.pdf) · [Reproduction](../qualification/E920/VERIFICATION.md)
 
-Issue 254 has 87 of 87 inherited opens reconciled and zero native ERC, DRC, parity or connectivity errors. The factory would place 440 SMT and 10 through-hole components including C407. Only U401 is owner-fitted. The two-lot request is unsent. The new independent interruption test on U801 exposes insufficient warning on this revision. The oil input absolute limits, source, sensor launch, thermal paths, process and availability also need work. The [work log](B3-E9/7459032/PROGRESS.md) describes the next KiCad trials. Independent first-article approval and all 16 physical dispositions remain blocked.
+Issue 255 closes the modeled U801 warning shortfall with a 40.7 kΩ divider resistor and a matching land pattern. At an 800 ns response it retains +6.025 mV in the 4,500 ppm A05 test. A wider cold sensitivity leaves +3.230 mV before instrument error. The [work log](B3-E9/7459032/PROGRESS.md) records the open clock, input-current, sensor and thermal cases and the separate oil network trial. Routing is complete, with zero opens or parity errors. JLCPCB would fit 440 SMT and 10 through-hole parts including C407. Only U401 is owner-fitted. Both lots, the independent first-article decision and all 16 physical dispositions remain on HOLD.
 
 ## GR86 Rev 2 • E9.19 power and recorder integration • HOLD
 

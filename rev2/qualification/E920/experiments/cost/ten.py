@@ -35,8 +35,9 @@ def signed(value, terms, ohms=0., method="add"):
 
 def check_parts():
     parts = options.pins()
-    assert sha256((E/"checks/native.xml").read_bytes()).hexdigest()=="022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420"
-    for ref,mpn,code in (("R502","TNPW060310K0BEEA","C844890"),
+    assert sha256((E/"checks/native.xml").read_bytes()).hexdigest()=="98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6"
+    for ref,mpn,code in (("R816","RN73H1JTTD4072A05","C4088877"),
+                         ("R502","TNPW060310K0BEEA","C844890"),
                          ("R202","CRCW060310K0FKEA","C844918")):
         assert parts[ref]["MPN"]==mpn and parts[ref]["LCSC"]==code
     assert set(TEN)=={r for r,d in parts.items() if d.get("LCSC")=="C2482678"}
@@ -53,18 +54,19 @@ def check_parts():
     assert "R132 10 kΩ W" in (E/"tools/forms.py").read_text()
 
 
-def sd_leg(group,grade,scenario,method,coef):
+def sd_leg(group,grade,scenario,method,coef,span=125,koa_tcr=5,rncf=2000,foot_trim=.0125,card_drift=None):
     """Reconstruct every signed divider ratio by separately opposing its arms."""
     p,q,joint = scenario
-    rail = signed(100000.,(100,250,p,coef*65),joint,method)
-    koa = signed(33200.,(500,625,q),joint,method)
-    card = signed(40200.,(1000,3125,6000),.14,method)
-    foot = signed(14.3,(12500,),.05,method)
+    rail = signed(100000.,(100,2*span,p,coef*65),joint,method)
+    koa = signed(33200.,(500,koa_tcr*span,q),joint,method)
+    card = signed(40700.,(500,koa_tcr*span,q if card_drift is None else card_drift),joint,method)
+    foot = signed(14.3,(1e6*foot_trim,),.05,method)
     def arm(site):
         if site not in group:
-            return signed(1e4,(100,250,2000),.05,method)
+            return signed(1e4,(100,2*span,rncf),.05,method)
         return {"PV":signed(1e4,(100,625,2000),.05,method),
                 "TNPW":signed(1e4,(1000,3125,6000),.14,method),
+                "TNPW125":signed(1e4,(12500,),0.,method),
                 "CRCW":signed(1e4,(33000,),.05,method)}[grade]
     def gain(top,bottom):
         return tuple(1/(1+sum(t[1-i] for t in top)/sum(t[i] for t in bottom))
@@ -97,20 +99,25 @@ def sd_leg(group,grade,scenario,method,coef):
 def watch():
     cases = ((2000,2000,.15),(2000,4500,.30),(3500,3500,.25),(4500,4500,.30))
     tests = tuple(product(cases,("add","product"),(0.,.1,1.)))
-    issued = {((int(r["R812_ppm"]),int(r["R814_ppm"]),float(r["absolute_ohm"])),
-               r["method"],float(r["PLTU_ppm_V"])):r
-              for r in read(E/"interlock/installed-history-HOLD.csv")
-              if r["span_K"]=="125" and r["RNCF_ppm"]=="2000" and
-              r["excursion"] in ("none","PLTU_type","PLTU_10x")}
-    assert len(tests)==24
+    table = read(E/"interlock/installed-history-HOLD.csv")
+    observed = set()
+    for r in table:
+        scenario = (int(r["R812_ppm"]),int(r["R814_ppm"]),float(r["absolute_ohm"]))
+        case = (scenario,r["method"],float(r["PLTU_ppm_V"]),int(r["span_K"]),
+                int(r["KOA_ppm_K"]),int(r["RNCF_ppm"]),float(r["R821_fraction"]),int(r["R816_ppm"]))
+        assert case not in observed
+        observed.add(case)
+        data = sd_leg((),"W",*case)
+        for key in ("late_V","early_V","mismatch_V","veto3_V","abs_V","minimum_mV"):
+            assert abs(data[key]-float(r[key]))<1e-7,(case,key,data[key],r[key])
+    assert len(observed)==1944 and len(tests)==24
     count = 0
     baseline = {case:sd_leg((),"W",*case) for case in tests}
     for k,data in baseline.items():
-        for key in ("late_V","early_V","mismatch_V","veto3_V","abs_V","minimum_mV"):
-            assert abs(data[key]-float(issued[k][key]))<1e-7,(k,key,data[key],issued[k][key])
+        assert (*k,125,5,2000,.0125,k[0][1]) in observed
         assert (data["minimum_mV"]>0)==(k[0]!=cases[-1])
     result = []
-    for grade in ("PV","TNPW","CRCW"):
+    for grade in ("PV","TNPW","TNPW125","CRCW"):
         for size in range(6):
             if not size and grade!="PV":
                 continue
@@ -139,21 +146,28 @@ def watch():
                            primary_031_mV=min(r["spare_031_mV"] for r in normal),
                            extended_031_mV=min(r["spare_031_mV"] for r in extended),
                            primary_max_open_ns=min(r["to_open_ns"] for r in normal),status="HOLD"))
-    assert count==1+3*(2**len(SD)-1)
+    assert count==1+4*(2**len(SD)-1)
     return result
 
 
 def falling():
     """Sustained ramp. Use co-attainable R816 low and R817 high on one corner."""
     rows = []
-    for grade,delta in (("W",.002355),("PV",.002730),("TNPW",.010139),("CRCW",.033005)):
-        top = 40200*(1-.010125)-.14
+    # Repeat the *same* stress on 254, 255 and a doubled KOA TCR.
+    # R817 changes alone. At the adverse cold bound use both KOA TCRs.
+    grades = (("W",.002355),("PV",.002730),("TNPW",.010139),("TNPW125",.0125),("CRCW",.033005))
+    history = ((2000,2000,.15),(3500,3500,.25),(2000,4500,.30))
+    for device, (grade,delta) in product(("254","255","255_10ppm"),grades):
         lower = 10000*(1+delta)
-        tau = 25.e-6/(1/top+1/lower)
-        gain = lower/(top+lower)
-        for p,q,contact in ((2000,2000,.15),(3500,3500,.25),(2000,4500,.30)):
+        tcr = 10 if device=="255_10ppm" else 5
+        for p,q,contact in history:
+            drift=(500+tcr*125+q)/1e6
+            top = (40200*(1-.010125)-.14 if device=="254" else
+                   40700*(1-drift)-contact)
+            tau = 25.e-6/(1/top+1/lower)
+            gain = lower/(top+lower)
             ref = 10000*(1-.00235)-.05
-            upper = 33200*(1+.001125+q/1e6)+contact+10000*(1+.00235)+.05
+            upper = 33200*(1+drift)+contact+10000*(1+.00235)+.05
             target = 3.46*ref/(ref+upper)-.005
             for slew in (.010,.011,.030,.031):
                 # A 50 mV drop before the fall, with a settled SD_REF.
@@ -172,15 +186,73 @@ def falling():
                         hi = mid
                 assert abs(differential(hi))<1e-12
                 latest = (card(hi)-3.16)/slew
-                rows.append(dict(R817=grade,R812_ppm=p,R814_ppm=q,fall_mV_us=slew*1000.,
+                rows.append(dict(R816=device,R817=grade,R812_ppm=p,R814_ppm=q,fall_mV_us=slew*1000.,
                     pole_ns=1000*tau,OD5_us=hi,socket_at_OD5_V=card(hi),
                     to_300mV_ns=1000*latest,spare_at_800ns_mV=1000*(card(hi+.8)-3.16),
                     spare_at_650ns_mV=1000*(card(hi+.65)-3.16),status="HOLD"))
-    w,pv,t,cr = (min(r["spare_at_800ns_mV"] for r in rows if r["R817"]==g
-                     and r["R814_ppm"]==2000) for g in ("W","PV","TNPW","CRCW"))
-    assert w>pv>0>t>cr and min(r["spare_at_650ns_mV"] for r in rows if r["R817"] in ("W","PV"))>0
-    assert min(r["spare_at_800ns_mV"] for r in rows if r["R817"]=="W")<0
+    def worst(device,g,q=2000):
+        return min(r["spare_at_800ns_mV"] for r in rows if r["R817"]==g
+                   and r["R816"]==device and r["R814_ppm"]==q)
+    w,pv,t,t125,cr = (worst("254",g) for g,_ in grades)
+    assert w>pv>0>t>t125>cr and worst("254","W",4500)<0
+    assert min(r["spare_at_650ns_mV"] for r in rows if r["R817"] in ("W","PV"))>0
+    assert worst("255","W")>worst("255","PV")>worst("255","TNPW")>worst("255","TNPW125")>0>worst("255","CRCW")
+    assert worst("255","W",4500)>worst("255_10ppm","W",4500)>0
+    old=[{k:v for k,v in row.items() if k!="R816"} for row in rows
+         if row["R816"]=="254" and row["R817"]!="TNPW125"]
+    assert len(old)==48 and sha256(as_bytes(old)).hexdigest()==(
+        "ee36cd18be2709bcdaae23d7d10c5683a0f00b8a2a5747065e78866c1d756797")
     return rows
+
+
+def joint():
+    """Read the swept contact fault, reconstruct each signed divider and debit metrology."""
+    rows=read(E/"interlock/socket-boundary-HOLD.csv")
+    profiles=[(name,125,life) for name in ("254","A05") for life in (2000,3500,4500)]
+    profiles.extend((("A10",80,4500),("A10",125,4500),("PV",125,4500),("TNPW",125,4500)))
+    keys=set(product(profiles,("high","low","stepped"),(.088,.18367,.244,.248)))
+    summary={k:[] for k in profiles}
+    for r in rows:
+        family=r["family"]
+        span,life=int(r["dT_K"]),int(r["life_ppm"])
+        current=float(r["card_A"])
+        key=family,span,life
+        keys.remove((key,r["group"],current))
+        assert int(r["cases"])==(6000 if r["group"]=="stepped" else 240)
+        joint={2000:.15,3500:.25,4500:.30}[life]
+        tcr=10 if family=="A10" else 5
+        assert int(r["ppmK"])==(25 if family=="254" else tcr)
+        grade=family if family in ("PV","TNPW") else "W"
+        monitor=(40200*(1-.010125)-.14 if family=="254" else
+                 signed(40700.,(500,tcr*span,life),joint)[0])
+        foot=(signed(1e4,(100,2*span,2000),.05)[1] if grade=="W" else
+              signed(1e4,((2730 if grade=="PV" else 10139),))[1])
+        sense=signed(33200.,(500,tcr*span,life),joint)[1]
+        lo,hi=signed(1e4,(100,2*span,2000),.05)
+        for field,value in (("R816min_ohm",monitor),("gain",foot/(foot+monitor)),
+                            ("beta",lo/(lo+hi+sense)),("pole_us",25e-6*foot*monitor/(foot+monitor)),
+                            ("slew_mV_us",1000*current/float(r["cap_uF"])),
+                            ("gap_trip_V",float(r["V3trip"])-float(r["Jtrip"]))):
+            assert abs(float(r[field])-value)<1e-10*max(1,value),(field,value,r[field])
+        summary[key].append(r)
+    assert not keys and sum(int(r["cases"]) for r in rows)==259200
+    result=[]
+    for key,group in summary.items():
+        worst=min(group,key=lambda r:float(r["spare300_mV"]))
+        spare=float(worst["spare300_mV"])
+        first=min(float(r["earliest298_ns"]) for r in group)
+        change=max(float(r["max_dt_change_mV"]) for r in group)
+        assert change>=0
+        guarded=spare-2-change
+        if key[0] in ("254","TNPW"):
+            assert guarded<spare<0 and first<800
+        else:
+            assert guarded>0 and first>800 and change<.010
+        result.append(dict(family=key[0],span_K=key[1],age_ppm=key[2],cases=sum(int(r["cases"]) for r in group),
+            limiting_group=worst["group"],offset_us=worst["offset_us"],card_A=worst["card_A"],
+            spare300_mV=spare,step_delta_mV=change,less_2mV_and_step_mV=guarded,
+            earliest298_ns=first,status="HOLD"))
+    return result
 
 
 def release(grade,changed,absolute):
@@ -292,6 +364,19 @@ def prices():
             result.append(dict(starts=starts,source="JLC trial only",replaced_code="C2482678",
                    alternative=parts[candidate],alternative_qty=trial,original_JLC_USD=quote,
                    trial_USD=total,gross_delta_USD=quote-total,status="HOLD"))
+        # R817 alone, with the already populated TNPW positions
+        # moving from 75 to 100 pieces per lot. Include the full tier
+        # change for both MPNs, with no other substitutions.
+        part=public["C844890"]
+        assert part["listed_mpn"]=="TNPW060310K0BEEA" and part["package"]=="0603"
+        assert part["source"]=="https://jlcpcb.com/partdetail/C844890"
+        population=options.index(F/"lots-HOLD.csv","mpn")
+        assert set(population[part["listed_mpn"]]["refs"].split())=={"R1103","R502","R504"}
+        def pair(t):
+            return t*qty*tiers(part)(t*qty)+(11-t)*qty*tiers(public["C2482678"])((11-t)*qty)
+        result.append(dict(starts=starts,source="JLC combined trial only",replaced_code="C2482678+C844890",
+                   alternative=part["listed_mpn"],alternative_qty=4*qty,original_JLC_USD=pair(3),
+                   trial_USD=pair(4),gross_delta_USD=pair(3)-pair(4),status="HOLD"))
     assert sum(r["gross_delta_USD"] for r in result[:2])==Decimal("333.81")
     return result
 
@@ -300,12 +385,12 @@ def check_resistors():
     # Numerical controls include independent resistor signs in the passive
     # networks. A 5 ppm part is outside the engineering grade on every site.
     rows = watch()
-    assert len(rows)==19
-    for grade in ("PV","TNPW","CRCW"):
+    assert len(rows)==25
+    for grade in ("PV","TNPW","TNPW125","CRCW"):
         eligible = [r["replaced"] for r in rows if r["part"]==grade
                     and min(r["spare_extended_mV"],r["primary_031_mV"],
                             r["remaining_bleed_uA"],100-r["off_140ms_mV"])>0]
-        assert eligible==(["R817"] if grade=="PV" else [])
+        assert eligible==(["R817"] if grade in ("PV","TNPW","TNPW125") else [])
     return rows
 
 
@@ -323,7 +408,7 @@ def as_bytes(rows):
 def tables():
     check_parts()
     return {"prices":prices(),"supply":feedback(),"gate":power(),
-            "warning":check_resistors(),"card":falling()}
+            "warning":check_resistors(),"card":falling(),"joint":joint()}
 
 
 if __name__=="__main__":

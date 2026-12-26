@@ -112,7 +112,7 @@ def stack(v,ppm=2000.,abs_koa=None,precision=None,span=125.,top_age=None,
     tap=leg(trim_ohm,0,0,tol*1.e6) if trim_ohm else (0.,0.)
     a=leg(100000,100,2,ppm if top_age is None else top_age,abs_koa)
     r=leg(33200,500,5,ppm if bottom_age is None else bottom_age,abs_koa)
-    out=leg(40200,1000,25,6000,.14)
+    out=leg(40700,500,5,ppm if bottom_age is None else bottom_age,abs_koa)
     ai,ax=ratio(add(a,foot),add(foot,tap))
     ri,rx=ratio(add(r,foot),foot)
     bi,bx=ratio(out,foot)
@@ -143,7 +143,7 @@ def stacks(emit):
             peak=demand(3.46)
             control=demand(3.)
             rows.append(dict(history=name,load=choice,span_K=span,R812_drift_ppm=ka,
-                 R814_drift_ppm=kb,each_top_absolute_ohm=absolute,RNCF_drift_ppm=pr,
+                 R814_drift_ppm=kb,R816_drift_ppm=kb,each_top_absolute_ohm=absolute,RNCF_drift_ppm=pr,
                  foot_trim_ohm=trim[0],trim_fraction=trim[1],input_3V_control=control[1],
                  late_V=low[1],early_V=peak[2],late6p76_spare_mV=1000*(low[1]-6.76),
                  early7p94_spare_mV=1000*(7.94-peak[2]),early8_spare_mV=1000*(8.-peak[2]),

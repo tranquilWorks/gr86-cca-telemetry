@@ -1,4 +1,4 @@
-# Reset, excitation and shutdown on issue 253
+# Reset, excitation and shutdown on issue 255
 
 **Both production lots remain on HOLD.** Use [the schematic](../checks/E920-HOLD.pdf), [test point index](../checks/probe-access-HOLD.csv) and [net assignments](../checks/native.xml). The figures below describe separate electrical clocks and conditional simulations. No instrument trace was collected.
 
@@ -46,7 +46,7 @@ The first design coupled ESP_EN and UART0_RX into U1404.4. Moving both runs help
 |---|---:|---:|---:|
 | 244, original routes | 33.434 mV | 53.843 mV | 110.522 mV |
 | 245, relocated traces without the filter | 9.116 mV | 10.831 mV | 37.336 mV |
-| 253, routed and filtered | 0.670 mV | 0.754 mV | 3.558 mV |
+| 255, routed and filtered | 0.670 mV | 0.754 mV | 3.558 mV |
 
 The finite-volume screen includes nearby rear and internal copper, via walls, registration, mask and fillet pressures. Increasing the first window changed coupling by −8.534%. Keep this failed convergence control. Successive wider windows changed it by −1.616% and +1.133%, and the extended-window 25 µm mesh changed it by +2.277%. Actual board, cable, probe, resin, assembly and package coupling remain uncharacterized. The static all-aggressor challenge reaches 4.765 mV. It retains +10.887 mV at the raw-zero floor but exceeds the independent 0.4 mV separation between maximum falling and minimum rising limits by 4.365 mV. A stable bias result cannot establish a single crossing.
 

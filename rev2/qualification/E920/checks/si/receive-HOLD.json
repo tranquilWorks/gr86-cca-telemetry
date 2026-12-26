@@ -107,7 +107,7 @@
     }
   },
   "sha256": {
-    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "cad/GR86_Rev1.kicad_pcb": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
     "checks/si/receive-HOLD.csv": "52bfce5954d07a2680923438093994e60f4abb0e719ffcd5dc7d135260c754e2",
     "checks/si/receive-inputs-HOLD.csv": "ccb754cd8528e844e7dae214e76d2fb1dc7cda83b80e9b88fa45af93196f83e0",
     "design/receive.py": "d5b2cee131d03862145abe47021355e9abbde627d63288c234b692a49553a7a2",
@@ -116,7 +116,7 @@
     "interlock/din-aperture-HOLD.csv": "18d48fd4ba2ceb359cb51c8cca64082b4f0c74481c0a88814de25dd748f7ee4c",
     "interlock/din-decks-HOLD.csv": "26f489190c89cb51dee08d3a2403d1d2455966cd2f66b58b35528680e03319e1",
     "interlock/din-grid-HOLD.csv": "b9db3a8dfbcf30c78fd28262686d7354119816330c11dda83fc8b594748525a2",
-    "interlock/din-routes-HOLD.csv": "d76e35d4e58a15654406d6d5701f983010f99fcc601f0c70e1a3efef08c427ae"
+    "interlock/din-routes-HOLD.csv": "966d23865f0a271418b1bf9232929ade328bbb58bc229fe2712ec38103862238"
   },
   "status": "HOLD",
   "symmetric_shortest_half_fraction": 0.45462062302487505

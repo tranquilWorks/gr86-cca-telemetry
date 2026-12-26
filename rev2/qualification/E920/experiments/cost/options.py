@@ -31,7 +31,7 @@ def index(path, field):
 
 
 def pins():
-    assert sha256((E/"cad/GR86_Rev1.kicad_pcb").read_bytes()).hexdigest()=="2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7"
+    assert sha256((E/"cad/GR86_Rev1.kicad_pcb").read_bytes()).hexdigest()=="5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0"
     xml = ElementTree.parse(E/"checks/native.xml")
     nets = {n.get("name").split("/")[-1]:{p.get("ref")+"."+p.get("pin") for p in n}
             for n in xml.findall(".//net")}

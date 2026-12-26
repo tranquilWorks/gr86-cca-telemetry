@@ -137,9 +137,52 @@ def bias_current(emit,service,grid):
                   unisolated_launch_pF=left-27.54,
                   higher_charge_pF=(235.-233.392)*1.e6+left-78.50))
     emit("monitor-burden",caps)
+    age_overlap(emit,caps,[p for p in grid if p["tag"]=="125C" and p["model"]=="coherent" and p["parasitic_pF"]<=2. and p["CAN_MHz"]<=4.02])
     inside=[r for r in caps if r["R831_drift"]<=.05]
     require(min(min(r['enabled_uA'],r['veto_uA']) for r in inside)>20.
         and min(r["simultaneous_uA"] for r in inside)>0.
         and min(r['higher_charge_pF'] for r in inside)>0.
         and min(r['unisolated_launch_pF'] for r in inside)<0.
         and min(r['veto_uA'] for r in caps)<20.,"R831 loading and charge pressures")
+
+
+def age_overlap(emit,caps,grid):
+    """Retain forced noncoincident terms alongside actual operating cases."""
+    rows=[]
+    baseline=TOP*1.e6/(33200*.996875+10000*.99765-.20)
+    # Reuse the entire hot veto and simultaneous loading table. Oppose
+    # both KOA resistors and both 10k series legs at their lowest values.
+    # The 10k parts retain 125 K sensitivity even in the 80 K KOA column.
+    peak_4p2=min(r["reserve200_uA"] for r in grid)
+    regular=10000*.99765-.05
+    for (tcr,span),(ppm,ohm),form,r in product(
+            ((5.,125.),(10.,80.),(10.,125.)),
+            ((2000.,.15),(3500.,.25),(4500.,.30)),("sum","product"),caps):
+        if form=="sum":
+            down=1.-(500.+tcr*span+ppm)*1.e-6
+        else:
+            down=(1.-.0005)*(1.-tcr*span*1.e-6)*(1.-ppm*1.e-6)
+        charge=TOP*1.e6/(33200*down-ohm+regular)
+        loss=charge-baseline
+        socket=3.46*1.e6*(1./(40700*down-ohm+regular)+1./(1050.*.9875))+50.
+        rows.append(dict(koa_ppm_K=tcr,span_K=span,extra_ppm=ppm,terminal_ohm=ohm,
+            rule=form,R831_drift=r["R831_drift"],divider_V=r["pin_V"],
+            cold_charge_uA=charge,cold_debit_uA=loss,
+            run_uA=r["enabled_uA"]-loss,veto_uA=r["veto_uA"]-loss,
+            overlap_4_uA=r["simultaneous_uA"]-loss,
+            reset_4p2_uA=peak_4p2-loss-r["extra_uA"],socket_uA=socket,
+            socket_spare_uA=3600.-socket))
+    emit("monitor-combined",rows)
+    normal=[p for p in rows if p["R831_drift"]<=.05]
+    zero=[p for p in normal if p["divider_V"]>=0.]
+    hot=[p for p in normal if p["koa_ppm_K"]==5.]
+    worst=min(normal,key=lambda p:p["veto_uA"])
+    require(len(rows)==630 and all(q["socket_spare_uA"]>0 and
+        q["run_uA"]>20. and q["overlap_4_uA"]>0. and q["reset_4p2_uA"]>0.
+        for q in normal),"aged simultaneous current")
+    require(min(q["veto_uA"] for q in zero+hot)>20. and
+        worst["divider_V"]==-.30 and worst["span_K"]==125. and
+        worst["koa_ppm_K"]==10. and 19.<worst["veto_uA"]<20.,
+        "retained subground pressure")
+    print("Veto spare, 5ppm, active floor, forced 10ppm",min(q["veto_uA"] for q in hot),
+        min(q["veto_uA"] for q in zero),worst["veto_uA"])

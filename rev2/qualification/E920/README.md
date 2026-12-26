@@ -1,4 +1,4 @@
-# GR86 telemetry · Rev 2 E9.20 · issue 254
+# GR86 telemetry · Rev 2 E9.20 · issue 255
 
 **Engineering candidate. Both production lots of 25 are on HOLD.** All 87 inherited connections are routed. The electrical, mechanical and sourcing evidence still prevents an independent first-article decision. No order, submission, programming, hardware test or manufacturing release is authorized.
 
@@ -19,4 +19,4 @@
 
 JLCPCB would fit 440 surface-mount and 10 through-hole components per unit including C407. Only U401, PA1616D, is fitted by the owner. No other hand installation, customer consignment or out-of-channel factory sourcing is budgeted. A public part number gives no allocation or price guarantee.
 
-The issued PCB SHA-256 is `2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7`. Earlier checkpoints and rejected variants are controls. Use only the matched revision and read its **HOLD** dispositions before interpreting a successful replay.
+The issued PCB SHA-256 is `5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0`. Earlier checkpoints and rejected variants are controls. Use only the matched revision and read its **HOLD** dispositions before interpreting a successful replay.

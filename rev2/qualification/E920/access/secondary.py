@@ -212,11 +212,11 @@ def issue(name,rows,write):
 
 def main(work,write):
     refs={
-      E/"cad/GR86_Rev1.kicad_pcb":"2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
-      E/"parts.json":"9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d",
-      E/"factory/landmarks-HOLD.csv":"58e70bb77d420eefdf0932dc7539d3652e19c131497a2136cecf2f7e32cdc085",
+      E/"cad/GR86_Rev1.kicad_pcb":"5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
+      E/"parts.json":"d0ad88c5f03875424a679351a4cca9dce8a5f5037e23ad2b6ad7938ab5775505",
+      E/"factory/landmarks-HOLD.csv":"e1173a1425af342ddfd74cbd7ef79360f403da9b8074ee91915f163da4fdf0c2",
       E/"checks/manual-joints-HOLD.csv":"260a125baabd7b7795c785fe637a8c59c6ca033879e596ed6eeebb1c5e1cabae",
-      work/"evidence/board.json":"bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+      work/"evidence/board.json":"8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95",
     }
     for path,expected in refs.items():
         assert sha256(path.read_bytes()).hexdigest()==expected,path

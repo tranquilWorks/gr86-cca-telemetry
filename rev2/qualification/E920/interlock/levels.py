@@ -27,7 +27,10 @@ def dividers(v,age=.006,offset=.005,prec=.001,network="fitted"):
                                (14.3*(1-i*.0125)-i*.05 if k==100000 else 0.))
                          for i in (-1,1))
         a,ref=two(100000),two(33200)
-        b=legs(40200,oldhi+.09/40200,10000,tight)
+        # R816 is the same KOA grade as R814. Keep the historical
+        # 6000 ppm sweep and the explicit 2000 ppm service subset.
+        absolute=.05+.05*age/.001
+        b=legs(40700,.001125+age+(absolute-.05)/40700,10000,tight)
     elif network=="legacy100":
         a=legs(100000,mid,9090,mid)
         ref=legs(43200,mid,10000,tight)
@@ -49,7 +52,7 @@ def thresholds(emit):
     table=[]
     # All divider sensitivities are monotone in each leg. Evaluate both
     # opposing sign combinations, keeping A and B's shared reference.
-    for (age,prec),offset,network,v in product(((0.,0.),(.002,.001),(.004,.001),(.005,.001),
+    for (age,prec),offset,network,v in product(((0.,0.),(.002,.001),(.002,.002),(.004,.001),(.005,.001),
                         (.006,.001),(.006,.0015),(.006,.002),(.006,.0025),(.010,.001),(.015,.0015),(.030,.005)),(.002,.005,.010),
                         ("trial","4k99","RT180","legacy182","legacy100","fitted"),VOLTAGES):
         low,delayed,high,early,late,abs_input=dividers(v,age,offset,prec,network)
@@ -143,7 +146,7 @@ def power(emit):
         logic=req+pull+veto+ref+buffer+other+clk
         # ±1.25% installed R809, R817 with independent 2,000 ppm drift.
         prior=v*(1/998.6+1/(40200*.989875+10000*.99765-.1))*1e6
-        switched=50+v*(1/(1050*.9875)+1/(40200*.989875+10000*.99765-.19))*1e6
+        switched=50+v*(1/(1050*.9875)+1/(40700*.99375+10000*.99765-.35))*1e6
         data.append(dict(logic_V=v,R808=r808,R810=r810,R811=r811,nonrail_each_uA=icc,
             R808_uA=req,R810_uA=pull,R811_uA=veto,R818_uA=clk,R814_uA=ref,U805_uA=buffer,
             other_uA=other,peak_logic_uA=logic,logic_spare_uA=3000-logic,

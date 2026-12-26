@@ -50,7 +50,7 @@ def verify_pins(emit):
         ("10k","RNCF0603TKW10K0","INPUT_MON","/Storage/SD_Interlock/MON_RETURN"),
         ("33.2k","RN73H1JTTD3322A05","+3V3","/Storage/SD_Interlock/SD_REF_MID"),
         ("10k","RNCF0603TKW10K0","SD_REF","GND"),
-        ("40.2k","TNPW060340K2BEEA","SD_3V3","CARD_MON"),
+        ("40.7k","RN73H1JTTD4072A05","SD_3V3","CARD_MON"),
         ("10k","RNCF0603TKW10K0","CARD_MON","GND"),
         ("22.6k","TNPW060322K6BEEA","SD_CLK","GND"),
         ("10k","RNCF0603TKW10K0","/Storage/SD_Interlock/INPUT_MON_MID","INPUT_MON"),
@@ -73,14 +73,14 @@ def verify_pins(emit):
     values["C811"]=("16p","GCM1885C2A160FA16D","INPUT_MON","GND")
     require(monitor.findtext("footprint")=="RevB:E920_GCM18_C0G" and
             monitor.findtext("./fields/field[@name='LCSC']")=="C17345794","C811 identity")
-    lands={"R810":"E920_TNPW_0603","R812":"E920_PLTU0805","R814":"E920_RN73H_1J",
+    lands={"R810":"E920_TNPW_0603","R812":"E920_PLTU0805","R814":"E920_RN73H_1J","R816":"E920_RN73H_1J",
            "R811":"E920_TNPW_0603","R821":"E912_CPF_0603"}
     require(components["R807"].findtext("./fields/field[@name='LCSC']")=="C511383","CLK damping identity")
     require(components["R822"].findtext("./fields/field[@name='LCSC']")=="C843917","HP sink identity")
     require(components["R810"].findtext("./fields/field[@name='LCSC']")=="C2075625","R810 identity")
     require(components["R811"].findtext("./fields/field[@name='LCSC']")=="C2075111","R811 identity")
     for ref,code in (("U805","C546099"),("R808","C1854563"),("C816","C2176861"),
-            ("R826","C2075328"),("R827","C844891"),("R828","C313707")):
+            ("R816","C4088877"),("R826","C2075328"),("R827","C844891"),("R828","C313707")):
         require(components[ref].findtext("./fields/field[@name='LCSC']")==code,"interlock "+ref)
     for ref in ("R808","R826","R827"):
         lands[ref]="E920_TNPW_0603"
@@ -244,6 +244,8 @@ def main():
                    env=dict(os.environ,OPENBLAS_NUM_THREADS="1"),check=True)
     subprocess.run([sub,"-B",str(BASE/"mounted.py"),*extra],
                    env=dict(os.environ,OPENBLAS_NUM_THREADS="1"),check=True)
+    opt=["--write"] if args.write else [] if args.full else ["--quick"]
+    subprocess.run([sys.executable,"-B",str(BASE/"socket_boundary.py"),*opt],check=True)
     print("Reproduced interlock margins and adverse controls. Physical qualification pending. HOLD.")
 
 

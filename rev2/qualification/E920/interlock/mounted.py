@@ -14,7 +14,7 @@ def modes():
     # Switch each resistance and each top capacitance independently.
     models=[]
     for top,second,bottom in product((-1,1),repeat=3):
-        a=33200*(1.+.003125*top)+top*.15
+        a=33200*(1.+.00625*top)+top*.30
         b=10000*(1.+.00235*second)+second*.05
         c=10000*(1.+.00235*bottom)+bottom*.05
         g,h,k=1./a,1./b,1./c
@@ -33,7 +33,7 @@ def modes():
                direct=zero[1],p=1./eig[0],q=1./eig[1],wp=weights[0],wq=weights[1],
                tau_us=sum(weights/eig)/beta,ratio=beta))
     for top,bottom,ct,body in product((-1,1),(-1,1),(5.,25.),(0.,.12)):
-        a=40200*(1.+.010125*top)+.14*top
+        a=40700*(1.+.00625*top)+.30*top
         c=10000*(1.+.00235*bottom)+bottom*.05
         beta=c/(a+c)
         direct=body/(body+ct)
@@ -81,7 +81,7 @@ def source(models):
             cshift=max(cshift,v/m.beta-endv.u[4]);
         }
         if(t>=first-25.){
-           const double bmin=1+(40200*.989875-.14)/(10000*1.00235+.05);
+           const double bmin=1+(40700*.99375-.30)/(10000*1.00235+.05);
            double hold=clo-rhi-.005;
            double off=.30-endv.u[3]+(rlo-.005)*bmin-max(0.,cshift);
            if(hold<bodylat){bodylat=hold;mint=t;}
@@ -297,8 +297,9 @@ def validate():
         for r in read("tracking-"+trial):
             if r["metric"] in ("lat7","lat8","off7","off8","ref_life"):
                 source[trial,r["id"]]=r
-        require(sum(key==trial for key,_ in source)==73,"critical trajectories per age")
-    require(len(rows)==len(source)==146,"trajectory set")
+        require(sum(key==trial for key,_ in source)==(75 if trial=="native" else 74),
+                ("critical trajectories per age",trial))
+    require(len(rows)==len(source)==149,"trajectory set")
     for r in rows:
         ref=source.pop((r["trial"],r["id"]))
         require(min(float(r["bodylat"]),float(r["bodyoff"]),float(r["refmin"])-3.11605)>0.

@@ -1,9 +1,7 @@
-"""Check the two earlier copper issues against the fitted solver inputs.
+"""Check every held plate against its exact source and solver inputs.
 
-The 253 revision changed two component labels. The 254 revision also
-changed a sensor trace and reserialized eight zone fills. Check the exact
-archived 253 geometry and prior labels separately from the fresh 254 mesh.
-Compare all eleven serialized model sets before reusing a numerical result.
+253 changed two labels, 254 repaired R1401.1, 255 retuned R816.
+Keep geometry, port results and replay identities separate for each.
 """
 import json
 import lzma
@@ -51,6 +49,57 @@ PATCH={
 MIDDLE_BIND="cae7c54d2524380c11b07dbde532f485c7cf85651361bd10c0f71bc01c11e9df"
 
 
+PATCHED=HERE/"controls/plate254"
+PATCHED_BIND="646ebf5a5705fe4ab4b187f62eec0a6559b61b44994760cf64fd58b92dc1abdb"
+NEW_MESH={
+    "qualification/E920/cad/GR86_Rev1.kicad_pcb":(
+        "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+        "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0"),
+    "qualification/E920/auxiliary/board_readback.py":(
+        "0cc5ae0f32e178a44301bc591c400a51f6f7ca5ecef707399fbfd8e4836fff84",
+        "974d96f58353dab13c6915116e9b4162719cb407f8748c068f83aa69e952c4df"),
+}
+NEW_FULL=NEW_MESH|{
+    "qualification/E920/interlock/native_tracking.py":(
+        "fe8a65c92166e43c699ca4d8082225609d50e55837fd06d479b8e8136349c65d",
+        "f69431ad98304464102c568186db4438fc4c1ba4cbc720408af68000ec8934b7"),
+    "qualification/E920/interlock/tracking.py":(
+        "ab5fd106a395d0775bda865dd1d3000e18a1094da823d13e70984daae237af42",
+        "fcfb1dd1b15bf4d4cf643ed4813b76d93b30d71019d1da301b4a90d10ebfacab"),
+    "qualification/E920/interlock/response.py":(
+        "eed8e3cc3649a537ba6186a3873dd395085b85830ede7d0ce4ebf31fe0f4eb18",
+        "afce688736047b63406efe951e28e259973f933ac05afa1ea7820710c79b7b3b"),
+}
+
+
+def patched_geometry():
+    payload=(HERE.parent/"design/controls/254.json.xz").read_bytes()
+    require(sha256(payload).hexdigest()=="e3b8f31f22e38c1eca009777f4ba51799e536ca855d1c4c1676376d487d70728",
+            "254 geometry archive")
+    data=lzma.decompress(payload)
+    require(sha256(data).hexdigest()=="bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+            "wrong 254 geometry")
+    before=json.loads(data)
+    for track in (
+              dict(a=[36.788736,70.177864],b=[37.1666,69.8],l=0,w=.38,n="SENSOR_REG"),
+              dict(a=[37.1666,69.8],b=[37.925,69.8],l=0,w=.38,n="SENSOR_REG")):
+        before["t"].remove(track)
+    for index in (0,4,62,72,74,86,90,92):
+        del before["z"][index]["fill"]
+    require(sha256(json.dumps(before).encode()).hexdigest()==
+            "d748611ebcd981229027667c5c2ab2419dd76168a6dd33c65f66dc2c897a8d06",
+            "repair differed from issue 253")
+    before=json.loads(data)
+    r=before["fp"].pop("R816")
+    require(r["value"]=="40.2k /0.1% 25ppm","old card divider")
+    before["p"]=[p for p in before["p"] if p["ref"]!="R816"]
+    for index in (0,4,62,72,74,76,86,90,92):
+        del before["z"][index]["fill"]
+    require(sha256(json.dumps(before).encode()).hexdigest()==
+            "eae71c1caed5c9af16331b63c75fd26a11ef20641de8f223631b843c72ef8c07",
+            "unexpected change outside R816")
+
+
 def geometry():
     compressed=HERE.parent/"design/controls/253.json.xz"
     payload=compressed.read_bytes()
@@ -83,12 +132,12 @@ def sensor_contact():
     # for the previous board in the same verification as the matrix reuse.
     path=HERE.parent/"checks/etch-HOLD.csv"
     require(sha256(path.read_bytes()).hexdigest()==
-            "f5c17dcbcbb7eea64e101d2667f8f28d77727e7a096a6e124a6e1b0641c3d138",
+            "22af2e96c1f0d440495dbe549534fd0eb59ee0a5f13f15d9db3d955fdca88318",
             "sensor contact witness")
     with path.open() as stream:
         rows=[r for r in csv.DictReader(stream) if r["net"]=="SENSOR_REG"]
     tests=("as_drawn","common_edge","foil90","foil80","extra75")
-    for r,(issue,test) in zip(rows,((i,t) for i in ("253","254") for t in tests),strict=True):
+    for r,(issue,test) in zip(rows,((i,t) for i in ("253","254","255") for t in tests),strict=True):
         failed=issue=="253" and test in tests[2:]
         require(r["issue"]==issue and r["test"]==test and
                 (r["pads"],r["tracks"],r["vias"])==("16","102" if issue=="253" else "104","4")
@@ -135,7 +184,7 @@ def verify_mesh(prior,fitted):
     changed=[(a,b) for a,b in zip(prior,fitted,strict=True) if a!=b]
     require(len(changed)==1 and all(r["item"]==entry and r["kind"]=="result"
                                     for r in changed[0]),"unexpected mesh changes")
-    paths=(HERE/"controls/route253-return-HOLD.csv",HERE/"return-mesh-HOLD.csv")
+    paths=(HERE/"controls/route253-return-HOLD.csv",HERE/"controls/route254-return-HOLD.csv")
     for f,r in zip(paths,changed[0],strict=True):
         require(sha256(f.read_bytes()).hexdigest()==r["sha256"],("return matrix identity",f.name))
     require(changed[0][1]["sha256"]==
@@ -160,60 +209,175 @@ def verify_mesh(prior,fitted):
     require((graph,residual)==(900,4),"return diagnostic counts")
 
 
-def verify():
-    audit_files(ARCHIVE,"2b16b37dbc63785b6a3500e66c094f73874cfff7335e2205839e83374a10d625")
-    audit_files(MIDDLE,"2df6f0d0ac9642645110b5774d06dcd47f0395a1f47c0af1330634299d58d04c")
-    geometry()
-    sensor_contact()
-    for name,value in SOURCES.items():
-        require(sha256((HERE/name).read_bytes()).hexdigest()==value,("prior source",name))
-    vectors=archived("solver-vectors")
-    require(vectors==archived("solver-vectors",MIDDLE) and len(vectors)==11 and
-            sum(int(row["rows"]) for row in vectors)==86280,"missing solver vectors")
-    table("solver-vectors",vectors,False)
-    frozen=results(mesh_only=True)
-    mesh=binding(True)+frozen
-    table("extracted",mesh,False)
-    prior=archived("extracted",MIDDLE)
-    require(archived("extracted")==original(prior),"252 and 253 raw matrices differ")
-    pre=original(binding(True),PATCH)
-    require(prior[:len(pre)]==pre,"extraction scripts changed")
-    prior_mesh=prior[len(pre):]
-    verify_mesh(prior_mesh,frozen)
+def solver_match(previous,fitted):
+    """Recheck the archive of inputs, including the deliberately changed tracking code."""
+    require(len(previous)==len(fitted)==11 and sum(int(r['rows']) for r in fitted)==86280,
+            'solver set')
+    different=[]
+    for a,b in zip(previous,fitted,strict=True):
+        if a==b:
+            continue
+        require(a|dict(source_sha256=b['source_sha256'])==b and
+                b['source_sha256']=="e1ec18dbd529ba5e7fc6ffcd3a3dbc540a6df5f0effd0eaab2d239729a04f08f",
+                ("solver inputs changed",b["model"]))
+        different.append(b['model'])
+    require(different==['veto-1000','veto-2000'],'veto instrument revisions')
+
+
+def card_mesh(previous,fitted):
+    # The complete earlier matrix was computed with the old R816 land.
+    # Only the new assembly uses the smaller KOA land. Retain both tables.
+    root=HERE.parent/"interlock/controls/254"
+    paths={
+      "source-mesh-HOLD.csv":HERE/"controls/route254-source-HOLD.csv",
+      "return-mesh-HOLD.csv":HERE/"controls/route254-return-HOLD.csv",
+      "copper-HOLD.csv":root/"copper-HOLD.csv",
+    }
+    old_files=set()
+    changed=set()
+    for a,b in zip(previous,fitted,strict=True):
+        file=Path(a["item"]).name
+        require(a['item']==b['item'] and a['kind']==b['kind']=='result','changed port identity')
+        if file in paths:
+            require(sha256(paths[file].read_bytes()).hexdigest()==a['sha256'],('prior card mesh',file))
+            old_files.add(file)
+        if a!=b:
+            changed.add(file)
+    require(old_files==set(paths) and changed==set(paths),'unexpected R816 copper changes')
+    zone=archived("copper",root)
+    now=archived("copper",HERE.parent/"interlock")
+    altered=[(a,b) for a,b in zip(zone,now,strict=True) if a!=b]
+    require(len(altered)==4 and all(a['net']==b['net']=='CARD_MON'
+            and float(b['pad_plate_pF'])<float(a['pad_plate_pF']) and
+            float(b['spare_pF'])>float(a['spare_pF']) for a,b in altered),'monitor footprint')
+    require(sha256((root/"mounted-track-HOLD.csv").read_bytes()).hexdigest()==
+            "490962f92115b36bceed7d7d035f08c4e82b1c02b374196ba39d74336fddc344",
+            '254 mounted trajectories')
+    for name,old,expected in (("source-mesh","route254-source",646),
+                              ("return-mesh","route254-return",1026)):
+        rows=archived(old,HERE/"controls")
+        new=archived(name,HERE)
+        require(len(rows)==len(new)==expected,"supply and ground coverage")
+        constants=("net","source","port1","port2","mesh_mm","clip_mm")
+        for a,b in zip(rows,new,strict=True):
+            if a==b:continue
+            require(all(a[k]==b[k] for k in constants) and b["net"] in ("GND","SD_3V3"),
+                    ("R816 location changed other rails",name,b))
+        diff=[(a,b) for a,b in zip(rows,new,strict=True) if a!=b]
+        supply=name=="source-mesh"
+        moved=[(a,b) for a,b in diff if a["mOhm"]!=b["mOhm"]]
+        require(len(diff)==(9 if supply else 936) and len(moved)==(5 if supply else 689),
+                ("255 mesh changes",name))
+        for a,b in diff:
+            key=(b["net"],b["mesh_mm"])
+            expected={("SD_3V3","0.05"):(-117,-231),
+                      ("GND","0.075"):(228,470),("GND","0.1"):(127,263)}
+            require(key in expected and tuple(int(b[k])-int(a[k]) for k in ("nodes","edges"))
+                    ==expected[key],("255 graph size",name,key))
+        if supply:
+            require(all("R816.1" in (a["port1"],a["port2"]) for a,b in moved),
+                    "unexpected supply coupling")
+        peak=max((abs(float(b["mOhm"])-float(a["mOhm"])),b["port1"],b["port2"]) for a,b in moved)
+        node="R816.1" if supply else "R817.2"
+        require(peak[1:]==(node,node) and abs(peak[0]-(.4416158 if supply else .033638))<1.e-8,
+                ("255 maximum transfer change",peak))
+    digests={Path(q["item"]).name:q["sha256"] for q in fitted if Path(q["item"]).name in paths}
+    require(digests=={
+      "source-mesh-HOLD.csv":"bb3f8a01fa0cf7a3fd12683603df0345c0e41528b87e29e27701a5fcfe34905c",
+      "return-mesh-HOLD.csv":"4aa8b083607c5480f806ef3cf0e74e76b31e0cafdf3a6fdf668c86f5d0dbe6ee",
+      "copper-HOLD.csv":"5fe7c0cb94d8b6ed7c5af3501c175b913f499abb807bad230b6ca33590e1fafa",
+    },"255 divider and port matrices")
+
+
+def compare_run(reference,rows,name,changed,upper,seal):
+    """Prior contacts and sweep order stay fixed. Verify solved transfer changes."""
+    metric="transfer_mOhm" if name=="RUN-filter-returns" else "mOhm"
+    keys=(("source","injection","pickup","pitch_mm","offset") if metric=="transfer_mOhm"
+          else ("route","net","one","two","mesh_mm","phase"))
+    require(all(all(a[k]==b[k] for k in keys) for a,b in zip(reference,rows,strict=True)),
+            ("ground contacts",name))
+    movements=[abs(float(a[metric])-float(b[metric])) for a,b in zip(reference,rows,strict=True)]
+    require(sum(d>0 for d in movements)==changed and max(movements)<=upper,
+            ("unexpected transfer difference",name))
+    payload=json.dumps(rows,sort_keys=True,separators=(",",":")).encode()
+    require(sha256(payload).hexdigest()==seal,("ground acquisition",name))
+
+
+def run_history():
     current=bind()
     for name in ("RUN-returns","RUN-filter-returns"):
         rows=archived(name)
         require(rows and all(r["digest"]==PRIOR for r in rows),("old ground matrix",name))
         require([r|dict(digest=MIDDLE_BIND) for r in rows]==archived(name,MIDDLE),
                 ("253 ground matrix",name))
-        current_rows=[r|dict(digest=current) for r in rows]
+        patch=[r|dict(digest=PATCHED_BIND) for r in rows]
         if name=="RUN-filter-returns":
-            changes={"0.115":(2,3),"0.1":(3,6)}
-            for pitch,(n,e) in changes.items():
-                selected=[r for r in current_rows if r["pitch_mm"]==pitch]
+            for pitch,(n,e) in {"0.115":(2,3),"0.1":(3,6)}.items():
+                selected=[r for r in patch if r["pitch_mm"]==pitch]
                 require(len(selected)==128,("filter graph count",pitch))
                 for r in selected:
                     r.update(nodes=str(int(r["nodes"])-n),edges=str(int(r["edges"])-e))
-            require(len(current_rows)==256 and
-                    sha256((HERE/(name+"-HOLD.csv")).read_bytes()).hexdigest()==
+            require(len(patch)==256 and
+                    sha256((PATCHED/(name+"-HOLD.csv")).read_bytes()).hexdigest()==
                     "72acbf8462117779678fd9e3787f8d38c7e68e95f733e019e51dc2136bb996b8",
                     "254 filter return matrix")
-        table(name,current_rows,False)
+        require(patch==archived(name,PATCHED),("254 returns",name))
+        fresh=archived(name,HERE)
+        require(len(patch)==len(fresh) and all(row["digest"]==current for row in fresh),
+                ("ground matrix coverage",name))
+        if name=="RUN-returns":
+            compare_run(patch,fresh,name,0,0,
+                        "249ebbd40ff032719595cf37605bf6f7d70658cc7586964490c0a8f327536b09")
+        else:
+            compare_run(patch,fresh,name,256,3.40103401e-06,
+                        "c0337237a77637d8a796104a3694707d670f5a62a0dce6d163235aa65cb24f93")
 
-    # Every model source and rendered vector must match. Compare each
-    # result file to the staged receipt on both prior boards, keeping
-    # the applicable geometry identity and matrix set for each stage.
+
+def prior_model():
+    audit_files(ARCHIVE,"2b16b37dbc63785b6a3500e66c094f73874cfff7335e2205839e83374a10d625")
+    audit_files(MIDDLE,"2df6f0d0ac9642645110b5774d06dcd47f0395a1f47c0af1330634299d58d04c")
+    audit_files(PATCHED,"48a61a9956f9fcf97b342780b5c61411847873602bc56e6af49923e8ad5924f7")
+    geometry()
+    patched_geometry()
+    sensor_contact()
+    for name,value in SOURCES.items():
+        require(sha256((HERE/name).read_bytes()).hexdigest()==value,("prior source",name))
+    before=archived("solver-vectors")
+    require(before==archived("solver-vectors",MIDDLE)==archived("solver-vectors",PATCHED),
+            "old numerical vectors")
+    pre=archived("extracted",MIDDLE)
+    patch=archived("extracted",PATCHED)
+    require(archived("extracted")==original(pre),"252 and 253 raw matrices differ")
+    geo=original(binding(True),NEW_MESH)
+    require(pre[:len(geo)]==original(geo,PATCH) and patch[:len(geo)]==geo,"extraction tools changed")
+    first=pre[len(geo):]
+    second=patch[len(geo):]
+    verify_mesh(first,second)
+    prem=original(binding(),NEW_FULL)
+    return original(prem,PATCH)+first,prem+second,second
+
+
+def verify():
+    first,second,previous=prior_model()
+    solver_match(archived("solver-vectors",PATCHED),archived("solver-vectors",HERE))
+    frozen=results(mesh_only=True)
+    table("extracted",binding(True)+frozen,False)
+    card_mesh(previous,frozen)
+    run_history()
+    # Nine groups retain both the entire model and rendered stimuli.
+    # Re-evaluate both detector groups for the replacement divider.
     records=binding()+frozen
-    before=original(binding(),PATCH)+prior_mesh
     outputs=results(waves=True)
     for name,(prefix,count) in STAGES.items():
         selected=sorted((r for r in outputs if Path(r["item"]).name.startswith(prefix)),
                         key=lambda r:r["item"])
-        require(len(selected)==count and archived(name)==original(before)+selected and
-                archived(name,MIDDLE)==before+selected,("numerical case or result",name))
+        earlier=selected
+        if prefix.startswith("tracking-"):
+            old=HERE.parent/"interlock/controls/254"/Path(selected[0]["item"]).name
+            earlier=[selected[0]|dict(sha256=sha256(old.read_bytes()).hexdigest())]
+            require(earlier!=selected,("missing veto recalculation",name))
+        require(len(selected)==count and archived(name)==original(first)+earlier and
+                archived(name,MIDDLE)==first+earlier and archived(name,PATCHED)==second+earlier,
+                ("prior model or solver output",name))
         table(name,records+selected,False)
-    print("252 and 253 receipts checked against 254 across 11 groups and five stages")
-
-
-if __name__=="__main__":
-    verify()
+    print("252 through 255 checked, eleven model groups and five staged results")

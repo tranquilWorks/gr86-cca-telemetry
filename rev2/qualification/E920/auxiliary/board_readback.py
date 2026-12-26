@@ -38,20 +38,19 @@ def native():
         data=(tmp/"evidence/board.json").read_bytes()
         digest=sha256(data).hexdigest()
         print("direct issued geometry",digest,flush=True)
-        if digest!="bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e":
+        if digest!="8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95":
             raise ValueError("geometry changed, verify independent readback")
-        # The patch adds two traces on the sensor supply. Keep the native
-        # fills in all solves. A separate structural comparison checks every
-        # earlier pad, trace, via, zone outline and 91 unchanged fill lists.
+        # Preserve all fills for the actual solve. Relative to the 254
+        # control only R816, its two lands and nine zone arrays differ.
         before=json.loads(data)
-        for track in (
-              dict(a=[36.788736,70.177864],b=[37.1666,69.8],l=0,w=.38,n="SENSOR_REG"),
-              dict(a=[37.1666,69.8],b=[37.925,69.8],l=0,w=.38,n="SENSOR_REG")):
-            before["t"].remove(track)
-        for index in (0,4,62,72,74,86,90,92):
+        r=before["fp"].pop("R816")
+        if (r["part"],r["value"])!=("RevB:E920_RN73H_1J","40.7k /0.05% 5ppm"):
+            raise ValueError("unexpected monitor value")
+        before["p"]=[p for p in before["p"] if p["ref"]!="R816"]
+        for index in (0,4,62,72,74,76,86,90,92):
             del before["z"][index]["fill"]
-        if sha256(json.dumps(before).encode()).hexdigest()!="d748611ebcd981229027667c5c2ab2419dd76168a6dd33c65f66dc2c897a8d06":
-            raise ValueError("unexpected change from issue 253")
+        if sha256(json.dumps(before).encode()).hexdigest()!="eae71c1caed5c9af16331b63c75fd26a11ef20641de8f223631b843c72ef8c07":
+            raise ValueError("unexpected change from issue 254")
         return json.loads(data)
 
 

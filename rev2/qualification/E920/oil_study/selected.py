@@ -160,11 +160,11 @@ def dynamics(emit):
     emit('six-skew',lag)
 
 
-def returns(emit):
+def returns(emit, ratio=32.):
     """Extra differential and common ground motion, relative to U502.4.
 
     The X and Y columns use IN+ and REF respectively. For gB at the
-    input divider, gD at the three common feedback legs, and m=C/D,
+    input divider, gD at the feedback return, and m=C/D,
     the term before finite gain is m*(gB-gD)+(1-gain)*gB. This is a
     second audit with the common gB term charged in full. Motion at the
     source and converter references must still fit their own budgets.
@@ -183,9 +183,9 @@ def returns(emit):
                 origin={} if label=='floating' else start[key(r,model)]
                 def mag(field):
                     return abs(r[field]-origin.get(field,0.))
-                # Cap c/d for a combined ±0.2%, 1-gain at 0.21.
+                # Cap C/D for a combined ±0.2%, 1-gain at 0.21.
                 # The gain bound covers ±.2% plus 106dB finite gain.
-                m=32.*1.002/.998
+                m=ratio*1.002/.998
                 ex=m*mag('exc_uV')+.21*mag('exc_B_uV')
                 sx=m*mag('signed_uV')+.21*mag('signal_B_uV')
                 # Use the loaded denominator after 10mV debit. A

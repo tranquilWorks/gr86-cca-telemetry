@@ -129,7 +129,8 @@ def native():
                        ('R813', 'RNCF0603TKY10K0'),('R813','RNCF0603TKY9K09'),
                        ('R133','RNCF0603TKY43K2'),('R814','RNCF0603TKY43K2'),
                        ('R812','RNCF0805TKY100K'),('R812','PLTU0805U1003LBT5'),('R812','RN73H2ATTD1003A05'),
-                       ('R811','CRCW06034K70FKEA'),('R816','TNPW060336K5BEEA'),('R817','RNCF0603TKY9K09'),('R821','RNCF0603TKW10K0'),
+                       ('R811','CRCW06034K70FKEA'),('R816','TNPW060336K5BEEA'),('R816','TNPW060340K2BEEA'),('R816','RN73H1JTTD4072A10'),
+                       ('R814','RN73H1JTTD4072A05'),('R133','RN73H1JTTD4072A05'),('R816','RN73H1JTTD3322A05'),('R817','RNCF0603TKY9K09'),('R821','RNCF0603TKW10K0'),
                        ('R185','RNCF0603TKY10K0'),('R819','RNCF0603TKY10K0'),('R820','RNCF0603TKY10K0'),
                        ('C811','CBR06C160F5GAC'),('C802','GRM1885C1H472JA01D'),('C805','GRM1885C1H472JA01D'),
                        ('R814', 'TNPW060336K5BEEA'),
@@ -192,7 +193,7 @@ def native():
                     ('C135', 'LCSC', 'C17493705'),('C810', 'LCSC', 'C3907937'),('C811', 'LCSC', 'C20042082'),('R1401','LCSC','C3942722'),('R1404','LCSC','C861122'),('R1404', 'LCSC', 'C1696796'),
                     ("L121","LCSC",""),("D122","LCSC",""),("C134","LCSC","C3875578"),
                     ("C810","LCSC","C17493705"),("R812","LCSC","C1858454"),("R810","LCSC","C844805"),("R810","LCSC","C4332029"),
-                    ("R814","LCSC","C2089518"),("R811","LCSC","C844931"),("R816","LCSC","C2089518"),("C811","LCSC","C3907937"),
+                    ("R814","LCSC","C2089518"),("R811","LCSC","C844931"),("R816","LCSC","C2089518"),("R816","LCSC","C2088702"),("R816","LCSC","C4328187"),("R816","LCSC","C4071841"),("C811","LCSC","C3907937"),
                     ("C802","LCSC","C85980"),("C805","LCSC","C85980"),("R1008","Footprint","RevB:R_0603_1608Metric"),
                     ("R1009","LCSC","C844179"),("R1010","LCSC","C482185")):
                 x=json.loads(frozen["PARTS"].read_bytes())
@@ -231,6 +232,10 @@ def native():
             # The former 10k R813 fault is now a valid W leg, with the old
             # 180k upper leg retained above as a full-configuration refusal.
             assert json.loads(frozen["PARTS"].read_bytes())["R813"]["MPN"]=="RNCF0603TKW10K0"
+            x=json.loads(frozen["PARTS"].read_bytes())
+            x["R816"]["Footprint"]="RevB:E920_TNPW_0603"
+            p.PARTS.write_bytes(p.serial(x))
+            fails(p.design,"wrong warning footprint or identity")
             for ref in ("R812","R814","R133","R821","C810","C811","R811","R816","R809"):
                 x=json.loads(frozen["PARTS"].read_bytes())
                 x[ref]["Footprint"]="RevB:R_0805_2012Metric" if ref=="R812" else "RevB:R_0603_1608Metric"

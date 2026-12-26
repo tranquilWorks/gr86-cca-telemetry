@@ -43,10 +43,15 @@ def verify(d,stim,check):
         check(0<du<v and v-du>=nominal and v+du<=nominal+1000,
               "veto slew coverage")
         # Time the actual comparator differential, not the socket slope.
-        # Under a steady reference, the fitted 40.2k / 10k divider passes
-        # only ~0.199 of that fall. Use the lower measured floor whenever
+        # Under a steady reference, the fitted 40.7k / 10k divider passes
+        # only ~0.197 of that fall. Use the lower measured floor whenever
         # movement or uncertainty leaves less than this conservative cap.
         check(d["slew_floor_uv_us"]<=nominal*19//100,"veto differential slew")
+    elif stim=="open":
+        # The actual loaded slew varies with Ceff and demand. The
+        # supplemental checker independently binds its measured band.
+        check(0<du<v and 100*d["slew_floor_uv_us"]<=19*(v-du),
+              "veto differential slew")
     else:
         check(v==du==0 and abs(d["clock_sel_ns"])<=e+d["origin_err_ns"],"forced gate origin")
     check(0<=g("rail_delta_uv")<=300000-2*u and d["od15_ns"]==0 and

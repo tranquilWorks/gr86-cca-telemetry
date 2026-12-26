@@ -92,10 +92,51 @@ def compare(candidate,issued):
     print('Rebuilt fill max symmetric difference %.5g µm², max boundary error %.4g nm.'%(
           max(p for p,d in out)*1e6,max(d for p,d in out)*1e6))
 
+def card_monitor(archive,issued):
+    """Bound the isolated R816 change against the routed 40.2 kΩ lot control."""
+    a,b=map(json.loads,(archive,issued))
+    assert a.keys()==b.keys()
+    for k in a.keys()-{'fp','p','z'}:
+        assert a[k]==b[k],k
+    assert a['fp'].keys()==b['fp'].keys()
+    assert [r for r in a['fp'] if a['fp'][r]!=b['fp'][r]]==['R816']
+    f=a['fp']['R816']
+    g=b['fp']['R816']
+    assert {k for k in g if f.get(k)!=g[k]}=={'part','value','court'}
+    assert [f['part'],g['part']]==['RevB:E920_TNPW_0603','RevB:E920_RN73H_1J']
+    assert [f['value'],g['value']]==['40.2k /0.1% 25ppm','40.7k /0.05% 5ppm']
+    assert g['xy']==[94.2,70.93] and g['l']==5 and g['angle']==90
+    assert [r for r in a['p'] if r['ref']!='R816']==[r for r in b['p'] if r['ref']!='R816']
+    for board,centres,size in ((a,[71.73,70.13],[.9,1.]),(b,[71.68,70.18],[.5,.6])):
+        pads=[p for p in board['p'] if p['ref']=='R816']
+        assert len(pads)==2
+        for p,i,n,y in zip(pads,'12',('SD_3V3','CARD_MON'),centres,strict=True):
+            assert [p['num'],p['n'],p['xy'],p['size'],p['l']]==[i,n,[94.2,y],size,[5]]
+    u,v=map(fills,(a['z'],b['z']))
+    assert u.keys()==v.keys()
+    window=sh.box(90.91,69.35,94.95,72.35)
+    inside=outside=0.
+    for key in u:
+        if u[key]==v[key]:continue
+        z=json.loads(key)
+        old,new=shape(u[key]),shape(v[key])
+        d=new.symmetric_difference(old)
+        if (z['n'],z['l'],z['name'])==('GND',5,'GND_OUTER_RETURN'):
+            inside+=d.intersection(window).area
+            d=d-window
+        else:
+            bound(old,new)
+        outside+=d.area
+    assert 1.18803<inside<1.18804 and outside<.000003,(inside,outside)
+    print('254 to 255. R816 and two lands. Rear ground change %.8f mm², other refill differences %.4f µm².'%(inside,outside*1e6))
+
 def population(issued):
     """Bind the earlier copper comparisons to the full issued extraction."""
     import lzma
-    current=(issued/'evidence/board.json').read_bytes()
+    latest=(issued/'evidence/board.json').read_bytes()
+    assert sha256(latest).hexdigest()=='8c4e62cad2d65f39968e592bb03fa265e33ef95087c1c957e4bc1f8908af7f95'
+    current=lzma.decompress((Path(__file__).with_name('controls')/'254.json.xz').read_bytes())
+    card_monitor(current,latest)
     assert sha256(current).hexdigest()=='bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e'
     now=lzma.decompress((Path(__file__).with_name('controls')/'253.json.xz').read_bytes())
     after=json.loads(current)

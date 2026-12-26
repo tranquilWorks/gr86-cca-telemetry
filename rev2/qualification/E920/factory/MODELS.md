@@ -37,20 +37,20 @@ Dimensions below are in local X, Y and Z, in millimetres. [Exact scripted limits
 
 ## Revised passive lands
 
-The [131-site identity guard](../operator/product.py) checks both the drawing and component record. It includes 58 Murata 1608 positions, the GCM31 timing bank, two GRM32, two TDK CGA3 and five CGA4, six KEMET 0603, four 0805 and two 1210, plus 22 dedicated [Vishay TNPW0603](https://www.vishay.com/docs/28758/tnpw_e3.pdf) sites. Verify the shared and dedicated patterns using the [explicit terminal screen](../checks/contact-HOLD.csv). For C408 and R415 the nearest swept clearance is 0.332624 mm. U406 clears C531 by 0.548530 mm in this projection. Inspect the low pin-count logic separately. Fourteen rear webs are 0.150 mm in the artwork, four apiece at U406, U805 and U807 with two at U202 pins 4–6. Measure local solder volume beside each smaller substituted pattern, including C152, C161 and C205.
+The [131-site identity guard](../operator/product.py) checks both the drawing and component record. It includes 58 Murata 1608 positions, the GCM31 timing bank, two GRM32, two TDK CGA3 and five CGA4, six KEMET 0603, four 0805 and two 1210, plus 21 dedicated [Vishay TNPW0603](https://www.vishay.com/docs/28758/tnpw_e3.pdf) sites. Verify the shared and dedicated patterns using the [explicit terminal screen](../checks/contact-HOLD.csv). For C408 and R415 the nearest swept clearance is 0.332624 mm. U406 clears C531 by 0.548530 mm in this projection. Inspect the low pin-count logic separately. Fourteen rear webs are 0.150 mm in the artwork, four apiece at U406, U805 and U807 with two at U202 pins 4–6. Measure local solder volume beside each smaller substituted pattern, including C152, C161 and C205.
 
-Require net displacement at each terminal ≤0.100 mm in each axis, independently against copper, paste and mask with yaw ≤2°. Include process, placement and part tolerances. All tighter local limits still apply. For 686 terminals the combined projection has at least +21.7068 µm spare. At 0.125 and 0.175 mm the failures number 10 and 26, respectively. Confirm each drawing and any assumed dimensions, especially PTFR0603, R133/R814 and R507. See the [capability request](RFQ.md) before supplier review.
+Require net displacement at each terminal ≤0.100 mm in each axis, independently against copper, paste and mask with yaw ≤2°. Include process, placement and part tolerances. All tighter local limits still apply. For 686 terminals the combined projection has at least +21.7068 µm spare. At 0.125 and 0.175 mm the failures number 12 and 28, respectively. Confirm each drawing and any assumed dimensions, especially PTFR0603, R133/R814/R816 and R507. See the [capability request](RFQ.md) before supplier review.
 
 ## Copper and mask process
 
 ### Sensor and warning lands
 
-[Six independent part checks](resistor_fit.py) compare the placed and library patterns, then use both KiCad film sets. Dimensions below are millimetres, length along the part. Keeping a dedicated link prevents changes to other parts. Verify the exact drawings, mounting height, panel strain, wetting, two-pass reflow and clearances before accepting the lot.
+[Seven independent part checks](resistor_fit.py) compare the placed and library patterns, then use both KiCad film sets. Dimensions below are millimetres, length along the part. Keeping a dedicated link prevents changes to other parts. Verify the exact drawings, mounting height, panel strain, wetting, two-pass reflow and clearances before accepting the lot.
 
 | Ref | Body envelope | Copper length × width and gap | Minimum projected depth × width at the requested placement | Wide sensitivity |
 |---|---|---|---|---|
 | R810 | 1.60 × 0.95 × 0.65 | 0.90 × 1.00, 0.70 | 0.100 × 0.650 | 0.100 × 0.500 |
-| R133, R814 | 1.80 × 0.90 × 0.55 | 0.50 × 0.60, 1.00 | 0.095 × 0.340 | Only 0.020 × 0.150 proven. Reject the wider placement allowance. |
+| R133, R814, R816 | 1.80 × 0.90 × 0.55 | 0.50 × 0.60, 1.00 | 0.095 × 0.340 | Only 0.020 × 0.150 proven. Reject the wider placement allowance. |
 | R812 | 2.20 × 1.45 × 0.84 | 0.825 × 1.40, 1.00 | 0.200 × 1.020 | 0.200 × 0.790 |
 | C810, C811 | 1.80 × 1.00 × 1.00 | 0.65 × 0.75, 0.70 | 0.150 × 0.480 | 0.120 × 0.316 |
 

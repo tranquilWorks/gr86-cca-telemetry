@@ -154,11 +154,11 @@
   "gate_us": 20,
   "inputs": {
     "auxiliary/RUN-buffer.cir": "6c7ed59c254967d97a560371239ffceeb06ff5db8c7c95fa602b8814fd67a847",
-    "auxiliary/RUN-hysteresis-HOLD.csv": "6fd193c1bfc072ab2c4e035350f9cee62a66fff64044750aeb636664d62fc3fa",
-    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
-    "checks/si/reset-envelope-HOLD.csv": "f162ae341b17a2e2077b98d044574c77524f5829dd565cd6d273781fdf8b010d",
+    "auxiliary/RUN-hysteresis-HOLD.csv": "bd46518165ec40417fff23d93c33f03cb46ef1ce512871c81485b65649f05021",
+    "cad/GR86_Rev1.kicad_pcb": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
+    "checks/si/reset-envelope-HOLD.csv": "2d765b6ca2ea531616cb6591b2bd2f5163bac705fea0d93feefc2e25ac08119e",
     "checks/si/reset-field-HOLD.csv": "ecf9d0a716b5f3a4de55cccdcdc320724bcb3d251a32e92e855e73399dc9402b",
-    "checks/si/reset-retrigger-HOLD.csv": "fd9cc9a25fbc2bbbe98d4c13df42ab21f27165dc404a805355f6a09026ba05a0",
+    "checks/si/reset-retrigger-HOLD.csv": "ee46a8eef5b05a6734487549b7e4826a0d81e61f4282a80c62eb203f4743e0f7",
     "design/quiet.py": "452ac82af93834e14192cd09191f7f69ea07185d2e423b10503b3a5ab4a6ece6",
     "design/retrigger.py": "ba924d8ea0055123235faeb5e2f285a42c308ede73fffeda984e3f2c2c909176",
     "design/threshold.py": "e3c1e702fad695c9be2278e827d6999eb13819f3b391989b183fde6f3d9d5782"

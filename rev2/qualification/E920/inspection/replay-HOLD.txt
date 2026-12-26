@@ -9,7 +9,7 @@ PASS native board, netlist, full population, reference and both image/readback i
 FACTORY 450 OWNER U401 only {'BARE_PCB': 42, 'DNP': 5, 'FACTORY_SMT': 440, 'FACTORY_THT': 10, 'OWNER': 1} HOLD
 exit=0
 $ python3 -B tools/product_test.py
-PASS 399 stale or internally inconsistent board, population, image and release identities refused
+PASS 408 stale or internally inconsistent board, population, image and release identities refused
 PASS 108 stale factory tables, wrong demand, owner, dry film, positions and processing refused
 PASS stale logger bundle, swapped applications and packages, historical GR1 ID and altered readback or source receipts refused
 PASS guarded electrical equalities, strict U202 floor, inclusive four-node bounds and 4180/4181 us discharge
@@ -114,6 +114,9 @@ PASS 4500 C407 windows using every interval pair to the first discrepancy
 PASS 324 C406 current boundaries and adjacent steps
 PASS 2500 C406 fall traces against exhaustive endpoint pairs
 PASS retained zero and local under-reporting refused, guarded falling limit checked on both sides
+exit=0
+$ python3 -B inspection/card_sag_trial.py
+PASS 216 U801 opening captures, 42 retained A08 files and 61 refusals. Synthetic HOLD.
 exit=0
 $ python3 -B inspection/interlock_trial.py
 PASS 24 isolation profiles and 12 actual phase records, six card-side controls, scope provenance and terminal clearance
@@ -731,7 +734,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 97a6db415b3c3d015c633081f8a33d6ab5148a3cb8f68a95dc0c7a227629b4c9 2be90e708fe2b395ee7e5ff2c6d0d394aad6ed0630a2ceeae6f40580917d68a8
+Full parent and child SHA256 f1de250c6dfd207e6086248b75b6367aaf203b03eb330e1f05825785285419ca ce7f57d173d4705e765bc9066b3371b8b70ab96064ff004fa9d4e5251c9df8af
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked

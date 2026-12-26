@@ -223,7 +223,7 @@ def combine(lots,public,requests):
             (11250,10,3,4,1,1),'drift')
     return prospective,rows,count
 
-SNAPSHOT='913f239d6b4147f4830eabb247b8be8e284227b68aadfde425da67f8d4962fac'
+SNAPSHOT='430028e49f57be622714e863fb26b7fcfa10971347689681944ff1f53a96039f'
 FLAGS=('buy_status_resolved','OEM_trace','automated_SMT')
 
 
@@ -266,10 +266,12 @@ def challenge(lots,public,requests,lookup):
         raise ValueError('unexpected acceptance')
     def find(name):
         return next(i for i,t in enumerate(lots) if t['refs']==name)
-    # Mutations include two valid but incorrect orderable components.
+    # Challenge distinct orderable components and cross-reel substitutions.
     for ref,change in [('L121',dict(isBuyComponent='1',noBuyReason='')),
             ('L121',dict(listed_mpn='7443551181')),('D122',dict(listed_mpn='BZT52H-C24-QX')),
             ('U406',dict(code='C546099')),('R1401',dict(listed_mpn='RNCF0603TKY4K99')),
+            ('R816',dict(listed_mpn='TNPW060340K2BEEA')),('R816',dict(code='C2088702')),
+            ('R816',dict(listed_mpn='RN73H1JTTD4072A10')),('R816',dict(code='C4071841')),
             ('C177',dict(process='smtWeld')),('C1404 C1405',dict(brand='KYOCERA AVX')),
             ('R503',dict(price_USD='1:40:0.01|40:-1:0.001')),
             ('F1',dict(listed_mpn='430450802')),('R812',dict(status='RELEASED'))]:
@@ -338,7 +340,7 @@ def main():
     require(serialize([template(lot)for lot in lookup])==(F/'response-20261226-HOLD.csv').read_bytes(),
             'blank response changed')
     challenge(lots,public,requests,lookup)
-    print('215 public keys, 10 new lookups, 23 adverse controls',dict(sums))
+    print('215 public keys, 10 new lookups, 27 adverse controls',dict(sums))
     if opt.quote:
         print('Conditional two-lot arithmetic',validate(lookup,read(opt.quote),date.today(),opt.evidence))
     print('No supplier authorization, allocation or release. HOLD.')

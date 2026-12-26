@@ -1,6 +1,6 @@
 # U121 issued measurements from numerical runs · HOLD
 
-Native PCB SHA-256 `2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7`. The normalized [K9 copper digest](../thermal/geometry-HOLD.csv) is `07f7dd82a6f01c40bccbe58e2d2933778a47609a17b211fa8491a961577e39eb`. Compare [retained control results](CORE.md) separately.
+Native PCB SHA-256 `5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0`. The normalized [K9 copper digest](../thermal/geometry-HOLD.csv) is `25bc2ceb3a84d2fc69568d3f7f45bc413b2e28328f17f31c4a19496f2e1d20e1`. Compare [retained control results](CORE.md) separately.
 
 This report keeps the 90% and 80% width extractions separate. Every column uses its own extremum. The selected envelopes and assumptions are defined in [the engineering record](README.md). Counts represent deterministic tests and repeat some physical conditions. No production measurements are implied.
 

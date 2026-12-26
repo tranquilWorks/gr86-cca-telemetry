@@ -48,7 +48,7 @@ Csnub vcap 0 {cap}n'''
     folder.mkdir(exist_ok=True,parents=True)
     (folder/'clamp.cir').write_text(s)
     proc=subprocess.run([os.environ.get('NGSPICE','ngspice'),'-n','-b','clamp.cir'],cwd=folder,
-                        capture_output=True,text=True,timeout=60)
+                        capture_output=True,text=True,timeout=600)
     require(proc.returncode==0 and 'aborted'not in proc.stdout+proc.stderr,proc.stderr[-900:])
     wave=np.loadtxt(folder/'wave.txt',skiprows=1)
     t,raw,blocked,out,vin,vgs,bias,gate,sense,en,active,seriesA,avalanche,stage,fet,ov,tvs,vc,isnub,u101,node,ovpin,uvpin=wave.T

@@ -34,7 +34,7 @@ JOBS={
                                   "PASS reindexed pre-830 mV dropout, edge cuts and steady EN guards",
                                   "PASS 61 supplementary sensor refusals. Engineering HOLD only."],
     "operator/product.py":["PASS native board, netlist","FACTORY 450 OWNER U401 only"],
-    "tools/product_test.py":["PASS 399 stale","PASS 108 stale factory tables","PASS stale logger bundle, swapped applications","PASS guarded electrical equalities"],
+    "tools/product_test.py":["PASS 408 stale","PASS 108 stale factory tables","PASS stale logger bundle, swapped applications","PASS guarded electrical equalities"],
     "tools/receipt_test.py":["PASS exact blank A01 worksheet. REFUSED six altered or linked drafts and a post-read edit.",
                              "PASS unedited 54cac7d custody replay","REFUSED signed A -> B -> A.","PASS signed A -> B -> C",
                              "REFUSED archive invalid UTC timestamp","REFUSED archive future UTC timestamp",
@@ -61,6 +61,7 @@ JOBS={
                          "PASS unanchored remount rejected","UTC witness 9000000 +/- 700 us"],
     "inspection/charge_trial.py":["PASS 4500 C407 windows","PASS 324 C406 current boundaries",
                                   "PASS 2500 C406 fall traces","PASS retained zero and local under-reporting refused"],
+    "inspection/card_sag_trial.py":["PASS 216 U801 opening captures, 42 retained A08 files and 61 refusals. Synthetic HOLD."],
     "inspection/interlock_trial.py":["PASS 24 isolation profiles and 12 actual phase records, six card-side controls, scope provenance and terminal clearance",
                                       "PASS 808 independent interlock refusals",
                                       "PASS 157 independent charger refusals and 9 ordered U406 release paths",
@@ -386,7 +387,7 @@ def guard(record=False):
                 "Stop TX before power-off","automatic isolation on a power fault","RUN_DIV")),
                 "missing J201 power safeguards")
     require(all(label in itp for label in ("R128 39 mΩ","WSL1206R0390FEA","38.61–39.39 mΩ",
-            "R1007–R1010 CRCW040256R0FKED","R131 and R136 47 mΩ","R176 33 mΩ","R177 33 mΩ","R175 232 kΩ","R165 and R184 each CRM2512-FX-4R70ELF","R174 400 kΩ","3V3_SERIES","L121 is 22 µH","R126 2.00 kΩ","C139 39 pF","R808 53.6 kΩ","R807 47 Ω CRCW060347R0FKEA C511383","R822 150 Ω","C181564","C812 100 nF","U1402","R1405","R1406","TPS57112CQRTERQ1","R166 619 Ω","R155 and R157 12.7 kΩ","7–8 and 12–13","R810 7.68 kΩ","TNPW06037K68BEEA","R416 110 kΩ","U1404 TLV4041R5DBVR","R830 19.6 kΩ","R831 470 kΩ","C1415 27 pF 100 V GCM1885C2A270FA16D C2176861","R829 68.1 kΩ","R812 100 kΩ","R185 10 kΩ","R819 10 kΩ","R820 10 kΩ","R821 14.3 Ω","C811 16 pF","R811 4.53 kΩ","C2075111","131 E920 dedicated lands","R826 33.2 kΩ","C816 27 pF","R1401 4.99 kΩ RNCF0603TKW4K99 2 ppm/K and R1404 14 Ω RT0603BRD0714RL Global","100 V 1% D suffix at C135 C2176758, C810 C882573, C811 C17345794 and C816 C2176861","U406 74AUP1G97GW,125","R415 CRCW08053R30FKEAHP","C408 and C411","R164 4.42 kΩ","R203 1 kΩ","R201 12 kΩ","TPS389025QDSERQ1","74AUP2G17GW,125","U807","U809","U1403","DMG2302UKQ-7","R816 40.2 kΩ","PLTU0805U1003LST5","RN73H1JTTD3322A05","C2404500","R134 2.87 kΩ","R135 20 MΩ RTT032005FTP","R125 19.1 kΩ","R133 33.2 kΩ","C134 5.1 nF","C135 150 pF","D1111 band faces −X","R183 19.1 kΩ C861184","C810 470 pF","D122 BZT52H-A24-QX C7507867 marking GJ","C1331247","C17345338","C882573","R827 1 kΩ","R159 1.13 kΩ","R167 2.32 kΩ","C141 2.2 nF","R814 33.2 kΩ","R818 22.6 kΩ",
+            "R1007–R1010 CRCW040256R0FKED","R131 and R136 47 mΩ","R176 33 mΩ","R177 33 mΩ","R175 232 kΩ","R165 and R184 each CRM2512-FX-4R70ELF","R174 400 kΩ","3V3_SERIES","L121 is 22 µH","R126 2.00 kΩ","C139 39 pF","R808 53.6 kΩ","R807 47 Ω CRCW060347R0FKEA C511383","R822 150 Ω","C181564","C812 100 nF","U1402","R1405","R1406","TPS57112CQRTERQ1","R166 619 Ω","R155 and R157 12.7 kΩ","7–8 and 12–13","R810 7.68 kΩ","TNPW06037K68BEEA","R416 110 kΩ","U1404 TLV4041R5DBVR","R830 19.6 kΩ","R831 470 kΩ","C1415 27 pF 100 V GCM1885C2A270FA16D C2176861","R829 68.1 kΩ","R812 100 kΩ","R185 10 kΩ","R819 10 kΩ","R820 10 kΩ","R821 14.3 Ω","C811 16 pF","R811 4.53 kΩ","C2075111","131 E920 dedicated lands","R826 33.2 kΩ","C816 27 pF","R1401 4.99 kΩ RNCF0603TKW4K99 2 ppm/K and R1404 14 Ω RT0603BRD0714RL Global","100 V 1% D suffix at C135 C2176758, C810 C882573, C811 C17345794 and C816 C2176861","U406 74AUP1G97GW,125","R415 CRCW08053R30FKEAHP","C408 and C411","R164 4.42 kΩ","R203 1 kΩ","R201 12 kΩ","TPS389025QDSERQ1","74AUP2G17GW,125","U807","U809","U1403","DMG2302UKQ-7","R816 40.7 kΩ KOA RN73H1JTTD4072A05 C4088877","±5 ppm/K including cold","0.050 mm per axis with yaw ≤1°","PLTU0805U1003LST5","RN73H1JTTD3322A05","C2404500","R134 2.87 kΩ","R135 20 MΩ RTT032005FTP","R125 19.1 kΩ","R133 33.2 kΩ","C134 5.1 nF","C135 150 pF","D1111 band faces −X","R183 19.1 kΩ C861184","C810 470 pF","D122 BZT52H-A24-QX C7507867 marking GJ","C1331247","C17345338","C882573","R827 1 kΩ","R159 1.13 kΩ","R167 2.32 kΩ","C141 2.2 nF","R814 33.2 kΩ","R818 22.6 kΩ",
             "rear SMT first","one front reflow for U201","MSL 3","J401 against the approved 100–120 µm",
             "≤250 °C peak","C407 secondary installation only after both reflows","105 °C maximum",
             "seven Micro-Fit headers with 42 contacts","C175 22 µF","U802 through U805","R809 1.05 kΩ","TS3USB221AQRSERQ1","R807 47 Ω","R822 150 Ω high-power CRCW0603150RFKEAHP C843917","C812 100 nF")),"incomplete assembly contract")
@@ -399,6 +400,10 @@ def guard(record=False):
     atp=(Q/"ATP.md").read_text()
     require("all three U151 inputs" in atp and "232 kΩ R175" in atp and "U151 at 580–1075 kHz" in atp and
             "570–1090 kHz" in atp and "±1%" in atp and "U1402" in atp and "six retained card-only cases" in atp,"incomplete logic converter limits")
+    require(all(t in atp for t in ("216 supplemental U801 interruptions","800 ns","≤300 mV",
+                                   "Preserve the 42 original records")) and
+            all(t in itp for t in ("RN73H1JTTD4072A05 C4088877","±5 ppm/K including cold",
+                                    "0.050 mm per axis with yaw ≤1°")),"incomplete card veto survey")
     require(all(t in atp for t in ("both orientations at both ends","L1, L4 and L6","A04 waveform matrix",
                                    "INT, SCK, MOSI, CS and MISO","3.60 V screen")) and
             all(t in capture for t in ("A04 interface qualification","15 Ω host","direct host or hub",

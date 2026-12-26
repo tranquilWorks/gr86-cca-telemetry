@@ -9,7 +9,7 @@
   "sha256": {
     "buck/inlet.py": "0ae7d69f7db3d5ab839a2656f72148ec43dd764ee49709f98e197843442f8e6d",
     "buck/input_check.py": "894a35cda1dbc6f6ce5860cf2231d4170da452ea9ffd76e1f5d6b41bcdeaab81",
-    "buck/input_clamp.py": "bb4ed2ed14465f8b4353d6cfd02312c4cc5a48be128e1972954818a0c31f0ad5",
+    "buck/input_clamp.py": "9fedbcc08484177e49f8d7408ef375d5cd190ff6417cb1de0883edcd25aaac55",
     "buck/input_derate.py": "e9e01515146ce0ff2fa43ad9f8b45a94ca465a774eab15543cf8062a5c8bb3c0",
     "buck/input_display.py": "e124cc97c4001d6cd7000405463c8566ec8754a604bff5443ebf05c2e82af7e4",
     "buck/input_keyed.py": "3f43462cf0eec0422ba86a5382ffeadef4dc827cdba2d4593364bca51386c1dc",
@@ -18,8 +18,8 @@
     "buck/input_surge.py": "5dda3808dc28846b061aad979288a576c3d29d62f9c6290077d79fb092c0f934",
     "buck/protection.py": "165d0967a1172e7928b6f5a9bcf462762cbca210c00785371afb484707782aca",
     "buck/watch-tvslead-HOLD.csv": "bc591314fbb29c3b1a0e3dd94552d614f745398ac8071dca0d93cf5e95f18999",
-    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
-    "checks/native.xml": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
+    "cad/GR86_Rev1.kicad_pcb": "5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0",
+    "checks/native.xml": "98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6",
     "checks/tracker-DC-HOLD.csv": "a7e8c5bbce8e36793c671f9c54ae9538f5ad575effb9e0db3f9230fb77090d04",
     "checks/tracker-cold-HOLD.csv": "6f4bdfba03eebb9a485629dbce66a80580cf6537dfce45eadf36d7fe3dde5abb",
     "checks/tracker-key-HOLD.csv": "06f00eb3409232eff6dfd66a0bdf70a8318de7fb5b33de41f857d4c65ceeeafc",
@@ -27,7 +27,7 @@
     "design/prereg.py": "ef9279d02a0bccfd9a5e56cebb45acf0967af98b8b8ad6f5b879fdc3526371c8",
     "design/tracker.py": "b3d0495acb2f7269934ef2cb2774d41de56e139680fff7350fe1c8c83c0deaac",
     "design/tracker_model.py": "73f3783105e61c1a3e998d54268732703733c85d14c6fcaf3a191dc1fce46652",
-    "parts.json": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d",
+    "parts.json": "d0ad88c5f03875424a679351a4cca9dce8a5f5037e23ad2b6ad7938ab5775505",
     "thermal/additional-HOLD.csv": "ac52f5201f9232416ef800bb7cbac6394f8a3739ae59400250e47ec12567a035",
     "thermal/loads.py": "fc5205fd6d34bbc7d7543ce8fb4b14692b220a9fba93f4d58631621279ebe9fc",
     "thermal/supply-HOLD.csv": "a34fe49a6a3e73522dadd58069cf51db7cfaa00f506e66adf2d1c35bce767591"

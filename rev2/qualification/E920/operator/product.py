@@ -134,7 +134,7 @@ def design():
         ('U808', '74AUP1G14GW,125'), ('C813', 'GCM188R71H104KA57D'), ('C814', 'GCM188R71H104KA57D'),
         ('U1402', 'TPS3808EG33DBVRQ1'), ('R818', 'TNPW060322K6BEEA'), ('C138', 'C0805X223J5GECAUTO'),
         ('R811', 'TNPW06034K53BEEA'), ('R812', 'PLTU0805U1003LST5'), ('R813', 'RNCF0603TKW10K0'),
-        ('R814', 'RN73H1JTTD3322A05'), ('R815', 'RNCF0603TKW10K0'), ('R816', 'TNPW060340K2BEEA'),
+        ('R814', 'RN73H1JTTD3322A05'), ('R815', 'RNCF0603TKW10K0'), ('R816', 'RN73H1JTTD4072A05'),
         ('R817', 'RNCF0603TKW10K0'), ('C170', 'C0603C221F5GACAUTO'), ('R138', 'RNCF0603BTE15R8'),
         ('R140', 'RC0603FR-07680KL'), ('C141', 'GRM1885C1H222JA01D'), ('C132', 'C0603C152F5GACAUTO'),
         ('C135', 'GCM1885C2A151FA16D'), ('C810', 'GCM1885C2A471FA16D'), ('R135', 'RTT032005FTP'),
@@ -167,7 +167,7 @@ def design():
                 for r in ("R1007","R1008","R1009","R1010")) and
             all(parts[r]["LCSC"]==code for r,code in (
                 ("C811","C17345794"),("C802","C2404500"),("C805","C2404500"),
-                ("R811","C2075111"),("R816","C2088702"),("R821","C1696796"),("R1401",""),("R162","C3942722"),("R1404",""),("C135","C2176758"),("R812",""),
+                ("R811","C2075111"),("R816","C4088877"),("R821","C1696796"),("R1401",""),("R162","C3942722"),("R1404",""),("C135","C2176758"),("R812",""),
                 ("R133","C4071841"),("R814","C4071841"),("R810","C2075625"),
                 ("L121","C1331247"),("D122","C7507867"),("C134","C17345338"),("C810","C882573"))),
             "wrong E920 part code or 0805 pattern")
@@ -202,13 +202,13 @@ def design():
     require(parts["U801"]["MPN"]=="TPS22917DBVR","wrong SD switch")
     require(parts["R810"]["Footprint"]=="RevB:E920_TNPW_0603" and parts["R810"]["LCSC"]=="C2075625","wrong Vishay SD pulldown land or code")
     require(parts["R812"]["Footprint"]=="RevB:E920_PLTU0805" and
-            all(parts[k]["Footprint"]=="RevB:E920_RN73H_1J" for k in ("R133","R814")) and
+            all(parts[k]["Footprint"]=="RevB:E920_RN73H_1J" for k in ("R133","R814","R816")) and
             all(parts[k]["Footprint"]=="RevB:E920_GCM18_C0G" for k in ("C810","C811")) and
             parts["R821"]["Footprint"]=="RevB:E912_CPF_0603" and
             parts["R1401"]["Footprint"]=="RevB:E95_R1401" and
             all(parts[k]["ProcurementRoute"]=="JLC_GLOBAL" and parts[k]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1" for k in ("R1401","R1404")) and
             parts["R1404"]["Footprint"]=="RevB:R_0603_1608Metric" and
-            all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R809","R811","R816")) and
+            all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R809","R811")) and
             all(parts[k]["Footprint"]=="RevB:R_0603_1608Metric" and parts[k]["LCSC"]=="C2482678" and
                 parts[k]["MPN"]=="RNCF0603TKW10K0" for k in ("R123","R132","R185","R813","R815","R817","R819","R820")),
             "wrong warning footprint or identity")
@@ -238,12 +238,12 @@ def design():
         "MURATA_GCM21":"C134",
         "PLTU0805":"R812",
         "PW0014A":"U802",
-        "RN73H_1J":"R133 R814",
+        "RN73H_1J":"R133 R814 R816",
         "RSE0010A":"U806",
         "RTE0016F":"U151",
         "SOT353_1":"U1403 U808 U809",
         "SOT363_2":"U406 U805 U807",
-        "TNPW_0603":"R1104 R1405 R1406 R159 R164 R166 R167 R201 R204 R416 R509 R532 R808 R809 R810 R811 R816 R818 R826 R827 R829 R830",
+        "TNPW_0603":"R1104 R1405 R1406 R159 R164 R166 R167 R201 R204 R416 R509 R532 R808 R809 R810 R811 R818 R826 R827 R829 R830",
     }
     require(sum(len(group.split()) for group in land_groups.values())==131,"revised land count")
     for suffix,group in land_groups.items():

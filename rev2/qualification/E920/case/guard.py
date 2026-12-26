@@ -95,7 +95,7 @@ def check_thermal(d):
         for r in d['direct']),'wall perturbation')
     require(len(d['contact-replay'])==30 and all(r['matches_previous']=='True'
         for r in d['contact-replay']),'prior coupling')
-    # Pin the regenerated 254 predictions and require the original gates.
+    # Pin the regenerated 255 predictions and require the original gates.
     # The 0.5 K/W wall also fails at the largest contact loss. A result
     # merely having the same sign as the 190 control is insufficient.
     coupled=d['coupling']
@@ -110,16 +110,16 @@ def check_thermal(d):
             and (q['compatible']=='True')==(q['within']=='14')==(ok and q['transfer_le_source']=='True'),
             'contact gate or power balance')
     for mode,plate,spares in [
-            ('centered','1',(.2633144295,.07995793341,-.1741380703)),
-            ('guaranteed','1',(-.1316632534,-.3341472412,-.9554732216)),
-            ('guaranteed','0.5',(1.256240687,.6842473912,-.1531655144))]:
+            ('centered','1',(.2633348998,.07997866823,-.1741169688)),
+            ('guaranteed','1',(-.1316421599,-.3341258614,-.9554698377)),
+            ('guaranteed','0.5',(1.256260795,.684250286,-.1531624346))]:
         for contact,spare in zip(('290.3094','340.3094','415.3094'),spares,strict=True):
             q=rows.get((mode,'all','10',contact,plate,'35','50'))
             require(q is not None and same(q['least_spare_K'],spare) and
                     int(q['within'])==(14 if spare>=0. else 7),'ideal contact')
     q=rows.get(('guaranteed','rear','10','290.3094','1','35','50'))
     require(q is not None and q['hot']=='C407' and q['within']=='0' and
-            same(q['least_spare_K'],-2.106083847),'rear only')
+            same(q['least_spare_K'],-2.106080294),'rear only')
 
     require(len(d['plate-check'])==18 and all(float(q['max_residual_W'])<1.e-8 and
         float(q['balance_W'])<1.e-6 and float(q['reciprocity_K_W'])<1.e-6 for q in d['plate-check']),

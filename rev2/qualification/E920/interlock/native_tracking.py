@@ -59,7 +59,12 @@ def verify(aged=False):
         if rc<=4.25:
             require(min(hold,clear,ref-3.11605)>0,("reference RC",rc))
         if rc>=7.50:
-            require(clear<0,("lost 1 nF counterexample",rc))
+            # The earlier 40.2 kΩ branch failed here. Recheck the original
+            # negatives independently even if the new margin is positive.
+            with (BASE/"controls"/"254"/(key+"-HOLD.csv")).open() as f:
+                prior=list(csv.DictReader(f))
+            require(len(prior)==len(rows) and min(float(r["off"+str(i)])
+                    for r in prior)<0,("lost issue 254 capacitor control",rc))
     require(max(peak("gap"),peak("imax")*.2065)<=.05,"socket loss budget")
     require(low("ref_min")>0 and low("ref_life")>0 and low("ref_raw")>0 and low("ref_severe")<0 and low("legacy")<0,
             "U804B differential margins")

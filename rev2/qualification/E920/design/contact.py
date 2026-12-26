@@ -61,6 +61,9 @@ SEPARATE=('16SVT100M','TCJB476M010R0070','PXTE010M477E040STU')
 
 def dimensions(k,p):
     g=group(k,p)
+    if g=='RN73H1J':
+        assert LIMITS[g]==SPECS[g][3:]
+        return 'sheet',g,LIMITS[g]
     if g:return 'reflow',g,SPECS[g][3:]
     m=p['MPN']
     for tag,d in LIMITS.items():
@@ -162,7 +165,7 @@ def main(work,write):
             assert a>.075*.100 and xmin>.075
             u,xe=sweep(land,d,.175)
             if bmax>.175:assert u>.075*.100 and xe>.075
-            if ref in ('R133','R814'):assert xe<.075
+            if ref in ('R133','R814','R816'):assert xe<.075
             # Sign matters. Keep all failed challenges in the report.
             rows.append(dict(ref=ref,pin=pad['num'],MPN=p['MPN'],basis=code,model=g,
                 Lmin=d[0],Lmax=d[1],Wmin=d[2],wrap_min=d[3],gap=2*center.x-length,

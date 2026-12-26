@@ -33,6 +33,7 @@ SPECS={
     'CRCW06':(.75,.75,1.,1.50,1.65,.75,.10),
     'CRCW06HP':(.75,.75,1.,1.50,1.70,.75,.10),
     'TNPW06':(.70,.90,1.,1.5,1.6,.75,.10),
+    'RN73H1J':(1.,.50,.60,1.4,1.8,.70,.20),
 }
 def group(ref,p):
     m=p.get('MPN','')
@@ -43,13 +44,16 @@ def group(ref,p):
     if m=='GRM32EC72A106KE05L':return 'Murata32'
     if m.startswith(('CGA3','CGA4')):return m[:4]
     if m.startswith(('C0603','C0805','C1210')) and p['Manufacturer']=='KEMET':return 'KEMET'+m[1:3]
+    if ref in ('R133','R814','R816'):
+        assert m==('RN73H1JTTD4072A05' if ref=='R816' else 'RN73H1JTTD3322A05')
+        return 'RN73H1J'
     if ref=='R807':
         assert m=='CRCW060347R0FKEA'
         return 'CRCW06'
     if ref in ('R822','R828'):
         assert m=={'R822':'CRCW0603150RFKEAHP','R828':'CRCW0603220RFKEAHP'}[ref]
         return 'CRCW06HP'
-    if ref in ('R532','R416','R204','R201','R1104','R810','R829','R830','R159','R164','R166','R167','R509','R808','R809','R811','R816','R818','R826','R827','R1405','R1406'):
+    if ref in ('R532','R416','R204','R201','R1104','R810','R829','R830','R159','R164','R166','R167','R509','R808','R809','R811','R818','R826','R827','R1405','R1406'):
         assert m.startswith('TNPW0603')
         return 'TNPW06'
     return None
@@ -119,7 +123,7 @@ def main(work,write):
     selected={r:group(r,p) for r,p in parts.items()if r.startswith(('C','R')) and not p['dnp'] and group(r,p)}
     by_group=Counter(selected.values())
     print('Reflow checks',by_group)
-    assert by_group==dict(Murata18=75,Murata31=3,Murata32=2,CRCW12HP=1,CGA3=3,CGA4=5,KEMET06=6,KEMET08=4,KEMET12=2,TNPW06=22,CRCW08HP=1,CRCW06HP=2,CRCW06=1)
+    assert by_group==dict(Murata18=75,Murata31=3,Murata32=2,CRCW12HP=1,CGA3=3,CGA4=5,KEMET06=6,KEMET08=4,KEMET12=2,TNPW06=21,RN73H1J=3,CRCW08HP=1,CRCW06HP=2,CRCW06=1)
     plots={l:tuple(objects(work/'readback/films',e+s) for s in 'sp') for l,e in ((0,'t'),(5,'b'))}
     prior=json.loads((work/'e919.json').read_text())
     rows=[]
@@ -146,10 +150,15 @@ def main(work,write):
             ratio=paste.area/(.120*paste.length)
             assert ratio>=.66
             args=(c,p.x,*pad['size'],SPECS[g])
-            area,length,width,inset,ystop=screen(*args)
+            tight=g=='RN73H1J'
+            shift,yaw=(.05,1) if tight else (.175,2)
+            area,length,width,inset,ystop=screen(*args,shift=shift,yaw=yaw)
+            if tight:
+                assert length>=.095 and width>=.340,(ref,length,width)
+                reject(*args,shift=.175,yaw=2)
             reject(*args,shift=.7)
-            reject(aff.translate(c,.025,0),*args[1:])
-            reject(c,p.x+.01,*args[2:])
+            reject(aff.translate(c,.025,0),*args[1:],shift=shift,yaw=yaw)
+            reject(c,p.x+.01,*args[2:],shift=shift,yaw=yaw)
             n+=3
             old=next((q for q in prior['p']if q['ref']==ref and q['num']==pad['num']),None)
             loss=(sh.Polygon(old['poly'][0]).area-paste.area) if old else None
@@ -157,7 +166,7 @@ def main(work,write):
                 prior_land=base['part'] if base else '',gap_mm=2*p.x-pad['size'][0],length_mm=pad['size'][0],
                 width_mm=pad['size'][1],paste_mm2=paste.area,old_copper_less_new_paste_mm2=loss,
                 area_ratio_120um=ratio,registered_overlap_mm2=area,axial_mm=length,transverse_mm=width,
-                certificate_inset_mm=inset,certificate_half_width_mm=ystop,status='HOLD'))
+                shift_per_axis_mm=shift,yaw_deg=yaw,certificate_inset_mm=inset,certificate_half_width_mm=ystop,status='HOLD'))
         assert n==6
     by_pair={}
     for r in rows:
@@ -167,8 +176,8 @@ def main(work,write):
         v=min(rows,key=lambda r:r[col])
         print(col,v['ref'],v[col])
     check('reflow-HOLD.csv',rows,write)
-    check('reflow-HOLD.json',dict(**identity,groups=by_group,lands=len(rows),negative_tests=3*len(rows),
-          shift_per_axis_mm=.175,yaw_degrees=2,manufacturing='HOLD'),write)
+    check('reflow-HOLD.json',dict(**identity,groups=by_group,lands=len(rows),negative_tests=3*len(rows)+6,
+          tight_group='RN73H1J',tight_axis_mm=.050,tight_yaw_degrees=1,shift_per_axis_mm=.175,yaw_degrees=2,manufacturing='HOLD'),write)
 
 if __name__=='__main__':
     assert __debug__ and sys.argv[2:] in ([],['--write'])

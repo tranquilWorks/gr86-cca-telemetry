@@ -2,11 +2,11 @@
 
 **Disposition — keep the issued assembly on HOLD.** The added SENSOR_REG pickup traces are fitted in issue 254. The lifted-source discharge arrangement documented here remains an experiment. It saves launch current under specific device assumptions and can reduce reverse feedback excursion. Its new source impedance couples shunt current and return displacement to the regulated voltage. The available data do not bound the resulting transients, charging delay, switching loss or temperature drift tightly enough to approve the experiment. Neither lot is cleared.
 
-Use the 254 [copper replay](copper-HOLD.csv), [port sensitivity](tracking-HOLD.csv), [issued regulator](../buck/PORTS.md), [active rectifier limits](../oil_study/README.md) and [HF study](../hf_study/README.md) together. The label `253` identifies the unchanged electrical comparison with the 220 nF capacitor. All local geometry in this folder comes from the 254 CAD. Archived measurements and the unbuilt circuit carry no physical release credit.
+Use the 255 [copper replay](copper-HOLD.csv), [port sensitivity](tracking-HOLD.csv), [issued regulator](../buck/PORTS.md), [active rectifier limits](../oil_study/README.md) and [HF study](../hf_study/README.md) together. The label `253` identifies the unchanged electrical comparison with the 220 nF capacitor. All local geometry in this folder comes from the 255 CAD. Archived measurements and the unbuilt circuit carry no physical release credit.
 
 ## Reproduce
 
-Use the [buck replay tools](../buck/REPLAY.md) from E920. Include the same K9 Python, CAM interpreter, C++ compiler and ngspice. The quick check uses the standard library, validates inputs and outcomes and deliberately corrupts twenty fields in memory. The full check extracts the published board from an isolated copy, reproduces the missing-strap control, solves all tables in individual temporary directories and rechecks the manifest. One worker is the default, with a maximum of two here. Logs distinguish numerical matches from electrical misses.
+Use the [buck replay tools](../buck/REPLAY.md) from E920. Include the same K9 Python, CAM interpreter, C++ compiler and ngspice. The quick check uses the standard library, validates inputs and outcomes and deliberately corrupts twenty-two fields in memory. The full check extracts the published board from an isolated copy, reproduces the missing-strap control, solves all tables in individual temporary directories and rechecks the manifest. One worker is the default, with a maximum of two here. Logs distinguish numerical matches from electrical misses.
 
 ~~~sh
 python3 -B launch_study/verify.py
@@ -14,6 +14,8 @@ SD_JOBS=2 python3 -B launch_study/verify.py --deep
 ~~~
 
 ## Issued sense connection
+
+The [domain comparison](domains-HOLD.csv) reads the compressed K9 extraction from 254 and a direct extraction from the issued board. R816 changed on the rear. The positive SENSOR_REG network and all four local sparse GND systems are identical after copper union, line-width challenge, grid clipping and electrode assignment. Each of the five GND grids reaching the connectors changes by 84 to 134 vertices. The terminal steps use fresh connector matrices. The two calculations retain their separate return paths.
 
 The [four-terminal extraction](sense.py) references positive transfer to U1401.8 and return transfer to U1401.4. Deleting just the two 0.38 mm front traces from (36.788736,70.177864) through (37.1666,69.8) to (37.925,69.8) reproduces an open R1401.1 in the 80% line-width, 0.04 mm grid challenge. The normal route gives 15.531 mΩ to R1401.1 there and 16.246 mΩ with a 0.05 mm shifted grid. These are numerical width and connectivity trials. Inspect the actual neck at fabrication limits. No physical failure rate can be inferred.
 

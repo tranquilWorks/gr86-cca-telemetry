@@ -429,7 +429,7 @@ def sd_power(emit):
         # evaluate a 240mA CPU and all 230mA auxiliary consumers.
         rush=c*3.46/edge
         # Include R816 + R817 socket sensing in addition to the R809 bleed.
-        bleed=.000050+3.46*(1./(1050*.9875)+1./(40200*.989875+10000*.99765-.19)) if chip=="TPS22917" else 0.
+        bleed=.000050+3.46*(1./(1050*.9875)+1./(40700*.99375+10000*.99765-.35)) if chip=="TPS22917" else 0.
         require(bleed<=.0036,"combined switched load")
         rest=.240+.230+bleed+.005+PROTECTION_A
         a=V5_FULL+(rest+rush)*3.46/(.8*4.55)

@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>cad/GR86_Rev1.kicad_sch</source>
-    <date>2026-12-26T01:35:56+0000</date>
+    <date>2026-12-26T05:51:54+0000</date>
     <tool>Eeschema 9.0.9</tool>
     <sheet number="1" name="/Vehicle_Interconnect/" tstamps="/a5504a57-4dd6-581d-ab8e-27ba62b099c2/">
       <title_block>
@@ -15259,33 +15259,33 @@
       <tstamps>b146d520-c270-5cd2-b5ae-90ab33afd8a8</tstamps>
     </comp>
     <comp ref="R816">
-      <value>40.2k /0.1% 25ppm</value>
-      <footprint>RevB:E920_TNPW_0603</footprint>
-      <datasheet>https://www.vishay.com/docs/28758/tnpw_e3.pdf</datasheet>
+      <value>40.7k /0.05% 5ppm</value>
+      <footprint>RevB:E920_RN73H_1J</footprint>
+      <datasheet>https://www.koaspeer.com/pdfs/RN73H.pdf</datasheet>
       <description>Sense actual socket power downstream of U801.</description>
       <fields>
-        <field name="MPN">TNPW060340K2BEEA</field>
-        <field name="Manufacturer">Vishay</field>
-        <field name="Height">0.65 mm review envelope</field>
+        <field name="MPN">RN73H1JTTD4072A05</field>
+        <field name="Manufacturer">KOA Speer</field>
+        <field name="Height">0.55 mm review envelope</field>
         <field name="Assembly">FACTORY_SMT</field>
-        <field name="SupplierMPN">TNPW060340K2BEEA</field>
-        <field name="LCSC">C2088702</field>
+        <field name="SupplierMPN">RN73H1JTTD4072A05</field>
+        <field name="LCSC">C4088877</field>
         <field name="ProcurementRoute">JLC_LIBRARY_RECHECK</field>
-        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C2088702</field>
+        <field name="ProcurementURL">https://jlcpcb.com/partdetail/C4088877</field>
         <field name="Qualification">E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article.</field>
-        <field name="Footprint">RevB:E920_TNPW_0603</field>
-        <field name="Datasheet">https://www.vishay.com/docs/28758/tnpw_e3.pdf</field>
+        <field name="Footprint">RevB:E920_RN73H_1J</field>
+        <field name="Datasheet">https://www.koaspeer.com/pdfs/RN73H.pdf</field>
         <field name="Description">Sense actual socket power downstream of U801.</field>
       </fields>
       <libsource lib="H2" part="R_5d114dc" description=""/>
-      <property name="MPN" value="TNPW060340K2BEEA"/>
-      <property name="Manufacturer" value="Vishay"/>
-      <property name="Height" value="0.65 mm review envelope"/>
+      <property name="MPN" value="RN73H1JTTD4072A05"/>
+      <property name="Manufacturer" value="KOA Speer"/>
+      <property name="Height" value="0.55 mm review envelope"/>
       <property name="Assembly" value="FACTORY_SMT"/>
-      <property name="SupplierMPN" value="TNPW060340K2BEEA"/>
-      <property name="LCSC" value="C2088702"/>
+      <property name="SupplierMPN" value="RN73H1JTTD4072A05"/>
+      <property name="LCSC" value="C4088877"/>
       <property name="ProcurementRoute" value="JLC_LIBRARY_RECHECK"/>
-      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C2088702"/>
+      <property name="ProcurementURL" value="https://jlcpcb.com/partdetail/C4088877"/>
       <property name="Qualification" value="E9.20 engineering HOLD. Verify exact grade, intake, placement, limits and first article."/>
       <property name="Sheetname" value="SD_Interlock"/>
       <property name="Sheetfile" value="SD_Interlock.kicad_sch"/>

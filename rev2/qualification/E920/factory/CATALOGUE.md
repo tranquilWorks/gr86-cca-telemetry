@@ -21,22 +21,24 @@ The [December 17 authenticated offers](../../../reviews/B3-E9/3e4f6ba/jlc/offers
 3. **Factory placement** needs exceptions resolved. [C177](https://jlcpcb.com/partdetail/C17323569), [F1101](https://jlcpcb.com/partdetail/C3163938) and [D101](https://jlcpcb.com/partdetail/C7310058) show `manualWeld` despite the SMT plan. Require automated factory SMT acceptance on the exact package or accepted Global tape with that same process. Keep the original 52 secondary joints. [C308912](https://jlcpcb.com/partdetail/C308912) has a blank brand marker at C1404/C1405. Require traceability to KYOCERA AVX [TCJB476M010R0070](https://www.lcsc.com/product-detail/C308912.html). The only permitted part-number normalization drops one leading zero for the four Molex 043045 references by part number. Check all seven sites and plating against the original drawing.
 4. **Balances** need new receipts for all 215 MPNs. The visible `canPresaleNumber` field is zero on 58 lines, below the first trial quantity on 73 and below the pooled trial quantity on 76. These are overlapping search priorities. For example [R503](https://jlcpcb.com/partdetail/C861352) shows zero and a minimum of 403. Ask for an exact Global comparison using the intake plan. Verify all catalogue identities again against the [manufacturer and process review](INTAKE.md). No consignment, direct distributor order, substitute or extra hand operation.
 
+5. **R816** now uses [C4088877](https://jlcpcb.com/partdetail/C4088877) at $0.6062 for the net 25. The minimum is 15 and the public presale counter reads zero. Seek verified supply, exact tape and [extended TCR evidence](INTAKE.md) including R133 and R814. C2088702 is a rejected predecessor.
+
 ### Budget sensitivity in US dollars
 
 | Public price experiment | Pieces | Parts total | Per board |
 |---|---:|---:|---:|
-| Net 25 | 11,250 | 5,538.30 | 221.53 |
-| Net 50 pooled | 22,500 | 10,328.26 | 206.57 |
-| One setup with quantity pressure | 92,356 | 6,344.34 | 253.77 |
-| Two setups with shared purchase and quantity pressure | 98,387 | 10,958.03 | 219.16 |
-| Hypothetical cheapest displayed tier for every MPN at net 25 | 11,250 | 3,866.45 | 154.66 |
+| Net 25 | 11,250 | 5,548.11 | 221.92 |
+| Net 50 pooled | 22,500 | 10,348.03 | 206.96 |
+| One setup with quantity pressure | 92,338 | 6,350.43 | 254.02 |
+| Two setups with shared purchase and quantity pressure | 98,387 | 10,977.80 | 219.56 |
+| Hypothetical cheapest displayed tier for every MPN at net 25 | 11,250 | 3,866.82 | 154.67 |
 
-Use the interval containing each quantity. Twelve headline prices differ from their first tier. The pressure cases use the maximum of prior applicable purchase floors, the displayed preorder minimum and one or two independent setup needs. Each setup takes the larger of the two visible placement floors and net plus the larger loss. This tests sensitivity to high published minima without assuming full reels or spare transfers. Only authenticated terms can establish pack rounding, allocation, storage loss or actual pricing.
+Use the interval containing each quantity. Round independent USD totals to cents, nearest with ties upward. Eleven headline prices differ from their first tier. The pressure cases use the maximum of prior applicable purchase floors, the displayed preorder minimum and one or two independent setup needs. Each setup takes the larger of the two visible placement floors and net plus the larger loss. This tests sensitivity to high published minima without assuming full reels or spare transfers. Only authenticated terms can establish pack rounding, allocation, storage loss or actual pricing.
 
 The two largest lines, [C2482678](https://jlcpcb.com/partdetail/C2482678) and [C2601959](https://jlcpcb.com/partdetail/C2601959), contribute $41.95 per board at 25. Even the most favorable hypothetical tier total exceeds $150 before bare PCB, assembly, loss, fixtures, freight, taxes, U401 or test. This is a cost warning. It supplies no binding lower bound on negotiated pricing. Compare authenticated separate and pooled landed quotes before spending money.
 
 ### Reproduction and supplier evidence
 
-Run `python3 -B factory/catalogue.py` from E920. It compares all 215 records, regenerates the plan and blank form in memory and tests 23 rejection cases including lookalike parts, exception flags, stale terms, short allocation, duplicate IDs and changed receipts. With the original snapshot, add `--pages DIRECTORY` for byte comparison from files named `short-C<number>.html`. A refresh belongs in a separate dated review.
+Run `python3 -B factory/catalogue.py` from E920. It compares all 215 records, regenerates the plan and blank form in memory and tests 27 rejection cases including lookalike parts, exception flags, stale terms, short allocation, duplicate IDs and changed receipts. With the original snapshot, add `--pages DIRECTORY` for byte comparison from files named `short-C<number>.html`. A refresh belongs in a separate dated review.
 
 For later authenticated terms make an external copy of [the response form](response-20261226-HOLD.csv) per scenario. Follow the [intake requirements](README.md). Keep the public key as the candidate code. For Global record the accepted supply SKU separately. Require `CONFIRMED` for `buy_status_resolved` on L121, `OEM_trace` on C1404/C1405 and `automated_SMT` on the three mismatches only. Leave each inapplicable exception field empty. Supply evidence files named by their lowercase SHA-256 with no extension. Run `python3 -B factory/catalogue.py --quote FILE --evidence DIRECTORY`. Inspect each original for authority, applicability, actual dates, allocation and fees. The program checks integrity, flags and arithmetic only. No result authorizes buying or manufacturing.

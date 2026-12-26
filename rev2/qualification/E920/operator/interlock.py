@@ -97,7 +97,9 @@ def read(root,name,expect=None,binary=False):
 
 
 def trial(event,mode,stimulus):
-    card=stimulus in veto.TRIGGERS
+    # The supplemental open-path sweep uses the full card veto. It
+    # cannot replace any of the original 42 slots in bundle().
+    card=stimulus in veto.TRIGGERS or stimulus=='open'
     keys=set(MEASURE)|set(veto.FIELDS if card else ())
     check(type(event) is dict and event.keys()==keys and all(
         type(x) is int and abs(x)<=10**12 for x in event.values()),'event fields')

@@ -1,4 +1,4 @@
-"""Independent 254 oil-port analysis. All results carry HOLD status."""
+"""Independent 255 oil-port analysis. All results carry HOLD status."""
 from pathlib import Path
 import argparse
 import csv
@@ -18,6 +18,7 @@ sys.path.insert(0, str(E / 'auxiliary'))
 
 import bleed
 import conditions
+import four_site
 import gain
 import ground
 import pmgate
@@ -122,6 +123,7 @@ def run():
     selected.dynamics(emit)
     conditions.surface(emit, selected.thermal(emit))
     selected.permitted(emit)
+    four_site.compare(emit)
     if args.full:
         from station_trials import station
         station(emit)

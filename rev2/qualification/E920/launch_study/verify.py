@@ -19,6 +19,9 @@ def fmt(x):
 
 
 def trial(name):
+    if name=='domains':
+        import domains
+        return list(domains.rows())
     if name=='coupled':
         import kelvin
         return list(kelvin.coupled())
@@ -111,7 +114,7 @@ def replay(name,write):
 
 # Each count fixes a population and captures failures as permanent controls.
 COUNTS = {
-    'coupled':192, 'upstream':32, 'local':1008, 'source':1260, 'extra':2016, 'charge':864, 'trim_steps':640, 'trim_wear':136, 'thin_steps':160, 'tracking':264, 'copper':913, 'estimates':1152, 'terminals':90, 'hot_edges':20, 'ground':18,
+    'domains':9, 'coupled':192, 'upstream':32, 'local':1008, 'source':1260, 'extra':2016, 'charge':864, 'trim_steps':640, 'trim_wear':136, 'thin_steps':160, 'tracking':264, 'copper':913, 'estimates':1152, 'terminals':90, 'hot_edges':20, 'ground':18,
     'timing':90, 'rebound':90, 'negative':90, 'timing20':90, 'negative20':90, 'loop':192, 'kelvin':40, 'kelvin20':40, 'kelvin33':40, 'collapse33':496, 'collapse20':496,
     'spice':128, 'harmonics':900, 'reference':576, 'stage':180,
     'adverse':1152, 'allocation':1152, 'bleed':1920, 'bounds':144, 'branches':231,
@@ -120,7 +123,7 @@ COUNTS = {
 }
 REQUIRED = {
     '../../../reviews/ASC-R2D-B3-E6-engineering/tools/extract.py',
-    '../design/foil.py','../design/foil.cpp','../thermal/artwork.py',
+    '../design/controls/254.json.xz', '../design/foil.py','../design/foil.cpp','../thermal/artwork.py',
     '../cad/GR86_Rev1.kicad_pcb', '../checks/native.xml', '../parts.json',
     '../thermal/geometry-HOLD.csv', '../hf_study/inputs-outputs.sha256',
     '../hf_study/solve.py', '../hf_study/transfer.py', '../hf_study/gain-HOLD.csv',
@@ -166,6 +169,14 @@ def dispositions(d):
     require(set(d)==set(COUNTS),'campaign coverage')
     for name,size in COUNTS.items():
         require(len(d[name])==size,'row count '+name)
+    domains=d['domains']
+    for row in domains:
+        same=all(row[col+'254']==row[col+'255']for col in ('vertices','edges','digest'))
+        require(str(same)==row['identical'] and same==(row['domain']=='local'),
+                'domain equivalence')
+    require({(r['domain'],r['profile']) for r in domains}==
+            {('local',s)for s in ('thin','fine','ordinary','cold')}|
+            {('outlets',s)for s in ('nominal','thin','fine','wide','grid')},'domain coverage')
     item,*positive=d['copper']
     require(item['case']=='open' and item['drive']==item['read']=='R1401.1' and
             item['transfer_mOhm']=='open' and item['residual_A']=='NA',
@@ -384,6 +395,7 @@ def quick():
     dispositions(tables)
     rejected=set()
     for trial_id,col,value in (
+        ('domains','identical','False'),('domains','digest254','different'),
         ('thin_steps','R1404','14.2'),('trim_wear','history','6'),
         ('tracking','kcl_uV','2'),('coupled','pre_source_V','-.01'),('coupled','lead_ns','1'),
         ('trim_steps','low','4.88'),('timing20','margin','-1'),
@@ -406,7 +418,7 @@ def quick():
             raise ValueError('escaped mutation '+trial_id+':'+col)
         finally:
             tables[trial_id][0][col]=prior
-    require(len(rejected)==20,'mutation coverage')
+    require(len(rejected)==22,'mutation coverage')
     print('Launch screens',sum(COUNTS.values()),'records,',len(rejected),'rejected mutations. Experiment only. HOLD.')
 
 

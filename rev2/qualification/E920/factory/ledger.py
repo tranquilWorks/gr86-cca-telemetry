@@ -107,7 +107,7 @@ def refresh():
         'RNCF0603TKW4K99', 'GRM1885C1H222JA01D', 'PLTU0805U1003LST5', 'RN73H1JTTD3322A05', 'RT0603BRD0714RL', 'RT0603BRD0719K1L',
         'RT0603BRD0747KL', 'RT0805BRD07232KL', 'RTT032005FTP', 'TLV9022QDRQ1',
         'TMUX1511PWR', 'TNPU06032K87AZEN00', 'TNPU120619K1BZEN00', 'TNPW0603180KBEEA',
-        'TNPW06031K05BEEA', 'TNPW06031K13BEEA', 'TNPW060322K6BEEA', 'TNPW060340K2BEEA',
+        'TNPW06031K05BEEA', 'TNPW06031K13BEEA', 'TNPW060322K6BEEA', 'RN73H1JTTD4072A05',
         'TNPW06034K42BEEA', 'TNPW06034K53BEEA', 'TNPW060353K6BEEA', 'TNPW060390K9BEEA',
         'TPS389025QDSERQ1', 'TPS57112CQRTERQ1', 'TS3USB221AQRSERQ1', 'WSL1206R0390FEA',
         'WSLP0603R0470FEA','GCM188R71E474KA64D'}
@@ -120,10 +120,11 @@ def refresh():
     assert groups['CGA3E2C0G1H390JT0Y0N']==['C139'] and parts['C139']['LCSC']=='C445758'
     assert groups['WSLP0603R0470FEA']==['R131','R136'] and groups['WSLP0603R0330FEA']==['R176','R177']
     assert groups['RN73C2A6K34BTDF']==['R160'] and groups['RT0603BRD0736K5L']==['R503']
-    assert groups['TNPW060340K2BEEA']==['R816'] and parts['R816']['LCSC']=='C2088702'
+    assert groups['RN73H1JTTD4072A05']==['R816'] and parts['R816']['LCSC']=='C4088877'
+    assert parts['R816']['Footprint']=='RevB:E920_RN73H_1J' and parts['R816']['Value']=='40.7k /0.05% 5ppm'
     assert groups["TNPW06034K53BEEA"]==["R811"] and parts["R811"]["LCSC"]=="C2075111"
     assert groups["CRCW06034K70FKEA"]==["R508"]
-    assert all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R829","R830","R809","R811","R816","R826","R827","R159","R166","R167","R164","R808","R204","R1405","R1406","R1104","R201","R416"))
+    assert all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R829","R830","R809","R811","R826","R827","R159","R166","R167","R164","R808","R204","R1405","R1406","R1104","R201","R416"))
     assert groups['TNPW06031K05BEEA']==['R809'] and parts['R809']['LCSC']=='C1870311'
     assert groups['RNCF0603TKW1K00']==['R1403','R1407','R203','R512','R514','R522','R524']
     assert parts['R822']['Footprint']=='RevB:E920_CRCW0603HP'
@@ -284,12 +285,12 @@ def refresh():
       'C154':'100 nF X7R 50 V bootstrap. Check DC bias and capacitance for all bypass uses including C1410 and C1413.',
       'C134':'Murata GCM2195C1K512FA16J C17345338 5.1 nF 80 V C0G 1% 0805. Confirm release grade, terminations and reflow on dedicated GCM21 land. Reject 0603 and U2J.',
       'U1402':'TPS3808EG33DBVRQ1 C34172507 at U1402 only. Confirm E and Q1 suffixes, DBV orientation, open CT, MR response and SENSE trip at 3.07 V.',
-      'R133':'Two 33.2k KOA RN73H1JTTD3322A05 on 1J lands, each in series with a separate 10k W. Confirm C4071841 and drift through thermal cycles.',
+      'R133':'Two 33.2k KOA RN73H1JTTD3322A05 on 1J lands, each in series with a separate 10k W. Confirm C4071841, TCR over cold start to the hot limit, installed drift through thermal cycles and reel trace. Separate 33.2k from unmarked R816 40.7k.',
       'R1405':'180k 0.1% 25ppm TNPW C2075825. Verify both startup divider arms including drift and leakage. Exclude Yageo.',
       'R165':'R165 and R184 parallel. Two CRM2512-FX-4R70ELF. Historical 23 orderable leaves 27 and 77 short. Confirm pulse duty/current share, preorder and Global for updated 50/100.',
       'R503':'36.5k thin-film grade. Yageo R503 only. Historical orderable 49 versus 41 per run and 82 pooled. Requote 16 losses per setup and YAG1644CT-ND via JLC.',
       'R826':'TNPW060333K2BEEA 33.2k 0.1% C2075328 at R826. Verify SD_PERMISSION with C816 and board capacitance, isolation under brownout and leakage. Reject 40.2k, 24.9k and 25.5k.',
-      'R816':'Vishay 40.2k TNPW R816, 0.1% 25 ppm/K. Keep separate from Yageo R503. Verify assembled drift under temperature and ageing.',
+      'R816':'KOA 40.7k RN73H1JTTD4072A05 C4088877 R816, 0.05% 5 ppm/K. Confirm TCR across cold and hot service, joint and life drift, automated 1J placement and trace. Reject the 33.2k R133/R814 reel, A10 and retired Vishay 40.2k.',
       'F101':'Historical orderable 32 versus 50 net. Quote two setups and inspect fuse fees. Keep separate from 1.25 A F1101.',
       'R160':'R160 only. Historical orderable 76 versus 50 net. Confirm 6.34k 0.1% 10ppm grade.',
       'R131':'47 mOhm WSLP pair at R131/R136. Reject 33 and 39 mOhm carryover. Verify tolerance, package, pulse rating and post-reflow resistance.',
@@ -436,7 +437,7 @@ def refresh():
           date_code='',shelf_life='',reserve_month_6='',expiry='',landed_A_USD='',landed_B_USD='',status='HOLD'))
     assert Counter(c["change"] for c in changes)=={"usage":31,"retired":16,"new":68}
     assert len(triage)==len(references)==138
-    assert all(r["status"]=="HOLD" and r["review_date_UTC"]==("2026-12-26" if r["mpn"] in {"RT0603BRD0714RL","RNCF0603TKW4K99","RNCF0603TKY4K99","C0805C106J8RACAUTO","CL32B106KBJNNNE","CS2012X7R475K250NRE","GCM188R71E474KA64D","RT0603BRD0727K4L"} else "2026-12-25" if r["mpn"] in {"TNPW060368K1BEEA","TNPW060319K6BEEA","RT0603BRD07470KL"} else "2026-12-21") for r in leads)
+    assert all(r["status"]=="HOLD" and r["review_date_UTC"]==("2026-12-26" if r["mpn"] in {"RN73H1JTTD4072A05","RT0603BRD0714RL","RNCF0603TKW4K99","RNCF0603TKY4K99","C0805C106J8RACAUTO","CL32B106KBJNNNE","CS2012X7R475K250NRE","GCM188R71E474KA64D","RT0603BRD0727K4L"} else "2026-12-25" if r["mpn"] in {"TNPW060368K1BEEA","TNPW060319K6BEEA","RT0603BRD07470KL"} else "2026-12-21") for r in leads)
     assert references.keys()=={r['mpn']for r in triage if r['E920_refs']}
     assert (unknown|single|pooled_short)&groups.keys() <= {r['mpn']for r in triage}
     assert all(r['assembly'].startswith('FACTORY_')and r['owner_work']=='none'for r in output)
@@ -588,7 +589,12 @@ def refresh():
     challenges.extend([('R829', 'MPN', 'TNPW0603110KBEEA'), ('R829', 'LCSC', 'C2075212'), ('R830', 'MPN', 'TNPW060331K6BEEA'), ('R830', 'LCSC', 'C843870'), ('R831', 'MPN', 'RT0603BRD07750KL'), ('R831', 'LCSC', 'C861550')])
     challenges.extend([("R1401","MPN","RNCF0603TKY4K99"),("R1401","LCSC","C3942722"),
                        ("R1404","MPN","RT0603BRD0713R3L"),("R1404","LCSC","C861122")])
-    assert len(challenges)==245
+    challenges.extend([("R816","MPN","TNPW060340K2BEEA"),("R816","LCSC","C2088702"),
+                       ("R816","Footprint","RevB:E920_TNPW_0603"),("R816","MPN","RN73H1JTTD4072A10"),
+                       ("R816","LCSC","C4328187"),("R816","MPN","RN73H1JTTD3322A05"),
+                       ("R816","LCSC","C4071841"),("R814","MPN","RN73H1JTTD4072A05"),
+                       ("R133","MPN","RN73H1JTTD4072A05")])
+    assert len(challenges)==254
     for ref,k,v in challenges:
         bad={**parts,ref:{**parts[ref],k:v}}
         try:validate(bad,xml)
@@ -599,7 +605,7 @@ def refresh():
     try:validate(parts,duplicate)
     except AssertionError:pass
     else:raise AssertionError('duplicate reference')
-    for ref,source in [('U406','U807'),('R416','R826'),('R812','D122'),('C1409','D122'),('U805','U1403'),('Q1402','Q1401')]:
+    for ref,source in [('U406','U807'),('R416','R826'),('R812','D122'),('C1409','D122'),('U805','U1403'),('Q1402','Q1401'),('R816','R814'),('R133','R816')]:
         # Matching bad links in both BOM source and native XML must still fail.
         item={**parts[ref],'ProcurementURL':parts[source]['ProcurementURL']}
         swapped=copy.deepcopy(xml)
@@ -614,7 +620,7 @@ def refresh():
         try:validate(parts,swapped)
         except AssertionError:pass
         else:raise AssertionError((ref,'duplicate target'))
-    print(len(challenges)+13,'population mutations refused.')
+    print(len(challenges)+17,'population mutations refused.')
 if __name__=='__main__':
     if not __debug__ or sys.argv[1:] not in ([],['--write']):raise SystemExit('Run unoptimized with optional --write')
     refresh()

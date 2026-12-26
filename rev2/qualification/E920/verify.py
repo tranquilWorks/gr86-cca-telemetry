@@ -25,11 +25,11 @@ PINS = {
     E.parent / 'E918/SHA256SUMS': 'c237d14357a41fa3fbbe8141c2efc9fe376cf47a09f1927426cf501ce0710912',
     E.parent / 'E919/SHA256SUMS': '655db8cb207c6fc251f6100a2e5c178befdfa291a948e19e9244736b8142ebfa',
     E / 'provenance/incoming.txt': '325a7d99224abcb0a7f75bb0ef86d1654e02a87a2156004c1310af2c2a76be39',
-    E / 'cad/GR86_Rev1.kicad_pcb': '2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7',
-    E / 'parts.json': '9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d',
+    E / 'cad/GR86_Rev1.kicad_pcb': '5c426d5f8c85fff5d4ab8ab5b727fef362f31f945de74b2f69ad2d18c52bb7c0',
+    E / 'parts.json': 'd0ad88c5f03875424a679351a4cca9dce8a5f5037e23ad2b6ad7938ab5775505',
     E / 'placement.json': '1f00a8242f412a03057f63b1d81d933b8d09a1028984df47b52e13d69bfaf4ae',
-    E / 'checks/native.xml': '022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420',
-    E / 'inspection/inspection-HOLD.sha256': '222d9206533e9f76e7a3b941b7079e2f8e09e326dc800b9fc1fc3d097919b897',
+    E / 'checks/native.xml': '98b6de5251cf9456dd687485dddf99756335adc8da1467030ac3ff73ee71c6b6',
+    E / 'inspection/inspection-HOLD.sha256': '8125d03b34573ec4b5f14d959103fcd2b2d8df99e3ce3991aacf6f84daa2911b',
 }
 TREES = {
     'qualification/E9': 'a576d0bf82674cf92384fe4c27f157e2b2beba29',
@@ -140,14 +140,14 @@ def physical():
     art = json.loads((E/'checks/plated-HOLD.json').read_bytes())
     require(art['pcb_sha256'] == pcb, 'film identity')
     etch = csvrows('checks/etch-HOLD.csv')
-    ref = {r['net'] for r in etch if r['issue'] == '254' and r['test'] == 'as_drawn'}
-    require(len(etch) == 3240 and len(ref) == 324, 'etched copper inventory')
-    for issue in ('253','254'):
+    ref = {r['net'] for r in etch if r['issue'] == '255' and r['test'] == 'as_drawn'}
+    require(len(etch) == 4860 and len(ref) == 324, 'etched copper inventory')
+    for issue in ('253','254','255'):
         for name in ('as_drawn','common_edge','foil90','foil80','extra75'):
             pieces = [r for r in etch if r['issue'] == issue and r['test'] == name]
             require(len(pieces) == 324 and {r['net'] for r in pieces} == ref and
                     [sum(int(r[k]) for r in pieces) for k in ('pads','tracks','vias','orphans')] ==
-                    [1408, 4994 if issue == '254' else 4992, 903, 0], (issue,name,'terminal coverage'))
+                    [1408, 4992 if issue == '253' else 4994, 903, 0], (issue,name,'terminal coverage'))
             fault = issue == '253' and name in ('foil90','foil80','extra75')
             for row in pieces:
                 isolated = fault and row['net'] == 'SENSOR_REG'
@@ -157,7 +157,7 @@ def physical():
                     area = float(row['R1401_overlap_mm2'])
                     gap = float(row['R1401_line_distance_less_radius_um'])
                     require((area == 0 and gap > 25) if isolated else
-                            (gap < 0 and area > (.19 if issue == '254' else 0)), (issue,name,area,gap))
+                            (gap < 0 and area > (0 if issue == '253' else .19)), (issue,name,area,gap))
     for engine in ('K9', 'K10'):
         report = art[engine]
         require(report['nets'] == 324 and report['plated_barrels'] == 955 and
@@ -195,7 +195,7 @@ def physical():
     for item in processes:
         expected = 2 if (item['variant'], item['width_space_um']) == ('original pitch', '160') else 0
         reference = pcb if item['variant'] == 'issued' else (
-            'c1ff54e8102fea604da91636b65c35c270f03eaedc0f467cd7929ea58c78e310')
+            '63c215a46477ca390593db4f7bdce4a9e45eef68a1059425fbe2df80e0d6e343')
         require(int(item['outer_segments']) == 3991 and item['input_board_sha256'] == reference and
                 int(item['clearance_misses']) == expected and item['pins']==('9-10 10-11' if expected else '') and
                 all(int(item[k]) == 0 for k in ('width_misses', 'other_reports', 'opens', 'parity')),
@@ -220,7 +220,20 @@ def physical():
     bearing = csvrows('checks/contact-HOLD.csv')
     require(len(bearing) == 686 and all(float(r['margin_100um']) > 0 for r in bearing) and
             [sum(float(r[k]) <= 0 for r in bearing) for k in ('margin_125um', 'margin_175um')] ==
-            [10, 26], 'chip placement screen and rejected excursions')
+            [12, 28], 'chip placement screen and rejected excursions')
+    require([sum(float(r[k]) <= 0 for r in bearing if r['ref'] != 'R816')
+             for k in ('margin_125um','margin_175um')] == [10,26], 'prior adverse sites retained')
+    reflow = csvrows('checks/reflow-HOLD.csv')
+    require(len(reflow) == 258 and len({(r['ref'],r['pin']) for r in reflow})==len(reflow)
+            and all(float(r[k]) > 0 for r in reflow for k in
+                ('registered_overlap_mm2','certificate_inset_mm','certificate_half_width_mm')),
+            'reflow registration')
+    koa = [r for r in reflow if r['group']=='RN73H1J']
+    require(len(koa)==6 and {r['ref'] for r in koa}=={'R133','R814','R816'}
+            and all(float(r['shift_per_axis_mm'])==.05 and float(r['yaw_deg'])==1
+                    and float(r['registered_overlap_mm2'])>.054 for r in koa)
+            and all(r['MPN']=='RN73H1JTTD4072A05' for r in koa if r['ref']=='R816'),
+            'tightly placed 1J resistors')
     traces = csvrows('checks/si/runs-HOLD.csv')
     require(len(traces) == 4994 and sum(int(r['selected']) for r in traces) == 1964,
             'complete trace inventory')

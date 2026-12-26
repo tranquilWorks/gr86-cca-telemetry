@@ -171,8 +171,10 @@ for r,desc in (
     ('R185','Complete the input undervoltage upper leg. Verify cutoff and cold pickup.')):
     repeat(r,'R815',desc)
 repeat('R821','R1404','Center the protected input warning window. Measure the lower leg as a series pair.')
-setpart('R816','40.2k /0.1% 25ppm','40k2 0.1%',parts['R816']['Description'],
-        'TNPW060340K2BEEA','Vishay','C2088702','https://www.vishay.com/docs/28758/tnpw_e3.pdf')
+setpart('R816','40.7k /0.05% 5ppm','40.7k 0.05%',parts['R816']['Description'],
+        'RN73H1JTTD4072A05','KOA Speer','C4088877','https://www.koaspeer.com/pdfs/RN73H.pdf',
+        copy='R815',footprint='E920_RN73H_1J')
+parts['R816']['Height']='0.55 mm review envelope'
 setpart('R812','100k /0.01% 2ppm','100k 0.01%',parts['R812']['Description'],
         copy='R815',footprint='E920_PLTU0805')
 parts['R812'].update(MPN='PLTU0805U1003LST5',SupplierMPN='PLTU0805U1003LST5',Manufacturer='Vishay',LCSC='',
@@ -311,7 +313,7 @@ parts['C810']['Footprint']='RevB:E920_GCM18_C0G'
 for name,sites in [('CGA3','C139 C1211'), ('CGA4','C101 C123 C1103 C1104 C1111'),
                    ('GRM32','C121 C122'), ('KEMET_0603','C132 C170 C178 C802 C805'),
                    ('KEMET_0805','C138 C801 C1408'), ('KEMET_1210','C1102'),
-                   ('CRCW0603HP','R822'), ('TNPW_0603','R809 R811 R816')]:
+                   ('CRCW0603HP','R822'), ('TNPW_0603','R809 R811')]:
     for r in sites.split():
         parts[r]['Footprint']='RevB:E920_'+name
         changed.add(r)
