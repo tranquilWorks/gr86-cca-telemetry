@@ -1,0 +1,52 @@
+name: GR86 dash link
+on:
+  push:
+    branches: [feature/e920-standalone-dash-link]
+  pull_request:
+    paths:
+      - 'rev2/dash-link/**'
+      - 'rev2/qualification/E9/display/**'
+      - 'rev2/qualification/E920/firmware-source/**'
+      - '.github/workflows/standalone-dash.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            rev2/dash-link
+            rev2/qualification/E9/display
+            rev2/qualification/E920/firmware-source
+      - name: Exercise boot, direct BLE, wired fallback and replay
+        run: |
+          mkdir -p "$RUNNER_TEMP/dash"
+          bash rev2/dash-link/check.sh "$RUNNER_TEMP/dash/cca-notifications.txt" | tee "$RUNNER_TEMP/dash/checks.txt"
+        shell: bash
+      - name: Install Arduino CLI 1.3.1 and esp32 3.3.6
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          curl -fsSLo arduino-cli.tgz --retry 3 https://downloads.arduino.cc/arduino-cli/arduino-cli_1.3.1_Linux_64bit.tar.gz
+          echo '376428d7d45be640c00812a71612e1742edc2f5f9ee3742a2d6da7870e079588  arduino-cli.tgz' | sha256sum -c -
+          tar -xzf arduino-cli.tgz arduino-cli
+          ./arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          ./arduino-cli core install esp32:esp32@3.3.6 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile and package the Waveshare 28141 image
+        shell: bash
+        run: |
+          ARDUINO_CLI="$RUNNER_TEMP/arduino-cli" bash rev2/dash-link/build.sh "$RUNNER_TEMP/dash"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dash-link-28141-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/dash/dash-link-28141.zip
+            ${{ runner.temp }}/dash/checks.txt
+            ${{ runner.temp }}/dash/cca-notifications.txt
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,150 @@
+#include <Arduino.h>
+#include <Preferences.h>
+#include <esp_timer.h>
+#include <atomic>
+#include "board_io.h"
+
+namespace {
+using namespace dashlink;
+Preferences prefs;
+bool direct = false, screenReady = false, prefsReady = false;
+DoubleTap gesture;
+struct Record {
+    uint64_t at;
+    uint32_t session;
+    uint16_t characteristic;
+    uint8_t size;
+    uint8_t bytes[20];
+};
+QueueHandle_t records = nullptr;
+std::atomic<bool> tracing{false};
+std::atomic<uint32_t> traceLost{0};
+
+void setMode(bool next) {
+    if (next == direct) return;
+    if (!prefsReady || prefs.putBool("direct", next) != 1) {
+        Serial.println("ERROR could not save mode");
+        return;
+    }
+    Serial.println(next ? "MODE DASH" : "MODE PHONE");
+    // Reboot only this display. Each mode owns its UART/radio and framebuffer.
+    ESP.restart();
+}
+
+void command(const char* line) {
+    if (!strcmp(line, "DASH")) setMode(true);
+    else if (!strcmp(line, "PHONE")) setMode(false);
+    else if (!strcmp(line, "FORGET") && !direct && prefsReady) {
+        const bool ok = !prefs.isKey("peer") || prefs.remove("peer");
+        Serial.println(ok ? "PEER CLEARED" : "ERROR could not clear peer");
+    } else if (!strcmp(line, "TRACE ON") && direct && records) {
+        tracing = true;
+        Serial.println("TRACE ON");
+    } else if (!strcmp(line, "TRACE OFF")) {
+        tracing = false;
+        Serial.println("TRACE OFF");
+    } else Serial.println("DASH | PHONE | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
+}
+
+void serialInput() {
+    static char line[32];
+    static size_t used = 0;
+    static bool overflow = false;
+    for (unsigned i = 0; i < 64 && Serial.available(); ++i) {
+        const int c = Serial.read();
+        if (c == '\r' || c == '\n') {
+            if (used && !overflow) { line[used] = 0; command(line); }
+            used = 0;
+            overflow = false;
+        } else if (used < sizeof(line) - 1) {
+            line[used++] = char(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
+        } else overflow = true;
+    }
+}
+
+void drainTrace() {
+    Record r;
+    for (unsigned i = 0; records && i < 32 && xQueueReceive(records, &r, 0) == pdTRUE; ++i) {
+        char hex[41];
+        for (unsigned j = 0; j < r.size; ++j) snprintf(hex + 2*j, 3, "%02x", r.bytes[j]);
+        hex[2*r.size] = 0;
+        Serial.printf("RX %lu %llu %04x %s\n", (unsigned long)r.session, r.at, r.characteristic, hex);
+    }
+    const auto dropped = traceLost.exchange(0);
+    if (dropped) Serial.printf("TRACE GAP %lu\n", (unsigned long)dropped);
+}
+
+void printReading(const char* name, const Reading& r, uint64_t now, unsigned age, double scale) {
+    Serial.print(name);
+    if (r.fresh(now, age)) Serial.print(r.value * scale, 2);
+    else Serial.print("--");
+}
+
+void controls(void*) {
+    uint64_t lastDraw = 0, lastStatus = 0;
+    for (;;) {
+        const uint64_t now = nowMs();
+        const int points = panel::touchReport();
+        if (points == -2) gesture.cancel();
+        if (points >= 0 && gesture.report(unsigned(points), now)) setMode(!direct);
+        serialInput();
+        if (direct) {
+            drainTrace();
+            const Snapshot s = snapshot();
+            if (screenReady && now - lastDraw >= 80) { panel::show(s); lastDraw = now; }
+            if (now - lastStatus >= 1000) {
+                Serial.printf("STATUS %s session=%lu can=%u gps=%u", phaseName(s.phase),
+                              (unsigned long)s.sessions, s.values.canPackets, s.values.gpsPackets);
+                printReading(" psi=", s.values.psiTenths, now, Telemetry::oilMs, .1);
+                printReading(" gps_mph=", s.values.speedCentiKmh, now, Telemetry::gpsMs, Telemetry::mph(1));
+                printReading(" rpm=", s.values.rpm, now, Telemetry::rpmMs, 1);
+                printReading(" oil_C=", s.values.oilC, now, Telemetry::tempMs, 1);
+                printReading(" coolant_C=", s.values.coolantC, now, Telemetry::tempMs, 1);
+                Serial.printf(" oil_flags=%02x lap_ms=--\n", s.values.oilFlags);
+                lastStatus = now;
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(15));
+    }
+}
+}  // namespace
+
+namespace dashlink {
+uint64_t nowMs() { return esp_timer_get_time() / 1000; }
+bool savePeer(const Peer& peer) {
+    const bool ok = prefsReady && prefs.putBytes("peer", &peer, sizeof(peer)) == sizeof(peer);
+    if (!ok) Serial.println("ERROR peer remembered only for this boot");
+    return ok;
+}
+void tracePacket(uint32_t session, uint64_t at, uint16_t ch, const uint8_t* bytes, size_t size) {
+    if (!tracing || !records) return;
+    if (size > 20) { ++traceLost; return; }
+    Record r{at, session, ch, uint8_t(size), {}};
+    memcpy(r.bytes, bytes, size);
+    if (xQueueSend(records, &r, 0) != pdTRUE) ++traceLost;
+}
+}  // namespace dashlink
+
+void setup() {
+    Serial.begin(115200);
+    prefsReady = prefs.begin("gr86-dash", false);
+    direct = prefsReady && prefs.getBool("direct", false);
+    Serial.println(direct ? "BOOT DASH" : "BOOT PHONE / DOUBLE TAP FOR DASH");
+    if (!direct) wiredSetup();
+    panel::beginTouch();
+    if (direct) {
+        screenReady = panel::beginScreen();
+        if (!screenReady) Serial.println("ERROR RGB panel unavailable");
+        records = xQueueCreate(96, sizeof(Record));
+        dashlink::Peer peer{};
+        const bool known = prefs.getBytesLength("peer") == sizeof(peer) &&
+                           prefs.getBytes("peer", &peer, sizeof(peer)) == sizeof(peer);
+        dashlink::beginRadio(known ? &peer : nullptr);
+    }
+    if (xTaskCreatePinnedToCore(controls, "link-controls", 6144, nullptr, 1, nullptr, 0) != pdPASS)
+        Serial.println("ERROR controls task unavailable");
+}
+void loop() {
+    if (direct) { dashlink::serviceRadio(); delay(5); }
+    else wiredLoop();
+}
