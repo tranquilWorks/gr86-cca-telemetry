@@ -26,7 +26,7 @@ Bottom,GND,66.425,18.0,confirm tent or cap,confirm tent or cap,HOLD
 Bottom,GND,69.7071,39.9071,fill and cap,fill and cap,HOLD
 Bottom,GND,74.239659,34.910943,confirm tent or cap,confirm tent or cap,HOLD
 Bottom,GND,77.575,26.4,confirm tent or cap,-,HOLD
-Bottom,GND,85.125,36.5,confirm tent or cap,confirm tent or cap,HOLD
+Bottom,GND,85.125,36.5,confirm tent or cap,-,HOLD
 Bottom,GPS_TX_MCU,61.69,21.0,fill and cap,fill and cap,HOLD
 Bottom,OIL_EFUSE_OUT,21.6,28.3,fill and cap,fill and cap,HOLD
 Bottom,OIL_EFUSE_OUT,22.27669,28.302049,-,confirm tent or cap,HOLD
@@ -35,7 +35,7 @@ Bottom,OIL_EFUSE_RTN,17.4,23.5,confirm tent or cap,fill and cap,HOLD
 Bottom,OIL_EFUSE_RTN,17.4,27.5,confirm tent or cap,fill and cap,HOLD
 Bottom,OIL_EFUSE_RTN,19.6,23.5,confirm tent or cap,fill and cap,HOLD
 Bottom,OIL_EFUSE_RTN,19.6,27.5,confirm tent or cap,fill and cap,HOLD
-Bottom,SUP_RESET_DELAY,75.3,6.8,fill and cap,fill and cap,HOLD
+Bottom,SUP_RESET_DELAY,75.3,6.8,fill and cap,-,HOLD
 Top,+3V3,53.18,59.0675,confirm tent or cap,-,HOLD
 Top,3V3_SOURCE,25.59,15.76,-,fill and cap,HOLD
 Top,3V3_SOURCE,35.5,44.0,fill and cap,fill and cap,HOLD

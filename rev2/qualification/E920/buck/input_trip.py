@@ -98,7 +98,7 @@ def run(dest,scratch,pilot):
         for i,r in enumerate(cases(pilot)):
             d=scratch/str(i)
             case=('1V8',True,0.,r['line'],r['kHz'],'resonant',3.,25.,'none')
-            q,_=input_tps.build(p,d,case,'hot',207.682,0,r['primary'])
+            q,_=input_tps.build(p,d,case,'hot',208.618,0,r['primary'])
             for k in ('divider_extreme','reference_V','L_uH','SS_us','loop_factor','TDK_uF','Cff_pF','digital_duty'):
                 q['changes'][k]=float(origins[r['case']][k])
             q['changes']['dip_V']=r['dip']

@@ -1,0 +1,34 @@
+U502 terminal ride-down sensitivity, local precharge from active OIL bank
+.options method=gear reltol=.00001 vntol=1e-8 abstol=1e-11
+Cp p 0 41.2u
+Rbp p b .11
+Cb b 0 128u
+R128 p x .04534
+Cx x 0 6.65u
+Vevent e 0 PWL(0 0 1u 0 1.05u 1)
+Bload x 0 I=v(e)*50.0m*max(0,min(1,v(x)/.050))
+.ic v(p)=0.6 v(x)=0.6 v(b)=0.6
+R906 x a .95
+Ca a 0 2.135u
+.ic v(a)=0.6
+Vs sig 0 5.30
+Rt1 sig ref1 12573
+Rb1 ref1 0 1010
+Cf1 ref1 0 1.56u
+Rleg1 ref1 pin1 0.001
+Bdiode1 pin1 sense1 I=max(0,v(pin1)-v(a)-0.3)
+Vi1 sense1 a 0
+Rt2 sig ref2 12573
+Rb2 ref2 0 1010
+Cf2 ref2 0 1.56u
+Rleg2 ref2 pin2 0.001
+Bdiode2 pin2 sense2 I=max(0,v(pin2)-v(a)-0.3)
+Vi2 sense2 a 0
+.tran 0.2908u 2908u 0 0.2908u
+.meas tran peak max i(Vi1) from=1u
+.meas tran second max i(Vi2) from=1u
+.meas tran charge integ i(Vi1) from=1u
+.meas tran final find v(a) at=2878.92u
+.meas tran t1 when v(a)=.300 fall=1
+.meas tran t2 when v(a)=.050 fall=1
+.end

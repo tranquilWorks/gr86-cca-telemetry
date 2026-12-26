@@ -215,7 +215,7 @@ def main(work,write):
     board_data=(work/'cad/GR86_Rev1.kicad_pcb').read_bytes()
     assert board_data==(E/'cad/GR86_Rev1.kicad_pcb').read_bytes()
     b=json.loads((work/'evidence/board.json').read_bytes())
-    assert len(b['fp'])==463
+    assert len(b['fp'])==504
     ring=outline(board_data.decode())
     with (C/'component-delta.csv').open() as f:
         active={r['ref'] for r in csv.DictReader(f)}

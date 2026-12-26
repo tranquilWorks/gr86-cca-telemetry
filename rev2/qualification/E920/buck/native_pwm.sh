@@ -56,9 +56,13 @@ if test -n "$mode"; then
         if test "$width" = 80; then options=(detail); fi
         run_phase "$width-network" "$out" "$CAM" -B input_network.py "$out"
         run_phase "$width-revised" "$out" "$CAM" -B input_revised.py "$out" "$out/run-revised" "${options[@]}"
-        for task in tps mix socket recovery shape ft wear; do
+        for task in tps mix socket recovery shape ft wear cards fold rearm refill rebound resistance stroke reverse wide-tps wide-mix wide-socket wide-recovery wide-shape; do
             echo "Native physical overlay $width $task"
-            run_phase "$width-$task" "$out" "$CAM" -B "input_$task.py" "$out" "$out/run-$task"
+            if [[ "$task" = wide-* ]]; then
+                run_phase "$width-$task" "$out" "$CAM" -B input_wide.py "$out" "$out/run-$task" "${task#wide-}"
+            else
+                run_phase "$width-$task" "$out" "$CAM" -B "input_$task.py" "$out" "$out/run-$task"
+            fi
             copy_group "$width"
         done
     done
@@ -69,10 +73,11 @@ if test -n "$mode"; then
     for task in life zener ingress; do
         run_phase "$task" "$out" python3 -B "input_$task.py" "$out" "$out/run-$task"
     done
-    for task in watch threshold kink edgecheck surge vin trip slow monitor pickup; do
+    for task in relay shunt oil watch threshold kink edgecheck surge vin trip slow monitor pickup; do
         echo "Warning and inlet $task"
         run_phase "$task" "$out" "$CAM" -B "input_$task.py" "$out" "$out/run-$task"
     done
+    run_phase sensorac "$out" "$CAM" -B input_sensorac.py "$out" "$out/run-sensorac" "$board"
     run_phase risefloor "$out" python3 -B input_risefloor.py "$out"
     run_phase trim "$out" python3 -B input_trim.py "$out"
     for kind in pilot damping; do
@@ -87,9 +92,23 @@ if test -n "$mode"; then
         if test "$mode" = --write; then cp "$path" "$target"; fi
         cmp "$path" "$target"
     done
+    z=()
+    if test "$mode" = --write; then z=(--write); fi
+    "$CAM" -B enable_margin.py --geometry "$board" --matrix "${z[@]}"
+    "$CAM" -B port_path.py "$board" "${z[@]}"
+    SD_JOBS=1 "$CAM" -B port_cold.py "$board" "${z[@]}"
+    SD_JOBS=1 "$CAM" -B sensor_line.py "$board" "${z[@]}"
+    SD_JOBS=1 "$CAM" -B sensor_edge.py "${z[@]}"
+    for width in 80 90;do SD_JOBS=1 "$CAM" -B sensor_rectifier.py "$width" "${z[@]}";done
+    SD_JOBS=1 "$CAM" -B sensor_options.py "$board" "${z[@]}"
+    SD_JOBS=1 "$CAM" -B burden.py "${z[@]}"
+    SD_JOBS=1 "$CAM" -B gps_loop.py "${z[@]}"
+    SD_JOBS=1 "$CAM" -B gps_late.py "${z[@]}"
+    SD_JOBS=1 "$CAM" -B sensor_trim.py "${z[@]}"
+    if test "$mode" = --deep; then python3 -B run_filter.py --deep; fi
 fi
 if test "$mode" = --write; then python3 -B ft_check.py --write; else python3 -B ft_check.py; fi
-for study in input_native watch_check edition; do
+for study in input_native watch_check edition relay_check; do
     if test "$mode" = --write; then python3 -B "$study.py" --write
     else python3 -B "$study.py"; fi
 done

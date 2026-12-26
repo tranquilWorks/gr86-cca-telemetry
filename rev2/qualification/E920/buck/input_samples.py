@@ -47,13 +47,17 @@ def measurements(d,row):
     raw=recorder.table('runs',d)[0]
     q={k:float(raw[k]) for k in ('pgAge','doneAge','peakCharge3','peakPulse','vclock','clockMax',
         'beforeShunt','beforePeak','beforeFloor','chargingShunt','chargingFloor','idleShunt',
-        'idleFloor','postMax','oilWait_us','oilPeak_A','dose_uC','rush_mA','feedPeak','gateExit',
+        'C408_uF','C411_uF','R415_total','ESR408','ESR411','L411_uH','peak411_A','disabled415_A','charge_arm_us','peak415_A','A2us415','GPS_fill_min',
+        'GPS_valid_min','GPS_dip_min','GPS_peak','idleFloor','postMax','oilWait_us','oilPeak_A','dose_uC','rush_mA','feedPeak','gateExit',
         'sampled_write_us','serviceFloor','activeFloor','activeCeiling','startCeiling','PG5_ms','RUN_ms','CORE_ms')}
     transitions=recorder.table('transitions',d)
     arm=next(float(a['us'])for a in transitions if a['event']=='OIL_ARM')
     oil=next(float(a['us'])for a in transitions if a['event']=='OIL')
     earliest=next(float(a['us'])for a in transitions if a['event']=='CORE'and a['state']=='1')
-    q.update(oil_arm_after_pg_us=arm-earliest,oil_timer_us=oil-arm)
+    processor=next(float(a['us'])for a in transitions if a['event']=='CPU' and a['state']=='1')
+    q.update(oil_arm_after_pg_us=arm-earliest,oil_timer_us=oil-arm,
+             sensor_to_cpu_us=processor-oil,raw_to_cpu_us=processor-arm,
+             arm_after_pg=arm>=earliest)
     starts=[float(r['Y'])for r in recorder.table('transitions',d)
             if r['event']=='RUN'and r['state']=='1']
     q.update(Y_enable_floor=min(starts),Y_enable_ceiling=max(starts))

@@ -32,6 +32,20 @@ export E920_EXTRACTION="$work"
 E920_BOARD_DIGEST=$(sha256sum evidence/board.json | cut -d" " -f1)
 export E920_BOARD_DIGEST
 "$CAM" -B "$T/artwork.py" evidence/board.json "$@"
+if [[ -n "${E920_DEEP_STAGE:-}" ]]; then
+    mkdir -p previous/evidence
+    cp -a "$E/controls/117/cad" previous/cad
+    (cd previous && "$PY" ../extract.py)
+    "$CAM" -B "$E/buck/input_tvslead.py" evidence/board.json previous/evidence/board.json "$work"
+    cmp "$work/watch-tvslead-HOLD.csv" "$E/buck/watch-tvslead-HOLD.csv"
+    python3 -B "$T/parallel.py" evidence/board.json "$work/watch-tvslead-HOLD.csv"
+    for cmd in ft_check input_native watch_check edition relay_check shape_check; do
+        (cd "$E/buck" && python3 -B "$cmd.py")
+    done
+    cmp "$E/cad/GR86_Rev1.kicad_pcb" issued.kicad_pcb
+    python3 -B "$T/verify.py" --native native.xml
+    exit 0
+fi
 run_phase heat-supply - "$CAM" -B "$T/supply.py" evidence/board.json "$@"
 run_phase heat-grid - "$CAM" -B "$T/grid.py" evidence/board.json "$@" &
 board=$!
@@ -42,22 +56,9 @@ wait "$board" || a=1
 wait "$sinks" || a=1
 test "$a" = 0
 cmp "$E/cad/GR86_Rev1.kicad_pcb" issued.kicad_pcb
-if [[ -n "${E920_DEEP_STAGE:-}" && "${SD_JOBS:-2}" = 4 ]]; then
-    # Read-only thermal solvers compare to the same frozen source.
-    # Each runs in a private temp directory. Never parallelize writes.
-    jobs=()
-    for study in chassis lid extension transfer; do
-        run_phase "heat-$study" - "$CAM" -B "$T/$study.py" evidence/board.json &
-        jobs+=("$!")
-    done
-    a=0
-    for job in "${jobs[@]}"; do wait "$job" || a=1; done
-    test "$a" = 0
-else
-    for study in chassis lid extension transfer; do
-        run_phase "heat-$study" - "$CAM" -B "$T/$study.py" evidence/board.json "$@"
-    done
-fi
+for study in chassis lid extension transfer; do
+    run_phase "heat-$study" - "$CAM" -B "$T/$study.py" evidence/board.json "$@"
+done
 if test -n "$mode"; then
     bash "$E/buck/native_pwm.sh" evidence/board.json "$mode"
 else

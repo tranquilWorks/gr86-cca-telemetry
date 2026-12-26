@@ -24,13 +24,13 @@ TREE=ROOT/"firmware-source"
 MANIFEST=TREE/"firmware/rev1/SOURCE_MANIFEST.json"
 LEGACY_SOURCE="62b57247ef3fe8c1566e8d8e53f30a2c0c52ad33cd846ee0b0284f5d52b8ef86"
 LEGACY_APP="ff24673c4ff4c20aa6a100d4c1d3ace6d12bc125a50dc995a060addcade2c255"
-CANDIDATE_SOURCE="c95b3acbc4a154d9a13fc4919a28727ddd2d1af176c1d1ef65fd0cd231c66d62"
-CANDIDATE_APP="dda26cd0e7219539c896e5860ed8b5509c2430d88c002e6c739f9e4f46501416"
+CANDIDATE_SOURCE="562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85"
+CANDIDATE_APP="4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21"
 FACTORY=ROOT/"factory"
 MODELS=ROOT/"cad/models"
-COUNTS={"FACTORY_SMT":399,"FACTORY_THT":10,"OWNER":1,"DNP":5,"BARE_PCB":42}
+COUNTS={"FACTORY_SMT":440,"FACTORY_THT":10,"OWNER":1,"DNP":5,"BARE_PCB":42}
 TABLES=("spi","lots","positions","landmarks","stencil","process","via-drills","via-delta","bores","requests","precision","priority","routes","contact-pattern","pad-process","contact-gauges","header-setback")
-RETIRED=set("U153 U155 Q154 Q155 Q156 C166 C167 C169 C206 R158 R168 R169 R170 R171 R172 R173 U156 R178 R179 R180 R181 R182 C176".split())
+RETIRED=set("U153 U155 Q154 Q155 Q156 C166 C167 C169 C206 R158 R168 R169 R170 R171 R172 R173 U156 R178 R179 R180 R181 R182 C176 R825 C505 C506".split())
 BOARD_ONLY=set("MH901 MH902 MH903 MH904 MH1401 MH1402".split())
 IMAGE_IDS={"logger":"cca_telemetry.ino.bin","display":"dash.ino.bin"}
 
@@ -105,40 +105,55 @@ def design():
     require(footprints.keys()-parts.keys()==BOARD_ONLY and parts.keys()<=footprints.keys(),"board-only references")
     require(not RETIRED.intersection(parts),"retired power component on PCB")
     require(all(parts[r]["MPN"]==m for r,m in (
-        ("R125","TNPU120619K1BZEN00"),("R132","RNCF0603TKW10K0"),("R133","RN73H1JTTD3322A05"),("R134","TNPU06032K87AZEN00"),
-        ('U151', 'TPS57112CQRTERQ1'),
-        ('C153', 'GRM1885C1H103JA01D'),
-        ('C154', 'GCM188R71H104KA57D'),
-        ('C177', 'GCM1885C1H182FA16J'),
-        ('C178', 'C0603C750F1GACTU'),
-        ('C179', 'MCAST32MSB7226KPNA01'),
-        ('R157', 'RNCF0805TKY12K7'),
-        ('R159', 'CRCW06031K30FKEA'),
-        ('R166', 'CRCW0603680RFKEA'),
-        ('R167', 'CRCW06032K70FKEA'),
-        ('R183', 'RT0603BRD0719K1L'),
-        ("R1007","CRCW040256R0FKED"),("R1008","CRCW040256R0FKED"),
-        ("R1009","CRCW040256R0FKED"),("R1010","CRCW040256R0FKED"),
-        ('C134', 'GCM2195C1K512FA16J'),('D122','BZT52H-A24-QX'),
-        ("R164","CRCW06034K70FKEA"),("U121","LM76002QRNPRQ1"),("R153","WSLP0603R1000FEA"),("R165","CRM2512-FX-4R70ELF"),("R184","CRM2512-FX-4R70ELF"),
-        ("R156","RNCF0603TKW2K00"),("C139","CGA3E2C0G1H390JT0Y0N"),
-        ("D105","SMCJ110A-E3/57T"),("D1111","S5JHE3_A/H"),("L121","7443551221"),("R126","CRCW06032K00FKEA"),("R128","WSL1206R0390FEA"),
-        ("R131","WSLP0603R0470FEA"),("R136","WSLP0603R0470FEA"),("R175","RT0805BRD07232KL"),
-        ("R176","WSLP0603R0330FEA"),("R177","WSLP0603R0330FEA"),("C175","MCAST32MSB7226KPNA01"),("R414","TNPW08051M00BEEA"),
-        ("C406","GCM188R71H104KA57D"),("C409","CS2012X7R475K250NRE"),
-        ("R412","CRCW0603330RFKEA"),("R413","RC1206FR-07180RL"),
-        ("D802","BAV170,215"),("U802","TMUX1511PWR"),("U803","74LVC1G175GV,125"),("U804","TLV9022QDRQ1"),
-        ("R185","RNCF0603TKW10K0"),("R819","RNCF0603TKW10K0"),("R820","RNCF0603TKW10K0"),
-        ("C811","GCM1885C1H160FA16J"),("R821","CPF0603B14R3E1"),("R1404","CPF0603B14R3E1"),
-        ("U805","SN74LVC2G17DBVR"),("R809","RNCF0603TKW1K00"),("R810","ERA-3VEB7501V"),
-        ("R808","CRCW060322K0FKEA"), ("U1402","TPS3808EG33DBVRQ1"),
-        ("R1405","RT0603BRB07180KL"), ("R1406","RT0603BRB07180KL"), ("C1410","GCM188R71H104KA57D"),("R818","CRCW060322K0FKEA"),("C138","C0805X223J5GECAUTO"),
-        ("R811","TNPW06034K53BEEA"),("R812","PLTU0805U1003LST5"),("R813","RNCF0603TKW10K0"),
-        ("R814","RN73H1JTTD3322A05"),("R815","RNCF0603TKW10K0"),("R816","TNPW060340K2BEEA"),
-        ("R817","RNCF0603TKW10K0"),("C170","C0603C221F5GACAUTO"),("R138","RNCF0603BTE15R8"),
-        ("R140","RC0603FR-07680KL"),("C141","GRM1885C1H222JA01D"),("C132","C0603C152F5GACAUTO"),("C135","GCM1885C1H151FA16D"),("C810","GCM1885C1H471FA16D"),("R135","RTT032005FTP"),
-        ("C802","C0603X472F5GACAUTO"),("C805","C0603X472F5GACAUTO"),("R174","AR05BTCW4003"),("R155","RNCF0805TKY12K7"),("U405","TPS70936DBVR"),
-        ("C407","PHV-5R4V474-R"),("U401","PA1616D"),("U202","TPS3808EG33DBVRQ1"))),
+        ('R125', 'TNPU120619K1BZEN00'), ('R132', 'RNCF0603TKW10K0'), ('R133', 'RN73H1JTTD3322A05'),
+        ('R134', 'TNPU06032K87AZEN00'), ('U151', 'TPS57112CQRTERQ1'), ('C153', 'GRM1885C1H103JA01D'),
+        ('C154', 'GCM188R71H104KA57D'), ('C177', 'GCM1885C1H182FA16J'), ('C178', 'C0603C750F1GACTU'),
+        ('C179', 'MCAST32MSB7226KPNA01'), ('R157', 'RNCF0805TKY12K7'), ('R166', 'TNPW0603619RBEEA'),
+        ('R167', 'TNPW06032K32BEEA'), ('R183', 'RT0603BRD0719K1L'), ('R1007', 'CRCW040256R0FKED'),
+        ('R1008', 'CRCW040256R0FKED'), ('R1009', 'CRCW040256R0FKED'), ('R1010', 'CRCW040256R0FKED'),
+        ('C134', 'GCM2195C1K512FA16J'), ('D122', 'BZT52H-A24-QX'), ('U121', 'LM76002QRNPRQ1'),
+        ('R153', 'WSLP0603R1000FEA'), ('R165', 'CRM2512-FX-4R70ELF'), ('R184', 'CRM2512-FX-4R70ELF'),
+        ('R156', 'RNCF0603TKW2K00'), ('C139', 'CGA3E2C0G1H390JT0Y0N'), ('D105', 'SMCJ110A-E3/57T'),
+        ('D1111', 'S5JHE3_A/H'), ('L121', '7443551221'), ('R126', 'CRCW06032K00FKEA'),
+        ('R128', 'WSL1206R0390FEA'), ('R131', 'WSLP0603R0470FEA'), ('R136', 'WSLP0603R0470FEA'),
+        ('R175', 'RT0805BRD07232KL'), ('R176', 'WSLP0603R0330FEA'), ('R177', 'WSLP0603R0330FEA'),
+        ('C175', 'MCAST32MSB7226KPNA01'), ('R414', 'TNPW08051M00BEEA'), ('C406', 'GCM188R71H104KA57D'),
+        ('C409', 'CS2012X7R475K250NRE'), ('R412', 'CRCW0603330RFKEA'), ('R413', 'RC1206FR-07180RL'),
+        ('D802', 'BAV170,215'), ('U802', 'TMUX1511PWR'), ('U803', '74LVC1G175GV,125'),
+        ('U804', 'TLV9022QDRQ1'), ('R185', 'RNCF0603TKW10K0'), ('R819', 'RNCF0603TKW10K0'),
+        ('R820', 'RNCF0603TKW10K0'), ('C811', 'GCM1885C2A160FA16D'), ('R821', 'CPF0603B14R3E1'),
+        ('R1401', 'RNCF0603TKW4K99'), ('R162', 'RNCF0603TKY4K99'), ('R1404', 'RT0603BRD0714RL'), ('R809', 'TNPW06031K05BEEA'), ('U806', 'TS3USB221AQRSERQ1'),
+        ('R807', 'CRCW060347R0FKEA'), ('R822', 'CRCW0603150RFKEAHP'), ('C812', 'GCM188R71H104KA57D'),
+        ('C501','C0805C106J8RACAUTO'),('C533','CS2012X7R475K250NRE'),
+        ('C502','GCM188R71E474KA64D'),('R531','RT0603BRD0727K4L'),('R532','TNPW060322K6BEEA'),
+        ('C534','GCM188R71C105KA64D'),('C535','GCM188R71C105KA64D'),
+        ('C536','GCM188R71C105KA64D'),('C537','GCM188R71C105KA64D'),
+        ('R810', 'TNPW06037K68BEEA'), ('C1414','GCM188R71H104KA57D'),
+        ('R829','TNPW060368K1BEEA'), ('R830','TNPW060319K6BEEA'), ('R831','RT0603BRD07470KL'),
+        ('U1404','TLV4041R5DBVR'), ('R509', 'TNPW060322K6BEEA'), ('U807', '74AUP1G175GW,125'),
+        ('U808', '74AUP1G14GW,125'), ('C813', 'GCM188R71H104KA57D'), ('C814', 'GCM188R71H104KA57D'),
+        ('U1402', 'TPS3808EG33DBVRQ1'), ('R818', 'TNPW060322K6BEEA'), ('C138', 'C0805X223J5GECAUTO'),
+        ('R811', 'TNPW06034K53BEEA'), ('R812', 'PLTU0805U1003LST5'), ('R813', 'RNCF0603TKW10K0'),
+        ('R814', 'RN73H1JTTD3322A05'), ('R815', 'RNCF0603TKW10K0'), ('R816', 'TNPW060340K2BEEA'),
+        ('R817', 'RNCF0603TKW10K0'), ('C170', 'C0603C221F5GACAUTO'), ('R138', 'RNCF0603BTE15R8'),
+        ('R140', 'RC0603FR-07680KL'), ('C141', 'GRM1885C1H222JA01D'), ('C132', 'C0603C152F5GACAUTO'),
+        ('C135', 'GCM1885C2A151FA16D'), ('C810', 'GCM1885C2A471FA16D'), ('R135', 'RTT032005FTP'),
+        ('C802', 'C0603X472F5GACAUTO'), ('C805', 'C0603X472F5GACAUTO'), ('R174', 'AR05BTCW4003'),
+        ('R155', 'RNCF0805TKY12K7'), ('U405', 'TPS70936DBVR'), ('C407', 'PHV-5R4V474-R'),
+        ('C408', 'MCAST32MSB7226KPNA01'), ('C411', 'MCAST32MSB7226KPNA01'),
+        ('R415', 'CRCW08053R30FKEAHP'), ('R416', 'TNPW0603110KBEEA'),
+        ('U406', '74AUP1G97GW,125'), ('C410', 'GCM188R71H104KA57D'),
+        ('U401', 'PA1616D'), ('C1409', 'C1210C224J3GACAUTO'), ('C1410', 'GCM188R71H104KA57D'),
+        ('C1411', 'C0603C152F5GACAUTO'), ('C1412', 'GCM1885C2A330FA16J'), ('C1413', 'GCM188R71H104KA57D'),
+        ('C210', 'GCM31C5C1H823FA16L'), ('C211', 'GCM31C5C1H823FA16L'), ('C212', 'GCM31C5C1H823FA16L'),
+        ('C815', 'GCM188R71H104KA57D'), ('C816', 'GCM1885C2A270FA16D'), ('C1415','GCM1885C2A270FA16D'), ('Q1401', 'BSS123Q-7'),
+        ('Q1402', 'DMG2302UKQ-7'), ('R1405', 'TNPW0603180KBEEA'), ('R1406', 'TNPW060390K9BEEA'),
+        ('R1407', 'RNCF0603TKW1K00'), ('R1408', 'RT0603BRD0747KL'), ('R1409', 'CRCW120620R0FKEAHP'),
+        ('R159', 'TNPW06031K13BEEA'), ('R164', 'TNPW06034K42BEEA'), ('R201', 'TNPW060312K0BEEA'),
+        ('R203', 'RNCF0603TKW1K00'), ('R204', 'TNPW060312K0BEEA'), ('R808', 'TNPW060353K6BEEA'),
+        ('R826', 'TNPW060333K2BEEA'), ('R827', 'TNPW06031K00BEEA'), ('R828', 'CRCW0603220RFKEAHP'),
+        ('U1403', '74AUP1G17GW,125'), ('U202', 'TPS389025QDSERQ1'), ('U805', '74AUP2G17GW,125'),
+        ('U809', '74AUP1G06GW,125'))),
         "wrong power or GNSS design")
     require(all(parts[r]["MPN"]==m for r,m in (
         ("U1001","MCP2518FDT-E/SL"),("R1001","CRCW060310K0FKEA"),
@@ -151,10 +166,10 @@ def design():
             all(parts[r]["LCSC"]=="C482209" and parts[r]["Footprint"]=="RevB:E920_CRCW0402"
                 for r in ("R1007","R1008","R1009","R1010")) and
             all(parts[r]["LCSC"]==code for r,code in (
-                ("C811","C20042082"),("C802","C2404500"),("C805","C2404500"),
-                ("R811","C2075111"),("R816","C2088702"),("R821","C1696796"),("R812",""),
-                ("R133","C4071841"),("R814","C4071841"),("R810","C4332029"),
-                ("L121","C1331247"),("D122","C7507867"),("C134","C17345338"),("C810","C3907937"))),
+                ("C811","C17345794"),("C802","C2404500"),("C805","C2404500"),
+                ("R811","C2075111"),("R816","C2088702"),("R821","C1696796"),("R1401",""),("R162","C3942722"),("R1404",""),("C135","C2176758"),("R812",""),
+                ("R133","C4071841"),("R814","C4071841"),("R810","C2075625"),
+                ("L121","C1331247"),("D122","C7507867"),("C134","C17345338"),("C810","C882573"))),
             "wrong E920 part code or 0805 pattern")
     pins={(v.get("ref"),v.get("pin")):n.get("name") for n in net.iterfind("nets/net") for v in n.findall("node")}
     require(board_pins==pins,"native terminal net mismatch")
@@ -177,20 +192,23 @@ def design():
                          ("C141","1","5V_UV_RELEASE"),("C141","2","GND"),
                          ("C170","1","3V3_SOURCE"),("C170","2","3V3_FB_ADJ"),
                          ("R174","1","GND"),("C139","1","5V_SOURCE"),("C139","2","5V_FB"),
-                         ("U405","1","3V3_VIN"),("U405","5","GPS_CHARGE_3V6"),
-                         ("U405","3","CORE_RAILS_GOOD"),("U801","5","unconnected-(U801-QOD-Pad5)"),
+                         ("U405","1","GPS_VIN"),("U405","5","GPS_CHARGE_3V6"),
+                         ("U405","3","GPS_EN"),("U801","5","unconnected-(U801-QOD-Pad5)"),
                          ("U801","6","SD_3V3"),("C805","2","+3V3"),("C805","1","SD_SLEW"),("C802","2","+3V3"),("C802","1","SD_SLEW"),
                          ("R809","1","GND"),("R809","2","SD_3V3"),("Q121","2","5V_EN"),
                          ("Q121","1","5V_UV_RELEASE"),("R174","2","3V3_FB_ADJ"),("R412","1","/GPS/GPS_STORE"),
                          ("R412","2","/GPS/VBACKUP"),("U401","4","/GPS/VBACKUP")):
         require(pins.get((ref,pin))==node,"wrong pin binding "+ref+"."+pin)
     require(parts["U801"]["MPN"]=="TPS22917DBVR","wrong SD switch")
-    require(parts["R810"]["Footprint"]=="RevB:E920_ERA3V_0603" and parts["R810"]["LCSC"]=="C4332029","wrong Panasonic SD pulldown land or code")
+    require(parts["R810"]["Footprint"]=="RevB:E920_TNPW_0603" and parts["R810"]["LCSC"]=="C2075625","wrong Vishay SD pulldown land or code")
     require(parts["R812"]["Footprint"]=="RevB:E920_PLTU0805" and
             all(parts[k]["Footprint"]=="RevB:E920_RN73H_1J" for k in ("R133","R814")) and
             all(parts[k]["Footprint"]=="RevB:E920_GCM18_C0G" for k in ("C810","C811")) and
-            parts["R821"]["Footprint"]==parts["R1404"]["Footprint"]=="RevB:E912_CPF_0603" and
-            all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R811","R816")) and
+            parts["R821"]["Footprint"]=="RevB:E912_CPF_0603" and
+            parts["R1401"]["Footprint"]=="RevB:E95_R1401" and
+            all(parts[k]["ProcurementRoute"]=="JLC_GLOBAL" and parts[k]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1" for k in ("R1401","R1404")) and
+            parts["R1404"]["Footprint"]=="RevB:R_0603_1608Metric" and
+            all(parts[r]["Footprint"]=="RevB:E920_TNPW_0603" for r in ("R809","R811","R816")) and
             all(parts[k]["Footprint"]=="RevB:R_0603_1608Metric" and parts[k]["LCSC"]=="C2482678" and
                 parts[k]["MPN"]=="RNCF0603TKW10K0" for k in ("R123","R132","R185","R813","R815","R817","R819","R820")),
             "wrong warning footprint or identity")
@@ -198,24 +216,93 @@ def design():
     # 1608 variants retired by this ECO. Matching erroneous CAD and inventory
     # would otherwise evade a parity-only screen.
     land_groups={
-        "CGA3":"C1211 C139","CGA4":"C101 C1103 C1104 C1111 C123","GRM32":"C121 C122",
-        "KEMET_0603":"C132 C170 C178 C802 C805","KEMET_0805":"C138 C1408 C801",
-        "KEMET_1210":"C1102","TNPW_0603":"R811 R816",
-        "MURATA_1608":("C1003 C1005 C1006 C1101 C1105 C1201 C1202 C1203 C1212 C124 C1301 C1302 "
-                       "C133 C135 C1403 C141 C1410 C152 C153 C154 C158 C161 C177 C202 C205 C301 "
-                       "C403 C404 C405 C406 C502 C513 C523 C531 C532 C601 C804 C806 C807 C808 "
-                       "C809 C901 C903 C905 C906 C911 C913 C921 C923 C931 C933")}
-    require(sum(len(group.split()) for group in land_groups.values())==71,"revised land count")
+        "CGA3":"C1211 C139",
+        "CGA4":"C101 C1103 C1104 C1111 C123",
+        "CRCW0402":"R1007 R1008 R1009 R1010",
+        "CRCW0603HP":"R822 R828",
+        "CRCW0805HP":"R415",
+        "CRCW1206HP":"R1409",
+        "DSE0006A":"U202",
+        "GCM18_C0G":"C1412 C1415 C810 C811 C816",
+        "GCM31_C0G":"C210 C211 C212",
+        "GRM32":"C121 C122",
+        "KEMET_0603":"C132 C1411 C170 C178 C802 C805",
+        "KEMET_0805":"C138 C1408 C501 C801",
+        "KEMET_1210":"C1102 C1409",
+        "MURATA_1608":(
+            "C1003 C1005 C1006 C1101 C1105 C1201 C1202 C1203 C1212 C124 C1301 C1302 "
+            "C133 C135 C1403 C141 C1410 C1413 C1414 C152 C153 C154 C158 C161 C177 "
+            "C202 C205 C301 C403 C404 C405 C406 C410 C502 C513 C523 C531 C532 "
+            "C601 C804 C806 C807 C808 C809 C812 C813 C814 C815 C901 C903 "
+            "C905 C906 C911 C913 C921 C923 C931 C933"),
+        "MURATA_GCM21":"C134",
+        "PLTU0805":"R812",
+        "PW0014A":"U802",
+        "RN73H_1J":"R133 R814",
+        "RSE0010A":"U806",
+        "RTE0016F":"U151",
+        "SOT353_1":"U1403 U808 U809",
+        "SOT363_2":"U406 U805 U807",
+        "TNPW_0603":"R1104 R1405 R1406 R159 R164 R166 R167 R201 R204 R416 R509 R532 R808 R809 R810 R811 R816 R818 R826 R827 R829 R830",
+    }
+    require(sum(len(group.split()) for group in land_groups.values())==131,"revised land count")
     for suffix,group in land_groups.items():
         name="RevB:E920_"+suffix
         expected=set(group.split())
         require(expected=={r for r,v in parts.items() if v["Footprint"]==name}==
                 {r for r,v in footprints.items() if v["Footprint"]==name},"wrong updated land "+suffix)
+    require(parts["C533"]["Footprint"]=="RevB:C_0805_2012Metric" and
+            parts["R531"]["Footprint"]=="RevB:R_0603_1608Metric" and
+            all(parts[r]["Footprint"]=="RevB:E912_MURATA_GCM18_1U" and parts[r]["LCSC"]=="C161212" for r in ("C534","C535","C536","C537")) and
+            all(parts[r]["LCSC"]==c for r,c in (("C501","C599861"),("C533","C513766"),
+                ("C502","C161219"),("R531","C861274"),("R532","C1870359"))),"wrong oil land or code")
+    require(parts["R807"]["Footprint"]=="RevB:E912_CRCW_0603" and
+            parts["U806"]["Footprint"]=="RevB:E920_RSE0010A" and
+            all(parts[r]["LCSC"]==c for r,c in (("U806","C181564"),("R807","C511383"),
+                ("R809","C1870311"),("R822","C843917"),("C812","C85864"),
+                ("C813","C85864"),("C814","C85864"),("U807","C545618"),("U808","C545594"),
+                ("R509","C1870359"),("R818","C1870359"),
+                ('R808', 'C1854563'),('U805', 'C546099'),('U809', 'C554919'),('R204', 'C844057'),
+                ('R201', 'C844057'),('R203', 'C2601959'),('R1405', 'C2075825'),('R1406', 'C4100135'),
+                ('U1403', 'C545626'),('U202', 'C2066931'),('C1409', ''),('C815', 'C85864'),
+                ('C408', 'C5372271'), ('C411', 'C5372271'), ('C410','C85864'),
+                ('U406',''), ('R415','C313912'), ('R416','C2075212'), ('R829',''),
+                ('R830',''), ('R831','C705778'), ('U1404','C2873273'), ('C1414','C85864'),
+                ('C816', 'C2176861'),('C1415','C2176861'),('C1410', 'C85864'),('C1411', 'C1845657'),('C1412', 'C1864649'),
+                ('C1413', 'C85864'),('C210', 'C17220368'),('C211', 'C17220368'),('C212', 'C17220368'),
+                ('R1407', 'C2601959'),('R1408', 'C326725'),('R1409', 'C844424'),('R826', 'C2075328'),
+                ('R827', 'C844891'),('R166', ''),('R167', ''),('R828', 'C313707'),('R159', ''),('R164', 'C2075687'),
+                ('Q1401', 'C460187'),('Q1402', 'C5224573'))),"wrong clock switch land or membership")
+    require(all(parts[r]["Footprint"]==parts["C151"]["Footprint"]=="RevB:C_1210_3225Metric"
+                for r in ("C408","C411")) and parts["U406"]["ProcurementRoute"]=="JLC_GLOBAL"
+            and parts["U406"]["ProcurementURL"]=="https://jlcpcb.com/user-center/smtPrivateLibrary/orderParts/?global=1",
+            "wrong charge pattern or intake")
+    require(parts["U1404"]["Footprint"]=="RevB:E912_TI_DBV0005A" and
+            parts["R831"]["Footprint"]=="RevB:R_0603_1608Metric","wrong RUN buffer land")
     require(parts["U151"]["Footprint"]=="RevB:E920_RTE0016F" and
             parts["U151"]["LCSC"]=="C1855839" and
             all(parts[r]["Footprint"]=="RevB:R_0805_2012Metric" for r in ("R155","R157","R174","R175")),
             "wrong RTE land or mapping")
-    for key,expected in {"SENSOR_ENABLE":"U1402.1 R1405.2 R1406.1 U1401.14",
+    for key,expected in {"SENSOR_ENABLE":"C1412.1 R1405.2 R1406.1 U1401.14",
+                         "SENSOR_GOOD":"R1405.1 R204.2 U1402.1 U1403.2 U202.3",
+                         "SUP_RESET_DELAY":"C210.1 C211.1 C212.1 U202.5",
+                         "SUP_RESET_RAW":"R203.1 U202.6 U406.3 U802.1",
+                         "RUN":"R159.1 R827.1 U154.2","RUN_OK":"U1402.3 U1404.5",
+                         "RUN_SENSE":"R827.2 R829.1",
+                         "RUN_DIV":"C1415.1 R829.2 R830.1 R831.2 U1404.4",
+                         "DUMP_RELEASE":"R1407.1 U1403.4",
+                         "ESP_EN":"C203.1 J201.2 J202.1 R201.2 R203.2 TP201.1 U201.3",
+                         "SENSOR_REG":"C1404.1 C1405.1 C1406.1 C1407.1 C1409.1 C502.1 R1401.1 R1409.1 R501.1 R503.1 R531.1 U1401.7 U1401.8 U501.1 U501.2",
+                         "OIL_DVDT":"C501.1 C533.1 U501.12",
+                         "OIL_ON":"R531.2 R532.1 U501.7",
+                         "PORT_FAULT_N":"R506.2 TP508.1 U201.30 U501.14",
+                         "OIL_EFUSE_RTN":"C501.2 C533.2 R502.2 R504.2 R505.2 R532.2 TP509.1 U501.17 U501.6 U501.8",
+                         "OIL_EFUSE_OUT":"C504.1 C532.1 D502.1 R507.1 TP510.1 U501.15 U501.16",
+                         "OIL_5V":"C503.1 C507.1 C534.1 C535.1 C536.1 C537.1 D1203.1 D501.2 J701.1 J702.1 J703.1 J704.1 R1218.1 R507.2 R521.1 TP505.1",
+                         "EXC_FB":"C1409.2 R1402.2 R1403.1 U1401.5",
+                         "/Sensor_Supply/Sensor_Recovery/SENSOR_BLEED":"Q1402.3 R1409.2",
+                         "/Sensor_Supply/Sensor_Recovery/SENSOR_DUMP":"C1411.1 Q1401.3 Q1402.1 R1408.2",
+                         "/Sensor_Supply/Sensor_Recovery/SENSOR_INVERT":"Q1401.1 R1407.2",
                          "/Power_5V/5V_UV_MID":"R133.2 R185.1",
                          "/Storage/SD_Interlock/INPUT_MON_MID":"R812.2 R819.1",
                          "/Storage/SD_Interlock/SD_REF_MID":"R814.2 R820.1",
@@ -246,17 +333,55 @@ def design():
             "USB_VALID_OUT":"R1207.1 U1201.1","USB_VBUS_VALID":"R1207.2 U201.38"}.items():
         require({ref+"."+pin for (ref,pin),signal in pins.items() if signal==key}==set(expected.split()),
                 "wrong A04 interface net "+key)
-    for key,expected in {"GPS_CHARGE_3V6":"C409.1 R413.1 R414.1 U405.5",
+    for key,expected in {"GPS_VIN":"C408.1 C411.1 R415.2 U405.1",
+                         "GPS_EN":"R416.1 U405.3 U406.4",
+                         "GPS_CHARGE_3V6":"C409.1 R413.1 R414.1 U405.5",
                          "/GPS/GPS_STORE":"C407.1 R412.1 R413.2",
                          "/GPS/VBACKUP":"C406.1 R412.2 U401.4"}.items():
         require({ref+"."+pin for (ref,pin),signal in pins.items() if signal==key}==set(expected.split()),
                 "wrong backup net "+key)
+    for key,expected in {
+            "SD_CLK_MCU":"U201.32 R807.1","SD_CLK_LINK":"R807.2 U806.3",
+            "SD_CLK_SINK":"R822.1 U806.1","SD_CLK":"D801.1 J801.5 R818.1 U806.8",
+            "SD_BUS_ON":"R811.2 U802.10 U802.4 U804.7 U806.9 U808.2",
+            "SD_CLOCK_REQ":"U803.1 U805.4 U807.6","SD_GATE_DROP":"U807.1 U808.4",
+            "SD_CARD_TRIP":"U807.4 U809.2",
+            "SD_PERMISSION":"C816.1 R826.1 U802.13 U802.3",
+            "SD_PERMIT_SRC":"R828.2 U802.2",
+            "SD_POWER_EN":"R808.1 R828.1 U201.35 U805.3",
+            "CORE_RAILS_GOOD":"R508.2 R509.1 R510.1 TP124.1 TP153.1 TP507.1 U121.16 U151.14 U406.6 U804.1 U805.1 U809.4",
+            "SD_SWITCH_ON":"R810.1 R811.1 U801.3 U802.11",
+            "SD_3V3":"C803.1 C804.1 C812.1 D802.2 J801.4 R801.1 R802.1 R803.1 R804.1 R805.1 R809.2 R816.1 U801.6 U806.10"}.items():
+        require({ref+"."+pin for (ref,pin),signal in pins.items() if signal==key}==set(expected.split()),
+                "wrong clock isolation net "+key)
     monitored={
-        "U405":"3V3_VIN GND CORE_RAILS_GOOD unconnected-(U405-NC-Pad4) GPS_CHARGE_3V6",
+        "U406":"GND GND SUP_RESET_RAW GPS_EN +3V3 CORE_RAILS_GOOD",
+        "C410":"+3V3 GND","R416":"GPS_EN GND","R415":"3V3_VIN GPS_VIN",
+        "C408":"GPS_VIN GND","C411":"GPS_VIN GND",
+        "U405":"GPS_VIN GND GPS_EN unconnected-(U405-NC-Pad4) GPS_CHARGE_3V6",
         "R413":"GPS_CHARGE_3V6 /GPS/GPS_STORE", "C409":"GPS_CHARGE_3V6 GND",
         "C407":"/GPS/GPS_STORE GND", "R412":"/GPS/GPS_STORE /GPS/VBACKUP", "C406":"/GPS/VBACKUP GND",
-        "U1402":"SENSOR_ENABLE GND CORE_RAILS_GOOD unconnected-(U1402-CT-Pad4) +3V3 +3V3",
-        "R1405":"CORE_RAILS_GOOD SENSOR_ENABLE","R1406":"SENSOR_ENABLE GND","C1410":"+3V3 GND",
+        "U202":"+3V3 GND SENSOR_GOOD +3V3 SUP_RESET_DELAY SUP_RESET_RAW",
+        "C501":"OIL_DVDT OIL_EFUSE_RTN","C533":"OIL_DVDT OIL_EFUSE_RTN",
+        "C502":"SENSOR_REG GND","R531":"SENSOR_REG OIL_ON","R532":"OIL_ON OIL_EFUSE_RTN",
+        "C534":"OIL_5V GND","C535":"OIL_5V GND","C536":"OIL_5V GND","C537":"OIL_5V GND",
+        "R201":"+3V3 ESP_EN","R203":"SUP_RESET_RAW ESP_EN","R204":"+3V3 SENSOR_GOOD",
+        "C210":"SUP_RESET_DELAY GND","C211":"SUP_RESET_DELAY GND","C212":"SUP_RESET_DELAY GND",
+        "C205":"+3V3 GND","C1409":"SENSOR_REG EXC_FB",
+        "R827":"RUN RUN_SENSE","R829":"RUN_SENSE RUN_DIV",
+        "R830":"RUN_DIV GND",
+        "R831":"+3V3 RUN_DIV","C1414":"+3V3 GND","C1415":"RUN_DIV GND",
+        "U1404":"+3V3 GND unconnected-(U1404-NC-Pad3) RUN_DIV RUN_OK",
+        "U154":"GND RUN /Power_3V3/ISO_PG 3V3_ISO_IN",
+        "U1403":"unconnected-(U1403-NC-Pad1) SENSOR_GOOD GND DUMP_RELEASE +3V3",
+        "R1407":"DUMP_RELEASE /Sensor_Supply/Sensor_Recovery/SENSOR_INVERT",
+        "R1408":"+5V /Sensor_Supply/Sensor_Recovery/SENSOR_DUMP",
+        "R1409":"SENSOR_REG /Sensor_Supply/Sensor_Recovery/SENSOR_BLEED",
+        "Q1401":"/Sensor_Supply/Sensor_Recovery/SENSOR_INVERT GND /Sensor_Supply/Sensor_Recovery/SENSOR_DUMP",
+        "Q1402":"/Sensor_Supply/Sensor_Recovery/SENSOR_DUMP GND /Sensor_Supply/Sensor_Recovery/SENSOR_BLEED",
+        "C1411":"/Sensor_Supply/Sensor_Recovery/SENSOR_DUMP GND","C1412":"SENSOR_ENABLE GND","C1413":"+3V3 GND",
+        "U1402":"SENSOR_GOOD GND RUN_OK unconnected-(U1402-CT-Pad4) +3V3 +3V3",
+        "R1405":"SENSOR_GOOD SENSOR_ENABLE","R1406":"SENSOR_ENABLE GND","C1410":"+3V3 GND",
         "U151":"3V3_VIN 3V3_VIN GND GND GND 3V3_FB_ADJ 3V3_COMP 3V3_RT 3V3_SS 3V3_SW 3V3_SW 3V3_SW 3V3_BOOT CORE_RAILS_GOOD 3V3_BUCK_ENABLE 3V3_VIN GND",
         "R183":"3V3_COMP /Power_3V3/3V3_COMP_ZERO","C177":"/Power_3V3/3V3_COMP_ZERO GND",
         "C178":"3V3_COMP GND","C153":"3V3_SS GND","C154":"3V3_BOOT 3V3_SW",
@@ -264,7 +389,7 @@ def design():
         "C132":"5V_EN GND","C135":"5V_UV_RELEASE 5V_UV_SENSE","R135":"5V_UV_RELEASE 5V_UV_SENSE",
         "R133":"5V_VIN /Power_5V/5V_UV_MID","R185":"/Power_5V/5V_UV_MID 5V_UV_SENSE","R134":"5V_UV_SENSE GND","C134":"5V_UV_SENSE GND","C179":"3V3_SOURCE GND",
         "R155":"3V3_SOURCE 3V3_FB_ADJ","R157":"3V3_SOURCE 3V3_FB_ADJ",
-        "R159":"/Power_3V3/RUN 3V3_ENABLE","R166":"3V3_ENABLE 3V3_BUCK_ENABLE",
+        "R164":"3V3_VIN 3V3_DISCHARGE_GATE","R159":"RUN 3V3_ENABLE","R166":"3V3_ENABLE 3V3_BUCK_ENABLE",
         "R167":"3V3_BUCK_ENABLE GND",
         "R126":"5V_EN GND", "R128":"5V_SOURCE +5V", "R131":"C131_RETURN GND", "R136":"C136_RETURN GND",
         "R175":"3V3_RT GND", "R176":"C175_RETURN GND", "R177":"3V3_SERIES +3V3", "C175":"3V3_VIN C175_RETURN", "R414":"GPS_CHARGE_3V6 GND",
@@ -274,7 +399,15 @@ def design():
         "R813":"INPUT_MON /Storage/SD_Interlock/MON_RETURN","R821":"/Storage/SD_Interlock/MON_RETURN GND",
         "D122":"5V_SUP_BIAS GND","C810":"SD_REF GND","R814":"+3V3 /Storage/SD_Interlock/SD_REF_MID","R820":"/Storage/SD_Interlock/SD_REF_MID SD_REF", "R815":"SD_REF GND", "R816":"SD_3V3 CARD_MON", "R817":"CARD_MON GND",
         "D802":"+3V3 SD_3V3 SD_MUX_VDD", "U801":"+3V3 GND SD_SWITCH_ON SD_SLEW unconnected-(U801-QOD-Pad5) SD_3V3",
-        "U802":"SD_BUS_ON SD_CLK_LINK SD_CLK SD_BUS_ON SD_CMD SD_CMD_CARD GND SD_DAT0_CARD SD_DAT0 SD_BUS_ON SD_SWITCH_ON SD_ARM SD_POWER_EN SD_MUX_VDD",
+        "U806":"SD_CLK_SINK unconnected-(U806-1D--Pad2) SD_CLK_LINK unconnected-(U806-2D--Pad4) GND GND unconnected-(U806-D--Pad7) SD_CLK SD_BUS_ON SD_3V3",
+        "R822":"SD_CLK_SINK GND", "R807":"SD_CLK_MCU SD_CLK_LINK","C812":"SD_3V3 GND",
+        "C813":"+3V3 GND","C814":"+3V3 GND","R509":"CORE_RAILS_GOOD GND",
+        "U807":"SD_GATE_DROP GND +3V3 SD_CARD_TRIP +3V3 SD_CLOCK_REQ",
+        "U808":"unconnected-(U808-NC-Pad1) SD_BUS_ON GND SD_GATE_DROP +3V3",
+        "U809":"unconnected-(U809-NC-Pad1) SD_CARD_TRIP GND CORE_RAILS_GOOD +3V3",
+        "C815":"+3V3 GND","R826":"SD_PERMISSION GND","C816":"SD_PERMISSION GND",
+        "R828":"SD_POWER_EN SD_PERMIT_SRC",
+        "U802":"SUP_RESET_RAW SD_PERMIT_SRC SD_PERMISSION SD_BUS_ON SD_CMD SD_CMD_CARD GND SD_DAT0_CARD SD_DAT0 SD_BUS_ON SD_SWITCH_ON SD_ARM SD_PERMISSION SD_MUX_VDD",
         "U803":"SD_CLOCK_REQ GND +3V3 SD_ARM +3V3 SD_CLEAR_N",
         "U804":"CORE_RAILS_GOOD SD_REF INPUT_MON GND CARD_MON SD_REF SD_BUS_ON +3V3",
         "U805":"CORE_RAILS_GOOD GND SD_POWER_EN SD_CLOCK_REQ +3V3 SD_CLEAR_N",
@@ -286,7 +419,7 @@ def design():
     positions=[]
     for ref,a in sorted(parts.items()):
         c=components[ref]
-        info={f.get("name"):f.text or "" for f in c.findall("fields/field")}
+        info=unique([(f.get("name"),f.text or "") for f in c.findall("fields/field")])
         info.update(Reference=ref,Value=c.findtext("value"),Footprint=c.findtext("footprint"),
                     dnp=c.find("property[@name='dnp']") is not None)
         f=footprints[ref]
@@ -305,6 +438,8 @@ def design():
             require(("exclude_from_pos_files" in f["attr"])==(assembly in ("OWNER","DNP")),
                     "incorrect native position exclusion "+ref)
         if assembly.startswith("FACTORY_"):
+            for key in ("SupplierMPN","ProcurementURL","ProcurementRoute"):
+                require(a.get(key) and a[key]==info.get(key)==f.get(key),"wrong supply field "+ref)
             require("exclude_from_bom" not in f["attr"] and a.get("LCSC")==info.get("LCSC","")==f.get("LCSC",""),
                     "incorrect factory mapping "+ref)
         row={key:a.get(key,"") for key in ("Reference","MPN","Manufacturer","Value","Footprint")}
@@ -314,7 +449,7 @@ def design():
             positions.append([ref,f["side"],a["Footprint"]])
     require([r["Reference"] for r in rows if r["Assembly"]=="OWNER"]==["U401"] and
             parts["C407"]["Assembly"]=="FACTORY_THT","owner split or C407 assembly")
-    require(Counter(x["Assembly"] for x in rows)==COUNTS and len(rows)==457,"unexpected population")
+    require(Counter(x["Assembly"] for x in rows)==COUNTS and len(rows)==498,"unexpected population")
     audit_factory(rows,footprints,parts)
     return rows,positions
 
@@ -396,15 +531,17 @@ def audit_factory(rows,footprints,parts):
     expected={("J1201."+n,"J1201.S1"):"common GND pour" for n in ("A1","A12","B1","B12")}
     expected.update({("U1401."+a,"U1401."+b):"verify SMD process" if a=="10" else
                        "intentional joined opening" for a,b in (("7","8"),("10","9"),("10","11"),("12","13"))})
-    require(len(pairs)==8 and {(r["first"],r["second"]):r["disposition"]for r in pairs}==expected,
+    expected.update({("U202."+a,"U202."+b):"verify SMD process" for a,b in (("1","2"),("2","3"))})
+    require(len(pairs)==10 and {(r["first"],r["second"]):r["disposition"]for r in pairs}==expected,
             "wrong 2 oz pad pairs")
     for r in pairs:
-        rear=r["first"].startswith("J1201")
+        dse=r["first"].startswith("U202.")
+        rear=dse or r["first"].startswith("J1201")
         require(r["face"]==("B" if rear else "F") and r["status"]=="HOLD" and
                 r["common_net"]==str(r["disposition"]!="verify SMD process") and
-                float(r["native_copper_mm"])==(.15 if r["disposition"]=="intentional joined opening" else .16) and
-                float(r["nominal_mask_mm"])==(.32 if rear else .25 if r["disposition"]=="intentional joined opening" else .26) and
-                float(r["min_web_face_mm"])==(.20 if rear else .15) and
+                float(r["native_copper_mm"])==(.165 if dse else .15 if r["disposition"]=="intentional joined opening" else .16) and
+                float(r["nominal_mask_mm"])==(.265 if dse else .32 if rear else .25 if r["disposition"]=="intentional joined opening" else .26) and
+                float(r["min_web_face_mm"])==.15 and
                 float(r["min_other_net_face_mm"])>=.09 and
                 (float(r["joint_GND_spare_mm"])>.070 if rear else r["joint_GND_spare_mm"]==""),
                 "wrong 2 oz pad process")
@@ -439,7 +576,7 @@ def audit_factory(rows,footprints,parts):
     with (FACTORY/"via-drills-HOLD.csv").open(newline="") as src:
         via=list(csv.DictReader(src,strict=True))
     by_drill={"/".join(f"{float(v[k]):.6f}" for k in ("x_mm","y_mm","drill_mm")):v for v in via}
-    require(len(via)==len(by_drill)==70,"wrong print drill inventory")
+    require(len(via)==len(by_drill)==68,"wrong print drill inventory")
     marked={}
     for ref,f in films.items():
         ids=f["wide_drill_xy_d_mm"].split()
@@ -449,7 +586,7 @@ def audit_factory(rows,footprints,parts):
             require(drill_key in by_drill and drill_key not in marked,"wrong print drill "+ref)
             marked[drill_key]=f["face"]+"."+ref
     require(len(marked)==7 and Counter(v["recommended_process"] for v in via)==
-            {"fill and cap":57,"confirm tent or cap":13},"wrong guarded cap counts")
+            {"fill and cap":56,"confirm tent or cap":12},"wrong guarded cap counts")
     mask_extra={
         "28.733600/18.209500/0.300000":("GND",.0836),
         "78.730000/64.640000/0.300000":("SD_3V3",.080)}
@@ -476,7 +613,7 @@ def audit_factory(rows,footprints,parts):
             require(v["process"]=="confirm tent or cap" and
                     v[{"F":"top","B":"bottom"}[marked[drill_key][0]]]=="confirm tent or cap",
                     "wrong print side")
-    require(len(ordinary)==13 and min(ordinary)==.095,"ordinary via mask inventory")
+    require(Counter(ordinary)=={.095:1,.100:11},"ordinary via mask inventory")
     spi=table("spi")
     require(set(spi)=={"R1007","R1008","R1009","R1010"},"missing SPI sites")
     for ref,r in spi.items():
@@ -497,7 +634,7 @@ def audit_factory(rows,footprints,parts):
     require(marks.keys()==fit|{"U401"},"wrong placement witnesses")
     require(pos.keys()==fit and proc.keys()==fit|dry and films.keys()==dry|{r["Reference"]for r in rows
             if r["Assembly"]=="FACTORY_SMT"},"wrong factory population")
-    require(lots.keys()==leads.keys()=={parts[r]["MPN"] for r in fit} and len(lots)==186,"wrong factory parts")
+    require(lots.keys()==leads.keys()=={parts[r]["MPN"] for r in fit} and len(lots)==215,"wrong factory parts")
     for r in rows:
         ref,role=r["Reference"],r["Assembly"]
         if ref in marks:
@@ -531,7 +668,21 @@ def audit_factory(rows,footprints,parts):
                 target={"U151":4.547604,"U121":11.259421,"U152":2.952238}[ref]
                 require(abs(float(f["paste_mm2"])-target)<.00001,"thermal stencil "+ref)
             if final and ref in fit:
-                t=115 if f["face"]=="F" else 125
+                t=100 if ref=="U806" else 115 if f["face"]=="F" else 125
+                if ref=="U202":
+                    area=.25*(.80+5*.70)-6*(4-math.pi)*.05**2
+                    require(f["face"]=="B" and final==6 and abs(float(f["paste_mm2"])-area)<.00001
+                            and float(f["inset3_ratio_120um"])>.760,"supervisor stencil")
+                if ref in ("U805","U807","U808","U809","U1403"):
+                    n=6 if ref in ("U805","U807") else 5
+                    require(f["face"]==("B" if n==6 else "F") and final==n and
+                            abs(float(f["paste_mm2"])-.195*n)<.00001,"card fault stencil")
+                if ref=="U1404":
+                    require(f["face"]=="B" and final==5 and
+                            f["paste_mm2"]==films["U405"]["paste_mm2"],"RUN buffer stencil")
+                if ref=="U806":
+                    require(f["face"]=="F" and final==10 and .740<float(f["inset3_ratio_100um"])<.745 and
+                            0<float(f["min_area_ratio_120um"])<.66,"clock selector stencil")
                 require(float(f["cut_perimeter_mm"])>0 and float(f["inset3_centroid_disk_mm"])>.080 and
                         0<float(f["inset3_area_mm2"])<float(f["paste_mm2"]) and
                         float(f["inset3_foil_at_ratio066_um"])>t and float(f["web_mm"])>.006,
@@ -556,7 +707,7 @@ def audit_factory(rows,footprints,parts):
                     not g["jlc_rotation_deg"] and abs(float(g["x_mm"])-x)<0.00000051 and
                     abs(float(g["y_mm"])+y)<0.00000051 and
                     float(g["native_rotation_deg"])%360==(angle or [0])[0]%360,"wrong placement "+ref)
-    require([sum(int(f[k]) for f in films.values())for k in ("raw","excluded","finished")]==[1238,35,1203],
+    require([sum(int(f[k]) for f in films.values())for k in ("raw","excluded","finished")]==[1350,35,1315],
             "wrong factory film totals")
     for m,lot in lots.items():
         refs=sorted(r for r in fit if parts[r]["MPN"]==m)
@@ -628,8 +779,18 @@ def captures():
                   board_sha=pin(BOARD),netlist_sha=pin(NETS),source_parts_sha=pin(PARTS),
                   parts=sha256(bom).hexdigest(),stencil=sha256(stencil).hexdigest(),
                   reference_sha=sha256(serial(fitted)).hexdigest(),counts=dict(groups),
-                  factory_inputs=factory_identity(),factory_qty=len(fitted),backup_part="PHV-5R4V474-R",images=devices,logger_inputs=inputs)
+                  factory_inputs=factory_identity(),factory_qty=len(fitted),backup_part="PHV-5R4V474-R",images=devices,logger_inputs=inputs,
+                  calibration=calibration_identity())
     return {BOM:bom,STENCIL:stencil,BIND:serial(manifest)}
+
+
+def calibration_identity():
+    from fit_limits import station_text
+    station=ROOT.with_name("E9")/"station"
+    staged=station_text((station/"calibrate.py").read_text())
+    return dict(installed_ratio="0.00130",paired_ratio="0.006",
+                staged_sha=sha256(staged.encode()).hexdigest(),
+                controls={f:pin(station/f) for f in ("calibrate.py","trim.py","utc_time.py","uart.py")})
 
 
 def load():
@@ -650,7 +811,7 @@ def load():
             [r["Reference"] for r in records if r["Assembly"]=="OWNER"]==["U401"] and
             [r["MPN"] for r in records if r["Reference"]=="C407" and r["Assembly"]=="FACTORY_THT"]==[b["backup_part"]],
             "stale reference population")
-    require(type(b["factory_qty"]) is int and b["factory_qty"]==len(fitted) and dict(counts)==b["counts"]==COUNTS and len(ids)==457
+    require(type(b["factory_qty"]) is int and b["factory_qty"]==len(fitted) and dict(counts)==b["counts"]==COUNTS and len(ids)==498
             and b["reference_sha"]==sha256(serial(fitted)).hexdigest(),"stale reference identity")
     require(b["factory_inputs"]==factory_identity(),"stale factory inputs")
     expected=dict(status="HOLD • planning inputs only, no approved paste artwork",board_sha=b["board_sha"],smt=smt,inputs=b["factory_inputs"])
@@ -667,6 +828,7 @@ def load():
                 and actual["profile"]==pkg["identity"] and actual["mib"]==pkg["capacity_MiB"]
                 and pins==[actual[x+"_sha"] for x in ("bootloader","partition","init","app")],
                 "stale package "+k)
+    require(b.get("calibration")==calibration_identity(),"stale calibration guard")
     require(b["logger_inputs"]==provenance(),"stale logger provenance")
     return b
 

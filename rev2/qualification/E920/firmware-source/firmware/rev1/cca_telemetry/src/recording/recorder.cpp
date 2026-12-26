@@ -165,17 +165,65 @@ Admission admission() {
   return {activeSession(),started};
 }
 
+#ifdef GR86_E9
+#define GR86_SD_WITHDRAW_CLOCK 1
+// Only the worker issues live requests. The startup call must leave all
+// three pins disconnected and may run before the matrix is configured.
+bool socketRequested=false;
+#endif
+
 void isolateSocket() {
-  pinMode(board::sdClock, INPUT);
+#ifdef GR86_E9
+  // Take the single-driver CLK back from the stopped host before the
+  // selector changes. Preload the latch, then switch the output matrix.
+  // Keep CMD and DAT0 high impedance before withdrawing the request.
+  const bool hold=socketRequested &&
+      gpio_set_pull_mode(media::clkPin,GPIO_FLOATING)==ESP_OK &&
+      gpio_set_level(media::clkPin,0)==ESP_OK &&
+      gpio_set_direction(media::clkPin,GPIO_MODE_INPUT_OUTPUT)==ESP_OK;
+  if(!hold)
+#endif
+    pinMode(board::sdClock, INPUT);
   pinMode(board::sdCommand, INPUT);
   pinMode(board::sdData0, INPUT);
   digitalWrite(board::sdEnable, LOW);
+#ifdef GR86_E9
+  if(socketRequested){
+    socketRequested=false;
+    if(hold){
+      // The selector must already have completed the separate 2.2 us
+      // electrical limit. This wait is no extension of that deadline.
+      esp_rom_delay_us(10);
+      if(gpio_get_level(media::clkPin)!=0)media::usable=false;
+      pinMode(board::sdClock, INPUT);
+    } else {
+      media::usable=false;
+    }
+  }
+#endif
 }
 
 void powerOff() {
   media::inhibit();
   isolateSocket();
   media::end();
+}
+
+void stopIfHostUnsafe() {
+#ifdef GR86_E9
+  if(media::usable)return;
+  // The old mount or final GPIO state is unknown. A card replacement
+  // cannot rebuild the driver. Keep this task dormant until reset and
+  // expose a nonrecoverable host error through the existing status.
+  recovering.store(false);
+  cardState.store(REV1_SD_IO_ERROR);
+  hasSync.store(false);
+  hasProgress.store(false);
+  freeKiB.store(UINT32_MAX);
+  ++writeErrors;
+  lastMediaError.store(ENOTRECOVERABLE);
+  for(;;)delay(1000);
+#endif
 }
 
 int createFile(uint32_t& family) {
@@ -476,11 +524,13 @@ void waitThrough(int64_t until) {
 }
 bool contactStaysClosed(unsigned durationMs) {
   const auto until=deadline(durationMs);
-  while (media::stable()) {
-    if (esp_timer_get_time() >= until) return true;
+  for (;;) {
+    // An observation before preemption cannot qualify a later deadline.
+    const bool elapsed=esp_timer_get_time()>=until;
+    if (!media::stable()) return false;
+    if (elapsed) return true;
     delay(5);
   }
-  return false;
 }
 
 // Only sustained physical absence can renew a retry entitlement. A short
@@ -493,11 +543,13 @@ bool removalConfirmed() {
 #endif
   const auto until=deadline(30);
   for(;;) {
+    // Contact closure has no interrupt. Even if the worker was paused
+    // after a HIGH sample, require another HIGH at or after the deadline.
+    const auto now=esp_timer_get_time();
     if(digitalRead(board::sdDetectN)!=HIGH) return false;
 #ifdef GR86_E9
     if(media::contacts.load()!=epoch) return false;
 #endif
-    const auto now=esp_timer_get_time();
     if(now>=until) return true;
     waitThrough(std::min<int64_t>(until,now+5000));
   }
@@ -564,6 +616,30 @@ void worker(void*) {
       ++interruptedInsertions;
       continue;
     }
+#ifdef GR86_E9
+    if (!media::parkClock() || !media::valid()) {
+      const bool interrupted=!media::valid();
+      powerOff();
+      stopIfHostUnsafe();
+      if (interrupted) {
+        ++interruptedInsertions;
+      } else {
+        // A failed low-level readback is a wiring or GPIO fault.
+        // Do not energize a possibly shorted port or loop on it.
+        cardState.store(REV1_SD_IO_ERROR);
+        ++writeErrors;
+        lastMediaError.store(EIO);
+        do {
+          while (digitalRead(board::sdDetectN) == LOW) delay(100);
+        } while(!newInsertion());
+      }
+      waitThrough(deadline(socketDischargeMs));
+      continue;
+    }
+#endif
+#ifdef GR86_E9
+    socketRequested=true;
+#endif
     digitalWrite(board::sdEnable, HIGH);
     if (activeAttempt) activeAttempt->enable.store(bootStamp());
     if (!healthyUs.load()) {
@@ -572,6 +648,7 @@ void worker(void*) {
     if (!media::valid() || !contactStaysClosed(media::readyMs) || !media::valid()) {
       ++interruptedInsertions;
       powerOff();
+      stopIfHostUnsafe();
       if(clockKHz==recoveryClockKHz || seatedRetryUsed) backoff(socketDischargeMs);
       else waitThrough(deadline(socketDischargeMs));
       continue;
@@ -590,6 +667,7 @@ void worker(void*) {
           // Only retry initialization, before any file opens. A new insertion
           // gets the normal clock. Respect the entire discharge interval.
           powerOff();
+          stopIfHostUnsafe();
           if(!backoff(socketDischargeMs)) ++interruptedInsertions;
           continue;
         }
@@ -661,6 +739,7 @@ void worker(void*) {
       Pending leftover;
       while (xQueueReceive(queue,&leftover,0)==pdTRUE) ++abandoned;
     }
+    stopIfHostUnsafe();
     if (confirmedFailure) {
       ok=false;
       failure=confirmedFailure;

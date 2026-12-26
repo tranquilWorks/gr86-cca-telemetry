@@ -80,11 +80,22 @@ def screen(root,parts):
     assembly=json.loads((root/"assembly.json").read_bytes())
     extents=assembly["models"]
     rows=assembly["parts"]
-    assert len(rows)==410 and len(extents)>145
+    assert len(rows)==451 and len(extents)>145
     sites={m["ref"]:m for m in rows}
-    assert len(sites)==410
+    assert len(sites)==451
     outline={r:project(m,extents,parts[r])for r,m in sites.items()}
     sweep={r:swept(m,*outline[r][:2])for r,m in sites.items()}
+    # Keep the optical screen which rejected the former R531 site.
+    # Translating the full enclosure is exact at unchanged origin angle.
+    from shapely.affinity import translate
+    assert sites["R531"]["face"]==sites["U501"]["face"]
+    dx=14.300-sites["R531"]["origin_x_mm"]
+    dy=-21.970-sites["R531"]["origin_y_mm"]
+    prior=translate(sweep["R531"],xoff=dx,yoff=dy)
+    overlap=prior.intersection(sweep["U501"]).area
+    gap=sweep["R531"].distance(sweep["U501"])
+    assert abs(overlap-.001417382064013505)<1e-9 and gap>.080,(overlap,gap)
+    print("R531 to U501 prior overlap mm²",round(overlap,9),"retained swept gap mm",round(gap,9))
     close={r:[]for r in sites}
     count=0
     stress=0
@@ -105,7 +116,7 @@ def screen(root,parts):
             print("Review swept bounds",a,b,"overlap area mm2",sweep[a].intersection(sweep[b]).area)
         close[a].append((distance,base,severe,interval,b))
         close[b].append((distance,base,severe,interval,a))
-    assert count==42909
+    assert count==52031 and all(gap>1e-7 for v in close.values()for _,_,_,gap,_ in v)
     result={}
     for a,neighbors in close.items():
         pairs=[]

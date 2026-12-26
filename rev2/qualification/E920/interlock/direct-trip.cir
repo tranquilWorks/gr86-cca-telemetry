@@ -1,0 +1,18 @@
+SD_BUS_ON fault at t=0; PG and MCU withdrawal
+.options method=gear reltol=1e-6
+Vdd hi 0 3.48
+R508 hi pg 4544.9
+R509 pg 0 22882.5
+Iing 0 pg 19.60u
+R510 pg mcu 1033
+Cpg pg 0 250.0p IC=3.48
+Cmcu mcu 0 40.0p IC=3.48
+Vtrip ctrl 0 PWL(0 0 65.0n 0 66.0n 1 1300n 1 1301n 0)
+Bsink pg 0 I=v(ctrl)*min(4.0m,min(max(0,v(pg))*7.5m,2.7m)+min(1.3m,max(0,v(pg)-.50)*1.3m/.001))
+.meas tran clear WHEN v(pg)=.8 FALL=1
+.meas tran logic WHEN v(pg)=.4 FALL=1
+.meas tran status WHEN v(mcu)=0.855 FALL=1
+.meas tran force max v(pg) from=1200n to=1300n
+.meas tran rise WHEN v(pg)=2 RISE=1
+.tran 0.05n 5300n 0 0.05n uic
+.end

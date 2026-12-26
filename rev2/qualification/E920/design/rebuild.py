@@ -93,17 +93,71 @@ def compare(candidate,issued):
           max(p for p,d in out)*1e6,max(d for p,d in out)*1e6))
 
 def population(issued):
-    """Bind the 189 → 190 comparison to the full issued extraction."""
-    src=(issued/'evidence/board.json').read_bytes()
+    """Bind the earlier copper comparisons to the full issued extraction."""
+    import lzma
+    current=(issued/'evidence/board.json').read_bytes()
+    assert sha256(current).hexdigest()=='bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e'
+    now=lzma.decompress((Path(__file__).with_name('controls')/'253.json.xz').read_bytes())
+    after=json.loads(current)
+    before=json.loads(now)
+    # Preserve the entire earlier trim proof below. Only two same-net
+    # segments may be new. No components, vias, planes or rules can move.
+    for key in ('fp','v','p','texts'):
+        assert before[key]==after[key],key
+    def tracks(rows):
+        return Counter(json.dumps(t,sort_keys=True) for t in rows)
+    extra=[{"a":[36.788736,70.177864],"b":[37.1666,69.8],"l":0,"w":0.38,"n":"SENSOR_REG"},{"a":[37.1666,69.8],"b":[37.925,69.8],"l":0,"w":0.38,"n":"SENSOR_REG"}]
+    assert tracks(after['t'])==tracks(before['t']+extra)
+    u,v=map(fills,(before['z'],after['z']))
+    assert u.keys()==v.keys()
+    window=sh.box(36.80,69.35,37.21,69.67)
+    inside=outside=0.
+    for key in u:
+        if u[key]==v[key]:continue
+        d=shape(u[key]).symmetric_difference(shape(v[key]))
+        z=json.loads(key)
+        if (z['n'],z['l'],z['name'])==('GND',0,'GND_OUTER_RETURN'):
+            inside+=d.intersection(window).area
+            d=d-window
+        outside+=d.area
+    assert .03767<inside<.03769 and outside<.000003,(inside,outside)
+    print('253 to 254. Two segments to R1401.1. Ground fill delta %.8f mm², other refill differences %.4f µm².'%(inside,outside*1e6))
+    assert sha256(now).hexdigest()=='9eda69e12bbff267def9ca0df771fc9decd6083e93cc18e71e4b7463badb1e83'
+    trial=json.loads(now)
+    # This trim iteration may change two populated values only. Reverse
+    # both explicitly and compare the complete pre-trim extraction, even
+    # polygon ordering, before accepting equivalence of either wire mesh.
+    previous=json.loads(now)
+    for ref,was,fitted in (('R1401','4.99k /0.01% 5ppm','4.99k /0.01% 2ppm'),
+                           ('R1404','13.3R /0.1% 25ppm','14R /0.1% 25ppm')):
+        assert previous['fp'][ref]['value']==fitted
+        previous['fp'][ref]['value']=was
+    assert sha256(json.dumps(previous).encode()).hexdigest()=='8afce8f3ab65558a26951304eef8d78b2f98007ab1285941f3277c44c0d0b3f7'
+    src=lzma.decompress((Path(__file__).with_name('controls')/'190.json.xz').read_bytes())
     assert sha256(src).hexdigest()=='2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36'
     raw=json.loads(src)
+    # Preserve the proof on the former board and independently fence every
+    # change to the next issue. Refills are checked by compare() above.
+    assert set(raw['fp'])-set(trial['fp'])=={'C505','C506'}
+    assert set(trial['fp'])-set(raw['fp'])==set('C533 C534 C535 C536 C537 R531 R532 C1411 C1412 C1413 C1414 C1415 C210 C211 C212 C410 C411 C812 C813 C814 C815 C816 Q1401 Q1402 R1407 R1408 R1409 R415 R416 R822 R826 R827 R828 R829 R830 R831 U1403 U1404 U406 U806 U807 U808 U809'.split())
+    assert {r for r,item in raw['fp'].items() if r in trial['fp'] and trial['fp'][r]!=item}==set('C501 C502 R505 C135 C1409 C1410 C408 C409 C521 C810 C811 R1104 R1401 R1404 R1405 R1406 R159 R164 R166 R167 R201 R203 R204 R414 R509 R807 R808 R809 R810 R818 U1402 U202 U405 U805'.split())
+    for key,field,prior,added,allowed in (
+            ('p', 'ref', 81, 239, 'C501 C505 C506 C533 C534 C535 C536 C537 R505 R531 R532 U501 C1409 C1410 C1411 C1412 C1413 C1414 C1415 C210 C211 C212 C408 C409 C410 C411 C521 C812 C813 C814 C815 C816 Q1401 Q1402 R1104 R1404 R1405 R1406 R1407 R1408 R1409 R159 R164 R166 R167 R201 R204 R414 R415 R416 R509 R807 R808 R809 R810 R818 R822 R826 R827 R828 R829 R830 R831 U1402 U1403 U1404 U154 U202 U405 U406 U802 U805 U806 U807 U808 U809'),
+            ('t', 'n', 340, 630, 'OIL_5V OIL_DVDT OIL_EFUSE_OUT OIL_EFUSE_RTN OIL_ILIM OIL_ON +3V3 /Power_3V3/RUN /Sensor_Supply/Sensor_Recovery/SENSOR_BLEED /Sensor_Supply/Sensor_Recovery/SENSOR_DUMP /Sensor_Supply/Sensor_Recovery/SENSOR_INVERT 3V3_VIN ADC_READY_MCU CAN2_RXD CAN_RX_MCU CORE_RAILS_GOOD DUMP_RELEASE ESP_EN ETH_FREQ_MCU EXC_FB GND GPS_CHARGE_3V6 GPS_EN GPS_VIN I2C_SDA IMU_INT_MCU OIL_EXC_AMP_OUT OIL_EXC_FILTERED RUN RUN_DIV RUN_OK RUN_SENSE SD_3V3 SD_BUS_ON SD_CARD_TRIP SD_CLEAR_N SD_CLK SD_CLK_LINK SD_CLK_MCU SD_CLK_SINK SD_CLOCK_REQ SD_GATE_DROP SD_PERMISSION SD_PERMIT_SRC SD_POWER_EN SD_SWITCH_ON SENSOR_ENABLE SENSOR_GOOD SENSOR_REG SUP_RESET_DELAY SUP_RESET_RAW UART0_RX'),
+            ('v', 'n', 43, 77, 'OIL_5V OIL_DVDT OIL_EFUSE_OUT OIL_EFUSE_RTN +3V3 /Sensor_Supply/Sensor_Recovery/SENSOR_DUMP ADC_READY_MCU CAN2_RXD CORE_RAILS_GOOD GND GPS_EN GPS_VIN I2C_SDA RUN RUN_OK RUN_SENSE SD_3V3 SD_BUS_ON SD_CARD_TRIP SD_CLK SD_CLK_LINK SD_CLOCK_REQ SD_GATE_DROP SD_PERMISSION SD_PERMIT_SRC SD_POWER_EN SD_SWITCH_ON SENSOR_GOOD SENSOR_REG SUP_RESET_DELAY SUP_RESET_RAW')):
+        a,b=(Counter(json.dumps(r,sort_keys=True) for r in data[key]) for data in (raw,trial))
+        assert (sum((a-b).values()),sum((b-a).values()))==(prior,added)
+        assert {json.loads(r)[field] for r in (a-b)+(b-a)}==set(allowed.split())
+    assert not any(v['n']=='SD_CLK' for v in trial['v'])
+    assert all(t['l']==0 for t in trial['t'] if t['n']=='SD_CLK')
+    print('Clock, interlock, reset and excitation. 239 pads, 630 segments and 77 vias added against 81, 340 and 43 withdrawn.')
     for ref,old,new in (('R810','7.15','7.50'),('R811','4.64','4.53')):
         f=raw['fp'][ref]
         assert f['value']==new+'k /0.1% 25ppm'
         f['value']=old+'k /0.1% 25ppm'
     previous=json.dumps(raw).encode()
     assert sha256(previous).hexdigest()=='1ff515ca021f090b952a96cb9645a12b576eb79d72ac91c8a91abc1c34583847'
-    print('All extracted copper, fill, holes and pads identical to issue 189. Two value changes.')
+    print('Historical control 190 has the same copper, fill, holes and pads as issue 189. Two value changes.')
 
 def controls():
     a=sh.box(0,0,1,1)

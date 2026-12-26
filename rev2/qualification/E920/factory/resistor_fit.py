@@ -2,12 +2,14 @@
 import math
 
 # Micrometres, measured along the body. library, MPN, half pitch, length, width
-FITTED={"R810":("E920_ERA3V_0603","ERA-3VEB7501V",725,650,950)}
+FITTED={"R810":("E920_TNPW_0603","TNPW06037K68BEEA",800,900,1000)}
 # mm. Body half-length min/max, contact depth min, minimum body half-width.
 # For each travel/angle test, use an inner rectangle guaranteed on all three
 # plotted films and a smaller guaranteed termination stripe with adaptive X.
 ERA=((.725,.875,.100,.350),
      ((.450,1.000,.425,.100,.325),(.475,.990,.365,.100,.220)))
+TNPW=((.750,.800,.100,.375),
+      ((.475,1.120,.420,.100,.325),(.50,1.09,.385,.100,.250)))
 ONE=((.70,.90,.20,.35),
      ((.54,.96,.247,.095,.170),(.575,.925,.216,.095,.075)))
 PLTU=((.9398,1.0922,.2032,.5715),
@@ -18,9 +20,9 @@ W="RN73H1JTTD3322A05"
 FITTED.update(R133=("E920_RN73H_1J",W,750,500,600),
               R814=("E920_RN73H_1J",W,750,500,600),
               R812=("E920_PLTU0805","PLTU0805U1003LST5",912.5,825,1400),
-              C810=("E920_GCM18_C0G","GCM1885C1H471FA16D",675,650,750),
-              C811=("E920_GCM18_C0G","GCM1885C1H160FA16J",675,650,750))
-SPECS={"R810":ERA,"R133":ONE,"R814":ONE,"R812":PLTU,"C810":GCM,"C811":GCM}
+              C810=("E920_GCM18_C0G","GCM1885C2A471FA16D",675,650,750),
+              C811=("E920_GCM18_C0G","GCM1885C2A160FA16D",675,650,750))
+SPECS={"R810":TNPW,"R133":ONE,"R814":ONE,"R812":PLTU,"C810":GCM,"C811":GCM}
 
 
 def era(gap,total,width):
@@ -31,7 +33,13 @@ def native(k,b,parts,libroot):
     assert not any(era(*p) for p in ((750,2250,1000),(699,2100,950),(800,1999,900),(800,2100,1001)))
     for ref,(name,mpn,pitch,length,width) in FITTED.items():
         if ref=="R810":
-            assert era(2*pitch-length,2*pitch+length,width)
+            assert (2*pitch-length,2*pitch+length,width)==(700,2500,1000)
+            assert not era(2*pitch-length,2*pitch+length,width)
+            assert era(800,2100,950) and not (pitch,length,width)==(725,650,950)
+            # Keep the retired ERA placement challenge independent of
+            # the 1.50–1.60 mm long TNPW body and its larger lands.
+            for rect,(travel,angle) in zip(ERA[1],((.050,1),(.100,2)),strict=True):
+                assert bound(ERA[0],rect,travel,angle) and not bound(ERA[0],rect,.300,angle)
         assert parts[ref]["Footprint"]=="RevB:"+name and parts[ref]["MPN"]==mpn
         lib=k.FootprintLoad(str(libroot),name)
         assert lib and not lib.IsFlipped()

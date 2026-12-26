@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 
 import recorder
+import input_lineage
+import input_gpsrc
 from input_pair import simple
 import input_samples
 import physical
@@ -110,7 +112,7 @@ static double earlyK''')
     # forced-PWM low-side interval sinks current below zero.
     require(s.count('.250+c.logicExtra')==3,'startup current anchors')
     s=s.replace('.250+c.logicExtra','(preCPU+c.logicExtra-.003)')
-    return input_samples.tap(simple(s,c134*1.e-6) if explicit_uv else s)
+    return input_gpsrc.apply(input_lineage.adapt(input_samples.tap(simple(s,c134*1.e-6) if explicit_uv else s)))
 
 
 # nF, uA, Vref, mismatch, handoff, PG threshold, quarter and half
@@ -136,18 +138,18 @@ STYLES={
 def trials(pilot=False):
     if pilot:
         for f,style,c in product((570.,1090.),('datasheet','application','hot','cold','flat','quarter'),
-                        (173.362,232.456)):
+                        (173.362,233.392)):
             yield ('1V8',True,.5,16.,f,'resonant',3.,25.,'none'),style,c,0,0.44
         return
     for line,f,phase,k,style in product((8.,16.),(570.,580.,800.,950.,1060.,1090.),(0.,.5),(.44,.56),
                                 ('hot','cold')):
-        yield ('1V8',True,phase,line,f,'resonant',3.,25.,'none'),style,207.682,int(phase>0),k
-    for f,style,c in product((570.,1090.),tuple(STYLES),(173.362,197.056,198.136,207.682,232.456)):
+        yield ('1V8',True,phase,line,f,'resonant',3.,25.,'none'),style,208.618,int(phase>0),k
+    for f,style,c in product((570.,1090.),tuple(STYLES),(173.362,197.992,198.136,208.618,233.392)):
         yield ('1V8',True,.5,16.,f,'resonant',3.,25.,'none'),style,c,0,.44
     for f,style in product((385.,400.,500.,560.,600.,625.),('datasheet','hot','flat','quarter')):
-        yield ('1V8',True,.5,16.,f,'resonant',3.,25.,'none'),style,232.456,0,.44
+        yield ('1V8',True,.5,16.,f,'resonant',3.,25.,'none'),style,233.392,0,.44
     for profile,f,phase in product(('retry','early','slow','power','front','peak','release','tail'),(570.,1090.),(0.,.5)):
-        yield (profile,profile!='release',phase,16.,f,'resonant',3.,25.,'none'),'hot',207.682,1,.44
+        yield (profile,profile!='release',phase,16.,f,'resonant',3.,25.,'none'),'hot',208.618,1,.44
 
 
 def build(p,folder,case,style,c,late,fs):

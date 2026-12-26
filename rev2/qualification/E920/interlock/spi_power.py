@@ -14,6 +14,7 @@ from xml.etree.ElementTree import parse
 from check import BASE, require, save
 from veto import RMIN,R
 from copper import cf
+from clock_route import CREDIT,apply as compare_clock
 from board_readback import native
 
 E=BASE.parent
@@ -54,7 +55,8 @@ def stamp():
     xml=parse(E/"checks/native.xml")
     nets={n.get("name"):{v.get("ref")+"."+v.get("pin") for v in n.iter("node")}
           for n in xml.iter("net")}
-    require("U1402.3" in nets["CORE_RAILS_GOOD"] and "U1402.6" in nets["+3V3"],"PG relief")
+    require("U1402.3" in nets["RUN_OK"] and "U1402.1" in nets["SENSOR_GOOD"] and
+            "U1402.6" in nets["+3V3"] and "U809.4" in nets["CORE_RAILS_GOOD"],"supervision separated from PG")
     for label,(ref,extra,source,dest) in PATHS.items():
         comp=xml.find(".//comp[@ref='"+ref+"']")
         one,two=(ref+".2",ref+".1") if label=="MISO" else (ref+".1",ref+".2")
@@ -100,6 +102,7 @@ def capture(emit):
 
 def derive(emit):
     tag=stamp()
+    compare_clock(emit)
     with open(BASE/"spi-routes-HOLD.csv") as f:
         records=list(csv.DictReader(f))
     require([r["net"] for r in records]==list(PATHS) and
@@ -108,7 +111,7 @@ def derive(emit):
     # Reapply every term in standby.py and supervisor.py. In particular
     # keep both U805 inputs nonrail, R1405 grounded and C810 cold.
     v=3.46
-    pull=v*1.e6/(22000*.967)
+    pull=v*1.e6/(22600*.9875)
     veto=v*1.e6/RMIN
     # ERA3V performance table discloses eight separate 0.1% tests.
     # Also combine them with the reference tolerance and TCR stress.
@@ -119,13 +122,13 @@ def derive(emit):
     # Reconstruct the low MR witness independently at the pin, with
     # R1405 grounded, .020 V loss on the rail and .010 V ground error.
     def mr_floor(rail):
-        return ((rail-.020)/4855.1-16.85e-6)/(1/4855.1+1/21274+1/173700)-.010
+        return ((rail-.020)/4855.1-18.85e-6)/(1/4855.1+1/22317.5+1/173700)-.010
     require(mr_floor(3.)>2.297 and mr_floor(3.11605)>2.3895,"U1402 MR")
     fixed_without_ON=(pull+v*1.e6/(33200*.996875+10000*.99765-.20)+
-                      1010.+179.+3.25+v*1.e6/173700.)
+                      1010.+179.+9.05+3.25+v*1.e6/173700.)
     rows=[]
     for (r810,tol),case,parasitic,f,sd,mr in product(
-            ((6800,.033),(7150,.0125),(7500,.01),(7500,.0125)),("coherent","boundary","uncorrelated","absolute","all_rises"),
+            ((6800,.033),(7150,.0125),(7500,.01),(7500,.0125),(7680,.0125),(7680,.025)),("coherent","boundary","uncorrelated","absolute","all_rises"),
             (1.,2.,5.),(4.02,8.),(10.05,20.10),(0.,2.10,2.297,2.3895)):
         fixed=fixed_without_ON+v*1.e6/(r810*(1-tol))
         caps=[]
@@ -149,7 +152,10 @@ def derive(emit):
         # During sustained transfers MR must be HIGH at U1402. Preserve
         # a separate MR-low control and require >=45 kOhm equivalent.
         active=fixed+i+1.e6*(v-mr)/45000.
-        bus=2*sd*6*v+.55*pull
+        # Both U802 data paths at 6 pF, half of the cycles rising
+        # per path. U806 clock path at 7.5 pF and one rise per cycle.
+        no_credit=(6.+7.5)*sd*v+.55*pull
+        bus=no_credit-CREDIT*sd*v
         clock=active+bus
         static=active+veto+pull
         transient=clock+veto
@@ -161,6 +167,7 @@ def derive(emit):
             increment_uA=i,edge_pC=q,edge_35nF_mV=q/35.,edge_1uF_mV=q/1000.,
             launch_extra_pF=sum(caps),
             launch_headroom_pF=(232.456-232.4550072)*1.e6-470*1.56-sum(caps),
+            earlier_route_no_credit_uA=no_credit,without_route_spare_uA=3000-active-no_credit,
             SD_active_uA=bus,run_spare_uA=3000-clock,static_veto_spare_uA=3000-static,
             veto_with_clock_spare_uA=3000-transient,overlap_4mA_spare_uA=4000-transient,
             extra_pF_per_part=min(3000-static,3000-clock)/(v*f*sum(weight))))
@@ -169,7 +176,7 @@ def derive(emit):
               r["per_part_pF"]<=2. and r["R810_ohm"]==7500]
     normal=[r for r in selected if r["MR_min_V"]>=2.3895]
     minimum=lambda k,group:min(r[k] for r in group)
-    require(minimum("run_spare_uA",normal)>20 and minimum("static_veto_spare_uA",normal)>20 and
+    require(minimum("run_spare_uA",normal)>20 and minimum("without_route_spare_uA",normal)<0 and minimum("static_veto_spare_uA",normal)>20 and
             minimum("launch_headroom_pF",rows)>0 and
             minimum("run_spare_uA",selected)<0 and minimum("veto_with_clock_spare_uA",selected)<0
             and minimum("overlap_4mA_spare_uA",selected)>0 and

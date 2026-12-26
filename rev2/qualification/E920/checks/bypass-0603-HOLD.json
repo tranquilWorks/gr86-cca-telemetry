@@ -1,0 +1,32 @@
+{
+  "clearance_um": 160,
+  "engines": [
+    {
+      "drc": 0,
+      "opens": 0,
+      "parity": 0,
+      "version": "9.0.9"
+    },
+    {
+      "drc": 0,
+      "opens": 0,
+      "parity": 0,
+      "version": "10.0.6"
+    }
+  ],
+  "ports": [
+    "C1408",
+    "C1407"
+  ],
+  "reason": "85 C grade on both sites. Preserve 125 C stress.",
+  "sha256": {
+    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "cad/Sensor_Supply.kicad_sch": "9c746c7041df3287f832730279cf4563d9f880c371727d06c06410227c14fcd1",
+    "cad/libraries/RevB.pretty/E920_MURATA_1608.kicad_mod": "75c74b6e096ed67484cdc329d6dc04b43a26d734a3f9a07ba0f20823e5bfe2f5",
+    "checks/native.xml": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
+    "design/hf_trial.py": "74c785d60b641442f020fa413e21d73950e92e175dbca7df8e4cb709167c9294",
+    "parts.json": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d"
+  },
+  "status": "REJECT",
+  "trial_sha256": "15cd03515d64e1b2ae3771444e6955720d361100ac4f982f37e07b3f8dda12d6"
+}

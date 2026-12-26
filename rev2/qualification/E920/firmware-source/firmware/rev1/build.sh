@@ -61,8 +61,11 @@ check_input "$sdk/include/hal/esp32s3/include/hal/sdmmc_ll.h" fc4e9d66a847a42033
 check_input "$link_dir/native.o" bf7e3a4931d48729931ccc665d5729e400d624dce06c8cea38936acb88768778
 "${prefix}objcopy" --weaken-symbol=sdmmc_host_get_clk_dividers \
   --add-symbol=gr86_native_sdmmc_dividers=.text.sdmmc_host_get_clk_dividers:0,global,function \
+  --weaken-symbol=sdmmc_host_start_command \
+  --add-symbol=gr86_native_sdmmc_start=.text.sdmmc_host_start_command:0,global,function \
+  --redefine-sym=gpio_reset_pin=gr86_sd_pin_reset \
   "$link_dir/native.o" "$link_dir/host.o"
-check_input "$link_dir/host.o" 9a0502de7992010f632d667ebfafcf1ba19a7ea6de76d5efa043067cf568c22a
+check_input "$link_dir/host.o" 51f5a5c8cceca28747bd53951dd6ff2ea59462cfa5c867ca255acd38e9690687
 "${cli[@]}" compile --fqbn "$fqbn" --warnings all --jobs "${BUILD_JOBS:-4}" \
   --build-property "compiler.c.extra_flags=$prefix_flags" \
   --build-property "compiler.cpp.extra_flags=$prefix_flags -DGR86_E9 -DGR86_SOURCE_ID=0x${source_id:0:16}ULL" \
@@ -79,6 +82,10 @@ import sys
 
 tool, elf = sys.argv[1:]
 for caller, callee in (
+        ("configure_pin$isra$0", "gr86_sd_pin_reset"),
+        ("reset_pin_if_valid", "gr86_sd_pin_reset"),
+        ("sdmmc_host_clock_update_command", "sdmmc_host_start_command"),
+        ("sdmmc_host_start_command", "gr86_native_sdmmc_start"),
         ("sdmmc_host_set_card_clk", "sdmmc_host_get_clk_dividers"),
         ("sdmmc_host_get_clk_dividers", "gr86_native_sdmmc_dividers")):
     output = subprocess.check_output([tool, "-d", "--disassemble=" + caller, elf], text=True)

@@ -171,7 +171,7 @@ def main(work,write):
                 margin_100um=bmax-.1,margin_125um=bmax-.125,margin_175um=bmax-.175,
                 min_area_at_100um_mm2=a,min_extent_at_100um_mm=xmin,
                 min_area_at_175um_mm2=u,min_extent_at_175um_mm=xe,status='HOLD'))
-    assert len(rows)==622 and len(omitted)==6
+    assert len(rows)==686 and len(omitted)==6
     for col in ('combined_limit','axial_limit','transverse_limit','print_ratio_120um'):
         v=min(rows,key=lambda r:r[col])
         print('Bearing',col,v['ref'],v[col])

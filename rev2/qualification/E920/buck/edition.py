@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from input_check import get,read,HERE,sha,require
 import input_native as inputs
-import shape_check,ft_check
+import shape_check,ft_check,ct_pair
 
 
 def low(q,k):return min(float(r[k])for r in q if r[k])
@@ -68,11 +68,11 @@ def render():
                 adverse.append(f"| {w}% | {tag} | {len(rejects)} | {misses(rejects)} | "
                   f"{low(rejects,'shunt_spare_mA'):+.4f} | {low(rejects,'winding_spare_mA'):+.4f} | "
                   f"{low(rejects,'minimum_guard_mV'):+.4f} |")
-    require(len(allrows)==1304 and len(extras)==192 and not misses(allrows+extras),'primary envelope')
+    require(len(allrows)==1320 and len(extras)==192 and not misses(allrows+extras),'primary envelope')
     require(len(fitted)==80 and not misses(fitted),'installed FT')
     q=allrows+extras+fitted
     lines.extend(['',
-        f"The 1,304 core cases, 192 extra equal-charge cases and 80 production CT cases leave at least {low(q,'shunt_spare_mA'):+.5f} mA "
+        f"The 1,320 core cases, 192 extra equal-charge cases and 80 production CT cases leave at least {low(q,'shunt_spare_mA'):+.5f} mA "
         f"to 930 mA, {low(q,'winding_spare_mA'):+.5f} mA to 1.25 A and {low(q,'minimum_guard_mV'):+.6f} mV on P/A/S/T. "
         f"The lowest demand X and Y are {low(q,'demand_minX'):.7f} and {low(q,'demand_minY'):.7f} V. "
         f"The minimum modeled off-time spare is {low(q,'minimum_effective_off_spare_ns'):+.3f} ns.",

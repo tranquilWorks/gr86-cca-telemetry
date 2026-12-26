@@ -124,7 +124,7 @@ def inspect(raw,finished,parts,contacts,*,challenge=False):
     expected={r for r,p in parts.items() if p.get('Assembly')=='FACTORY_SMT' and not p["dnp"]}
     dry={"U401":20,"C203":2,"R306":2,"R1006":2,"D1203":3,"R1217":2}
     assert set(raw)==expected|dry.keys() and set(finished)==expected
-    assert len(expected)==399 and sum(dry.values())==31
+    assert len(expected)==440 and sum(dry.values())==31
     retained=Counter()
     omissions=defaultdict(list)
     results={}
@@ -187,11 +187,14 @@ def inspect(raw,finished,parts,contacts,*,challenge=False):
     assert all(s=="F" and abs(g.area/pad_area-.94**2)<.0002 for s,g in finished["U1301"])
     assert results["U151"]["finished"]==results["U151"]["physical_cuts"]==17
     assert results["U121"]["finished"]==38
+    assert results["U806"]["finished"]==results["U806"]["physical_cuts"]==10
+    import rse
+    rse.apertures(finished["U806"])
     assert sum(r["excluded"] for r in results.values())==35
-    assert sum(r["raw"] for r in results.values())==1238
-    assert sum(r["finished"] for r in results.values())==1203
-    assert sum(r["raw_cuts"]for r in results.values())==1234
-    assert sum(r["physical_cuts"]for r in results.values())==1199
+    assert sum(r["raw"] for r in results.values())==1350
+    assert sum(r["finished"] for r in results.values())==1315
+    assert sum(r["raw_cuts"]for r in results.values())==1346
+    assert sum(r["physical_cuts"]for r in results.values())==1311
     assert results["J1201"]["physical_cuts"]==12
     # Check a spatial loss of paste, even if another reference is mislabeled
     # or overlaps an intentionally dry region.
@@ -219,7 +222,7 @@ def inspect(raw,finished,parts,contacts,*,challenge=False):
                 row=results[r]
                 row["dry_gap_mm"]=round(min(row["dry_gap_mm"] or nearest,nearest),6)
     if not challenge:
-        print("PASS 1234 raw cuts, 1199 retained. J1201 has 16 logical pads, 12 cuts and four separate shell stakes.")
+        print("PASS 1346 raw cuts, 1311 retained. J1201 has 16 logical pads, 12 cuts and four separate shell stakes.")
     return results
 
 
@@ -229,6 +232,8 @@ def negative(raw,finished,parts,contacts):
     from shapely.affinity import translate
     face,shape=finished["R301"][0]
     for bad in (
+        {**finished,"U806":finished["U806"][:-1]},
+        {**finished,"U806":[(s,g.buffer(.006))for s,g in finished["U806"]]},
         raw,{**finished,"U401":raw["U401"]},{**finished,"C203":raw["C203"]},
         {**finished,"J1201":raw["J1201"]},
         {k:v for k,v in finished.items() if k!="R301"},
@@ -241,7 +246,7 @@ def negative(raw,finished,parts,contacts):
         try: inspect(raw,bad,parts,contacts,challenge=True)
         except AssertionError: continue
         raise AssertionError("accepted altered film")
-    print("PASS ten dry, stake, reference, side, shape, count and location film challenges")
+    print("PASS twelve dry, stake, reference, side, shape, count and location film challenges")
 
 
 def via_gap(distance,d,outer):

@@ -36,7 +36,7 @@ def native():
                 setattr(p,k,Path(name)/v.name)
                 shutil.copyfile(v,getattr(p,k))
             data=p.load()
-            for key,stale in (("factory_qty",363),("factory_qty",364),("factory_qty",365),("factory_qty",366),("factory_qty",367),("factory_qty",388),("factory_qty",389),("factory_qty",390),("factory_qty",396),("factory_qty",397),("factory_qty",398),("factory_qty",399),("factory_qty",400),("factory_qty",405),("factory_qty",404),("factory_qty",408),("factory_qty",410),("factory_qty",401),("factory_qty",376),("factory_qty",str(data["factory_qty"])),
+            for key,stale in (("factory_qty",363),("factory_qty",364),("factory_qty",365),("factory_qty",366),("factory_qty",367),("factory_qty",388),("factory_qty",389),("factory_qty",390),("factory_qty",396),("factory_qty",397),("factory_qty",398),("factory_qty",399),("factory_qty",400),("factory_qty",405),("factory_qty",404),("factory_qty",408),("factory_qty",409),("factory_qty",410),("factory_qty",411),("factory_qty",412),("factory_qty",413),("factory_qty",416),("factory_qty",418),("factory_qty",417),("factory_qty",419),("factory_qty",433),("factory_qty",435),("factory_qty",434),("factory_qty",438),("factory_qty",440),("factory_qty",439),("factory_qty",443),("factory_qty",444),("factory_qty",445),("factory_qty",446),("factory_qty",448),("factory_qty",449),("factory_qty",451),("factory_qty",401),("factory_qty",376),("factory_qty",str(data["factory_qty"])),
                               ("reference_sha","f"*64),("counts",{})):
                 p.BIND.write_bytes(p.serial(dict(data,**{key:stale})))
                 fails(p.load,"stale reference identity")
@@ -102,7 +102,7 @@ def native():
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong A04 interface population")
             shutil.copyfile(frozen["PARTS"],p.PARTS)
-            for ref in ("C406","C409","R412","R413","R414"):
+            for ref in ("C406","C409","R412","R413","R414","C501","C502","C533","R531","R532","C534","C535","C536","C537"):
                 x=json.loads(frozen["PARTS"].read_bytes())
                 x[ref]["MPN"]="UNREVIEWED"
                 p.PARTS.write_bytes(p.serial(x))
@@ -144,6 +144,24 @@ def native():
                        ('C177', 'C0603C222F5GACTU'),
                        ("U1402","TPS3808G33DBVR"),("R1405","RT0603BRD07180KL"),
                        ("R1406","RT0603BRD07180KL"),("C1410","GCM188R71H103KA57D"),
+                       ("R509","CRCW060322K0FKEA"),("R818","CRCW060322K0FKEA"),("R808","CRCW060322K0FKEA"),
+                       ("U807","74LVC1G175GV,125"),("U808","74AUP1T14GW,125"),("R828","CRCW0603220RFKEA"),
+                       ("R201","RNCF0603TKW10K0"),("R826","TNPW060340K2BEEA"),("R826","TNPW060325K5BEEA"),
+                       ('C135', 'GCM1885C1H151FA16D'),('C810', 'GCM1885C1H471FA16D'),('C811', 'GCM1885C1H160FA16J'),('C816', 'GCM1885C1H270FA16D'),('R1401','RNCF0603TKY4K99'),('R1404','RT0603BRD0713R3L'),('R1404', 'CPF0603B14R3E1'),
+                       ('R159','TNPW06031K24BEEA'),('R166','TNPW0603681RBEEA'),('R167','TNPW06032K55BEEA'),
+                       ('R159', 'TNPW06031K30BEEA'),('R166', 'CRCW0603680RFKEA'),('R167', 'CRCW06032K70FKEA'),('R827', 'TNPW06034K53BEEA'),
+                       ("R826","TNPW060324K9BEEA"),("C816","GCM1885C1H220FA16J"),
+                       ("U406","74AUP1G97GXZ"),("R415","CRCW08053R30FKEA"),("R416","CRCW0603100KFKEA"),
+                       ("C408","GCM188R71C105KA64D"),("C411","GCM188R71C105KA64D"),("C410","C158"),
+                       ("R203","CRCW06031K00FKEA"),("R201","CRCW060310K0FKEA"),
+                       ("R204","TNPW060320K0BEEA"),("R159","CRCW06031K30FKEA"),
+                       ("U809","74AUP1G04GW,125"),("U1403","74AUP1G14GW,125"),("U805","SN74LVC2G17DBVR"),
+                       ("U202","TPS3808EG33DBVRQ1"),("C210","GCM31C5C1H823JA16L"),
+                       ("C211","GCM31C5C1H823JA16L"),("C212","GCM31C5C1H823JA16L"),
+                       ("C1409","C1210C224J3GACTU"),("C1412","GCM1885C2A330GA16J"),
+                       ("C1413","C0603C152F5GACAUTO"),("R164","CRCW06034K70FKEA"),("R808","TNPW060322K6BEEA"),
+                       ("R1409","CRCW120620R0FKEA"),("Q1402","DMG2302UK-7"),("R1406","RT0603BRB07180KL"),
+                       ("C814","GCM188R71H103KA57D"),("C813","GCM188R71H103KA57D"),
                        ("R808","RT0603BRD0714K7L"),("U151","LM63625DQPWPRQ1"),("R157","RNCF0603TKW4K70"),
                        ("R174","TNPW08051M00BEEA"),("R175","RT0603BRD0725K5L"),
                        ("C170","C0603C331F5GACAUTO"),("C153","GCM188R71H104KA57D"),
@@ -157,14 +175,23 @@ def native():
                        ("C139","GRM1885C1H680JA01D"),("R128","WSL1206R0200FEA"),
                        ("R131","WSLP0603R0330FEA"),("R136","WSLP0603R0390FEA"),
                        ("R176","WSLP0603R0470FEA"),("R177","WSLP0603R0470FEA"),("R814","RT0603BRD0736K5L"),
+                       ("R807","CRCW060322R0FKEA"),("R807","CRCW060310R0FKEA"),("R807","CRCW06034R70FKEA"),
+                       ("R822","CRCW0603150RFKEA"),("R809","RNCF0603TKW1K00"),("R809","TNPU06031K02AZEN00"),
+                       ("U806","TS3USB221ARSER"),("U806","TMUX1574PWR"),("C812","GCM188R71H103KA57D"),
+                       ("R811","TNPW06034K64BEEA"),("R810","ERA-3VEB7151V"),
+                       ("R810","ERA-3VEB7501V"), ("R416","TNPW0603100KBEEA"),
+                       ("R829","TNPW0603110KBEEA"), ("R830","TNPW060331K6BEEA"), ("R831","RT0603BRD07750KL"), ("R829","TNPW0603100KBEEA"), ("R830","TNPW060333K0BEEA"),("R830","TNPW060333K2BEEA"),
+                       ("R831","RT0603BRD0775KL"), ("U1404","TLV4051R5DBVR"),
+                       ("U1404","TLV4021R5DBVR"), ("C1414","GCM188R71C105KA64D"),("C1415","GCM1885C1H270FA16D"),
                        ("U803","74LVC1G175GW,125"),("D802","BAV199,215")):
                 x=json.loads(frozen["PARTS"].read_bytes())
                 x[ref]["MPN"]=retired
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong power or GNSS design")
             for ref,key,bad in (("C134","Footprint","RevB:C_0805_2012Metric"),
+                    ('C135', 'LCSC', 'C17493705'),('C810', 'LCSC', 'C3907937'),('C811', 'LCSC', 'C20042082'),('R1401','LCSC','C3942722'),('R1404','LCSC','C861122'),('R1404', 'LCSC', 'C1696796'),
                     ("L121","LCSC",""),("D122","LCSC",""),("C134","LCSC","C3875578"),
-                    ("C810","LCSC","C17493705"),("R812","LCSC","C1858454"),("R810","LCSC","C844805"),
+                    ("C810","LCSC","C17493705"),("R812","LCSC","C1858454"),("R810","LCSC","C844805"),("R810","LCSC","C4332029"),
                     ("R814","LCSC","C2089518"),("R811","LCSC","C844931"),("R816","LCSC","C2089518"),("C811","LCSC","C3907937"),
                     ("C802","LCSC","C85980"),("C805","LCSC","C85980"),("R1008","Footprint","RevB:R_0603_1608Metric"),
                     ("R1009","LCSC","C844179"),("R1010","LCSC","C482185")):
@@ -172,15 +199,50 @@ def native():
                 x[ref][key]=bad
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong E920 part code or 0805 pattern")
+            for ref,key,bad in (("U406","LCSC","C545926"),("R415","LCSC","C844919"),
+                    ('C816', 'LCSC', 'C126557'),
+                    ('R166','LCSC','C1870286'),('R167','LCSC','C2075371'),
+                    ('R159', 'LCSC', 'C3953518'),('R166', 'LCSC', 'C844802'),('R167', 'LCSC', 'C844770'),('R827', 'LCSC', 'C2075111'),
+                    ('U1404','LCSC','C2873274'),('R416','LCSC','C844888'),('R829','LCSC','C2075212'),('R830','LCSC','C843870'),('R831','LCSC','C861550'),('R829','LCSC','C844888'),
+                    ('R830','LCSC','C3009044'),('R830','LCSC','C2075328'),('R831','LCSC','C861551'),('C1414','LCSC','C85973'),('C1415','LCSC','C126557'),
+                    ("R1404","Footprint","RevB:E912_CPF_0603"),("C816","LCSC","C3858050"),("R826","LCSC","C3009044"),("R807","LCSC","C71618"), ("R807","Footprint","RevB:R_0603_1608Metric"),
+                    ("R809","LCSC","C4267605"), ("R822","LCSC","C844741"), ("C812","LCSC","C85980"),
+                    ("U202","LCSC","C34172507"),("U805","LCSC","C10429"),("U806","LCSC","C541801"),
+                    ("U809","LCSC","C545594"),("C1409","LCSC","C7507867")):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref][key]=bad
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong warning footprint or identity" if ref=="R1404" else "wrong clock switch land or membership")
+            for ref in ("R831","U1404"):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref]["Footprint"]="RevB:E920_SOT353_1"
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong updated land SOT353_1")
+            for ref in ("R831","U1404","R810"):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref]["Footprint"]="RevB:E920_ERA3V_0603" if ref=="R810" else "RevB:E912_CRCW_0603"
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong Vishay SD pulldown land or code" if ref=="R810" else "wrong RUN buffer land")
+            for ref in ("R166","R167","R829","R830"):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref]["Footprint"]="RevB:E912_CRCW_0603"
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong updated land TNPW_0603")
             # The former 10k R813 fault is now a valid W leg, with the old
             # 180k upper leg retained above as a full-configuration refusal.
             assert json.loads(frozen["PARTS"].read_bytes())["R813"]["MPN"]=="RNCF0603TKW10K0"
-            for ref in ("R812","R814","R133","R821","C810","C811","R811","R816"):
+            for ref in ("R812","R814","R133","R821","C810","C811","R811","R816","R809"):
                 x=json.loads(frozen["PARTS"].read_bytes())
                 x[ref]["Footprint"]="RevB:R_0805_2012Metric" if ref=="R812" else "RevB:R_0603_1608Metric"
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong warning footprint or identity")
-            for ref,old in (("C1211","C_0603_1608Metric"),("C101","C_0805_2012Metric"),
+            for ref,old in (("U406","SOT-23-6"),("R415","R_0805_2012Metric"),
+                            ("R416","R_0603_1608Metric"),("C1414","C_0603_1608Metric"),("C1415","C_0603_1608Metric"),("C410","C_0603_1608Metric"),
+                            ("U806","RSE0010A"),("U202","SOT-23-6"),("U805","SOT-23-6"),
+                            ("C210","C_1206_3216Metric"),("C1409","C_1210_3225Metric"),
+                            ("R1406","R_0603_1608Metric"),("R1409","R_1206_3216Metric"),
+                            ("R828","R_0603_1608Metric"),("R1104","R_0603_1608Metric"),
+                            ("C1211","C_0603_1608Metric"),("C101","C_0805_2012Metric"),
                             ("C121","C_1210_3225Metric"),("C802","C_0603_1608Metric"),
                             ("C801","C_0805_2012Metric"),("C1102","C_1210_3225Metric"),
                             ("C152","I32_PROCUREMENT_C152"),("C161","I32_FINISHED_C161"),
@@ -190,6 +252,19 @@ def native():
                 x[ref]["Footprint"]="RevB:"+old
                 p.PARTS.write_bytes(p.serial(x))
                 fails(p.design,"wrong updated land "+group)
+            for ref in ("C408","C411","U406"):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                if ref=="U406":
+                    x[ref]["ProcurementURL"]=x["D122"]["ProcurementURL"]
+                else:
+                    x[ref]["Footprint"]="RevB:E912_MURATA"
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong charge pattern or intake")
+            for ref in ("R812","C1409","U805","R159","R166","R167","R829","R830","R831","U1404"):
+                x=json.loads(frozen["PARTS"].read_bytes())
+                x[ref]["ProcurementURL"]=x["D122"]["ProcurementURL"]
+                p.PARTS.write_bytes(p.serial(x))
+                fails(p.design,"wrong supply field "+ref)
             # Same-count MPN changes on a live fitted reference must fail parity.
             x=json.loads(p.PARTS.read_bytes())
             x["R155"]["MPN"]="RNCF0603TKY4K70"

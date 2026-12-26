@@ -1,0 +1,57 @@
+{
+  "any_miss": {
+    "lagged": 26,
+    "main": 3,
+    "none": 6,
+    "pair": 2
+  },
+  "cycle_residual_ge_1mV": {
+    "lagged": 34,
+    "main": 3,
+    "none": 3,
+    "pair": 7
+  },
+  "decision": "HOLD",
+  "dropout_zero_based": [
+    26,
+    29
+  ],
+  "fuse_miss": {
+    "lagged": 26,
+    "main": 3,
+    "none": 4,
+    "pair": 0
+  },
+  "hashes": {
+    "buck/input_clamp.py": "bb4ed2ed14465f8b4353d6cfd02312c4cc5a48be128e1972954818a0c31f0ad5",
+    "buck/input_display.py": "e124cc97c4001d6cd7000405463c8566ec8754a604bff5443ebf05c2e82af7e4",
+    "buck/input_protected.py": "5f96b55e77dfe31ccef9d432648eaf85654a8e90af2fa84f215f4338bf3067c0",
+    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "case/score.py": "16f6024b4cb1432f5d39038422bb908b4a7bd2b8dca593d5b19e6e4f42f8845f",
+    "case/source.py": "1bffd4a3865af8374650823806d0a09f5b1e3882d952d8a0887df3d2a309ce70",
+    "checks/feed-option-HOLD.csv": "000b35138ba46a1468c0c7e0811786bd8a8c61ed09895d5f708ab22766d380d0",
+    "design/feed_check.py": "0349c1668a02f3c2e6436ea4bb72d31b5029751fe2464b8b419de8d5e347780f",
+    "design/feed_trial.py": "9cc73e4d5ff31a62ffb38c213a00428a2817f8a072de564302aeeff2ba69812c",
+    "design/limit_model.py": "cc7e38da91ff2816cbc475f6a81778c998856326b9e340678cb90ae86a424371",
+    "design/tracker_model.py": "73f3783105e61c1a3e998d54268732703733c85d14c6fcaf3a191dc1fce46652",
+    "parts.json": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d"
+  },
+  "ideal_deviation_A": {
+    "display": 8.190000000407593e-07,
+    "main": 4.3900000001872996e-07
+  },
+  "max_charge_error_uC": 0.000174708,
+  "max_estimated_loss_W": 1.467191451,
+  "minimum_box_V": 7.256769523,
+  "negative_controls": 15,
+  "scenarios": 59,
+  "step_differences": {
+    "F101_RMS": 3.1000000011438544e-08,
+    "F1101": 8.414999999928341e-06,
+    "VIN5_min": 0.0,
+    "peak_F101": 1.1988000000018317e-05,
+    "peak_both": 2.1376000000072892e-05,
+    "rms_1101": 1.5000000019860238e-08,
+    "slew_up": 1.7340000000006309e-06
+  }
+}

@@ -62,6 +62,7 @@ def main():
             "f81f092c352f7cfcc569e8c34bab73c3d7ce6912a01a820bf8b902cf6991ea3b","historic trace")
     from pins import check
     from storage import backup, partial
+    from reenable import warm
     from sequencing import check_gates,headroom,power
     from clock_budget import assess
     from turnoff import verify
@@ -77,10 +78,21 @@ def main():
     check_gates(opts.spice,opts.write)
     headroom(emit)
     from recovery import restart,losses
+    from run_gate import run
+    run(emit,opts.spice,opts.write)
     restart(emit)
     losses(emit)
     power(emit,opts.spice,opts.write)
     backup(emit,opts.spice,opts.write)
+    warm(emit)
+    from charge_path import assess as path
+    path(emit)
+    from support import cross
+    cross(emit,opts.spice,opts.write)
+    import split
+    split.cross(emit,opts.spice,opts.write)
+    from charge_logic import logic
+    logic(emit)
     partial(emit)
     print("PASS numerical reproduction and adverse controls. Unresolved electrical limits. HOLD both lots.")
 

@@ -1,0 +1,12 @@
+{
+  "evaluations": 49152,
+  "sha256": {
+    "auxiliary/RUN-divider-choice-HOLD.csv": "0966fa4fc4ed916c3453ab71647dac99e1124251d4f4f1820d41bf5bee76c83d",
+    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "checks/native.xml": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
+    "checks/run-drive-HOLD.csv": "1f903d03e2a8e9fa3346848d19469c9bc5adaeec1a2c91ce550443a6db80acf8",
+    "design/reset_drive.py": "2e2838cbd4d2afcf56408f53b4143e8c273c8c1af8095c78569cb69605e13ac9",
+    "parts.json": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d"
+  },
+  "status": "HOLD"
+}

@@ -5,108 +5,129 @@ hot,P bypass 1401,1.22232245,mOhm,0,1.344552,0.12222955,True
 hot,P bypass shared,0.897335908,mOhm,0,0.98703,0.089694092,True
 hot,feedback feed,97.9389062,mOhm,0,107.884392,9.9454858,True
 hot,feedback at 400uA,39.1755625,uV,0,43.1537568,3.97819432,True
-hot,T to X upper,44.6472257,mOhm,36.66,45.34,0.692774338,True
+hot,T to X upper,44.6472257,mOhm,36.66,45.34,0.692774342,True
 hot,T to X lower,38.0672257,mOhm,36.66,45.34,1.40722566,True
-hot,X mutual,0.184098693,mOhm,0,1.5,0.184098693,True
-hot,X sensor,43.7267626,mOhm,10,110,33.7267626,True
+hot,X mutual,0.184098689,mOhm,0,1.5,0.184098689,True
+hot,X sensor,43.3889563,mOhm,10,110,33.3889563,True
 hot,analog plus 0.94,0.960320154,ohm,0.96,1.1,0.0003201536,True
 hot,analog plus 0.96,0.980320154,ohm,0.96,1.1,0.0203201536,True
 hot,analog plus 1.06,1.08032015,ohm,0.96,1.1,0.0196798464,True
 hot,X to GPS,37.6884494,mOhm,0,55.5,17.8115506,True
 hot,U403 to U401 feed,16.9653684,mOhm,0,35,16.9653684,True
-hot,U403 to U401 loop,18.5775305,mOhm,0,35,16.4224695,True
-hot,U403 DC,4.8228511,V,4.8,5.5,0.0228511036,True
-hot,X to Y plus 141,168.892877,mOhm,141,230,27.8928767,True
-hot,X to Y plus 182,209.892877,mOhm,141,230,20.1071233,True
-hot,C131.1 with 44.18,48.584464,mOhm,44.18,98,4.40446397,True
-hot,C131.1 with 73.82,78.224464,mOhm,44.18,98,19.775536,True
-hot,C131.1 with 91.0,95.404464,mOhm,44.18,98,2.59553603,True
-hot,C131.1 ESR+joints budget,43.775536,mOhm,24,98,19.775536,True
-hot,C136.1 with 44.18,49.8341216,mOhm,44.18,98,5.65412158,True
-hot,C136.1 with 73.82,79.4741216,mOhm,44.18,98,18.5258784,True
-hot,C136.1 with 91.0,96.6541216,mOhm,44.18,98,1.34587842,True
-hot,C136.1 ESR+joints budget,42.5258784,mOhm,24,98,18.5258784,True
-hot,Y remote plus 31.02,39.6992333,mOhm,35,65,4.69923328,True
-hot,Y remote plus 34.98,43.6592333,mOhm,35,65,8.65923328,True
-hot,Y remote plus 55.0,63.6792333,mOhm,35,65,1.32076672,True
-hot,Y remote plus 59.0,67.6792333,mOhm,35,65,-2.67923328,False
-hot,C175 ESR+joints budget,21.3407667,mOhm,0,65,21.3407667,True
-hot,C162 positive and return,12.9056598,mOhm,0,20,7.09434024,True
-hot,Y worst feed U151.1,208.061142,mOhm,141,230,21.9388577,True
-hot,Y worst feed U151.2,208.074243,mOhm,141,230,21.9257571,True
-hot,Y worst feed U151.16,209.892877,mOhm,141,230,20.1071233,True
+hot,U403 to U401 loop,18.6779553,mOhm,0,35,16.3220447,True
+hot,U403 DC,4.8228511,V,4.8,5.5,0.0228511037,True
+hot,X to Y plus 141,176.273299,mOhm,141,230,35.2732987,True
+hot,X to Y plus 182,217.273299,mOhm,141,230,12.7267013,True
+hot,C131.1 with 44.18,50.5222604,mOhm,44.18,98,6.34226045,True
+hot,C131.1 with 73.82,80.1622604,mOhm,44.18,98,17.8377396,True
+hot,C131.1 with 91.0,97.3422604,mOhm,44.18,98,0.657739552,True
+hot,C131.1 ESR+joints budget,41.8377396,mOhm,24,98,17.8377396,True
+hot,C136.1 with 44.18,49.6667365,mOhm,44.18,98,5.48673652,True
+hot,C136.1 with 73.82,79.3067365,mOhm,44.18,98,18.6932635,True
+hot,C136.1 with 91.0,96.4867365,mOhm,44.18,98,1.51326348,True
+hot,C136.1 ESR+joints budget,42.6932635,mOhm,24,98,18.6932635,True
+hot,Y remote plus 31.02,39.7019189,mOhm,35,65,4.70191892,True
+hot,Y remote plus 34.98,43.6619189,mOhm,35,65,8.66191892,True
+hot,Y remote plus 55.0,63.6819189,mOhm,35,65,1.31808108,True
+hot,Y remote plus 59.0,67.6819189,mOhm,35,65,-2.68191892,False
+hot,C175 ESR+joints budget,21.3380811,mOhm,0,65,21.3380811,True
+hot,C162 positive and return,18.4812938,mOhm,0,20,1.5187062,True
+hot,R415 to C408,3.59040082,ohm,3,3.7,0.109599179,True
+hot,R415 joints to C408,109.599179,mOhm,0,136,26.4008206,True
+hot,R415 to C411,3.59194245,ohm,3,3.7,0.108057548,True
+hot,R415 joints to C411,108.057548,mOhm,0,136,27.9424523,True
+hot,R415 to U405,3.59215348,ohm,3,3.7,0.10784652,True
+hot,R415 joints to U405,107.84652,mOhm,0,136,28.1534802,True
+hot,C411 feed and distal return,18.7155684,mOhm,0,60,18.7155684,True
+hot,Y worst feed U151.1,215.441564,mOhm,141,230,14.5584357,True
+hot,Y worst feed U151.2,215.454658,mOhm,141,230,14.5453417,True
+hot,Y worst feed U151.16,217.273299,mOhm,141,230,12.7267013,True
 fine,P to T,2.09422723,mOhm,0,2.5,0.40577277,True
 fine,P bypass 140,1.29603789,mOhm,0,1.422025,0.12598711,True
 fine,P bypass 1401,1.22387112,mOhm,0,1.344552,0.12068088,True
 fine,P bypass shared,0.895487092,mOhm,0,0.98703,0.091542908,True
 fine,feedback feed,95.4926741,mOhm,0,107.884392,12.3917179,True
 fine,feedback at 400uA,38.1970696,uV,0,43.1537568,4.95668716,True
-fine,T to X upper,44.6380743,mOhm,36.66,45.34,0.701925665,True
-fine,T to X lower,38.0580743,mOhm,36.66,45.34,1.39807433,True
-fine,X mutual,0.175148001,mOhm,0,1.5,0.175148001,True
-fine,X sensor,43.6642215,mOhm,10,110,33.6642215,True
+fine,T to X upper,44.6380743,mOhm,36.66,45.34,0.701925662,True
+fine,T to X lower,38.0580743,mOhm,36.66,45.34,1.39807434,True
+fine,X mutual,0.175148004,mOhm,0,1.5,0.175148004,True
+fine,X sensor,43.318821,mOhm,10,110,33.318821,True
 fine,analog plus 0.94,0.960413941,ohm,0.96,1.1,0.0004139408,True
 fine,analog plus 0.96,0.980413941,ohm,0.96,1.1,0.0204139408,True
 fine,analog plus 1.06,1.08041394,ohm,0.96,1.1,0.0195860592,True
 fine,X to GPS,37.7592777,mOhm,0,55.5,17.7407223,True
 fine,U403 to U401 feed,16.8374271,mOhm,0,35,16.8374271,True
-fine,U403 to U401 loop,18.4495892,mOhm,0,35,16.5504108,True
+fine,U403 to U401 loop,18.550014,mOhm,0,35,16.449986,True
 fine,U403 DC,4.82284952,V,4.8,5.5,0.0228495208,True
-fine,X to Y plus 141,168.809258,mOhm,141,230,27.8092583,True
-fine,X to Y plus 182,209.809258,mOhm,141,230,20.1907417,True
-fine,C131.1 with 44.18,48.562931,mOhm,44.18,98,4.38293102,True
-fine,C131.1 with 73.82,78.202931,mOhm,44.18,98,19.797069,True
-fine,C131.1 with 91.0,95.382931,mOhm,44.18,98,2.61706898,True
-fine,C131.1 ESR+joints budget,43.797069,mOhm,24,98,19.797069,True
-fine,C136.1 with 44.18,49.7816999,mOhm,44.18,98,5.60169986,True
-fine,C136.1 with 73.82,79.4216999,mOhm,44.18,98,18.5783001,True
-fine,C136.1 with 91.0,96.6016999,mOhm,44.18,98,1.39830014,True
-fine,C136.1 ESR+joints budget,42.5783001,mOhm,24,98,18.5783001,True
-fine,Y remote plus 31.02,39.7230425,mOhm,35,65,4.7230425,True
-fine,Y remote plus 34.98,43.6830425,mOhm,35,65,8.6830425,True
-fine,Y remote plus 55.0,63.7030425,mOhm,35,65,1.2969575,True
-fine,Y remote plus 59.0,67.7030425,mOhm,35,65,-2.7030425,False
-fine,C175 ESR+joints budget,21.3169575,mOhm,0,65,21.3169575,True
-fine,C162 positive and return,12.9301488,mOhm,0,20,7.06985121,True
-fine,Y worst feed U151.1,207.905488,mOhm,141,230,22.0945117,True
-fine,Y worst feed U151.2,207.947727,mOhm,141,230,22.0522731,True
-fine,Y worst feed U151.16,209.809258,mOhm,141,230,20.1907417,True
+fine,X to Y plus 141,176.117375,mOhm,141,230,35.1173755,True
+fine,X to Y plus 182,217.117375,mOhm,141,230,12.8826245,True
+fine,C131.1 with 44.18,50.503765,mOhm,44.18,98,6.32376497,True
+fine,C131.1 with 73.82,80.143765,mOhm,44.18,98,17.856235,True
+fine,C131.1 with 91.0,97.323765,mOhm,44.18,98,0.676235028,True
+fine,C131.1 ESR+joints budget,41.856235,mOhm,24,98,17.856235,True
+fine,C136.1 with 44.18,49.6198417,mOhm,44.18,98,5.43984167,True
+fine,C136.1 with 73.82,79.2598417,mOhm,44.18,98,18.7401583,True
+fine,C136.1 with 91.0,96.4398417,mOhm,44.18,98,1.56015833,True
+fine,C136.1 ESR+joints budget,42.7401583,mOhm,24,98,18.7401583,True
+fine,Y remote plus 31.02,39.7254296,mOhm,35,65,4.72542961,True
+fine,Y remote plus 34.98,43.6854296,mOhm,35,65,8.68542961,True
+fine,Y remote plus 55.0,63.7054296,mOhm,35,65,1.29457039,True
+fine,Y remote plus 59.0,67.7054296,mOhm,35,65,-2.70542961,False
+fine,C175 ESR+joints budget,21.3145704,mOhm,0,65,21.3145704,True
+fine,C162 positive and return,18.5343882,mOhm,0,20,1.46561183,True
+fine,R415 to C408,3.59002407,ohm,3,3.7,0.109975934,True
+fine,R415 joints to C408,109.975934,mOhm,0,136,26.0240659,True
+fine,R415 to C411,3.59147437,ohm,3,3.7,0.108525632,True
+fine,R415 joints to C411,108.525632,mOhm,0,136,27.4743681,True
+fine,R415 to U405,3.59165674,ohm,3,3.7,0.108343262,True
+fine,R415 joints to U405,108.343262,mOhm,0,136,27.6567383,True
+fine,C411 feed and distal return,18.263512,mOhm,0,60,18.263512,True
+fine,Y worst feed U151.1,215.213605,mOhm,141,230,14.7863946,True
+fine,Y worst feed U151.2,215.25584,mOhm,141,230,14.74416,True
+fine,Y worst feed U151.16,217.117375,mOhm,141,230,12.8826245,True
 shift,P to T,2.08348206,mOhm,0,2.5,0.41651794,True
 shift,P bypass 140,1.29161429,mOhm,0,1.422025,0.13041071,True
 shift,P bypass 1401,1.21354789,mOhm,0,1.344552,0.13100411,True
 shift,P bypass shared,0.89282831,mOhm,0,0.98703,0.09420169,True
 shift,feedback feed,95.6331038,mOhm,0,107.884392,12.2512882,True
 shift,feedback at 400uA,38.2532415,uV,0,43.1537568,4.90051528,True
-shift,T to X upper,44.6138872,mOhm,36.66,45.34,0.726112842,True
-shift,T to X lower,38.0338872,mOhm,36.66,45.34,1.37388716,True
-shift,X mutual,0.180428602,mOhm,0,1.5,0.180428602,True
-shift,X sensor,44.029212,mOhm,10,110,34.029212,True
+shift,T to X upper,44.6138872,mOhm,36.66,45.34,0.72611285,True
+shift,T to X lower,38.0338871,mOhm,36.66,45.34,1.37388715,True
+shift,X mutual,0.180428594,mOhm,0,1.5,0.180428594,True
+shift,X sensor,43.6706775,mOhm,10,110,33.6706775,True
 shift,analog plus 0.94,0.9607082,ohm,0.96,1.1,0.0007082,True
 shift,analog plus 0.96,0.9807082,ohm,0.96,1.1,0.0207082,True
 shift,analog plus 1.06,1.0807082,ohm,0.96,1.1,0.0192918,True
 shift,X to GPS,38.258492,mOhm,0,55.5,17.241508,True
 shift,U403 to U401 feed,16.1454005,mOhm,0,35,16.1454005,True
-shift,U403 to U401 loop,17.7575626,mOhm,0,35,17.2424374,True
+shift,U403 to U401 loop,17.8579874,mOhm,0,35,17.1420126,True
 shift,U403 DC,4.82282715,V,4.8,5.5,0.022827146,True
-shift,X to Y plus 141,169.280743,mOhm,141,230,28.2807428,True
-shift,X to Y plus 182,210.280743,mOhm,141,230,19.7192572,True
-shift,C131.1 with 44.18,48.5829875,mOhm,44.18,98,4.40298751,True
-shift,C131.1 with 73.82,78.2229875,mOhm,44.18,98,19.7770125,True
-shift,C131.1 with 91.0,95.4029875,mOhm,44.18,98,2.59701249,True
-shift,C131.1 ESR+joints budget,43.7770125,mOhm,24,98,19.7770125,True
-shift,C136.1 with 44.18,49.819907,mOhm,44.18,98,5.63990702,True
-shift,C136.1 with 73.82,79.459907,mOhm,44.18,98,18.540093,True
-shift,C136.1 with 91.0,96.639907,mOhm,44.18,98,1.36009298,True
-shift,C136.1 ESR+joints budget,42.540093,mOhm,24,98,18.540093,True
-shift,Y remote plus 31.02,39.8993198,mOhm,35,65,4.89931978,True
-shift,Y remote plus 34.98,43.8593198,mOhm,35,65,8.85931978,True
-shift,Y remote plus 55.0,63.8793198,mOhm,35,65,1.12068023,True
-shift,Y remote plus 59.0,67.8793198,mOhm,35,65,-2.87931977,False
-shift,C175 ESR+joints budget,21.1406802,mOhm,0,65,21.1406802,True
-shift,C162 positive and return,13.3635347,mOhm,0,20,6.63646531,True
-shift,Y worst feed U151.1,208.204712,mOhm,141,230,21.7952876,True
-shift,Y worst feed U151.2,208.220631,mOhm,141,230,21.7793689,True
-shift,Y worst feed U151.16,210.280743,mOhm,141,230,19.7192572,True
+shift,X to Y plus 141,176.620434,mOhm,141,230,35.6204335,True
+shift,X to Y plus 182,217.620434,mOhm,141,230,12.3795665,True
+shift,C131.1 with 44.18,50.5364277,mOhm,44.18,98,6.35642773,True
+shift,C131.1 with 73.82,80.1764277,mOhm,44.18,98,17.8235723,True
+shift,C131.1 with 91.0,97.3564277,mOhm,44.18,98,0.643572274,True
+shift,C131.1 ESR+joints budget,41.8235723,mOhm,24,98,17.8235723,True
+shift,C136.1 with 44.18,49.6544409,mOhm,44.18,98,5.47444094,True
+shift,C136.1 with 73.82,79.2944409,mOhm,44.18,98,18.7055591,True
+shift,C136.1 with 91.0,96.4744409,mOhm,44.18,98,1.52555906,True
+shift,C136.1 ESR+joints budget,42.7055591,mOhm,24,98,18.7055591,True
+shift,Y remote plus 31.02,39.901258,mOhm,35,65,4.90125801,True
+shift,Y remote plus 34.98,43.861258,mOhm,35,65,8.861258,True
+shift,Y remote plus 55.0,63.881258,mOhm,35,65,1.118742,True
+shift,Y remote plus 59.0,67.881258,mOhm,35,65,-2.88125801,False
+shift,C175 ESR+joints budget,21.138742,mOhm,0,65,21.138742,True
+shift,C162 positive and return,19.0868364,mOhm,0,20,0.91316355,True
+shift,R415 to C408,3.5902465,ohm,3,3.7,0.109753503,True
+shift,R415 joints to C408,109.753503,mOhm,0,136,26.2464966,True
+shift,R415 to C411,3.59179522,ohm,3,3.7,0.108204781,True
+shift,R415 joints to C411,108.204781,mOhm,0,136,27.7952186,True
+shift,R415 to U405,3.59198629,ohm,3,3.7,0.108013709,True
+shift,R415 joints to U405,108.013709,mOhm,0,136,27.9862907,True
+shift,C411 feed and distal return,18.5440272,mOhm,0,60,18.5440272,True
+shift,Y worst feed U151.1,215.544403,mOhm,141,230,14.4555968,True
+shift,Y worst feed U151.2,215.560318,mOhm,141,230,14.4396815,True
+shift,Y worst feed U151.16,217.620434,mOhm,141,230,12.3795665,True
 cold,P to T,0.866173581,mOhm,0,2.5,0.866173581,True
 cold,P bypass 140,0.615656654,mOhm,0,1.422025,0.615656654,True
 cold,P bypass 1401,0.591462062,mOhm,0,1.344552,0.591462062,True
@@ -114,32 +135,39 @@ cold,P bypass shared,0.454400116,mOhm,0,0.98703,0.454400116,True
 cold,feedback feed,38.6780067,mOhm,0,107.884392,38.6780067,True
 cold,feedback at 400uA,15.4712027,uV,0,43.1537568,15.4712027,True
 cold,T to X upper,43.7996217,mOhm,36.66,45.34,1.54037827,True
-cold,T to X lower,37.2196217,mOhm,36.66,45.34,0.559621732,True
-cold,X mutual,0.0774380038,mOhm,0,1.5,0.0774380038,True
-cold,X sensor,17.1579003,mOhm,10,110,7.1579003,True
+cold,T to X lower,37.2196217,mOhm,36.66,45.34,0.559621733,True
+cold,X mutual,0.0774380046,mOhm,0,1.5,0.0774380046,True
+cold,X sensor,17.0335159,mOhm,10,110,7.0335159,True
 cold,analog plus 0.94,0.947798629,ohm,0.96,1.1,-0.0122013712,False
 cold,analog plus 0.96,0.967798629,ohm,0.96,1.1,0.0077986288,True
 cold,analog plus 1.06,1.06779863,ohm,0.96,1.1,0.0322013712,True
 cold,X to GPS,15.9751742,mOhm,0,55.5,15.9751742,True
 cold,U403 to U401 feed,6.68662339,mOhm,0,35,6.68662339,True
-cold,U403 to U401 loop,8.29878548,mOhm,0,35,8.29878548,True
+cold,U403 to U401 loop,8.39921029,mOhm,0,35,8.39921029,True
 cold,U403 DC,4.82528061,V,4.8,5.5,0.0252806066,True
-cold,X to Y plus 141,152.309335,mOhm,141,230,11.3093345,True
-cold,X to Y plus 182,193.309335,mOhm,141,230,36.6906655,True
-cold,C131.1 with 44.18,46.7009846,mOhm,44.18,98,2.5209846,True
-cold,C131.1 with 73.82,76.3409846,mOhm,44.18,98,21.6590154,True
-cold,C131.1 with 91.0,93.5209846,mOhm,44.18,98,4.4790154,True
-cold,C131.1 ESR+joints budget,45.6590154,mOhm,24,98,21.6590154,True
-cold,C136.1 with 44.18,47.5156962,mOhm,44.18,98,3.33569621,True
-cold,C136.1 with 73.82,77.1556962,mOhm,44.18,98,20.8443038,True
-cold,C136.1 with 91.0,94.3356962,mOhm,44.18,98,3.66430379,True
-cold,C136.1 ESR+joints budget,44.8443038,mOhm,24,98,20.8443038,True
-cold,Y remote plus 31.02,36.5855434,mOhm,35,65,1.58554335,True
-cold,Y remote plus 34.98,40.5455434,mOhm,35,65,5.54554335,True
-cold,Y remote plus 55.0,60.5655434,mOhm,35,65,4.43445665,True
-cold,Y remote plus 59.0,64.5655434,mOhm,35,65,0.434456646,True
-cold,C175 ESR+joints budget,24.4544566,mOhm,0,65,24.4544566,True
-cold,C162 positive and return,5.84183009,mOhm,0,20,5.84183009,True
-cold,Y worst feed U151.1,192.524618,mOhm,141,230,37.4753819,True
-cold,Y worst feed U151.2,192.538593,mOhm,141,230,37.4614071,True
-cold,Y worst feed U151.16,193.309335,mOhm,141,230,36.6906655,True
+cold,X to Y plus 141,154.939991,mOhm,141,230,13.9399911,True
+cold,X to Y plus 182,195.939991,mOhm,141,230,34.0600089,True
+cold,C131.1 with 44.18,47.451079,mOhm,44.18,98,3.27107903,True
+cold,C131.1 with 73.82,77.091079,mOhm,44.18,98,20.908921,True
+cold,C131.1 with 91.0,94.271079,mOhm,44.18,98,3.72892097,True
+cold,C131.1 ESR+joints budget,44.908921,mOhm,24,98,20.908921,True
+cold,C136.1 with 44.18,47.4593775,mOhm,44.18,98,3.2793775,True
+cold,C136.1 with 73.82,77.0993775,mOhm,44.18,98,20.9006225,True
+cold,C136.1 with 91.0,94.2793775,mOhm,44.18,98,3.7206225,True
+cold,C136.1 ESR+joints budget,44.9006225,mOhm,24,98,20.9006225,True
+cold,Y remote plus 31.02,36.5864695,mOhm,35,65,1.58646949,True
+cold,Y remote plus 34.98,40.5464695,mOhm,35,65,5.54646949,True
+cold,Y remote plus 55.0,60.5664695,mOhm,35,65,4.43353051,True
+cold,Y remote plus 59.0,64.5664695,mOhm,35,65,0.433530506,True
+cold,C175 ESR+joints budget,24.4535305,mOhm,0,65,24.4535305,True
+cold,C162 positive and return,7.52447419,mOhm,0,20,7.52447419,True
+cold,R415 to C408,3.57737495,ohm,3,3.7,0.12262505,True
+cold,R415 joints to C408,122.62505,mOhm,0,136,13.3749499,True
+cold,R415 to C411,3.57581451,ohm,3,3.7,0.124185489,True
+cold,R415 joints to C411,124.185489,mOhm,0,136,11.814511,True
+cold,R415 to U405,3.57786088,ohm,3,3.7,0.122139124,True
+cold,R415 joints to U405,122.139124,mOhm,0,136,13.8608757,True
+cold,C411 feed and distal return,11.8045255,mOhm,0,60,11.8045255,True
+cold,Y worst feed U151.1,195.155275,mOhm,141,230,34.8447253,True
+cold,Y worst feed U151.2,195.169246,mOhm,141,230,34.8307539,True
+cold,Y worst feed U151.16,195.939991,mOhm,141,230,34.0600089,True

@@ -1,0 +1,91 @@
+{
+  "controls": {
+    "244": {
+      "artwork": [
+        "e77a1dbbcbaa68e9bbeaf86a159785461d90965d146e3f3c5ca91773f42ce6d9",
+        "60c16d4f1f26d70c2ecd31fbdb39f3c6d0fd618f11ac77cc9960c4f1468946a2"
+      ],
+      "native_extract_sha256": "21824b0080e985110258fb96d664761e06fd0b329fbb647a41671aa230c67ba4",
+      "pcb_sha256": "e8e744f9237f4aa33a5a1b9e3cc3da2feee6395c65a9e1b15fe5468da28c9031"
+    },
+    "245": {
+      "artwork": [
+        "10a3e3b65a673ae421a5fc3e9c77db30e68c6e1d8fd936b3b4eb9ee3ba1711a1",
+        "95455f0dbb7271484717e1ba01803764eb8c77f99c050525dc8ec9a98c83f793"
+      ],
+      "native_extract_sha256": "0347375ab0e298d010b5d0ac1339b3339feba3c4d41b865e2bcda9c23483231f",
+      "pcb_sha256": "43f1e001ab6ba932b91877d915d1c5d6840c0d36aca059b5449c5449cbd98af0"
+    }
+  },
+  "cpp_sha256": "47f08eca73c9779e88d811ca7bb6fe0c840c85aeb2cf0d3b7f0af7c6f31ff949",
+  "difference_to_fine": {
+    "coarse": -0.1166194,
+    "extended": -0.106135,
+    "fine": 0.0,
+    "left": -0.0429111,
+    "nominal": -0.0227348,
+    "refined": -0.0038401,
+    "right": -0.0354808
+  },
+  "disposition": "Conditional hold in stable states. Measure edge timing, recrossing and the partial-power floor. HOLD.",
+  "earlier_spares": {
+    "244": {
+      "abs_mV": 197.753625,
+      "assert_mV": 138.550924,
+      "floor_at_raw_zero_mV": -102.246375,
+      "headroom_mV": 4119.159383,
+      "independent_hysteresis_spare_mV": -110.121793,
+      "margin_to_typical_20mV": -90.521793,
+      "release_mV": 20.309036,
+      "residual_OD_mV": -79.690964
+    },
+    "245": {
+      "abs_mV": 270.939649,
+      "assert_mV": 211.736948,
+      "floor_at_raw_zero_mV": -29.060351,
+      "headroom_mV": 4192.345407,
+      "independent_hysteresis_spare_mV": -36.935769,
+      "margin_to_typical_20mV": -17.335769,
+      "release_mV": 93.49506,
+      "residual_OD_mV": -6.50494
+    }
+  },
+  "issued_all_pressure_spares": {
+    "abs_mV": 310.886669,
+    "assert_mV": 251.839869,
+    "floor_at_raw_zero_mV": 10.886669,
+    "headroom_mV": 4235.98099,
+    "independent_hysteresis_spare_mV": -4.364962,
+    "margin_to_typical_20mV": 15.235038,
+    "release_mV": 132.317343,
+    "residual_OD_mV": 32.317343
+  },
+  "native_extract_sha256": "bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+  "paired_step_mV": {
+    "244": {
+      "fine": 33.433647,
+      "flood wall": 110.521793,
+      "wall": 53.843119
+    },
+    "245": {
+      "fine": 9.115528,
+      "flood wall": 37.335769,
+      "wall": 10.830704
+    },
+    "issued": {
+      "fine": 0.670093,
+      "flood wall": 3.557622,
+      "wall": 0.754029
+    }
+  },
+  "pcb_sha256": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "reference_fF": 39.480575955181244,
+  "responses": 4680,
+  "runs": 23,
+  "window_change": {
+    "extended to extended fine": 0.0227728,
+    "extended to wide": -0.0161621,
+    "nominal to extended": -0.0853404,
+    "wide to far": 0.0113293
+  }
+}

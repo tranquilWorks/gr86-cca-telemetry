@@ -24,10 +24,12 @@ def process_order(rows):
         count[stage]+=1
         exposure[cycles]+=1
         assert v["joints_after_smt"]==(v["thru"] if role.startswith("FACTORY_") else 0),r
-    assert count=={0:5,1:237,2:162,3:10,4:1} and exposure=={0:16,1:162,2:237}
+    assert count=={0:5,1:262,2:178,3:10,4:1} and exposure=={0:16,1:178,2:262}
     assert rows["U201"]["stage"]==2 and rows["U201"]["mpn"]=="ESP32-S3-WROOM-1-N8R2"
     assert all(rows[r]["stage"]==1 for r in ("C131","C136","C507","L151","J401","J1201"))
-    assert all(rows[r]["stage"]==2 for r in ("L121","J801","C162"))
+    assert all(rows[r]["stage"]==2 for r in ("L121","J801","C162","U806","R822","C812"))
+    assert all(rows[r]["stage"]==1 for r in ("U1404","C1414","C1415","R829","R830","R831","U202","U805","U807","U406","C408","R415","C410"))
+    assert all(rows[r]["stage"]==2 for r in ("U808","U809","U1403","R416","C411"))
     assert rows["U401"]["stage"]==4 and rows["C407"]["stage"]==3
     assert sum(v["joints_after_smt"] for v in rows.values())==52
 
@@ -79,6 +81,9 @@ def check(e,parts,save):
         elif ref=="U151":
             assert stage==1 and p["MPN"]=="TPS57112CQRTERQ1"
             action="Rear first. Verify MSL 3 floor life, both profiles, four filled capped vias, SPI and X-ray after each pass."
+        elif ref=="U806":
+            assert stage==2 and p["MPN"]=="TS3USB221AQRSERQ1" and pads["paste_smd"]==10
+            action="Front only. RSE0010A, confirm pin 1 and 10 split-width apertures. Inspect paste, orientation and hidden joints."
         elif ref=="C162":
             action="Front only. Verify exact XY grade, polarity, profile and operating temperature."
         if ref in SUPPORT:
@@ -99,11 +104,11 @@ def check(e,parts,save):
     assert all(rows[r]["role"]=="FACTORY_THT" and rows[r]["face"]=="F" for r in mf)
     assert rows["J202"]["thru"]==rows["J203"]["thru"]==2
     assert rows["R301"]["role"]=="FACTORY_SMT"
-    assert secondary==52 and faces["FACTORY_SMT","F"]==162 and faces["FACTORY_SMT","B"]==237
+    assert secondary==52 and faces["FACTORY_SMT","F"]==178 and faces["FACTORY_SMT","B"]==262
     assert faces["FACTORY_THT","F"]==9 and faces["FACTORY_THT","B"]==1
     assert sum(r["dry_smd_required"] for r in rows.values())==31
     process_order(rows)
-    controls=[("U201","stage",1),("U201","oven_passes",2),("U201","face","B"),
+    controls=[("U806","stage",1),("U806","oven_passes",2),("U201","stage",1),("U201","oven_passes",2),("U201","face","B"),
         ("C131","oven_passes",1),("C407","stage",2),("C407","oven_passes",1),
         ("L151","inverted_support","check retention"),("C131","inverted_support",""),
         ("J1201","inverted_support",""),("Q1103","inverted_support",""),

@@ -271,6 +271,13 @@ def validate():
         print("1 ppt tail plus grid, R811, marker and race reserve ns",shift,maximum,*timing)
     data=read("mounted-coupling")
     require(len(data)==140 and all(int(r["count"])==288 for r in data),"six-node scenarios")
+    # Check the actual operating point on quick and full readback alike.
+    # The terminal response is incremental. The independent installed DC
+    # allocation must follow the current ground and comparator calculation.
+    dc=max(float(r["DC_mV"]) for r in read("comparator-kick") if r["selected"]=="True")
+    require(all(float(r["static_mV"])==dc and
+                abs(float(r["residual_mV"])+float(r["dynamic_mV"])+dc-5.)<1.e-6
+                for r in data),"stale six-node DC or residual")
     def minimum(tag,kind):
         rows=[r for r in data if r["mode"]==tag and r["comparison"]==kind]
         require([int(r["index"]) for r in rows]==list(range(7)),"terminal scenarios")
@@ -290,7 +297,8 @@ def validate():
         for r in read("tracking-"+trial):
             if r["metric"] in ("lat7","lat8","off7","off8","ref_life"):
                 source[trial,r["id"]]=r
-    require(len(rows)==len(source)==142,"trajectory set")
+        require(sum(key==trial for key,_ in source)==73,"critical trajectories per age")
+    require(len(rows)==len(source)==146,"trajectory set")
     for r in rows:
         ref=source.pop((r["trial"],r["id"]))
         require(min(float(r["bodylat"]),float(r["bodyoff"]),float(r["refmin"])-3.11605)>0.

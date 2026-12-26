@@ -39,7 +39,7 @@ def positive(q,fields):
     return all(math.isfinite(float(r[k])) and float(r[k])>0 for r in q for k in fields.split())
 
 
-def demand(rows,addon=False):
+def demand(rows,addon=False,charge=34.632):
     for q in rows:
         if q['min_off_spare_ms']=='n/a':q=dict(q,min_off_spare_ms='')
         require(str(physical.decision(q))==q['conditional_screen'] and
@@ -51,7 +51,7 @@ def demand(rows,addon=False):
         extra=float(q['additional_3V3_mA'])*.001 if addon else 0.
         require(extra in (0.,.001,.010)and float(q['currentError'])==.010 and close(q['logicExtra'],.003+extra,1.e-10)and
                 float(q['wait_ms'])==110 and float(q['CT_pF'])==9400 and
-                float(q['card_uF'])==34.632 and float(q['defer_mA'])==0,'demand budget')
+                float(q['card_uF'])==charge and float(q['defer_mA'])==0,'demand budget')
 
 
 def edge(rows):
@@ -128,7 +128,7 @@ def levels(s):
 
 def added(s):
     edge(s['drive']);edge(s['drive-low'])
-    for tag,level in (('fitted',.869025775),('leakage + R413 stress',.870695775)):
+    for tag,level in (('fitted',.869510775),('leakage + R413 stress',.871180775)):
         drive=[q for q in s['drive']if q['population']==tag]
         cut=[q for q in s['drive-low']if q['population']==tag]
         en=[q for q in s['drive-enable']if q['population']==tag]

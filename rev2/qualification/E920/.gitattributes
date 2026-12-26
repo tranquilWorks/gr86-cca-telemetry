@@ -1,0 +1,10 @@
+# Replays compare sealed byte streams. Preserve mixed LF and CRLF fixture
+# endings on platforms with Git autocrlf enabled.
+* -text
+*.pdf binary
+*.bin binary
+*.xz binary
+*.gz binary
+*.zip binary
+*.elf binary
+*.png binary

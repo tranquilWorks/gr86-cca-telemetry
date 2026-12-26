@@ -1,15 +1,21 @@
 """Adapt the inherited traveler text and channel definitions to the chosen native hardware."""
 import re
 from rails import TRACE
-from sensor import DROP, LOW, STOP
+from sensor import DROP, LOW, STOP, FAST
 from sd_forms import SD_TIMING, SENSOR_TIMING
 
 HEADER=("**HOLD** • [E9.20 offline traveler](../../operator/TRAVELER.md). The [native inspection identity]"
         "(../../inspection/binding-HOLD.json) has no release authority. All physical approvals are blocked. "
         "Order files, a production stencil, fixture qualification and supplier acceptance remain pending.")
 
+FIT=("Use the E9.20 station via `tools/bench.py calibrate` from the E920 directory. "
+     "Target ≤400 µV total DMM uncertainty. Use the measured uncertainty on every serial. "
+     "Require combined installed fit ≤0.00130 from both guarded channel bounds before CAL VERIFY and on replay. "
+     "Keep every paired limit of 0.006 and each separate channel limit before and after reboot. "
+     "Retain all rejected attempts and repeat from a safe shutdown under the [I05 procedure](../../operator/SEQUENCE.md#installed-calibration).")
+
 CUTS=("| power_cuts | phase,t_us,source_max_V,bus_max_V,error_V,reset_n,sd_active,en_over_vin_upper_V,restore_next,sd_max_V,sd_io_backfeed,en_lower_V,vin_upper_V,en_prebias_max_V,en_prebias_error_V,"
-      +",".join(DROP+LOW+STOP)+",interlock_index | A08. Six ordered cut captures, each on its own loss-relative clock. See the discharge procedure below. |")
+      +",".join(DROP+LOW+STOP+FAST)+",interlock_index | A08. Six ordered cut captures, each on its own loss-relative clock. See the discharge procedure below. |")
 
 ENABLE=("Probe EN at U121.18 and 5V_VIN simultaneously relative to local AGND. Record guarded "
         "en_lower_V, vin_upper_V and the direct differential en_over_vin_upper_V including offset, noise, skew and probe errors. "
@@ -31,15 +37,19 @@ SOCKET+=(" Prove socket absence for at least 32 ms excluding both timestamp erro
          "A PG pulse cannot restore a terminal fault. A qualified reinsertion must follow discharge and a fresh contact dwell. "
          "Verify both the boot sync stamp and each new session generation against the received files and independent timing.")
 INTERLOCK=("Record 5V_VIN, +3V3, both U804 outputs, CORE_RAILS_GOOD, GPIO42, U805 outputs, U803 Q, "
-           "U802 VDD, bus select, both sides of CLK, CMD and DAT0, U801 ON and SD_3V3 on a common clock. "
+           "U802 VDD, U802.4 and .10, U806.9 and .10, U806.1, U806.3, U806.8, both sides of CLK, CMD and DAT0, "
+           "U801 ON and SD_3V3 on a common clock. Capture SUP_RESET_RAW at U802.1, SD_PERMIT_SRC at U802.2 and SD_PERMISSION at U802.3 and .13. Confirm U806.5 and .6 stay grounded. "
+           "Require J801.5 to sustain VIL within 80 ns after U806.9 reaches ≤0.45 V, including both edge and skew errors, "
+           "inside the original total limit. Verify VCC, peak current, transfer slew, clamp loading and partial-power leakage. "
+           "Record R809 1.05 kΩ with uncertainty. Reject CLK rebound, false edges or unresolved levels through 140 ms minimum. "
            "Use both 10 and 20 MHz. Exercise an active transfer, pending busy, simultaneous power request release, "
            "slow ramps, a seated card, chatter and every initial and retry edge. Include the last check-to-command race, "
            "interrupt masking, clock phase, scope error and card behavior. Preserve the 3 µs challenge. Require isolation "
            "within 1.30 µs with the request held and 2.20 µs during the complete release sweep from the "
            "R812.1 local 6.780109980 V falling threshold or independent PG injection, strictly before loss of rail validity. Observe J801.5 and the host clock through full discharge and re-arm. Include at least 10 µs after the last path opens including uncertainty, with high-clock opening under continued host drive at both rates and in both request modes. Reject any extra or unresolved socket rising edge through re-arm. Verify VDD and injection limits throughout partial "
            "power and both signal directions. Reject renewed enable after PG returns without a fresh request. "
-           "Never credit a truncated operation as durable. Verify prior files, calibration and timestamped global gaps.")
-OUTAGE=("Measure GPS_3V3 at TP404 as vin, 3V3_VIN at U405.1 independently, EN at U405.3, output at U405.5, "
+           "Run the separate card-only and SD_BUS_ON loss captures in INTERLOCK.md. Verify the latch holds PG low until actual request withdrawal. Preserve retry exhaustion, no reconnect and the independent reset cut. Never credit a truncated operation as durable. Verify prior files, calibration and timestamped global gaps.")
+OUTAGE=("Measure GPS_3V3 at TP404 as vin, 3V3_VIN at R415.1 and GPS_VIN at U405.1 independently, EN at U405.3, output at U405.5, "
         "C407 at R412.1 and backup at R412.2, all relative to TP405. Record simultaneous signed R413 current "
         "positive into C407 in µA and Kelvin R412 drop toward U401 in mV with separate positive worst-case errors. "
         "Preserve load, offset, clock and temperature calibration. The two ranges must agree with both resistor-end voltages "
@@ -47,9 +57,9 @@ OUTAGE=("Measure GPS_3V3 at TP404 as vin, 3V3_VIN at U405.1 independently, EN at
         "After turnoff require nonnegative guarded R412 drop. Supply r412_ohm and positive r412_error_ohm including calibration, aging and temperature over the run. The untightened interval is 330 ±10.89 Ω. Divide the guarded maximum drop by the lower resistance, at most 14.35995 mV at 319.11 Ω before local discharge. For a given current use the upper resistance to bound voltage loss. Include C406 with c406_upper_nF (at least the 156 nF positive corner, including all positive tolerances) and c406_fall_upper_V_s (nonnegative upper bound on instantaneous falling slew at pin 4 including measurement error, never bin-average). Require R412 current plus this local contribution ≤45 µA. On every contiguous interval compare the guarded VBACKUP decline with integrated falling-slew limits, allowing only the two endpoint errors. Zero or insufficient slew cannot substantiate a measured decline. Split bins at +25 ms. Over each contiguous isolated window require C407 decay between the integrated minimum draw divided by 0.7943 F and 205 µA times elapsed seconds divided by 0.2961 F, allowing two endpoint errors and 0.164 mV ESR once. "
         "Resolve both empty windows at ≤0.10 V before charging. For retention sustain the 300 s charge with U405 input ≥4.60 V, "
         "EN ≥2 V and output 3.42–3.78 V for the final 298 s. Split exactly at loss of GPS_3V3. "
-        "For both captures keep the first PG and EN falling times in µs at TP124 and U405.3, signed relative to loss of GPS_3V3. "
+        "For both captures keep the first PG and EN falling times in µs at TP124 and U405.3, signed relative to loss of GPS_3V3. If RAW fell during withdrawal set raw_fell=1 and record raw_edge_us at U406.3 on the same clock. If RAW stayed high enter zero in both RAW fields and preserve that waveform. "
         "Use the earliest of zero and those times minus positive edge_error_us, including trigger skew, for the 10 ms and 25 ms deadlines. "
-        "Never restart the timer with chatter. Require both latest edge times within 10 ms of the earliest, preserving the original charge and retention windows. "
+        "Never restart the timer with chatter. Require both latest PG and EN edge times within 10 ms of the earliest, preserving the original charge and retention windows. "
         "Split crossing bins at the guarded limits or require compliance throughout. Record c409_min_uF, c409_max_uF and c409_error_uF over voltage, temperature and life. "
         "Including positive uncertainties bound installed C409 differential capacitance to 1.5–7.332 µF and ESR to 0.20 Ω, C407 ESR to 0.80 Ω, C406 measured maximum to 156 nF, "
         "R413 to 171–189 Ω and R414 to 967–1033 kΩ. Repeat the same characterization and time bounds for every row. Keep the independent C406 calculation at least 156 nF. "
@@ -58,7 +68,7 @@ OUTAGE=("Measure GPS_3V3 at TP404 as vin, 3V3_VIN at U405.1 independently, EN at
         "Measure U405, fixture and surface leakage independently of R414, PA1616D and C407 self-discharge. Never cancel or double-count currents. "
         "By +10 ms require EN ≤0.30 V. By +25 ms require R413 signed upper current ≤0 µA after uncertainty, "
         "reverse current ≤10 µA and uncertainty ≤1 µA continuously. Treat unresolved zero as a failure. "
-        "Require monotonic decay of residual U405 input at C162 to ≤0.30 V by +25 s. Never power it externally. "
+        "Require monotonic decay of residual U405 input at C408 and C411 to ≤0.30 V by +25 s. Never power it externally. "
         "Extend retention to +1800.025 s for 1800 full seconds after turnoff. Keep pin 4 within 2.05–4.25 V including "
         "error from t=0. Do not count the first 25 ms as reserve. Reject any recharge, missing bin or impossible "
         "store trajectory. Characterize the separate 2 s partial charge and 10 s outage without retention credit. "
@@ -66,11 +76,24 @@ OUTAGE=("Measure GPS_3V3 at TP404 as vin, 3V3_VIN at U405.1 independently, EN at
         "Require a positive residual budget after instrument loading and uncertainty. Verify R414 at 1 MΩ, residual charger sourcing ≤0.25 µA after shutoff and other board drain ≤4 µA. Do not reuse any "
         "unused allowance. Keep actual acquisition, retention and stored charge unapproved until independently measured.")
 
+OUTAGE+="""
+
+### A03 delayed GNSS charging
+
+Repeat with the 2 s cold exposure and 300 s retained exposure. Start only from the independently discharged row. Record the gate characterization from r415_min_mohm through gps_gate_error_ff on that row only. Enter zero in this block for every other row. Include both thresholds, acquisition aperture, clock uncertainty, probe delay, loading and local returns in each positive absolute error. Retain the complete calibrated waveforms with the serial, setup, environment and operator.
+
+* Measure R415 plus copper at 3.00–3.70 Ω. Preserve 2.97 Ω as an added stress. C408 and C411 must each deliver 7.70–34.32 µF differential at installed bias, temperature and life. Include feed, capacitor ESR and returns in each path. Use 2–120 mΩ for the near C408 branch and 2–180 mΩ for C411. Confirm pulse energy and temperatures on hot restart.
+* All startup epochs are ns from the start of the charge window. Set gps_sense_ns at primary U1402 rising qualification, gps_pg_ns and gps_raw_ns at the last qualifying measured U406.6 and .3 threshold crossings. Require the 180–420 ms release independently from primary SENSE to RAW. Capture gps_first_ns at the first EN departure above 0.40 V and gps_valid_ns when ≥2 V is sustained. Measure both at U405.3. Both inputs must authorize the first edge and EN must settle within 100 ns of the later input. Include each absolute gps_epoch_error_ns for window alignment and release, and both relative gps_skew_ns bounds on the common acquisition. Include sample spacing, crossing uncertainty and channel deskew. No early charging, high pulses or re-triggers. Capture continuous charger input and output extrema through every bin, with bins ≤1 ms from the earliest possible EN through both 2 ms after the latest possible valid edge and the end of the required high-speed recording.
+* Record gps_hold_uv as maximum inhibited EN and gps_peak_uv as maximum active EN. Confirm inhibited ≤0.30 V and active 2.00–3.46 V. Require gps_spikes zero. Include the effective U406 output load through 50 pF and the sum of all currents that could lift EN against R416 110 kΩ through 2300 nA when the driver is unpowered. Retain 2900 nA as an adverse stress. On a forced driver release above 2 V measure gps_orphan_ns from the first possible high-impedance state to sustained U405.3 ≤0.30 V, plus twice gps_orphan_error_ns for the two edges. Require ≤20 µs. Bound absolute displacement of local returns gps_lift_uv plus gps_lift_error_uv to 30 mV. Test both directions. Retain the original powered and partial-supply shutdown checks. Do not grant a logic guarantee while the rail traverses 0.2–0.8 V. Test all partial supplies, slow ramps and external backfeed.
+* From actual U405 EN activation monitor GPS_VIN at U405.1. Keep gps_input_uv ≥2.70 V throughout the pulse, gps_input_1500_uv and gps_input_2000_uv as the guarded-window minima at and after 1.5 and 2 ms, and gps_recover_ns as the latest sustained 4.60 V crossing. Include time and voltage errors. A shortfall at 1.5 ms stops for independent engineering review. Failure by 2 ms fails the test. Keep ≥4.60 V and OUT 3.42–3.78 V for the complete final 298 s. In a separate 47 Ω load test measure the TPS709 95% output time against the specified 1.5 ms upper limit. Never infer the card or reservoir waveform from that one operating point.
+* On a common timebase from the first EN departure capture the entire first 2 ms, all recovery and at least 2 ms after the last possible end of elevated charge current. Record the last falling edge into the independently qualified steady-current envelope as gps_excess_end_ns and the actual capture length as gps_window_ns. Include the complete per-edge timing error gps_probe_error_ns on both endpoints, including sampling, detection and alignment. Require the guarded 1.5 and 2 ms minima continuously through this same record and thereafter. A pair of readings at the two instants can miss a late dip, including during a pulse starting exactly at 1.5 ms. Preserve all excursions and the shortest pulse. Use gps_peak_ua, gps_100ns_ua and gps_1us_ua for raw, 100 ns and 1 µs sliding maxima of U405 output, each within the 500 mA engineering bound. Apply the worst of the three errors to all three readings. The TI current-limit condition at 90% target voltage gives no universal pulse guarantee. Integrate only the C409 charging component for c409_start_nc after separately measuring the other output loads. Keep ≤27.72 µC and prove charge consistent with the effective capacitor and measured start. Record r415_peak_ua and r128_peak_ua independently, including the reservoir's initial charging before the charger can start. Bound total demand at R128 to 930 mA including errors. Confirm other installed current and startup limits at the same time.
+"""
+
 RAIL=("Probe 3V3_SOURCE at R153.1, 3V3_SERIES at R153.2 and +3V3 at R177.2. Capture both sides of the 100 mΩ R153 and the 33 mΩ R177. Use their separate four-wire calibrations and account for temperature, "
-      "fixture offsets, solder and measurement uncertainty. Capture the actual U202.5-to-U202.2 minimum, the signed return and source ripple. "
+      "fixture offsets, solder and measurement uncertainty. Capture U1402.5 against U1402.2 and U202.1 against U202.2. Record both raw traces. For the legacy u202_min_V and u202_lower_V fields use the lower of these two measurements for every interval, with the larger absolute return and both errors covered. Include source ripple. "
       "Use continuous interval extrema including transients and a positive worst-case voltage error in mV. "
       "At SENSE qualification require 3V3_SOURCE DC ≥3.28 V, peak ≤3.46 V, downward ripple ≤30 mV, "
-      "U202 minimum strictly above 3.11605 V and absolute return ≤5 mV, all after error. "
+      "both supervisor minima strictly above 3.11605 V and absolute return ≤5 mV, all after error. "
       "Maintain a continuous ≥20 ms dwell before reset release and every SD access. Complete it before 180 ms "
       "and before the measured release with both edge errors. No subsequent loss through retries, sync or BLE. "
       "Retain raw traces. Record every edge and level change. Bin width is at most 1 ms, with full-bandwidth "
@@ -87,7 +110,7 @@ DISCHARGE=("At A08 run mount, write, sync, rollover, ble and loss in that order.
            "partial returns, prebias, missing pulses and actual media recovery. Preserve every failing case. "
            "Use interlock_index in the first row of each phase and leave it empty in every later row. Supply six "
            "independent SHA-256 indices and the full [A08 waveform inventory](../../operator/INTERLOCK.md). "
-           "Require both 10 and 20 MHz, held and release, at least 24 characterization records plus both actual "
+           "Require both 10 and 20 MHz, held and release, 24 characterization records, six retained card-only cases and both actual "
            "cases for each of six cuts with positive guarded slack. "+ENABLE)
 
 DISCHARGE+=" "+" ".join(SENSOR_TIMING.split())
@@ -117,6 +140,7 @@ def alter(rows,qty):
                "paste, registration, finished holes, lid clearance, orientation, marks, thermal spreader and fixture access. "
                "Record signed films, board, BOM, stencil, authority, reviewer, date, scope and restrictions. "+IDENTITY)
         if test=="I02":
+            a+=" Verify U501.7 OIL_ON on R532.1 or R531.2 relative to TP509, R531 27.4 kΩ to SENSOR_REG, R532 22.6 kΩ to private RTN. Confirm C501 10 µF and C533 4.7 µF, C502 470 nF and rear C534 to C537 1 µF each adjacent to the four sensor headers. Reject obsolete 47 µF timing and extra bulk at C505 or C506."
             a=a.replace("against the [planar screen](../../../E913/checks/fit.csv)",
                         "against the actual native revision and approved dimensioned drawings")
             a=a.replace("WSL1206R0200FEA","WSL1206R0390FEA").replace(
@@ -128,12 +152,12 @@ def alter(rows,qty):
                 "Reject exposure outside the approved profile of any component. For C162, check the solder process separately from its 105 °C maximum service temperature or any lower confirmed limit.")
             a+=(" Check the 42 J701–J706 and F1 header contacts against the seven-header drawing, 1.85 mm lands and 1.02 mm finished holes. "
                 "Check J202 and J203 on 2.00 mm lands and 1.20 mm finished holes. Require J1201 S1 front-only solder access, "
-                "1.32 mm copper width and qualified full-width tab fit, registration and minimum finished annuli. Preserve all hole and gauge controls. Verify all 57 required fills and planar copper caps and the 13 other tent-or-cap decisions against the via schedule. Include the 83.6 and 80 µm front mask exceptions. Require at least 90 µm separation from each uncapped annulus to any mask opening on both faces."
+                "1.32 mm copper width and qualified full-width tab fit, registration and minimum finished annuli. Preserve all hole and gauge controls. Verify all 56 required fills and planar copper caps and the 12 other tent-or-cap decisions against the via schedule. Include the 83.6 and 80 µm front mask exceptions. Require at least 90 µm separation from each uncapped annulus to any mask opening on both faces."
                 " Verify U151 TPS57112CQRTERQ1 and 7112Q marking, RTE0016F orientation and ground at EP17. Require MSL 3 records and X-ray proof for four filled capped vias. "
                 "Check 16 separate 0.24 × 0.60 mm paste apertures and one 1.51 mm square R0.05. Verify U1301 individual 0.35 × 0.575 mm mask openings. Check U1401 non-mask-defined 1–6 and 14–15, mask-defined 7–13, deliberate common openings only at 7–8 and 12–13. Reject unintended joins. "
-                "Check 71 revised passive lands against the approved manufacturer drawings. Use the dedicated TNPW pattern on R811 and R816, the 51 Murata 1608 sites and the TDK, GRM32 and KEMET patterns. Check C152, C161 and C205 individually against the revised pattern. Verify actual solder coverage, terminal wetting, reflow spread, tombstone risk, flex, cracks and local registration. Verify R1007–R1010 CRCW040256R0FKED, C482209, 56 Ω ±1%, 0402. Confirm balanced solder wetting at both ends of each part, inspect for lift, bridges, tombstones and cracks. Confirm SPI source continuity through each resistor and absence of bypass. "
-                "Verify R159 1.30 kΩ, R166 680 Ω, R167 2.70 kΩ, R164 4.70 kΩ, C153 10 nF, C154 100 nF, C179 22 µF, R183 19.1 kΩ C861184 0603, separate from R125 19.1 kΩ C4167487 1206, C177 1.8 nF 1% and C178 75 pF 1%. "
-                "Check U1402 TPS3808EG33DBVRQ1 with pin 4 open, R1405 and R1406 each 180 kΩ, C1410 100 nF and R808 22 kΩ.")
+                "Check all 131 E920 dedicated lands and the TDK, GRM32 and KEMET patterns against the approved manufacturer drawings. Confirm the Vishay HP patterns on R822 and R828 in 0603 and on R1409 in 1206. Check all 22 TNPW lands, all 58 MURATA_1608 sites and the C0G patterns at C210–C212, C810, C811, C816 and C1412. Verify U202 DSE solder mask definition on pins 1–3, non-mask-defined pads 4–6, print centering and X-ray coverage at every joint. Check C152, C161 and C205 individually against the revised pattern. Verify actual solder coverage, terminal wetting, reflow spread, tombstone risk, flex, cracks and local registration. Verify R1007–R1010 CRCW040256R0FKED, C482209, 56 Ω ±1%, 0402. Confirm balanced solder wetting at both ends of each part, inspect for lift, bridges, tombstones and cracks. Confirm SPI source continuity through each resistor and absence of bypass. "
+                "Verify R159 1.13 kΩ, R166 619 Ω, R167 2.32 kΩ, R164 4.42 kΩ, C153 10 nF, C154 100 nF, C179 22 µF, R183 19.1 kΩ C861184 0603, separate from R125 19.1 kΩ C4167487 1206, C177 1.8 nF 1% and C178 75 pF 1%. "
+                "Check U1404 TLV4041R5DBVR C2873273, 23XT marking and pin 3 NC, C1414 100 nF, C1415 27 pF 100 V GCM1885C2A270FA16D C2176861, R829 68.1 kΩ, R830 19.6 kΩ and R831 470 kΩ C705778. Verify TNPW060368K1BEEA and TNPW060319K6BEEA on their own trays and RT0603BRD07470KL on a separate tape from 47 kΩ RT0603BRD0747KL. Confirm RUN_SENSE from R827.2 to R829.1, RUN_DIV at U1404.4 and C1415.1 with C1415.2 at GND and RUN_OK at U1404.5 and U1402.3. Check U1402 TPS3808EG33DBVRQ1 with pin 4 open, U202 TPS389025QDSERQ1 SENSE at pin 1, C210 C211 C212 each 82 nF on pin 5, C205 and C1410 100 nF. Verify the SENSOR_GOOD chain through U202.3, R1405 and R1406. Confirm U802.1 on SUP_RESET_RAW and U802.3 and .13 on SD_PERMISSION. Check R808 53.6 kΩ, R826 33.2 kΩ, R828 220 Ω high-power, R827 1 kΩ and C816 27 pF C2176861. Verify 100 V 1% D suffix at C135 C2176758, C810 C882573, C811 C17345794 and C816 C2176861. Check R1401 4.99 kΩ RNCF0603TKW4K99 2 ppm/K and R1404 14 Ω RT0603BRD0714RL Global separately from R821 14.3 Ω C1696796. Check R415 CRCW08053R30FKEAHP C313912, R416 110 kΩ TNPW, C408 and C411 MCAST32MSB7226KPNA01 each 22 µF, U406 74AUP1G97GW,125 SOT363-2 and C410 100 nF. Check U406.1 and .2 at GND, .3 at SUP_RESET_RAW, .4 GPS_EN to U405.3, .5 at +3V3 and .6 at CORE_RAILS_GOOD. Reject any direct PG bypass. Verify R201 12 kΩ and R204 12 kΩ each TNPW060312K0BEEA and R203 1 kΩ RNCF0603TKW1K00. Keep installed limits ±1.25% for R201 and ±0.5% for R203. Confirm R1405 180 kΩ, R1406 90.9 kΩ, C1412 33 pF at SENSOR_ENABLE and C1409 C1210C224J3GACAUTO 220 nF 5%. Verify U1403 74AUP1G17GW,125 with C1413 100 nF drives Q1401 via R1407 1 kΩ. Check R1408 47 kΩ from +5V to SENSOR_DUMP, C1411 1.5 nF to ground and the R1409 20 Ω high-power bleed from SENSOR_REG via Q1402 DMG2302UKQ-7.")
         if test=="I03":
             a+=" Check each cathode against pad 1 in the native unmirrored board view. D1111 band faces −X toward DISPLAY_RECTIFIED, D105 faces decreasing PCB Y toward REV_BLOCKED_12V, and rear D122 faces −X toward 5V_SUP_BIAS. Verify polarity independently of tape and feeder rotation."
             a=a.replace("R122 22 kΩ and R123 261 kΩ","R122 2.49 kΩ and R123 10 kΩ")
@@ -147,18 +171,29 @@ def alter(rows,qty):
             a=a.replace("Use the E913 native contact landmarks","Revalidate the native contact landmarks")
             a=a.replace("the [interface map](../../../E913/checks/interfaces-HOLD.csv)",
                         "an approved interface map reconciled to the [native netlist](../../checks/native.xml)")
-            a+=" Confirm U801 TPS22917DBVR with pin 5 unused, C802 and C805 C0603X472F5GACAUTO C2404500 4.7 nF each in parallel from U801.4 to +3V3. Both KEMET 50 V C0G ±1%, 0603. Verify 9.4 nF ±2% (9.212–9.588 nF) with assembly and drift, and R809 1 kΩ permanently across SD_3V3 and ground. Confirm U405 pin 3 on CORE_RAILS_GOOD."
+            a+=" Confirm U801 TPS22917DBVR with pin 5 unused, C802 and C805 C0603X472F5GACAUTO C2404500 4.7 nF each in parallel from U801.4 to +3V3. Both KEMET 50 V C0G ±1%, 0603. Verify 9.4 nF ±2% (9.212–9.588 nF) with assembly and drift, and R809 1.05 kΩ TNPW06031K05BEEA, 0.1% 25 ppm/K, installed 1036.875–1063.125 Ω including uncertainty over temperature and life, permanently across SD_3V3 and ground. Confirm U405 pin 3 on GPS_EN from U406.4 only, with R416 to ground. Reject a direct CORE_RAILS_GOOD connection to U405.3."
+            a+=" Verify U806 TS3USB221AQRSERQ1, C181564, RSE0010A orientation, 100 µm maximum local foil, front SPI and X-ray. Confirm R807 47 Ω CRCW060347R0FKEA C511383 into U806.3, R822 150 Ω high-power CRCW0603150RFKEAHP C843917 to ground at U806.1, J801.5 on U806.8, C812 100 nF at U806.10. U806.9 follows SD_BUS_ON and U806.5/.6 are grounded. Trace U802.1 to SUP_RESET_RAW. Trace U802.2 to R828 and U802.3 to U802.13. Verify U805 74AUP2G17GW,125 on PG and request, U807 74AUP1G175GW,125 with buffered request at pin 6, U808 74AUP1G14GW,125 from SD_BUS_ON to U807.1 and U809 74AUP1G06GW,125 from U807.4 to CORE_RAILS_GOOD. Confirm C813, C814 and C815 each 100 nF."
             a+=" Verify parallel R155 and R157 12.7 kΩ Y grade, 5 ppm/K, R156 2 kΩ W grade, 2 ppm/K, C170 220 pF across R155, R174 400 kΩ across R156 to ground and C139 39 pF across R123. Verify C0G 1% on C170 and C0G 5% on C139. Verify 22 µF each at C156 and C204. Verify factory C407, U405, R413 180 Ω and R412 330 Ω against the exact population."
-            a+=" Verify R165 and R184 each CRM2512-FX-4R70ELF 4.7 Ω in parallel from 3V3_SOURCE to 3V3_DISCHARGE_DRAIN, nominal 2.35 Ω together. Require separate reel, paste, joint and path continuity checks with power off. Verify R128 39 mΩ, R131 and R136 47 mΩ each, C175 22 µF returned through R176 33 mΩ and R175 232 kΩ at U151 pin 8. Verify D802, R808 22 kΩ, R810 7.50 kΩ Panasonic ERA-3VEB7501V 0.1% on its dedicated reflow land, R811 4.53 kΩ TNPW06034K53BEEA C2075111 0.1% 25 ppm/K, R812 100 kΩ PLTU0805U1003LST5 plus R819 10 kΩ W, R813 10 kΩ W returned through R821 14.3 Ω, R817 10 kΩ W, R814 33.2 kΩ RN73H1JTTD3322A05 plus R820 10 kΩ W, R815 10 kΩ W, R816 40.2 kΩ Vishay, R818 22 kΩ, C806 through C809, C811 16 pF C0G 1% GCM1885C1H160FA16J C20042082 from INPUT_MON to GND, C810 470 pF C0G 1% GCM1885C1H471FA16D C3907937 from SD_REF to GND and U802 through U805 against the exact schematic. Verify C810 effective 446.5–493.5 pF at operating bias and SD_REF time constant 3.60–4.25 µs including loading. Check the R414 bleed across C409. Check R177 33 mΩ WSLP0603R0330FEA on 3V3_SERIES. Verify 32.67–33.33 mΩ at 25 °C at the package terminals including error. The only connections are R153.2 to R177.1, with +3V3 starting at R177.2. Reject any bypass or alternate ground tie."
+            a+=" Verify R165 and R184 each CRM2512-FX-4R70ELF 4.7 Ω in parallel from 3V3_SOURCE to 3V3_DISCHARGE_DRAIN, nominal 2.35 Ω together. Require separate reel, paste, joint and path continuity checks with power off. Verify R128 39 mΩ, R131 and R136 47 mΩ each, C175 22 µF returned through R176 33 mΩ and R175 232 kΩ at U151 pin 8. Verify D802, R808 53.6 kΩ, R810 7.68 kΩ TNPW06037K68BEEA C2075625 0.1% on its dedicated reflow land, R811 4.53 kΩ TNPW06034K53BEEA C2075111 0.1% 25 ppm/K, R812 100 kΩ PLTU0805U1003LST5 plus R819 10 kΩ W, R813 10 kΩ W returned through R821 14.3 Ω, R817 10 kΩ W, R814 33.2 kΩ RN73H1JTTD3322A05 plus R820 10 kΩ W, R815 10 kΩ W, R816 40.2 kΩ Vishay, R818 22.6 kΩ and R509 22.6 kΩ, C806 through C809, C811 16 pF C0G 1% GCM1885C2A160FA16D C17345794 from INPUT_MON to GND, C810 470 pF C0G 1% GCM1885C2A471FA16D C882573 from SD_REF to GND and U802 through U805 against the exact schematic. Verify C810 effective 446.5–493.5 pF at operating bias and SD_REF time constant 3.60–4.25 µs including loading. Check the R414 bleed across C409. Check R177 33 mΩ WSLP0603R0330FEA on 3V3_SERIES. Verify 32.67–33.33 mΩ at 25 °C at the package terminals including error. The only connections are R153.2 to R177.1, with +3V3 starting at R177.2. Reject any bypass or alternate ground tie."
         if test=="I04":
             a=section(a,"Verify separate C206","Record the unpowered",
-                      "Check U202 rising and falling reserves without card, BOX or application firmware. Verify U151 case ≤105 °C. ")
+                      "Check primary U1402 and auxiliary U202 rising and falling reserves without card, BOX or application firmware. Verify U151 case ≤105 °C. ")
+            a=a.replace("U202.5 becomes valid","both U1402.5 and U202.1 qualify").replace("at U202.5","at U1402.5")
             a=a.replace("R159 to 3V3_ENABLE and U153 PG tied to ground","R159 to 3V3_ENABLE and independent discharge")
             a+=" Verify U121 EN at pin 18 against VIN at the pins through ramps and collapse, ≤VIN + 0.30 V. Verify U405 input, enable, output, retained reverse current and empty charging independently of GPS_3V3. Check 470 µF at C162 upstream of the logic regulator. Check SD power defaults low at U801.3, isolate all signal pins and verify no card-side backfeed. "+ENABLE
         if test=="I05":
+            a+=" "+FIT
+            a=a.replace("[station procedure](../../../E9/station/README.md)","[E9.20 station procedure](../../operator/SEQUENCE.md#installed-calibration)")
             a=a.replace("GR86 R2D E9.13 marking and E9.17 inspection identity","E9.20 native board identity and matching approved marking")
-            a+=" Reject any reused I04 or I05 token anywhere in retained custody, including failed and interrupted acquisitions. Bind every request to the E9.20 design digest. Independently sign each permitted reacquisition. Permit only an isolated missing or short erased logger read before any claim. Hold any display evidence, nonblank bytes, altered identity, advanced state or missing history even after approval. Recheck every ancestor before both claims and packaging."
+            a+=" At J201 use a target-isolating adapter with VTREF as sense only. Keep probe TX high-impedance while VTREF is below target, rising or collapsing. Force EN and GPIO0 only by open-drain pulls. Start UART only after stable +3V3 and reset release. Stop TX before power-off and require automatic isolation on a power fault. Capture VTREF, EN, TX and RUN_DIV through fastest simultaneous edges and loss. Reject backfeed, unintended reset or a false RUN_OK transition. Reject any reused I04 or I05 token anywhere in retained custody, including failed and interrupted acquisitions. Bind every request to the E9.20 design digest. Independently sign each permitted reacquisition. Permit only an isolated missing or short erased logger read before any claim. Hold any display evidence, nonblank bytes, altered identity, advanced state or missing history even after approval. Recheck every ancestor before both claims and packaging."
         if test=="A01":
+            a+=(" Keep the [synchronized 28141 display and fuse survey](../../operator/SEQUENCE.md#loaded-input-and-fuses) in postflash.load_index. "
+                "Record actual F1, F101, F1101, U121 and remote voltage, peak, ripple, true RMS and I²t through hot service, startup, touch, BLE, repeated dips and recovery. "
+                "Cover at least 0–60 °C and the full signed deployment envelope, including chamber and probe uncertainty. "
+                "Reject a peak above 1.80, 0.80 or 0.90 A respectively, excess hot duty or pulse energy, including all errors. "
+                "Include the full squared-current error, timebase and endpoint effects on every limiting pulse. "
+                "Use 12–16 V at F1, at least 10 V at U121 and 7–36 V at the live 28141 during steady service.")
+            a=a.replace("≤1 reset per dip","≤1 reset per dip, zero on PG-only pulses with RUN and logic valid")
             a=a.replace("Scope U153 isolation and R165 decay","Scope isolation and Q152 and parallel R165/R184 decay")
             a=a.replace("C206 settled before release","valid local rails before release")
             a=a.replace("calibrated R158","both R153 nodes and R177.2").replace("Reject renewed charging.","Reject loss of guarded rail validity.")
@@ -182,10 +217,10 @@ def alter(rows,qty):
                 "At U151.9 require SS below 40 mV after shutdown before every restart. Check the 60 mV overload behavior separately. "
                 "At U154.4 monitor 3V3_ISO_IN against U154.1 and record the 4.25–4.50 V falling trip. With MR high, require U154.2 RUN low within 50 µs after 4.125 V falling. "
                 "For U152.7 power-good loss at U154.4 ≥2.5 V require U154.3 MR ≤0.80 V for ≥10 µs. Require MR ≥2.30 V in the valid high state above 4.5 V supply. "
-                "Require RUN low ≤0.30 V, including leakage up to 50 µA below 1 V supply with 3V3_VIN retained. Check RUN high ≥3.001 V, only after ≥140 ms stable supply and MR. "
+                "Require RUN low ≤0.30 V, including leakage up to 50 µA below 1 V supply with 3V3_VIN retained. Check 50 µs again from the X crossing under the orphan sweep. Require both RUN and RUN_OK 70% to U1401 EN off within 20 µs and U1402 MR 30% to EN off within 4.1 µs. Confirm U1404 at POR and under MR pullback. Check RUN high ≥3.001 V, only after ≥140 ms stable supply and MR. "
                 "At RUN fall require U151.15 EN <0.90 V in <30 µs, target 15 µs. Check source and bus ≤0.30 V by 4.2 ms and no re-excursion. Confirm SD_3V3 ≤0.30 V within 140 ms of socket disable. "
                 "Check PH −0.60 to 7 V except transients ≤10 ns within −2 to 10 V. Include ground movement, overshoot, chatter, partial discharge and every restart. "
-                "Check U1402 from SENSE and MR qualification through EN release in 12–28 ms, accounting separately for the EN filter. "
+                "Check U1402 from qualification of SENSE and U1404 RUN_OK at MR through primary release in 12–28 ms, accounting separately for the EN filter. Check both primary SENSE and U202 MR to CPU release in 180–420 ms each. "
                 "Keep sensor startup after verified full-rate operation and preserve the original F1 start and full load tests.")
         if test=="A02":
             a=section(a,"Use a controlled iron","Support the case",
@@ -195,7 +230,7 @@ def alter(rows,qty):
             r["step"]=section(r["step"],"Repeat the precharged","Repeat cold","Repeat the precharged crank sequence. ").replace("interrupt for 1,800 s","interrupt for 1,800.025 s")
             a=a.replace("≥2.0 V","≥2.05 V").replace("≤4.3 V","≤4.25 V")
             a=section(a,"Compare the [cycle cases]","Test multiple",
-                      "Check U405 input ≥4.60 V and regulated output 3.42–3.78 V throughout the final 298 s under actual charge and temperature. ")
+                      "Verify U406 AND gating, calibrated R415, C408 and C411 pulse capture, unpowered isolation and delayed CPU release. Check U405 input ≥4.60 V and regulated output 3.42–3.78 V throughout the final 298 s under actual charge and temperature. ")
             a=a.replace("exact FMR","exact Eaton PHV-5R4V474-R")
             a+=" Measure actual store and pin leakage, reverse current, RTC state and retained startup separately. Confirm intermediate backup voltages cannot damage or latch the module. "+OUTAGE
         if test=="A04":
@@ -212,7 +247,9 @@ def alter(rows,qty):
                 "3.60 V screen, actual receiver setup, hold and single crossings. No false INT, bus contention "
                 "or automatic acceptance. A missing case, negative margin or unresolved limit keeps both lots blocked.")
         if test=="A07":
+            a=a.replace("Oil valid ≤3 s with valid input.", "Oil valid ≤3 s with valid input. Time calibrated validity from F1 application with a known good pressure source installed before power-up. Include rail rise, resets and sampling. Separately time each recovery from valid stimulus restoration. Do not restart the clock at excitation or software readiness.")
             a=a.replace("Board rail 4.90–5.10 V","Check P, A, S and T at 4.9005–5.0995 V in regulation. At the pressure interface require board excitation 4.90–5.10 V")
+            a+=" Use the [A07 oil timing procedure](../../operator/SEQUENCE.md#oil-timing) and bind the raw scope index to the installed phase. Capture U501.7 at R532.1 or R531.2 relative to TP509 and board ground separately. TP507 observes only CORE_RAILS_GOOD. Check C501 plus C533 dVdT and all four ports J701 through J704. Retain artifact reference and pressure plan."
         if test=="A08":
             a+=" "+DISCHARGE+" "+INTERLOCK
         r["acceptance"]=a
@@ -271,16 +308,20 @@ def manuals(p,rows,update,bus):
                 line=line.replace("time-aligned U202 and U153 captures","time-aligned rail, reset and U202 captures")
                 line=line.replace("3V3, R158 differential, C206","both R153 nodes, R177.2, U202 sense and return")
                 if line.startswith("* Measure U202.5"):
-                    line=line.split("Establish a continuous")[0]+RAIL+" See [capture fields](CAPTURES.md)."
+                    line="* "+RAIL+" See [capture fields](CAPTURES.md)."
             line=line.replace("Physical tests start when hardware exists. They do not block completion of the design task.",
                               "Physical tests require separate authorization and a qualified fixture.")
             line=line.replace("20 ms enabled before write","110 ms enabled before any access or write")
             line=line.replace("../../../E9/firmware-source/","../../firmware-source/")
+            line=line.replace("[station procedure](../../../E9/station/README.md)","[E9.20 station procedure](../../operator/SEQUENCE.md#installed-calibration)")
+            if (path.stem=="ROUTINE" and line.startswith("## Routine station")) or (path.stem=="CAPTURES" and line.startswith("Use the engraved serial")):
+                line+="\n\n"+FIT
             if path.stem=="ROUTINE" and line.startswith("## Functional SD capture"):
                 line+="\n\n"+SOCKET
             lines[i]=update(line).replace("E917/","E920/").replace("The held E9.13 build","The E9.20 engineering candidate")
         if path.stem=="CAPTURES":
-            lines.extend(("",INTERFACES))
+            lines.extend(("",INTERFACES,"","## A07 oil timing","",
+                          "Use the [calibrated first dispatch and raw waveform matrix](../../operator/SEQUENCE.md#oil-timing). Keep all A07 pressure plan, reference and loom records. A missing index, stale boot, late F1 result or unresolved profile blocks acceptance."))
         path.write_text("\n".join(lines)+"\n")
 
 INTERFACES="""## A04 interface qualification

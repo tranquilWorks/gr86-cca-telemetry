@@ -72,6 +72,54 @@ bool arm(){
   return valid();
 }
 void inhibit(){armed.store(0);}
+
+#define GR86_SD_CLOCK_PARK 1
+// Drive only LOW on the host CLK stub. A floating stub can transfer
+// stored charge when U806 connects. Do this before GPIO42 rises and
+// keep the output asserted for the entire powered waiting interval.
+constexpr auto clkPin=gpio_num_t(board::sdClock);
+bool expectClock=false;
+constexpr gpio_num_t sdPads[]={clkPin,gpio_num_t(board::sdCommand),gpio_num_t(board::sdData0)};
+bool driveValid(){
+  for(auto pad:sdPads){
+    gpio_drive_cap_t drive{};
+    if(gpio_get_drive_capability(pad,&drive)!=ESP_OK || drive!=GPIO_DRIVE_CAP_2)return false;
+  }
+  return true;
+}
+bool parkClock(){
+  clockRouted=expectClock=false;
+  for(auto pad:sdPads)
+    if(gpio_set_drive_capability(pad,GPIO_DRIVE_CAP_2)!=ESP_OK)return false;
+  if(!driveValid() || gpio_set_pull_mode(clkPin,GPIO_FLOATING)!=ESP_OK ||
+     gpio_set_level(clkPin,0)!=ESP_OK ||
+     gpio_set_direction(clkPin,GPIO_MODE_INPUT_OUTPUT)!=ESP_OK)return false;
+  esp_rom_delay_us(10);
+  return gpio_get_level(clkPin)==0;
+}
+
+// Only the pinned sdmmc_host.c object calls this shim. Its matrix setup
+// otherwise calls gpio_reset_pin(), which forces a weak pull-up before
+// disabling output. Instead hand the driven zero straight to its output
+// direction and matrix connection. A missing handoff blocks clock setup.
+// Keep normal active CMD/DAT configuration. During teardown restore
+// each of the three pins to a disconnected input with both pulls off.
+extern "C" esp_err_t gr86_sd_pin_reset(gpio_num_t pin){
+  if(pin==clkPin && expectClock){
+    expectClock=false;
+    clockRouted=valid() && driveValid() && gpio_get_level(clkPin)==0;
+    return clockRouted?ESP_OK:clockFault();
+  }
+  if(pin==clkPin)clockRouted=false;
+  else if((pin!=board::sdData0 && pin!=board::sdCommand) ||
+          (clockRouted && valid()))return gpio_reset_pin(pin);
+  if(gpio_set_direction(pin,GPIO_MODE_INPUT)!=ESP_OK ||
+     gpio_set_pull_mode(pin,GPIO_FLOATING)!=ESP_OK){
+    usable=false;
+    return clockFault();
+  }
+  return ESP_OK;
+}
 // ESP-IDF 5.5 probes SDIO with CMD52 before its CMD0. On the S3,
 // the driver's CMD0 requests the controller's 80-clock initialization
 // sequence. Issue one first at 320 kHz, away from the 400 kHz ceiling.
@@ -140,13 +188,25 @@ bool mount(unsigned clock){
   if(!valid() || card || host.slot!=1 || (clock!=10000 && clock!=20000))return false;
   requestedKHz=clock;
   activeKHz=0;
+  if(gpio_get_level(clkPin)!=0 || !driveValid() || !valid())return false;
+  beginClock();
+  clockRouted=false;
+  expectClock=true;
   probe=Probe::fresh;
-  return esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK &&
+  const bool ok=esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK &&
          card && probe==Probe::ready && valid() && activeKHz==requestedKHz &&
          clockReadback(host.slot) && valid();
+  // Revoke a copied callback immediately on a failed mount, including
+  // an ordinary native error after successful probing. Keep the GPIO
+  // lease intact so the worker can classify it and count its retry.
+  expectClock=false;
+  if(!ok){probe=Probe::failed;clockStep=ClockStep::failed;clockRouted=false;}
+  return ok;
 }
 void end(){
   inhibit();
+  clockRouted=expectClock=false;
+  clockStep=ClockStep::failed;
   if(card && esp_vfs_fat_sdcard_unmount("/sdcard",card)!=ESP_OK)usable=false;
   card=nullptr;
 }

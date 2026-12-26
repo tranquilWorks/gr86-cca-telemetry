@@ -1,34 +1,34 @@
 {
   "K10": {
     "film_without_dates_sha256": {
-      "GR86_Rev1-B_Cu.gbl": "bdc0f58baf92f34b9ac0b6e805fe45d989d55c50382f6271e21ae0739e3c48aa",
-      "GR86_Rev1-F_Cu.gtl": "b2f7873bbdba4dae9f8fc59bbf9ba8ab3d7ecd62ae216e3fc3645e8ad6c8565e",
-      "GR86_Rev1-In1_Cu.g1": "f7c402fae97da1e5532f9800ab3557da5fbd45fc34ac37054e530b5fa1d828ec",
-      "GR86_Rev1-In2_Cu.g2": "940699a406dc46a4f2be1e84bd9025f4b2e3b41fabe8371f8152bdf40c7bdb67",
-      "GR86_Rev1-In3_Cu.g3": "99b0b520ecf05d4681c6ee9de3e201eac85286084766be31ec210abada55e61f",
-      "GR86_Rev1-In4_Cu.g4": "3ed6f3ba1a3adb95985e2c2ae355184dfd52f3cd6225d73d70ef4691f128b309",
+      "GR86_Rev1-B_Cu.gbl": "914dcc41bbbd803e0c1cfbd50dcfffad29e386275526b135bf3ca55e2daa892f",
+      "GR86_Rev1-F_Cu.gtl": "a600b80864604b9ed6a315becc54ced98889598a0d379d3b4ce3bdd78c7d4de4",
+      "GR86_Rev1-In1_Cu.g1": "d75bef6cf2bdea606752b1554638ac260da01a3026cbd1372133aea9aaf2fa65",
+      "GR86_Rev1-In2_Cu.g2": "37d45333222f31f0fe2e7d31cb37ed0e7bdfec9f4067e0eb602d39f26ab3fe11",
+      "GR86_Rev1-In3_Cu.g3": "ba835a3901a8f679e1ba05ecb4ce02f1f7ac83786ae21315f167546ad66b03ec",
+      "GR86_Rev1-In4_Cu.g4": "e1063e4733b6d4f577ac7421ecd42e46d2af053193d5ca440e205d0ecca7f063",
       "GR86_Rev1-NPTH.drl": "349de5036b68bb05e9b8bded2bc128f754eea343575bbd78907da57d2ba1c993",
-      "GR86_Rev1-PTH.drl": "8a21330f83a7c05b0f5abc0dce7f0e15fd823ea91819985fc42a86f971d69eb0"
+      "GR86_Rev1-PTH.drl": "6a4039d3fdbe47a36be10843806eca86387f437d83836058eea91b27432cd089"
     },
     "layers": {
-      "1": 559,
-      "2": 552,
-      "3": 594,
-      "4": 546,
-      "5": 554,
-      "6": 570
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
     },
     "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
-    "nets": 301,
+    "nets": 324,
     "opens": {},
-    "plated_barrels": 921,
+    "plated_barrels": 955,
     "records": {
-      "317": 921,
-      "327": 1244,
+      "317": 955,
+      "327": 1356,
       "367": 21
     },
     "shorts": [],
-    "test_sha256": "f370583abb9e90a99650fb030799e653b68ee49b006ba57cde0fb1db63bb9ede",
+    "test_sha256": "8b99b5bae9e422f41b861bf2ffc0c9ac7683527402fae41f3bd39ec1ed77486a",
     "unmatched": [],
     "unprobed_conductive_groups": 0,
     "unprobed_islands": [],
@@ -36,34 +36,34 @@
   },
   "K9": {
     "film_without_dates_sha256": {
-      "GR86_Rev1-B_Cu.gbl": "8942c1f13553e244ffd22051c3679888ad97a1422175ce2d477173a999e64d8c",
-      "GR86_Rev1-F_Cu.gtl": "702b9c11f5acf3bcb04a4c2d94c3ce0c154b539ef2aa8860744fc43d9e5f447a",
-      "GR86_Rev1-In1_Cu.g1": "7ccbc677073f422f45849a672eb936b69571458845d57a6f661bca2f6598acde",
-      "GR86_Rev1-In2_Cu.g2": "274d09475f5d595665a5350aa08b5d33eafd945e97a579760d208db425bf11f6",
-      "GR86_Rev1-In3_Cu.g3": "9c770133dc8626e416375bd7126b3ec1851d1f560f398b85e35de1a8208780d4",
-      "GR86_Rev1-In4_Cu.g4": "e27e0d52dac4fcd356209257d1695f001af3e5005099d1c9c955d1d756d04450",
+      "GR86_Rev1-B_Cu.gbl": "728a43e799bf0688692f1d442c0581ebcb409e12da574b84f1dddac33caa365c",
+      "GR86_Rev1-F_Cu.gtl": "dc9e15db405a3f46b20095985edcc8d0a9bf8960c3c3716c80c0178532859001",
+      "GR86_Rev1-In1_Cu.g1": "e0d85b8d90abae79df4802d18ae5526dbdec2636d4912f8175dcae9300570bce",
+      "GR86_Rev1-In2_Cu.g2": "8b4aea9d25634afd0980f0cb292412386c5989024b7b76ccb8c5f4ea7dca3633",
+      "GR86_Rev1-In3_Cu.g3": "351cf6bed886e8940be705bffa63683a6690a060e85cc8c3f5c5a32b27ef780a",
+      "GR86_Rev1-In4_Cu.g4": "c91338d5aaeacf72aaa7fe9f7b8ea0c35e7815f28c40b795f4a5f067328257c8",
       "GR86_Rev1-NPTH.drl": "bc766623d75b10c8b851554be3b7df91e2bc3d23beb9abb19b64b6d07a2035cf",
-      "GR86_Rev1-PTH.drl": "acf760c0a59b3a60fc1b5eb549c00e306b255944cd579bc14dbeeb0096e4176f"
+      "GR86_Rev1-PTH.drl": "9d5035a6c5e88b5a35fe7ec63ab1a9b4e8d06cbb837ba01abfcd6049c98c35ba"
     },
     "layers": {
-      "1": 559,
-      "2": 552,
-      "3": 594,
-      "4": 546,
-      "5": 554,
-      "6": 570
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
     },
     "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
-    "nets": 301,
+    "nets": 324,
     "opens": {},
-    "plated_barrels": 921,
+    "plated_barrels": 955,
     "records": {
-      "317": 921,
-      "327": 1244,
+      "317": 955,
+      "327": 1356,
       "367": 21
     },
     "shorts": [],
-    "test_sha256": "f370583abb9e90a99650fb030799e653b68ee49b006ba57cde0fb1db63bb9ede",
+    "test_sha256": "8b99b5bae9e422f41b861bf2ffc0c9ac7683527402fae41f3bd39ec1ed77486a",
     "unmatched": [],
     "unprobed_conductive_groups": 0,
     "unprobed_islands": [],
@@ -71,42 +71,42 @@
   },
   "ground": [
     {
-      "K10_mm2": 5649.28556368,
-      "K9_mm2": 5649.28556368,
+      "K10_mm2": 5551.19123111,
+      "K9_mm2": 5551.19123111,
       "layer": "F.Cu",
       "xor_mm2": 0.0
     },
     {
-      "K10_mm2": 8152.33132163,
-      "K9_mm2": 8152.33132163,
+      "K10_mm2": 8133.87813568,
+      "K9_mm2": 8133.87813568,
       "layer": "In1",
       "xor_mm2": 0.0
     },
     {
-      "K10_mm2": 4602.94104114,
-      "K9_mm2": 4602.94104114,
+      "K10_mm2": 4591.65669073,
+      "K9_mm2": 4591.65669073,
       "layer": "In2",
       "xor_mm2": 0.0
     },
     {
-      "K10_mm2": 4526.23558931,
-      "K9_mm2": 4526.23558931,
+      "K10_mm2": 4535.13847728,
+      "K9_mm2": 4535.13847728,
       "layer": "In3",
       "xor_mm2": 0.0
     },
     {
-      "K10_mm2": 8170.11371734,
-      "K9_mm2": 8170.11371734,
+      "K10_mm2": 8151.6605314,
+      "K9_mm2": 8151.6605314,
       "layer": "In4",
       "xor_mm2": 0.0
     },
     {
-      "K10_mm2": 5599.98437616,
-      "K9_mm2": 5599.98437616,
+      "K10_mm2": 5501.54170476,
+      "K9_mm2": 5501.54170476,
       "layer": "B.Cu",
       "xor_mm2": 0.0
     }
   ],
-  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
-  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a"
+  "native_extract_sha256": "bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+  "pcb_sha256": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7"
 }

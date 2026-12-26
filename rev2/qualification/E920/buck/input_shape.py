@@ -15,8 +15,8 @@ from input_network import ports
 from inlet import require,write
 import input_samples,physical,recorder
 
-CAP=34.632
-CT=8836.
+CAP=34.788
+CT=9212.
 
 
 def profiles():
@@ -63,7 +63,7 @@ def solve(dest,root,label,pilot=False):
             if pilot and i not in (0,3,27,45,48,57,58,59):continue
             d=root/str(len(jobs))
             test=('1V8',True,.5,16.,frequency,'resonant',3.,25.,'none')
-            q,r=tps.build(p,d,test,'hot',207.682,0,fs)
+            q,r=tps.build(p,d,test,'hot',208.618,0,fs)
             rise=3.46*1000.*CT*peak/sr
             t10,half,t90=moments(peak,slot)
             delay=r['delay_us']

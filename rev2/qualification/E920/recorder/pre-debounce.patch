@@ -1,0 +1,34 @@
+--- cca_telemetry/src/recording/recorder.cpp
++++ cca_telemetry/src/recording/recorder.cpp
+@@ -524,13 +524,11 @@
+ }
+ bool contactStaysClosed(unsigned durationMs) {
+   const auto until=deadline(durationMs);
+-  for (;;) {
+-    // An observation before preemption cannot qualify a later deadline.
+-    const bool elapsed=esp_timer_get_time()>=until;
+-    if (!media::stable()) return false;
+-    if (elapsed) return true;
++  while (media::stable()) {
++    if (esp_timer_get_time() >= until) return true;
+     delay(5);
+   }
++  return false;
+ }
+ 
+ // Only sustained physical absence can renew a retry entitlement. A short
+@@ -543,13 +541,11 @@
+ #endif
+   const auto until=deadline(30);
+   for(;;) {
+-    // Contact closure has no interrupt. Even if the worker was paused
+-    // after a HIGH sample, require another HIGH at or after the deadline.
+-    const auto now=esp_timer_get_time();
+     if(digitalRead(board::sdDetectN)!=HIGH) return false;
+ #ifdef GR86_E9
+     if(media::contacts.load()!=epoch) return false;
+ #endif
++    const auto now=esp_timer_get_time();
+     if(now>=until) return true;
+     waitThrough(std::min<int64_t>(until,now+5000));
+   }

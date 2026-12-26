@@ -4,13 +4,14 @@ This module is staged alongside sd_start.py for first articles and routine
 units. Its synthetic captures live only in the staged test fixture.
 """
 from decimal import Decimal
+from sd_link import verify as verify_link
 
 
 def verify(rows, history, observations, tick, check, worker, synced, closed):
     """Require a real ramp and 74 full clock periods for EVERY accessed card."""
     tick=Decimal(tick)
     pair=2*tick
-    fields=set("attempt off_us off_max_mv t10_us v05_us t90_us stable_us through_us min_mv max_mv error_mv cmd_us cmd_index cmd_arg edge_error_ns rising_ns cmd_high monotone".split())
+    fields=set("attempt off_us off_max_mv t10_us v05_us t90_us stable_us through_us min_mv max_mv error_mv cmd_us cmd_index cmd_arg edge_error_ns rising_ns cmd_high monotone link park_ns parked_mv socket_idle_mv stray_clk".split())
     check(type(rows) is list and len(rows)==sum(a["access"] is not None for a in history),
           "SD J801 access coverage")
     n=0
@@ -25,7 +26,7 @@ def verify(rows, history, observations, tick, check, worker, synced, closed):
         row=rows[n]
         n+=1
         check(type(row) is dict and set(row)==fields and
-              all(type(row[k]) is int for k in fields-{"rising_ns","monotone","cmd_high"}) and
+              all(type(row[k]) is int for k in fields-{"rising_ns","monotone","cmd_high","link"}) and
               row["attempt"]==index and row["monotone"] is True and row["cmd_high"] is True,
               "SD J801 fields or order")
         off,on=row["off_us"],a["enable"]
@@ -67,3 +68,20 @@ def verify(rows, history, observations, tick, check, worker, synced, closed):
         check(row["cmd_index"]==row["cmd_arg"]==0,"SD J801 initial CMD0")
         check(Decimal(edges[-1])/1000+pair<=row["cmd_us"]<=(a["mount"] or a["abort"])-pair,
               "SD J801 command order")
+
+        # Pin-low confirmation is a measured interval before the actual
+        # enable, on the same relative timebase as the captured edges.
+        check(2*de<row["park_ns"]<=(on-off-pair)*1000 and
+              0<=row["parked_mv"]<=300-err and
+              0<=row["socket_idle_mv"]<=300-err and row["stray_clk"]==0,
+              "SD J801 clock parking")
+        link=row["link"]
+        reserve=verify_link(link,320,check,reply=bool(a["mount"]))
+        # Independent high-resolution summaries and the retained first
+        # 74 periods must overlap even when separately rounded.
+        low=link["link_period_min_ps"]-reserve
+        high=link["link_period_max_ps"]+reserve
+        ppm=link["link_ppm"]
+        check(all((y-x-2*de)*10**9<=high*(1000000+ppm) and
+                  low*(1000000-ppm)<=(y-x+2*de)*10**9
+                  for x,y in zip(edges,edges[1:])),"SD J801 pulse mismatch")

@@ -10,10 +10,74 @@ HERE=Path(__file__).resolve().parent
 BEFORE="250d2469375a2f16b25403790dfbf3a83b1e75923b8e7abb00ea70689550028f"
 
 
-def restore(folder):
+OLD_PHASE="c95b3acbc4a154d9a13fc4919a28727ddd2d1af176c1d1ef65fd0cd231c66d62"
+
+
+OLD_PARK="b16d870127c30ac3b043db6cdf3b308fa748bb34d1bb5815da7c31be29a88213"
+
+
+def pre_debounce(folder):
     dst=folder/"before"
     shutil.copytree(HERE.parent/"firmware-source",dst)
     tree=dst/"firmware/rev1"
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-debounce.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==(
+        "1c226683ffeda96dd8413eb15403c59595269aea3ca45c610031e5d55ffea7f6")
+    return tree
+
+
+def pre_sync(folder):
+    tree=pre_debounce(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-sync.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==(
+        "22ff916797afcf494a7eca66a42512ebfc29952ddbc77ef629b5069c260d840c")
+    return tree
+
+
+def pre_oil(folder):
+    tree=pre_sync(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-oil.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==(
+        "183ca597d35020522da3655815406d0aa6931d355b317d068f648b91c7784656")
+    return tree
+
+
+def pre_withdraw(folder):
+    tree=pre_oil(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-withdraw.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==(
+        "b2f02fda51c3f552ccd781f38531d4fde6c35e0951d9b4a7fad49af1efc6928e")
+    return tree
+
+
+def pre_park(folder):
+    tree=pre_withdraw(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-park.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==OLD_PARK
+    return tree
+
+
+def pre_phase(folder):
+    tree=pre_park(folder)
+    subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-phase.patch"],
+                   cwd=tree,check=True,capture_output=True)
+    subprocess.run([sys.executable,"-B",tree/"tools/update_manifest.py","--write"],check=True,capture_output=True)
+    assert json.loads((tree/"SOURCE_MANIFEST.json").read_bytes())["input_sha256"]==OLD_PHASE
+    return tree
+
+
+def restore(folder):
+    tree=pre_phase(folder)
     src=tree/"cca_telemetry/src/recording"
     subprocess.run(["patch","--batch","--fuzz=0","-p0","-i",HERE/"pre-retirement.patch"],
                    cwd=src,check=True,capture_output=True)

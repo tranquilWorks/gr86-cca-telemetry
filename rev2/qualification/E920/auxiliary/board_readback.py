@@ -38,8 +38,20 @@ def native():
         data=(tmp/"evidence/board.json").read_bytes()
         digest=sha256(data).hexdigest()
         print("direct issued geometry",digest,flush=True)
-        if digest!="2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36":
+        if digest!="bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e":
             raise ValueError("geometry changed, verify independent readback")
+        # The patch adds two traces on the sensor supply. Keep the native
+        # fills in all solves. A separate structural comparison checks every
+        # earlier pad, trace, via, zone outline and 91 unchanged fill lists.
+        before=json.loads(data)
+        for track in (
+              dict(a=[36.788736,70.177864],b=[37.1666,69.8],l=0,w=.38,n="SENSOR_REG"),
+              dict(a=[37.1666,69.8],b=[37.925,69.8],l=0,w=.38,n="SENSOR_REG")):
+            before["t"].remove(track)
+        for index in (0,4,62,72,74,86,90,92):
+            del before["z"][index]["fill"]
+        if sha256(json.dumps(before).encode()).hexdigest()!="d748611ebcd981229027667c5c2ab2419dd76168a6dd33c65f66dc2c897a8d06":
+            raise ValueError("unexpected change from issue 253")
         return json.loads(data)
 
 

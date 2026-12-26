@@ -38,6 +38,9 @@ def draft(folder,cycles):
     forms=[("blank_currents",blank),("journal.json",journal),("postflash",post)]
     if cycles!=["functional"]:
         import gap_archive
+        import fuse_sweep
+        post["load_index"]=None
+        forms.append(("load_survey.json",fuse_sweep.draft(cycles)))
         forms.append(("scope.json",gap_archive.draft(cycles)))
     for k,data in forms:
         with (folder/k).open("x") as stream:
@@ -108,10 +111,15 @@ def exercise():
         draft(folder,["cold","restored"])
         check(not any(read(folder/"postflash")["checks"].values()),"pre-filled disposition")
         scope=read(folder/"scope.json")
+        waves=read(folder/"load_survey.json")["windows"]
+        check([w["phase"]for w in waves]==["cycle/cold","cycle/restored","cold_service","hot_service",
+              "touch_ble","repeated_dips","ripple"]and all(not w["raw"] and not any(w["checks"].values())
+              for w in waves) and read(folder/"postflash")["load_index"]is None,"pre-filled fuse survey")
         check(scope["edge_us"] is None and scope["outages"]==
               [dict(before="cold",after="restored",utc_start=None,utc_end=None)],"pre-filled interval")
         draft(root/"routine",["functional"])
-        check(not (root/"routine/scope.json").exists(),"routine scope")
+        check(not (root/"routine/scope.json").exists() and not (root/"routine/load_survey.json").exists()
+              and "load_index" not in read(root/"routine/postflash"),"routine scope")
         for cycles in (["functional","functional"],["cold"]):
             try:
                 draft(root/"invalid",cycles)

@@ -14,7 +14,10 @@ CFF_PF=220.
 # CORE_RAILS_GOOD loading, SD switch and logic decoupling are checked in pins.py.
 MUX=True
 # Include even the 470 pF downstream of R814 as a direct bypass.
-EXTRA_CAP=.5+.000470
+DIRECT=("C807","C808","C809","C813","C814","C815","C410","C1410","C1413","C1414")
+# C1410 and C205 exchange bypass locations. C205 was already on
+# the parent board. Count any earlier displaced sites only once.
+EXTRA_CAP=.1*(len(DIRECT)+1)+.000470+.000027+.000033
 PROTECTION_A=.003
 R175_K=232.
 FSW_KHZ=750.
@@ -29,7 +32,7 @@ C_STRESS=231.66+1.56*(EXTRA_CAP+(CT_PF+CFF_PF)*1.e-6)
 LINK=.133
 LINK_MAX=.146
 LINK_MIN=.120
-PG_LEAK_UA=.30+10.55+(6. if MUX else 0.)
+PG_LEAK_UA=.75+.30+10.55+(8. if MUX else 0.)
 # Already includes the 10 mA current uncertainty once.
 V5_FIXED=.027+.055+.008+.010
 V5_FULL=V5_FIXED+.022606+BLEED_MAX_A+.085*5.10/(.80*4.65)

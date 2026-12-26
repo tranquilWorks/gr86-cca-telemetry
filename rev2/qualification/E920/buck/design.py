@@ -10,7 +10,8 @@ from inlet import write
 EXTERNAL=.027+.055+.658*3.46/(.80*4.55)+.085*5.10/(.80*4.65)
 SD=.0036*3.46/(.8*4.55)
 SERVICE=EXTERNAL+.022610+SD+.008+.010
-ENABLE_EXTRA=.001
+ENABLE_EXTRA=.00110
+DUMP_BIAS=.000385
 LEAK=.000470+2*.000300
 DRIFT=.0006
 
@@ -103,7 +104,7 @@ def duty(limit,base,pulse):
 
 def heat():
     rows=[]
-    for vin,load,eff in product((8,10,10.25,11,12,14,16),(SERVICE,SERVICE+ENABLE_EXTRA,SERVICE+ENABLE_EXTRA+LEAK+DRIFT,.930),(.80,.85,.90)):
+    for vin,load,eff in product((8,10,10.25,11,12,14,16),(SERVICE,SERVICE+DUMP_BIAS+ENABLE_EXTRA,SERVICE+DUMP_BIAS+ENABLE_EXTRA+LEAK+DRIFT,.930),(.80,.85,.90)):
         watts=load*5.10
         power=watts/eff+.100
         avg=power/vin+.011
@@ -156,13 +157,15 @@ def commutation():
 
 def service():
     rows=[]
-    for name,additional,enable,leak,drift in [
-            ('RT only',SD,0.,0.,0.),('old SD budget',0.,0.,0.,0.),
-            ('fitted',SD,ENABLE_EXTRA,0.,0.),('leakage + R413 stress',SD,ENABLE_EXTRA,LEAK,DRIFT)]:
-        y=.022610+additional+enable+leak+drift
+    for name,additional,enable,leak,drift,x in [
+            ('RT only',SD,0.,0.,0.,0.),('old SD budget',0.,0.,0.,0.,0.),
+            ('before R164 and R1408',SD,.001,0.,0.,0.),
+            ('before R164 and R1408 with leakage',SD,.001,LEAK,DRIFT,0.),
+            ('fitted',SD,ENABLE_EXTRA,0.,0.,DUMP_BIAS),('leakage + R413 stress',SD,ENABLE_EXTRA,LEAK,DRIFT,DUMP_BIAS)]:
+        y=.022610+additional+enable+leak+drift+x
         for current,mode in [(EXTERNAL+y,'simultaneous load'),(.912,'912 inclusive'),(.912+y,'912 external')]:
             rows.append(dict(population=name,bound=mode,external_A=EXTERNAL,GNSS_A=.022610,
-                 SD_A=additional,Y_enable_increment_A=enable,leakage_A=leak,R413_drift_A=drift,
+                 SD_A=additional,X_gate_A=x,Y_enable_increment_A=enable,leakage_A=leak,R413_drift_A=drift,
                  includes_standing_A=.008,error_A=.010,total_A=current+.018,
                  min_spare_mA=(.930-current-.018)*1e3,power_5V1_W=(current+.018)*5.1))
     return rows

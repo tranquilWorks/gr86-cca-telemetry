@@ -27,7 +27,7 @@ def case():
         cap_lo_pf=9950,cap_hi_pf=10050,rises=1,lost=0,withdrawals=0,slips=0,
         trace=c.encode(-2830000,runs))
     return dict(key,regulator=row),dict(en_lo=21120000,en_err_ns=150,vdd_lo=-50000,vdd_err_ns=250,
-        mr_lo=2000000,core_err_ns=250,core_min=2690000,error_uv=10000,through=27460000,tp_err_ns=500),dict(
+        pg_lo=2000000,mr_lo=21100000,core_err_ns=250,core_min=2690000,error_uv=10000,through=27460000,tp_err_ns=500),dict(
         gate=-3000,recording_ready=27300,capture_start=-5000,closing_end=27500)
 
 
@@ -200,7 +200,7 @@ def challenge():
     for period,why in ((1261,"PH modulation"),(2500,"late foldback"),(1800,"PH frequency")):
         seq=runs[:2]+[(23199,1250,890,0,0),(1,period,890,0,0)]
         expect(why,lambda r,d,e:r.update(trace=c.encode(-2830000,seq)))
-    expect("PH startup order",lambda r,d,e:d.update(mr_lo=-1600000))
+    expect("PH startup order",lambda r,d,e:d.update(pg_lo=-1600000))
     expect("clock coverage",lambda r,d,e:d.update(through=27470000))
     expect("capture window",lambda r,d,e:e.update(closing_end=27471))
     expect("capture identity",lambda r,d,e:r.update(sync_upper_fF=20000))

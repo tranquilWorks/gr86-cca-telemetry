@@ -90,16 +90,17 @@ def thresholds(emit):
     # The PG pin drives U805 and the ESP32 via R510. A floating GPIO42 is
     # evaluated both with and without a possible weak pull-up during reset.
     data=[]
-    for v,leak,ru in product(VOLTAGES,(16.55,16.85,40.,100.),(1.e12,100000.,45000.,20000.)):
+    for v,leak,ru in product(VOLTAGES,(16.55,16.85,18.85,40.,100.),(1.e12,100000.,45000.,20000.)):
         rup=4700*1.033
-        rdn=22e3*.967
+        rdn=22600*.9875
         pg=(v/rup-leak*1e-6)/(1/rup+1/rdn+1/173700)
-        reset=(v/ru+8e-6)/(1/ru+1/(22000*1.033))
-        # Three SEL inputs and the comparator share the bus. U801 and S4 add leakage.
-        bus_leak=(3*2+1)*1e-6
-        on=(bus_leak+2.01e-6)*7500*1.0125
+        reset=(v/ru+8e-6)/(1/ru+1/(22600*1.0125))
+        # Two TMUX inputs at 2 uA each, one TS3 at 1 uA, the AUP at
+        # 0.75 uA and comparator at 1 uA. Round 6.75 uA up to 7 uA.
+        bus_leak=7.e-6
+        on=(bus_leak+2.01e-6)*7680*1.0125
         bus=on+bus_leak*RMAX
-        high=2.-4.5*(v/(7500*.9875)+v/RMIN+10e-6)
+        high=2.-4.5*(v/(7680*.9875)+v/RMIN+10e-6)
         data.append(dict(logic_V=v,PG_leak_uA=leak,GPIO42_pullup_ohm=ru,
             PG_high_V=pg,PG_MCU_spare_mV=1e3*(pg-.75*v-1033*leak*1e-6),
             PG_Schmitt_spare_mV=1e3*(pg-.7*v),PG_low_V=.175,PG_sink_mA=v*(1/4.5449+1/45.+1/173.7)+leak/1e3,
@@ -111,11 +112,11 @@ def thresholds(emit):
     emit("logic",data)
     require(all(min(a["PG_MCU_spare_mV"],a["PG_Schmitt_spare_mV"],a["selector4_low_mV"],
                     a["ON_off_spare_mV"],a["SEL_off_spare_mV"],a["SEL_high_spare_mV"])>0
-                for a in data if a["GPIO42_pullup_ohm"]>=1e12 and a["PG_leak_uA"]==16.85)
+                for a in data if a["GPIO42_pullup_ohm"]>=1e12 and a["PG_leak_uA"]==18.85)
             and any(a["selector4_low_mV"]<0 for a in data)
             and any(a["PG_MCU_spare_mV"]<0 for a in data),"logic and leakage")
     edge=[]
-    for name,r,driver in (("unbuffered-PG",4000,0),("unbuffered-reset",22000*1.033,0),
+    for name,r,driver in (("unbuffered-PG",4000,0),("unbuffered-reset",22600*1.0125,0),
                           ("buffer",100,5),("buffer-high-Z",300,10)):
         for c in (5,15,25,50):
             rise=(driver+r*c*1e-3*log((3-.8)/(3-2)))/1.2
@@ -129,26 +130,26 @@ def thresholds(emit):
 
 def power(emit):
     data=[]
-    for v,r808,r810,r811,icc in product(VOLTAGES,(4700,10000,14700,22000),(6800,7500,10000),(2200,4530,4640,4700),(0.,500.,750.)):
+    for v,r808,r810,r811,icc in product(VOLTAGES,(4700,10000,14700,22000,22600),(6800,7500,7680,10000),(2200,4530,4640,4700),(0.,500.,750.)):
         # Both outputs fully asserted while B vetoes. This load outranks steady run.
-        req=v/(r808*(.965 if r808==14700 else .967))*1e6
-        pull=v/(r810*(.9875 if r810==7500 else .967))*1e6
-        clk=v/(22000*.967)*1e6
+        req=v/(r808*(.965 if r808==14700 else .9875 if r808==22600 else .967))*1e6
+        pull=v/(r810*(.9875 if r810 in (7500,7680) else .967))*1e6
+        clk=v/(22600*.9875)*1e6
         veto=v/(RMIN if r811==R else r811*.967)*1e6
         ref=v/(33200*.996875+20000*.99765-.25)*1e6
-        buffer=2*icc+10
+        buffer=2*icc+10+9.05
         other=70+70+4+35 # U802, U804, U803 and leakage allocation
         other+=3.25+v*1e6*(1/45000+1/173700) # supervisor.py
         logic=req+pull+veto+ref+buffer+other+clk
-        # R809 and R817 each keep the extended 2,000 ppm stress here.
+        # ±1.25% installed R809, R817 with independent 2,000 ppm drift.
         prior=v*(1/998.6+1/(40200*.989875+10000*.99765-.1))*1e6
-        switched=v*(1/997.6+1/(40200*.989875+10000*.99765-.19))*1e6
+        switched=50+v*(1/(1050*.9875)+1/(40200*.989875+10000*.99765-.19))*1e6
         data.append(dict(logic_V=v,R808=r808,R810=r810,R811=r811,nonrail_each_uA=icc,
             R808_uA=req,R810_uA=pull,R811_uA=veto,R818_uA=clk,R814_uA=ref,U805_uA=buffer,
             other_uA=other,peak_logic_uA=logic,logic_spare_uA=3000-logic,
             run_logic_uA=logic-veto,prior_socket_uA=prior,socket_bleed_uA=switched,bleed_spare_uA=3600-switched))
     emit("demand",data)
-    fit=[r for r in data if r["R808"]==22000 and r["R810"]==7500 and r["R811"]==R and r["nonrail_each_uA"]<=500]
+    fit=[r for r in data if r["R808"]==22600 and r["R810"]==7680 and r["R811"]==R and r["nonrail_each_uA"]<=500]
     require(min(r["logic_spare_uA"] for r in fit)>0 and min(r["bleed_spare_uA"] for r in fit)>0
             and any(r["logic_spare_uA"]<0 for r in data if r["R811"]==2200),"load additions")
     print("Supplemental load spares uA",min(r["logic_spare_uA"] for r in fit),

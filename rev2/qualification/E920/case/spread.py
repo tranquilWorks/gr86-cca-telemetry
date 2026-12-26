@@ -129,7 +129,7 @@ def field(m,layer,side):
     return layer[ids][use],area[use]/area[use].sum()
 
 
-def frame(m,layout,spec):
+def frame(m,layout,spec,lands=outside):
     key,t,k,htab,hgap,covered,h=spec
     ix,bare=grid.thermal_mesh(m,h,'7628B','strip')
     offset=int(ix.max())+1
@@ -151,7 +151,7 @@ def frame(m,layout,spec):
     shade_ids=[]
     for side in VIEWS:
         face=ix[0 if side=='F'else 5]
-        use,tab=validate_layer(m,side,outline(side),outside(key,side))
+        use,tab=validate_layer(m,side,outline(side),lands(key,side))
         mapping=np.full_like(face,-1)
         mapping[use]=n+np.arange(int(use.sum()))
         n+=int(use.sum())
@@ -189,8 +189,8 @@ def frame(m,layout,spec):
     return ix,offset,n+1,np.concatenate(bonds),package,layers,specific
 
 
-def solve(solver,b,m,layout,spec):
-    ix,first,count,edges,package,layers,specific=frame(m,layout,spec)
+def solve(solver,b,m,layout,spec,lands=outside):
+    ix,first,count,edges,package,layers,specific=frame(m,layout,spec,lands)
     heat=dict(profiles())
     points={k:grid.electrode(b,k,m,ix)for k in dict.fromkeys([*heat['fitted'],*LIMITS])if k!='distributed'}
     pads=[sinks.diode_pad(b,n,m,ix)for n in ('1','2')]
@@ -219,7 +219,7 @@ def solve(solver,b,m,layout,spec):
     quality=dict(case=spec[0],nodes=count,edges=len(edges),iterations=float(raw[:,0].max()),
         max_residual_W=float(max(abs(raw[:,1]))),balance_W=float(max(abs(raw[:,2]))),
         reciprocity_K_W=reciprocity,specific_K_mm2_W=specific,plate_area_front_mm2=outline('F').area,
-        plate_area_rear_mm2=outline('B').area,tab_F_mm2=outside(spec[0],"F").area,tab_B_mm2=outside(spec[0],"B").area,
+        plate_area_rear_mm2=outline('B').area,tab_F_mm2=lands(spec[0],"F").area,tab_B_mm2=lands(spec[0],"B").area,
         mass_g_if_Al=(outline('F').area+outline('B').area)*2.70*spec[1]*.001,status='HOLD')
     return heat,points,ports,temps,first,layers,quality
 

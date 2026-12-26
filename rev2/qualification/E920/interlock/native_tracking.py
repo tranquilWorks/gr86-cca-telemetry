@@ -19,7 +19,7 @@ from witness import solve
 def grid(aged=False):
     for i,(v,t,L,cf,es,el,dc,card,shift,coords) in enumerate(product(
               (4.55,5.1),(-40,125),(4.352,8.16),(FMIN,FMAX),(.001,.01),(.00025,.002),(-1,1),
-              (8.,12.,34.476,34.632),(.05,.5),
+              (8.,12.,34.632,34.788),(.05,.5),
               ((CSMIN,38.),(CSMIN,94.848),(CSMIN,CBMAX),(CSMAX,CBMAX),(CSMAX,38.)))):
         cs,cb=coords
         for variant,shape,scale in ((0,"line",.2),(1,"sheet",2.)):

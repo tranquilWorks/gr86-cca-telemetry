@@ -19,7 +19,7 @@ The [LTC6990 listing](https://jlcpcb.com/partdetail/AnalogDevices-LTC6990HS6TRMP
 
 In this directory run `bash replay.sh --quick` to check the board binding, stored solver records, signals and both paired supply inputs. Run `JOBS=3 bash replay.sh --full` to extract the geometry and regenerate the electrical comparisons. Use the same KiCad 9 Python in `PY`, NumPy and Shapely Python in `CAM`, ngspice 39 in `NGSPICE`, GNU C++17 and Python 3.11. All regeneration runs in a disposable directory. The reader restores the original relative paths and imports the common historical E912 and E917 qualifications and E6 extractor. The [extraction manifest](extracted-HOLD.csv) pins both live foil solvers. The 117 comparison, coupled and quick phases were individually exercised. The combined wrapper was checked in quick mode.
 
-The interlock protocol check inspects the driver constants and ordered callbacks in the live E920 firmware source. It never launches a flash operation. The files used at archive time had these SHA-256 values.
+The historical protocol check uses [the four pinned source files](firmware-HOLD.sha256) in this archive. They are read-only inputs for the original GPIO, recorder and clock checks. They do not form a build, image or flashing package. The [current receiver verification](../../../interlock/README.md) covers the issued application. The archived [board header](../firmware-source/firmware/rev1/cca_telemetry/src/board.h) retains the same GPIO mapping. The recording files have the following SHA-256 values.
 
 | Recording file | SHA-256 |
 |---|---|

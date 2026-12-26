@@ -76,9 +76,9 @@ def components(path):
         boxes[name]=points
     # Two older licensed bodies remain in the local library for historical
     # comparisons. No fitted site on this board uses either generic land.
-    unused={"REVIEW_E920_C_0603_1608Metric","REVIEW_E920_C_0805_2012Metric"}
+    unused={"REVIEW_E920_C_0603_1608Metric"}
     assert boxes.keys()==by_name.keys()-unused,(by_name.keys()-boxes.keys(),unused)
-    assert len(boxes)==27
+    assert len(boxes)==35
     used={}
     for i,_ in records("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION"):
         link,definition=refs(i)
@@ -172,6 +172,8 @@ def local_pads(raw):
 
 def alias_check(ref,land,files):
     land=EXCEPTION.get(ref,land)
+    if ref in ("C534","C535","C536","C537","C902"):
+        assert land=="E912_MURATA_GCM18_1U" and files==[LOCAL+"ENVELOPE_E912_MURATA_GCM18_1U.step"]
     if ref=="U803":
         assert files==[LOCAL+model(v)for v in SPECIFIC]
     elif any("REVIEW_E920" in f for f in files):
@@ -188,13 +190,13 @@ def check_boxes(cad):
             continue
         pattern=cad/"libraries/RevB.pretty"/(land+".kicad_mod")
         assert re.findall(r'\(model\s+"([^"]+)"',pattern.read_text())==[LOCAL+item.name],("wrong library model",land)
-    assert len(LIMITS)==29 and len(PATTERNS)==27
+    assert len(LIMITS)==36 and len(PATTERNS)==34 and "E920_ERA3V_0603" not in PATTERNS
 
 
 def validate(cad,parts,contacts,assembly):
     board=(cad/"GR86_Rev1.kicad_pcb").read_text()
     active={r for r,p in parts.items() if not p["dnp"] and p.get("Assembly")in ("FACTORY_SMT","FACTORY_THT","OWNER")}
-    assert len(assembly)==420 and len(active)==410 and {r for r,name in assembly}==active
+    assert len(assembly)==459 and len(active)==451 and {r for r,name in assembly}==active
     rows=[]
     summary=Counter()
     changed=set()
@@ -237,9 +239,9 @@ def validate(cad,parts,contacts,assembly):
             pad_x_mm=anchor[2]/1e6,pad_y_mm=anchor[3]/1e6,numbered_pads=len(pads),
             terminal_sha256=sha256(json.dumps(sorted(contact["pads"])).encode()).hexdigest(),
             review_models=" ".join(names),model_sha256=" ".join(versions),status="HOLD"))
-    assert len(changed)==121 and {"R811","C802","C805","C811","R185","R819","R820","R810","R1007","R1008","R1009","R1010","C810","R133","R134","R135","C132","C134","C135","R812","R813","R814","R815","R816","R817","C1410","R1405","R1406","U151","R155","R157","R174","R175","R183","C153","C154","C170","C177","C178","C179"}<=changed
-    assert len(rows)==410 and sum(len(r["review_models"].split())for r in rows)==420
-    assert summary["OWNER"]==20 and sum(summary.values())==1237,summary
+    assert len(changed)==173 and {"R531","R532","C501","C502","C533","C1415","C1414","R829","R830","R831","R166","R167","R159","R827","R1404","U406","R416","R415","C408","C411","C410","R201","U805","U202","U1403","R1104","C210","C211","C212","R203","R204","R1405","R1406","R1408","R1409","R828","C816","C1409","U807","U808","C813","C814","U809","C815","R808","R818","R509","U806","R822","C812","R809","R811","C802","C805","C811","R185","R819","R820","R810","R1007","R1008","R1009","R1010","C810","R133","R134","R135","C132","C134","C135","R812","R813","R814","R815","R816","R817","C1410","R1405","R1406","U151","R155","R157","R174","R175","R183","C153","C154","C170","C177","C178","C179"}<=changed
+    assert len(rows)==451 and sum(len(r["review_models"].split())for r in rows)==459
+    assert summary["OWNER"]==20 and sum(summary.values())==1349,summary
     return sorted(rows,key=lambda r:r["ref"])
 
 def challenge(cad,parts,contacts,assembly):

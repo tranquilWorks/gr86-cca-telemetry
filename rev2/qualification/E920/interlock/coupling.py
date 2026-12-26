@@ -105,7 +105,7 @@ def aperture(emit):
                   (0.,.05),(16.,dat),(20.,25.),(10.,50.))]
         de,dl=min(x[0] for x in ends),max(x[1] for x in ends)
         for clock,h in ((10.,16.),(20.,8.)):
-            lead=1000.*h/(4.*160.*1.005)
+            lead=1000.*h/((2. if h==8. else 4.)*160.*1.005)
             period=1000./(clock*1.005)
             selected=which<=1 and card<=10 and clk_ma>=20 and skew==2.
             data.append(dict(selected=selected,net=key,charge_case=which,external_pF=card,

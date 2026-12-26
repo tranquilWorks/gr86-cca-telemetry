@@ -1,0 +1,34 @@
+Oil finite charge after X isolation
+.options method=gear reltol=.00001 abstol=1e-11 vntol=1e-8
+C127 c 0 13.2u ic=4.125
+R127 c p .014
+C131 b 0 128u ic=4.125
+R131 b p .049
+C140 s 0 28u ic=4.125
+R140 s p .010
+Rfb p 0 12505.8
+R128 p x .04534
+C1402 o 0 6.65u ic=4.125
+R1402 o x .11
+R162 x e 4990
+R163 e 0 1000
+C168 e 0 2.2u ic=0.688647746244
+R906 x a .95
+Ca a 0 2.135u ic=4.125
+Vrelease mode 0 pwl(0 0 7.42522717677m 0 7.42622717677m 1)
+Bx x 0 i=.055*(1-v(mode))+v(mode)*max(0,V(x))*7.5m/1.8
+Co oil 0 118.71u ic=5.10
+R1218 oil 0 105000
+R521 oil pin 12573
+R522 pin 0 1010
+C521 pin 0 1.56u ic=0.379224030038
+Io oil 0 0.0m
+Bclamp pin sense i=0
+Vprobe sense a 0
+Bcheck excess 0 v=V(pin)-V(a)
+.tran 25u 757.655474402m 0 25u uic
+.meas tran release WHEN V(x)=1.80 fall=1
+.meas tran peak MAX V(excess)
+.meas tran source MAX i(Vprobe)
+.meas tran oilfinal FIND V(oil) AT=757.579708854m
+.end

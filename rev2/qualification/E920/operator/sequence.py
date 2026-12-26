@@ -125,6 +125,7 @@ def loaded(meta, before, row, data, boot_map, mac, *, routine=False):
     match(meta,row,data,"lot serial unit media harness")
     fields={"lot","serial","unit","media","harness","acquisition_id","after_i05","display_mac",
             "trigger_utc","power_on_utc","finished_utc","boots","checks","observations","sd_off"}
+    if not routine:fields.add("load_index")
     check(set(data)==fields and data["after_i05"]==before["acquisition_id"] and data["display_mac"]==mac
           and data["boots"]==boot_map and bool(boot_map) and len(set(boot_map.values()))==len(boot_map)
           and all(re.fullmatch("[0-9A-F]{16}",v) and int(v,16) for v in boot_map.values()), "postflash identity")
@@ -175,9 +176,10 @@ def review_history(generations):
             check(a["result"]=="PASS","I05 requires I04")
             station=read(paths["station"])
             mac=provision(meta,a,b,paths["provision"],station)
-            if "partial" in meta:
-                from calibrate import audit
-                audit(station,dt.date.fromisoformat(meta["utc_date"]))
+            # Recompute every credited I05, including full parents before
+            # A07 and linked reacquisitions. Retain failed attempts untouched.
+            from calibrate import audit
+            audit(station,dt.date.fromisoformat(meta["utc_date"]))
         if c["result"]!="PASS":
             continue
         check(b["result"]=="PASS" and all(k in paths for k in MOVED),"postflash acquisitions")
@@ -211,10 +213,24 @@ def review_history(generations):
         check(len(set(challenges))==len(challenges) and set(reserved).isdisjoint(challenges),"postflash nonce replay")
         if c["acquisition_id"] not in seen:
             check(seen.isdisjoint(boots.values()) and nonces.isdisjoint(challenges),"postflash history replay")
+        historical=seen|set(boots.values())
         seen.update([c["acquisition_id"],*boots.values(),station["before_boot"],station["after_boot"],meta.get("installed_boot")])
         nonces.update(challenges+reserved)
+        import fuse_sweep
+        err=1000*number(meta["measured_bounds"]["time_uncertainty_ms"])
+        spans={k:(min(good[k],ignition[k],regulator_start(packets[k]))-err,
+                  max(ending[k],number(packets[k]["closing_end_us"]))+err)
+               for k in boots}
+        available=observed(proof["finished_utc"])-end(proof["power_on_utc"])
+        fuse_sweep.verify(paths["postflash"].parent,meta,c["acquisition_id"],boots,
+                          proof["load_index"],spans,available//dt.timedelta(microseconds=1))
         import gap_archive
         gap_archive.verify(paths["gap_proof"],meta,c,proof,packets,good,release,ending)
+        if idx["A07"]["result"]=="PASS":
+            import oil_capture
+            supplemental=oil_capture.verify(paths["phase"].parent,meta,idx["A07"]["acquisition_id"],
+                                            phase,station,historical,proof["load_index"])
+            seen.update(supplemental)
 
 
 def serial(folder, record, proof):

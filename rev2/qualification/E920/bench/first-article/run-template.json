@@ -9,7 +9,7 @@
   "cycle_ids": [],
   "concurrent_load": false,
   "serial": "",
-  "board_sha": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "board_sha": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
   "lot": "",
   "run_id": "",
   "reviewer_id": "",
@@ -48,7 +48,7 @@
   "utc_date": "",
   "instrument_record": "",
   "uncertainty_V": null,
-  "logger_sha": "dda26cd0e7219539c896e5860ed8b5509c2430d88c002e6c739f9e4f46501416",
+  "logger_sha": "4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21",
   "display_sha": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
   "measured_bounds": {
     "u151_case_upper_C": null,
@@ -402,9 +402,9 @@
       "sha256": ""
     }
   },
-  "parts": "d16f214db110d64676ef3566ba4816fb35dfd912a9e817fe1b614b2434d7ac58",
-  "stencil": "833af867487343a7d249fe61df73e9d489210f53802b620de363646e5d20ff64",
-  "reference_sha": "03962e9cb7e3651ff6bff4833fa45d315e39d358265cc0dbdfe7966299015cdc",
-  "design_sha256": "dc448921f513da7782ce6f7386196774e45f4a5327cc941cd465fa69b5b38710",
-  "factory_qty": "409"
+  "parts": "9f6b277baa647dcc950809e92811f9efcee1cb2712c2db78475e4490e84896e7",
+  "stencil": "92049db7886741062c952dac97a0c9739791519aa2fe93ea08e9db622fdf21e3",
+  "reference_sha": "d4d966433b801e52b44991dd839e77952358d101e67a19505359cd78b8377026",
+  "design_sha256": "724b4fc4aa76ed976decb80bdaa6a0bd03c79bce0dd1a13ef927912fef0640e4",
+  "factory_qty": "450"
 }

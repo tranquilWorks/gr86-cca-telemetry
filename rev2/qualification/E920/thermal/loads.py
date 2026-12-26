@@ -73,9 +73,16 @@ def heat(current,main,display,eta):
     vload=v3-link/digital
     p['U201']=.240*k*vload
     p['J801']=.180*k*vload
-    p['R809']=.0036*k*vload
+    # Preserve the 3.6 mA branch including 50 µA of switch bias.
+    # Bound each clock component at its own worst case. Take the
+    # excess over total CV²f from the distributed heat remainder.
+    p['R809']=.00355*k*vload
+    p['R807']=.00965*k
+    p['U806']=.00270*k
+    p['R822']=.00046*k
     for ref,amps in (('U1002',.055),('U301',.055),('U1102',.055),
-                     ('U1001',.040),('U905',.030),('U803',.00288),('U1402',.00012)):
+                     ('U1001',.040),('U905',.030),('U803',.00288),('U1402',.00037),
+                     ('U202',.000025),('U1403',.000078)):
         p[ref]=amps*k*vload
     p['L151']=(digital**2+.65**2/12)*.042+.020
     p['U151']=delivered*(1/eta-1)-p['L151']
@@ -85,26 +92,61 @@ def heat(current,main,display,eta):
     # Conservative RUN-to-enable current and continuous Q152 holdoff.
     # Account at each heated land even when this assigns more than the
     # added 1 mA. The full prior Y bias is included in the total load.
-    gate_a=k*(5.10/(4680.*.967)+.000010)
-    for ref,resistance in (('R159',1300.),('R166',680.),('R167',2700.)):
+    # Count 1.350 mA through EACH gate resistor. This retains
+    # the former direct MR load, even though the buffer removes it.
+    # Allow 75 uA in the sensing legs. A forced 5.1 V RUN can drive
+    # nearly 60 uA into R829, and R831 can add current at R830.
+    gate_a=k*.001350
+    for ref,resistance in (('R159',1130.),('R166',619.),('R167',2320.)):
         p[ref]=gate_a**2*(resistance*1.033)
-    p['R164']=k*5.1**2/(4700.*.967)
+    for ref,resistance in (('R827',1000.),('R829',68100.),('R830',19600.)):
+        p[ref]=(.000075*k)**2*resistance*1.025
+    p['R831']=3.49**2/(470000.*.965)
+    p['U1404']=.000010*3.49
+    p['R164']=k*5.1**2/(4420.*.975)
+    p['R1408']=k*5.1**2/(47000.*.965)
+    # Enabling the shunt on a precharged regulator is a pulsed event
+    # handled separately. Nominal heat below represents an upper 5
+    # cycles/s, 2.25 mJ per discharge. Include the upper estimates in
+    # the nearby discharge components even when only one sees a peak.
+    # The held-peak pressure stacks one full 2.25 mJ discharge
+    # per 12 ms, again without crediting sharing or the earlier
+    # loss of inlet power. Charge 0.022 W local switch stress
+    # separately. Neither shunt treatment bounds a DC stuck short.
+    p['R1409']=.19 if main>.70 else .012*k
+    p['Q1402']=.022 if main>.70 else .001*k
+    p['R204']=3.46**2/11850.
+    p['R201']=3.46**2/11850.
+    p['Q1401']=5.1**2/(47000.*.965)
+    # Interlock allocation from the remaining digital wattage.
+    for ref in ('U805','U807','U808','U809'):
+        p[ref]=.000160*3.46
     p['R175']=k*5.1**2/(232000.*.965)
     p['R176']=(.450*k)**2*.035
     p['R131']=p['R136']=(.240*k)**2*.050
     p['U401']=.055*k*3.3
     p['U403']=.055*k*1.8
-    p['U405']=.02261*k*1.68
-    p['R413']=.02261*k*3.42
+    # Hold the assigned .024106 A including the R413 charge stress.
+    # Put the full differential drop on the LDO and independently
+    # retain the resistor hot bound and U406 two-input nonrail bias.
+    p['U405']=.024106*k*1.68
+    p['R413']=3.83**2/163.8*k
+    p['R415']=.024106**2*3.70*k
+    p['U406']=.000154*3.49
+    p['R416']=3.49**2/108625.
     # All external sensor power is exported; converter loss stays on
     # board. The remaining 5 V budget stays local near the sensor and
     # interconnection circuits. Do not export any digital or RF power.
     p['U1401']=.085*k*5.1*(1/eta-1)
-    sensor=.085*k*5.1
+    sensor=.075*k*5.1
     # Re-evaluate by label to avoid depending on the ordering of components.
     upstream_tags='F1 F101 F1101 D101 D1111 Q101 Q1103 U1101 J705 R109 R110'.split()
     heat5=sum(v for ref,v in p.items() if ref not in upstream_tags+five_tags)
-    p['U501']=(.085*k)**2*.25
+    # Place steady U501, FLT pull, 300 uA of C507 leakage, and
+    # UVLO, OVP and new SHDN divider loads beside the eFuse. This
+    # includes 110.2 uA fitted or 111.8 uA over-stress on R531/R532.
+    # Sensor startup and overcurrent pulses need a separate screen.
+    p['U501']=(.085*k)**2*.25+k*(.0004*3.46+(.00039+.00030+.00028+.00012)*5.15)
     p['distributed']=total-sensor-heat5-p['U501']
     require(min(p.values())>=0,'invalid source balance')
     require(abs(sum(p.values())+sensor-sum(p[t]for t in upstream_tags)-loss-total)<1.e-10,

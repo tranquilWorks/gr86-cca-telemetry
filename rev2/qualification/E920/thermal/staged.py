@@ -35,9 +35,26 @@ PWM = {
     'shape': 'shape',
     'ft': 'ft',
     'wear': 'wear',
+    'cards': 'cards',
+    'fold': 'fold',
+    'rearm': 'rearm',
+    'refill': 'refill',
+    'rebound': 'rebound',
+    'resistance': 'resistance',
+    'stroke': 'stroke',
+    'reverse': 'reverse',
+    'wide-tps': 'wide-tps',
+    'wide-mix': 'wide-mix',
+    'wide-socket': 'wide-launch wide-storage',
+    'wide-recovery': 'wide-recovery',
+    'wide-shape': 'wide-shape',
 }
 WATCH = {
     'life': 'age leak direct',
+    'sensorac': 'oil-foil oil-cap oil-zero oil-frequency oil-steps oil-compare',
+    'relay': 'supervised partial timing retire runmr runinput runoutput enablecpu highgate charger gpsoff',
+    'shunt': 'shunt',
+    'oil': 'stroke bleed warm',
     'zener': 'zener',
     'ingress': 'ingress ingress-edges coupled',
     'watch': 'levels ripple',
@@ -132,6 +149,17 @@ def commands():
     return by_key
 
 
+def stages():
+    keys=commands()
+    # These read-only stages compare their own temporary outputs. They
+    # share the parent seal and consume no scratch table from each other.
+    for name in ('port_cold','port_path','sensor_options','sensor_line',
+                 'rectifier80','rectifier90','enable_margin','sensor_edge',
+                 'burden','gps_loop','gps_late','sensor_trim','run_filter'):
+        keys['direct-'+name]={}
+    return keys
+
+
 def validate(folder, identity, files):
     expected = set(files) | {'stdout.log','receipt.json'}
     need(not folder.is_symlink() and {p.name for p in folder.iterdir()} == expected,
@@ -152,7 +180,7 @@ def step(key, directory, *args):
     board = os.environ['E920_BOARD_DIGEST']
     seal = os.environ['E920_DEEP_SEAL']
     need(sha(root/'manifest.json') == seal and '--write' not in args and len(board)==64, 'invalid stage')
-    files = commands()[key]
+    files = stages()[key]
     target = None if directory == '-' else Path(directory).resolve()
     need(bool(files) == bool(target), 'phase outputs')
     need(not target or (target.is_dir() and not target.is_relative_to(R)), 'output path')
@@ -190,7 +218,8 @@ def step(key, directory, *args):
     log = work/'stdout.log'
     started = time.monotonic()
     with log.open('xb') as stream:
-        run = subprocess.run(args, stdout=stream, stderr=subprocess.STDOUT)
+        child = dict(os.environ,SD_JOBS='1') if key.startswith('direct-') else None
+        run = subprocess.run(args, stdout=stream, stderr=subprocess.STDOUT,env=child)
     if run.returncode:
         print(log.read_text(errors='replace')[-3000:], file=sys.stderr, flush=True)
         run.check_returncode()
@@ -216,7 +245,7 @@ def drive(path):
                       PYTHONDONTWRITEBYTECODE='1', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
     os.environ.pop('PYTHONOPTIMIZE',None)
     os.environ.setdefault('SD_JOBS','2')
-    need(os.environ['SD_JOBS'] in ('1','2','3','4'), 'worker count')
+    need(os.environ['SD_JOBS'] in ('1','2','3','4','5','6','7','8'), 'worker count')
     manifest = root/'manifest.json'
     with (root/'.lock').open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -233,7 +262,7 @@ def drive(path):
         need(manifest.read_bytes() == blob == inputs(), 'input drift')
         complete = {}
         boards = set()
-        for key,files in commands().items():
+        for key,files in stages().items():
             folder = root/key
             record = json.loads((folder/'receipt.json').read_bytes())
             need(record['step']['seal']==seal and record['step']['key']==key,'phase drift')

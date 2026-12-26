@@ -12,7 +12,7 @@ from timing import fall
 
 
 def cases():
-    for v,rate,(r,tol),active,precision in product((3.11605,3.46),(.00025,.001,.005,.02,.10,.25),((6800,.033),(7500,.010),(7500,.0125),(10000,.033)),(False,True),(False,True)):
+    for v,rate,(r,tol),active,precision in product((3.11605,3.46),(.00025,.001,.005,.02,.10,.25),((6800,.033),(7500,.010),(7500,.0125),(7680,.0125),(7680,.025),(10000,.033)),(False,True),(False,True)):
         if not precision and rate<.02 or precision and not active:continue
         for mode,pg,mcu,bus,cap,current,delay,q in (
             ("low",100,.01,15,10,4,.5,0),
@@ -52,6 +52,16 @@ def models(d,j):
     # typical-only 90k MR at half scale. Both currents oppose the discharge.
     supervisor=(f"R1405x{j} rail{j} pg{j} 173700\nRMRx{j} rail{j} pg{j} 45000"
                 if d["sensor_delay"] else "")
+    # Bound the pull by its supported sink. The unmodified 105-ohm
+    # model is deliberately retained for the prior comparisons.
+    if "driver_mA" in d:
+        vq=f"v(qa{j},drive{j})/105"
+        current=f"{d['driver_mA']}m"
+        if d["driver_mA"]==4.:
+            current=f"2.7m+1.3m*(v(qa{j})>.52)"
+        driver=f"Bdriver{j} qa{j} 0 I=min({current},{vq})"
+    else:
+        driver=f"Rdriver{j} drive{j} qa{j} 105"
     top=(f"R812x{j} vin{j} w{j} {a}\nR819x{j} w{j} mon{j} {e}\n"
          f"R814x{j} rail{j} s{j} {c}\nR820x{j} s{j} ref{j} {b}\n"
          f"Cwarning{j} w{j} 0 {d['mid_pF']}p\nCservo{j} s{j} 0 {d['mid_pF']}p\n"
@@ -66,9 +76,9 @@ C810x{j} ref{j} 0 {518.5 if d["precision"] else 5.}p
 Cinput{j} mon{j} 0 {cap+d["extra_monitor_pF"]}p
 Bcmp{j} dif{j} 0 V=v(mon{j},ref{j})+.015
 R508x{j} rail{j} pg{j} 4544.9
-R509x{j} pg{j} 0 22726
+R509x{j} pg{j} 0 22882.5
 {supervisor}
-Ihigh{j} 0 pg{j} {16.85 if d["sensor_delay"] else 16.55}u
+Ihigh{j} 0 pg{j} {d.get("leak_uA",18.85 if d["sensor_delay"] else 16.55)}u
 Cpg{j} pg{j} 0 {pg}p
 R510x{j} pg{j} mcu{j} 1033
 Cmcu{j} mcu{j} 0 {d["MCU_pF"]}p
@@ -81,7 +91,7 @@ R811a{j} qa{j} sa{j} {d.get('R811_ohm',RMAX)}
 Iona{j} 0 qa{j} 2.01u
 Isela{j} 0 sa{j} 7u
 Vclear{j} drive{j} 0 PWL(0 {v} 5u {v} 5.005u .1)
-Rdriver{j} drive{j} qa{j} 105
+{driver}
 * Release race. Channel 4 opens ahead of U803 clearing, no Q sink.
 Vtime{j} before{j} 0 PWL(0 1 5u 1 5.0001u 0)
 Vq{j} full{j} 0 3.46
@@ -95,7 +105,7 @@ Iselb{j} 0 so{j} 7u
 Ikick{j} 0 qo{j} PULSE(0 {kick/2}m 5.0002u .1n .1n 1.9n 20u)
 .meas tran m{j} WHEN v(dif{j})=0 FALL=1
 .meas tran u{j} WHEN v(mcu{j})={v*.25} FALL=1
-.meas tran p{j} WHEN v(pg{j})=.8 FALL=1
+.meas tran p{j} WHEN v(pg{j})={d.get("PG_edge",.8)} FALL=1
 .meas tran a{j} WHEN v(sa{j})=.45 FALL=1
 .meas tran b{j} WHEN v(so{j})=.45 FALL=1
 .meas tran c{j} WHEN v(qa{j})=.35 FALL=1
@@ -154,23 +164,23 @@ def test(emit,full=False):
             "RC agreement")
     require(any(float(r["race_us"])>2.4 for r in rows if int(r["R810"])==10000
                 and r["mode"] in ("nominal-set","injection")),"old pulldown")
-    require(all(float(r["fresh_CMD_spare_us"])>0 for r in rows if int(r["R810"]) in (6800,7500)
+    require(all(float(r["fresh_CMD_spare_us"])>0 for r in rows if int(r["R810"]) in (6800,7500,7680)
                  and r["mode"] in ("nominal-set","injection","split","probe","orderly"))
             and any(float(r["fresh_CMD_spare_us"])<0 for r in rows if r["mode"]=="loaded-select"),
             "updated fresh command timing")
     for state in ("requested_us","race_us"):
-        peak=max(float(r[state]) for r in rows if int(r["R810"]) in (6800,7500) and r["mode"] in ("nominal-set","injection","low","split","probe","orderly"))
+        peak=max(float(r[state]) for r in rows if int(r["R810"]) in (6800,7500,7680) and r["mode"] in ("nominal-set","injection","low","split","probe","orderly"))
         require(peak<(1.3 if state=="requested_us" else 2.2) and max(float(r[state]) for r in rows)>3,"history and stress")
         print("Current-limited",state,peak)
     selected=[r for r in rows if r["mode"] in ("nominal-set","injection","low","split","probe","orderly")
-              and int(r["R810"])==7500 and r["precision"]=="True"]
+              and int(r["R810"])==7680 and r["precision"]=="True"]
     require(len(selected)==144 and max(float(r["race_us"]) for r in selected)<2.20,
             "fitted 2.2 us release guard")
     print("Fitted worst release vs 2.20us",max(float(r["race_us"]) for r in selected))
     monitor_envelope(emit,full)
     require(all(float(x["PG_to_CLEAR_in_us"])>0 for x in rows) and
-            sum(x["sensor_delay"]=="True" for x in rows)==864 and
-            sum(x["precision"]=="True" for x in rows)==576,"PG supervisor branch")
+            sum(x["sensor_delay"]=="True" for x in rows)==1296 and
+            sum(x["precision"]=="True" for x in rows)==864,"PG supervisor branch")
 
 
 def monitor_envelope(emit,full):
@@ -180,7 +190,7 @@ def monitor_envelope(emit,full):
     for env in cases():
         if (env["logic_V"]!=3.46 or env["mode"]!="injection" or not env["precision"]
               or env["rate_V_us"] not in (.00025,.02,.25) or
-              env["R810"]!=7500 or env["upper_fraction"]!=.0125):
+              env["R810"]!=7680 or env["upper_fraction"]!=.0125):
             continue
         for mid,mon in product((.1,.3,.7,1.,1.5,2.,3.,5.),
                                  (2.,5.,10.,16.,18.,20.,23.,25.,25.5,26.,28.,30.)):

@@ -26,6 +26,7 @@ cp -a "$E/cad" .
 (cd old && "$PY" ../extract.py)
 (cd baseline && "$PY" ../extract.py)
 "$PY" extract.py
+"$CAM" -B "$E/design/continuity.py" "$work/evidence/board.json" "$@"
 cp old/evidence/board.json original.json
 cp baseline/evidence/board.json e919.json
 sha256sum --quiet -c - <<'LOCKED'
@@ -37,7 +38,7 @@ import json,sys
 from pathlib import Path
 p=json.loads((Path(sys.argv[1])/'parts.json').read_bytes())
 f=[k for k,v in p.items() if v.get('Assembly','').startswith('FACTORY_') and not v['dnp']]
-assert len(f)==409 and 'U401' not in f
+assert len(f)==450 and 'U401' not in f
 Path('refs.csv').write_text('Ref\n'+''.join(k+'\n' for k in f))
 PY
 "$PY" "$E/factory/stencil.py" "$work/$p.kicad_pcb" refs.csv "$work/stencil/GR86_Rev1.kicad_pcb" excluded.json
@@ -51,7 +52,7 @@ done
 "$K9" pcb export gerbers --layers F.Paste,B.Paste -o "$work/readback/films/" stencil/GR86_Rev1.kicad_pcb
 "$CAM" -B "$E/design/geometry.py" "$work" "$@"
 python3 -B "$E/design/fit.py" "$@"
-for program in plotted reflow contact radio returns pathways channel discharge; do
+for program in plotted reflow contact radio returns pathways channel discharge bridge fringe; do
     "$CAM" -B "$E/design/$program.py" "$work" "$@"
 done
 "$CAM" -B "$E/design/views.py" "$work" "$@"

@@ -39,17 +39,28 @@ def inventory(d,write):
     opens=open_counts()
     # SD_REF screen covers parasitics. C810 is accounted independently.
     # Active pin loads are per-pin sensitivities. No capacitor is claimed
-    # as a guaranteed IC value. Count 3 selector pins at U802 independently.
+    # as a guaranteed IC value. Count U802 and U806 selector pins independently.
     criteria={
-        "CORE_RAILS_GOOD":(7,10.,250.),"SENSOR_ENABLE":(2,10.,50.),"CORE_GOOD_MCU":(1,10.,40.),
+        # R531/R532 now grant U501 locally. Keep the full 250 pF
+        # timing pressure on common PG after removing the seventh pin.
+        "CORE_RAILS_GOOD":(6,10.,250.),"OIL_ON":(1,10.,100.),
+        "PORT_FAULT_N":(2,10.,100.),"SENSOR_ENABLE":(1,5.,47.),
+        "GPS_EN":(2,5.,50.),"SUP_RESET_RAW":(3,5.,40.),"ESP_EN":(1,10.,50.),
+        "SUP_RESET_DELAY":(1,5.,100.),"RUN":(1,5.,50.),"RUN_OK":(2,5.,60.),"RUN_SENSE":(0,0.,60.),"RUN_DIV":(1,5.,25.),
+        "SENSOR_GOOD":(3,5.,50.),"CORE_GOOD_MCU":(1,10.,40.),
         "INPUT_MON":(1,5.,25.),
         "/Storage/SD_Interlock/INPUT_MON_MID":(0,0.,1.5),
         "/Storage/SD_Interlock/SD_REF_MID":(0,0.,1.5),
         "/Storage/SD_Interlock/MON_RETURN":(0,0.,1.5),"CARD_MON":(1,5.,25.),"SD_REF":(2,5.,25.),
-        "SD_SWITCH_ON":(2,6.,25.),"SD_BUS_ON":(4,3.,25.),
-        "SD_POWER_EN":(3,5.,25.),"SD_ARM":(2,6.,25.),
-        "SD_CLOCK_REQ":(2,5.,15.),"SD_CLEAR_N":(2,5.,15.),
-        "SD_CLK_MCU":(1,5.,40.),"SD_CLK_LINK":(1,3.,40.),"SD_CLK":(1,3.,40.),
+        "SD_SWITCH_ON":(2,6.,25.),"SD_BUS_ON":(5,2.9,25.),
+        # Previous four-by-3 pF selector allocation + 2.5 pF
+        # for U808 (1.1 pF typical). Preserve U806.9 loading here.
+        "SD_CARD_TRIP":(2,4.,20.),"SD_GATE_DROP":(2,4.,20.),
+        "SD_PERMIT_SRC":(1,4.,10.),"SD_PERMISSION":(2,3.5,42.),
+        "SD_POWER_EN":(2,5.,25.),"SD_ARM":(2,6.,25.),
+        "SD_CLOCK_REQ":(3,4.,15.),"SD_CLEAR_N":(2,5.,15.),
+        "SD_CLK_MCU":(1,5.,40.),"SD_CLK_LINK":(1,3.75,40.),"SD_CLK":(1,3.75,40.),
+        "SD_CLK_SINK":(1,5.,40.),
         "SD_CMD":(2,4.,40.),"SD_CMD_CARD":(1,3.,40.),
         "SD_DAT0":(2,4.,40.),"SD_DAT0_CARD":(1,3.,40.)}
     inventory=[]
@@ -70,7 +81,7 @@ def inventory(d,write):
         for factor,pin,v,probe in ((1,load,.6,0),(1.5,load,1.,0),(1.5,load*1.5,1.,10.),
                                    (2,load*2,1.,25.)):
             route=factor*(total+missing*cf(.2,2)+plate)+v*(len(vias)+opens[net])
-            active=pin*num+(16.*1.02 if net=="INPUT_MON" else 0.)
+            active=pin*num+1.02*{"INPUT_MON":16.,"SD_PERMISSION":27.,"SENSOR_ENABLE":33.}.get(net,0.)
             summed=route+active+probe
             inventory.append(dict(net=net,opens=opens[net],pin_count=num,pads=len(pads),via_count=len(vias),
               tracks=len(wires),copper_mm=actual,MST_mm=span,open_allowance_mm=missing,
@@ -78,6 +89,24 @@ def inventory(d,write):
               wire_budget_pF=route,per_pin_pF=pin,active_pF=active,probe_pF=probe,
               per_node_pF=summed,screen_pF=target,spare_pF=target-summed))
     save("copper",inventory,write)
+    # Also screen the external capacitance actually presented to U805.
+    # The generic pin screen above intentionally includes the driving pin.
+    # Model U803 and U807 independently rather than assuming equal loads.
+    driven=[]
+    for net,data,a in (("SD_CLOCK_REQ",(5.,1.6),15.),("SD_CLEAR_N",(5.,0.),15.)):
+        for row in inventory:
+            if row["net"]!=net:
+                continue
+            for load in (1.,1.5,2.):
+                c=row["wire_budget_pF"]+row["probe_pF"]+load*sum(data)
+                driven.append(dict(net=net,fringe_ratio=row["fringe_ratio"],
+                     route_pF=row["wire_budget_pF"],probe_pF=row["probe_pF"],
+                     U803_pF=load*data[0],U807_pF=load*data[1],external_pF=c,
+                     target_pF=a,allowance_pF=a-c))
+    save("clock-load",driven,write)
+    require(min(r["allowance_pF"] for r in driven if r["fringe_ratio"]==1.5 and
+        not r["probe_pF"] and r["U803_pF"]==5.)>0 and min(r["allowance_pF"] for r in driven)<0,
+        "U805 external load and adverse controls")
     return inventory
 
 def coupling(d,inventory,write):
@@ -94,8 +123,9 @@ def coupling(d,inventory,write):
     # may also couple. Include the minimum distance even without parallel run.
     sensitive=set(("INPUT_MON","SD_REF","CARD_MON","SD_BUS_ON","SD_SWITCH_ON",
             "/Storage/SD_Interlock/INPUT_MON_MID","/Storage/SD_Interlock/SD_REF_MID","/Storage/SD_Interlock/MON_RETURN",
-            "SD_CLK","SD_CLK_MCU","SD_CLK_LINK","SD_CLOCK_REQ","SD_CLEAR_N",
-            "SD_CMD","SD_DAT0","SD_CMD_CARD","SD_DAT0_CARD","3V3_FB_ADJ","3V3_RT"))
+            "SD_CLK","SD_CLK_MCU","SD_CLK_LINK","SD_CLOCK_REQ","SD_CLEAR_N","SD_GATE_DROP","SD_CARD_TRIP",
+            "SD_POWER_EN","SD_PERMISSION","SD_PERMIT_SRC","GPS_EN","SUP_RESET_RAW","ESP_EN","RUN","RUN_OK","RUN_SENSE","RUN_DIV",
+            "SENSOR_ENABLE","SENSOR_GOOD","SUP_RESET_DELAY","SD_CMD","SD_DAT0","SD_CMD_CARD","SD_DAT0_CARD","3V3_FB_ADJ","3V3_RT"))
     omit={"GND",""}
     geometry=[LineString([t["a"],t["b"]]) for t in d["t"]]
     candidates=sh.STRtree(geometry)

@@ -24,8 +24,8 @@ def mesh_links(board,plate,R):
     return dd[G>0.]
 
 
-def direct(solver,b,m,layout,spec,f,receiver,ru,rd):
-    ix,first,count,edges,package,layers,specific=spread.frame(m,layout,spec)
+def direct(solver,b,m,layout,spec,f,receiver,ru,rd,lands=spread.outside):
+    ix,first,count,edges,package,layers,specific=spread.frame(m,layout,spec,lands)
     # Build both physical contact links explicitly using the full
     # bipartite conductance. The temperatures can vary across each
     # participating land. The transfer circuit in spread.py used the

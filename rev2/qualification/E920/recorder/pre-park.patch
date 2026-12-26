@@ -1,0 +1,154 @@
+--- build.sh
++++ build.sh
+@@ -63,9 +63,8 @@
+   --add-symbol=gr86_native_sdmmc_dividers=.text.sdmmc_host_get_clk_dividers:0,global,function \
+   --weaken-symbol=sdmmc_host_start_command \
+   --add-symbol=gr86_native_sdmmc_start=.text.sdmmc_host_start_command:0,global,function \
+-  --redefine-sym=gpio_reset_pin=gr86_sd_pin_reset \
+   "$link_dir/native.o" "$link_dir/host.o"
+-check_input "$link_dir/host.o" 51f5a5c8cceca28747bd53951dd6ff2ea59462cfa5c867ca255acd38e9690687
++check_input "$link_dir/host.o" 68b1c1b70ebc26df1f007cfed10b651c6674802d2bef61cc96ec448b6aa4f633
+ "${cli[@]}" compile --fqbn "$fqbn" --warnings all --jobs "${BUILD_JOBS:-4}" \
+   --build-property "compiler.c.extra_flags=$prefix_flags" \
+   --build-property "compiler.cpp.extra_flags=$prefix_flags -DGR86_E9 -DGR86_SOURCE_ID=0x${source_id:0:16}ULL" \
+@@ -82,8 +81,6 @@
+ 
+ tool, elf = sys.argv[1:]
+ for caller, callee in (
+-        ("configure_pin$isra$0", "gr86_sd_pin_reset"),
+-        ("reset_pin_if_valid", "gr86_sd_pin_reset"),
+         ("sdmmc_host_clock_update_command", "sdmmc_host_start_command"),
+         ("sdmmc_host_start_command", "gr86_native_sdmmc_start"),
+         ("sdmmc_host_set_card_clk", "sdmmc_host_get_clk_dividers"),
+--- cca_telemetry/src/recording/media_gate.h
++++ cca_telemetry/src/recording/media_gate.h
+@@ -72,54 +72,6 @@
+   return valid();
+ }
+ void inhibit(){armed.store(0);}
+-
+-#define GR86_SD_CLOCK_PARK 1
+-// Drive only LOW on the host CLK stub. A floating stub can transfer
+-// stored charge when U806 connects. Do this before GPIO42 rises and
+-// keep the output asserted for the entire powered waiting interval.
+-constexpr auto clkPin=gpio_num_t(board::sdClock);
+-bool expectClock=false;
+-constexpr gpio_num_t sdPads[]={clkPin,gpio_num_t(board::sdCommand),gpio_num_t(board::sdData0)};
+-bool driveValid(){
+-  for(auto pad:sdPads){
+-    gpio_drive_cap_t drive{};
+-    if(gpio_get_drive_capability(pad,&drive)!=ESP_OK || drive!=GPIO_DRIVE_CAP_2)return false;
+-  }
+-  return true;
+-}
+-bool parkClock(){
+-  clockRouted=expectClock=false;
+-  for(auto pad:sdPads)
+-    if(gpio_set_drive_capability(pad,GPIO_DRIVE_CAP_2)!=ESP_OK)return false;
+-  if(!driveValid() || gpio_set_pull_mode(clkPin,GPIO_FLOATING)!=ESP_OK ||
+-     gpio_set_level(clkPin,0)!=ESP_OK ||
+-     gpio_set_direction(clkPin,GPIO_MODE_INPUT_OUTPUT)!=ESP_OK)return false;
+-  esp_rom_delay_us(10);
+-  return gpio_get_level(clkPin)==0;
+-}
+-
+-// Only the pinned sdmmc_host.c object calls this shim. Its matrix setup
+-// otherwise calls gpio_reset_pin(), which forces a weak pull-up before
+-// disabling output. Instead hand the driven zero straight to its output
+-// direction and matrix connection. A missing handoff blocks clock setup.
+-// Keep normal active CMD/DAT configuration. During teardown restore
+-// each of the three pins to a disconnected input with both pulls off.
+-extern "C" esp_err_t gr86_sd_pin_reset(gpio_num_t pin){
+-  if(pin==clkPin && expectClock){
+-    expectClock=false;
+-    clockRouted=valid() && driveValid() && gpio_get_level(clkPin)==0;
+-    return clockRouted?ESP_OK:clockFault();
+-  }
+-  if(pin==clkPin)clockRouted=false;
+-  else if((pin!=board::sdData0 && pin!=board::sdCommand) ||
+-          (clockRouted && valid()))return gpio_reset_pin(pin);
+-  if(gpio_set_direction(pin,GPIO_MODE_INPUT)!=ESP_OK ||
+-     gpio_set_pull_mode(pin,GPIO_FLOATING)!=ESP_OK){
+-    usable=false;
+-    return clockFault();
+-  }
+-  return ESP_OK;
+-}
+ // ESP-IDF 5.5 probes SDIO with CMD52 before its CMD0. On the S3,
+ // the driver's CMD0 requests the controller's 80-clock initialization
+ // sequence. Issue one first at 320 kHz, away from the 400 kHz ceiling.
+@@ -188,10 +140,7 @@
+   if(!valid() || card || host.slot!=1 || (clock!=10000 && clock!=20000))return false;
+   requestedKHz=clock;
+   activeKHz=0;
+-  if(gpio_get_level(clkPin)!=0 || !driveValid() || !valid())return false;
+   beginClock();
+-  clockRouted=false;
+-  expectClock=true;
+   probe=Probe::fresh;
+   const bool ok=esp_vfs_fat_sdmmc_mount("/sdcard",&host,&slot,&cfg,&card)==ESP_OK &&
+          card && probe==Probe::ready && valid() && activeKHz==requestedKHz &&
+@@ -199,13 +148,11 @@
+   // Revoke a copied callback immediately on a failed mount, including
+   // an ordinary native error after successful probing. Keep the GPIO
+   // lease intact so the worker can classify it and count its retry.
+-  expectClock=false;
+-  if(!ok){probe=Probe::failed;clockStep=ClockStep::failed;clockRouted=false;}
++  if(!ok){probe=Probe::failed;clockStep=ClockStep::failed;}
+   return ok;
+ }
+ void end(){
+   inhibit();
+-  clockRouted=expectClock=false;
+   clockStep=ClockStep::failed;
+   if(card && esp_vfs_fat_sdcard_unmount("/sdcard",card)!=ESP_OK)usable=false;
+   card=nullptr;
+--- cca_telemetry/src/recording/sd_dividers.h
++++ cca_telemetry/src/recording/sd_dividers.h
+@@ -13,8 +13,6 @@
+ namespace recording {
+ namespace media {
+ bool valid();
+-bool clockRouted=false;
+-bool driveValid();
+ enum class ClockStep {active, disabled, divider, enabling, failed};
+ ClockStep clockStep=ClockStep::failed;
+ uint32_t busKHz=0;
+@@ -88,7 +86,7 @@
+ 
+ extern "C" esp_err_t sdmmc_host_start_command(int slot,sdmmc_hw_cmd_t cmd,uint32_t arg){
+   using namespace recording::media;
+-  if(slot!=1 || cmd.volt_switch || !clockRouted || !driveValid() || !valid())return clockFault();
++  if(slot!=1 || cmd.volt_switch || !valid())return clockFault();
+   const auto step=clockStep;
+   const unsigned enabled=clockEnable();
+   auto next=step;
+--- cca_telemetry/src/recording/recorder.cpp
++++ cca_telemetry/src/recording/recorder.cpp
+@@ -564,26 +564,6 @@
+       ++interruptedInsertions;
+       continue;
+     }
+-#ifdef GR86_E9
+-    if (!media::parkClock() || !media::valid()) {
+-      const bool interrupted=!media::valid();
+-      powerOff();
+-      if (interrupted) {
+-        ++interruptedInsertions;
+-      } else {
+-        // A failed low-level readback is a wiring or GPIO fault.
+-        // Do not energize a possibly shorted port or loop on it.
+-        cardState.store(REV1_SD_IO_ERROR);
+-        ++writeErrors;
+-        lastMediaError.store(EIO);
+-        do {
+-          while (digitalRead(board::sdDetectN) == LOW) delay(100);
+-        } while(!newInsertion());
+-      }
+-      waitThrough(deadline(socketDischargeMs));
+-      continue;
+-    }
+-#endif
+     digitalWrite(board::sdEnable, HIGH);
+     if (activeAttempt) activeAttempt->enable.store(bootStamp());
+     if (!healthyUs.load()) {

@@ -12,8 +12,8 @@ import input_ft
 def series(label):
     for tag,kHz,phase in product(('ft1V8','ftRetry'),(570.,1090.),(0.,.5)):
         case=tag,True,phase,16.,kHz,'resonant',3.,25.,'none'
-        yield case,'hot',232.456,0,.56 if not phase else .44,376.,.08,0.
-        yield case,'hot',207.682,0,.56 if not phase else .44,376.,.08,.001
+        yield case,'hot',233.392,0,.56 if not phase else .44,376.,.08,0.
+        yield case,'hot',208.618,0,.56 if not phase else .44,376.,.08,.001
 
 
 def run(dest,scratch):

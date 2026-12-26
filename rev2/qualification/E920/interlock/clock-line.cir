@@ -1,0 +1,57 @@
+SD clock isolated line challenge
+* Host finite current, no rail-clamp credit
+.options method=trap reltol=0.00005 abstol=1e-11 vntol=1e-7
+Vref ref 0 pulse(0 3.46 3n 1.25n 1.25n 23.62562189054726n 49.75124378109452n)
+Bdrv 0 out i=max(-20.0m,min(20.0m,(v(ref)-v(out))/10.0))
+Cdrv out 0 3p
+Rchip out die .2
+Lchip die tx 2.5n
+Csocket tx 0 2p
+R807 a ar 45.449
+L807 ar b 1.5n
+Cmuxin c 0 3.75p
+Rmux c mid 3.0
+Vprobe mid bridge 0
+Lswitch bridge d 2.5n
+Cmuxout d 0 3.75p
+R818 e 0 22317.5
+Cesd e 0 .5p
+Lsocket e contact 2.5n
+Rsocket contact j .2
+Ccard j 0 2.6669695102999995p
+Cp0a tx 0 0.2015091517p
+Cp0b a 0 0.2015091517p
+T0a tx 0 n0 0 z0=64.62685926704323 td=8.36691172065p
+R0 n0 m0 0.006640406127500001
+T0b m0 0 a 0 z0=64.62685926704323 td=8.36691172065p
+Cp1a b 0 0.0851616058p
+Cp1b c 0 0.0851616058p
+T1a b 0 n1 0 z0=42.74524009072467 td=57.34131133499999p
+R1 n1 m1 0.05350897725
+L1 m1 z1 2.4n
+C1 z1 0 2.0p
+T1b z1 0 c 0 z0=42.74524009072467 td=57.34131133499999p
+Cp2a d 0 0.19599163925p
+Cp2b e 0 0.19599163925p
+T2a d 0 n2 0 z0=67.08042750744512 td=81.36328151699999p
+R2 n2 m2 0.06457403295
+T2b m2 0 e 0 z0=67.08042750744512 td=81.36328151699999p
+.tran 5.0p 50.263681592039795n 0 5.0p
+.meas tran card_high max v(j)
+.meas tran card_low min v(j)
+.meas tran sink_high max v(e)
+.meas tran sink_low min v(e)
+.meas tran host_high max v(tx)
+.meas tran host_low min v(tx)
+.meas tran left_high max v(c)
+.meas tran left_low min v(c)
+.meas tran right_high max v(d)
+.meas tran right_low min v(d)
+.meas tran rise when v(j)=2.1625 rise=1
+.meas tran fall when v(j)=0.865 fall=1
+.meas tran rise_start when v(j)=0.865 rise=1
+.meas tran fall_start when v(j)=2.1625 fall=1
+.meas tran low_3 when v(j)=0.3 fall=1
+.meas tran iout max i(Vprobe)
+.meas tran iin min i(Vprobe)
+.end

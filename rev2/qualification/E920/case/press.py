@@ -28,7 +28,7 @@ def aperture(rows):
             key=x['x'],x['y']
             margin=float(x['land_clear_mm'])-.090-d
             matrix.setdefault(key,[]).append((margin,x))
-        require(len(matrix)==869 and all(len(q)==2 for q in matrix.values()),'physical vias')
+        require(len(matrix)==903 and all(len(q)==2 for q in matrix.values()),'physical vias')
         base=extra=faces=above=0
         low=[]
         for key,q in matrix.items():
@@ -106,10 +106,16 @@ def board(rows,coordinated=True):
         if coordinated:cw=min(cw,WIDTH.get(q['site'],cw))
         a,b=choose(w,h,cw,ch)
         area=(a-.05)*(b-.05)
-        active=area-n('window_loss_mm2')
+        old=debit=n('window_loss_mm2')
+        if coordinated:
+            require(abs(a-.05-n('minimum_cut_width'))<1e-9 and
+                    abs(b-.05-n('minimum_cut_height'))<1e-9,'changed pocket')
+            debit=n('swept_loss_mm2')
+            require(-1e-9<=debit<=old+1e-8,'swept loss')
+        active=area-debit
         loss=(w*h-active)/(w*h)
         free=(cw-.05)*(ch-.05)-(a+.05)*(b+.05)/.70
-        core=(a-.05-.4)*(b-.05-.4)-n('window_loss_mm2')
+        core=(a-.05-.45)*(b-.05-.45)-debit
         # Outer lip and adhesive remain electrically insulating. No
         # conductor should project beyond the original W by H rectangle.
         edge=n('edge_mm')-(max(cw-w,ch-h)*.5+.125+.2+.025+.20)
@@ -117,6 +123,7 @@ def board(rows,coordinated=True):
             pocket_w=cw,pocket_h=ch,pocket_volume_spare_mm3=free*GMIN,volume_spare_pct=70.*free/((a+.05)*(b+.05)),
             wall_max_w=cw+.25,wall_max_h=ch+.25,solid_mm2=area,
             active_mm2=active,central_mm2=core,projected_loss=loss,
+            prior_full_window_W_m2K=1.e6*(area-old)/(w*h*STACK),debit_mm2=debit,
             specific_K_mm2_W=STACK,contact_W_m2K=1.e6*(1.-loss)/STACK,
             contact_spare_upto2500=1.e6*(1.-loss)/STACK-2500.,
             available_additional_K_mm2_W=400.*(1.-loss)-STACK,

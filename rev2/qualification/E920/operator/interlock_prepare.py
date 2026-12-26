@@ -12,7 +12,7 @@ import tempfile
 import interlock as gate
 from interlock import check
 
-HEAD=['phase','slot','raw','speed_khz','stimulus','mode','trigger_nv',*gate.MEASURE]
+HEAD=['phase','slot','raw','speed_khz','stimulus','mode','trigger_nv',*gate.MEASURE,*gate.veto.FIELDS]
 
 
 def number(value):
@@ -78,7 +78,12 @@ def stage(run,summary,output):
                 events=[]
                 for row in tests:
                     check(None not in row,'extra columns')
-                    events.append({k:number(row[k])for k in gate.MEASURE})
+                    fields=list(gate.MEASURE)
+                    if stim in gate.veto.TRIGGERS:
+                        fields.extend(gate.veto.FIELDS)
+                    else:
+                        check(all(row[k]=="" for k in gate.veto.FIELDS),"misplaced veto fields")
+                    events.append({k:number(row[k])for k in fields})
                 cases.append(dict(speed_khz=number(speed),stimulus=stim,mode=mode,
                                   trigger_nv=number(trigger),raw_sha256=sha,events=events))
             data=dump(dict(identity=ident,cases=cases))
@@ -88,7 +93,7 @@ def stage(run,summary,output):
                 write(root,c['raw_sha256']+'.owner.json',dump(dict(index=index,slot=i)))
             gate.bundle(root,ident,index,seen)
             indices[phase]=index
-        check(list(indices)==gate.CUTS and len(seen)==36,'scope inventory')
+        check(list(indices)==gate.CUTS and len(seen)==42,'scope inventory')
         output.mkdir(mode=0o700)
         # File names were derived only from digests and constant suffixes.
         for path in root.iterdir():

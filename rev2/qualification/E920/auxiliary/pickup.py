@@ -43,14 +43,14 @@ def motions():
     # card load, copper, clock, temperature, ESL, ESR and step phasing.
     for (mode,k),link,clock,dc,esr,esl,phase,bank in product(
             settings(),(.092,LINK_MIN),(450.,490.,500.,550.,700.,775.),(-1,1),
-            (.001,.01),(.00025,.002),(.10,.55),(8.,34.476)):
+            (.001,.01),(.00025,.002),(.10,.55),(8.,34.632)):
         label="bypass" if link<LINK_MIN else "cold"
         opts=command(-40,dc,f=clock,bank=bank,r=link,esr=esr,esl=esl,p=phase)
         yield label,opts,mode,k,.542
     for (mode,k),t,v,L,link,bank,dc,copper in product(
             (("sheet",1.),("sheet",2.),("line",.2),("line",.4)),
             (-40,125),(4.55,5.1),(4.352,8.16),(LINK_MIN,LINK_MAX),
-            (0.,8.,12.,34.476),(-1,1),(.4,1.1)):
+            (0.,8.,12.,34.632),(-1,1),(.4,1.1)):
         opts=command(t,dc,v=v,coil=L,bank=bank,r=link,esr=.001 if dc<0 else .010,p=.55 if dc<0 else .1)
         yield "corners",opts,mode,k,copper
     for (mode,k),clock,dc,phase,esr in product(
@@ -71,7 +71,7 @@ def motions():
 
 def curves():
     for (mode,k),t,link,bank,f,L,sign in product(
-             settings(),(-40,125),(LINK_MIN,LINK_MAX),(0.,12.,34.476),
+             settings(),(-40,125),(LINK_MIN,LINK_MAX),(0.,12.,34.632),
              (450.,490.,500.,700.,775.),(4.352,5.44,8.16),(-1,1)):
         opts=command(t,sign,v=4.55,f=f,coil=L,bank=bank,r=link,cf=336.6)
         yield "AC",opts,mode,k,1. if t>0 else .542

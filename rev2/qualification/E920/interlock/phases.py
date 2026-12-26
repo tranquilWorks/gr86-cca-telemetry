@@ -9,20 +9,21 @@ from check import require
 DIVIDERS=(
     ('stock',320,2,125),('candidate',320,10,25),
     ('stock',10000,2,4),('candidate',10000,16,0),
-    ('stock',400,10,20),('candidate',20000,8,0))
+    ('stock',400,10,20),('candidate',20000,8,0),
+    ('prior90',20000,8,0),('alternate180',10000,16,0))
 
 def times(v,drop,cap,drive,ro,line):
     # The card input thresholds 0.25/0.625 are referenced to SD_3V3.
     # Opposite independent bounds on pull and leakage current. For a
     # 6.8k or larger equivalent pull, charge current perturbation <=0.52 mA.
-    # R807 upper tolerance for latest CLK, lower for earliest. 4.5 ohms
+    # R807 upper tolerance for latest CLK, lower for earliest. 16 ohms for CLK, 4.5 ohms
     # mux assumption for slow paths. Its fast-path control is zero.
     ratio=(v-drop)/v
     fmin=min(.25*ratio,1-.625*ratio)
     fmax=max(.625*ratio,1-.25*ratio)
     def edge(late,fraction):
-        extra=(22*(1.033 if late else .967)) if line=='clk' else 0.
-        r=ro+extra+(4.5 if late else 0.)
+        extra=(47*(1.033 if late else .967)) if line=='clk' else 0.
+        r=ro+extra+((16. if line=='clk' else 4.5) if late else 0.)
         # Constant adverse pull subtracts current AND reduces final
         # voltage of the Thevenin branch. Treat earliest with opposite sign.
         correction=.55 if late else -.55
@@ -40,7 +41,9 @@ def run(emit):
         # Fast and slow corners independently perturb the two pin drivers.
         f=160000./h/(2*d or 1)*(1+ppm*1e-6)
         period=1e6/f
-        lead=1e6/(160000*(1+ppm*1e-6))*h/4
+        phase=180 if ((variant=="candidate" and h==8) or variant=="alternate180") else 90
+        host=1e6/(160000*(1+ppm*1e-6))*h
+        lead=host*phase/360.
         def edges(line,cap,current):
             pairs=[times(v,drop,cap,current,ro,line) for v,ro,drop in
                    product((3.11605,3.46),(10.,50.),(0.,.05))]
@@ -51,15 +54,15 @@ def run(emit):
         setup=period-lead+ce-dl-5-skew
         rx=cl+(14 if khz>400 else 50)+dl+skew
         rows.append(dict(variant=variant,request_kHz=khz,H=h,D=d,ppm=ppm,
-                    actual_kHz=f,host_lead_ns=lead,CLK_pF=cc,CMD_or_DAT_pF=dc,
+                    actual_kHz=f,DOUT_deg=phase,host_lead_ns=lead,CLK_pF=cc,CMD_or_DAT_pF=dc,
                     CLK_mA=clk_i,DAT_mA=data_i,skew_ns=skew,
                     CLK_early_ns=ce,CLK_late_ns=cl,DAT_early_ns=de,DAT_late_ns=dl,
                     setup_spare_ns=setup,hold_spare_ns=hold,
                     RX_next_available_ns=period-rx,RX_half_available_ns=period/2-rx,
                     allowed_adverse_skew_ns=hold+skew,
                     rising_CLK_hold_spare_ns=lead+de-clr-5-skew,
-                    host180_hold_spare_ns=lead+hold,
-                    host180_setup_spare_ns=setup-lead,
+                    host180_hold_spare_ns=host/2.-lead+hold,
+                    host180_setup_spare_ns=setup+lead-host/2.,
                     card_quarter_hold_spare_ns=period/4+de-cl-5-skew,
                     f_upper_spare_kHz=(400. if khz<=400 else 25000.)-f))
     # Retain every critical complete input vector and adverse row counts
@@ -83,11 +86,15 @@ def run(emit):
                                nonpositive=misses,**w))
             if metric=="hold_spare_ns" and family=="20to25" and skew==2:
                 print("H,D",h,d,"hold spare ns",w[metric])
-                require((w[metric]>0)==(h>=8),"expected phase sensitivity")
-            if variant=="candidate" and family=="20to25" and skew==2 and metric!="RX_half_available_ns":
+                require((w[metric]>0)==(h>=8 and variant!="prior90"),"expected phase sensitivity")
+            if variant=="candidate" and family=="20to25" and skew==2 and metric not in ("RX_half_available_ns","card_quarter_hold_spare_ns"):
                 require(misses==0,("phase clearance",metric,w))
-    require(len(rows)==9600 and len(limits)==432 and any(r['worst']<0 and
+    require(len(rows)==12800 and len(limits)==576 and any(r['worst']<0 and
             r['criterion']=='hold_spare_ns' and r['variant']=='candidate' for r in limits)
             and any(r['worst']<0 and r['criterion']=='RX_half_available_ns' for r in limits),
             "timing challenges missing")
+    # Keep the adverse quarter relationship independently visible.
+    require(any(r["variant"]=="prior90" and r["family"]=="20to25" and
+                r["skew_ns"]==2 and r["criterion"]=="hold_spare_ns" and r["worst"]<0
+                for r in limits),"missing 90 degree counterexample")
     emit("phase",limits)

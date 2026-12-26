@@ -11,6 +11,15 @@ ORIGINAL={"source":"c823094409e8577631cbcd701336087aa495390e6fc4edca801f19b4838f
          "return":"c303780e3bd50dd0b1370bd02f9500779b852d2a3350eea174b9674581f27a08"}
 
 
+SECOND="60ee11d9138950bc2764391f1403b16a30d892803cf076d773d7fcab812d8ca2"
+WING={'source': '8fda1df5361a9f6efcd49018af53d84128899bacacbab9c3f65eb2bf6945bf61', 'return': 'b42d1f980b71e138dea02c03a228f60ec5d8e997e6ffd55026b5d4dfa3705fd4'}
+
+
+THIRD="2bdd49626b481022bbc64214a9462b51773cc6461023d256099b3c4bd6b89e56"
+CUT={"source":"040d1c554b8969a3492e4c7c253a4202c70fe221c8d4cb481f9c105e6e0ee57d",
+     "return":"94abe58f1f1a1e82b2f386e49019854be0152f1acd09dfb0de59993427a39f08"}
+
+
 def compare(write):
     # Demand 717 mA from a single storage endpoint, then redistribute the
     # non-processor 230 mA independently to the largest positive and return
@@ -18,12 +27,14 @@ def compare(write):
     # routing harder than the actual high-impedance Kelvin load.
     board=sha256((HERE.parent/"cad/GR86_Rev1.kicad_pcb").read_bytes()).hexdigest()
     out=[]
-    for name,identity in (("rejected",ORIGIN),("issued",board)):
+    for name,identity in (("rejected",ORIGIN),("222",SECOND),("236",THIRD),("issued",board)):
         files={}
-        for side,expected in ORIGINAL.items():
-            old=HERE/"controls"/("route75-"+side+"-HOLD.csv")
-            require(sha256(old.read_bytes()).hexdigest()==expected,"route75 "+side)
-            fp=old if name=="rejected" else HERE/(side+"-mesh-HOLD.csv")
+        archived={"236":CUT,"222":WING}.get(name,ORIGINAL)
+        prefix="route"+(name if name in ("222","236") else "75")+"-"
+        for side,expected in archived.items():
+            old=HERE/"controls"/(prefix+side+"-HOLD.csv")
+            require(sha256(old.read_bytes()).hexdigest()==expected,prefix+side)
+            fp=old if name!="issued" else HERE/(side+"-mesh-HOLD.csv")
             with fp.open() as stream:
                 files[side]=list(DictReader(stream))
         source=files["source"]
@@ -55,7 +66,11 @@ def compare(write):
     for pin,expected in (("C801.1",-1.98061831),("R814.1",-1.89735533)):
         a,b=(min(r["terminal_spare_mV"] for r in out if r["board"]==version and r["pin"]==pin)
              for version in ("rejected","issued"))
-        print(pin,"pilot vs issued routed reserve, mV",a,b)
+        adverse=min(r["terminal_spare_mV"] for r in out if r["board"]=="222" and r["pin"]==pin)
+        cut=min(r["terminal_spare_mV"] for r in out if r["board"]=="236" and r["pin"]==pin)
+        print(pin,"first routed vs 222 vs 236 vs issued reserve, mV",a,adverse,cut,b)
+        require(cut<0.,"lost 236 severed bridge challenge")
+        require(abs(adverse-(-1.41501281 if pin=="C801.1" else -.236342143))<1e-6,"lost 222 distribution miss")
         require(abs(a-expected)<1.e-6,"lost first zero-open failure "+pin)
         require(b>0,"issued board still misses "+pin)
 

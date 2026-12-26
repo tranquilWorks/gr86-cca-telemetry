@@ -22,7 +22,7 @@ def testcases(label):
     for name,secondary,primary in product(TESTS,(570.,1090.),(.44,.56)):
         p=0. if primary==.56 else .5
         case=name,True,p,16.,secondary,'resonant',3.,25.,'none'
-        yield case,'hot',207.682,0,primary,None,None,0.
+        yield case,'hot',208.618,0,primary,None,None,0.
 
 
 def run(dest,scratch):

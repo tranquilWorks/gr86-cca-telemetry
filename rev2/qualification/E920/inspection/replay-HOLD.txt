@@ -1,9 +1,15 @@
+$ python3 -B inspection/launch_trial.py
+PASS 96 signed sub-sample launch integrations, cycle and sliding boundaries
+PASS cold and warm launch, signed displacement and a full 12 ms after each EN
+PASS reindexed pre-830 mV dropout, edge cuts and steady EN guards
+PASS 61 supplementary sensor refusals. Engineering HOLD only.
+exit=0
 $ python3 -B operator/product.py
 PASS native board, netlist, full population, reference and both image/readback identities
-FACTORY 409 OWNER U401 only {'BARE_PCB': 42, 'DNP': 5, 'FACTORY_SMT': 399, 'FACTORY_THT': 10, 'OWNER': 1} HOLD
+FACTORY 450 OWNER U401 only {'BARE_PCB': 42, 'DNP': 5, 'FACTORY_SMT': 440, 'FACTORY_THT': 10, 'OWNER': 1} HOLD
 exit=0
 $ python3 -B tools/product_test.py
-PASS 215 stale or internally inconsistent board, population, image and release identities refused
+PASS 399 stale or internally inconsistent board, population, image and release identities refused
 PASS 108 stale factory tables, wrong demand, owner, dry film, positions and processing refused
 PASS stale logger bundle, swapped applications and packages, historical GR1 ID and altered readback or source receipts refused
 PASS guarded electrical equalities, strict U202 floor, inclusive four-node bounds and 4180/4181 us discharge
@@ -11,6 +17,7 @@ exit=0
 $ python3 -B tools/receipt_test.py
 REFUSED exact 4633528 signed mixed read. Both 00 FF display copies intact. No request, claim or pack.
 PASS unedited 54cac7d custody replay. E9.17 accepted the reused receipt through pack. E9.20 refused before logger request.
+PASS exact blank A01 worksheet. REFUSED six altered or linked drafts and a post-read edit.
 REFUSED unexpected in-folder alias before pack with no mutation
 REFUSED orphaned station records after index and row deletion
 REFUSED new unclassified evidence before claim with no mutation
@@ -32,6 +39,7 @@ REFUSED signed exception display-readback.bin with no mutation
 REFUSED signed exception display-preflight.json with no mutation
 REFUSED signed exception display-other.dat with no mutation
 REFUSED signed exception unclassified with no mutation
+REFUSED signed exception load_survey.json with no mutation
 REFUSED retained mixed evidence before logger with no mutation
 REFUSED changed independent first observation before logger
 REFUSED retained mixed evidence before display with no mutation
@@ -108,8 +116,12 @@ PASS 2500 C406 fall traces against exhaustive endpoint pairs
 PASS retained zero and local under-reporting refused, guarded falling limit checked on both sides
 exit=0
 $ python3 -B inspection/interlock_trial.py
-PASS 24 isolation profiles and 12 actual phase records, scope provenance and terminal clearance
-PASS 199 independent interlock refusals. Synthetic HOLD.
+PASS 24 isolation profiles and 12 actual phase records, six card-side controls, scope provenance and terminal clearance
+PASS 808 independent interlock refusals. Synthetic HOLD.
+PASS 157 independent charger refusals and 9 ordered U406 release paths. Synthetic HOLD.
+PASS 102 independent A01 load refusals and staged energy survey. Synthetic HOLD.
+PASS F1 boot epoch, independent UART cuts and simultaneous conversion refusal
+PASS 134 independent A07 pressure refusals, archived scopes and first report timing
 exit=0
 $ python3 -B inspection/clock_trial.py
 PASS 256 compressed versus rational edge trials, refused 168 within screen 88
@@ -117,8 +129,8 @@ PASS 23580-cycle conversion and five malformed CSV refusals
 PASS 92 independent TPS57112C refusals. Both lots HOLD.
 exit=0
 $ python3 -B tools/bench.py integrated
-PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all 46 stale native bindings
-PASS U401-only E9.20 native population 409 factory and 28 refused identity, owner, part and stencil cases
+PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all 67 stale native bindings
+PASS U401-only E9.20 native population 450 factory and 28 refused identity, owner, part and stencil cases
 PASS first crank characterized, guarded 2.05 V 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
@@ -173,10 +185,33 @@ E910 | SD U1402 reset span | REJECT | U1402 early excitation
 E910 | SD U1402 SENSE | REJECT | U1402 inconsistent SENSE edge
 E910 | SD U1402 other capture | REJECT | U1402 capture identity
 E910 | SD U1402 probe | REJECT | U1402 probe loading
+E910 | SD U1402 loaded node | REJECT | U1402 probe loading
+E910 | SD U1402 FB lower | REJECT | U1402 settled feedback
+E910 | SD U1402 FB upper | REJECT | U1402 settled feedback
+E910 | SD U1402 FB over | REJECT | U1402 discharge prebias
+E910 | SD U1402 buffer probe | REJECT | U1402 probe loading
+E910 | SD U1402 C1412 | REJECT | U1402 enable load
+E910 | SD U1402 C1412 corner | REJECT | U1402 enable load
+E910 | SD U1402 C1412 added | REJECT | U1402 enable load
+E910 | SD U1402 EN sum | REJECT | U1402 enable load
+E910 | SD U1402 warm hold | REJECT | U1402 warm discharge
+E910 | SD U1402 warm drive | REJECT | U1402 warm discharge
+E910 | SD U1402 cold substitution | REJECT | U1402 unproven cold start
+E910 | SD U1402 shunt timing | REJECT | U1402 discharge nonoverlap
+E910 | SD U1402 shunt active | REJECT | U1402 discharge nonoverlap
+E910 | SD U1402 shunt glitch | REJECT | U1402 discharge nonoverlap
+E910 | SD U1402 shunt residual | REJECT | U1402 discharge prebias
+E910 | SD U1402 negative FB | REJECT | U1402 discharge prebias
+E910 | SD U1402 shunt equality | REVIEW | manual only
 E910 | SD U1402 chatter | REJECT | U1402 chatter
 E910 | SD U1402 PG withdrew | REJECT | U1402 chatter
 E910 | SD U1402 zero error | REJECT | U1402 uncertainty
 E910 | SD U1402 prebias | REJECT | U1402 enable level
+E910 | SD U1402 EN limits | REVIEW | manual only
+E910 | SD U1402 EN low | REJECT | U1402 enable level
+E910 | SD U1402 EN excess | REJECT | U1402 enable level
+E910 | SD U1402 old divided EN | REJECT | U1402 enable level
+E910 | SD U1402 3 V stress | REJECT | U1402 local supply
 E910 | SD U1402 DC limit | REVIEW | manual only
 E910 | SD U1402 DC | REJECT | U1402 source supply
 E910 | SD U1402 transient | REJECT | U1402 source supply
@@ -184,11 +219,54 @@ E910 | SD U1402 ripple | REJECT | U1402 source supply
 E910 | SD U1402 VDD limit | REVIEW | manual only
 E910 | SD U1402 VDD | REJECT | U1402 local supply
 E910 | SD U1402 threshold | REJECT | U1402 local supply
-E910 | SD U1402 CORE | REJECT | U1402 MR level
+E910 | SD U1402 CORE | REJECT | U1402 CORE level
+E910 | SD U1402 primary MR span | REJECT | U1402 primary MR edge
+E910 | SD U1402 primary MR low | REJECT | U1402 primary MR valid
+E910 | SD U1402 primary MR absolute | REJECT | U1402 primary MR valid
+E910 | SD U1402 load X | REJECT | U1402 active minimum
+E910 | SD U1402 load RUN | REJECT | U1402 active minimum
+E910 | SD U1402 load MR | REJECT | U1402 active minimum
+E910 | SD U1402 load droop | REJECT | U1402 active minimum
+E910 | SD U1402 transient RUN | REJECT | U1402 active minimum
 E910 | SD U1402 early limit | REVIEW | manual only
-E910 | SD U1402 early | REJECT | U1402 early excitation
 E910 | SD U1402 late limit | REVIEW | manual only
+E910 | SD U1402 early | REJECT | U1402 early excitation
 E910 | SD U1402 late | REJECT | U1402 late excitation
+E910 | SD U1402 MR load | REJECT | U1402 supervisor uncertainty
+E910 | SD U1402 release time | REJECT | U1402 supervisor uncertainty
+E910 | SD U1402 MR time | REJECT | U1402 supervisor uncertainty
+E910 | SD U1402 short delay | REJECT | U1402 primary release
+E910 | SD U1402 long delay | REJECT | U1402 primary release
+E910 | SD U1402 late MR | REJECT | U1402 MR propagation
+E910 | SD U1402 premature MR | REJECT | U1402 MR propagation
+E910 | SD U1402 late auxiliary | REJECT | U1402 MR propagation
+E910 | SD U1402 late rise | REJECT | U1402 enable propagation
+E910 | SD U1402 early rise | REJECT | U1402 enable propagation
+E910 | SD U1402 auxiliary low | REJECT | U1402 receiver levels
+E910 | SD U1402 MR high | REJECT | U1402 receiver levels
+E910 | SD U1402 MR low | REJECT | U1402 receiver levels
+E910 | SD U1402 VOL | REJECT | U1402 receiver levels
+E910 | SD U1402 ground | REJECT | U1402 receiver levels
+E910 | SD U1402 ESP drive boundary | REVIEW | manual only
+E910 | SD U1402 ESP late | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP low | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP high | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP dynamic | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP rebound | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP aperture | REJECT | U1402 ESP reset
+E910 | SD U1402 ESP armed | REJECT | U1402 reset loading or permission
+E910 | SD U1402 ESP load | REJECT | U1402 reset loading or permission
+E910 | SD U1402 RAW load | REJECT | U1402 reset loading or permission
+E910 | SD U1402 RAW permission | REJECT | U1402 reset loading or permission
+E910 | SD U1402 CPU low | REJECT | U1402 CPU levels
+E910 | SD U1402 CPU high | REJECT | U1402 CPU levels
+E910 | SD U1402 CT missing | REJECT | U1402 CT envelope
+E910 | SD U1402 CT minimum | REJECT | U1402 CT envelope
+E910 | SD U1402 CT maximum | REJECT | U1402 CT envelope
+E910 | SD U1402 CT leakage | REJECT | U1402 CT envelope
+E910 | SD U1402 CT residue | REJECT | U1402 unreported model departure
+E910 | SD U1402 flagged CT | REVIEW | manual only
+E910 | SD U1402 spurious flag | REJECT | U1402 unreported model departure
 E910 | SD U1402 TP505 | REJECT | U1402 TP505 envelope
 E910 | SD U1402 remote | REJECT | U1402 remote envelope
 E910 | SD U1402 through sync | REJECT | U1402 TP505 time coverage
@@ -220,6 +298,7 @@ E910 | SD U151 SS reset full | REJECT | U151 soft start reset
 E910 | SD U151 SS reset | REJECT | U151 soft start reset
 E910 | SD U151 SS capacitor | REJECT | U151 soft start reset
 E910 | SD U151 SS early | REJECT | U151 soft start order
+E910 | SD U151 SS 20.1ms | REJECT | U151 soft start crossover current
 E910 | SD U151 SS late | REJECT | U151 soft start order
 E910 | SD U151 SS fast | REJECT | U151 soft start current
 E910 | SD U151 SS slow | REJECT | U151 soft start current
@@ -277,6 +356,27 @@ E910 | SD J801 first edge uncorrelated | REJECT | first activity
 E910 | SD J801 CMD52 before CMD0 | REJECT | initial CMD0
 E910 | SD J801 unexpected CMD0 argument | REJECT | initial CMD0
 E910 | SD J801 command too early | REJECT | command order
+E910 | SD J801 stub high | REJECT | clock parking
+E910 | SD J801 missed park | REJECT | clock parking
+E910 | SD J801 park boundary | REVIEW | manual only
+E910 | SD J801 socket residual | REJECT | clock parking
+E910 | SD J801 socket pre-edge | REJECT | clock parking
+E910 | SD J801 floating park | REJECT | fields or order
+E910 | SD J801 unobserved aperture | REJECT | SD link host aperture
+E910 | SD J801 setup guard | REJECT | SD link card timing
+E910 | SD J801 hold guard | REJECT | SD link card timing
+E910 | SD J801 startup response | REJECT | SD link response delay
+E910 | SD J801 missing response | REJECT | SD link missing response
+E910 | SD J801 total load | REJECT | SD link load
+E910 | SD J801 card load | REJECT | SD link load
+E910 | SD J801 narrow pulse | REJECT | SD link clock
+E910 | SD J801 overlong edge | REJECT | SD link clock
+E910 | SD J801 bad crossing | REJECT | SD link threshold
+E910 | SD J801 capture skip | REJECT | SD link coverage
+E910 | SD J801 zero skew error | REJECT | SD link uncertainty
+E910 | SD J801 missing ppm | REJECT | SD link uncertainty
+E910 | SD J801 mixed pulses | REJECT | pulse mismatch
+E910 | SD J801 not identification | REJECT | SD link period
 E910 | SD J801 command after mount | REJECT | command order
 E910 | SD worker delay 0 ms | SD attempt 1 us detect=613000 enable=648000 access=762000 mount=763000 data=778000 sync=1771000 | elapsed from F1 with errors 2168020 us
 E910 | SD compiled 0 ms delay | REVIEW | manual only
@@ -604,6 +704,8 @@ REJECT routine ['files'] phase challenge echo or MAC
 E99 | A07 routine boot 102 verified, old station boot on all three functions and stale echo rejected
 REJECT routine ['files'] reused lot power trace
 REJECT routine ['files'] unit calibration
+REJECT routine ['files'] installed fit ratio exceeds 0.00130
+PASS routine rejected stale installed fit despite unchanged UART
 REJECT routine ['files'] changed instrument set or certificate
 REJECT routine ['files'] changed instrument set or certificate
 PASS distinct station CLI, lot identity, boot, nonce, UART, power trace and instrument controls
@@ -629,7 +731,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 2095196cba3b2daf4661ed48da2d999f6e801f4c8188c47366a1df90e47345ca b1f77180d38d4e9e55263fc594b3f2b5e37463af55d6ddbee2a8b0939a60e931
+Full parent and child SHA256 97a6db415b3c3d015c633081f8a33d6ab5148a3cb8f68a95dc0c7a227629b4c9 2be90e708fe2b395ee7e5ff2c6d0d394aad6ed0630a2ceeae6f40580917d68a8
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked
@@ -640,8 +742,8 @@ PASS TE identity, incorrect manufacturer, MPN, quantity and URL rejected
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
 $ python3 -B tools/bench.py sequence
-PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all 46 stale native bindings
-PASS U401-only E9.20 native population 409 factory and 28 refused identity, owner, part and stencil cases
+PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all 67 stale native bindings
+PASS U401-only E9.20 native population 450 factory and 28 refused identity, owner, part and stencil cases
 PASS first crank characterized, guarded 2.05 V 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
@@ -666,10 +768,12 @@ REFUSED provision unapproved target state or ROM release
 REFUSED provision unapproved target state or ROM release
 REFUSED provision unapproved target state or ROM release
 REFUSED provision premature receipt
+REFUSED station installed fit ratio exceeds 0.00130
 REFUSED blank_currents blank branch limits
 REFUSED blank_currents blank interlocks or shutdown
 REFUSED blank_currents blank shutdown receipt
 REFUSED postflash postflash identity
+REFUSED postflash A01 load index
 REFUSED postflash postflash identity
 REFUSED postflash postflash identity
 REFUSED postflash missing postflash observation
@@ -677,6 +781,51 @@ REFUSED postflash missing postflash setup or capture
 REFUSED postflash sequence clock order or UTC day
 REFUSED postflash capture exceeds powered interval
 REFUSED postflash premature receipt
+REFUSED phase A07 oil missing waveform index
+REFUSED phase A07 oil identity
+REFUSED phase A07 oil profile count
+REFUSED phase A07 oil coverage
+REFUSED phase A07 oil boot binding
+REFUSED phase A07 oil boot or calibration witness
+REFUSED phase A07 oil rate
+REFUSED phase A07 oil F1 to excitation
+REFUSED phase A07 oil three second F1 deadline
+REFUSED phase A07 oil C501 C533 effective
+REFUSED phase A07 oil warm prebias
+REFUSED phase A07 oil dVdT discharge
+REFUSED phase A07 oil U502 input current
+REFUSED phase A07 oil socket excitation
+REFUSED phase A07 oil duplicate or missing waveform
+REFUSED phase A07 oil waveform ownership
+REFUSED phase interlock waveform digest
+REFUSED postflash A01 load binding
+REFUSED postflash A01 load window count
+REFUSED postflash A01 load duplicate or empty waveform
+REFUSED postflash interlock raw file missing or linked
+REFUSED postflash A01 load coverage
+REFUSED postflash A01 load dip coverage
+REFUSED postflash A01 load service voltage
+REFUSED postflash A01 load service voltage
+REFUSED postflash A01 load service voltage
+REFUSED postflash A01 load scope owner
+REFUSED postflash A01 load temperature
+REFUSED postflash A01 load temperature
+REFUSED postflash A01 load temperature
+REFUSED postflash A01 load pulse energy F101
+REFUSED postflash A01 load deployment envelope
+REFUSED postflash A01 load remote display current
+REFUSED postflash A01 load voltage ripple
+REFUSED postflash A01 load hot RMS F101
+REFUSED postflash A01 load hot RMS F1101
+REFUSED postflash A01 load current peak or ripple F1
+REFUSED postflash A01 load current peak or ripple F101
+REFUSED postflash A01 load current peak or ripple F1101
+REFUSED postflash A01 load pulse energy F1101
+REFUSED postflash A01 load source exceeds branches peak
+REFUSED postflash A01 load source exceeds branches rms
+REFUSED postflash A01 load source exceeds branches hot_rms
+REFUSED postflash A01 load source exceeds branches roll100
+REFUSED postflash A01 load integral or RMS F101
 REFUSED startup_uart SD boot identity or replay
 REFUSED startup_uart SD boot identity or replay
 REFUSED startup_uart SD boot identity or replay
@@ -790,6 +939,30 @@ REFUSED power_cuts interlock nonpositive rail slack
 REFUSED power_cuts interlock short clock tail
 REFUSED power_cuts interlock late socket clock
 REFUSED power_cuts interlock late socket clock
+REFUSED power_cuts interlock clock handoff interval
+REFUSED power_cuts interlock SD link impossible transfer count
+REFUSED power_cuts interlock clock clamp timing
+REFUSED power_cuts interlock clock select and VIL
+REFUSED power_cuts interlock clock terminal levels
+REFUSED power_cuts interlock clock drive
+REFUSED power_cuts interlock clock drive
+REFUSED power_cuts interlock switch extinction
+REFUSED power_cuts interlock switch extinction
+REFUSED power_cuts interlock switch extinction
+REFUSED power_cuts interlock switch residual
+REFUSED power_cuts interlock switch residual
+REFUSED power_cuts interlock switch residual
+REFUSED power_cuts interlock switch residual
+REFUSED power_cuts interlock clock socket capacitance
+REFUSED power_cuts interlock clock socket capacitance
+REFUSED power_cuts interlock clock socket capacitance
+REFUSED power_cuts interlock clock leakage split
+REFUSED power_cuts interlock clock leakage split
+REFUSED power_cuts interlock clock switch leakage
+REFUSED power_cuts interlock clock switch leakage
+REFUSED power_cuts interlock partial-power clamp
+REFUSED power_cuts interlock partial-power clamp
+REFUSED power_cuts interlock R809 discharge load
 REFUSED power_cuts interlock trigger uncertainty
 REFUSED power_cuts interlock disable levels
 REFUSED power_cuts interlock logic dwell
@@ -798,9 +971,110 @@ REFUSED power_cuts interlock comparator margins
 REFUSED power_cuts interlock reference capacitance
 REFUSED power_cuts interlock reference pole
 REFUSED power_cuts interlock loaded input capacitance
+REFUSED power_cuts interlock SD link card timing
+REFUSED power_cuts interlock SD link host aperture
+REFUSED power_cuts interlock SD link response delay
+REFUSED power_cuts interlock SD link coverage
+REFUSED power_cuts interlock SD link clock
+REFUSED power_cuts interlock SD link load
+REFUSED power_cuts interlock SD link threshold
+REFUSED power_cuts interlock SD link trace span
+REFUSED power_cuts interlock SD link uncertainty
+REFUSED power_cuts interlock SD link period
+REFUSED power_cuts interlock permission trace span
+REFUSED power_cuts interlock permission levels
+REFUSED power_cuts interlock permission levels
+REFUSED power_cuts interlock early permission withdrawal
 REFUSED power_cuts interlock divider capacitance
+REFUSED power_cuts interlock inconsistent permission control
+REFUSED power_cuts interlock selector open overlaps sweep
+REFUSED power_cuts interlock veto logic levels
+REFUSED power_cuts interlock veto PG and shunt
+REFUSED power_cuts interlock forced gate origin
+REFUSED power_cuts interlock veto rail mismatch
+REFUSED power_cuts interlock veto capture aperture
+REFUSED power_cuts interlock veto clear timing
+REFUSED power_cuts interlock veto latency
+REFUSED power_cuts interlock veto signal isolation
+REFUSED power_cuts interlock veto mask or continuity
+REFUSED power_cuts interlock veto MCU withdrawal
+REFUSED power_cuts interlock veto automatic recovery
+REFUSED power_cuts interlock veto shunt current
+REFUSED power_cuts interlock veto shunt current
+REFUSED power_cuts interlock veto shunt current
+REFUSED power_cuts interlock veto PG and shunt
+REFUSED power_cuts interlock veto logic levels
+REFUSED power_cuts interlock veto slew coverage
+REFUSED power_cuts interlock veto differential slew
+REFUSED power_cuts interlock veto differential slew
+REFUSED power_cuts interlock trigger uncertainty
 REFUSED power_cuts interlock waveform digest
 REFUSED power_cuts late discharge
+REFUSED retained R415 installed resistance
+REFUSED retained R415 installed resistance
+REFUSED retained R415 installed resistance
+REFUSED retained C408 installed capacitance
+REFUSED retained C408 installed capacitance
+REFUSED retained C408 installed capacitance
+REFUSED retained C411 installed capacitance
+REFUSED retained C411 installed capacitance
+REFUSED retained C411 installed capacitance
+REFUSED retained GNSS reservoir paths
+REFUSED retained GNSS reservoir paths
+REFUSED retained GNSS reservoir paths
+REFUSED retained GNSS reservoir paths
+REFUSED retained GNSS reservoir paths
+REFUSED retained GNSS delayed reset
+REFUSED retained GNSS delayed reset
+REFUSED retained GNSS delayed reset
+REFUSED retained GNSS gate order
+REFUSED retained GNSS gate order
+REFUSED retained GNSS gate order
+REFUSED retained GNSS gate excursion
+REFUSED retained GNSS gate excursion
+REFUSED retained GNSS gate excursion
+REFUSED retained GNSS gate loading
+REFUSED retained GNSS gate loading
+REFUSED retained GNSS gate loading
+REFUSED retained GNSS passive shutdown
+REFUSED retained GNSS passive shutdown
+REFUSED retained GNSS passive shutdown
+REFUSED retained GNSS gate loading
+REFUSED retained GNSS input pulse
+REFUSED retained GNSS input pulse
+REFUSED retained GNSS input pulse
+REFUSED retained GNSS input pulse
+REFUSED retained GNSS input pulse
+REFUSED retained GNSS 1.5 ms review hold
+REFUSED retained GNSS 1.5 ms review hold
+REFUSED retained GNSS short pulse capture
+REFUSED retained GNSS late tail coverage
+REFUSED retained GNSS late tail coverage
+REFUSED retained GNSS late tail coverage
+REFUSED retained GNSS recovery order
+REFUSED retained GNSS output peak
+REFUSED retained GNSS output peak
+REFUSED retained GNSS output peak
+REFUSED retained GNSS output peak
+REFUSED retained GNSS total peak
+REFUSED retained GNSS total peak
+REFUSED retained GNSS total peak
+REFUSED retained GNSS output charge
+REFUSED retained GNSS output charge
+REFUSED retained R415 peak inconsistent
+REFUSED first GNSS early charge
+REFUSED first GNSS startup interval
+REFUSED first misplaced GPS gate capture
+REFUSED first GNSS disable timing
+REFUSED first GNSS reset observation
+REFUSED first inconsistent GPS reset
+REFUSED retained GNSS early charge
+REFUSED retained GNSS startup interval
+REFUSED retained misplaced GPS gate capture
+REFUSED retained GNSS disable timing
+REFUSED retained GNSS reset observation
+REFUSED retained inconsistent GPS reset
+REFUSED retained GNSS late charge dip
 REFUSED retained GNSS charge interval
 REFUSED retained GNSS charge interval
 REFUSED retained GNSS charge envelope
@@ -868,6 +1142,193 @@ REFUSED power_peaks powered EN outside recommendation
 REFUSED power_cuts EN absolute minimum
 REFUSED power_cuts powered EN outside recommendation
 REFUSED power_cuts U1402 late shutdown
+REFUSED power_cuts U1402 late shutdown
+REFUSED power_cuts U1402 late shutdown
+REFUSED power_cuts U1402 MR30 shutdown
+REFUSED power_cuts U1402 shutdown reference
+REFUSED power_cuts U1402 RUN origin or residual
+REFUSED power_cuts U1402 RUN signed stop
+REFUSED power_cuts U1402 RUN signed stop
+REFUSED power_cuts U1402 RUN timing
+REFUSED power_cuts U1402 RUN source loading
+REFUSED power_cuts U1402 RUN source loading
+REFUSED power_cuts U1402 RUN source loading
+REFUSED power_cuts U1402 RUN timing
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN filter
+REFUSED power_cuts U1402 RUN filter
+REFUSED power_cuts U1402 RUN filter
+REFUSED power_cuts U1402 RUN filter total
+REFUSED power_cuts U1402 RUN filter total
+REFUSED power_cuts U1402 RUN filter total
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN capacitance
+REFUSED power_cuts U1402 RUN divider
+REFUSED power_cuts U1402 RUN divider
+REFUSED power_cuts U1402 RUN divider
+REFUSED power_cuts U1402 RUN divider
+REFUSED power_cuts U1402 RUN thresholds
+REFUSED power_cuts U1402 RUN thresholds
+REFUSED power_cuts U1402 RUN thresholds
+REFUSED power_cuts U1402 RUN thresholds
+REFUSED power_cuts U1402 RUN thresholds
+REFUSED power_cuts U1402 RUN hysteresis
+REFUSED power_cuts U1402 RUN hysteresis
+REFUSED power_cuts U1402 RUN input floor
+REFUSED power_cuts U1402 RUN input floor
+REFUSED power_cuts U1402 RUN divider
+REFUSED power_cuts U1402 RUN orphan stress
+REFUSED power_cuts U1402 RUN orphan stress
+REFUSED power_cuts U1402 RUN orphan stress
+REFUSED power_cuts U1402 RUN orphan stress
+REFUSED power_cuts U1402 RUN orphan sensor
+REFUSED power_cuts U1402 RUN orphan sensor
+REFUSED power_cuts U1402 RUN orphan sensor
+REFUSED power_cuts U1402 RUN orphan sensor
+REFUSED power_cuts U1402 RUN orphan sensor
+REFUSED power_cuts U1402 RUN orphan converter
+REFUSED power_cuts U1402 RUN orphan converter
+REFUSED power_cuts U1402 RUN orphan converter
+REFUSED power_cuts U1402 RUN orphan converter
+REFUSED power_cuts U1402 powered shunt continuity
+REFUSED power_cuts U1402 powered shunt continuity
+REFUSED power_cuts U1402 powered shunt continuity
+REFUSED power_cuts U1402 powered shunt continuity
+REFUSED power_cuts U1402 orphan shunt continuity
+REFUSED power_cuts U1402 orphan shunt continuity
+REFUSED power_cuts U1402 orphan shunt continuity
+REFUSED power_cuts U1402 orphan shunt continuity
+REFUSED power_cuts U1402 RUN origin or residual
+REFUSED power_cuts U1402 RUN origin or residual
+REFUSED power_cuts U1402 legacy PG readback
+REFUSED power_cuts U1402 legacy PG readback
+REFUSED power_cuts U1402 shutdown propagation
+REFUSED power_cuts U1402 shutdown propagation
+REFUSED power_cuts U1402 shutdown propagation
+REFUSED power_cuts U1402 reset or permission limit
+REFUSED power_cuts U1402 reset permission
+REFUSED power_cuts U1402 reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 permission capacitance
+REFUSED power_cuts U1402 permission capacitance
+REFUSED power_cuts U1402 permission capacitance
+REFUSED power_cuts U1402 permission capacitance
+REFUSED power_cuts U1402 permission capacitance
+REFUSED power_cuts U1402 raw reset path
+REFUSED power_cuts U1402 raw reset path
+REFUSED power_cuts U1402 raw reset path
+REFUSED power_cuts U1402 raw reset path
+REFUSED power_cuts U1402 raw reset sample order
+REFUSED power_cuts U1402 raw reset sample order
+REFUSED power_cuts U1402 raw reset sample order
+REFUSED power_cuts U1402 independent reset permission
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge timing
+REFUSED power_cuts U1402 warm discharge levels
+REFUSED power_cuts U1402 warm discharge levels
+REFUSED power_cuts U1402 warm discharge levels
+REFUSED power_cuts U1402 warm discharge levels
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 inconsistent powered enable
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 early PG ride-through
+REFUSED power_cuts U1402 shutdown levels
+REFUSED power_cuts U1402 shutdown levels
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 ESP reset hold
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 reset GPIO permission
+REFUSED power_cuts U1402 held GPIO pressure
+REFUSED power_cuts U1402 held GPIO pressure
+REFUSED power_cuts U1402 held GPIO pressure
+REFUSED power_cuts U1402 held GPIO pressure
+REFUSED power_cuts U1402 shutdown levels
+REFUSED power_cuts U1402 shutdown levels
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger levels
+REFUSED power_cuts U1402 charger veto
+REFUSED power_cuts U1402 charger recovery
+REFUSED power_cuts U1402 charger recovery
+REFUSED power_cuts U1402 charger recovery
+REFUSED power_cuts U1402 charger recovery
+REFUSED power_cuts U1402 charger recovery hold
+REFUSED power_cuts U1402 charger recovery hold
+REFUSED power_cuts U1402 charger recovery hold
+REFUSED power_cuts U1402 charger current
+REFUSED power_cuts U1402 charger current
+REFUSED power_cuts U1402 charger current
+REFUSED power_cuts U1402 charger current
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer levels
+REFUSED power_cuts U1402 dual buffer timing
+REFUSED power_cuts U1402 dual buffer timing
+REFUSED power_cuts U1402 dual buffer timing
+REFUSED power_cuts U1402 dual buffer timing
+REFUSED power_cuts U1402 dual buffer timing
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 permission or reset loading
+REFUSED power_cuts U1402 reset control pulse
+REFUSED power_cuts U1402 MR absolute limits
+REFUSED power_cuts U1402 forced SENSE limit
+REFUSED power_cuts U1402 forced SENSE limit
+REFUSED power_cuts U1402 forced SENSE limit
+REFUSED power_cuts U1402 forced SENSE limit
+REFUSED power_cuts U1402 forced SENSE limit
+REFUSED power_cuts U1402 shutdown powered baseline
+REFUSED power_cuts U1402 shutdown powered baseline
+REFUSED power_cuts U1402 shutdown powered baseline
+REFUSED power_cuts U1402 shutdown powered baseline
+REFUSED power_cuts U1402 shutdown powered baseline
+REFUSED power_cuts U1402 ambiguous pre-cut PG state
+REFUSED power_cuts U1402 legacy PG readback
 REFUSED power_cuts U1402 shutdown order
 REFUSED power_cuts U1402 converter stop
 REFUSED power_cuts U1402 converter stop
@@ -878,7 +1339,7 @@ REFUSED power_cuts U1402 shutdown order
 REFUSED power_cuts U1402 false enable on shutdown
 REFUSED power_cuts U1402 false enable on shutdown
 REFUSED power_cuts late SD discharge
-PASS 155 native binding, 5V, rail dwell, shutdown and GNSS refusals
+PASS 467 native binding, 5V, rail dwell, shutdown and GNSS refusals
 REFUSED provision missing or ambiguous readback
 REFUSED provision missing or ambiguous readback
 REFUSED provision missing or ambiguous readback
@@ -915,12 +1376,17 @@ REFUSED provision sequence clock order or UTC day
 REFUSED provision premature receipt
 REFUSED provision unregistered provision archive
 PASS 35 prewrite, raw, station custody and shutdown refusals
-PASS representative blank -> two targets -> station -> A01 -> installed phase, 255 refusals, automatic release False
+PASS representative blank -> two targets -> station -> A01 -> installed phase, 614 refusals, automatic release False
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
+$ python3 -B inspection/fit_trial.py
+PASS 24001 whole-microvolt excitation bounds and independent decimal comparison
+PASS pre-guard replay, withheld CAL VERIFY, relay shutdown and I05 partial archive refusal
+PASS staged legacy adverse controls and E9.20 simulation route. Both lots HOLD.
+exit=0
 $ python3 -B tools/bench.py routine-check
-PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all 46 stale native bindings
-PASS U401-only E9.20 native population 409 factory and 28 refused identity, owner, part and stencil cases
+PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all 67 stale native bindings
+PASS U401-only E9.20 native population 450 factory and 28 refused identity, owner, part and stencil cases
 PASS first crank characterized, guarded 2.05 V 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
@@ -1004,6 +1470,8 @@ REJECT routine ['files'] phase challenge echo or MAC
 E99 | A07 routine boot 102 verified, old station boot on all three functions and stale echo rejected
 REJECT routine ['files'] reused lot power trace
 REJECT routine ['files'] unit calibration
+REJECT routine ['files'] installed fit ratio exceeds 0.00130
+PASS routine rejected stale installed fit despite unchanged UART
 REJECT routine ['files'] changed instrument set or certificate
 REJECT routine ['files'] changed instrument set or certificate
 PASS distinct station CLI, lot identity, boot, nonce, UART, power trace and instrument controls
@@ -1026,8 +1494,8 @@ PASS temporary signed representative, valid serial, invalidations and broken sig
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
 $ python3 -B tools/bench.py challenge
-PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all 46 stale native bindings
-PASS U401-only E9.20 native population 409 factory and 28 refused identity, owner, part and stencil cases
+PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all 67 stale native bindings
+PASS U401-only E9.20 native population 450 factory and 28 refused identity, owner, part and stencil cases
 PASS first crank characterized, guarded 2.05 V 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
@@ -1155,8 +1623,8 @@ PASS display changed journal changes rejected and pair locked against retry
 PASS 107 specific refusals, both actual offline CLIs. Synthetic captures only. No device I/O.
 exit=0
 $ python3 -B tools/bench.py setup
-PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all 46 stale native bindings
-PASS U401-only E9.20 native population 409 factory and 28 refused identity, owner, part and stencil cases
+PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all 67 stale native bindings
+PASS U401-only E9.20 native population 450 factory and 28 refused identity, owner, part and stencil cases
 PASS first crank characterized, guarded 2.05 V 30-minute floor enforced, 13 rejected faults
 PASS empty and synthetic evidence blocked and all 60 limit breaches rejected
 PASS exact limits, 100 ns gaps, coarse crossing, retention boundary, design versus unit guard
@@ -1166,10 +1634,10 @@ Compiled clock fixture us {'worker': '200000', 'detect': '804000', 'enable': '83
 PASS external traveler entry, 2 drafts and 10 invalid owner groups
 exit=0
 $ python3 -B images/verify.py
-PASS logger source c95b3acbc4a154d9a13fc4919a28727ddd2d1af176c1d1ef65fd0cd231c66d62 profile 7 H2 58 manifest pins
-PASS GR1 source ID c95b3acbc4a154d9 at byte 200136
-PASS logger 872944 application bytes 2469392 slot bytes free application SHA256 dda26cd0e7219539c896e5860ed8b5509c2430d88c002e6c739f9e4f46501416
-PASS logger 8 MiB expected readback SHA256 5dcd2a672b7ae7f99be80389a498cf0784393c43777e49eb97c21997447da11d
+PASS logger source 562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85 profile 7 H2 58 manifest pins
+PASS GR1 source ID 562e93d69e09d2ad at byte 200216
+PASS logger 875712 application bytes 2466624 slot bytes free application SHA256 4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21
+PASS logger 8 MiB expected readback SHA256 78495a56d69ccfda498f30ea03e71ff37c7eb1a0f8b3776d847ebf37acc0c529
 PASS display 341552 application bytes 3000784 slot bytes free application SHA256 16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0
 PASS display 16 MiB expected readback SHA256 dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8
 Verified two targets and 40 negative cases

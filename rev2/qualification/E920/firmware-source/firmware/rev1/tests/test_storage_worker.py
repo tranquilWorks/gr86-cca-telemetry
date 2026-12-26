@@ -13,6 +13,39 @@ import zlib
 BASE = Path(__file__).resolve().parents[1]
 SRC = BASE / "cca_telemetry/src"
 HEADERS = {
+    "soc/gpio_reg.h": """
+#pragma once
+#include <cassert>
+#include <cstdint>
+enum {GPIO_PIN38_REG,GPIO_PIN41_REG,IO_MUX_GPIO38_REG,IO_MUX_GPIO41_REG,
+      GPIO_FUNC179_IN_SEL_CFG_REG,GPIO_FUNC213_IN_SEL_CFG_REG};
+constexpr uint32_t GPIO_PIN38_SYNC1_BYPASS_M=0x18,GPIO_PIN38_SYNC2_BYPASS_M=3,
+                   GPIO_PIN41_SYNC1_BYPASS_M=0x18,GPIO_PIN41_SYNC2_BYPASS_M=3,
+                   GPIO_PIN38_SYNC1_BYPASS_S=3,GPIO_PIN38_SYNC2_BYPASS_S=0;
+uint32_t inputRegs[]={0x2004,0x10800,0x1200,0x1200,0x80|38,0x80|41};
+unsigned rxWrites[2]={};
+unsigned fakeAPB=80000000;
+void (*onRxWrite)(int)=nullptr;
+uint32_t REG_READ(unsigned reg){assert(reg<6);return inputRegs[reg];}
+void REG_WRITE(unsigned reg,uint32_t val){
+ assert(reg<2);
+ ++rxWrites[reg];
+ inputRegs[reg]=val;
+ if(onRxWrite)onRxWrite(reg);
+}
+""",
+    "soc/io_mux_reg.h": """
+#pragma once
+constexpr uint32_t MCU_SEL_M=0x7000,MCU_SEL_S=12,FILTER_EN=0x8000,FUN_IE=0x200,PIN_FUNC_GPIO=1;
+""",
+    "soc/gpio_sig_map.h": """
+#pragma once
+constexpr unsigned SDHOST_CCMD_IN_2_IDX=179,SDHOST_CDATA_IN_20_IDX=213;
+""",
+    "esp_private/esp_clk.h": """
+#pragma once
+int esp_clk_apb_freq(){return int(fakeAPB);}
+""",
     "Arduino.h": """
 #pragma once
 #include <cstdint>
@@ -42,6 +75,16 @@ using portMUX_TYPE=int;
 #define ARDUINO_ISR_FLAG 0
 using gpio_num_t=int;
 using esp_err_t=int;
+enum {GPIO_FLOATING=0,GPIO_MODE_INPUT_OUTPUT=3,GPIO_MODE_INPUT=1};
+using gpio_drive_cap_t=int;
+constexpr int GPIO_DRIVE_CAP_2=2;
+int gpio_set_drive_capability(int,int);
+int gpio_get_drive_capability(int,int*);
+int gpio_set_pull_mode(int,int);
+int gpio_set_level(int,int);
+int gpio_set_direction(int,int);
+int gpio_get_level(int);
+int gpio_reset_pin(int);
 enum {ESP_ERR_INVALID_STATE=17,GPIO_INTR_NEGEDGE=2,GPIO_INTR_POSEDGE=1};
 inline int gpio_install_isr_service(int){return ESP_ERR_INVALID_STATE;}
 int gpio_set_intr_type(int,int);
@@ -66,8 +109,11 @@ int esp_vfs_fat_sdmmc_mount(const char*,sdmmc_host_t*,sdmmc_slot_config_t*,esp_v
 int esp_vfs_fat_sdcard_unmount(const char*,sdmmc_card_t*);
 """,
     "soc/clk_tree_defs.h": "enum soc_periph_sdmmc_clk_src_t {SDMMC_CLK_SRC_PLL160M=6};\n",
+    "esp_rom_sys.h": "void esp_rom_delay_us(unsigned);\n",
     "soc/sdmmc_struct.h": """
+struct sdmmc_hw_cmd_t {uint32_t card_num=0,update_clk_reg=0,wait_complete=0,volt_switch=0;};
 struct sdmmc_dev_t {
+ struct {uint32_t val;} clkena;
  union {struct {uint32_t phase_dout:3,phase_din:3,phase_core:3,div_factor_h:4,div_factor_l:4,div_factor_n:4,pad:2,clk_sel:1;};uint32_t val;} clock;
  union {struct {uint32_t card0:2,card1:2;};uint32_t val;} clksrc;
  union {struct {uint32_t div0:8,div1:8;};uint32_t val;} clkdiv;
@@ -168,6 +214,55 @@ int gpio_set_intr_type(int pin,int sense){
 int gpio_isr_handler_add(int pin,void(*handler)(void*),void*){
  (pin==48?pgLoss:cdLoss)=handler;return ESP_OK;
 }
+#ifdef GR86_SD_CLOCK_PARK
+bool lowClock=false,clkLatch=true;
+unsigned pulls=0,handovers=0;
+int strengths[]={3,3,3,3};
+int gpio_set_drive_capability(int pin,int d){
+ assert(!socketPower && (pin==38 || pin==39 || pin==41) && d==2);
+ strengths[pin-38]=d;return ESP_OK;
+}
+int gpio_get_drive_capability(int pin,int* d){
+ assert(pin==38 || pin==39 || pin==41);
+ *d=strengths[pin-38];return ESP_OK;
+}
+int gpio_set_pull_mode(int pin,int mode){
+ assert(mode==GPIO_FLOATING);
+ pulls&=~(1u<<(pin-38));
+ return ESP_OK;
+}
+int gpio_set_level(int pin,int level){
+#ifdef GR86_SD_WITHDRAW_CLOCK
+ assert(pin==39 && level==0 && (!socketPower || (socketRequested && !media::armed.load())));
+#else
+ assert(pin==39 && !socketPower && level==0);
+#endif
+ clkLatch=level;
+ return ESP_OK;
+}
+int gpio_set_direction(int pin,int mode){
+ if(mode==GPIO_MODE_INPUT_OUTPUT){
+#ifdef GR86_SD_WITHDRAW_CLOCK
+   assert(pin==39 && !clkLatch && !(pulls&2) && (!socketPower || (socketRequested && !media::armed.load())));
+#else
+   assert(pin==39 && !socketPower && !clkLatch && !(pulls&2));
+#endif
+   lowClock=true;
+ }else{
+   assert(mode==GPIO_MODE_INPUT);
+   if(pin==39)lowClock=false;
+ }
+ return ESP_OK;
+}
+int gpio_get_level(int pin){
+ assert(pin==39 && lowClock && !clkLatch && !(pulls&2));
+ return 0;
+}
+int gpio_reset_pin(int pin){
+ assert(socketPower && (pin==38 || pin==41));
+ pulls|=1u<<(pin-38);return ESP_OK;
+}
+#endif
 sdmmc_dev_t SDMMC={};
 extern "C" void gr86_native_sdmmc_dividers(uint32_t khz,int* h,int* d,soc_periph_sdmmc_clk_src_t* src){
  assert(khz==320 || khz==10000 || khz==20000 || khz==400);
@@ -175,8 +270,29 @@ extern "C" void gr86_native_sdmmc_dividers(uint32_t khz,int* h,int* d,soc_periph
  *h=khz==20000?8:khz==400?10:2;
  *d=khz==320?125:khz==10000?4:khz==400?20:0;
 }
+#ifdef GR86_SD_PHASE_BARRIER
+extern "C" esp_err_t gr86_native_sdmmc_start(int slot,sdmmc_hw_cmd_t cmd,uint32_t arg){
+ assert(slot==1 && !arg && cmd.card_num==1 && cmd.update_clk_reg && cmd.wait_complete);
+ return ESP_OK;
+}
+void esp_rom_delay_us(unsigned us){
+#ifdef GR86_SD_CLOCK_PARK
+ if(!socketPower){assert(us==10 && lowClock);return;}
+#endif
+ assert(us==10 && (SDMMC.clkena.val&0xffff)==0 && SDMMC.clock.phase_dout==4);
+}
+int updateBarrier(int slot){
+ sdmmc_hw_cmd_t cmd{};
+ cmd.card_num=slot;cmd.update_clk_reg=1;cmd.wait_complete=1;
+ return sdmmc_host_start_command(slot,cmd,0);
+}
+#endif
 int sdmmc_host_set_card_clk(int slot,unsigned khz){
  assert(slot==1 && socketPower && (khz==400 || khz==320 || khz==10000 || khz==20000));
+#ifdef GR86_SD_PHASE_BARRIER
+ SDMMC.clkena.val&=~2u;
+ if(updateBarrier(slot)!=ESP_OK)return 1;
+#endif
  int h=0,d=0;soc_periph_sdmmc_clk_src_t source;
  sdmmc_host_get_clk_dividers(khz,&h,&d,&source);
  const bool slow=khz==320 || khz==400;
@@ -186,6 +302,12 @@ int sdmmc_host_set_card_clk(int slot,unsigned khz){
  SDMMC.clock.div_factor_n=SDMMC.clock.div_factor_l=h-1;
  SDMMC.clock.div_factor_h=h/2-1;
  SDMMC.clksrc.card1=1;SDMMC.clkdiv.div1=d;
+#ifdef GR86_SD_PHASE_BARRIER
+ if(updateBarrier(slot)!=ESP_OK)return 1;
+ SDMMC.clkena.val|=0x20002;
+ if(updateBarrier(slot)!=ESP_OK)return 1;
+ assert(SDMMC.clock.phase_dout==(khz==20000?4u:1u));
+#endif
  return ESP_OK; // post-divider fault site
 }
 int sdmmc_host_get_real_freq(int slot,int* khz){
@@ -203,6 +325,15 @@ int esp_vfs_fat_sdmmc_mount(const char* path,sdmmc_host_t* h,sdmmc_slot_config_t
  assert(SD_MMC.setPins(s->clk,s->cmd,s->d0));
  bound=*h;
  if(!SD_MMC.begin(path,true,false,h->max_freq_khz))return 1;
+#ifdef GR86_SD_CLOCK_PARK
+ assert(lowClock && !(pulls&2));
+ media::gr86_sd_pin_reset(39);
+ assert(lowClock && !(pulls&2));
+ lowClock=false;
+ ++handovers;
+ media::gr86_sd_pin_reset(38);
+ media::gr86_sd_pin_reset(41);
+#endif
  if(sdmmc_host_set_card_clk(1,400)!=ESP_OK)return 1;
  if(bound.do_transaction(1,nullptr)!=ESP_OK)return 2;
  if(bound.set_card_clk(1,h->max_freq_khz)!=ESP_OK)return 3;
@@ -211,6 +342,12 @@ int esp_vfs_fat_sdmmc_mount(const char* path,sdmmc_host_t* h,sdmmc_slot_config_t
 }
 int esp_vfs_fat_sdcard_unmount(const char*,sdmmc_card_t*){
  assert(bound.do_transaction(1,nullptr)==ESP_ERR_INVALID_STATE);
+#ifdef GR86_SD_CLOCK_PARK
+ media::gr86_sd_pin_reset(39);
+ media::gr86_sd_pin_reset(38);
+ media::gr86_sd_pin_reset(41);
+ assert(!lowClock && !pulls);
+#endif
  SD_MMC.end();return ESP_OK;
 }
 #endif
@@ -229,11 +366,22 @@ int digitalRead(int pin){
 }
 void digitalWrite(int pin,int v){assert(pin==board::sdEnable);if(v==HIGH){
  assert(releasedPins==7 && uint32_t(clockMs-poweredOffAt)>=150 && uint32_t(clockMs-started)>=630);
+#ifdef GR86_SD_CLOCK_PARK
+ assert(lowClock && !clkLatch && !pulls);
+#endif
  poweredOnAt=clockMs;
  ++powerUps;
- }else {assert(releasedPins==7);poweredOffAt=clockMs;}socketPower=v;}
+ }else {assert(releasedPins==7);
+#ifdef GR86_SD_WITHDRAW_CLOCK
+   if(socketPower)assert(socketRequested && lowClock && !clkLatch && !pulls);
+#endif
+   poweredOffAt=clockMs;}socketPower=v;}
 void pinMode(int pin,int mode){
  if(mode==INPUT){
+#ifdef GR86_SD_CLOCK_PARK
+  if(pin==39)lowClock=false;
+  if(pin==39 || pin==38 || pin==41)pulls&=~(1u<<(pin-38));
+#endif
   if(pin==board::sdClock)releasedPins|=1;
   if(pin==board::sdCommand)releasedPins|=2;
   if(pin==board::sdData0)releasedPins|=4;

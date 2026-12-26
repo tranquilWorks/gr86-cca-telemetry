@@ -31,6 +31,10 @@ def xy(v):return round(v.x/1e6,5),round(v.y/1e6,5)
 def iid(s):return str(uuid.uuid5(uuid.NAMESPACE_URL,'e920-layout/'+s))
 # Placement is explicit, including moved parts. All positions are in mm.
 pos={
+    'C534':(73.32,80.435,0,'B'),
+    'C535':(61.15,79.25,0,'B'),
+    'C536':(48.45,78.9,0,'B'),
+    'C537':(35.75,79.45,0,'B'),
     'R1007':(64.26,21.66,180,'F'),
     'R1008':(66.67,21.70,180,'F'),
     'R1009':(43.34,54.25,180,'F'),
@@ -44,11 +48,41 @@ pos={
     'R184':(34.6,49.92,0,'F'),
     'R1201':(18.25,0.325,-90,'B'),
     'R1202':(22.075,-0.45,0,'B'),
-    'U1402':(42.42,61.05,180,'F'),
-    'C1410':(39.47,61.4,90,'F'),
+    'U1402':(77.8,11.2,180,'B'),
+    'U202':(85.42,10.83,-90,'B'),
+    'R204':(75.6,6.925,90,'B'),
+    'C210':(85.8,15.62,0,'B'),
+    'C211':(85.8,18.02,0,'B'),
+    'C212':(85.8,20.42,0,'B'),
+    'R826':(86.735,44.265,0,'F'),
+    'R827':(34.34,2.74,180,'F'),
+    'C1410':(87.27,10.83,90,'B'),
     'R302':(26.0,12.10,180,'B'),
     'R1406':(42.80,65.19,180,'F'),
-    'R1405':(45.49,60.95,-90,'F'),
+    'R1405':(46.02,61.715,-90,'F'),
+    'Q1401':(46.82,56.91,180,'F'),
+    'Q1402':(40.565,61.62,-90,'F'),
+    'R1407':(45.875,59.43,0,'F'),
+    'R1408':(49.96,56.35,90,'F'),
+    'R1409':(40.12,65.92,90,'F'),
+    'C1411':(43.035,61.29,-90,'F'),
+    'C1412':(44.545,61.495,-90,'F'),
+    'C1409':(40.435,70.60,0,'B'),
+    'U1403':(40.74,56.555,0,'F'),
+    'C1413':(43.225,56.555,-90,'F'),
+    'U1404':(73.075,2.095,180,'B'),
+    'R531':(14.3,21.875,0,'B'),
+    'R505':(22.0,31.525,180,'B'),
+    'R532':(17.6,21.875,0,'B'),
+    'C501':(21.93,33.55,180,'B'),
+    'C533':(25.425,32.67,0,'B'),
+    'C1415':(66.15,4.41,180,'B'),
+    'C1414':(76.025,1.795,-90,'B'),
+    'R829':(66.825,2.095,-90,'B'),
+    'R830':(68.415,2.095,90,'B'),
+    'R831':(70.005,2.095,-90,'B'),
+    'R828':(86.08,44.285,0,'B'),
+    'C816':(83.33,44.73,180,'B'),
     'D605':(27.83,5.50,0,'F'),
     'U151':(34.10,11.50,180,'B'),
     'C154':(31.21,10.40,-90,'B'),
@@ -84,7 +118,17 @@ pos={
     'C140':(66.91,28.48,0,'B'),
     'C1401':(63.82,24.15,180,'B'),
     'C159':(44.94,1.6,0,'B'),
-    'R818':(85.9,55.9,0,'F'),
+    'R807':(74.5, 33.845, 180, 'F'),
+    'U807':(82.925, 41.725, 0, 'B'),
+    'U808':(84.95, 55.72, 0, 'F'),
+    'C813':(85.34, 41.94, -90, 'B'),
+    'C814':(87.335, 55.67, -90, 'F'),
+    'U809':(85.99,36.39,0,'F'),
+    'C815':(86.14,33.6,180,'F'),
+    'R818':(77.765, 51.8, 90, 'F'),
+    'R822':(75.65, 45.29, 90, 'F'),
+    'C812':(78.306, 45.687, 0, 'F'),
+    'U806':(76.96, 48.365, 0, 'F'),
     'R109':(34.2, 23.20, 90, 'F'),
     'R110':(31.43, 16.97, 90, 'F'),
     'C175':(35.6, 17.6, -90, 'F'),
@@ -93,15 +137,24 @@ pos={
     'C811':(96.67,63.10,-90,'B'),
     'C810':(88.25,61.48,-90,'B'),
     'C809':(86.9, 46.45, 90, 'B'),
-    'U805':(85.65, 50.97, 0, 'B'),
+    'U805':(85.42, 50.97, 0, 'B'),
     'C807':(88.05, 51.05, 90, 'F'),
     'C808':(89.05, 69.55, -90, 'B'),
     'R153':(39.825,20.59,-90,'B'),
     'R177':(41.415,20.61,90,'B'),
     'R176':(36.2, 21.6, -90, 'F'),
-    'R414':(53.65, -6.0, 90, 'B'),
+    'C521':(71.23,35.485,180,'B'),
+    'R414':(52.80,-1.24,180,'B'),
+    'C411':(38.55,-4.77,-90,'F'),
+    'U406':(78.815,24.16,180,'B'),
+    'C410':(75.86,24.024,180,'B'),
+    'R416':(50.32,-8.63,180,'F'),
+    'R415':(46.405,-5.86,90,'B'),
+    'U405':(52.82,-7.60,0,'B'),
+    'C408':(49.085,-6.62,90,'B'),
+    'C409':(52.67,-4.78,180,'B'),
     'R808':(86.2, 46.6, 90, 'F'),
-    'R810':(78.6, 47.4, 90, 'F'),
+    'R810':(83.165, 36.6, 90, 'F'),
     'R811':(83.965, 39.00, 0, 'F'),
     'R812':(93.735, 59.88, -90, 'B'),
     'R821':(97.1,56.74,90,'B'),
@@ -118,19 +171,25 @@ pos={
 }
 remove_nets={'3V3_VSEL_ADJ','3V3_VCC_INTERNAL','unconnected-(U151-NC-Pad14)'}
 cull=Counter()
-assert set(before)<=set(parts) and set(parts)-set(before)==set(pos)-set(before)
+assert set(before)-set(parts)=={'C505','C506'} and set(parts)-set(before)==set(pos)-set(before)
 for zi in range(b.GetAreaCount()):b.GetArea(zi).UnFill()
 for r in sorted(set(before)-set(parts)):
     b.Delete(b.FindFootprintByReference(r))
 for n in sorted(set(conn.values())):
     if not b.FindNet(n):b.Add(k.NETINFO_ITEM(b,n))
 for g in b.GetDrawings():
+    if hasattr(g,'GetText'):
+        for ident,side,x,y,a in [('501',k.B_SilkS,87.24,41.78,90),('502 MID',k.B_SilkS,78.68,43.4,0),('Kian Bianco',k.F_SilkS,46.05,51.78,0),
+                                ('506',k.B_SilkS,84.64,23.48,90),('SD',k.F_SilkS,81.76,54.20,0),('B502',k.F_SilkS,87.14,41.0,90)]:
+            if g.GetText()==ident and g.GetLayer()==side:
+                g.SetPosition(mm(x,y))
+                g.SetTextAngle(k.EDA_ANGLE(a,k.DEGREES_T))
     if hasattr(g,'GetText') and g.GetText() in ('401','405','404') and g.GetLayer()==k.F_SilkS:
         g.SetPosition(mm(*{'404':(37.43,1.51),'401':(40.42,15.25),'405':(37.98,11.97)}[g.GetText()]))
     if hasattr(g,'GetText') and g.GetText()=='Grind2Grid LLC':g.SetPosition(mm(50.5,54.0))
     if hasattr(g,'GetText') and g.GetText()=='103' and g.GetLayer()==k.F_SilkS:g.SetPosition(mm(18.42,36.981346))
     if hasattr(g,'GetText') and g.GetText() in ('304','SD'):
-        g.SetPosition(mm(*{'SD':(84.15,54.48),'304':(26.59,9.77)}[g.GetText()]))
+        g.SetPosition(mm(*{'SD':(81.76,54.20),'304':(26.59,9.77)}[g.GetText()]))
         if g.GetText()=='304':
             g.SetTextSize(mm(.885,1))
             g.SetTextThickness(150000)
@@ -262,8 +321,11 @@ for item in routes:
     t.SetNet(obj)
     b.Add(t)
 b.FindFootprintByReference('J801').Reference().SetPosition(mm(81.1,56.18))
+silk=[x for x in b.GetDrawings() if isinstance(x,k.PCB_TEXT) and x.GetText()=='GPS ANT' and x.GetLayer()==k.B_SilkS]
+assert len(silk)==1
+silk[0].SetPosition(mm(60.715,5.575))
 b.FindFootprintByReference('TP154').Reference().SetPosition(mm(34.65,-1.78))
-for r in ['U154','R155','C161','R1107']:fab(b.FindFootprintByReference(r))
+for r in ['C162','U154','R155','C161','R1107','Y1001','D902','C1303','Q1101','R510']:fab(b.FindFootprintByReference(r))
 # Explicit, reversible operations on the generated copper. Refuse an old
 # baseline that does not contain every declared withdrawal exactly once.
 ops=json.loads(Path(__file__).with_name('copper.json').read_text())

@@ -31,13 +31,13 @@ def paired(emit,data):
         # Common and branch contributions cannot simultaneously exceed
         # this sum on either path. For an imbalance bound, assign all the
         # copper loss to the other resistor and no common loss.
-        active=src["onboard_uF"]<=C_STRESS and src["sd_uF"]<=34.632
+        active=src["onboard_uF"]<=C_STRESS and src["sd_uF"]<=34.788
         branches=R165_EACH*(1.-R165_ERROR),R165_EACH*(1.+R165_ERROR)+.122
         share=branches[1]/sum(branches)
         c=src["onboard_uF"]+src["sd_uF"]
         total=src["total_mJ"]
         r=SHUNT_HIGH+LINK_MAX+.044+.207+.02
-        eq=11.e-6*r
+        eq=13.e-6*r
         threshold=r*c*.001*log((3.46-eq)/(.30-eq))
         free=.15+.0001+8.16*src["IL_A"]*.001/.30+threshold
         weak=.15+.0001+threshold+src["magnetic_plus_overlap_mJ"]*r/(.30*(.30-eq))
@@ -77,7 +77,7 @@ def paired(emit,data):
          ("branch_Zth_limit_K_W","Q152_Zth_limit_K_W","energy_only_spare_us")])
 
 
-def losses(emit):
+def reserve():
     """No credit for early loss of CORE, LDO dropout, hold or board loads."""
     # Bound all post-cutoff Y drain independently. Sense and gate resistor
     # currents use 5.1 V even while collapsing. Q153 fully on through
@@ -88,10 +88,18 @@ def losses(emit):
     g=max(evaluate(CONFIG,e,s)["off_conductance_uS"]
           for e in product((-1,1),repeat=4) for s in (-1,1))
     require(g<20.,"Q153 residual assumption")
-    demand=dict(U405_max_mA=22.606,U151_off_mA=.100,U403_EN_mA=.010,
+    return dict(U405_max_mA=22.606,U151_off_mA=.100,U403_EN_mA=.010,
         R160_R161_mA=5.10/(7.271*.9935),C162_leak_mA=.470,RCB_static_mA=.030,
         other_C_mA=.100,R164_bias_mA=.011+.020*5.1,
-        R164_gate150us_mA=5.10/(4.7*.967)*150./4200.,uncertain_mA=10.)
+        R164_gate150us_mA=5.10/(4.42*.9875)*150./4200.,
+        R164_MR600us_mA=.031*5.10*600./4200.,uncertain_mA=10.)
+
+
+def losses(emit):
+    # Assign the entire 600us extra conductance debit to the collapse
+    # before evaluating the final 4.2ms endpoint. run_gate independently
+    # challenges the time-domain envelope with the 150us gate debit.
+    demand=reserve()
     emit("residual-demand",[dict(component=k,allowance_mA=v,charge_uC=v*4.2) for k,v in demand.items()]+
          [dict(component="C409_one_fill",allowance_mA=3.78*7.332/4.2,charge_uC=3.78*7.332)])
     total=sum(demand.values())

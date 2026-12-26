@@ -19,11 +19,21 @@ def imu_land(src):
     out=out.replace('(size 0.575 0.35)','(size 0.475 0.25)').replace('(size 0.35 0.575)','(size 0.25 0.475)')
     return out.replace('smd allow_soldermask_bridges','smd').replace('(solder_paste_ratio -0.05)','(solder_paste_ratio -0.03)')
 
+def rncf(text):
+    return text.replace('RNCF0603TKY4K99 / C3942722 E9.5.', 'RNCF0603TKW4K99 E9.20.').replace(
+        '0603 calibration RNCF0603TKY4K99', '0603 calibration RNCF0603TKW4K99').replace(
+        'https://jlcpcb.com/partdetail/C3942722','https://seielect.com/Catalog/SEI-RNCF.pdf')
+
 def libraries(cad,parts):
+    lead=cad/'libraries/RevB.pretty/E95_R1401.kicad_mod'
+    fresh=rncf(lead.read_text())
+    assert parts['R1401']['MPN'] in fresh and 'C3942722' not in fresh
+    lead.write_text(fresh)
     # KOA RN73H §3-3 symmetric reflow, GCM18 (Murata Table 2), and
     # a separate PLTU 0805 review envelope for the e1 wraparound grade.
     for name,pitch,a,b,xmax,ymax,x,y,description in (
             ('E920_RN73H_1J',.75,.50,.60,1.25,.70,.8,.4,'KOA RN73H 1J, symmetric reflow'),
+            ('E920_GCM31_C0G',1.475,1.05,1.60,2.25,1.15,1.6,.80,'GCM31C5C1H823FA16-01A Table 2, 1206 C0G +/-0.2, reflow'),
             ('E920_GCM18_C0G',.675,.65,.75,1.25,.70,.8,.4,'Murata GCM18 C0G, reflow'),
             ('E920_CGA3',.725,.75,.75,1.35,.70,.8,.4,'TDK CGA3, reflow'),
             ('E920_CGA4',.925,.85,1.15,1.60,1.,1.,.625,'TDK CGA4, reflow'),
@@ -31,6 +41,9 @@ def libraries(cad,parts):
             ('E920_KEMET_0603',.80,.95,1.,1.525,.75,.80,.40,'KEMET 0603 MLCC nominal B'),
             ('E920_KEMET_0805',.90,1.15,1.45,1.725,1.025,1.,.625,'KEMET 0805 MLCC nominal B'),
             ('E920_KEMET_1210',1.50,1.15,2.70,2.325,1.60,1.60,1.25,'KEMET 1210 MLCC nominal B'),
+            ('E920_CRCW0805HP',.975,.95,1.45,1.70,.975,1.,.625,'Vishay 20043 page 9 CRCW0805-HP e3 reflow'),
+            ('E920_CRCW1206HP',1.275,1.05,1.80,2.05,1.15,1.55,.8,'Vishay 20043 page 9 CRCW1206-HP e3 reflow'),
+            ('E920_CRCW0603HP',.75,.75,1.,1.40,.75,.8,.425,'Vishay 20043 page 9 CRCW0603-HP e3 reflow'),
             ('E920_TNPW_0603',.80,.90,1.,1.50,.75,.775,.425,'Vishay 28950 TNPW 0603 IPC reflow'),
             ('E920_MURATA_1608',.675,.65,.75,1.25,.70,.8,.4,'Murata GCM18 and GRM18 ±0.10, reflow'),
             ('E920_PLTU0805',.9125,.825,1.40,1.6,.975,1.016,.635,'Vishay PLTU0805, e1 wraparound')):
@@ -40,24 +53,10 @@ def libraries(cad,parts):
                f'(fp_text value "{name}" (at 0 1.28) (layer "F.Fab") hide (effects (font (size .55 .55) (thickness .08))))']
         for dx,dy,layer,width in ((xmax,ymax,'F.CrtYd',.05),(x,y,'F.Fab',.08)):
             lines.append(f'(fp_rect (start {-dx} {-dy}) (end {dx} {dy}) (stroke (width {width}) (type default)) (fill none) (layer "{layer}"))')
-        radius=.25 if name.startswith(('E920_KEMET_','E920_TNPW_')) else .125
+        radius=.25 if name.startswith(('E920_KEMET_','E920_TNPW_','E920_CRCW0603HP','E920_CRCW0805HP','E920_CRCW1206HP')) else .125
         for n,px in enumerate((-pitch,pitch),1):
             lines.append(f'(pad "{n}" smd roundrect (at {px} 0) (size {a} {b}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio {radius}))')
         (cad/'libraries/RevB.pretty'/(name+'.kicad_mod')).write_text(chr(10).join(lines+[')'])+chr(10))
-
-    # Panasonic ERA3V maximum 1.75 x .90 x .55 mm. Dedicated 1608
-    # reflow pattern G/Y/X/Z .80 / .65 / .95 / 2.10. Confirm on stencil.
-    name='E920_ERA3V_0603'
-    assert parts['R810']['Footprint']=='RevB:'+name
-    lines=[f'(footprint "{name}" (version 20241229) (generator pcbnew) (layer "F.Cu")',
-           '(descr "Panasonic ERA3V 0603. Gap .80 mm, lands .65 x .95. Verify with first assembly.") (attr smd)',
-           '(fp_text reference "REF**" (at 0 -1.18) (layer "F.Fab") (effects (font (size .55 .55) (thickness .08))))',
-           f'(fp_text value "{name}" (at 0 1.18) (layer "F.Fab") hide (effects (font (size .55 .55) (thickness .08))))']
-    for x,y,layer,width in ((1.475,.725,'F.CrtYd',.05),(.80,.40,'F.Fab',.08)):
-        lines.append(f'(fp_rect (start {-x} {-y}) (end {x} {y}) (stroke (width {width}) (type default)) (fill none) (layer "{layer}"))')
-    for n,x in enumerate((-.725,.725),1):
-        lines.append(f'(pad "{n}" smd roundrect (at {x} 0) (size .65 .95) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio .125))')
-    (cad/'libraries/RevB.pretty'/(name+'.kicad_mod')).write_text(chr(10).join(lines+[')'])+chr(10))
 
     # Vishay 20035 page 11 reflow. G/Y/X/Z 0.45 / 0.60 / 0.60 / 1.65.
     name='E920_CRCW0402'
@@ -146,6 +145,9 @@ def placed(b,k):
     counts=Counter()
     for f in b.GetFootprints():
         r=f.GetReference()
+        if r=='R1401':
+            f.SetLibDescription(rncf(f.GetLibDescription()))
+            f.SetKeywords(rncf(f.GetKeywords()))
         if r=='U1301':
             f.SetLibDescription(IMU)
             f.SetAttributes(f.GetAttributes()&~k.FP_ALLOW_SOLDERMASK_BRIDGES)

@@ -1,0 +1,123 @@
+{
+  "244-RUN-buffer.cir": "9c8d03808eb7d2ec26ec0c708f489d6c5e089fb18d9b235542c335b25cb3cdca",
+  "GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "RUN-buffer.cir": "6c7ed59c254967d97a560371239ffceeb06ff5db8c7c95fa602b8814fd67a847",
+  "max_step_change_us": 0.0031,
+  "native.xml": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
+  "paired_steps": 144,
+  "reset-edges-HOLD.csv": "df32a1422ee1b9983283974a158622d99a6c05d22f07aabe01ca7057057d9104",
+  "reset-field-HOLD.csv": "ecf9d0a716b5f3a4de55cccdcdc320724bcb3d251a32e92e855e73399dc9402b",
+  "results": {
+    "244": {
+      "air": {
+        "edge_count": 144,
+        "edge_misses": 0,
+        "fixed_count": 22,
+        "fixed_misses": 0,
+        "worst_edge_us": 0.9868,
+        "worst_fixed_us": 0.8447
+      },
+      "all_stacks": {
+        "edge_count": 432,
+        "edge_misses": 5,
+        "fixed_count": 66,
+        "fixed_misses": 10,
+        "worst_edge_us": -0.5778,
+        "worst_fixed_us": -8.6562
+      },
+      "extended": {
+        "edge_count": 864,
+        "edge_misses": 11,
+        "fixed_count": 132,
+        "fixed_misses": 22,
+        "worst_edge_us": -0.9907,
+        "worst_fixed_us": -10.3941
+      },
+      "rows": 996
+    },
+    "245": {
+      "air": {
+        "edge_count": 144,
+        "edge_misses": 0,
+        "fixed_count": 22,
+        "fixed_misses": 0,
+        "worst_edge_us": 2.1709,
+        "worst_fixed_us": 2.1699
+      },
+      "all_stacks": {
+        "edge_count": 432,
+        "edge_misses": 0,
+        "fixed_count": 66,
+        "fixed_misses": 0,
+        "worst_edge_us": 0.9708,
+        "worst_fixed_us": 0.4888
+      },
+      "extended": {
+        "edge_count": 864,
+        "edge_misses": 0,
+        "fixed_count": 132,
+        "fixed_misses": 3,
+        "worst_edge_us": 0.0699,
+        "worst_fixed_us": -0.4201
+      },
+      "rows": 996
+    },
+    "247": {
+      "air": {
+        "edge_count": 114,
+        "edge_misses": 0,
+        "fixed_count": 17,
+        "fixed_misses": 0,
+        "worst_edge_us": 2.0884,
+        "worst_fixed_us": 2.0884
+      },
+      "all_stacks": {
+        "edge_count": 342,
+        "edge_misses": 0,
+        "fixed_count": 51,
+        "fixed_misses": 0,
+        "worst_edge_us": 1.9804,
+        "worst_fixed_us": 1.9794
+      },
+      "extended": {
+        "edge_count": 1032,
+        "edge_misses": 0,
+        "fixed_count": 156,
+        "fixed_misses": 0,
+        "worst_edge_us": 0.7673,
+        "worst_fixed_us": 0.7643
+      },
+      "rows": 1188
+    },
+    "issued": {
+      "air": {
+        "edge_count": 114,
+        "edge_misses": 0,
+        "fixed_count": 17,
+        "fixed_misses": 0,
+        "worst_edge_us": 3.5178,
+        "worst_fixed_us": 3.5173
+      },
+      "all_stacks": {
+        "edge_count": 342,
+        "edge_misses": 0,
+        "fixed_count": 51,
+        "fixed_misses": 0,
+        "worst_edge_us": 3.43,
+        "worst_fixed_us": 3.4199
+      },
+      "extended": {
+        "edge_count": 1032,
+        "edge_misses": 0,
+        "fixed_count": 156,
+        "fixed_misses": 0,
+        "worst_edge_us": 2.6842,
+        "worst_fixed_us": 2.6802
+      },
+      "rows": 1188
+    }
+  },
+  "rows": 4368,
+  "status": "HOLD",
+  "threshold.py": "e3c1e702fad695c9be2278e827d6999eb13819f3b391989b183fde6f3d9d5782"
+}

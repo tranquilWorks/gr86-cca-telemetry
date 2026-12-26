@@ -1,4 +1,4 @@
-"""Independent settled-state model of U802, U803 and U804.
+"""Control of only the U802, U803 and U804 subcircuit. See veto_state for the full system.
 Do not extrapolate Boolean behavior through undefined supply levels or pulses.
 """
 from itertools import product
@@ -20,7 +20,7 @@ def edge(q,old,req,good,card,defeat=""):
 
 def sequence(emit):
     table=[]
-    variants=("fitted","clear-open","level-only","short-S4","no-card-veto")
+    variants=("pre-latch","clear-open","level-only","short-S4","no-card-veto")
     for mode in variants:
         for q,old,req,good,card in product((False,True),repeat=5):
             mem,power,bus=edge(q,old,req,good,card,mode)
@@ -30,7 +30,7 @@ def sequence(emit):
             table.append(dict(mode=mode,priorQ=q,prior_request=old,request=req,rail_valid=good,
                              socket_tracks=card,Q=mem,ON=power,signals=bus,expected=right))
     for mode in variants:
-        require(all(d["expected"] for d in table if d["mode"]==mode)==(mode=="fitted"),
+        require(all(d["expected"] for d in table if d["mode"]==mode)==(mode=="pre-latch"),
                 "gate defeat "+mode)
     emit("gates",table)
     # Explicit unknown initial latch state. Do not require it to power up low.

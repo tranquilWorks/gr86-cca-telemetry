@@ -11,11 +11,11 @@ def supervisor(emit):
     # Include the former U1401 input allocation and the new open RESET leakage.
     high=[]
     for v,r,mr,leak,oppose in product(VOLTAGES,(100000.,180000.,330000.),
-                (30000.,45000.,90000.,180000.,1e12),(16.85,40.),(0.,.020,.050)):
+                (30000.,45000.,90000.,180000.,1e12),(16.85,18.85,40.),(0.,.020,.050)):
         minimum=r*.965
         maximum=r*1.035
         up=4855.1
-        lo=21274.
+        lo=22317.5
         valid=v-oppose
         highrail=v+oppose
         # U1402 sinks to zero. Ignore its beneficial MR pullup. Apply the
@@ -27,7 +27,7 @@ def supervisor(emit):
         # greater rail during a fall, independent of the RESET response.
         pull=1/4544.9+1/mr+1/minimum
         current=pull*highrail+leak*1e-6
-        saturated=current/(pull+1/22726+1/150)
+        saturated=current/(pull+1/22882.5+1/150)
         low=max(.175,saturated)
         # With U1402 released use the weaker PG high from above. Bound
         # U1402's open-drain leakage and U1401's input leakage again.
@@ -49,12 +49,12 @@ def supervisor(emit):
                 EN_50pF_us_after_PG_low=decay))
     emit("supervisor",high)
     fitted=[r for r in high if r["R1405_ohm"]==180000 and r["MR_ohm"]>=45000 and
-            r["net_leak_uA"]<=16.85 and r["opposed_each_mV"]<=20]
+            r["net_leak_uA"]<=18.85 and r["opposed_each_mV"]<=20]
     for key in ("GPIO48_high_mV","MR_Schmitt_high_mV","charger_high_mV","PG_1mA_spare_uA",
                 "MR_low_mV","GPIO48_low_mV","charger_low_mV","EN_reset_mV","EN_high_mV","EN_loss_mV"):
         require(min(r[key] for r in fitted)>0,key)
     require(any(r["GPIO48_high_mV"]<0 for r in high if r["R1405_ohm"]==100000
-            and r["opposed_each_mV"]==20 and r["net_leak_uA"]<=16.85),"100k PG control")
+            and r["opposed_each_mV"]==20 and r["net_leak_uA"]<=18.85),"100k PG control")
     print("PG against opposed supplies, mV, uA, EN decay at 50pF us",
           min(r["GPIO48_high_mV"] for r in fitted),min(r["PG_1mA_spare_uA"] for r in fitted),
           max(r["EN_50pF_us_after_PG_low"] for r in fitted))
@@ -68,7 +68,7 @@ def supervisor(emit):
                                 (137000.,180000.,1.e12),(30000.,45000.,90000.),(False,True)):
         hi=v+.02
         up=1/4544.9+1/mr
-        pg=(hi*up+16.85e-6)/(up+1/22726+1/((180000+r)*1.035))
+        pg=(hi*up+18.85e-6)/(up+1/22882.5+1/((180000+r)*1.035))
         en=(pg/173700+.5e-6)/(1/173700+1/(r*1.035))+.01
         # Count as if loaded by a source at PG's entire upstream supply.
         current=hi*1e6/173700+.50
@@ -92,9 +92,9 @@ def supervisor(emit):
     # U802 SEL ≤2, U805 A ≤5, ESP pad 0.05 uA at 25C. Test 13 uA also,
     # allowing Ioff ≤10 per buffer input. No logic claim below valid VDD.
     reset=[]
-    for v,nom,leak,pu in product(VOLTAGES,(14700.,22000.,100000.),
+    for v,nom,leak,pu in product(VOLTAGES,(14700.,22000.,22600.,100000.),
             (7.05,8.,13.,20.,25.),(1.e12,100000.,45000.,20000.)):
-        tol=.035 if nom==14700 else .033
+        tol=.035 if nom==14700 else .0125 if nom==22600 else .033
         hi=nom*(1+tol)
         low=nom*(1-tol)
         parallel=1/(1/hi+1/pu)
@@ -108,29 +108,29 @@ def supervisor(emit):
             low_ohm_max=(.45-.1*v)/(leak*1e-6+v/pu),
             discharge_25pF_us=parallel*25e-6*log((v-off)/(.45-off)) if off<.45 else ""))
     emit("request",reset)
-    fitted=[r for r in reset if r["R808_ohm"]==22000 and r["pullup_ohm"]>1e10 and r["inject_uA"]<=13]
+    fitted=[r for r in reset if r["R808_ohm"]==22600 and r["pullup_ohm"]>1e10 and r["inject_uA"]<=13]
     require(min(r["selector_reset_mV"] for r in fitted)>150 and
-            any(r["selector_reset_mV"]<0 and r["pullup_ohm"]<1e10 for r in reset if r["R808_ohm"]==22000)
-            and any(r["selector_reset_mV"]<0 and r["inject_uA"]>=20 for r in reset if r["R808_ohm"]==22000),
+            any(r["selector_reset_mV"]<0 and r["pullup_ohm"]<1e10 for r in reset if r["R808_ohm"]==22600)
+            and any(r["selector_reset_mV"]<0 and r["inject_uA"]>=20 for r in reset if r["R808_ohm"]==22600),
             "MTMS defaults and controls")
 
     # Stack mutually exclusive asserted and inhibited loads to avoid
     # requiring relative shutdown phase or credit for reduced R508 current.
     power=[]
-    for v,r808,r1405,mr in product(VOLTAGES,(14700.,22000.),(100000.,180000.),
+    for v,r808,r1405,mr in product(VOLTAGES,(14700.,22000.,22600.),(100000.,180000.),
                 (30000.,45000.,90000.,180000.)):
-        fixed=(v*1e6/(7500*.9875)+v*1e6/RMIN+v*1e6/(22000*.967)+
-               v*1e6/(33200*.996875+20000*.99765-.25)+1010.+179.)
-        req=v*1e6/(r808*(.965 if r808==14700 else .967))
+        fixed=(v*1e6/(7680*.9875)+v*1e6/RMIN+v*1e6/(22600*.9875)+
+               v*1e6/(33200*.996875+20000*.99765-.25)+1010.+179.+9.05)
+        req=v*1e6/(r808*(.965 if r808==14700 else .9875 if r808==22600 else .967))
         # 1.5 VDD, 1.25 SENSE, .3 RESET and .2 EN uA. Count additional
         # sensor_enable current and a grounded MR independently.
         extra=1.5+1.25+.3+.2+v*1e6/(r1405*.965)+v*1e6/mr
         total=fixed+req+extra
         power.append(dict(V=v,R808_ohm=r808,R1405_ohm=r1405,MR_ohm=mr,
             fixed_uA=fixed,request_uA=req,increment_uA=extra,peak_static_uA=total,
-            spare_uA=3000-total,maximum_added_C_nF=156))
+            spare_uA=3000-total,maximum_added_C_nF=468))
     emit("supervisor-load",power)
-    good=[r for r in power if r["R808_ohm"]==22000 and r["R1405_ohm"]==180000 and r["MR_ohm"]>=45000]
+    good=[r for r in power if r["R808_ohm"]==22600 and r["R1405_ohm"]==180000 and r["MR_ohm"]>=45000]
     require(min(r["spare_uA"] for r in good)>13 and any(r["spare_uA"]<0 for r in power
             if r["R808_ohm"]==14700 and r["MR_ohm"]>=45000),"supervisor power")
     print("Revised static logic demand spare uA",min(r["spare_uA"] for r in good))

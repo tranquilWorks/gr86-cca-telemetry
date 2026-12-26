@@ -13,6 +13,14 @@ LIMITS={
  'U152':(105.,0.,'local ambient proxy'),'R125':(125.,220.,'film P70 proxy'),
  'R134':(125.,550.,'film P70 proxy'),'R126':(155.,680.,'film P70 proxy'),
  'U1402':(125.,0.,'local ambient proxy'),
+ # TI TPS709 DBV psiJB is 38.7, thetaJB is 39.5 K/W.
+ # All terms are sensitivity estimates, never package guarantees.
+ 'U405':(125.,39.5,'junction proxy'),
+ 'U406':(125.,0.,'local ambient proxy'),'U1404':(125.,0.,'local ambient proxy'),
+ 'C408':(125.,0.,'case before ripple'),'C409':(125.,0.,'case before ripple'),
+ 'C411':(125.,0.,'case before ripple'),
+ 'R413':(155.,340.,'film P70 proxy'),'R415':(155.,170.,'film P70 proxy'),
+ 'R1409':(155.,170.,'film P70 proxy'),
  'U201':(85.,0.,'local ambient proxy'),'C407':(85.,0.,'case at <=4V'),
  'C162':(105.,0.,'case before ripple'),
  'C131':(125.,0.,'case before ripple'),'C136':(125.,0.,'case before ripple'),
@@ -48,7 +56,7 @@ def estimates():
 
 
 def capacitor():
-    records=[r for n in ('pwm-storage','pwm80-storage') for r in read(E/('buck/'+n+'-HOLD.csv'))]
+    records=[r for n in ('pwm-storage','pwm80-storage','pwm-wide-storage','pwm80-wide-storage') for r in read(E/('buck/'+n+'-HOLD.csv'))]
     temps=read(HERE/'spread-HOLD.csv')
     for ref in ('C162','C131','C136'):
         bulk=ref=='C162'

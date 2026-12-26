@@ -1,0 +1,453 @@
+E920 R164 and opposed RUN handoff
+.options method=gear reltol=.0002
+Vbias hold 0 5.1
+Vraw3 src3 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw3 FIND v(raw3) AT=85u
+.meas tran gateini3 FIND v(gate3) AT=59.99u
+.meas tran gatecut3 FIND v(gate3) AT=85.0u
+.meas tran gateend3 FIND v(gate3) AT=299.0u
+.meas tran vbini3 FIND v(vb3) AT=59.99u
+.meas tran vbcut3 FIND v(vb3) AT=85.0u
+.meas tran vbend3 FIND v(vb3) AT=299.0u
+Vctl3 ctrl3 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw3 0 raw3 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg3 r3 0 0.05
+Bo3 0 raw3 I=v(ctrl3)*max(-0.05m,min(2.0m,(v(src3)-v(raw3))/31))
+Cout3 raw3 0 20p
+R159x3 raw3 far3 1144.125
+R166x3 far3 en3 626.7375
+R167x3 en3 0 2349
+Cen3 en3 0 100p
+Ien3 en3 0 10.0u
+Igate3 r3 far3 -2u
+Cgs3 far3 r3 2800.0p
+Cgd3 far3 ds3 157.0p
+Bchannel3 ds3 r3 I=v(ds3,r3)*(2e-8+min(2,250u/0.4*exp(min(12,(v(far3,r3)-0.4)/.035))))
+R164x3 hold ds3 4475.25
+Cd3 ds3 r3 1300p
+Id3 ds3 r3 -11u
+Bdiff3 vb3 0 V=v(ds3,r3)
+Bgate3 gate3 0 V=v(far3,r3)
+.meas tran final3 FIND v(vb3) AT=299u
+.meas tran high3 FIND v(en3) AT=84u
+.meas tran en3 WHEN v(en3)=1.10 RISE=1
+.meas tran stop3 WHEN v(en3)=.90 FALL=1
+.meas tran inhibit3 WHEN v(vb3)=.3 FALL=1
+.meas tran release3 WHEN v(vb3)=.3 RISE=1
+.meas tran gate3 WHEN v(gate3)=.55 FALL=1
+.meas tran strong3 WHEN v(vb3)=2.5 RISE=1
+Rmr3 input3 pu3 19845.0
+R827x3 raw3 path3 987.5
+Cb3 path3 0 60p
+R829x3 path3 input3 67248.75
+Cextra3 input3 0 50.0p
+Vpu3 pu3 0 -0.08
+Vref3 ref3 pu3 3.49
+R831x3 ref3 input3 458250.0
+Ibias3 0 input3 1.0u
+.meas tran rh3 WHEN v(raw3)=2.502 FALL=1
+.meas tran rx3 WHEN v(raw3)=2.523 FALL=1
+.meas tran rl3 WHEN v(raw3)=0.3 FALL=1
+.meas tran od3 WHEN v(input3)=0.2904 FALL=1
+.meas tran vl3 WHEN v(input3)=0.3904 FALL=1
+.meas tran vh3 WHEN v(input3)=0.43 FALL=1
+.meas tran rawend3 FIND v(raw3) AT=299u
+.meas tran rawhi3 FIND v(raw3) AT=84u
+Cmr3 raw3 0 30.0p
+.meas tran reset3 WHEN v(input3)=.82 FALL=1
+.meas tran finalmr3 FIND v(input3) AT=299u
+.meas tran ready3 FIND v(input3) AT=84u
+Vraw7 src7 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw7 FIND v(raw7) AT=85u
+.meas tran gateini7 FIND v(gate7) AT=59.99u
+.meas tran gatecut7 FIND v(gate7) AT=85.0u
+.meas tran gateend7 FIND v(gate7) AT=299.0u
+.meas tran vbini7 FIND v(vb7) AT=59.99u
+.meas tran vbcut7 FIND v(vb7) AT=85.0u
+.meas tran vbend7 FIND v(vb7) AT=299.0u
+Vctl7 ctrl7 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw7 0 raw7 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg7 r7 0 0.05
+Bo7 0 raw7 I=v(ctrl7)*max(-0.05m,min(2.0m,(v(src7)-v(raw7))/31))
+Cout7 raw7 0 20p
+R159x7 raw7 far7 1144.125
+R166x7 far7 en7 626.7375
+R167x7 en7 0 2349
+Cen7 en7 0 100p
+Ien7 en7 0 10.0u
+Igate7 r7 far7 -2u
+Cgs7 far7 r7 2800.0p
+Cgd7 far7 ds7 157.0p
+Bchannel7 ds7 r7 I=v(ds7,r7)*(2e-8+min(2,250u/0.4*exp(min(12,(v(far7,r7)-0.4)/.035))))
+R164x7 hold ds7 4475.25
+Cd7 ds7 r7 2600p
+Id7 ds7 r7 -11u
+Bdiff7 vb7 0 V=v(ds7,r7)
+Bgate7 gate7 0 V=v(far7,r7)
+.meas tran final7 FIND v(vb7) AT=299u
+.meas tran high7 FIND v(en7) AT=84u
+.meas tran en7 WHEN v(en7)=1.10 RISE=1
+.meas tran stop7 WHEN v(en7)=.90 FALL=1
+.meas tran inhibit7 WHEN v(vb7)=.3 FALL=1
+.meas tran release7 WHEN v(vb7)=.3 RISE=1
+.meas tran gate7 WHEN v(gate7)=.55 FALL=1
+.meas tran strong7 WHEN v(vb7)=2.5 RISE=1
+Rmr7 input7 pu7 19845.0
+R827x7 raw7 path7 987.5
+Cb7 path7 0 60p
+R829x7 path7 input7 67248.75
+Cextra7 input7 0 50.0p
+Vpu7 pu7 0 -0.08
+Vref7 ref7 pu7 3.49
+R831x7 ref7 input7 458250.0
+Ibias7 0 input7 1.0u
+.meas tran rh7 WHEN v(raw7)=2.502 FALL=1
+.meas tran rx7 WHEN v(raw7)=2.523 FALL=1
+.meas tran rl7 WHEN v(raw7)=0.3 FALL=1
+.meas tran od7 WHEN v(input7)=0.2904 FALL=1
+.meas tran vl7 WHEN v(input7)=0.3904 FALL=1
+.meas tran vh7 WHEN v(input7)=0.43 FALL=1
+.meas tran rawend7 FIND v(raw7) AT=299u
+.meas tran rawhi7 FIND v(raw7) AT=84u
+Cmr7 raw7 0 30.0p
+.meas tran reset7 WHEN v(input7)=.82 FALL=1
+.meas tran finalmr7 FIND v(input7) AT=299u
+.meas tran ready7 FIND v(input7) AT=84u
+Vraw11 src11 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw11 FIND v(raw11) AT=85u
+.meas tran gateini11 FIND v(gate11) AT=59.99u
+.meas tran gatecut11 FIND v(gate11) AT=85.0u
+.meas tran gateend11 FIND v(gate11) AT=299.0u
+.meas tran vbini11 FIND v(vb11) AT=59.99u
+.meas tran vbcut11 FIND v(vb11) AT=85.0u
+.meas tran vbend11 FIND v(vb11) AT=299.0u
+Vctl11 ctrl11 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw11 0 raw11 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg11 r11 0 0.05
+Bo11 0 raw11 I=v(ctrl11)*max(-0.05m,min(2.0m,(v(src11)-v(raw11))/31))
+Cout11 raw11 0 20p
+R159x11 raw11 far11 1144.125
+R166x11 far11 en11 626.7375
+R167x11 en11 0 2349
+Cen11 en11 0 100p
+Ien11 en11 0 10.0u
+Igate11 r11 far11 -2u
+Cgs11 far11 r11 2800.0p
+Cgd11 far11 ds11 157.0p
+Bchannel11 ds11 r11 I=v(ds11,r11)*(2e-8+min(2,250u/1.0*exp(min(12,(v(far11,r11)-1.0)/.035))))
+R164x11 hold ds11 4475.25
+Cd11 ds11 r11 1300p
+Id11 ds11 r11 -11u
+Bdiff11 vb11 0 V=v(ds11,r11)
+Bgate11 gate11 0 V=v(far11,r11)
+.meas tran final11 FIND v(vb11) AT=299u
+.meas tran high11 FIND v(en11) AT=84u
+.meas tran en11 WHEN v(en11)=1.10 RISE=1
+.meas tran stop11 WHEN v(en11)=.90 FALL=1
+.meas tran inhibit11 WHEN v(vb11)=.3 FALL=1
+.meas tran release11 WHEN v(vb11)=.3 RISE=1
+.meas tran gate11 WHEN v(gate11)=.55 FALL=1
+.meas tran strong11 WHEN v(vb11)=2.5 RISE=1
+Rmr11 input11 pu11 19845.0
+R827x11 raw11 path11 987.5
+Cb11 path11 0 60p
+R829x11 path11 input11 67248.75
+Cextra11 input11 0 50.0p
+Vpu11 pu11 0 -0.08
+Vref11 ref11 pu11 3.49
+R831x11 ref11 input11 458250.0
+Ibias11 0 input11 1.0u
+.meas tran rh11 WHEN v(raw11)=2.502 FALL=1
+.meas tran rx11 WHEN v(raw11)=2.523 FALL=1
+.meas tran rl11 WHEN v(raw11)=0.3 FALL=1
+.meas tran od11 WHEN v(input11)=0.2904 FALL=1
+.meas tran vl11 WHEN v(input11)=0.3904 FALL=1
+.meas tran vh11 WHEN v(input11)=0.43 FALL=1
+.meas tran rawend11 FIND v(raw11) AT=299u
+.meas tran rawhi11 FIND v(raw11) AT=84u
+Cmr11 raw11 0 30.0p
+.meas tran reset11 WHEN v(input11)=.82 FALL=1
+.meas tran finalmr11 FIND v(input11) AT=299u
+.meas tran ready11 FIND v(input11) AT=84u
+Vraw15 src15 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw15 FIND v(raw15) AT=85u
+.meas tran gateini15 FIND v(gate15) AT=59.99u
+.meas tran gatecut15 FIND v(gate15) AT=85.0u
+.meas tran gateend15 FIND v(gate15) AT=299.0u
+.meas tran vbini15 FIND v(vb15) AT=59.99u
+.meas tran vbcut15 FIND v(vb15) AT=85.0u
+.meas tran vbend15 FIND v(vb15) AT=299.0u
+Vctl15 ctrl15 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw15 0 raw15 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg15 r15 0 0.05
+Bo15 0 raw15 I=v(ctrl15)*max(-0.05m,min(2.0m,(v(src15)-v(raw15))/31))
+Cout15 raw15 0 20p
+R159x15 raw15 far15 1144.125
+R166x15 far15 en15 626.7375
+R167x15 en15 0 2349
+Cen15 en15 0 100p
+Ien15 en15 0 10.0u
+Igate15 r15 far15 -2u
+Cgs15 far15 r15 2800.0p
+Cgd15 far15 ds15 157.0p
+Bchannel15 ds15 r15 I=v(ds15,r15)*(2e-8+min(2,250u/1.0*exp(min(12,(v(far15,r15)-1.0)/.035))))
+R164x15 hold ds15 4475.25
+Cd15 ds15 r15 2600p
+Id15 ds15 r15 -11u
+Bdiff15 vb15 0 V=v(ds15,r15)
+Bgate15 gate15 0 V=v(far15,r15)
+.meas tran final15 FIND v(vb15) AT=299u
+.meas tran high15 FIND v(en15) AT=84u
+.meas tran en15 WHEN v(en15)=1.10 RISE=1
+.meas tran stop15 WHEN v(en15)=.90 FALL=1
+.meas tran inhibit15 WHEN v(vb15)=.3 FALL=1
+.meas tran release15 WHEN v(vb15)=.3 RISE=1
+.meas tran gate15 WHEN v(gate15)=.55 FALL=1
+.meas tran strong15 WHEN v(vb15)=2.5 RISE=1
+Rmr15 input15 pu15 19845.0
+R827x15 raw15 path15 987.5
+Cb15 path15 0 60p
+R829x15 path15 input15 67248.75
+Cextra15 input15 0 50.0p
+Vpu15 pu15 0 -0.08
+Vref15 ref15 pu15 3.49
+R831x15 ref15 input15 458250.0
+Ibias15 0 input15 1.0u
+.meas tran rh15 WHEN v(raw15)=2.502 FALL=1
+.meas tran rx15 WHEN v(raw15)=2.523 FALL=1
+.meas tran rl15 WHEN v(raw15)=0.3 FALL=1
+.meas tran od15 WHEN v(input15)=0.2904 FALL=1
+.meas tran vl15 WHEN v(input15)=0.3904 FALL=1
+.meas tran vh15 WHEN v(input15)=0.43 FALL=1
+.meas tran rawend15 FIND v(raw15) AT=299u
+.meas tran rawhi15 FIND v(raw15) AT=84u
+Cmr15 raw15 0 30.0p
+.meas tran reset15 WHEN v(input15)=.82 FALL=1
+.meas tran finalmr15 FIND v(input15) AT=299u
+.meas tran ready15 FIND v(input15) AT=84u
+Vraw19 src19 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw19 FIND v(raw19) AT=85u
+.meas tran gateini19 FIND v(gate19) AT=59.99u
+.meas tran gatecut19 FIND v(gate19) AT=85.0u
+.meas tran gateend19 FIND v(gate19) AT=299.0u
+.meas tran vbini19 FIND v(vb19) AT=59.99u
+.meas tran vbcut19 FIND v(vb19) AT=85.0u
+.meas tran vbend19 FIND v(vb19) AT=299.0u
+Vctl19 ctrl19 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw19 0 raw19 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg19 r19 0 -0.05
+Bo19 0 raw19 I=v(ctrl19)*max(-0.05m,min(2.0m,(v(src19)-v(raw19))/31))
+Cout19 raw19 0 20p
+R159x19 raw19 far19 1144.125
+R166x19 far19 en19 626.7375
+R167x19 en19 0 2349
+Cen19 en19 0 100p
+Ien19 en19 0 -10.0u
+Igate19 r19 far19 2u
+Cgs19 far19 r19 2800.0p
+Cgd19 far19 ds19 157.0p
+Bchannel19 ds19 r19 I=v(ds19,r19)*(2e-8+min(2,250u/0.4*exp(min(12,(v(far19,r19)-0.4)/.035))))
+R164x19 hold ds19 4475.25
+Cd19 ds19 r19 1300p
+Id19 ds19 r19 11u
+Bdiff19 vb19 0 V=v(ds19,r19)
+Bgate19 gate19 0 V=v(far19,r19)
+.meas tran final19 FIND v(vb19) AT=299u
+.meas tran high19 FIND v(en19) AT=84u
+.meas tran en19 WHEN v(en19)=1.10 RISE=1
+.meas tran stop19 WHEN v(en19)=.90 FALL=1
+.meas tran inhibit19 WHEN v(vb19)=.3 FALL=1
+.meas tran release19 WHEN v(vb19)=.3 RISE=1
+.meas tran gate19 WHEN v(gate19)=.55 FALL=1
+.meas tran strong19 WHEN v(vb19)=2.5 RISE=1
+Rmr19 input19 pu19 19845.0
+R827x19 raw19 path19 987.5
+Cb19 path19 0 60p
+R829x19 path19 input19 67248.75
+Cextra19 input19 0 50.0p
+Vpu19 pu19 0 -0.08
+Vref19 ref19 pu19 3.49
+R831x19 ref19 input19 458250.0
+Ibias19 0 input19 1.0u
+.meas tran rh19 WHEN v(raw19)=2.502 FALL=1
+.meas tran rx19 WHEN v(raw19)=2.523 FALL=1
+.meas tran rl19 WHEN v(raw19)=0.3 FALL=1
+.meas tran od19 WHEN v(input19)=0.2904 FALL=1
+.meas tran vl19 WHEN v(input19)=0.3904 FALL=1
+.meas tran vh19 WHEN v(input19)=0.43 FALL=1
+.meas tran rawend19 FIND v(raw19) AT=299u
+.meas tran rawhi19 FIND v(raw19) AT=84u
+Cmr19 raw19 0 30.0p
+.meas tran reset19 WHEN v(input19)=.82 FALL=1
+.meas tran finalmr19 FIND v(input19) AT=299u
+.meas tran ready19 FIND v(input19) AT=84u
+Vraw23 src23 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw23 FIND v(raw23) AT=85u
+.meas tran gateini23 FIND v(gate23) AT=59.99u
+.meas tran gatecut23 FIND v(gate23) AT=85.0u
+.meas tran gateend23 FIND v(gate23) AT=299.0u
+.meas tran vbini23 FIND v(vb23) AT=59.99u
+.meas tran vbcut23 FIND v(vb23) AT=85.0u
+.meas tran vbend23 FIND v(vb23) AT=299.0u
+Vctl23 ctrl23 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw23 0 raw23 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg23 r23 0 -0.05
+Bo23 0 raw23 I=v(ctrl23)*max(-0.05m,min(2.0m,(v(src23)-v(raw23))/31))
+Cout23 raw23 0 20p
+R159x23 raw23 far23 1144.125
+R166x23 far23 en23 626.7375
+R167x23 en23 0 2349
+Cen23 en23 0 100p
+Ien23 en23 0 -10.0u
+Igate23 r23 far23 2u
+Cgs23 far23 r23 2800.0p
+Cgd23 far23 ds23 157.0p
+Bchannel23 ds23 r23 I=v(ds23,r23)*(2e-8+min(2,250u/0.4*exp(min(12,(v(far23,r23)-0.4)/.035))))
+R164x23 hold ds23 4475.25
+Cd23 ds23 r23 2600p
+Id23 ds23 r23 11u
+Bdiff23 vb23 0 V=v(ds23,r23)
+Bgate23 gate23 0 V=v(far23,r23)
+.meas tran final23 FIND v(vb23) AT=299u
+.meas tran high23 FIND v(en23) AT=84u
+.meas tran en23 WHEN v(en23)=1.10 RISE=1
+.meas tran stop23 WHEN v(en23)=.90 FALL=1
+.meas tran inhibit23 WHEN v(vb23)=.3 FALL=1
+.meas tran release23 WHEN v(vb23)=.3 RISE=1
+.meas tran gate23 WHEN v(gate23)=.55 FALL=1
+.meas tran strong23 WHEN v(vb23)=2.5 RISE=1
+Rmr23 input23 pu23 19845.0
+R827x23 raw23 path23 987.5
+Cb23 path23 0 60p
+R829x23 path23 input23 67248.75
+Cextra23 input23 0 50.0p
+Vpu23 pu23 0 -0.08
+Vref23 ref23 pu23 3.49
+R831x23 ref23 input23 458250.0
+Ibias23 0 input23 1.0u
+.meas tran rh23 WHEN v(raw23)=2.502 FALL=1
+.meas tran rx23 WHEN v(raw23)=2.523 FALL=1
+.meas tran rl23 WHEN v(raw23)=0.3 FALL=1
+.meas tran od23 WHEN v(input23)=0.2904 FALL=1
+.meas tran vl23 WHEN v(input23)=0.3904 FALL=1
+.meas tran vh23 WHEN v(input23)=0.43 FALL=1
+.meas tran rawend23 FIND v(raw23) AT=299u
+.meas tran rawhi23 FIND v(raw23) AT=84u
+Cmr23 raw23 0 30.0p
+.meas tran reset23 WHEN v(input23)=.82 FALL=1
+.meas tran finalmr23 FIND v(input23) AT=299u
+.meas tran ready23 FIND v(input23) AT=84u
+Vraw27 src27 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw27 FIND v(raw27) AT=85u
+.meas tran gateini27 FIND v(gate27) AT=59.99u
+.meas tran gatecut27 FIND v(gate27) AT=85.0u
+.meas tran gateend27 FIND v(gate27) AT=299.0u
+.meas tran vbini27 FIND v(vb27) AT=59.99u
+.meas tran vbcut27 FIND v(vb27) AT=85.0u
+.meas tran vbend27 FIND v(vb27) AT=299.0u
+Vctl27 ctrl27 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw27 0 raw27 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg27 r27 0 -0.05
+Bo27 0 raw27 I=v(ctrl27)*max(-0.05m,min(2.0m,(v(src27)-v(raw27))/31))
+Cout27 raw27 0 20p
+R159x27 raw27 far27 1144.125
+R166x27 far27 en27 626.7375
+R167x27 en27 0 2349
+Cen27 en27 0 100p
+Ien27 en27 0 -10.0u
+Igate27 r27 far27 2u
+Cgs27 far27 r27 2800.0p
+Cgd27 far27 ds27 157.0p
+Bchannel27 ds27 r27 I=v(ds27,r27)*(2e-8+min(2,250u/1.0*exp(min(12,(v(far27,r27)-1.0)/.035))))
+R164x27 hold ds27 4475.25
+Cd27 ds27 r27 1300p
+Id27 ds27 r27 11u
+Bdiff27 vb27 0 V=v(ds27,r27)
+Bgate27 gate27 0 V=v(far27,r27)
+.meas tran final27 FIND v(vb27) AT=299u
+.meas tran high27 FIND v(en27) AT=84u
+.meas tran en27 WHEN v(en27)=1.10 RISE=1
+.meas tran stop27 WHEN v(en27)=.90 FALL=1
+.meas tran inhibit27 WHEN v(vb27)=.3 FALL=1
+.meas tran release27 WHEN v(vb27)=.3 RISE=1
+.meas tran gate27 WHEN v(gate27)=.55 FALL=1
+.meas tran strong27 WHEN v(vb27)=2.5 RISE=1
+Rmr27 input27 pu27 19845.0
+R827x27 raw27 path27 987.5
+Cb27 path27 0 60p
+R829x27 path27 input27 67248.75
+Cextra27 input27 0 50.0p
+Vpu27 pu27 0 -0.08
+Vref27 ref27 pu27 3.49
+R831x27 ref27 input27 458250.0
+Ibias27 0 input27 1.0u
+.meas tran rh27 WHEN v(raw27)=2.502 FALL=1
+.meas tran rx27 WHEN v(raw27)=2.523 FALL=1
+.meas tran rl27 WHEN v(raw27)=0.3 FALL=1
+.meas tran od27 WHEN v(input27)=0.2904 FALL=1
+.meas tran vl27 WHEN v(input27)=0.3904 FALL=1
+.meas tran vh27 WHEN v(input27)=0.43 FALL=1
+.meas tran rawend27 FIND v(raw27) AT=299u
+.meas tran rawhi27 FIND v(raw27) AT=84u
+Cmr27 raw27 0 30.0p
+.meas tran reset27 WHEN v(input27)=.82 FALL=1
+.meas tran finalmr27 FIND v(input27) AT=299u
+.meas tran ready27 FIND v(input27) AT=84u
+Vraw31 src31 0 PWL(0 .300 10u .300 10.02u 5.10 60u 5.10 85.0u 4.12485821 85.0001u 4.12484803 85.001u 4.12475284 85.002u 4.12466057 85.005u 4.12444768 85.01u 4.12423913 85.015u 4.12413356 85.02u 4.1240762 85.025u 4.12404854 85.03u 4.1240327 85.04u 4.1240187 85.05u 4.12400937 85.075u 4.12398639 85.1u 4.12396223 85.2u 4.12386388 85.3u 4.1237666 85.5u 4.12357698 86.0u 4.12312186 86.5u 4.12268923 87.0u 4.12227336 87.5u 4.12187065 88.0u 4.12147879 88.5u 4.12109629 89.0u 4.12072211 89.5u 4.12035551 90.0u 4.11999591 90.5u 4.11964282 91.0u 4.11929584 91.5u 4.1189546 92.0u 4.11861875 92.5u 4.11828798 93.0u 4.11796199 93.5u 4.11764051 94.0u 4.11732327 94.5u 4.11701002 95.0u 4.11670051 96.0u 4.11609184 97.0u 4.11549561 98.0u 4.11491032 99.0u 4.11433463 100.0u 4.11376739 101.0u 4.11320753 102.0u 4.11265414 103.0u 4.11210641 104.0u 4.11156362 105.0u 4.11102515 106.0u 4.11049045 107.0u 4.10995903 108.0u 4.10943048 109.0u 4.10890442 110.0u 4.10838054 111.0u 4.10785856 112.0u 4.10733822 113.0u 4.10681932 114.0u 4.10630166 115.0u 4.10578509 116.0u 4.10526947 117.0u 4.10475467 118.0u 4.10424058 119.0u 4.10372712 120.0u 4.10321419 121.0u 4.10270174 122.0u 4.10218969 123.0u 4.101678 124.0u 4.10116662 125.0u 4.1006555 125.002u 0.29845)
+.meas tran rw31 FIND v(raw31) AT=85u
+.meas tran gateini31 FIND v(gate31) AT=59.99u
+.meas tran gatecut31 FIND v(gate31) AT=85.0u
+.meas tran gateend31 FIND v(gate31) AT=299.0u
+.meas tran vbini31 FIND v(vb31) AT=59.99u
+.meas tran vbcut31 FIND v(vb31) AT=85.0u
+.meas tran vbend31 FIND v(vb31) AT=299.0u
+Vctl31 ctrl31 0 PWL(0 1 100084.0u 1 100084.002u 1e-6)
+Iraw31 0 raw31 PWL(0 0 100084.0u 0 100084.002u 50u)
+Vg31 r31 0 -0.05
+Bo31 0 raw31 I=v(ctrl31)*max(-0.05m,min(2.0m,(v(src31)-v(raw31))/31))
+Cout31 raw31 0 20p
+R159x31 raw31 far31 1144.125
+R166x31 far31 en31 626.7375
+R167x31 en31 0 2349
+Cen31 en31 0 100p
+Ien31 en31 0 -10.0u
+Igate31 r31 far31 2u
+Cgs31 far31 r31 2800.0p
+Cgd31 far31 ds31 157.0p
+Bchannel31 ds31 r31 I=v(ds31,r31)*(2e-8+min(2,250u/1.0*exp(min(12,(v(far31,r31)-1.0)/.035))))
+R164x31 hold ds31 4475.25
+Cd31 ds31 r31 2600p
+Id31 ds31 r31 11u
+Bdiff31 vb31 0 V=v(ds31,r31)
+Bgate31 gate31 0 V=v(far31,r31)
+.meas tran final31 FIND v(vb31) AT=299u
+.meas tran high31 FIND v(en31) AT=84u
+.meas tran en31 WHEN v(en31)=1.10 RISE=1
+.meas tran stop31 WHEN v(en31)=.90 FALL=1
+.meas tran inhibit31 WHEN v(vb31)=.3 FALL=1
+.meas tran release31 WHEN v(vb31)=.3 RISE=1
+.meas tran gate31 WHEN v(gate31)=.55 FALL=1
+.meas tran strong31 WHEN v(vb31)=2.5 RISE=1
+Rmr31 input31 pu31 19845.0
+R827x31 raw31 path31 987.5
+Cb31 path31 0 60p
+R829x31 path31 input31 67248.75
+Cextra31 input31 0 50.0p
+Vpu31 pu31 0 -0.08
+Vref31 ref31 pu31 3.49
+R831x31 ref31 input31 458250.0
+Ibias31 0 input31 1.0u
+.meas tran rh31 WHEN v(raw31)=2.502 FALL=1
+.meas tran rx31 WHEN v(raw31)=2.523 FALL=1
+.meas tran rl31 WHEN v(raw31)=0.3 FALL=1
+.meas tran od31 WHEN v(input31)=0.2904 FALL=1
+.meas tran vl31 WHEN v(input31)=0.3904 FALL=1
+.meas tran vh31 WHEN v(input31)=0.43 FALL=1
+.meas tran rawend31 FIND v(raw31) AT=299u
+.meas tran rawhi31 FIND v(raw31) AT=84u
+Cmr31 raw31 0 30.0p
+.meas tran reset31 WHEN v(input31)=.82 FALL=1
+.meas tran finalmr31 FIND v(input31) AT=299u
+.meas tran ready31 FIND v(input31) AT=84u
+.tran 50n 300u 0 50n
+.end

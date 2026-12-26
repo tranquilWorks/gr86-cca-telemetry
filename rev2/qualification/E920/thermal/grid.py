@@ -203,7 +203,7 @@ def thermal_run(solver,b,g,film,stack,mode):
     ix,edges=thermal_mesh(g,film,stack,mode)
     shape=ix.max()+1
     states=dict(profiles())
-    probes={k:electrode(b,k,g,ix) for k in [*states['fitted'],'C407','U101','U1103','C121','C127','C128','C131','C136','C140','C1401','C162','C175','R165','R184','Q152','D103','D1101','D105','D1115','J1201']
+    probes={k:electrode(b,k,g,ix) for k in [*states['fitted'],'C407','C408','C409','C411','U101','U1103','C121','C127','C128','C131','C136','C140','C1401','C162','C175','R165','R184','Q152','D103','D1101','D105','D1115','J1201']
             if k!='distributed'}
     q=np.zeros((len(states),shape),dtype='<f8')
     for line,power in zip(q,states.values(),strict=True):

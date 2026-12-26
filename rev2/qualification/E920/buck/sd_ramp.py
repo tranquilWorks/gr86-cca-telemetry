@@ -10,7 +10,7 @@ from inlet import require,write
 import recorder
 
 
-def scenario(kind,ct,voltage,factor,t90,tr,rate,wait,tail=0.,clock=320,cycles=80):
+def scenario(kind,ct,voltage,factor,t90,tr,rate,wait,tail=0.,clock=320,cycles=80,card=34.632):
     enable90_ms=ct*t90*factor*.001
     rise_ms=ct*tr*factor*.001
     endtoend=rise_ms/.8
@@ -19,11 +19,11 @@ def scenario(kind,ct,voltage,factor,t90,tr,rate,wait,tail=0.,clock=320,cycles=80
     stable_ms=enable90_ms+.10*endtoend+tail
     host_ms=stable_ms-start_ms
     # Max-slope challenge independent of integrated rise. Units mV/us = V/ms.
-    charge_mA=34.632*rate/(ct*factor)
+    charge_mA=card*rate/(ct*factor)
     # Cross the timing from the lower-voltage row independently against
     # actual socket voltage. Its secant can exceed the slew extrapolation.
     # Use the greater of the two and replay the 0.75 us/pF bound separately.
-    secant_mA=34.632*voltage/endtoend
+    secant_mA=card*voltage/endtoend
     worst=max(charge_mA,secant_mA)
     return dict(case=kind,CT_pF=ct,supply_V=voltage,factor=factor,ton_us_pF=t90,
                 rise_us_pF=tr,slew_mV_per_us_pF=rate,wait_ms=wait,tail_ms=tail,

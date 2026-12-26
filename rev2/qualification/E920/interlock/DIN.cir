@@ -1,0 +1,119 @@
+Linked launches independent load challenge
+.options method=trap reltol=0.00005 abstol=1e-11 vntol=1e-7
+Vcard rail 0 3.06605
+Cclk0a clktx 0 0.237589151975p
+Cclk0b clka 0 0.237589151975p
+Tclk0a clktx 0 clk0x 0 z0=56.42027394937762 td=5.2688032402500005p
+Rclk0t clk0x clk0y 0.004789821127500001
+Tclk0b clk0y 0 clka 0 z0=56.42027394937762 td=5.2688032402500005p
+Cclk1a clkb 0 0.08516160580000022p
+Cclk1b clkc 0 0.08516160580000022p
+Tclk1a clkb 0 clk1x 0 z0=37.31727309507709 td=50.05987497499999p
+Rclk1t clk1x clk1y 0.05350897725
+Lclk1v clk1y clk1z 1.2n
+Cclk1v clk1z 0 1.2p
+Tclk1b clk1z 0 clkc 0 z0=37.31727309507709 td=50.05987497499999p
+Cclk2a clkd 0 0.34529882185p
+Cclk2b clkpad 0 0.34529882185p
+Tclk2a clkd 0 clk2x 0 z0=58.86296650669794 td=62.6074840875p
+Rclk2t clk2x clk2y 0.056915894625
+Tclk2b clk2y 0 clkpad 0 z0=58.86296650669794 td=62.6074840875p
+Vclk clkref 0 pwl(0 0.0 1n 0.0 2.25n 3.11605)
+Bclk 0 clkhost i=max(-20.0m,min(20.0m,(v(clkref)-v(clkhost))/10.0))
+Cclkhost clkhost 0 3p
+Rclkchip clkhost clkdie .2
+Lclkpkg clkdie clktx 0.65n
+Cclkpin clktx 0 2p
+Cclkin clkc 0 3.75p
+Rclkmux clkc clkmid 2.0
+Vclkprobe clkmid clkbridge 0
+Lclkswitch clkbridge clkd 0.65n
+Cclkout clkd 0 3.75p
+Cclkesd clkpad 0 .5p
+Lclksock clkpad clkcontact 0.65n
+Rclksock clkcontact clksocket .2
+Cclkcard clksocket 0 1.0p
+.meas tran clk_i1 max i(Vclkprobe)
+.meas tran clk_i2 min i(Vclkprobe)
+R807 clka clkar 45.449
+L807 clkar clkb 0.39n
+R818 clkpad 0 22317.5
+.meas tran clk_depart when v(clksocket)=0.7665125 rise=1
+.meas tran clk_valid when v(clksocket)=1.9162812500000002 rise=1
+.meas tran clk_stable when v(clksocket)=1.9162812500000002 rise=last
+Ccmd0a cmdpad 0 0.52525382275p
+Ccmd0b cmdc 0 0.52525382275p
+Tcmd0a cmdpad 0 cmd0x 0 z0=33.78130511030238 td=68.3511973925p
+Rcmd0t cmd0x cmd0y 0.070137452175
+Lcmd0v cmd0y cmd0z 1.2n
+Ccmd0v cmd0z 0 1.2p
+Tcmd0b cmd0z 0 cmdc 0 z0=33.78130511030238 td=68.3511973925p
+Ccmd1a cmdd 0 0.22516327406p
+Ccmd1b cmdtx 0 0.22516327406p
+Tcmd1a cmdd 0 cmd1x 0 z0=41.04838432239981 td=47.9960359175p
+Rcmd1t cmd1x cmd1y 0.051632759925
+Lcmd1v cmd1y cmd1z 1.2n
+Ccmd1v cmd1z 0 1.2p
+Tcmd1b cmd1z 0 cmdtx 0 z0=41.04838432239981 td=47.9960359175p
+Vcmd cmdref 0 pwl(0 2.45284 1n 2.45284 2.25n 0.38325625)
+Bcmd 0 cmdsocket i=max(-20.0m,min(20.0m,(v(cmdref)-v(cmdsocket))/10.0))
+Ccmdhost cmdhost 0 3p
+Rcmdchip cmdhost cmddie .2
+Lcmdpkg cmddie cmdtx 0.65n
+Ccmdpin cmdtx 0 2p
+Ccmdin cmdc 0 3.0p
+Rcmdmux cmdc cmdmid 0.5
+Vcmdprobe cmdmid cmdbridge 0
+Lcmdswitch cmdbridge cmdd 0.65n
+Ccmdout cmdd 0 3.0p
+Ccmdesd cmdpad 0 .5p
+Lcmdsock cmdpad cmdcontact 0.65n
+Rcmdsock cmdcontact cmdsocket .2
+Ccmdcard cmdsocket 0 1.0p
+.meas tran cmd_i1 max i(Vcmdprobe)
+.meas tran cmd_i2 min i(Vcmdprobe)
+Rcmdpull cmdpad rail 10330
+.meas tran cmdin_depart when v(cmdhost)=2.3370375 fall=1
+.meas tran cmdin_valid when v(cmdhost)=0.7790125 fall=1
+.meas tran cmdin_stable when v(cmdhost)=0.7790125 fall=last
+.meas tran cmd_depart when v(cmdsocket)=1.9162812500000002 fall=1
+.meas tran cmd_valid when v(cmdsocket)=0.7665125 fall=1
+.meas tran cmd_stable when v(cmdsocket)=0.7665125 fall=last
+Cdat0a datpad 0 0.55543209975p
+Cdat0b datc 0 0.55543209975p
+Tdat0a datpad 0 dat0x 0 z0=33.78626395706849 td=81.8058489325p
+Rdat0t dat0x dat0y 0.08236895357500001
+Ldat0v dat0y dat0z 1.2n
+Cdat0v dat0z 0 1.2p
+Tdat0b dat0z 0 datc 0 z0=33.78626395706849 td=81.8058489325p
+Cdat1a datd 0 0.1943123963p
+Cdat1b dattx 0 0.1943123963p
+Tdat1a datd 0 dat1x 0 z0=57.61483628558007 td=54.057534712499994p
+Rdat1t dat1x dat1y 0.049143213374999994
+Tdat1b dat1y 0 dattx 0 z0=57.61483628558007 td=54.057534712499994p
+Vdat datref 0 pwl(0 2.45284 1n 2.45284 2.25n 0.38325625)
+Bdat 0 datsocket i=max(-20.0m,min(20.0m,(v(datref)-v(datsocket))/10.0))
+Cdathost dathost 0 3p
+Rdatchip dathost datdie .2
+Ldatpkg datdie dattx 0.65n
+Cdatpin dattx 0 2p
+Cdatin datc 0 3.0p
+Rdatmux datc datmid 0.5
+Vdatprobe datmid datbridge 0
+Ldatswitch datbridge datd 0.65n
+Cdatout datd 0 3.0p
+Cdatesd datpad 0 .5p
+Ldatsock datpad datcontact 0.65n
+Rdatsock datcontact datsocket .2
+Cdatcard datsocket 0 1.0p
+.meas tran dat_i1 max i(Vdatprobe)
+.meas tran dat_i2 min i(Vdatprobe)
+Rdatpull datpad rail 10330
+.meas tran datin_depart when v(dathost)=2.3370375 fall=1
+.meas tran datin_valid when v(dathost)=0.7790125 fall=1
+.meas tran datin_stable when v(dathost)=0.7790125 fall=last
+.meas tran dat_depart when v(datsocket)=1.9162812500000002 fall=1
+.meas tran dat_valid when v(datsocket)=0.7665125 fall=1
+.meas tran dat_stable when v(datsocket)=0.7665125 fall=last
+.tran 5.0p 20n 0 5.0p
+.end

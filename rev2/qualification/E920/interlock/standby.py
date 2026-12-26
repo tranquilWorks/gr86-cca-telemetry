@@ -7,7 +7,7 @@ from veto import RMIN
 
 def clock(emit):
     off=[]
-    for rpd,rail,cap,source in product((1.e12,103300.,22726.,21274.),(0.,.3,2.7,3.,3.46),
+    for rpd,rail,cap,source in product((1.e12,103300.,22882.5,22317.5),(0.,.3,2.7,3.,3.46),
                                       (5.,15.,25.,40.),(0.,2.5,10.,12.5,21.,40.)):
         final=source*1e-6*rpd
         tau=rpd*cap*1e-6
@@ -22,7 +22,7 @@ def clock(emit):
                         us_to_VIL=delay(.25*rail) if rail>=2.7 else "",
                         final_within_limits=final<=allowed))
     emit("clock-off",off)
-    chosen=[r for r in off if r["ohm"]==22726. and r["total_source_uA"]<=12.5]
+    chosen=[r for r in off if r["ohm"]==22882.5 and r["total_source_uA"]<=12.5]
     require(all(r["final_within_limits"] for r in chosen) and
             any(not r["final_within_limits"] for r in off if r["ohm"]==103300.
                 and r["total_source_uA"]<=12.5),"floating clock control")
@@ -35,7 +35,7 @@ def clock(emit):
     rows=[]
     for freq,cross,load,charge,leak in product((.32,10.,20.),(.01,.1,.3,1.,4.),(5.,10.,25.,40.),
                                                 (0.,2.,10.),(2.5,12.5)):
-        r=22726.
+        r=22882.5
         base=r*leak*1e-6
         period=1000./freq
         step=cross*3.46/(cross+load)
@@ -57,24 +57,27 @@ def clock(emit):
 
     # Charge dynamic costs to the enabled state, not to R811 when the
     # socket is still held isolated. The DC table contains both pull loads.
+    from clock_route import CREDIT
     loads=[]
-    for freq,cap,duty,edges,rf in product((.32,10.,20.),(3.3,6.,8.,10.),(.45,.5,.55,1.),
-                                           (0.,1.,2.),(.967,1.033)):
-        static=3.46e6/(22000*rf)
-        switch=3.46*freq*cap*edges
+    for freq,cap,duty,edges,rf in product((.32,10.,20.,.3216,10.05,20.10),(3.3,6.,8.,10.),(.45,.5,.55,1.),
+                                           (0.,1.,2.),(.9875,1.0125)):
+        static=3.46e6/(22600*rf)
+        wire=CREDIT if edges>=1. else 0.
+        gross=3.46*freq*(cap*edges+(1.5 if edges>=1. else 0.))
+        switch=gross-3.46*freq*wire
         # Clock rising edges each cycle. Additional data and CMD toggling
         # at one rising edge every other cycle each gives two in aggregate.
         total=static*duty+switch
         # Recover the active-state headroom separately. The B veto releases
         # before enabled clocking. A falling PG may briefly overlap both.
-        other=(3.46e6/(22000*.967)+3.46e6/(7500*.9875)+
-               3.46e6/(33200*.996875+20000*.99765-.25)+1010.+179.+3.25+3.46e6*(1/45000+1/173700))
+        other=(3.46e6/(22600*.9875)+3.46e6/(7680*.9875)+
+               3.46e6/(33200*.996875+20000*.99765-.25)+1010.+179.+9.05+3.25+3.46e6*(1/45000+1/173700))
         veto=3.46e6/RMIN
         loads.append(dict(f_MHz=freq,cap_each_pF=cap,duty=duty,
                          aggregate_rises_per_cycle=edges,pull_factor=rf,
                          R818_high_uA=static,R818_mean_uA=static*duty,
-                         added_switching_uA=switch,total_added_uA=total,
-                         CLK_high_loss_mV=(22*1.033+4.5)*static*.001,
+                         prior_copper_uA=gross,added_switching_uA=switch,total_added_uA=total,
+                         CLK_high_loss_mV=(47*1.033+16.)*static*.001,
                          logic_fixed_excluding_clock_uA=other,
                          active_spare_uA=3000-total-other,
                          R814_ramp_spare_uA=3000-total-other-3.46e6*(
@@ -93,10 +96,10 @@ def partial(emit):
     # Use actual U202 lowest threshold, allow 5% further fall before detection.
     # Charge to the shunt at all times, even before its gate first becomes valid.
     data=[]
-    for bank,current,r,release in product((25.,50.,78.,91.,162.579179,162.735179,190.565007,197.055007,197.979179,198.135179,207.682,232.456),
+    for bank,current,r,release in product((25.,50.,78.,91.,162.579179,162.735179,190.565007,197.055007,197.979179,198.135179,207.682,232.456,207.994,232.768,208.15,232.924,208.306,233.080,208.462,233.236,208.618,233.392),
                         (.25,.6616,.6626,.718,1.,1.5),(1.936,2.068,2.162,3.41,4.416,5.962,6.,6.271),(0.,1.,5.,25.,100.)):
         rst=3.07*.985*.95
-        bleed=22000*1.033
+        bleed=22600*1.0125
         req_final=8e-6*bleed
         gpio_us=bleed*25*1e-6*log((3.46-req_final)/(.45-req_final))
         def at(v):

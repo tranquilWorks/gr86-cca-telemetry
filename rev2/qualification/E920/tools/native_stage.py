@@ -10,6 +10,7 @@ HOME=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(HOME/"operator"))
 import product
 import rails
+import fit_limits
 import clock_stage
 
 FIELDS=product.run_fields()
@@ -50,10 +51,10 @@ def adapter(text):
     checks=change(checks,"    assert population(x)['factory_qty']==count",'''    assert population(x)['factory_qty']==count
     for key,val in DATACHANGES:
         bad(population,dict(x,**{key:val}))
-    print("PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408 and 410 controls and all",len(DATACHANGES),"stale native bindings")''')
+    print("PASS refused historical 365, 366, 367, 376 and provisional 388, 389, 390, 396, 397, 398, 399, 400, 401, 404, 405, 408, 409, 410, 411, 412, 413, 416, 417, 418, 419, 433, 434, 435, 438, 439, 440, 443, 444, 445, 446, 448, 449 and 451 controls and all",len(DATACHANGES),"stale native bindings")''')
     old=json.loads((HOME.with_name("E917")/"bench/first-article/run-template.json").read_bytes())
     stale=[("board_sha",old["board_sha"]),("board_sha",product.pin(HOME.with_name("E917")/"cad/GR86_Rev1.kicad_pcb")),
-           ("factory_qty","365"),("factory_qty","366"),("factory_qty","367"),("factory_qty","388"),("factory_qty","389"),("factory_qty","390"),("factory_qty","396"),("factory_qty","397"),("factory_qty","398"),("factory_qty","399"),("factory_qty","400"),("factory_qty","405"),("factory_qty","404"),("factory_qty","408"),("factory_qty","410"),("factory_qty","401"),("factory_qty","376"),("backup_part",old["backup_part"]),
+           ("factory_qty","365"),("factory_qty","366"),("factory_qty","367"),("factory_qty","388"),("factory_qty","389"),("factory_qty","390"),("factory_qty","396"),("factory_qty","397"),("factory_qty","398"),("factory_qty","399"),("factory_qty","400"),("factory_qty","405"),("factory_qty","404"),("factory_qty","408"),("factory_qty","409"),("factory_qty","410"),("factory_qty","411"),("factory_qty","412"),("factory_qty","413"),("factory_qty","416"),("factory_qty","418"),("factory_qty","417"),("factory_qty","419"),("factory_qty","433"),("factory_qty","435"),("factory_qty","434"),("factory_qty","438"),("factory_qty","440"),("factory_qty","439"),("factory_qty","443"),("factory_qty","444"),("factory_qty","445"),("factory_qty","446"),("factory_qty","448"),("factory_qty","449"),("factory_qty","451"),("factory_qty","401"),("factory_qty","376"),("backup_part",old["backup_part"]),
            ("logger_board","B3-E9.17"),("logger_board",old["logger_board"]),("inspection","E9.17"),
            ("parts",product.pin(HOME.with_name("E913")/"assembly/BOM.csv")),
            ("stencil",product.pin(HOME.with_name("E913")/"checks/plots-HOLD.zip")),
@@ -66,6 +67,9 @@ def adapter(text):
             stale.append((key,prior[key]))
     checks=change(checks,'from routine import configuration, fields',
                   'from routine import configuration, fields\nDATACHANGES='+repr(stale))
+    checks=change(checks,"            require(args and args[0] in TOOLS,sorted(TOOLS))",'''            if args and args[0]=="calibrate":
+                raise SystemExit(subprocess.run([sys.executable,p.parents[1]/"station/calibrate.py",*args[1:]],env=env).returncode)
+            require(args and args[0] in TOOLS,sorted(TOOLS|{"calibrate"}))''')
     return text[:start]+checks
 
 
@@ -74,6 +78,9 @@ def bind_population(p,table):
     # The staging root has just been copied into TemporaryDirectory by the
     # pinned adapter. Replace the complete firmware and synthetic fixtures there.
     product.require(not root.resolve().is_relative_to(HOME.parents[2]),"external scratch required")
+    station=root/"station/calibrate.py"
+    station.write_text(fit_limits.station_text(station.read_text()))
+    product.require(product.pin(station)==product.load()["calibration"]["staged_sha"],"unbound station")
     shutil.rmtree(root/"firmware-source")
     shutil.copytree(product.TREE,root/"firmware-source",ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
     for name in product.IMAGE_IDS.values():
@@ -93,7 +100,12 @@ def bind_population(p,table):
     (p.parent/"inspection").mkdir(exist_ok=True)
     shutil.copyfile(product.BIND,p.parent/"inspection/binding-HOLD.json")
     shutil.copyfile(HOME/"operator/rails.py",p/"rails.py")
+    shutil.copyfile(HOME/"operator/fuse_sweep.py",p/"fuse_sweep.py")
     shutil.copyfile(HOME/"operator/sensor.py",p/"sensor.py")
+    shutil.copyfile(HOME/"operator/oil_capture.py",p/"oil_capture.py")
+    shutil.copyfile(HOME/"inspection/oil_mock.py",p/"oil_mock.py")
+    shutil.copyfile(HOME/"operator/sd_link.py",p/"sd_link.py")
+    shutil.copyfile(HOME/"operator/veto.py",p/"veto.py")
     protection=HOME/"operator/interlock.py"
     (p/"interlock.py").write_text(change(protection.read_text(),
         'Path(__file__).resolve().parents[4]',"Path("+repr(str(HOME.parents[2]))+")"))
@@ -243,7 +255,195 @@ def apply(p,scope):
         elif f.name=="test.py":
             s=fixture(s)
         elif f.name=="sequence_test.py":
-            s=change(s,'    table("power_cuts","late SD discharge"', '''    table("power_cuts","U1402 late shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="0",en_lo_ns="20031")
+            s=change(s,'    table("power_cuts","late SD discharge"', '''    table("power_cuts","U1402 late shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="0",en_lo_ns="20061")
+    table("power_cuts","U1402 late shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="0",en_lo_ns="20031",run_lost_ns="160")
+    table("power_cuts","U1402 late shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="0",en_lo_ns="19961")
+    table("power_cuts","U1402 MR30 shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="0",en_lo_ns="4481")
+    for key,value,why in (("fast_err_ns","0","shutdown reference"),
+                           ("run_high_loss_ns","39","RUN origin or residual"),
+                           ("disable_from_run_ns","301","RUN signed stop"),
+                           ("ph_from_run_ns","1049","RUN signed stop"),
+                           ("run_od_ns","39","RUN timing"),
+                           ("run_load_na","789001","RUN source loading"),
+                           ("run_load_na","0","RUN source loading"),
+                           ("run_load_err_na","0","RUN source loading"),
+                           ("run_powered_ns","49921","RUN timing"),
+                           ("run_err_ff","0","RUN capacitance"),
+                           ("run_pad_ff","19501","RUN capacitance"),
+                           ("run_wire_ff","29501","RUN capacitance"),
+                           ("run_sense_ff","59501","RUN capacitance"),
+                           ("run_div_ff","24501","RUN capacitance"),
+                           ("run_filter_ff","0","RUN filter"),
+                           ("run_filter_ff","26959","RUN filter"),
+                           ("run_filter_ff","27041","RUN filter"),
+                           ("run_total_ff","50039","RUN filter total"),
+                           ("run_total_ff","52041","RUN filter total"),
+                           ("run_total_ff","26959","RUN filter total"),
+                           ("run_mr_ff","59501","RUN capacitance"),
+                           ("run_q153_ff","2799501","RUN capacitance"),
+                           ("run_div_min_uv","14999","RUN divider"),
+                           ("run_div_min_uv","355401","RUN divider"),
+                           ("run_div_high_uv","624999","RUN divider"),
+                           ("run_div_max_uv","5485001","RUN divider"),
+                           ("run_sense_err_uv","0","RUN thresholds"),
+                           ("run_up_min_uv","490999","RUN thresholds"),
+                           ("run_up_max_uv","509001","RUN thresholds"),
+                           ("run_dn_min_uv","471399","RUN thresholds"),
+                           ("run_dn_max_uv","488601","RUN thresholds"),
+                           ("run_rise_reverse_uv","14000","RUN hysteresis"),
+                           ("run_fall_reverse_uv","14000","RUN hysteresis"),
+                           ("run_oper_min_uv","999","RUN input floor"),
+                           ("run_partial_drop_uv","299001","RUN input floor"),
+                           ("run_spikes","1","RUN divider"),
+                           ("run_orphan_na","50099","RUN orphan stress"),
+                           ("run_orphan_err_na","0","RUN orphan stress"),
+                           ("run_orphan_low_uv","285001","RUN orphan stress"),
+                           ("orphan_rebounds","1","RUN orphan stress"),
+                           ("orphan_hi_ns","39","RUN orphan sensor"),
+                           ("orphan_low_ns","61621","RUN orphan sensor"),
+                           ("orphan_low_ns","49921","RUN orphan sensor"),
+                           ("orphan_od_ns","12499","RUN orphan sensor"),
+                           ("orphan_en_ns","18441","RUN orphan sensor"),
+                           ("orphan_buck_ns","31620","RUN orphan converter"),
+                           ("orphan_stop_ns","31620","RUN orphan converter"),
+                           ("orphan_shunt_ns","19779","RUN orphan converter"),
+                           ("orphan_shunt_ns","151621","RUN orphan converter"),
+                           ("shunt_floor_uv","2514999","powered shunt continuity"),
+                           ("shunt_through_ns","4200279","powered shunt continuity"),
+                           ("shunt_pulses","1","powered shunt continuity"),
+                           ("shunt_rebounds","1","powered shunt continuity"),
+                           ("orphan_floor_uv","2514999","orphan shunt continuity"),
+                           ("orphan_through_ns","4249999","orphan shunt continuity"),
+                           ("orphan_pulses","1","orphan shunt continuity"),
+                           ("orphan_shunt_rebounds","1","orphan shunt continuity"),
+                           ("run_high_loss_ns","281","RUN origin or residual"),
+                           ("run_vol_uv","285001","RUN origin or residual"),
+                           ("legacy_core_to_en_ns","3964","legacy PG readback"),
+                           ("legacy_core_late","1","legacy PG readback"),
+                           ("primary_low_ns","941","shutdown propagation"),
+                           ("timer_mr_ns","1081","shutdown propagation"),
+                           ("raw_low_ns","1831","shutdown propagation"),
+                           ("cpu_low_ns","99961","reset or permission limit"),
+                           ("permission_low_ns","6161","reset permission"),
+                           ("on_low_ns","7411","reset permission"),
+                           ("manual_permission_ns","4721","independent reset permission"),
+                           ("manual_on_ns","5971","independent reset permission"),
+                           ("partial_off_ns","5971","independent reset permission"),
+                           ("manual_permission_ns","0","independent reset permission"),
+                           ("manual_on_ns","0","independent reset permission"),
+                           ("partial_off_ns","0","independent reset permission"),
+                           ("permission_error_ff","0","permission capacitance"),
+                           ("permission_low_ff","24499","permission capacitance"),
+                           ("permission_low_ff","28499","permission capacitance"),
+                           ("permission_high_ff","41501","permission capacitance"),
+                           ("permission_error_ff","5501","permission capacitance"),
+                           ("raw_high_uv","1364999","raw reset path"),
+                           ("select_vol_uv","435001","raw reset path"),
+                           ("raw_failures","1","raw reset path"),
+                           ("decoupled_restarts","1","raw reset path"),
+                           ("cpu_assert_ns","189","raw reset sample order"),
+                           ("manual_end_ns","5299","raw reset sample order"),
+                           ("raw_hold_ns","7259","raw reset sample order"),
+                           ("observer_ns","8030","independent reset permission"),
+                           ("dump_edge_err_ns","0","warm discharge timing"),
+                           ("dump_edge_ns","4170","warm discharge timing"),
+                           ("dump_on_ns","322000000","warm discharge timing"),
+                           ("dump_stop_ns","332000099","warm discharge timing"),
+                           ("dump_rebound","1","warm discharge timing"),
+                           ("dump_overlap","1","warm discharge timing"),
+                           ("dump_gain_uv","2514999","warm discharge levels"),
+                           ("dump_residual_uv","335001","warm discharge levels"),
+                           ("dump_fb_drop_uv","285000","warm discharge levels"),
+                           ("dump_max_uv","135001","warm discharge levels"),
+                           ("early_reset","1","early PG ride-through"),
+                           ("early_drop","1","early PG ride-through"),
+                           ("warning_min_uv","914999","early PG ride-through"),
+                           ("warning_min_uv","1285001","early PG ride-through"),
+                           ("warning_min_uv","1225001","inconsistent powered enable"),
+                           ("sensor_good_min_uv","2370499","early PG ride-through"),
+                           ("cpu_min_uv","2538749","early PG ride-through"),
+                           ("permission_high_uv","1364999","early PG ride-through"),
+                           ("raw_vol_uv","235001","shutdown levels"),
+                           ("cpu_vol_uv","410001","shutdown levels"),
+                           ("ena_peak_uv","585001","ESP reset hold"),
+                           ("ena_peak_uv","250000","ESP reset hold"),
+                           ("ena_vil_spare_uv","14999","ESP reset hold"),
+                           ("ena_low_ns","2051","ESP reset hold"),
+                           ("ena_through_ns","100039","ESP reset hold"),
+                           ("ena_rebounds","1","ESP reset hold"),
+                           ("gpio42_blocked_uv","718001","reset GPIO permission"),
+                           ("gpio42_low_ns","99961","reset GPIO permission"),
+                           ("gpio42_through_ns","477000079","reset GPIO permission"),
+                           ("raw_return_ns","180001519","reset GPIO permission"),
+                           ("permission_blocked_uv","435001","reset GPIO permission"),
+                           ("permission_rearms","1","reset GPIO permission"),
+                           ("gpio42_pulls","1","reset GPIO permission"),
+                           ("held_bus_good","0","held GPIO pressure"),
+                           ("held_latched","0","held GPIO pressure"),
+                           ("held_reconnects","1","held GPIO pressure"),
+                           ("held_capture_ns","180000079","held GPIO pressure"),
+                           ("permission_vol_uv","435001","shutdown levels"),
+                           ("sensor_vol_uv","385001","shutdown levels"),
+                           ("charger_pg_ps","99801","charger veto"),
+                           ("charger_raw_ps","99801","charger veto"),
+                           ("charger_release_ps","99801","charger veto"),
+                           ("charger_brown_ps","1999801","charger veto"),
+                           ("charger_skew_ps","0","charger veto"),
+                           ("charger_up_min_uv","1890999","charger levels"),
+                           ("charger_dn_max_uv","1229001","charger levels"),
+                           ("charger_low_uv","890999","charger levels"),
+                           ("charger_disabled_uv","389001","charger levels"),
+                           ("charger_input_uv","389001","charger levels"),
+                           ("charger_raw_uv","239001","charger levels"),
+                           ("charger_partial_uv","289001","charger levels"),
+                           ("charger_on_uv","2010999","charger levels"),
+                           ("charger_pulses","1","charger levels"),
+                           ("charger_error_uv","0","charger veto"),
+                           ("charger_live_ns","477000089","charger recovery"),
+                           ("charger_off_ua_ns","9999901","charger recovery"),
+                           ("charger_hold_ns","10000099","charger recovery"),
+                           ("charger_steady_ns","479000151","charger recovery"),
+                           ("charger_steady_ns","478500151","charger recovery hold"),
+                           ("charger_min_uv","2710999","charger recovery hold"),
+                           ("charger_steady_uv","4610999","charger recovery hold"),
+                           ("charger_source_na","231","charger current"),
+                           ("charger_source_error_na","0","charger current"),
+                           ("charger_output_ua","480001","charger current"),
+                           ("charger_total_ua","912001","charger current"),
+                           ("buffer_up_min_uv","1891999","dual buffer levels"),
+                           ("buffer_up_max_uv","2308001","dual buffer levels"),
+                           ("buffer_dn_min_uv","891999","dual buffer levels"),
+                           ("buffer_dn_max_uv","1228001","dual buffer levels"),
+                           ("buffer_low_uv","891999","dual buffer levels"),
+                           ("buffer_drive_uv","98001","dual buffer levels"),
+                           ("buffer_err_uv","0","dual buffer levels"),
+                           ("buffer_err_ps","0","dual buffer timing"),
+                           ("buffer_load_ff","15001","dual buffer timing"),
+                           ("buffer_delay_ps","4701","dual buffer timing"),
+                           ("buffer_slope_ps_v","9591","dual buffer timing"),
+                           ("buffer_faults","1","dual buffer timing"),
+                           ("permit_cross_ff","1451","permission or reset loading"),
+                           ("permit_charge_fc","1921","permission or reset loading"),
+                           ("permit_charge_err_fc","0","permission or reset loading"),
+                           ("permit_leak_na","4381","permission or reset loading"),
+                           ("reset_sink_ua","383","permission or reset loading"),
+                           ("reset_ground_uv","28501","permission or reset loading"),
+                           ("esp_fixture_na","17501","permission or reset loading"),
+                           ("permit_spikes","1","reset control pulse"),
+                           ("positive_overshoot_uv","5985001","MR absolute limits"),
+                           ("sag_primary_ns","46981","forced SENSE limit"),
+                           ("sag_cpu_ns","49981","forced SENSE limit"),
+                           ("sag_cpu_ns","51400","forced SENSE limit"),
+                           ("sag_en_ns","54261","forced SENSE limit"),
+                           ("sag_mr_width_ns","1039","forced SENSE limit")):
+        table("power_cuts","U1402 "+why,lambda r:r["phase"]=="sync" and r["t_us"]=="0",**{key:value})
+    table("power_cuts","U1402 shutdown powered baseline",lambda r:r["phase"]=="loss" and r["t_us"]=="0",core_peak_uv="3140000")
+    table("power_cuts","U1402 shutdown powered baseline",lambda r:r["phase"]=="loss" and r["t_us"]=="0",sd_active="1")
+    table("power_cuts","U1402 shutdown powered baseline",lambda r:r["phase"]=="loss" and r["t_us"]=="0",reset_n="0")
+    table("power_cuts","U1402 shutdown powered baseline",lambda r:r["phase"]=="loss" and r["t_us"]=="0",exc_peak_uv="1290001")
+    table("power_cuts","U1402 shutdown powered baseline",lambda r:r["phase"]=="sync" and r["t_us"]=="0",exc_peak_uv="909999")
+    table("power_cuts","U1402 ambiguous pre-cut PG state",lambda r:r["phase"]=="loss" and r["t_us"]=="0",core_lo_ns="-99")
+    table("power_cuts","U1402 legacy PG readback",lambda r:r["phase"]=="loss" and r["t_us"]=="0",legacy_core_late="0")
     table("power_cuts","U1402 shutdown order",lambda r:r["phase"]=="sync" and r["t_us"]=="0",core_error_ns="0")
     table("power_cuts","U1402 converter stop",lambda r:r["phase"]=="rollover" and r["t_us"]=="0",ph_stop_ns="30120")
     table("power_cuts","U1402 converter stop",lambda r:r["phase"]=="ble" and r["t_us"]=="0",buck_en_low_ns="30120")
@@ -254,10 +454,34 @@ def apply(p,scope):
     table("power_cuts","U1402 false enable on shutdown",lambda r:r["phase"]=="sync" and r["t_us"]=="100",exc_peak_uv="660000")
     table("power_cuts","U1402 false enable on shutdown",lambda r:r["phase"]=="write" and r["t_us"]=="150500",core_peak_uv="590001")
     table("power_cuts","late SD discharge"''')
+        elif f.name=="phase.py":
+            # The unbound acquisition tool still validates its untouched
+            # exchanges. Acceptance requires the additional index and raw
+            # scope archive in review_history, after normal phase checks.
+            s=change(s,"    stages = STAGES[:1] if opening else STAGES", """    if 'oil_index' in proof:
+        index=proof['oil_index']
+        check(not opening and context.get('purpose')=='installed' and type(index) is str
+              and re.fullmatch('[0-9a-f]{64}',index) and int(index,16),'A07 oil index')
+        proof={k:v for k,v in proof.items() if k!='oil_index'}
+    stages = STAGES[:1] if opening else STAGES""")
+        elif f.name=="phase_test.py":
+            s=change(s,"    path.write_bytes(previous)","""    from dry_unit import attach_oil
+    actual=attach_oil(folder,run,run["artifacts"]["loom"]["acquisition_id"],actual)
+    path.write_bytes(previous)""")
+        elif f.name=="retest_test.py":
+            s=change(s,"    return meta['installed_boot']","""    from dry_unit import attach_oil
+    attach_oil(folder,meta,receipt(meta,'A07',hour,15)['acquisition_id'])
+    return meta['installed_boot']""")
         elif f.name=="utc_test.py":
             s=change(s,"    with tempfile.TemporaryDirectory() as tmp:\n        folder=Path(tmp)/'stop'",
                      "    from dry_unit import distinct_station\n    with distinct_station(), tempfile.TemporaryDirectory() as tmp:\n        folder=Path(tmp)/'stop'")
         elif f.name=="routine_test.py":
+            s=change(s,"    changed('post',(folder/'calibration_readback').read_bytes(),'unit calibration')",
+                    """    changed('post',(folder/'calibration_readback').read_bytes(),'unit calibration')
+    unguarded=json.loads((unit/'station').read_bytes())
+    unguarded['equipment']['uncertainty_V']=.0009
+    changed('station',json.dumps(unguarded).encode(),'installed fit ratio exceeds 0.00130')
+    print('PASS routine rejected stale installed fit despite unchanged UART')""")
             # The removed THIRD fixture is still registered on its station.
             # Use fresh MACs to isolate the intentional boot and nonce violations.
             s=change(s,"('BOOTS','02:00:00:00:00:0B'","('BOOTS','02:00:00:00:00:0C'")

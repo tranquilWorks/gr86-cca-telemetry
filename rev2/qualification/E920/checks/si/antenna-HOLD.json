@@ -2,7 +2,7 @@
   "GNSS_mm2": 236.63999999999987,
   "edge_aligned_mm": 48,
   "esp_radio_clearance_mm": {
-    "pads": 0.5056689999999975,
+    "pads": 0.26976600000000417,
     "traces": 0.31456600000001345,
     "vias": 0.38996600000000115,
     "zones": 0.2547660000000036
@@ -21,8 +21,8 @@
       9.4005
     ]
   ],
-  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+  "native_extract_sha256": "bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
   "outer_shield_holes_mm2": 3.9196408528474977,
-  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "pcb_sha256": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
   "status": "HOLD"
 }

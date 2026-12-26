@@ -32,7 +32,7 @@ class Ports:
         self.label=label
         volts=[q for q in table(folder,'terminals') if q['case']==label]
         self.r={(q['port1'],q['port2']):float(q['mOhm'])*.001 for q in volts}
-        require(len(self.r)==len(volts)==150,'terminal count')
+        require(len(self.r)==len(volts)==176,'terminal count')
         # Run the transfer against the most distant VIN pin first.
         # Keep the other two independent through-port measurements.
         self.positive=('U151.1','U151.2','U151.16')
@@ -44,7 +44,7 @@ class Ports:
                    if float(q['pitch_mm'])==.10}
         self.high={q['port1']:max(float(a['mOhm'])*.001 for a in ground if
                 a['port1']==a['port2']==q['port1'])for q in ground}
-        require(len(self.plan)==86 and len(self.high)==14,'return probes')
+        require(len(self.plan)==137 and len(self.high)==17,'return probes')
         self.arm1=self.r['R131.1','R131.1']
         self.arm2=self.r['R136.1','R136.1']
 
@@ -107,11 +107,20 @@ class Ports:
         # 1..80 mOhm part sweep, without deducting the interconnect twice.
         yield row('C162 positive and return',(path(self.vin,'C162.1')+h['C162.2'])*1e3,0,20)
 
+        for endpoint in ('C408','C411','U405'):
+            probe=d('R415.1')+d(endpoint+'.1')+h[endpoint+'.2']
+            yield row('R415 to '+endpoint,3.3*1.08+probe,3.,3.7,'ohm')
+            yield row('R415 joints to '+endpoint,1.e3*(3.7-3.3*1.08-probe),0.,136.)
+        yield row('C411 feed and distal return',(path('C408.1','C411.1')+
+            h['C408.2']+h['C411.2'])*1.e3,0.,60.)
         for pin in self.positive:
             yield row('Y worst feed '+pin,1.e3*(feed-d(self.vin)+d(pin))+182.,141.,230.)
 
     def plant(self,ff,bank,esr,load,fs,tau,gain,delay):
-        ct,poly,local,cx,cy,cer,scale,loss,gps,ana,xn,gn,an,yn,cn,n175,r175,pr,tr,pl,tl,bulk,cr,lp=bank
+        ct,poly,local,cx,cy,cer,scale,loss,gps,ana,xn,gn,an,yn,cn,n175,r175,pr,tr,pl,tl,bulk,cr,lp,c408,r415,esr408=bank
+        # Optional independent distal GNSS parameters for the directed
+        # challenge. Preserve the original common-cap grid.
+        c411,esr411,l411=getattr(self,'extra_gps',(c408,esr408,16.))
         # Paths follow source to leaf. An unconnected stage has no leaf
         # and therefore no net port current. Maintain the exact FB probe.
         root='R128.1'
@@ -121,7 +130,8 @@ class Ports:
         gnd=['C140.2','C1401.2','C127.2','C128.2','R131.2','R136.2',None,None,None,None]
         if load is not None:
             names.extend([(root,xy,n) for n in ('C151.1','C175.1','C162.1')])
-            gnd.extend(['C151.2','R176.2','C162.2'])
+            names.extend([(root,xy,'R415.1',n)for n in ('C408.1','C411.1')])
+            gnd.extend(['C151.2','R176.2','C162.2','C408.2','C411.2'])
             if load:
                 names.append((root,xy,self.vin))
                 gnd.append(None)
@@ -140,14 +150,15 @@ class Ports:
         R=(copper*scale).astype(complex)
         R[7:,7:]+=.04324 if loss else .03666
         R[10:,10:]+=.182 if loss else .141
+        R[13:15,13:15]+=r415
         one=np.ones(count,dtype=complex)
         diag=np.diag_indices(count)
-        c=[local/2,local/2,ct/2,ct/2,poly/2,poly/2,0.,cx,ana,gps,cer,cn,cy,0.]
+        c=[local/2,local/2,ct/2,ct/2,poly/2,poly/2,0.,cx,ana,gps,cer,cn,cy,c408,c411,0.]
         inv=np.array([1e6/u if u else 0. for u in c[:count]])
         r=[2*pr,2*pr,2*tr,2*tr,esr,esr,2505.8,.003,.003+(1.06 if loss else .94),
-                 .003+(.05 if loss else .001),cr,r175,bulk,1/load if load else 0.]
+                 .003+(.05 if loss else .001),cr,r175,bulk,esr408,esr411,1/load if load else 0.]
         R[diag]+=r[:count]
-        inductance=[pl,pl,2*tl,2*tl,lp,lp,0.,xn,an,gn,.7,n175,2.,0.]
+        inductance=[pl,pl,2*tl,2*tl,lp,lp,0.,xn,an,gn,.7,n175,2.,2.,l411,0.]
         L=np.diag(np.array(inductance[:count])*1e-9)
         L[10:,10:]+=yn*1e-9
         def block(s):
@@ -181,7 +192,17 @@ def ac_case(task):
     if stress=='old-C139':ff=68.
     if stress=='excess-ESR':esr=.130
     if stress=='remote-under':b[16]=.003
-    b=tuple(b)
+    # Separate C151+C152 from the old direct 1 uF. The C408 path is
+    # now taken through an independent 3R3 resistor down to its actual
+    # ground return. Cross both resistor/capacitance assignments.
+    require(b[5] in (8.127,36.2232),'inherited direct ceramic')
+    lo=b[5]==8.127
+    b[5]=7.777 if lo else 34.6632
+    other=stress=='swapped-C408'
+    c408=7.7 if lo!=other else 34.32
+    r415=3.036 if bool(b[7])!=other else 3.564
+    esr408=.002 if lo==other else .120
+    b=tuple(b)+(c408,r415,esr408)
     args=(ff,b,esr,g,fs,tau,gain,delay)
     prior=loop.plant
     try:
@@ -191,12 +212,14 @@ def ac_case(task):
     finally:
         loop.plant=prior
     return dict(matrix=label,index=index,kind=tag,stress=stress,copper=b[6],high_leg=b[7],
-                C175_R=b[16],**row,within=installed.passes(row))
+                C175_R=b[16],direct_uF=b[5],C408_uF=c408,R415=r415,ESR408=esr408,**row,within=installed.passes(row))
 
 
 def studies(folder):
     for n in range(len(grid())):
         yield folder,'hot',n,'base'
+        if grid()[n][0]=='connected':
+            yield folder,'hot',n,'swapped-C408'
     # Match extreme phase, gain and frequency in the prior AC study
     # and representative interior points to the independent meshes.
     probes=set(range(0,len(grid()),23))

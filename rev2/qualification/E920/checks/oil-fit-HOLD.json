@@ -1,0 +1,41 @@
+{
+  "accepted_worst": 0.001292673,
+  "matched": 200,
+  "minimum_rejected": 0.00130465,
+  "original_worst": 0.00303883,
+  "paired_limit": 0.006,
+  "ratio_limit": 0.0013,
+  "refused": 50,
+  "sha256": {
+    "../E9/station/calibrate.py": "82bba373a7f88092de70bcec5862fb1a3df1c6169fc903ed643a8c31adc8ab23",
+    "../E9/station/host/commands.cpp": "80347ed411b4fa52528d3d10678d2fcf92c637cc4e64f041a694a63678d6c599",
+    "../E9/station/trim.py": "f19ca1280f98f611ba0e4aefbee515aff06d33856cf7a014dc13700359a29596",
+    "../E912/tools/analog.py": "ca6cf2d49b8e57949ea8a40fb9601a1a34a216c6c779571480d3b27266d0e832",
+    "checks/native.xml": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
+    "checks/oil-fit-HOLD.csv": "500ac6c2bcf601cab35a35797434a19366216bbdfcfbd9da65bb1ecee3057133",
+    "design/fit_budget.py": "5cd69b5bcc4d1402a357c75c84d48c942b740972991cb34381ce833dca7ec47b",
+    "design/metrology.py": "8c5a0d06837d75c0faeca6d769f967b0856a7f52597617703851460b67ce9223",
+    "firmware-source/firmware/rev1/SOURCE_MANIFEST.json": "df1fa790e091e172369da60d71787d3f19a8a1960b260b5707322908d09c81d1",
+    "images/cca_telemetry.ino.bin": "4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21",
+    "inspection/binding-HOLD.json": "724b4fc4aa76ed976decb80bdaa6a0bd03c79bce0dd1a13ef927912fef0640e4",
+    "operator/fit_limits.py": "a638605c21f23fad1aa7c364f0efd1f1673fe84b06df146d46732c57d4e9d2b9",
+    "operator/product.py": "4bfbc1f115735246fa7c6af18e59f76a00f47ec4536ad8152041cd5ce6fb7fd5",
+    "parts.json": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d",
+    "tools/bench.py": "f5dcb0a60b8ae6dfeaf2a5697aa13ddcb57602d2bd053242fe640112b0936335",
+    "tools/native_stage.py": "8cd9f7405cab3e512d79cf70e8bc0f8949604cc822291ec823ecb549e39716b0"
+  },
+  "spare": {
+    "identity 1000 uV": -0.000151267,
+    "identity 3000 uV": -0.00173883,
+    "identity 600 uV": 0.000165896,
+    "identity 800 uV": 7.327e-06,
+    "identity 900 uV": -7.1967e-05,
+    "opposed 600 uV": 0.000158304,
+    "switch 100 uV": 0.000523789,
+    "switch 250 uV": 0.000347269,
+    "switch 400 uV": 0.000170705,
+    "switch 600 uV": -6.4781e-05
+  },
+  "states": 250,
+  "status": "HOLD"
+}

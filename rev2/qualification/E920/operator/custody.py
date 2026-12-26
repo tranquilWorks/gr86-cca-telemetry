@@ -31,6 +31,30 @@ LATE=("claim_sha256","write_utc","readback_utc","verified_utc","released_utc")
 
 
 
+def stationery(folder):
+    """Admit only the unused A01 worksheet generated for this I05 plan."""
+    # The same folder holds representative draft forms and raw dumps.
+    # Classify an altered or linked survey as unexpected at admission,
+    # first observation, quarantine, both write claims and packaging.
+    path=folder/"load_survey.json"
+    if not path.is_file():
+        return STATIONERY
+    from fuse_sweep import draft
+    try:
+        post=loads(raw_file(folder/"postflash"))
+        cycles=post["boots"]
+        if (type(cycles) is not dict or len(cycles)<2 or "functional" in cycles
+                or any(not k.strip() or v is not None for k,v in cycles.items())
+                or post["load_index"] is not None):
+            return STATIONERY
+        blank=(json.dumps(draft(cycles),indent=2)+"\n").encode()
+        if raw_file(path,len(blank))==blank:
+            return STATIONERY|{path.name}
+    except (OSError,ValueError,TypeError,KeyError):
+        pass
+    return STATIONERY
+
+
 def identity(j):
     return dict(design_sha256=j["design_sha256"],serial=j["serial"],lot=j["lot"],unit=j["unit"],
                 logger=j["targets"]["logger"]["mac"],display=j["targets"]["display"]["mac"],
@@ -88,7 +112,7 @@ def observe(root,folder,rid,k):
     if k=="logger":
         # Capture even premature display files before processing the logger.
         names.update(TRACKED)
-    unexpected=sorted({p.name for p in folder.iterdir()}-STATIONERY-TRACKED)
+    unexpected=sorted({p.name for p in folder.iterdir()}-stationery(folder)-TRACKED)
     files={n:copy_evidence(folder/n,target/n) for n in sorted(names)}
     save(target/"observation.json",dict(files=files,observed_utc=stamp(now()),unexpected=unexpected))
     return files
@@ -131,7 +155,7 @@ def preserve(root,folder,rid,who,step,reason):
         pass
     observation=first/"observation.json"
     failure=dict(status="QUARANTINE",target=k,step=step,pair=who,files=files,
-                 unexpected=sorted({p.name for p in folder.iterdir()}-STATIONERY-TRACKED),
+                 unexpected=sorted({p.name for p in folder.iterdir()}-stationery(folder)-TRACKED),
                  observation_sha256=sha256(raw_file(observation)).hexdigest() if observation.is_file() else None,
                  reason=str(reason),observed_utc=stamp(now()),mac=who.get(k),probe_id=probe,
                  bytes=failed.get("bytes"),initial_sha256=failed.get("sha256"))
@@ -406,7 +430,7 @@ def transition(folder,step,receipt=None):
             for k in ("logger","display"):
                 roster(j,k,reserve_display=True)
             virgin(j)
-            check({f.name for f in folder.iterdir()}<=STATIONERY,"unexpected evidence before request")
+            check({f.name for f in folder.iterdir()}<=stationery(folder),"unexpected evidence before request")
             who=identity(j)
             rid=reserve(db,root,folder,who,used)
             events=[]
@@ -416,7 +440,7 @@ def transition(folder,step,receipt=None):
             check(phase==ordinal,"already written or claimed, or operation out of order")
             ancestry(db,root,rid)
             if step.endswith("-claim") or step=="pack":
-                check({p.name for p in folder.iterdir()}<=STATIONERY|TRACKED,"unclassified station evidence")
+                check({p.name for p in folder.iterdir()}<=stationery(folder)|TRACKED,"unclassified station evidence")
             who=loads(pair)
             check(who.get("design_sha256")==DESIGN,"wrong inspection design")
             events=checked_events(saved,phase)

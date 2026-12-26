@@ -1,0 +1,129 @@
+--- cca_telemetry/cca_telemetry.ino
++++ cca_telemetry/cca_telemetry.ino
+@@ -1979,22 +1979,9 @@
+     }
+   }
+   if (!healthy) { analog::discardSignalInputs(); wired::invalidateAnalog(); }
+-  // Consume and timestamp the previous word before issuing another START.
+-  // Failed starts clear the scan. Withdraw the corresponding wired cache
+-  // immediately, including a rail fault during the command.
+-  if (completed != analog::InputCount && !analog::armNext()) wired::invalidateAnalog();
+ }
+ 
+ static recording::OilInputs oilInputs;
+-// Retain the first valid local pressure dispatch in this physical boot.
+-// Recording changes, service withdrawals and recalibration cannot reset the
+-// stopwatch. The commissioning tool must independently verify boot and CRC.
+-struct FirstPressure {
+-  uint64_t refUs=0, sigUs=0, calcUs=0, doneUs=0;
+-  uint32_t crc=0;
+-  uint16_t rateMs=0, tenths=0;
+-};
+-static FirstPressure firstPressure;
+ static void sampleOil() {
+   const uint64_t at=esp_timer_get_time();
+   const uint32_t now = static_cast<uint32_t>(at);
+@@ -2189,38 +2176,20 @@
+   }
+   const bool due = g_oilPublishSchedule.due(now, g_oilPublishPeriodMs, skipped);
+   diagnostics::saturatingAdd(g_oilSkippedPublishes, skipped);
+-  // A slow configured stream must still expose the first good pressure
+-  // after boot or a fault. Keep its established phase. A coincident or
+-  // immediately following deadline must not replay the same conversion.
+-  static bool reportedValid = false;
+-  static uint64_t lastReportStartUs = 0;
+-  const bool valid = g_oilHaveValidSample && !g_oilFlags && isfinite(g_oilPsi);
+-  if (due || timingFault || invalidateNow || valid != reportedValid) {
+-    const uint64_t timeUs = esp_timer_get_time();
+-    const uint32_t age = oilInputs.age(oilInputs.signal, timeUs);
+-    const uint64_t startUs = age != UINT32_MAX ? timeUs - age : 0;
+-    const bool fresh = valid && age != UINT32_MAX;
+-    if (fresh && reportedValid && startUs == lastReportStartUs) return;
+-    reportedValid = fresh;
+-    lastReportStartUs = startUs;
+-    const uint8_t faults = fresh ? 0 : g_oilFlags ? g_oilFlags : (1u << 3);
+-    const uint16_t pressureTenths = !fresh ? 0xFFFF :
++  if (due || timingFault || invalidateNow) {
++    const uint16_t pressureTenths = g_oilFlags || !isfinite(g_oilPsi) ? 0xFFFF :
+         static_cast<uint16_t>(clampFloat(g_oilPsi * 10, 0, 1500) + 0.5f);
+-    recording::captureOil(recording::oilRecord(timeUs, faults, pressureTenths, age, g_oilCalibration.crc),
++    const uint64_t timeUs = esp_timer_get_time();
++    const uint32_t age = oilInputs.age(oilInputs.signal,timeUs);
++    recording::captureOil(recording::oilRecord(timeUs, g_oilFlags, pressureTenths, age, g_oilCalibration.crc),
+                           g_oilCalibration, g_oilCalibrationRevision, &oilInputs, ADC_IIR_ALPHA);
+-    const auto validity = (faults & ~(1u<<5)) ? REV1_SENSOR_FAULT :
+-                          faults ? REV1_CONFIG_ERROR : REV1_VALID;
+-    wired::update(REV1_CH_OIL_PRESSURE, fresh ? g_oilPsi*6894.757293168 : NAN, startUs, validity);
++    const auto validity = (g_oilFlags & ~(1u<<5)) ? REV1_SENSOR_FAULT :
++                          g_oilFlags ? REV1_CONFIG_ERROR : REV1_VALID;
++    wired::update(REV1_CH_OIL_PRESSURE, g_oilPsi*6894.757293168,
++                  age!=UINT32_MAX ? timeUs-age : 0, validity);
+     uint8_t payload[8] = {static_cast<uint8_t>(pressureTenths >> 8),
+-                         static_cast<uint8_t>(pressureTenths), faults, 0, 0, 0, 0, 0};
++                         static_cast<uint8_t>(pressureTenths), g_oilFlags, 0, 0, 0, 0, 0};
+     publishVirtualCan(0x710u, payload, sizeof(payload), now);
+-    if (fresh && !firstPressure.doneUs) {
+-      const uint32_t refAge = oilInputs.age(oilInputs.reference, timeUs);
+-      // Invalid or out-of-window clocks remain visible as a missing start.
+-      firstPressure = {refAge == UINT32_MAX ? 0 : timeUs - refAge,
+-                       startUs, oilInputs.calculated, uint64_t(esp_timer_get_time()),
+-                       g_oilCalibration.crc, g_oilPublishPeriodMs, pressureTenths};
+-    }
+   }
+ }
+ 
+@@ -2317,12 +2286,6 @@
+ static void showStats() {
+   const uint32_t now = millis();
+   g_log.println("=== CCA Stats ===");
+-  g_log.printf("Oil first boot=%016llX cal=%08lX rate=%u psi10=%u ref_us=%llu sig_us=%llu calc_us=%llu done_us=%llu now_us=%llu\n",
+-               (unsigned long long)wired::bootIdentity(), (unsigned long)firstPressure.crc,
+-               unsigned(firstPressure.rateMs), unsigned(firstPressure.tenths),
+-               (unsigned long long)firstPressure.refUs, (unsigned long long)firstPressure.sigUs,
+-               (unsigned long long)firstPressure.calcUs, (unsigned long long)firstPressure.doneUs,
+-               (unsigned long long)esp_timer_get_time());
+   g_log.printf("Oil timing: acquisition=%lums publish=%ums max_service_or_acquisition_us=%lu violations=%llu (fault bit7)\n",
+       static_cast<unsigned long>(OIL_SAMPLE_PERIOD_MS), g_oilPublishPeriodMs,
+       static_cast<unsigned long>(g_oilServiceGap.maximumUs()),
+--- cca_telemetry/src/ads112c04.cpp
++++ cca_telemetry/src/ads112c04.cpp
+@@ -7,9 +7,7 @@
+ namespace analog {
+ namespace {
+ constexpr uint8_t address = 0x40;   // A0=A1=DGND
+-// Keep all eight conversions and limit pressure gaps to three slots,
+-// including the wrap from the last slot to the next pressure sample.
+-constexpr Input order[] = {Reference, Supply, Oil, Aux1, Aux2, Oil, Aux3, Oil};
++constexpr Input order[] = {Reference, Supply, Oil, Aux1, Oil, Aux2, Oil, Aux3};
+ Scan scan{};
+ size_t slot = 0;
+ enum class State { Retry, Start, Converting };
+@@ -143,17 +141,6 @@
+   return InputCount;
+ }
+ 
+-bool armNext() {
+-  // A completed conversion left the driver in Start. Use the regular
+-  // command path now, allowing DRDY to settle during other loop work.
+-  if (state != State::Start) return false;
+-  service();
+-  if (state != State::Converting) return false;
+-  if (railsHealthy()) return true;
+-  retry(micros(), false);
+-  return false;
+-}
+-
+ void discardSignalInputs() { scan.discardSignalInputs(); }
+ const Scan& latest() { return scan; }
+ uint32_t failures() { return errorCount; }
+--- cca_telemetry/src/ads112c04.h
++++ cca_telemetry/src/ads112c04.h
+@@ -4,8 +4,6 @@
+ namespace analog {
+ void begin();
+ Input service();  // InputCount means no completed conversion.
+-// Call after consuming a completed sample. Never consumes a pending result.
+-bool armNext();
+ void discardSignalInputs();
+ const Scan& latest();
+ uint32_t failures();

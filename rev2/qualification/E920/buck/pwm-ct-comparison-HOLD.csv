@@ -1,0 +1,13 @@
+width,study,total,required_transfer,transfer_misses,limit_mA,over_limit,current_mA,R128_spare_mA,IL_spare_mA,P_spare_mV,X_spare_mV,Y_spare_mV,table,scope
+0.9,launch,142,106,0,18.08159348121322,78,18.1630421,10.72775,99.12463,5.01240746,3.46496,22.51698,pwm-wide-launch-HOLD.csv,"expanded, qualification required"
+0.9,storage,240,128,0,18.08159348121322,128,18.1630421,10.72775,99.12441,5.19563431,3.47968,22.51698,pwm-wide-storage-HOLD.csv,"expanded, qualification required"
+0.9,tps,282,226,0,18.08159348121322,222,18.1630421,13.99711,99.12583,5.12541461,3.47909,22.76879,pwm-wide-tps-HOLD.csv,"expanded, qualification required"
+0.9,mix,112,112,0,18.08159348121322,80,18.1630421,28.92954,99.67375,4.72428865,4.50291,28.35709,pwm-wide-mix-HOLD.csv,"expanded, qualification required"
+0.9,recovery,144,80,0,18.08159348121322,80,18.1630421,13.99711,99.12583,5.18867593,3.47909,22.76879,pwm-wide-recovery-HOLD.csv,"expanded, qualification required"
+0.9,shape,120,96,0,18.08159348121322,48,18.1105477,10.77693,99.17656,5.30697365,3.48328,22.79895,pwm-wide-shape-HOLD.csv,"expanded, qualification required"
+0.8,launch,142,106,0,18.08159348121322,78,18.1630421,10.72836,99.11009,4.90680833,3.25782,21.43339,pwm80-wide-launch-HOLD.csv,"expanded, qualification required"
+0.8,storage,240,128,0,18.08159348121322,128,18.1630421,10.72836,99.10988,5.09085512,3.27434,21.61316,pwm80-wide-storage-HOLD.csv,"expanded, qualification required"
+0.8,tps,282,226,0,18.08159348121322,222,18.1630421,14.4886,99.1096,5.01750943,3.2723,21.59587,pwm80-wide-tps-HOLD.csv,"expanded, qualification required"
+0.8,mix,112,112,0,18.08159348121322,80,18.1630421,28.92954,99.6572,4.67373587,4.27996,27.15722,pwm80-wide-mix-HOLD.csv,"expanded, qualification required"
+0.8,recovery,144,80,0,18.08159348121322,80,18.1630421,14.4886,99.1096,5.08118602,3.2723,21.59587,pwm80-wide-recovery-HOLD.csv,"expanded, qualification required"
+0.8,shape,120,96,0,18.08159348121322,48,18.1105477,10.77754,99.16038,5.20021939,3.27654,21.62616,pwm80-wide-shape-HOLD.csv,"expanded, qualification required"

@@ -68,7 +68,7 @@ def filters():
     for profile,feed,clock,mode,line in product(SWEEPS,FEEDS,(440,560),('cold','hot'),(8.,16.)):
         yield profile,mode,line,.35,feed,clock,.930,8192
     for profile,feed,bank in product(SWEEPS,FEEDS,(.35,1.56)):
-        yield profile,'cold',10.,bank,feed,440,.870695775,16384
+        yield profile,'cold',10.,bank,feed,440,.871180775,16384
 
 
 def extra():

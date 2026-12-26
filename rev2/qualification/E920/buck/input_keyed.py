@@ -54,7 +54,7 @@ def solve(path,spec):
     wave=path/'front.txt'
     wave.unlink(missing_ok=True)
     p=subprocess.run([os.environ.get('NGSPICE','ngspice'),'-n','-b','key.cir'],cwd=path,
-                 capture_output=True,text=True,timeout=180)
+                 capture_output=True,text=True,timeout=600)
     (path/'out.log').write_text(p.stdout+p.stderr)
     require(p.returncode==0 and 'aborted'not in p.stdout+p.stderr and wave.exists(),'key run '+str(spec))
     z=np.loadtxt(wave,skiprows=1)

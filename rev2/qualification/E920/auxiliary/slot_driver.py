@@ -16,6 +16,8 @@ from report import HERE,require,table
 PINNED={
     "lib/libesp_driver_sdmmc.a":"15157a1c1be09f29a811858f840557eae7099260cca317eaf98a25516125fcd0",
     "lib/libsdmmc.a":"d8a4eb2b50608ae0c3b7e0ab7f453049f092a751ef7ab6606a16eade62e19516",
+    "include/soc/esp32s3/register/soc/gpio_reg.h":"f8302ac3dffdf5d4b4f987ac76aec780c5130b489529b22d8f59f371b552df3f",
+    "include/soc/esp32s3/register/soc/io_mux_reg.h":"1f409189248d612c028a16a604caadb37e2266347054180edd3432901bb21768",
     "include/soc/esp32s3/register/soc/sdmmc_struct.h":"4c2f873d588245927ee19e6f32b55cdb2f84713ff8c1cf973b6492573069d347"
 }
 
@@ -110,28 +112,132 @@ def qualify(elf,tools,application):
     ok=subprocess.check_output([objdump,"-dr","--start-address="+hex(addr),
                                      "--stop-address="+hex(addr+24),elf],text=True,timeout=60)
     order(ok,"_ZN9recording5media12requestedKHzE","bne",program,"beqz")
-    port=re.search(r"beqi\s+a2, 1, ([0-9a-f]+) <"+pattern+r"\+",dis(elf,pattern))
-    require(port,"clockPattern S3 slot")
-    where=int(port[1],16)
-    reads=subprocess.check_output([objdump,"-dr","--start-address="+hex(where),
-                                     "--stop-address="+hex(where+120),elf],text=True,timeout=60)
-    order(reads,"60028000 <SDMMC>","0x800","a10, 12","a10, 8","8001ff","800001",
-          "13, 4","17, 4","9, 4","0x140","8, 8",", -25",", 10,","0x2700",", 16,",
-          "8, 8","0x4e00",", 7,")
+    # Verify this binary's slot, clock enable and the three readbacks.
+    # PHASE_DOUT alone changes. PHASE_DIN and core phase must stay zero.
+    expected="_ZN9recording5media15registerPatternEmj"
+    arm="_ZN9recording5media14prepareDividerEv"
+    state="_ZN9recording5media9clockStepE"
+    khz="_ZN9recording5media6busKHzE"
+    configured="_ZN9recording5media17receiveConfiguredE"
+    routes="_ZN9recording5media13receiveRoutesEv"
+    checkrx="_ZN9recording5media14receivePatternEv"
+    setrx="_ZN9recording5media15setReceiveEdgesEm"
+    prepare="_ZN9recording5media14prepareReceiveEv"
+    # CMD GPIO38, DAT0 GPIO41. Require the IO_MUX input enable and
+    # GPIO function, filter off, input-matrix enable, no inversion,
+    # exactly 80 MHz APB. Xtensa labels follow the closest ELF symbol.
+    order(dis(elf,routes),"esp_clk_apb_freq","callx8","4c4b400","bne","6000909c",
+          "a10, 121","a10, a10, 9","a9, 9","and","a9, a9, 9","bne",
+          "600090a8","and","bne","60004420","a9, 166","0, 8","bne",
+          "600044a8","a8, -169","0, 8","add","nsau","srli")
+    order(dis(elf,checkrx),configured,"l8ui","bnez",routes,"beqz","6000410c",
+          "a9, 27","and","bnei","a8, 10,","60004118","and","a2, a2, -10","nsau","srli")
+    # Only bits 4:3 and 1:0 (mask 0x1b) are programmed. The linked
+    # value is 0x0a, falling first synchronizer then rising second.
+    change=dis(elf,setrx)
+    order(change,"a7, a2, 0",valid,"bnez","60028000 <SDMMC>","a8, a9, 16",
+          "0, 16","bnez","a8, -28","a10, 10","and","a8, a7, a8",
+          "a8, a8, a10","s32i.n\ta8, a2, 0","a10, a2, 0","bne",
+          "a8, a9, 16","0, 16","bnez",valid)
+    require(len(re.findall(r"\bs32i(?:\.n)?\s",change))==1,"extra GPIO store")
+    order(dis(elf,prepare),configured,"l8ui","bnez",khz,"0x140","bne",routes,"beqz",
+          "6000410c",setrx,"beqz","60004118",setrx,"beqz","a8, 1","s8i",checkrx)
+    symbols=subprocess.check_output([objdump,"-t",elf],text=True)
+    def pinned_function(name,size):
+        code=re.search(r"^([0-9a-f]+)\s+g\s+F\s+\.flash\.text\s+([0-9a-f]+)\s+"+
+                       re.escape(name)+r"$",symbols,re.M)
+        require(code and int(code[2],16)==size,"linked span "+name)
+        return int(code[1],16)
+    # Resume at the branch for slot 1, since linear decoding can treat
+    # linker alignment before the success edge as a long instruction.
+    selected=dis(elf,pattern)
+    origin=pinned_function(pattern,0x45)
+    order(selected,"entry","a1, 32","mov.n","a10, a3",
+          f"{origin+5:x}:","beqi",f"a2, 1, {origin+13:x} <{pattern}+0xd>",
+          "movi.n","a2, 0","retw.n")
+    selected=subprocess.check_output([objdump,"-dr","--start-address="+hex(origin+13),
+        "--stop-address="+hex(origin+0x45),elf],text=True,timeout=60)
+    order(selected,state,"bnez",khz,"bne","60028000 <SDMMC>",
+          "a8, a8, 16","a8, a8, 0, 16","bnei","a8, 2,","a8, 32","0x4e00",
+          "a11, 1","bne","a11, 4",expected,"beqz",checkrx)
+    order(dis(elf,expected),"60028000 <SDMMC>","0x800","a11, 12","a11, 8","2, 2","bnei",
+          "bbci","23,","a8, 0, 3","bne","0x1f8","and","bnez","13, 4","17, 4","9, 4",
+          "0x140",", 10,","8, 8",", -25","0x2700",", 16,","8, 8","0x4e00",", -7","8, 8")
+    # A masked read-modify-write of only bits [2:0] at clock+0x800.
+    # Verify enable clear before and after, plus the requalification
+    # following the delay. A mismatched level must branch to refusal.
+    write=dis(elf,arm)
+    # Xtensa objdump can disassemble alignment padding before an internal
+    # label as data and lose the instruction boundary. Restart at the
+    # proven 20 MHz branch, then require the actual opcodes on that edge.
+    h8=re.search(r"\bbeq\s+a8, a5, ([0-9a-f]+) <",write)
+    require(h8,"20 MHz arm")
+    branch=int(h8[1],16)
+    edge=subprocess.check_output([objdump,"-dr","--start-address="+hex(branch),
+           "--stop-address="+hex(branch+63),elf],text=True,timeout=60)
+    require(edge.count("s32i.")==1,"20 MHz arm single store")
+    write="\n".join(s for s in write.splitlines() if not re.match(r"^[a-f0-9]+:",s) or int(s.split(":")[0],16)<branch)+"\n"+edge
+    order(write,"60028000 <SDMMC>","a8, a2, 16","beqz","a11, 1",expected,
+          "beqz",prepare,"beqz","0x4e00","beq","a8, a2, 16","bnez","a11, 1","bne","a11, 4",expected,
+          "0x800","a7, a4, 0",valid,"beqz","a8, a2, 16","bnez","a8, -8",
+          "a7, a7, a8","a8, 4","a7, a7, a8","s32i.n\ta7, a4, 0","a10, 10",
+          "esp_rom_delay_us","callx8","a8, a4, 0","beq","a8, a7,")
+    require(len(re.findall(r"\bs32i(?:\.n)?\s",write))==1,"extra clock store")
+    # The successful equality branch returns to the clock-off
+    # recheck. A mismatch must reach the zero-result epilogue.
+    order(edge,"beq","a8, a7,",f"<{arm}+0x8b>","j",f"<{arm}+0x10>","j",f"<{arm}+0x32>")
+    require(re.search(r"\bbnez\s+a8, [0-9a-f]+ <"+arm+r"\+0x10>",write),
+            "clock enable must remain low")
+    # Distinct barriers for command and update-clock paths. Require the
+    # command path AND the clock-update helper to hit the checked shim.
+    start="sdmmc_host_start_command"
+    order(dis(elf,"sdmmc_host_clock_update_command"),"<"+start+">")
+    barrier=dis(elf,start)
+    # Xtensa's 16/24-bit stream may be misaligned by a padding byte
+    # after a jump. Restart at the actual target of BOTH transition
+    # branches instead of accepting an absent divider-state comparison.
+    require(barrier.count("<gr86_native_sdmmc_start>")==1,"raw command count")
+    branch=re.search(r"\bor\s+a8, a5, a7\s*\n[^\n]*\bbnez\s+a8, ([0-9a-f]+)",barrier)
+    require(branch,"reached clock-state target")
+    target=int(branch[1],16)
+    # The separate H8 path also starts after an alignment byte. Require
+    # the original branch instruction and resume from its exact address.
+    origin=pinned_function(start,0x130)
+    require(target==origin+0xc9,"command branch target")
+    entry=origin+0x11c
+    order(barrier,f"{origin+0x9c:x}:","beqi",f"a7, 1, {origin+0xa2:x} <{start}+0xa2>",
+          f"{origin+0x9f:x}:","j",f"{entry:x} <{start}+0x11c>")
+    tail="\n".join(subprocess.check_output([objdump,"-dr","--start-address="+hex(a),
+            "--stop-address="+hex(b),elf],text=True,timeout=60)
+            for a,b in ((target,entry),(entry,origin+0x130)))
+    order(tail,"a7, 2,","bnez","a5,",arm,"bnez",khz,pattern,"beqz","a7, 1,",checkrx,
+          "bnez",khz,"a7, 3,","a5, 2,","4e20","a11, 1","a11, 4",expected,"beqz",
+          "a7, 0","a7, 3","4e20","a11, 1","a11, 4",expected,"bnez")
+    drive="_ZN9recording5media10driveValidEv"
+    front="\n".join(s for s in barrier.splitlines() if not re.match(r"^[a-f0-9]+:",s) or int(s.split(":")[0],16)<target)
+    order(front,state,"a8, 1,", "a3, 28,",drive,"beqz",valid,"a7, 4","0x103",
+          "60028000 <SDMMC>","a5, a4, 16","0, 16","a3, 21,","bnez","a8, 249",
+          "a8, a8, 13","a9, 9","a9, a9, 13","bne","a8, a5, a7","bnez",khz,"a7, 1",
+          valid,"a8, a4, 16","bne","<gr86_native_sdmmc_start>",valid,"a8, a4, 16",
+          "bne",khz,"a7, 1,",checkrx,"beqz","21, 1","a9, 4","moveqz")
+    # The target branch at +0xc9 precedes the divider stage. Both
+    # matched prepareDivider and H8 clock updates return to the
+    # receivePattern check before the sole native start command.
+    for op,offset in (("bnez",0x116),("beqz",0x24),("bnez",0x68),("j",0x24),
+                      ("j",0xe9),("j",0xe9),("bnez",0xa4),("j",0x24)):
+        hit=re.search(r"\b"+op+r"\s+[^\n]+<"+start+r"\+0x"+format(offset,"x")+r">",tail)
+        require(hit,("command transfer branch",op,offset))
+        tail=tail[hit.end():]
+    require(front.count("<gr86_native_sdmmc_start>")==1,"multiple raw command paths")
     order(dis(elf,"sdmmc_host_set_card_clk"),"sdmmc_host_clock_update_command",
           "<sdmmc_host_get_clk_dividers>","<sdmmc_host_calc_freq>","<sdmmc_host_set_clk_div>",
           "sdmmc_host_clock_update_command","sdmmc_ll_enable_card_clock_low_power",
           "sdmmc_host_clock_update_command")
     shim=dis(elf,"sdmmc_host_get_clk_dividers")
-    order(shim,"<gr86_native_sdmmc_dividers>",", 6,","0x190",", 10,",", 20",", 25","a8, a4, 0")
-    target=re.search(r"bne\s+a2, a9, ([0-9a-f]+) <sdmmc_host_get_clk_dividers\+",shim)
-    require(target,"stock-only divider branch")
-    alt=int(target[1],16)
-    custom=subprocess.check_output([objdump,"-dr","--start-address="+hex(alt),
-                                     "--stop-address="+hex(alt+46),elf],text=True,timeout=60)
-    order(custom,", 2,","0x140",", 125",", 10","a8, a3, 0",
-          "<sdmmc_host_get_clk_dividers+0x28>",", 16","0x2700",", 4,",", 16","a8, a3, 0",", 0",
-          "<sdmmc_host_get_clk_dividers+0x2a>")
+    order(shim,"<gr86_native_sdmmc_dividers>",", 6,",valid,"0x190",", 10,",", 20",
+          ", 25","a8, a4, 0","0x140",khz,"a8, 2","a8, 2,","a8, 125","a8, 10","a8, a3, 0",
+          "0x2700","a8, 2,","a8, 4,","a8, 16","a8, a3, 0","a7, a4, 0",
+          "0x4e00","a8, 8,","a8, a4, 0","beqz")
     order(dis(elf,"gr86_native_sdmmc_dividers"),"esp_clk_tree_src_get_freq_hz","0x190",", 10",", 20")
     # Restart disassembly at an actual branch target. Unaligned, variable
     # width Xtensa instructions following literal data may otherwise hide
@@ -157,10 +263,76 @@ def qualify(elf,tools,application):
             return subprocess.check_output([objdump,"-D","-b","binary","-m","xtensa",
                                             "--adjust-vma="+hex(head),rawfile],text=True,timeout=60)
     order(raw(int(branch[1],16),26),"call8\t"+hex(symbol("sdmmc_host_get_real_freq")),"bnez","sub")
+    # Floating CLK can inject an edge while the transfer gate connects.
+    # Verify remapping in both directions of the actual platform binary.
+    # Clock parking includes a successful pad read after a 10 us dwell.
+    pin="_ZN9recording5media9parkClockEv"
+    hand="<gr86_sd_pin_reset>"
+    pads="_ZN9recording5mediaL6sdPadsE"
+    drive="_ZN9recording5media10driveValidEv"
+    # Read the linked array bytes to prove the three actual pin numbers.
+    dref=re.search(r"^([0-9a-f]+).*?\.flash\.rodata\s+0000000c\s+"+pads+"$",symbols,re.M)
+    ro=re.search(r"\.flash\.rodata\s+(\w+)\s+(\w+)\s+\w+\s+(\w+)",sections)
+    require(dref and ro,"drive readback data")
+    length,addr,offs=[int(q,16) for q in ro.groups()]
+    index=int(dref[1],16)-addr
+    require(index>=0 and index+12<=length and
+            elf.read_bytes()[offs+index:offs+index+12]==b"".join(
+                pinno.to_bytes(4,"little") for pinno in (39,38,41)),"GPIO CLK, CMD, DAT0")
+    iomap=re.search(r"^([0-9a-f]+).*?\.flash\.rodata\s+00000060\s+sdmmc_slot_gpio_sig$",symbols,re.M)
+    require(iomap,"native SDMMC slot map")
+    i=int(iomap[1],16)-addr+0x30+8
+    require(i>=0 and i+12<=length and elf.read_bytes()[offs+i:offs+i+12]==b"".join(
+        signal.to_bytes(4,"little") for signal in (173,179,213)),"slot1 matrix CLK, CMD and D0")
+    order(dis(elf,drive),pads,"a7, 0","<gpio_get_drive_capability>","bnez",
+          "a7, a7, 4","bnei","a8, 2,","bnei","a7, 12,","a2, 1")
+    order(dis(elf,start),drive,"beqz","gr86_native_sdmmc_start")
+    order(dis(elf,mount),drive,"beqz","<esp_vfs_fat_sdmmc_mount>")
+    force=dis(elf,pin)
+    order(force,pads,"a11, 2","<gpio_set_drive_capability>","a11, 3","a10, 39","<gpio_set_pull_mode>","a11, 0","a10, 39",
+          "<gpio_set_level>","a11, 3","a10, 39","<gpio_set_direction>",
+          "a10, 10","<esp_rom_delay_us>","a10, 39","<gpio_get_level>")
+    reset=dis(elf,"gr86_sd_pin_reset")
+    order(reset,"a8, 39","bne","11expectClockE","11clockRoutedE","beqz",valid,
+          "beqz",drive,"beqz","a10, 39","<gpio_get_level>","bnez","s8i","retw")
+    for helper in ("configure_pin$isra$0","reset_pin_if_valid"):
+        used=dis(elf,helper)
+        require(used.count(hand)==1 and "<gpio_reset_pin>" not in used,
+                ("matrix pin override",helper))
+    order(dis(elf,"configure_pin$isra$0"),hand,"<gpio_set_direction>","<gpio_pulldown_dis>",
+        "esp_rom_gpio_connect_in_signal","callx8","esp_rom_gpio_connect_out_signal","callx8")
+    worker="_ZN9recording12_GLOBAL__N_16workerEPv"
+    run=dis(elf,worker)
+    order(run,"contactStaysClosed","5media3armEv","beqz",pin)
+    parked=re.search(r"<"+pin+r">\s*\n[^\n]*\bbnez(?:\.n)?\s+a10, ([0-9a-f]+) ",run)
+    require(parked,"GPIO39 park success edge")
+    order(raw(int(parked[1],16),24),"call8\t"+hex(symbol(valid)),"beqz","a9, 1","s8i","a11, 1",
+          "a10, 42","call8\t"+hex(symbol("__digitalWrite")))
+    # Xtensa places the active socket withdrawal after the shared tail.
+    # Follow both jumps. A linear search alone can prove a dead sequence.
+    isolate="_ZN9recording12_GLOBAL__N_113isolateSocketEv"
+    stop=dis(elf,isolate)
+    order(stop,"15socketRequestedE","l8ui","bnez")
+    target=re.search(r"\bbnez(?:\.n)?\s+a7, ([0-9a-f]+) ",stop)
+    require(target,"requested withdrawal branch")
+    active=stop[stop.index(target[1]+":"):]
+    order(active,"a11, 3","a10, 39","<gpio_set_pull_mode>","bnez",
+          "a11, 0","a10, 39","<gpio_set_level>","bnez",
+          "a11, 3","a10, 39","<gpio_set_direction>","bnez")
+    failed=re.findall(r"\bbnez(?:\.n)?\s+a10, ([0-9a-f]+) ",active)
+    require(len(failed)==3 and len(set(failed))==1,"withdrawal error convergence")
+    join=re.search(r"\bj\s+([0-9a-f]+) <",active)
+    require(join and int(join[1],16)>int(failed[0],16),"withdrawal success join")
+    fall=stop[stop.index(join[1]+":"):stop.index(target[1]+":")]
+    order(fall,"a10, 38","<__pinMode>","a10, 41","<__pinMode>",
+          "a11, 0","a10, 42","<__digitalWrite>","l8ui","beqz","s8i","beqz",
+          "a10, 10","<esp_rom_delay_us>","callx8","a10, 39","<gpio_get_level>",
+          "beqz","6usableE","s8i","a11, 1","a10, 39","<__pinMode>","retw")
+    require("a10, 39" not in fall.split("<esp_rom_delay_us>")[0],"early GPIO39 teardown")
     tx=raw(symbol("sdmmc_host_do_transaction"),480)
     order(tx,"l32i.n\ta4, a3, 0","bnez\ta4, ","a9, 1","a9, 0","slli\ta9, a9, 15","or\ta7, a7, a9",
          "call8\t"+hex(symbol("sdmmc_host_start_command")))
-    order(dis(elf,"sdmmc_host_start_command"),"a8, 1","slli\ta8, a8, 29","or\ta9, a9, a8")
+    order(dis(elf,"gr86_native_sdmmc_start"),"a8, 1","slli\ta8, a8, 29","or\ta9, a9, a8")
     order(dis(elf,"sdmmc_card_init"),"sdmmc_io_reset","sdmmc_send_cmd_go_idle_state")
     order(dis(driver,"sdmmc_host_init_slot"),"a11, 0x190","ASM_EXPAND\tsdmmc_host_set_card_clk")
     # Pin exact S3 archive and inspect its opcode test, 1 / 0 branch, bit 15
@@ -169,7 +341,10 @@ def qualify(elf,tools,application):
         "a9, 1","a9, 0","slli\ta9, a9, 15","or\ta7, a7, a9",
         "ASM_EXPAND\tsdmmc_host_start_command")
     print("ELF",digest.hex(),"application",sha256(image).hexdigest())
-    print("ELF divider shim, phase readback, hold-register path and transaction bit 15 present.")
+    print("Clock disabled before H8 phase write, DOUT 4 on the 20 MHz path and 1 otherwise.")
+    print("Three GPIO drive-2 checks, GPIO39 LOW before GPIO42 high, alias verified on configure and cleanup.")
+    print("Active withdrawal keeps CLK LOW through request removal and 10 us before GPIO39 input.")
+    print("GPIO38/41 linked falling/rising APB sync and readbacks, ELF divider shim, phase readback, hold-register path and transaction bit 15 present.")
     print("Clock gate before forwarded command. CMD0 sets bit 15 for 80 idle clocks.")
     print("Measure all clocks and CMD at J801, including possible slot-init pulses. HOLD.")
 

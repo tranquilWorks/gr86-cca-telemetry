@@ -28,7 +28,7 @@ def inputs():
     require(digest(KIT/'cam_geometry.py')=='80f939ca1a865404aad2a3e16e45f1a321e4490e9ae607d24f36920db70dd980',
             'Gerber parser')
     geom,=read(T/'geometry-HOLD.csv')
-    require(digest(BOARD)==geom['pcb_sha256']=='0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a',
+    require(digest(BOARD)==geom['pcb_sha256']=='2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7',
             'native copper')
     parts=json.loads((E/'parts.json').read_text())
     require(parts['U201']['MPN']=='ESP32-S3-WROOM-1-N8R2' and parts['D1111']['MPN']=='S5JHE3_A/H',

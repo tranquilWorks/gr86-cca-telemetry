@@ -25,11 +25,11 @@ PINS = {
     E.parent / 'E918/SHA256SUMS': 'c237d14357a41fa3fbbe8141c2efc9fe376cf47a09f1927426cf501ce0710912',
     E.parent / 'E919/SHA256SUMS': '655db8cb207c6fc251f6100a2e5c178befdfa291a948e19e9244736b8142ebfa',
     E / 'provenance/incoming.txt': '325a7d99224abcb0a7f75bb0ef86d1654e02a87a2156004c1310af2c2a76be39',
-    E / 'cad/GR86_Rev1.kicad_pcb': '0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a',
-    E / 'parts.json': '9b3cccec3ed5c3b9f7caea4bc1dc7a02a9fb6458cc1d3699372e53ee8b6e3a7e',
-    E / 'placement.json': 'fb64d8e5afd99bec6e2deff0f372c3797df2a1e7244166f62ce3f78fd2386be6',
-    E / 'checks/native.xml': '249441149c91a4bf1651e68289d8de2f4b877964873b237987b9611704e2bcc9',
-    E / 'inspection/inspection-HOLD.sha256': '6abff7d89a0b821958a1c31b8e8c40a5a2c38aad1c3a670901ac7eaf5de2e720',
+    E / 'cad/GR86_Rev1.kicad_pcb': '2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7',
+    E / 'parts.json': '9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d',
+    E / 'placement.json': '1f00a8242f412a03057f63b1d81d933b8d09a1028984df47b52e13d69bfaf4ae',
+    E / 'checks/native.xml': '022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420',
+    E / 'inspection/inspection-HOLD.sha256': '222d9206533e9f76e7a3b941b7079e2f8e09e326dc800b9fc1fc3d097919b897',
 }
 TREES = {
     'qualification/E9': 'a576d0bf82674cf92384fe4c27f157e2b2beba29',
@@ -139,33 +139,106 @@ def physical():
     require(not csvrows('checks/unrouted-HOLD.csv'), 'unrouted connections')
     art = json.loads((E/'checks/plated-HOLD.json').read_bytes())
     require(art['pcb_sha256'] == pcb, 'film identity')
+    etch = csvrows('checks/etch-HOLD.csv')
+    ref = {r['net'] for r in etch if r['issue'] == '254' and r['test'] == 'as_drawn'}
+    require(len(etch) == 3240 and len(ref) == 324, 'etched copper inventory')
+    for issue in ('253','254'):
+        for name in ('as_drawn','common_edge','foil90','foil80','extra75'):
+            pieces = [r for r in etch if r['issue'] == issue and r['test'] == name]
+            require(len(pieces) == 324 and {r['net'] for r in pieces} == ref and
+                    [sum(int(r[k]) for r in pieces) for k in ('pads','tracks','vias','orphans')] ==
+                    [1408, 4994 if issue == '254' else 4992, 903, 0], (issue,name,'terminal coverage'))
+            fault = issue == '253' and name in ('foil90','foil80','extra75')
+            for row in pieces:
+                isolated = fault and row['net'] == 'SENSOR_REG'
+                require(row['isolated_pin'] == ('R1401.1' if isolated else '') and
+                        int(row['groups']) == 1 + isolated, (issue,name,row['net']))
+                if row['net'] == 'SENSOR_REG' and name != 'common_edge':
+                    area = float(row['R1401_overlap_mm2'])
+                    gap = float(row['R1401_line_distance_less_radius_um'])
+                    require((area == 0 and gap > 25) if isolated else
+                            (gap < 0 and area > (.19 if issue == '254' else 0)), (issue,name,area,gap))
     for engine in ('K9', 'K10'):
         report = art[engine]
-        require(report['nets'] == 301 and report['plated_barrels'] == 921 and
+        require(report['nets'] == 324 and report['plated_barrels'] == 955 and
+                report['records'] == {'317': 955, '327': 1356, '367': 21} and
                 all(not report[k] for k in ('opens', 'shorts', 'unmatched', 'unprobed_conductive_groups')),
                 ('plated connectivity', engine))
-    for filename in ('reflow', 'contact', 'si/spi-gates', 'si/coupled-gates', 'si/usb-step-gates'):
+    for filename in ('reflow', 'contact', 'bridge', 'si/antenna', 'si/reset-input', 'si/spi-gates', 'si/coupled-gates', 'si/usb-step-gates'):
         item = json.loads((E / 'checks' / (filename + '-HOLD.json')).read_bytes())
         require(item['pcb_sha256'] == pcb and
                 item['native_extract_sha256'] == art['native_extract_sha256'], filename)
+    trial = json.loads((E/'checks/bypass-0603-HOLD.json').read_bytes())
+    alternatives = csvrows('checks/bypass-0603-HOLD.csv')
+    require(trial['status']=='REJECT' and trial['clearance_um']==160 and
+            all(sha256((E/p).read_bytes()).hexdigest()==d for p,d in trial['sha256'].items()) and
+            trial['sha256']['cad/GR86_Rev1.kicad_pcb']==pcb and
+            [item['version'] for item in trial['engines']]==['9.0.9','10.0.6'] and
+            all(item[k]==0 for item in trial['engines'] for k in ('drc','opens','parity')) and
+            [r['ref'] for r in alternatives]==trial['ports']==['C1408','C1407'] and
+            all(int(r['temperature_margin_K'])==-40 and r['status']=='REJECT' and
+                float(r['original_pin_chord_mm'])>float(r['alternate_pin_chord_mm'])
+                for r in alternatives), 'disposable bypass challenge')
+    bridge = json.loads((E/'checks/bridge-HOLD.json').read_bytes())
+    prior = bridge['controls']
+    baseline = prior['226']['case']['C801_mOhm']
+    split = prior['236']['case']['C801_mOhm']
+    require(abs(baseline-28.5473675) < .0001 and abs(split-58.6919036) < .0001 and
+            [r['offset_cells'] for r in bridge['issued']] == [0., .5] and
+            all(0. < r['C801_mOhm'] < baseline for r in bridge['issued']), 'card feed controls')
     processes = csvrows('checks/outer-HOLD.csv')
-    require(len(processes) == 8, 'outer process matrix')
+    expected_trials = {(k, t, str(w)) for k in ('9.0.9', '10.0.6')
+                       for t in ('issued', 'original pitch') for w in (150, 160)}
+    require(len(processes) == 8 and
+            {(r['engine'], r['variant'], r['width_space_um']) for r in processes} == expected_trials,
+            'outer process matrix')
     for item in processes:
         expected = 2 if (item['variant'], item['width_space_um']) == ('original pitch', '160') else 0
-        require(int(item['clearance_misses']) == expected and
+        reference = pcb if item['variant'] == 'issued' else (
+            'c1ff54e8102fea604da91636b65c35c270f03eaedc0f467cd7929ea58c78e310')
+        require(int(item['outer_segments']) == 3991 and item['input_board_sha256'] == reference and
+                int(item['clearance_misses']) == expected and item['pins']==('9-10 10-11' if expected else '') and
                 all(int(item[k]) == 0 for k in ('width_misses', 'other_reports', 'opens', 'parity')),
                 ('width, space and pitch control', item))
+    geometry = json.loads((E/'checks/geometry-HOLD.json').read_bytes())
+    require(geometry['track_counts_L1_to_L6'] == [1800, 0, 392, 611, 0, 2191] and
+            geometry['vias'] == 903 and geometry['zone_layers'] == 99,
+            'as-issued copper counts')
+    faces = csvrows('checks/via-requests-HOLD.csv')
+    require(len(faces) == len({(r['side'], r['x'], r['y']) for r in faces}) == 69 and
+            len({(r['x'], r['y']) for r in faces}) == geometry['via_distinct_drills'] == 68 and
+            sum(r['action'] == 'fill and cap' for r in faces) == 47, 'via face inventory')
+    require(len(csvrows('checks/manual-joints-HOLD.csv')) == 52, 'factory through holes')
+    libs = csvrows('checks/library-refresh-HOLD.csv')
+    require(len(libs) == len({r['ref'] for r in libs}) == 504 and
+            len({r['library_id'] for r in libs}) == 116 and
+            sum(int(r['pads']) for r in libs) == 1562, 'library inventory')
+    for row in libs:
+        name, pattern = row['library_id'].split(':')
+        require(digest(E / 'cad/libraries' / (name + '.pretty') / (pattern + '.kicad_mod')) ==
+                row['kicad_mod_sha256'], ('library', row['ref']))
+    bearing = csvrows('checks/contact-HOLD.csv')
+    require(len(bearing) == 686 and all(float(r['margin_100um']) > 0 for r in bearing) and
+            [sum(float(r[k]) <= 0 for r in bearing) for k in ('margin_125um', 'margin_175um')] ==
+            [10, 26], 'chip placement screen and rejected excursions')
+    traces = csvrows('checks/si/runs-HOLD.csv')
+    require(len(traces) == 4994 and sum(int(r['selected']) for r in traces) == 1964,
+            'complete trace inventory')
+    for side, placed, regions in [('Top', 178, 591), ('Bottom', 262, 720)]:
+        foil = geometry['mask_paste'][side]
+        require(foil['smt_sites'] == placed and foil['paste_regions'] == regions and
+                foil['min_web_mm'] >= .15, (side, 'mask and paste'))
     parts = json.loads((E/'parts.json').read_bytes())
     bare = {r for r,v in parts.items() if not v['dnp'] and not v.get('Assembly')}
     require(bare == {'TP1001', 'TP1301'}, 'unnumbered assembly tags')
     pop = {r: v for r, v in parts.items() if not v['dnp'] and
            v.get('Assembly') not in (None, 'BARE_PCB', 'BARE PCB')}
     factory = {r for r, v in pop.items() if v['Assembly'].startswith('FACTORY_')}
-    require(sum(v['Assembly']=='FACTORY_SMT' for v in pop.values()) == 399 and
+    require(sum(v['Assembly']=='FACTORY_SMT' for v in pop.values()) == 440 and
             sum(v['Assembly']=='FACTORY_THT' for v in pop.values()) == 10 and
-            len(factory) == 409 and set(pop) - factory == {'U401'} and pop['U401']['MPN'] == 'PA1616D',
+            len(factory) == 450 and set(pop) - factory == {'U401'} and pop['U401']['MPN'] == 'PA1616D',
             'assembly split')
-    print('87 connections resolved, 0 opens, 409 factory placements, U401 only by owner', flush=True)
+    print('87 connections resolved, 0 opens, 450 factory placements, U401 only by owner', flush=True)
 
 def replay(only, full, jobs, scratch):
     def execute(*argv):
@@ -182,40 +255,58 @@ def replay(only, full, jobs, scratch):
         env.pop(k, None)
     if only in ('all', 'design'):
         py('design/compare.py')
+        py('design/directory.py')
         py('design/fit.py')
         py('design/prereg.py')
+        py('design/receive.py')
+        py('design/launch_fraction.py')
+        py('design/reset_drive.py')
+        for name in ('metrology', 'fit_budget', 'threshold', 'retrigger'):
+            py(f'design/{name}.py', *(['--simulate'] if full else []))
         if full:
-            for name in ('tracker','disturbance'):
+            execute(env['PY'], '-B', 'design/hf_trial.py')
+            execute(env['CAM'], '-B', 'design/fuse_test.py', '--simulate')
+            for name in ('quiet','tracker','disturbance','limiter','feed_check'):
                 execute(env['CAM'],'-B',f'design/{name}.py','--simulate','--jobs',str(jobs))
         else:
+            py('design/fuse_test.py')
+            py('design/quiet.py')
             py('design/tracker.py')
             py('design/disturbance.py')
+            py('design/limiter.py')
+            py('design/feed_check.py')
         if full:
             execute('bash', 'design/replay.sh')
     if only in ('all', 'station'):
         execute('bash', 'tools/recheck_station.sh', '--rebuild' if full else '--quick')
+        py('design/family_test.py')
+        py('factory/catalogue.py')
     if only in ('all', 'main'):
         py('buck/verify.py', *(['--replay'] if full else []))
-        for test in ('input_native', 'shape_check', 'ft_check', 'watch_check', 'edition'):
+        for test in ('input_native', 'shape_check', 'ft_check', 'watch_check', 'edition', 'relay_check'):
             py(f'buck/{test}.py')
         py('thermal/verify.py')
+        py('hf_study/verify.py', *(['--deep'] if full else []))
+        py('launch_study/verify.py', *(['--deep'] if full else []))
         if full:
-            execute('bash', 'thermal/replay.sh', '--deep')
+            py('thermal/staged.py', str(scratch/'main-replay'))
     if only in ('all', 'case'):
-        py('case/verify.py', *(['--deep','--workers',str(jobs)] if full else []))
+        py('case/verify.py', *(['--deep','--workers',str(min(2, jobs))] if full else []))
     if only in ('all', 'auxiliary'):
+        py('oil_study/check.py', *(['--full'] if full else []))
         py('auxiliary/report.py', *(['--spice'] if full else []))
-        py('auxiliary/routed.py', *(['--jobs', str(jobs)] if full else ['--quick']), '--legacy')
+        py('auxiliary/run_quartets.py', *(['--full'] if full else []))
+        py('auxiliary/routed.py', *(['--jobs', str(min(5, jobs))] if full else ['--quick']), '--legacy')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full', action='store_true', help='Regenerate selected evidence in scratch, including firmware builds for station')
     parser.add_argument('--group', choices=['all', 'design', 'station', 'main', 'auxiliary', 'case'], default='all')
-    parser.add_argument('--jobs', type=int, default=4, help='Parallel workers for power studies')
+    parser.add_argument('--jobs', type=int, default=8, help='One to eight workers, bounded per solver')
     parser.add_argument('--list', action='store_true', help='Print the current candidate inventory only. Does not verify.')
     a = parser.parse_args()
     require(__debug__ and not os.environ.get('PYTHONOPTIMIZE'), 'Python assertions required')
-    require(a.jobs > 0, 'positive worker count')
+    require(1 <= a.jobs <= 8, 'use one to eight workers')
     if a.list:
         sys.stdout.writelines(listing())
         return

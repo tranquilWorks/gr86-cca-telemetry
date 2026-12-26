@@ -7,24 +7,36 @@ import re
 import stat
 
 from rails import CUTS
+import sd_link
+import veto
 
-TIMES=('core_ns clear_ns q_ns on_ns sel1_ns sel4_ns sel10_ns bus_open_ns '
+TIMES=('core_ns clear_ns q_ns on_ns clock_sel_ns clock_open_ns clock_vil_ns sel4_ns sel10_ns bus_open_ns '
        'last_pass_ns').split()
 ANALOG=("logic_valid_ns arm_ns tap_abs_uv pwm_late_uv pwm_early_uv rail_err_uv "
         "diff_a_uv diff_b_uv diff_err_uv c810_ff ref_extra_ff ref_cap_err_ff "
         "tau_low_ns tau_high_ns tau_err_ns c811_ff mon_ff mon_err_ff "
         "input_mid_ff ref_mid_ff return_ff mid_err_ff").split()
-MEASURE=(*TIMES,*ANALOG,*('od15_ns trigger_err_uv slew_floor_uv_us '
+CLAMP=("clock_supply_min_uv clock_supply_max_uv select_high_margin_uv vil_margin_uv "
+       "clk_pin_high_uv clk_over_uv clk_low_uv clk_peak_ua clk_err_ua slew_mv_ns slew_err_mv_ns "
+       "base_pf c812_pf c806_pf socket_cap_err_pf legacy_feed_na selector_feed_na "
+       "clock_leak_na clock_load_na feed_err_na clk_off_ns off_until_ns off_clk_uv "
+       "r809_mohm r809_err_mohm clamp_unresolved").split()
+SUPPLY=("core75_ns switch_idle_ns switch_err_ns switch_peak_ua switch_err_ua "
+        "switch_through_ns switch_unresolved").split()
+MEASURE=(*TIMES,*ANALOG,*CLAMP,*SUPPLY,*sd_link.FIELDS,"link_first_ns","link_last_ns",*('od15_ns trigger_err_uv slew_floor_uv_us '
                  'start_ns edge_err_ns origin_err_ns skew_ns through_ns valid_to_ns '
                  'logic_min_uv logic_max_uv level_err_uv on_max_uv sel_max_uv '
+                 'permission_offset_ps permission_err_ps permission_active_uv permission_off_uv '
                  'clear_low_uv u803_low_uv gpio_offset_ps gpio_err_ps tx_busy_ns lost slips '
-                 'rearm credited open_before_q clk_open_high host_rises socket_extra socket_unresolved').split())
+                 'rearm credited open_before_q clk_open_high host_rises host_turn turn_begin_ps turn_end_ps turn_err_ps socket_extra socket_unresolved').split())
 SPEEDS=(10000,20000)
 SLOPE={'020':20000,'100':100000,'20225':202250,'250':250000,'plateau':250000,'pg':0}
 STIMULI=tuple(SLOPE)
 R812_NV=6780109980
 REQUESTS=('held','release')
 MATRIX=[(clk,stim,req) for clk in SPEEDS for stim in STIMULI for req in REQUESTS]
+BASE_COUNT=len(MATRIX)
+MATRIX+=veto.CASES
 BIND='serial lot unit board_sha logger_sha design_sha256 instrument_record'.split()
 MAX_JSON=8*1024*1024
 
@@ -85,7 +97,9 @@ def read(root,name,expect=None,binary=False):
 
 
 def trial(event,mode,stimulus):
-    check(type(event) is dict and event.keys()==set(MEASURE) and all(
+    card=stimulus in veto.TRIGGERS
+    keys=set(MEASURE)|set(veto.FIELDS if card else ())
+    check(type(event) is dict and event.keys()==keys and all(
         type(x) is int and abs(x)<=10**12 for x in event.values()),'event fields')
     d=event
     u=d['level_err_uv']
@@ -101,8 +115,9 @@ def trial(event,mode,stimulus):
         slope=d['slew_floor_uv_us']
         check(0<slope<=SLOPE.get(stimulus,250000) and d['trigger_err_uv']>0
               and origin*slope>=1000*d['trigger_err_uv'],'trigger uncertainty')
-        check(d['start_ns']+2*(edge+skew)<=d['od15_ns']<=d['through_ns']-2*(edge+skew),
-              'comparator coverage')
+        if not card:
+            check(d['start_ns']+2*(edge+skew)<=d['od15_ns']<=d['through_ns']-2*(edge+skew),
+                  'comparator coverage')
     # The earliest threshold crossing can precede our recorded origin.
     # The last forwarded bit is a separate gate, even if an OFF pin is
     # already low. Card-internal busy time earns no completion credit.
@@ -120,6 +135,16 @@ def trial(event,mode,stimulus):
     check(d['through_ns']-d['bus_open_ns']>=10000+2*(edge+skew),'short clock tail')
     check(d['clk_open_high'] in (0,1) and d['host_rises']>=0 and
           d['socket_extra']==d['socket_unresolved']==0,'late socket clock')
+    # A high-level or low-level witness alone cannot exclude an
+    # ambiguous handoff half way through the opposite host transition.
+    # Bracket the first *physical source disconnect* at the U806.3 input.
+    # Relative measurements must include disconnect localization and
+    # both independent endpoint errors after common-mode cancellation.
+    turn=d['host_turn']
+    left,right,err=(d[k] for k in ('turn_begin_ps','turn_end_ps','turn_err_ps'))
+    check((turn==0 and left==right==err==0) or
+          (turn in (-1,1) and 0<err<min(-left,right)
+           and right-left+2*err<=10000),'clock handoff interval')
     # Permit isolation before the conservative low-voltage crossing.
     # A later transfer, even after allowing opposing metrology error,
     # contradicts the reported physical instant of bus isolation.
@@ -136,6 +161,19 @@ def trial(event,mode,stimulus):
               off-e>1000*(end-d['q_ns']+2*(edge+skew)),'early request withdrawal')
     else:
         check(not d['open_before_q'] or off+e<0,'inconsistent open control')
+    # The added reset qualifier means GPIO42 and the physical fourth
+    # selector are distinct signals. Measure both relative to U803.Q.
+    # A held sample may report the end of proven high coverage. No
+    # forced request edge or extrapolated phase is required there.
+    sig,unc=d['permission_offset_ps'],d['permission_err_ps']
+    check(unc>0 and 1000*(d['start_ns']-d['q_ns']+edge+skew)<=sig-unc and
+          sig+unc<=1000*(d['through_ns']-d['q_ns']-edge-skew),'permission trace span')
+    check(1350000+u<=d['permission_active_uv']<=d['logic_max_uv']+2*u and
+          0<=d['permission_off_uv']<=450000-u,'permission levels')
+    if mode=='held':
+        check(sig-unc>1000*(end-d['q_ns']+2*(edge+skew)),'early permission withdrawal')
+    else:
+        check(not d['open_before_q'] or sig+unc<0,'inconsistent permission control')
     # First valid logic until the real arm, all times in ns on one clock.
     span=2*(edge+skew)
     check(d['start_ns']+edge+skew<=d['logic_valid_ns'] and
@@ -159,12 +197,92 @@ def trial(event,mode,stimulus):
     mid=d['mid_err_ff']
     check(mid>0 and 0<=d['return_ff']<=1500-mid and
           all(300+mid<=d[k]<=1500-mid for k in ('input_mid_ff','ref_mid_ff')),'divider capacitance')
+    # Bound the new RSE switch independently of the U802 data channels.
+    # Clock-off and latest sustained VIL are both in TIMES. No second
+    # grace period after the 1.30/2.20 us isolation deadline.
+    check(d['clock_open_ns']<=d['bus_open_ns'] and
+          d['clock_vil_ns']-d['clock_sel_ns']+span<=80 and
+          (not d['clk_open_high'] or d['clock_vil_ns']>=d['clock_open_ns']+span),
+          'clock clamp timing')
+    check(2700000+u<=d['clock_supply_min_uv']<=d['clock_supply_max_uv']<=3600000-u and
+          73*u<=50*d['select_high_margin_uv']<=50*3600000-23*d['clock_supply_min_uv'] and
+          5*u<=4*d['vil_margin_uv']<=d['clock_supply_max_uv']-4*d['clk_low_uv'],
+          'clock select and VIL')
+    check(8*(d['clk_pin_high_uv']-u)>=5*(d['clock_supply_min_uv']+u) and
+          d['clk_pin_high_uv']<=3600000-u and
+          d['clk_pin_high_uv']>=d['clk_low_uv']>=u and d['clk_over_uv']+2*u<=300000 and
+          d['clk_pin_high_uv']-d['clock_supply_min_uv']>=d['clk_over_uv']>=
+          d['clk_pin_high_uv']-d['clock_supply_max_uv'],
+          'clock terminal levels')
+    check(d['clk_err_ua']>0 and 0<=d['clk_peak_ua']<=40000-d['clk_err_ua'] and
+          d['slew_err_mv_ns']>0 and 0<d['slew_mv_ns']<=3000-d['slew_err_mv_ns'],
+          'clock drive')
+    # Keep the slower partial-power survey in each original scope
+    # archive. The ten-microsecond high-speed tail cannot prove that
+    # CLK and the socket stay discharged after U806 loses its VCC.
+    # Independent high envelopes include the installed card. Neither
+    # new bypass may consume spare headroom from the original node.
+    cap=d['socket_cap_err_pf']
+    base=d['base_pf']+cap
+    bypass=d['c812_pf']+cap
+    shared=d['c806_pf']+cap
+    check(0<cap and 2*cap<base<=34476000 and 2*cap<bypass<=156000 and
+          2*cap<shared<=156000 and base+bypass<=34632000 and
+          base+bypass+shared<=34788000,'clock socket capacitance')
+    feed=d['feed_err_na']
+    check(feed>0 and 0<=d['clock_leak_na']<=13000-feed and
+          0<=d['clock_load_na']<=50000-feed,'clock switch leakage')
+    original,added=d['legacy_feed_na'],d['selector_feed_na']
+    check(0<=original<=11000-feed and 0<=added<=2000-feed and
+          max(original,added)-2*feed<=d['clock_leak_na']<=original+added+3*feed,
+          'clock leakage split')
+    check(d['clock_vil_ns']<=d['clk_off_ns']<=d['on_ns']+140000000-span and
+          d['off_until_ns']>=d['on_ns']+140000000+span and
+          0<=d['off_clk_uv']<=300000-u and d['clamp_unresolved']==0,
+          'partial-power clamp')
+    error=d['r809_err_mohm']
+    check(error>0 and 1036875+error<=d['r809_mohm']<=1063125-error,'R809 discharge load')
+    # Pin-level gating and extinction of load current are separate
+    # events. The switched socket capacitance can power the card after
+    # the upstream switch has stopped drawing current. A renewed input
+    # charge must not overlap a lingering switch load, on either path.
+    earliest=min(d[k] for k in ("core75_ns","on_ns","clock_open_ns","bus_open_ns"))
+    t=d["switch_err_ns"]
+    idle=d["switch_idle_ns"]
+    check(t>0 and d["arm_ns"]+span<=d["core75_ns"]<=d["core_ns"]+span
+          and d["start_ns"]+edge+skew+t<=idle and
+          idle+t-(earliest-edge-skew)<=25000,"switch extinction")
+    check(d["switch_err_ua"]>0 and 0<=d["switch_peak_ua"]<=100-d["switch_err_ua"] and
+          d["switch_through_ns"]-t>=d["on_ns"]+140000000+edge+skew and
+          not d["switch_unresolved"],"switch residual")
+    if card:
+        veto.verify(d,stimulus,check)
     return off,e
 
 
-def measure(case):
+def active(event,speed,phase,stim):
+    # The mount cut can precede the first data transaction. For that
+    # actual cut alone, record all zeros if the raw trace proves there
+    # was no transfer. Its separate full-rate sweeps remain mandatory.
+    begin,end=event["link_first_ns"],event["link_last_ns"]
+    d={k:event[k] for k in sd_link.FIELDS}
+    if phase=="mount" and stim=="actual" and begin==end==0 and not any(d.values()):
+        check(event['host_rises']==0 and event['clk_open_high']==event['host_turn']==0,"SD link absent transfer")
+        return
+    sd_link.verify(d,speed,check)
+    span=2*(event["edge_err_ns"]+event["skew_ns"])
+    check(event["arm_ns"]+110000000+span<=begin<end and
+          end+span<event["valid_to_ns"] and end<=event["last_pass_ns"] and
+          1000*(end-begin-span)>=d["link_period_max_ps"],"SD link trace span")
+    # CMD and DAT0 are the only data lines. Count qualified transfer
+    # bits, each driven by one endpoint, including both boundary bits.
+    cycles=(end-begin+span)*speed*201//200000000+1
+    check(d["link_tx_edges"]+d["link_rx_edges"]<=2*cycles,"SD link impossible transfer count")
+
+
+def measure(case,phase=None):
     mode,stim=case['mode'],case['stimulus']
-    check(case['trigger_nv']==(0 if stim=='pg' else R812_NV),'late trigger')
+    check(case['trigger_nv']==veto.TRIGGERS.get(stim,0 if stim=='pg' else R812_NV),'late trigger')
     rows=case['events']
     check(type(rows) is list and rows,'missing events')
     if mode=='held':
@@ -185,6 +303,21 @@ def measure(case):
             check(val-prev>u+v and val-prev+u+v<=5000,'phase gap or duplicate')
             prev,u=val,v
         check(prev-u>=100000,'late sweep coverage')
+        # Replay the *same* trials with independent physical timing. Do
+        # not discard a slow crossing or select a more favorable segment.
+        phase4=[(r['permission_offset_ps'],r['permission_err_ps']) for r in rows]
+        (low,e),(first,u)=phase4[:2]
+        check(first+u<=-100000,'early selector coverage')
+        check(low+e<first-u,'selector open overlaps sweep')
+        prev=first
+        for val,v in phase4[2:]:
+            check(val-prev>u+v and val-prev+u+v<=5000,'selector gap or duplicate')
+            prev,u=val,v
+        check(prev-u>=100000,'late selector coverage')
+
+
+    for row in rows:
+        active(row,case["speed_khz"],phase,stim)
 
 
 def bundle(root,identity,index,seen):
@@ -196,8 +329,11 @@ def bundle(root,identity,index,seen):
     full=identity['phase']==CUTS[0]
     check(type(cases) is list and len(cases)==2+(len(MATRIX) if full else 0),
           'capture count')
+    check(all(type(c) is dict for c in cases) and
+          cases[0].get("speed_khz")==cases[1].get("speed_khz"),'case order')
     busy=set()
     clocks=set()
+    handoffs=set()
     for i,c in enumerate(cases):
         check(type(c) is dict and c.keys()=={'speed_khz','stimulus','mode','trigger_nv','raw_sha256','events'}
               and type(c['trigger_nv']) is int and type(c['speed_khz']) is int and c['speed_khz'] in SPEEDS,'scope fields')
@@ -206,16 +342,23 @@ def bundle(root,identity,index,seen):
         raw=c['raw_sha256']
         check(digest(raw) and raw not in seen,'missing or repeated waveform')
         seen.add(raw)
-        measure(c)
+        measure(c,identity["phase"])
         # Count only certain host-side rises fully inside the ten
         # microsecond interval from CLK opening. A natural abort may
         # stop the host. Each rate and request also needs a separate
         # high-CLK opening while the host continues at the tested rate.
         low,high=(99,101) if c['speed_khz']==10000 else (198,201)
         check(all(r['host_rises']<=high for r in c['events']),'host clock count')
-        if i>=2 and any(r['clk_open_high']==1 and r['host_rises']>=low for r in c['events']):
-            clocks.add((c['speed_khz'],c['mode']))
-        if i>=2 and any(r['tx_busy_ns'] for r in c['events']):
+        if 2<=i<2+BASE_COUNT:
+            for r in c["events"]:
+                if r["host_rises"]<low:
+                    continue
+                context=(c["speed_khz"],c["mode"])
+                if r["host_turn"]==0 and r["clk_open_high"]==1:
+                    clocks.add(context)
+                else:
+                    handoffs.add((*context,r["host_turn"]))
+        if 2<=i<2+BASE_COUNT and any(r['tx_busy_ns'] for r in c['events']):
             busy.add((c['speed_khz'],c['mode']))
         # A waveform has only one independent index and one case within
         # it. Rebinding a waveform also invalidates its earlier evidence.
@@ -225,6 +368,8 @@ def bundle(root,identity,index,seen):
         read(root,raw+'.scope',raw,binary=True)
     if full:
         check(clocks=={(s,m)for s in SPEEDS for m in REQUESTS},'no high clock opening under drive')
+        check(handoffs=={(s,m,t) for s in SPEEDS for m in REQUESTS for t in (-1,0,1)},
+              'missing clock handoff polarity')
         check(busy=={(s,m)for s in SPEEDS for m in REQUESTS},'no pending busy coverage')
 
 

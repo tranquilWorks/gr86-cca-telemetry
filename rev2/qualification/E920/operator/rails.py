@@ -22,7 +22,8 @@ def number(x):
 
 
 def envelope(r):
-    # Measure at the source and directly at the SENSE pin relative to U202.2.
+    # The inherited u202_* channels use the lower of the local U1402.5 and U202.1
+    # SENSE values above their own grounds. Require each independently at startup.
     # The separate return bound is diagnostic. Do not subtract it twice.
     check(not set(("bleed_mA","leak_mA","residual_mA","total_mA","error_mA")).intersection(r),
           "obsolete reservoir channels")
@@ -130,17 +131,136 @@ CHARGER=("u405_in_min_V u405_in_max_V u405_en_min_V u405_en_max_V "
 # Independently characterized, installed extrema over the entire capture.
 # PG and EN times are signed offsets from the GPS_3V3 trigger. Error includes
 # channel skew and trigger alignment. The earliest possible disable wins.
+RAW="raw_fell raw_edge_us".split()
 TAIL=("pg_edge_us en_edge_us edge_error_us c409_min_uF c409_max_uF c409_error_uF "
       "c409_esr_ohm c409_esr_error_ohm c407_esr_ohm c407_esr_error_ohm "
       "c406_measured_max_nF c406_error_nF r413_ohm r413_error_ohm r414_kohm r414_error_kohm").split()
+# Characterization over the complete startup. Measurements and error bounds
+# occupy only the discharged row. Zero-fill these channels in subsequent
+# rows to avoid passing inconsistent per-bin characterizations.
+GATE=(
+    "r415_min_mohm r415_max_mohm r415_error_mohm c408_min_nf c408_max_nf c408_error_nf "
+    "c411_min_nf c411_max_nf c411_error_nf c408_path_uohm c411_path_uohm gps_path_error_uohm "
+    "gps_sense_ns gps_pg_ns gps_raw_ns gps_first_ns gps_valid_ns gps_epoch_error_ns gps_skew_ns "
+    "gps_hold_uv gps_peak_uv gps_input_uv gps_input_1500_uv gps_input_2000_uv gps_error_uv "
+    "gps_recover_ns gps_recover_error_ns gps_excess_end_ns gps_window_ns gps_probe_error_ns gps_spikes "
+    "gps_peak_ua gps_100ns_ua gps_1us_ua gps_peak_error_ua r415_peak_ua r415_error_ua "
+    "r128_peak_ua r128_error_ua c409_start_nc c409_error_nc "
+    "gps_injection_na gps_injection_error_na gps_orphan_ns gps_orphan_error_ns gps_lift_uv gps_lift_error_uv gps_gate_load_ff gps_gate_error_ff"
+).split()
+
+
+def charge_start(r,state,a,b,start,err,vin,vmax,en,emax,low,high,top):
+    g={k:number(r[k])for k in GATE}
+    if b!=start:
+        check(not any(g.values()),"misplaced GPS gate capture")
+    else:
+        q=g["r415_error_mohm"]
+        check(q>0 and 3000+q<=g["r415_min_mohm"]<=g["r415_max_mohm"]<=3700-q,
+              "R415 installed resistance")
+        q=g["c408_error_nf"]
+        check(q>0 and 7700+q<=g["c408_min_nf"]<=g["c408_max_nf"]<=34320-q,
+              "C408 installed capacitance")
+        q=g["c411_error_nf"]
+        check(q>0 and 7700+q<=g["c411_min_nf"]<=g["c411_max_nf"]<=34320-q,
+              "C411 installed capacitance")
+        q=g["gps_path_error_uohm"]
+        check(q>0 and 2000+q<=g["c408_path_uohm"]<=120000-q and
+              2000+q<=g["c411_path_uohm"]<=180000-q,"GNSS reservoir paths")
+        sense,pg,raw,first,valid,epoch,skew=(g["gps_"+x+"_ns"]for x in
+            ("sense","pg","raw","first","valid","epoch_error","skew"))
+        # Shared epoch uncertainty applies to the interval alignment and
+        # supervisor release. Measure relative gate propagation on the same
+        # high-speed acquisition with independent per-edge skew bounds.
+        check(epoch>=skew>0 and sense>=epoch and pg>=epoch and
+              180000000+2*epoch<=raw-sense<=420000000-2*epoch and
+              valid+epoch+2000000<=2000000000,"GNSS delayed reset")
+        check(max(pg,raw)+2*skew<=first<=valid and valid-max(pg,raw)+2*skew<=100,
+              "GNSS gate order")
+        u=g["gps_error_uv"]
+        check(u>0 and 0<=g["gps_hold_uv"]<=300000-u and
+              2000000+u<=g["gps_peak_uv"]<=3460000-u and g["gps_spikes"]==0,
+              "GNSS gate excursion")
+        q=g["gps_injection_error_na"]
+        f=g["gps_gate_error_ff"]
+        check(q>0 and 0<=g["gps_injection_na"]<=2300-q and
+              0<f<g["gps_gate_load_ff"]<=50000-f,"GNSS gate loading")
+        t,e=g["gps_orphan_ns"],g["gps_orphan_error_ns"]
+        lift_error=g["gps_lift_error_uv"]
+        check(0<2*e<t<=20000-2*e and 0<lift_error and 0<=g["gps_lift_uv"]<=30000-lift_error,
+              "GNSS passive shutdown")
+        # Preserve both windows. Any shortfall at 1.5 ms needs explicit
+        # engineering review, even if the full 2 ms interval succeeds.
+        t,dt=g["gps_recover_ns"],g["gps_recover_error_ns"]
+        # The power input probe has its own voltage calibration.
+        # Never reuse the independent ground-lift uncertainty here.
+        input_error=g["gps_error_uv"]
+        pulse,early,late=(g["gps_input"+s+"_uv"]for s in ("","_1500","_2000"))
+        check(0<dt<=t and t+dt<=2000000 and 2700000+input_error<=pulse<=min(early,late)
+              and max(early,late)<=5700000-input_error and late>=4600000+input_error,
+              "GNSS input pulse")
+        check(early>=4600000+input_error and t+dt<=1500000,"GNSS 1.5 ms review hold")
+        q=g["gps_probe_error_ns"]
+        check(0<q and g["gps_window_ns"]-2*q>=2000000,
+              "GNSS short pulse capture")
+        # Each suffix on one continuous record contains the entire later
+        # suffix. A pair of valid voltage samples cannot exclude a late dip.
+        end,window=g["gps_excess_end_ns"],g["gps_window_ns"]
+        check(early<=late,"GNSS recovery order")
+        check(end>2*q and window-end>=2000000+2*q and
+              first+epoch+window+2*q<=2000000000,"GNSS late tail coverage")
+        peak=g["gps_peak_ua"]
+        q=g["gps_peak_error_ua"]
+        # Distinct branch currents. C408 sources part of the charging
+        # peak and can recharge after it. Never sum unaligned maxima.
+        check(0<q<g["gps_1us_ua"]<=g["gps_100ns_ua"]<=peak<=500000-q,
+              "GNSS output peak")
+        i,j=g["r415_peak_ua"],g["r128_peak_ua"]
+        di,dj=g["r415_error_ua"],g["r128_error_ua"]
+        check(0<di<i and 0<dj<j and i-di<=j+dj<=930000,
+              "GNSS total peak")
+        c,u=g["c409_start_nc"],g["c409_error_nc"]
+        minimum=(state["tail"][3]-state["tail"][5])*(D("3.42")-D(".1"))*1000
+        check(0<u<c and minimum<=c-u and c+u<=27720 and
+              c-u<=(peak+q)*(1500000+dt)/1000000,
+              "GNSS output charge")
+        base=D(1000000000)
+        check(pulse+g["gps_error_uv"]+(g["r415_max_mohm"]+g["r415_error_mohm"])*(i+di)/1000>=4700000,
+              "R415 peak inconsistent")
+        state["gps_capture_end"]=start+(first+epoch+window+2*g["gps_probe_error_ns"])/base
+        state["gate"]=(start+(first-epoch)/base,start+(valid+epoch)/base,
+                       start+(valid+epoch+2000000)/base,
+                       (pulse-g["gps_error_uv"])/1000000,(g["gps_peak_uv"]+g["gps_error_uv"])/1000000)
+        return
+    if a<start or b>0:
+        return
+    earliest,latest,steady,minimum,maximum=state["gate"]
+    if a>=latest:
+        check(emax<=maximum+err and (a>=steady or vin+err>=minimum),"GNSS pulse mismatch")
+    if a<max(steady,state["gps_capture_end"]) and b>earliest:
+        check(b-a<=D(".001"),"GNSS coarse startup")
+    if b<=earliest:
+        check(emax+err<=D(".30") and max(high,top)+err<=D(".10"),
+              "GNSS early charge")
+    elif a>=latest:
+        check(vin-err>=D("2.70") and en-err>=2,"GNSS startup interval")
+        if a>=steady:
+            check(vin-err>=D("4.60") and low-err>=D("3.42"),"GNSS charge interval")
+        elif a>=latest+D(".0015"):
+            check(vin-err>=D("4.60"),"GNSS late charge dip")
+
+
 LEAK=("u405_source_max_uA u405_source_error_uA other_sink_max_uA other_sink_error_uA").split()
-TRACE="start_s end_s vin_min_V vin_max_V backup_min_V backup_max_V".split()+CHARGER+TAIL+LEAK
+TRACE="start_s end_s vin_min_V vin_max_V backup_min_V backup_max_V".split()+CHARGER+TAIL+RAW+GATE+LEAK
 
 
 def charger_tail(r,state,a,b):
     limits=tuple(number(r[k]) for k in TAIL)
     pg,en,u,lo,hi,ce,e9,de9,e7,de7,c6,dc6,r3,dr3,r4,dr4=limits
-    start=min(D(0),pg-u,en-u)
+    fell,raw=(number(r[k])for k in RAW)
+    check(fell in (0,1) and (fell or raw==0),"GNSS reset observation")
+    start=min(D(0),pg-u,en-u,raw-u if fell else D(0))
+    check(state.setdefault("raw",(fell,raw))==(fell,raw),"inconsistent GPS reset")
     check(u>0 and start>-10000 and max(pg,en)+u<=10000+start,"GNSS disable timing")
     check(0<ce and D("1.5")<=lo-ce<=lo<=hi and hi+ce<=D("7.332"),"C409 installed capacitance")
     check(e9>=0 and de9>0 and e9+de9<=D(".20"),"C409 ESR")
@@ -311,4 +431,5 @@ def reserve(r,mode,a,b,err,state):
         state["empty"]=top
     if a>=start:
         fall_window(state,a,b,pin,peak,err,slew)
+    charge_start(r,state,a,b,start,err,vin,vmax,en,emax,low,high,top)
     state["previous"]=cell,top

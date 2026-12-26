@@ -1,34 +1,45 @@
 {
   "backup_part": "PHV-5R4V474-R",
-  "board_sha": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
+  "board_sha": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "calibration": {
+    "controls": {
+      "calibrate.py": "82bba373a7f88092de70bcec5862fb1a3df1c6169fc903ed643a8c31adc8ab23",
+      "trim.py": "f19ca1280f98f611ba0e4aefbee515aff06d33856cf7a014dc13700359a29596",
+      "uart.py": "89597dff67139beb12e1c4c24e47388d135f40957d4a60b7280f2185501bb278",
+      "utc_time.py": "3c40ddbd4b537bf211885be6967f8d4e360a1b9b33e9f3bcd4d8c6f1ccce92ed"
+    },
+    "installed_ratio": "0.00130",
+    "paired_ratio": "0.006",
+    "staged_sha": "1f1f5f2b83aa5d279334f814f81c60e30ccbbe2bedd738c6f7bd76dbe4a3c0ed"
+  },
   "counts": {
     "BARE_PCB": 42,
     "DNP": 5,
-    "FACTORY_SMT": 399,
+    "FACTORY_SMT": 440,
     "FACTORY_THT": 10,
     "OWNER": 1
   },
   "factory_inputs": {
-    "bores": "21e0363d45657370ef93588c13eb3ec3d32d685dcb24f9bae0ef405a74a05a58",
+    "bores": "0a0b162e5d2ac1acc195b27effbb2377da2dd4082a875d40d7d8af1f975c1757",
     "contact-gauges": "c666195df8e81e0f05b23a454a223f9322838e28ad7954b78315a16dbc5bb811",
     "contact-pattern": "f191c7a1d7a4e575eb16c3d9060e6e3799a900f08f2981a88f84bae891ac4c8a",
     "header-setback": "2aa6dfe0d144b40037a8f677429c35a099f2b5eed26c286f2f41f5287b1c79ec",
-    "landmarks": "35de998fcd02a7d43971d24f7ac0d6ef2c931cf44493921a29735d8a257a97fa",
-    "lots": "5231913592a98cc58d781737898a250e0e80a2cc832ca2ff17aa32fe9854106a",
-    "pad-process": "113e8b9ce9efb1f160a539a216ae7404e2e70253d5f186904fc4a7998f9cc8c4",
-    "positions": "fc9da6da2d1bd58181059bc940ec0d1632fd713bac778489aaae7f6091235854",
-    "precision": "ede75228f4af125114f96e39616848e66b0af1d1cd9e210226e3af68e023f193",
-    "priority": "91fa20339243dfb924965a262a790fbe29ca3d11e3ab507f482889fb6f00a276",
-    "process": "8cb826f66fc62fc865f10d3b08b0783b29262977d0b3b81a0b37d4b4a8973676",
-    "requests": "98f62f988fe90ddef44bafe2daaf2f874f0f09232223bd3667858a6a275a022f",
-    "routes": "340cd1a8e495c24d60b4ea4c39dc87f70b71ee0f58f7b35d146fc7f9c717f933",
+    "landmarks": "58e70bb77d420eefdf0932dc7539d3652e19c131497a2136cecf2f7e32cdc085",
+    "lots": "f0b79e2c27dce37c6f208e53d2a49603d1acad1849568753d83a17daee91d332",
+    "pad-process": "934b78363a845ae5338e1f5a1f52f17778cfa24a014206c6e54e722bc6554096",
+    "positions": "e4f80bf69ca8125ef20bc93def1bcaa41c91aa68f5cb9ba07ea04201874aa211",
+    "precision": "752e9ae41a646a252abc2b7992be1798ae475c9e74bc29bd5e2c8324a15a0b28",
+    "priority": "971bd5a31f483a478b6f4eb15d940faf905e15f96c743a705ea6223d70efd14b",
+    "process": "413d491821666980e08b5b81547ca50cb3fc128ab9306a119929cca9cc28fa09",
+    "requests": "714caeb3b74fd573ee5d7b03e4014d8bc7d58b8dd8b52ba936b7c9202cf005ac",
+    "routes": "4629c5e9267f71147ffe481e5968691b5883de57911ebb502c89c7bfca3c4973",
     "spi": "f61f7547898cce9922814b17396594519cfe1b862e02dcca9f44fab15e851272",
-    "stencil": "4728c23b524a2ad397af5d29e6d849dbd52f4a5d417f46eeacb6ec75b54ce481",
-    "step_sources": "1a25ce82c9cec633ce8c58d480b190333c7ef80aca52b392a4e186e73281c692",
-    "via-delta": "69f226f9148d9b5261262053a4a9b05126605947ea889dc10d9fb15bec4ead00",
-    "via-drills": "045acea3a73cfd1ec91bc45a0c03ad191e7183951e916284fed1396ac19108f2"
+    "stencil": "c2eb3df962054af364b2e3a4651201f24f66c7068a8f2c9642d94f57151d7b48",
+    "step_sources": "d7a52f67b6fc98cd512009a7354d00f1173a87a9a9d2d8661fa560dfa71ab0e2",
+    "via-delta": "4938c3cdb02af6628acac89f93993c95b6c392f66dbceef5daee10b5ac5e3741",
+    "via-drills": "bf62513fcf9f32d471587ad12a6e78f42cf8b1f0915712714a1004a93323a674"
   },
-  "factory_qty": 409,
+  "factory_qty": 450,
   "images": {
     "display": {
       "app_sha": "16b106bca230d8cff323289bc424094a7bc3a4651090306d64b0a11b608b49c0",
@@ -42,32 +53,32 @@
       "readback_sha": "dc5e078ab4373de53a25e509a1958911418093dcf1f961a1cc6fbbbdc2db20c8"
     },
     "logger": {
-      "app_sha": "dda26cd0e7219539c896e5860ed8b5509c2430d88c002e6c739f9e4f46501416",
+      "app_sha": "4fffce21eee40ea568f9d7f27b034134e0999f4b2372fc9ad2aaa4aad9096c21",
       "args_sha": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
-      "blank_zip_sha": "754c730b01dbf3a5cecdde02f7ebf7892157b7d58d9caade4b4202f5b2478871",
+      "blank_zip_sha": "9a71bbdaca2283e464b393abc958711844fadec0dcd0324430e634dd9e4193ea",
       "bootloader_sha": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
       "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
       "mib": 8,
       "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
       "profile": "ESP32-S3-N8R2/profile7/H2",
-      "readback_sha": "5dcd2a672b7ae7f99be80389a498cf0784393c43777e49eb97c21997447da11d"
+      "readback_sha": "78495a56d69ccfda498f30ea03e71ff37c7eb1a0f8b3776d847ebf37acc0c529"
     }
   },
   "inspection": "E9.20",
   "logger_board": "B3-E9.20",
   "logger_inputs": {
-    "manifest_sha": "7d385db47105a2f55a92fc488216dca957621498bd18c55ffea8ced56382ae18",
-    "profiles_sha": "452018f37b501b903a61123abf96dfb6e209767f748fb79fb74837ed4a3a8835",
-    "provisioning_sha": "06607db91a760c99ee9152eb63da19c6e2d24071a9513a3cff7494f1838bd51b",
-    "source_id": "c95b3acbc4a154d9",
-    "source_sha": "c95b3acbc4a154d9a13fc4919a28727ddd2d1af176c1d1ef65fd0cd231c66d62",
+    "manifest_sha": "df1fa790e091e172369da60d71787d3f19a8a1960b260b5707322908d09c81d1",
+    "profiles_sha": "dff7a262a88870eae74c7f3435282c9a0accd773047ec8f7717f2b02140da7fa",
+    "provisioning_sha": "e16f4bcd555626c5848e1c114e1e7da67b58d80a7eab60130c1f5d1bd1e81adb",
+    "source_id": "562e93d69e09d2ad",
+    "source_sha": "562e93d69e09d2adf4c67828ba381d4ad3514a40a890bd30bec985d00d000d85",
     "worker_sha": "cb04ddc801c7e08b6008fe539bd146e5689c879f0c9a45a93427280494e20b68"
   },
-  "netlist_sha": "249441149c91a4bf1651e68289d8de2f4b877964873b237987b9611704e2bcc9",
+  "netlist_sha": "022d3fbef35ba29d36f3236959d0ab437e096431efd67f97114e188161e5b420",
   "owner_refs": "U401",
-  "parts": "d16f214db110d64676ef3566ba4816fb35dfd912a9e817fe1b614b2434d7ac58",
-  "reference_sha": "03962e9cb7e3651ff6bff4833fa45d315e39d358265cc0dbdfe7966299015cdc",
-  "source_parts_sha": "9b3cccec3ed5c3b9f7caea4bc1dc7a02a9fb6458cc1d3699372e53ee8b6e3a7e",
+  "parts": "9f6b277baa647dcc950809e92811f9efcee1cb2712c2db78475e4490e84896e7",
+  "reference_sha": "d4d966433b801e52b44991dd839e77952358d101e67a19505359cd78b8377026",
+  "source_parts_sha": "9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d",
   "status": "HOLD",
-  "stencil": "833af867487343a7d249fe61df73e9d489210f53802b620de363646e5d20ff64"
+  "stencil": "92049db7886741062c952dac97a0c9739791519aa2fe93ea08e9db622fdf21e3"
 }

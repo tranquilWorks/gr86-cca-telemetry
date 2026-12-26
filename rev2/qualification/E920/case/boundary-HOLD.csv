@@ -1,10 +1,10 @@
 setting,pitch_mm,E_MPa,t_mm,nu,nodes,cells,seats,bounds,least_compliance_um_N,largest_um_N,equilibrium,status
-nominal,1,18000,1.6,0.2,9415,9018,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04518278006,17.66816439,True,HOLD
-nominal,0.75,18000,1.6,0.2,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04588268416,18.49470352,True,HOLD
-nominal,0.5,18000,1.6,0.2,37163,36325,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04657783596,19.27736268,True,HOLD
-soft,0.75,12000,1.44,0.25,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.09086497066,37.57037338,True,HOLD
-soft,0.5,12000,1.44,0.25,37163,36325,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.0922599965,39.27793075,True,HOLD
-stiff,0.75,24000,1.76,0.18,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.02656361017,10.60023864,True,HOLD
-solid,0.75,18000,1.6,0.2,16647,16259,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04584978303,18.30618018,True,HOLD
-four,0.75,18000,1.6,0.2,16591,16048,4,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.0459768318,18.70883699,True,HOLD
-clamped,0.75,18000,1.6,0.2,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04540257741,14.90416234,True,HOLD
+nominal,1,18000,1.6,0.2,9415,9018,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04516773523,17.48273414,True,HOLD
+nominal,0.75,18000,1.6,0.2,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04586664297,18.31356891,True,HOLD
+nominal,0.5,18000,1.6,0.2,37163,36325,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.0465608717,19.02908564,True,HOLD
+soft,0.75,12000,1.44,0.25,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.09083432514,37.09882182,True,HOLD
+soft,0.5,12000,1.44,0.25,37163,36325,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.09222744075,38.64672911,True,HOLD
+stiff,0.75,24000,1.76,0.18,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.02655413922,10.50878253,True,HOLD
+solid,0.75,18000,1.6,0.2,16647,16259,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.0458341714,18.13240417,True,HOLD
+four,0.75,18000,1.6,0.2,16591,16048,4,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04596096633,18.54903772,True,HOLD
+clamped,0.75,18000,1.6,0.2,16591,16048,6,"1e-7 free N and Nmm, 1e-6 sum N, 1e-4 moment Nmm, 1e-7 mm per N",0.04539054744,14.53554988,True,HOLD

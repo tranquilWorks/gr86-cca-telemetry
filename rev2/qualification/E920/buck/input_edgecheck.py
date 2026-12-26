@@ -16,7 +16,7 @@ def run(dest):
         _,abuse,_=watch.warning(watch.LEGS,3.)
         ratio=1.+watch.LEGS[0][0]/watch.LEGS[1][0]
         use=partial(edge.solve,warning_ratio=ratio,warning_upper=early)
-        main,low,controls=edge.produce(dest,compute=use,demand=.870695775,
+        main,low,controls=edge.produce(dest,compute=use,demand=.871180775,
             low_lines=edge.LOW+(late,abuse),prefix='watch')
         for tag,rows in [('service',main),('near UV',low),('controls',controls)]:
             print(tag,len(rows),'instantaneous misses',

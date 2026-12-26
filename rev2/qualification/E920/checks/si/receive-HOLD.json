@@ -1,0 +1,123 @@
+{
+  "cases": 15912,
+  "next_edge": {
+    "40-60": {
+      "cases": 36,
+      "hold_min_ns": 0.694324378109453,
+      "hold_witness": 75,
+      "misses": 3,
+      "setup_min_ns": -0.6861887314682802,
+      "setup_witness": 41
+    },
+    "45-55": {
+      "cases": 36,
+      "hold_min_ns": 1.316214925373135,
+      "hold_witness": 75,
+      "misses": 1,
+      "setup_min_ns": -0.05804802795069277,
+      "setup_witness": 41
+    },
+    "48-52": {
+      "cases": 36,
+      "hold_min_ns": 1.6893492537313435,
+      "hold_witness": 75,
+      "misses": 0,
+      "setup_min_ns": 0.3188363941598604,
+      "setup_witness": 41
+    },
+    "48-52 extra": {
+      "cases": 36,
+      "hold_min_ns": 1.4393492537313435,
+      "hold_witness": 75,
+      "misses": 0,
+      "setup_min_ns": 0.06883639415986043,
+      "setup_witness": 41
+    },
+    "49-51": {
+      "cases": 36,
+      "hold_min_ns": 1.8137273631840793,
+      "hold_witness": 75,
+      "misses": 0,
+      "setup_min_ns": 0.44446453486337933,
+      "setup_witness": 41
+    },
+    "both same": {
+      "cases": 36,
+      "hold_min_ns": 8.157010945273631,
+      "hold_witness": 75,
+      "misses": 12,
+      "setup_min_ns": -5.711314359608983,
+      "setup_witness": 41
+    },
+    "bypass": {
+      "cases": 36,
+      "hold_min_ns": -4.2808,
+      "hold_witness": 75,
+      "misses": 36,
+      "setup_min_ns": 19.414313781094535,
+      "setup_witness": 41
+    },
+    "extra half ns": {
+      "cases": 36,
+      "hold_min_ns": 1.438105472636816,
+      "hold_witness": 75,
+      "misses": 0,
+      "setup_min_ns": 0.07009267556689824,
+      "setup_witness": 41
+    },
+    "extra ns": {
+      "cases": 36,
+      "hold_min_ns": 0.9381054726368161,
+      "hold_witness": 75,
+      "misses": 3,
+      "setup_min_ns": -0.42990732443310176,
+      "setup_witness": 41
+    },
+    "lost aperture": {
+      "cases": 36,
+      "hold_min_ns": 1.938105472636816,
+      "hold_witness": 75,
+      "misses": 12,
+      "setup_min_ns": -11.992721394784866,
+      "setup_witness": 41
+    },
+    "opposite": {
+      "cases": 36,
+      "hold_min_ns": 1.938105472636816,
+      "hold_witness": 75,
+      "misses": 0,
+      "setup_min_ns": 0.5700926755668982,
+      "setup_witness": 41
+    },
+    "single": {
+      "cases": 36,
+      "hold_min_ns": -4.2808,
+      "hold_witness": 75,
+      "misses": 36,
+      "setup_min_ns": 6.851499710742776,
+      "setup_witness": 41
+    },
+    "slow APB": {
+      "cases": 36,
+      "hold_min_ns": 8.157010945273631,
+      "hold_witness": 75,
+      "misses": 12,
+      "setup_min_ns": -18.27412842996074,
+      "setup_witness": 41
+    }
+  },
+  "sha256": {
+    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "checks/si/receive-HOLD.csv": "52bfce5954d07a2680923438093994e60f4abb0e719ffcd5dc7d135260c754e2",
+    "checks/si/receive-inputs-HOLD.csv": "ccb754cd8528e844e7dae214e76d2fb1dc7cda83b80e9b88fa45af93196f83e0",
+    "design/receive.py": "d5b2cee131d03862145abe47021355e9abbde627d63288c234b692a49553a7a2",
+    "firmware-source/firmware/rev1/cca_telemetry/src/recording/sd_dividers.h": "9cb45efc02f1b311c7c3f216682de1b09ca143833f30e302af14c9e08d67fccc",
+    "interlock/clock-din-HOLD.csv": "418b68a67fb77d6fc33f961a954175bc4166288fa0df1cb3706bb4e49d1e62f0",
+    "interlock/din-aperture-HOLD.csv": "18d48fd4ba2ceb359cb51c8cca64082b4f0c74481c0a88814de25dd748f7ee4c",
+    "interlock/din-decks-HOLD.csv": "26f489190c89cb51dee08d3a2403d1d2455966cd2f66b58b35528680e03319e1",
+    "interlock/din-grid-HOLD.csv": "b9db3a8dfbcf30c78fd28262686d7354119816330c11dda83fc8b594748525a2",
+    "interlock/din-routes-HOLD.csv": "d76e35d4e58a15654406d6d5701f983010f99fcc601f0c70e1a3efef08c427ae"
+  },
+  "status": "HOLD",
+  "symmetric_shortest_half_fraction": 0.45462062302487505
+}

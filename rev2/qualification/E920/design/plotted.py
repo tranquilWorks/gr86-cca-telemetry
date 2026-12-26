@@ -52,7 +52,7 @@ def authority(work):
     assert board==(E/'cad/GR86_Rev1.kicad_pcb').read_bytes()
     src=(work/'evidence/board.json').read_bytes()
     b=json.loads(src)
-    assert [len(b[k]) for k in ('fp','t','v','p','z')]==[463,4702,869,1404,99]
+    assert [len(b[k]) for k in ('fp','t','v','p','z')]==[504,4994,903,1562,99]
     return b,{'pcb_sha256':sha(board),'native_extract_sha256':sha(src)}
 
 def plated(folder,version,b):
@@ -64,9 +64,9 @@ def plated(folder,version,b):
     r=compare(folder/'films',folder/'test.d356',visit)
     for k in ('opens','shorts','unmatched','unprobed_conductive_groups','unprobed_islands'):
         assert not r[k],(version,k,str(r[k])[:512])
-    assert len(g)==6 and r['nets']==301
-    assert r['records']=={'317':921,'327':1244,'367':21}
-    assert r['plated_barrels']==len(b['v'])+52==921
+    assert len(g)==6 and r['nets']==324
+    assert r['records']=={'317':955,'327':1356,'367':21}
+    assert r['plated_barrels']==len(b['v'])+52==955
     r['version']=VERSIONS[version]
     canonical={}
     for fn,digest in r.pop('film_sha256').items():

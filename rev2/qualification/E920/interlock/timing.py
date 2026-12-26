@@ -22,7 +22,7 @@ def timing(emit):
         else:
             # Treat both loads as a single downstream load and include
             # the S4 release. Compare separately with an actual two-pole RC.
-            discharge=80+(7500*1.0125+RMAX)*(bus+control)*.001*log((3.46-.15)/(.45-.15))
+            discharge=80+(7680*1.0125+RMAX)*(bus+control)*.001*log((3.46-.15)/(.45-.15))
         total=monitor+cmp_ns+trip+latch+discharge+80
         exact=total if mode=="requested" else total-discharge+80+fall(control,bus)
         fitted=cmp_ns<=500 and pg<=250 and bus<=25 and control<=25
@@ -86,24 +86,30 @@ def timing(emit):
             "hardware command aperture")
 
     decay=[]
-    for nominal,steered,injection,r in product((8.,12.,34.476,54.476),(0.,.156),(0.,11.,100.,300.),(967,1033)):
+    for rev,steered,injection,high in product(("190","191"),(0.,.156),(0.,11.,13.,100.,300.),(-1,1)):
+      active=rev=="191"
+      r=1050.*(1+.0125*high) if active else 1000*(1.+.033*high)
+      for nominal in (8.,12.,(34.632 if active else 34.476),(54.632 if active else 54.476)):
         c=nominal+steered
         equilibrium=r*injection/1e6
         def rail(ms):
             return equilibrium+(3.46-equilibrium)*exp(-ms*1000/(r*c))
-        decay.append(dict(socket_uF=nominal,C806_uF=steered,effective_uF=c,
+        decay.append(dict(stage=rev,socket_uF=nominal,C806_uF=steered,effective_uF=c,
                  R809_ohm=r,backfeed_uA=injection,at4p2_V=rail(4.2),at140_V=rail(140),
                  at150_V=rail(150),at560_V=rail(560),final_V=equilibrium,
                  margin140_mV=(.3-rail(140))*1000))
     emit("decay",decay)
-    require(min(r["margin140_mV"] for r in decay if r["socket_uF"]<=34.476
+    require(min(r["margin140_mV"] for r in decay if r["stage"]=="190" and r["socket_uF"]<=34.476
                 and r["backfeed_uA"]==0)>230 and
-            min(r["margin140_mV"] for r in decay if r["socket_uF"]<=34.476
+            min(r["margin140_mV"] for r in decay if r["stage"]=="190" and r["socket_uF"]<=34.476
                 and r["backfeed_uA"]<=11)>219 and min(r["margin140_mV"] for r in decay)<0,
                 "additional steered charge")
+    require(max(r["at140_V"] for r in decay if r["stage"]=="191"
+                and r["socket_uF"]<=34.632 and r["backfeed_uA"]<=13)<.10,
+            "including driven clamp")
 
 
-def fall(on_pF=25.,bus_pF=25.,r810=7500*1.0125,r811=RMAX):
+def fall(on_pF=25.,bus_pF=25.,r810=7680*1.0125,r811=RMAX):
     """Upper solution for both floating nodes after S4 opens. R in Ω, t in ns.
     Inject 7 uA into SEL and an additional 2.01 uA into ON. The initial
     potential is the largest supply on ON plus R811 leakage on SEL. No comparator sink credit.

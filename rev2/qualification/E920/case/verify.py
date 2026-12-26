@@ -25,6 +25,7 @@ B=E/'buck'
 ROOT=E.parents[2]
 STAGES={
     'source':'feed',
+    'bond':'bond-check bond bond-paths bond-direct',
     'spread':'rooms plate-check spread plate-paths',
     'periodic':'repeat cycles repeat-summary',
     'coupled':'thermal-contacts coupling direct contact-replay',
@@ -59,7 +60,7 @@ def manifest(folder):
     files=sources()
     tables={name(k)for k in OUTPUT}
     tables.add(HERE/ART)
-    require(len(tables)==46 and len(OUTPUT)==45,'output count')
+    require(len(tables)==50 and len(OUTPUT)==49,'output count')
     rows=(dict(kind='input'if p in files else 'witness',path=p.relative_to(ROOT).as_posix(),
              sha256=digest(p),status='HOLD')for p in sorted(files|tables))
     return write(folder,'manifest',rows)

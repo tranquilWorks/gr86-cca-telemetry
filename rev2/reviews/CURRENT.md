@@ -2,7 +2,7 @@
 
 **Do not order either lot.** [Finding-by-finding decisions](B3-E9/7459032/RESULTS.md) · [Work log](B3-E9/7459032/PROGRESS.md) · [Candidate](../qualification/E920/README.md) · [Circuit](../qualification/E920/checks/E920-HOLD.pdf) · [Placements](../qualification/E920/checks/placement-HOLD.pdf) · [Reproduction](../qualification/E920/VERIFICATION.md)
 
-The routed issue 190 has zero ERC, DRC, parity or unconnected items. This checkpoint preserves the adverse clock, sensor restart, source and thermal results while the next engineering trials continue. The factory places 409 components. U401 is the only owner installation. Both physical qualification and supplier agreement remain pending.
+Issue 254 has 87 of 87 inherited opens reconciled and zero native ERC, DRC, parity or connectivity errors. The factory would place 440 SMT and 10 through-hole components including C407. Only U401 is owner-fitted. The two-lot request is unsent. The new independent interruption test on U801 exposes insufficient warning on this revision. The oil input absolute limits, source, sensor launch, thermal paths, process and availability also need work. The [work log](B3-E9/7459032/PROGRESS.md) describes the next KiCad trials. Independent first-article approval and all 16 physical dispositions remain blocked.
 
 ## GR86 Rev 2 • E9.19 power and recorder integration • HOLD
 

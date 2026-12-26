@@ -1,0 +1,100 @@
+{
+  "controls": {
+    "226": {
+      "case": {
+        "C801_mOhm": 28.547367517,
+        "R814_mOhm": 28.536765898,
+        "cells": 1266421,
+        "energy": 28.5473675,
+        "feed_only_at_718_3mA_mV": 20.505574087461103,
+        "offset_cells": 0.0,
+        "residual": 8.73257074e-10,
+        "steps": 359
+      },
+      "sites": [
+        null,
+        "GND",
+        "GND",
+        null
+      ],
+      "source": "d9420bef7d2a0c233c546257faabbe00ff00e4d6d5bd547546b52f4438c550e2"
+    },
+    "236": {
+      "case": {
+        "C801_mOhm": 58.691903578,
+        "R814_mOhm": 58.681301959,
+        "cells": 1272748,
+        "energy": 58.6919036,
+        "feed_only_at_718_3mA_mV": 42.15839434007741,
+        "offset_cells": 0.0,
+        "residual": 9.37116434e-10,
+        "steps": 357
+      },
+      "sites": [
+        "+3V3",
+        "GND",
+        "GND",
+        "GPS_EN"
+      ],
+      "source": "00bb80c55074022bf68ea06575b41bbd11187116be808e4f69f7cdd262ebba91"
+    }
+  },
+  "foil_py": "a0cee405d2e19e8cf79e1257e6074edd670322aa22da66be20246dfe2f616acf",
+  "issued": [
+    {
+      "C801_mOhm": 23.082648865,
+      "R814_mOhm": 23.072042457,
+      "cells": 1253446,
+      "energy": 23.0826489,
+      "feed_only_at_718_3mA_mV": 16.5802666797295,
+      "offset_cells": 0.0,
+      "residual": 9.82265352e-10,
+      "steps": 366
+    },
+    {
+      "C801_mOhm": 22.996154656,
+      "R814_mOhm": 22.990508349,
+      "cells": 1252843,
+      "energy": 22.9961547,
+      "feed_only_at_718_3mA_mV": 16.5181378894048,
+      "offset_cells": 0.5,
+      "residual": 9.55590833e-10,
+      "steps": 401
+    }
+  ],
+  "native_extract_sha256": "bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+  "pcb_sha256": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+  "pitch_mm": 0.05,
+  "ports": [
+    "C201.1",
+    "C204.1",
+    "C801.1",
+    "U201.2",
+    "U202.1",
+    "U202.4",
+    "U801.1",
+    "R814.1",
+    "U804.8",
+    "U803.5",
+    "U805.5",
+    "U1402.5",
+    "U1402.6",
+    "U1403.5",
+    "U807.5",
+    "U808.5",
+    "U809.5",
+    "R508.1"
+  ],
+  "sites": [
+    "+3V3",
+    "+3V3",
+    "GPS_EN",
+    "GND"
+  ],
+  "solver": "f2f488280579dfb571ff896ad6e6e2adb00a398ec5352689d8be7203093478ee",
+  "source": "R177.2",
+  "status": "HOLD",
+  "stress": "Single port. No return or switch credit. Check the complete power matrix separately.",
+  "temperature_C": 125,
+  "width_factor": 0.8
+}

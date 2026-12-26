@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "RNCF0603TKY4K99 / C3942722 E9.5. Extend each toe 0.40 mm. Original 0603 apertures. Verify reflow.")
-	(tags "0603 calibration RNCF0603TKY4K99")
+	(descr "RNCF0603TKW4K99 E9.20. Extend each toe 0.40 mm. Original 0603 apertures. Verify reflow.")
+	(tags "0603 calibration RNCF0603TKW4K99")
 	(property "Reference" "R**"
 		(at 0 -1.43 0)
 		(layer "F.SilkS")
@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "https://jlcpcb.com/partdetail/C3942722"
+	(property "Datasheet" "https://seielect.com/Catalog/SEI-RNCF.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

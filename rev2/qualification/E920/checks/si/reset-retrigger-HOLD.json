@@ -1,0 +1,103 @@
+{
+  "design": {
+    "earliest_rearm_spare_us": 11989.0239,
+    "excursion": {
+      "air_independent": {
+        "earliest_rearm_spare_us": 11987.0172,
+        "misses": 0,
+        "worst_guard_us": 1.9668
+      },
+      "air_pair": {
+        "earliest_rearm_spare_us": 11987.2859,
+        "misses": 0,
+        "worst_guard_us": 2.1608
+      },
+      "extra_independent": {
+        "earliest_rearm_spare_us": 11980.0984,
+        "misses": 32,
+        "worst_guard_us": -3.4262
+      },
+      "extra_pair": {
+        "earliest_rearm_spare_us": 11983.652,
+        "misses": 24,
+        "worst_guard_us": -0.5672
+      },
+      "flood_independent": {
+        "earliest_rearm_spare_us": 11984.733,
+        "misses": 0,
+        "worst_guard_us": 0.2668
+      },
+      "flood_pair": {
+        "earliest_rearm_spare_us": 11986.273,
+        "misses": 0,
+        "worst_guard_us": 1.4218
+      }
+    },
+    "held": 64,
+    "pulsed": 96,
+    "recross": 42,
+    "recross_at_typical_gap": 0,
+    "rows": 160,
+    "worst_guard_us": 3.3741
+  },
+  "extended": {
+    "earliest_rearm_spare_us": 11988.758,
+    "excursion": {
+      "air_independent": {
+        "earliest_rearm_spare_us": 11986.5388,
+        "misses": 0,
+        "worst_guard_us": 0.9755
+      },
+      "air_pair": {
+        "earliest_rearm_spare_us": 11986.8388,
+        "misses": 0,
+        "worst_guard_us": 1.1995
+      },
+      "extra_independent": {
+        "earliest_rearm_spare_us": 11978.8749,
+        "misses": 96,
+        "worst_guard_us": -5.1125
+      },
+      "extra_pair": {
+        "earliest_rearm_spare_us": 11982.7661,
+        "misses": 88,
+        "worst_guard_us": -1.9255
+      },
+      "flood_independent": {
+        "earliest_rearm_spare_us": 11983.9707,
+        "misses": 48,
+        "worst_guard_us": -0.9775
+      },
+      "flood_pair": {
+        "earliest_rearm_spare_us": 11985.7075,
+        "misses": 0,
+        "worst_guard_us": 0.3485
+      }
+    },
+    "held": 192,
+    "pulsed": 288,
+    "recross": 110,
+    "recross_at_typical_gap": 0,
+    "rows": 480,
+    "worst_guard_us": 2.5845
+  },
+  "inputs": {
+    "auxiliary/RUN-buffer.cir": "6c7ed59c254967d97a560371239ffceeb06ff5db8c7c95fa602b8814fd67a847",
+    "auxiliary/RUN-hysteresis-HOLD.csv": "6fd193c1bfc072ab2c4e035350f9cee62a66fff64044750aeb636664d62fc3fa",
+    "cad/GR86_Rev1.kicad_pcb": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+    "checks/si/reset-field-HOLD.csv": "ecf9d0a716b5f3a4de55cccdcdc320724bcb3d251a32e92e855e73399dc9402b",
+    "checks/si/reset-retrigger-HOLD.csv": "fd9cc9a25fbc2bbbe98d4c13df42ab21f27165dc404a805355f6a09026ba05a0",
+    "design/retrigger.py": "ba924d8ea0055123235faeb5e2f285a42c308ede73fffeda984e3f2c2c909176",
+    "design/threshold.py": "e3c1e702fad695c9be2278e827d6999eb13819f3b391989b183fde6f3d9d5782"
+  },
+  "max_refinement_delta_us": 0.001,
+  "shifts_mV": {
+    "air_independent": 20.4252442,
+    "air_pair": 17.803929,
+    "extra_independent": 78.9913817,
+    "extra_pair": 50.9399834,
+    "flood_independent": 41.5492049,
+    "flood_pair": 27.5235057
+  },
+  "status": "HOLD"
+}

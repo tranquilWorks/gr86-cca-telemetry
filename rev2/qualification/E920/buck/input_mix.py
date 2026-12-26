@@ -21,11 +21,11 @@ CHOICES={
     'fs_MHz':(.44,.56),'L_uH':(14.08,26.4),'SS_us':(9000.,13444.),'loop_factor':(.8,1.2),
     'TDK_uF':(13.2,102.96),'poly_uF':(128.,288.),'Cff_pF':(36.66,41.34),
     'Rpoly_plus_link_ohm':(.04418,.098),'forced_P_uF':(28.,68.64),'xu':(6.65,31.2),
-    'yu':(376.,564.),'yy':(8.127,36.2232),'cap175':(7.7,34.32),'gpsC':(3.5,15.6),
+    'yu':(376.,564.),'yy':(7.777,34.6632),'cap175':(7.7,34.32),'gpsC':(3.5,15.6),
     'anaC':(2.135,9.516),'ye':(.001,.080),'by':(.001,.010),'pe':(.001,.010),
     'digital_duty':(.55,.85),'sensorFactor':(0.,1.),'eff':(.80,.90),
     'branch':(False,True),'early':('1V8','slow'),'volts':(8.,16.),
-    'switch':(570.,1090.),'loadC':(197.056,232.456),'filter':('short','resonant'),
+    'switch':(570.,1090.),'loadC':(197.992,233.392),'filter':('short','resonant'),
     'phase':(0.,.5),'style':('hot','cold'),'late':(0,1)}
 NETWORK='xu yu yy cap175 gpsC anaC ye by pe sensorFactor eff'.split()
 PRIMARY='divider_extreme reference_V L_uH SS_us loop_factor TDK_uF poly_uF Cff_pF Rpoly_plus_link_ohm forced_P_uF digital_duty'.split()

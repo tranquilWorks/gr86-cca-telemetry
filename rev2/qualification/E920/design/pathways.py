@@ -81,7 +81,10 @@ def channels():
     for s,a,r,j in (('DP',1,'R1204',6),('DM',2,'R1203',7)):
         for end in 'AB':
             yield f'ESD-{end}-{s}',[(f'J1201.{end}{j}',f'D1201.{a}')]
-    yield 'SD-CLK',[('U201.32','R807.1'),('R807.2','U802.2'),('U802.3','J801.5')]
+    yield 'SD-CLK',[('U201.32','R807.1'),('R807.2','U806.3'),('U806.8','J801.5')]
+    yield 'SD-CLK-SINK',[('U806.1','R822.1')]
+    yield 'SD-CLK-PULL',[('U806.8','R818.1')]
+    yield 'SD-CLK-ESD',[('J801.5','D801.1')]
     yield 'SD-CMD',[('U201.31','U802.5'),('U802.6','J801.3')]
     yield 'SD-DAT0',[('U201.34','U802.9'),('U802.8','J801.7')]
     yield 'SD-CD',[('U201.18','J801.9')]
@@ -126,7 +129,10 @@ def main(work,write):
     b,_=authority(work)
     paths,sections=routes(b)
     pmap={p['channel']:p for p in paths}
-    assert len(pmap)==len(paths)==21
+    assert len(pmap)==len(paths)==24
+    assert pmap['SD-CLK']['barrels']==2 and pmap['SD-CLK']['planar_mm']<48.
+    for tag in ('SINK','PULL','ESD'):
+        assert pmap['SD-CLK-'+tag]['barrels']==0
     skew=[]
     for end in 'AB':
         pair=[pmap['USB-'+end+'-'+sig] for sig in ['DP','DM']]

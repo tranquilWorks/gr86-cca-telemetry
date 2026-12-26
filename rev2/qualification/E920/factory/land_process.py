@@ -26,7 +26,7 @@ def capture(k,board,root):
                 if ref=="U1401":
                     assert margin==(-50000 if 7<=int(pin)<=13 else 25000)
                 rows.append((side,ref+"."+pin,p.GetNetname(),margin,points))
-    assert len(rows)==1335
+    assert len(rows)==1447
     (root/'pad-copper.json').write_text(json.dumps(rows))
 
 
@@ -79,7 +79,14 @@ def dimensions(sh,mask,lands,side):
     def size(g):
         a,b,c,d=g.bounds
         return sorted([round(c-a,5),round(d-b,5)])
+    for r,n in ([("U808",5),("U809",5),("U1403",5)] if side=="F" else [("U807",6),("U805",6),("U406",6)]):
+        phase=[opening(r+"."+str(i))for i in range(1,n+1)]
+        assert all(size(g)==[.5,.85] for g in phase)
+        assert abs(min(g.distance(h) for i,g in enumerate(phase) for h in phase[i+1:])-.15)<.000001
     if side=="F":
+        chip=[opening("U806."+str(i))for i in range(1,11)]
+        assert all(size(g)==([.35,.65] if i in (5,10) else [.30,.60]) for i,g in enumerate(chip,1))
+        assert abs(min(g.distance(h) for i,g in enumerate(chip) for h in chip[i+1:])-.200)<.000001
         assert all(size(opening("U1301."+str(i)))==[.35,.575] for i in range(1,15))
         u={i:opening("U1401."+str(i)) for i in range(1,16)}
         assert len(set(u.values()))==13
@@ -116,12 +123,13 @@ def inspect(root,sh,gerber,object_shape,finished,shape_key):
                 pairs.append((key,round(gap/1e6,6),round((gap-m-extra)/1e6,6),net==n))
         expected=[(("U1401."+a,"U1401."+b),.15 if common else .16,.25 if common else .26,common)for a,b,common in (
             ("7","8",True),("10","9",False),("10","11",False),("12","13",True))] if side=="F" else [
-            (("J1201."+n,"J1201.S1"),.16,.32,True)for n in ("A1","A12","B1","B12")]
+            (("J1201."+n,"J1201.S1"),.16,.32,True)for n in ("A1","A12","B1","B12")]+[
+            (("U202."+a,"U202."+b),.165,.265,False)for a,b in (("1","2"),("2","3"))]
         assert sorted(pairs)==sorted(expected),pairs
         for (left,right),cu_gap,nominal,shared in sorted(pairs):
             report.append(dict(face=side,first=left,second=right,common_net=shared,
                 native_copper_mm=cu_gap,nominal_mask_mm=nominal,
-                disposition=("common GND pour" if side=="B" else
+                disposition=("common GND pour" if side=="B" and shared else
                              "intentional joined opening" if shared else "verify SMD process"),status="HOLD"))
         repeat=[]
         for variant in ("K9","K10"):
@@ -133,7 +141,23 @@ def inspect(root,sh,gerber,object_shape,finished,shape_key):
             dimensions(sh,mask,lands,side)
             m_tree=sh.STRtree(mask)
             bridge=min(g.distance(mask[i])for g in mask for i in m_tree.query_nearest(g,exclusive=True))
-            assert abs(bridge-(.150 if side=="F" else .200))<.000001,(side,bridge)
+            assert abs(bridge-.150)<.000001,(side,bridge)
+            if side=="B":
+                # Accept only the fourteen specified 150 um webs. No loss
+                # elsewhere on the back of the two-ounce board.
+                import dse
+                dse.films(sh,lands,mask,finished["U202"])
+                local={m_tree.nearest(sh.Point(g.centroid.x/1e6,g.centroid.y/1e6)):ref
+                       for ref,n,m,g in lands if ref.startswith(("U807.","U805.","U406.")) or
+                       ref in ("U202.4","U202.5","U202.6")}
+                assert len(local)==21
+                close={(i,int(j)) for i,g in enumerate(mask)
+                       for j in m_tree.query(g,predicate="dwithin",distance=.199999) if i<j}
+                assert len(close)==14 and {x for pair in close for x in pair}==local.keys(),close
+                assert {tuple(sorted((local[a],local[b])))for a,b in close}=={
+                    (r+"."+str(i),r+"."+str(i+1))for r in ("U805","U807","U406","U202")
+                    for i in ((4,5)if r=="U202" else (1,2,4,5))}
+                assert all(abs(mask[i].distance(mask[j])-.150)<.000001 for i,j in close)
             # Unrelated copper to the physical mask opening, including pours.
             trace_tree=sh.STRtree([g for _,g in metal])
             margins=[]
@@ -161,11 +185,11 @@ def inspect(root,sh,gerber,object_shape,finished,shape_key):
                 guard,web,copper_gap,_=repeat[0]
                 line.update(min_web_face_mm=web,min_other_net_face_mm=copper_gap,
                     joint_GND_spare_mm=min(guard) if guard else "")
-    assert len(report)==8
+    assert len(report)==10
     (root/"pad-report.json").write_text(json.dumps(report))
     assert len(stripes)==2 and stripes[0]==stripes[1]
     (root/"spi.json").write_text(json.dumps(stripes[0]))
     print("PASS eight 0402 terminal projections and six clipping or translation controls")
-    print("PASS 1,325 land faces. Two 0.160 mm different-net SMD gaps. J1201 common ground bridge, GND margins",guard)
-    assert len(per_ref)==399 and per_ref.keys()==finished.keys()
+    print("PASS 1,408 land faces. Two 0.160 and two 0.165 mm different-net SMD gaps. J1201 common ground bridge, GND margins",guard)
+    assert len(per_ref)==440 and per_ref.keys()==finished.keys()
     return per_ref

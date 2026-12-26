@@ -87,15 +87,15 @@ def review(e,read,save,parts,old):
                 other_units=max(options)[2] if len(options)>1 else "",
                 other_historical_USD=max(options)[0] if len(options)>1 else "",
                 requires_fresh_quote=True,status="HOLD"))
-    assert len(routes)==186 and len({r["mpn"] for r in routes})==186
+    assert len(routes)==215 and len({r["mpn"] for r in routes})==215
     assert {r["refs"] for r in routes if r["orderable_minus_A"]!="" and r["orderable_minus_A"]<0}=={"R165 R184"}
     assert {r["refs"] for r in routes if r["orderable_minus_pool"]!="" and r["orderable_minus_pool"]<0}=={"R165 R184","R503","F101"}
     assert all(r["mpn"] not in {"FMR0H104ZF","CPF1206B590KE1","LM4030AMF-4.096/NOPB"}
                for r in alternative)
     assert not any(r["mpn"] in ("RNCF0603TKW2K00","RNCF0603TKW4K70","PHV-5R4V474-R")
                    and r["global_20261217_sku"] for r in routes)
-    assert totals=={"library":11,"global":9} and len(alternative)==11
-    assert sum(r["dated_USD"] for r in alternative)==Decimal("1169.73")
+    assert totals=={"library":12,"global":10} and len(alternative)==12
+    assert sum(r["dated_USD"] for r in alternative)==Decimal("1178.85")
     assert next(r["dated_units"] for r in alternative if r["mpn"]=="HVCB0603FDD20M0")==100
     assert not any(r["mpn"]=="CRM2512-FX-4R70ELF" for r in alternative)
     assert not any(r["mpn"]=="TNPW060336K5BEEA" for r in alternative)

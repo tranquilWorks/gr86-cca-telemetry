@@ -12,8 +12,8 @@ from input_check import sha,close,positive,read,get,demand,ELECTRICAL,electrical
 
 E=HERE.parent
 PREVIOUS=E/'controls/117/buck/pwm-manifest-HOLD.csv'
-MESH=dict(native=1,seam=2,c123=16,routes=12,supervisor=2,mesh=300,terminals=600,returns=172)
-WAVES={'budgets':144,'network':4036,'launch':142,'storage':240,'tps':282,
+MESH=dict(native=1,seam=2,c123=16,routes=12,supervisor=2,mesh=300,terminals=704,returns=274)
+WAVES={'budgets':172,'network':5060,'launch':142,'storage':240,'tps':282,
         'mix':112,'recovery':144,'bias':384}
 PROGRAMS=('launch','storage','tps','mix','recovery')
 LIMITS=MESH|WAVES
@@ -57,6 +57,11 @@ def loops(q):
     base=[r for r in q if r['stress']=='base']
     require(len(base)==3394 and len({(r['matrix'],r['index'])for r in base})==3394,
             'loop coverage')
+    swapped=[r for r in q if r['stress']=='swapped-C408']
+    require(len(swapped)==1024 and len({r['index'] for r in swapped})==1024,'AC C408 coverage')
+    require({float(r['direct_uF']) for r in swapped}=={7.777,34.6632}
+        and {float(r['C408_uF']) for r in swapped}=={7.7,34.32},'isolated GPS capacitor')
+    require(all(installed.passes(r)for r in swapped),'GPS AC opposing bank')
     require(all(str(installed.passes(r))==r['within']for r in q),'recomputed AC')
     require(any(r['within']=='False'and r['stress']=='excess-ESR'for r in q),'ESR negative')
     return base
@@ -72,21 +77,29 @@ def bias(q):
            and any(float(r['spare_to_1_V_us'])<0 for r in q if r['control']=='wide'),'bias controls')
 
 
-def activation(rows,storage=False,wear=False):
-    demand(rows,storage)
+def activation(rows,storage=False,wear=False,charge=34.788):
+    demand(rows,storage,charge)
     for r in rows:
         f=lambda k:float(r[k])
         charger=f('R413_extra_uA')if wear else 600.
         require(r['source_clock']=='internal' and f('feed_R')==f('feed_C')==0 and
-                f('oilPeak_A')==.4287 and f('extra_uA')==1470.+charger and
+                f('oilPeak_A')==.480 and f('extra_uA')==1470.+charger and
                 close(f('backupExtra'),(charger+4.)*1.e-6,1.e-12)
                 and f('unresolved')==0 and f('sampled_write_us')>=999.,'drive activation')
         require(f('idle_loss_mA')==23 and (f('start_load_mA'),f('start_loss_mA'))==
                 {'light4':(4,35),'light20':(20,35),'light71':(71,23)}.get(r['style'],(253,3)),
                 'secondary cost')
+        require(f('C408_uF')==f('C411_uF') in (7.7,34.32) and
+                f('R415_total')in (3.,3.70) and f('ESR408')in (.002,.120) and
+                f('ESR411')in (.002,.180) and f('L411_uH')in (.002,.016) and
+                min(f('A2us415'),f('disabled415_A'),f('peak415_A'),f('peak411_A'))>0 and
+                f('peak415_A')>=f('disabled415_A') and f('charge_arm_us')>f('CORE_ms')*1.e3,
+                'GPS activation branch')
         delay=f('U1402_us')
         require(delay in (12000,28000) and delay-1.e-5<=f('oil_timer_us')<delay+2.274 and
-                f('oil_arm_after_pg_us')>=0. and f('oilWait_us')>=delay-1.e-5,'sensor timing')
+                f('oilWait_us')>=0. and abs(f('oil_arm_after_pg_us')+f('oil_timer_us')-f('oilWait_us'))<.01 and
+                f('sensor_to_cpu_us')>=180000.-2.275 and f('raw_to_cpu_us')<=420000.+2.275 and
+                str(f('oil_arm_after_pg_us')>=0.)==r['arm_after_pg'],'sensor timing')
         require(f('pgAge')>0 and f('doneAge')>0 and f('CORE_ms')>f('RUN_ms')>f('PG5_ms')
                 and f('peakCharge3')>0. and f('peakPulse')>0.,'tracking')
         for ref in ('C131','C136','C162','C175'):
@@ -141,6 +154,8 @@ def service(k,rows):
         require(r['conditional_screen']=='True' and r['electrical_screen']=='True',
                 ('converter limits',k,r['profile'],r.get('index'),x('shunt_spare_mA'),
                  x('winding_spare_mA'),x('minimum_guard_mV')))
+        require(2.72<=x('GPS_fill_min') and 4.62<=x('GPS_valid_min')<=x('GPS_peak')<=5.11,
+                ('GPS input',k,r.get('index'),x('GPS_fill_min'),x('GPS_valid_min'),x('GPS_peak')))
         require(x('Y_enable_floor')>=4.67 and x('Y_enable_ceiling')<=5.10 and
                 x('chargingFloor')>=4.58 and x('startup_Y')>=4.58 and x('serviceFloor')>=4.70 and
                 x('startCeiling')<=5.10 and x('activeCeiling')<=5.10,
@@ -155,12 +170,12 @@ def socket(q):
         design=(r['contact_installed']=='True' and .1<=x('host_ms')<=35 and
                 x('dwell_ms')>=20 and x('t90_ms')<=75.72640001 and
                 x('expected_rush_mA')<=34.632*3.46*1000/6627+1.e-6)
-        require(str(design)==r['profile_ok'] and close(r['dose_uC'],34.632*3.46*x('attempts'))
+        require(str(design)==r['profile_ok'] and close(r['dose_uC'],34.788*3.46*x('attempts'))
             and close(r['expected_rush_mA'],r['rush_mA'],1.e-4)and close(x('stable_ms')+x('dwell_ms'),110)
-            and x('CT_installed_pF')in (8836,9964) and
-            close(x('expected_rush_mA'),34.632*3.46*1000*x('front')/x('full_us'),1.e-5),
+            and x('CT_installed_pF')in (9212,9588) and
+            close(x('expected_rush_mA'),34.788*3.46*1000*x('front')/x('full_us'),1.e-5),
             'socket dose')
-    require(sum(r['profile_ok']=='True'for r in q)==106 and
+    require(sum(r['profile_ok']=='True'for r in q)==110 and
             any(r['conditional_screen']=='False'and r['profile']=='peak'for r in q),
             'socket adverse')
 
@@ -206,7 +221,7 @@ def verify(s,geom,width):
                  (19100,33200,2870,20.e6,1500,5100,150,2200,100000,10000,10000,14.3)
                  for r in q),'supervisor installation')
     require({float(r['ss_uA'])for r in q}=={1.,2.,2.2,3.,4.,6.} and
-        {float(r['cap3_high_uF'])for r in q}=={173.362,197.056,198.136,207.682,232.456} and
+        {float(r['cap3_high_uF'])for r in q}=={173.362,197.992,198.136,208.618,233.392} and
         {float(r['pwm'])for r in q}=={385.,400.,500.,560.,570.,580.,600.,625.,800.,950.,1060.,1090.}
         and any(r['conditional_screen']=='False'and r['style']=='aggressive'for r in q),
         'downstream transfer controls')
@@ -237,7 +252,7 @@ def summary(s,width):
             i=f((n for n,q in enumerate(data)if q[field]!=''),key=lambda n:float(data[n][field]))
             yield dict(**row,measure=field,statistic=f.__name__,value=data[i][field],
                        row_in_subset=i,detail=data[i].get('path',data[i].get('packet','')))
-    for kind in ('base','old-C139','excess-ESR','remote-under'):
+    for kind in ('base','old-C139','excess-ESR','remote-under','swapped-C408'):
         yield from line('loop '+kind,[q for q in s['network']if q['stress']==kind],
                 'PM_deg clockwise_dB fc_over_fsw','within',('fc_over_fsw',))
     for kind in ('design','adverse'):
@@ -246,16 +261,16 @@ def summary(s,width):
         for unit in sorted({r['unit']for r in rows}):
             yield from line('trace '+kind+' '+unit,[q for q in rows if q['unit']==unit],'spare','within')
     metrics='shunt_spare_mA winding_spare_mA minimum_guard_mV X_spare_mV Y_spare_mV ' \
-            'Y_enable_floor startup_Y chargingFloor serviceFloor startCeiling oil_timer_us C162_write_RMS_A'
+            'Y_enable_floor startup_Y chargingFloor serviceFloor startCeiling oil_timer_us C162_write_RMS_A GPS_valid_min GPS_fill_min peak415_A disabled415_A'
     for k in PROGRAMS:
         for wanted in (True,False):
             rows=[q for q in s[k]if installed_case(k,q)==wanted]
             if rows:
                 yield from line(k+(' fitted'if wanted else ' adverse'),rows,metrics,
-                    reverse=('startCeiling','C162_write_RMS_A'))
+                    reverse=('startCeiling','C162_write_RMS_A','peak415_A','disabled415_A'))
     for tag in ('directed','pairwise'):
         yield from line(tag,[q for q in s['mix']if q['target']==tag],metrics,
-                        reverse=('startCeiling','C162_write_RMS_A'))
+                        reverse=('startCeiling','C162_write_RMS_A','peak415_A','disabled415_A'))
     for k in ('short','fitted','surface','wide','bypass'):
         yield from line('filter '+k,[q for q in s['bias']if q['control']==k],
                      'spare_to_1_V_us VDD_pp_mV rec_low_spare rec_high_spare',None,('VDD_pp_mV',))
@@ -276,6 +291,8 @@ def main(update=False):
     require(geom['solver']=='K9.0.9'and sha(E/'cad/GR86_Rev1.kicad_pcb')==geom['pcb_sha256'],'PCB stale')
     electrical()
     out=[]
+    import ct_pair
+    stress=[]
     paths=[PREVIOUS,E/'thermal/geometry-HOLD.csv',HERE/'bindings-HOLD.csv']
     paths.extend(HERE/('pwm-'+k+'-HOLD.csv')for k in ELECTRICAL)
     for width,prefix in ((.90,'pwm-'),(.80,'pwm80-')):
@@ -283,6 +300,15 @@ def main(update=False):
         verify(d,geom,width)
         refuse(d,geom,width)
         out.extend(summary(d,width))
+        stress.extend(ct_pair.summary(prefix,width))
+        media=ct_pair.media(get('cards',prefix=prefix))
+        paths.append(HERE/(prefix+'cards-HOLD.csv'))
+        for field,value in [('card_uF','34.788'),('medium','x'),('profile_ok','True'),
+                            ('rush_mA','18.'),('shunt_spare_mA','-1')]:
+            try:ct_pair.media([dict(media[0],**{field:value}),*media[1:]])
+            except ValueError:continue
+            raise ValueError('accepted media '+field)
+        paths.extend(HERE/(prefix+'wide-'+k+'-HOLD.csv')for k in ct_pair.WAVES)
         paths.extend(HERE/(prefix+k+'-HOLD.csv')for k in LIMITS)
         paths.append(HERE/(prefix+'shape-HOLD.csv'))
         paths.append(HERE/(prefix+'ft-HOLD.csv'))
@@ -293,10 +319,13 @@ def main(update=False):
             except ValueError:continue
             raise ValueError('accepted drift '+key)
     paths.extend([HERE/'ft-life-HOLD.csv',HERE/'ft-ramp-HOLD.csv'])
+    for k,t in [('ct-comparison',stress),('ct-endpoints',list(ct_pair.sweeps()))]:
+        compare(k,t,update)
+        paths.append(HERE/('pwm-'+k+'-HOLD.csv'))
     compare('summary',out,update)
     paths.append(HERE/'pwm-summary-HOLD.csv')
     compare('manifest',[dict(path=p.relative_to(E),sha256=sha(p))for p in paths],update)
-    print('Both geometry corners',2*(sum(LIMITS.values())+64),'rows, 42 mutation refusals. HOLD.')
+    print('Both geometry corners',2*(sum(LIMITS.values())+64+1040+96),'rows, 112 mutation refusals. HOLD.')
     primary={k+' fitted'for k in PROGRAMS}|{'loop base','trace design mOhm'}
     failed=[(q['width'],q['study'])for q in out if q['misses']and q['study']in primary]
     for q in out:

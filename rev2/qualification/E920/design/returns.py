@@ -23,12 +23,12 @@ def codes(b):
     for fn,nets in (
         ('SPI','/ESP32/SCK_OUT /ESP32/MOSI_OUT /ESP32/CS_OUT_N /Expansion_CAN/SDO_OUT'),
         ('feedback','/Power_5V/5V_UV_MID /Storage/SD_Interlock/SD_REF_MID /Storage/SD_Interlock/INPUT_MON_MID /Storage/SD_Interlock/MON_RETURN'),
-        ('card control','SD_SWITCH_ON SD_MUX_VDD SD_CLEAR_N SD_REF SD_ARM SD_BUS_ON SD_CLOCK_REQ'),
-        ('SD','SD_CLK_LINK SD_CMD_CARD SD_DAT0_CARD'),
-        ('switch','/Power_3V3/ISO_PG /Power_3V3/RUN 5V_SS 3V3_SS SENSOR_ENABLE'),
+        ('card control','SD_SWITCH_ON SD_MUX_VDD SD_CLEAR_N SD_REF SD_ARM SD_BUS_ON SD_CLOCK_REQ SD_GATE_DROP SD_PERMISSION SD_PERMIT_SRC SD_CARD_TRIP'),
+        ('SD','SD_CLK_LINK SD_CLK_SINK SD_CMD_CARD SD_DAT0_CARD'),
+        ('switch','/Power_3V3/ISO_PG RUN RUN_SENSE RUN_OK 5V_SS 3V3_SS SENSOR_ENABLE SENSOR_GOOD DUMP_RELEASE /Sensor_Supply/Sensor_Recovery/SENSOR_DUMP /Sensor_Supply/Sensor_Recovery/SENSOR_INVERT /Sensor_Supply/Sensor_Recovery/SENSOR_BLEED'),
         ('supply','3V3_SERIES 5V_VCC C175_RETURN 5V_SUP_BIAS'),
-        ('backup','/GPS/GPS_STORE /GPS/VBACKUP GPS_CHARGE_3V6'),
-        ('feedback','5V_FB_TRIM 3V3_COMP /Power_3V3/3V3_COMP_ZERO 3V3_RT INPUT_MON CARD_MON')):
+        ('switch','GPS_EN OIL_ON'),('backup','GPS_VIN /GPS/GPS_STORE /GPS/VBACKUP GPS_CHARGE_3V6'),
+        ('feedback','5V_FB_TRIM 3V3_COMP /Power_3V3/3V3_COMP_ZERO 3V3_RT RUN_DIV INPUT_MON CARD_MON')):
         for n in nets.split():
             default.remove(n)
             groups[n]=fn
@@ -38,7 +38,7 @@ def codes(b):
     selected=original|{n for n,fn in groups.items() if fn in
         ('SPI','CAN','CAN logic','clock','GNSS logic','serial','interrupt','USB','RF',
          'card control','SD','switch','RS485','feedback','display control')}
-    selected.update('3V3_SERIES 5V_VCC C175_RETURN 5V_SUP_BIAS GPS_CHARGE_3V6'.split())
+    selected.update('3V3_SERIES 5V_VCC C175_RETURN 5V_SUP_BIAS GPS_CHARGE_3V6 GPS_VIN'.split())
     return groups,selected
 
 def pieces(g):
@@ -127,7 +127,7 @@ def stitches(b,g):
     for v in stitches:
         ann=sh.Point(v['xy']).buffer(v['w']/2)
         if all(ann.intersection(g[l]).area>.10 for l in (1,4)):both.append(v['xy'])
-    assert len(stitches)==len(both)==350
+    assert len(stitches)==len(both)==356
     for xy in both:
         circumference=sh.Point(xy).buffer(.23,quad_segs=64).exterior
         assert all(g[l].covers(circumference) for l in (1,4)),xy
@@ -141,7 +141,7 @@ def stitches(b,g):
     for prefix in ('USB_D','SD_','CAN2_SCK'):
         d=[r['centers_mm'] for r in pairs if r['net'].startswith(prefix)]
         print(prefix,len(d),'max stitch',max(d))
-    for prefix,quantity,worst in [('USB_D',13,1.82),('SD_',37,3.67),('CAN2_SCK',2,1.151)]:
+    for prefix,quantity,worst in [('USB_D',13,1.82),('SD_',44,3.67),('CAN2_SCK',2,1.151)]:
         matches=[r for r in pairs if r['net'].startswith(prefix)]
         assert len(matches)==quantity and max(r['centers_mm'] for r in matches)<=worst,prefix
     return pairs
@@ -161,9 +161,9 @@ def scrutiny(b,runs,gaps,usb,joined,outside):
     # Keep the E9.13 selection and clearances unchanged. Additional
     # classifications below only explain newly inventoried slow nets.
     critical=[r for r in gaps if r['selected']]
-    assert len({r['net'] for r in runs})==246
-    assert len({r['net'] for r in runs if r['selected']})==135
-    assert sum(r['selected'] for r in runs)==1757 and len(critical)==592
+    assert len({r['net'] for r in runs})==262
+    assert len({r['net'] for r in runs if r['selected']})==151
+    assert sum(r['selected'] for r in runs)==1964 and len(critical)==653,(len(critical),sum(r['selected'] for r in runs))
     assert all(r['disposition']=='local antipad' or r['net']=='DISPLAY_EFUSE_RTN'
                for r in critical)
     assert not any(r['nonlocal_mm']>1e-6 for r in critical if r['net']!='DISPLAY_EFUSE_RTN')

@@ -15,8 +15,77 @@ ROUTES={"JLC_INVENTORY","JLC_PREORDER","JLC_GLOBAL"}
 # These are possible exact search keys for JLC's own Global intake. A
 # distributor listing establishes no JLC acceptance, price or reservation.
 KEYS={
-    "GCM1885C1H471FA16D":("GCM1885C1H471FA16D",
-        "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C1H471FA16D/6605984"),
+    "TLV4041R5DBVR":("296-TLV4041R5DBVRCT-ND","https://www.digikey.com/en/products/detail/texas-instruments/TLV4041R5DBVR/13174019"),
+    "TNPW06037K68BEEA":("541-3710-1-ND","https://www.digikey.com/en/products/detail/vishay-dale/TNPW06037K68BEEA/7355070"),
+    "TNPW060368K1BEEA":("541-3702-1-ND","https://www.digikey.com/en/products/detail/vishay-dale/TNPW060368K1BEEA/7355062"),
+    "TNPW060319K6BEEA":("541-3601-1-ND","https://www.digikey.com/en/products/detail/vishay-dale/TNPW060319K6BEEA/7354961"),
+    "RT0603BRD07470KL":("YAG4560CT-ND","https://www.digikey.com/en/products/detail/yageo/RT0603BRD07470KL/5927958"),
+    "TNPW0603110KBEEA":("65AK0192 / 541-1989-1-ND","https://www.newark.com/vishay/tnpw0603110kbeea/res-110k-0-1-0-125w-0603-thin/dp/65AK0192"),
+    "TNPW060333K2BEEA":("541-2018-1-ND","https://www.digikey.com/en/products/detail/vishay-dale/TNPW060333K2BEEA/4869152"),
+    "CRCW08053R30FKEAHP":("541-3.30TCT-ND","https://www.digikey.com/en/products/detail/vishay-dale/CRCW08053R30FKEAHP/2226691"),
+    "74AUP1G97GW,125":("1727-6844-1-ND","https://www.digikey.com/en/products/detail/nexperia-usa-inc/74AUP1G97GW-125/1300771"),
+    "RT0603BRD0747KL":("YAG1667CT-ND",
+        "https://www.digikey.com/en/products/detail/yageo/RT0603BRD0747KL/1072543"),
+    "CRCW120620R0FKEAHP":("541-20.0UCT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/CRCW120620R0FKEAHP/2227566"),
+    "CRCW0603220RFKEAHP":("541-220SCT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/CRCW0603220RFKEAHP/2226103"),
+    "TNPW06034K42BEEA":("541-3686-1-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW06034K42BEEA/1606840"),
+    "TNPW0603619RBEEA":("541-TNPW0603619RBEEACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW0603619RBEEA/1606743"),
+    "TNPW06032K32BEEA":("TNP2.32KAACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW06032K32BEEA/1606806"),
+    "TNPW06031K13BEEA":("541-3604-1-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW06031K13BEEA/1606772"),
+    "TNPW060353K6BEEA":("541-TNPW060353K6BEEACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060353K6BEEA/1606964"),
+    "TNPW060312K0BEEA":("TNP12.0KAACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060312K0BEEA/1606889"),
+    "TNPW0603180KBEEA":("541-3596-1-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW0603180KBEEA/7354956"),
+    "TNPW060390K9BEEA":("541-3197-1-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060390K9BEEA/1606990"),
+    "RNCF0603TKW4K99":("738-RNCF0603TKW4K99CT-ND",
+        "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKW4K99/12806811"),
+    "RT0603BRD0714RL":("13-RT0603BRD0714RLCT-ND",
+        "https://www.digikey.no/en/products/detail/yageo/RT0603BRD0714RL/1072256"),
+    "GCM1885C2A270FA16D":("490-16411-1-ND",
+        "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C2A270FA16D/7363393"),
+    "GCM1885C2A151FA16D":("GCM1885C2A151FA16D",
+        "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C2A151FA16D/7363159"),
+    "GCM1885C2A330FA16J":("490-GCM1885C2A330FA16JCT-ND",
+        "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C2A330FA16J/19560705"),
+    "C1210C224J3GACAUTO":("399-20348-1-ND",
+        "https://www.digikey.com/en/products/detail/kemet/C1210C224J3GACAUTO/9925790"),
+    "74AUP1G17GW,125":("1727-3188-1-ND",
+        "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74AUP1G17GW-125/1022837"),
+    "DMG2302UKQ-7":("Mouser 621-DMG2302UKQ-7",
+        "https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/DMG2302UKQ-7?qs=qSfuJ%252Bfl%2Fd4nL5iHhLXGjg%3D%3D"),
+    "GCM31C5C1H823FA16L":("Mouser 81-GCM31C5C1H823FA6L",
+        "https://br.mouser.com/ProductDetail/Murata-Electronics/GCM31C5C1H823FA16L?qs=d0WKAl%252BL4KaTvLozJJBNFQ%3D%3D"),
+    "TPS389025QDSERQ1":("Mouser 595-TPS389025QDSERQ1",
+        "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS389025QDSERQ1?qs=AQlKX63v8RsE6nuOIAD3xQ%3D%3D"),
+    "74AUP2G17GW,125":("Mouser 771-AUP2G17GW125",
+        "https://www.mouser.com/es/ProductDetail/Nexperia/74AUP2G17GW125?qs=P62ublwmbi9ZjemB0O1EMA%3D%3D"),
+    "74AUP1G06GW,125":("1727-3178-1-ND",
+        "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74AUP1G06GW-125/1022827"),
+    "TNPW060322K6BEEA":("541-TNPW060322K6BEEACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060322K6BEEA/1606919"),
+    "74AUP1G175GW,125":("1727-6027-1-ND",
+        "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74AUP1G175GW-125/2753863"),
+    "74AUP1G14GW,125":("1727-3186-1-ND",
+        "https://www.digikey.com/en/products/detail/nexperia-usa-inc/74AUP1G14GW-125/1022835"),
+    "CRCW060347R0FKEA":("541-47.0HCT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/CRCW060347R0FKEA/1179657"),
+    "TS3USB221AQRSERQ1":("Mouser 595-S3USB221AQRSERQ1",
+        "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TS3USB221AQRSERQ1?qs=0zjllh%252Bnl7aR1p0hCAkrQg%3D%3D"),
+    "TNPW06031K05BEEA":("541-TNPW06031K05BEEACT-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/TNPW06031K05BEEA/1606769"),
+    "CRCW0603150RFKEAHP":("541-150SCT-ND / 541-150SDKR-ND",
+        "https://www.digikey.com/en/products/detail/vishay-dale/CRCW0603150RFKEAHP/2226085"),
+    "GCM1885C2A471FA16D":("GCM1885C2A471FA16D",
+        "https://www.digikey.com/en/products/detail/murata-electronics/GCM1885C2A471FA16D/11618802"),
     "HVCB0603FDD20M0":("HVCB0603FDD20M0CT-ND / HVCB0603FDD20M0DKR-ND",
         "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/HVCB0603FDD20M0/2619792"),
     "TNPW0603100KBEEA":("TNP100KAACT-ND / TNP100KAADKR-ND",
@@ -33,8 +102,8 @@ KEYS={
         "https://www.digikey.com/en/products/detail/vishay-dale/TNPW06034K53BEEA/1606841"),
     "TNPW060340K2BEEA":("Vishay TNPW060340K2BEEA",
         "https://www.digikey.com/en/products/detail/vishay-dale/TNPW060340K2BEEA/4869159"),
-    "GCM1885C1H160FA16J":("Murata GCM1885C1H160FA16J",
-        "https://www.mouser.co.uk/en/ProductDetail/Murata-Electronics/GCM1885C1H160FA16J?qs=sGAEpiMZZMs7ZEmUmaUL09qY9r8M%252BwYZYHMbw7i7WZgFrmZ8l9Nd7w%3D%3D"),
+    "GCM1885C2A160FA16D":("Murata GCM1885C2A160FA16D",
+        "https://www.newark.com/murata/gcm1885c2a160fa16d/cap-mlcc-16pf-c0g-np0-100v-0603/dp/51AM7774"),
     "TMUX1511PWR":("296-53442-1-ND / 296-53442-6-ND",
         "https://www.digikey.com/en/products/detail/texas-instruments/tmux1511pwr/9954222"),
     "TLV9022QDRQ1":("296-TLV9022QDRQ1CT-ND / 296-TLV9022QDRQ1DKR-ND",
@@ -300,12 +369,30 @@ def challenge(lots):
         except ValueError:count+=1
         else:raise AssertionError("unmapped or old inductor accepted")
     assert count==17
+    # No Global-only line may borrow a code from a mapped component.
+    # Both programmed allocations must be independent even for identical
+    # quantities, assembly dates and quote evidence.
+    missing={r["mpn"]:i for i,r in enumerate(trials) if not r["candidate_code"]}
+    assert set(missing)=={"RT0603BRD0714RL","RNCF0603TKW4K99","PLTU0805U1003LST5","C1210C224J3GACAUTO","74AUP1G97GW,125","TNPW06031K13BEEA","TNPW0603619RBEEA","TNPW06032K32BEEA","TNPW060368K1BEEA","TNPW060319K6BEEA"}
+    for mpn,i in missing.items():
+        for route in ("JLC_INVENTORY","JLC_PREORDER"):
+            try:evaluate(lots,altered({i:dict(route=route,sku=code)}),today)
+            except ValueError as exc:assert str(exc)=="unsupported intake"
+            else:raise AssertionError((mpn,"unsupported route"))
+            count+=1
+        other=next(j for j in missing.values() if i!=j)
+        for fault in (dict(sku=code),dict(sku=trials[other]["sku"]),dict(allocation_B=trials[other]["allocation_A"]),
+                      dict(candidate_code=code)):
+            try:evaluate(lots,altered({i:fault}),today)
+            except ValueError:count+=1
+            else:raise AssertionError((mpn,"accepted misdirected Global quote",fault))
+    assert count==77
     print("PASS separate and pooled synthetic setups and",len(mutations)+3+count,"adverse intake cases")
 
 
 def main():
     lots=read(F/"lots-HOLD.csv")
-    assert len(lots)==len({r["mpn"]for r in lots})==186
+    assert len(lots)==len({r["mpn"]for r in lots})==215
     if len(sys.argv)==3 and sys.argv[1]=="--review":
         with Path(sys.argv[2]).open(encoding="utf-8-sig",newline='') as fp:
             reader=csv.DictReader(fp)

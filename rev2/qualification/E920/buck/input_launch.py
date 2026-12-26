@@ -86,18 +86,18 @@ static double latency,front,firstRequest,oilDelay;''')
 PROFILES={
     # CT (pF), fractional time coefficient, ton, tr, front ratio,
     # firmware request time in us, attempts, tail after rise in ms.
-    'immediate':(8836.,.5,0.,1.2,1.,630000.,1,0.),
-    '1V8':(8836.,.5,3.6,1.2,1.,630000.,1,0.),
-    '3V6':(8836.,.5,3.8,1.6,1.,630000.,1,0.),
-    'slow':(9964.,2.,3.8,1.6,1.,630000.,1,0.),
-    'detuned':(8836.,.5,3.6,1.2,1.,630000.,1,0.),
-    'release':(8836.,.5,3.6,1.2,1.,630000.,1,0.),
-    'retry':(8836.,.5,3.6,1.2,1.,630000.,3,0.),
-    'early':(8836.,.5,3.6,1.2,1.,30000.,1,0.),
-    'power':(8836.,.4,3.6,1.2,1.,630000.,1,0.),
-    'front':(8836.,.5,3.6,1.2,2.,630000.,1,0.),
-    'peak':(8836.,.5,3.6,1.2,3.,630000.,1,0.),
-    'tail':(9964.,2.,3.8,1.6,1.,630000.,1,1.),
+    'immediate':(9212.,.5,0.,1.2,1.,630000.,1,0.),
+    '1V8':(9212.,.5,3.6,1.2,1.,630000.,1,0.),
+    '3V6':(9212.,.5,3.8,1.6,1.,630000.,1,0.),
+    'slow':(9588.,2.,3.8,1.6,1.,630000.,1,0.),
+    'detuned':(9212.,.5,3.6,1.2,1.,630000.,1,0.),
+    'release':(9212.,.5,3.6,1.2,1.,630000.,1,0.),
+    'retry':(9212.,.5,3.6,1.2,1.,630000.,3,0.),
+    'early':(9212.,.5,3.6,1.2,1.,30000.,1,0.),
+    'power':(9212.,.4,3.6,1.2,1.,630000.,1,0.),
+    'front':(9212.,.5,3.6,1.2,2.,630000.,1,0.),
+    'peak':(9212.,.5,3.6,1.2,3.,630000.,1,0.),
+    'tail':(9588.,2.,3.8,1.6,1.,630000.,1,1.),
 }
 
 
@@ -149,17 +149,21 @@ def build(p,case):
     sensor=p.d('U1401.12')-r['U1401.12','R906.1']
     gps=p.d('R401.1')-r['R401.1','U1401.12']+p.d('U403.1')+(.05 if hi else .001)
     analog=p.d('R906.1')-r['R906.1','U1401.12']+(1.06 if hi else .94 if name=='release' else .96)
-    cap=8.127+(cy if not rc else 0.)
+    cap=7.777+(cy if not rc else 0.)
     job=probe.trial(name,line=vin,charge=173.362,fs=.56 if frequency==560. else .44,arm=.091,pair=13.2,poly=128.,local=28.,ct=9400,tol=6,
           x=6.65,y=376.,z=cap,leg=tx,xy=xy,xf=sensor,gf=gps,ratio=analog,
           gps=3.5,analog=2.135,pe=.008 if hi else .001,ye=.08 if hi else .001,
           by=.010 if hi else .001,damp=.059 if name=='detuned' else .055 if hi else .033,remote=16 if hi else 2,
           n=attempts,dt=step,phase=phase,clock=frequency)
     # Keep the actual 9400 pF population and both installed tolerance endpoints.
-    if name.startswith('ft'):job['tol']=2
+    require(ct in (8836.,9212.,9588.,9964.),'CT envelope')
+    job['tol']=2 if ct in (9212.,9588.) else 6
+    # 34.476 uF previous bound, C806 through D802 and direct C812
+    # each at +56% above 100 nF. Include both even if C806 is precharged.
+    job['card']=34.788
     job['edge']=duration/(9400*(1.-job['tol']*.01))
     job['network']['backupExtra']=.000604
-    speed=3.46*34.632*1000/duration
+    speed=3.46*34.788*1000/duration
     half=.5/3.46
     reach=half/front if half<=.1*front else .1+.9*(half-.1*front)/(1.-.1*front)
     tHost=(1.-reach)*duration*.001+tail
@@ -198,7 +202,7 @@ def batch(dest,folder,label,clock):
         r.update({k:raw[k]for k in ('vclock','feedPeak','gateExit','dose_uC','rush_mA','oilWait_us','oilPeak_A')})
         r.update(input_coupled.read_stats(folder/str(i)))
         r.update(row)
-        dose=34.632*3.46*float(row['attempts'])
+        dose=34.788*3.46*float(row['attempts'])
         require(abs(float(r['dose_uC'])-dose)<1e-5,'full load charge')
         require(abs(float(r['rush_mA'])-r['expected_rush_mA'])<1e-4,'rush envelope')
         r['profile_ok']=(r['contact_installed'] and .1<=r['host_ms']<=35 and

@@ -25,7 +25,7 @@ def run(emit):
         period=1000./hz
         def edge(frac,is_clk=True):
             drive=clock if is_clk else data
-            return charge_ns(v,frac,c,r+4.5+(22*1.033 if is_clk else 0.),drive)
+            return charge_ns(v,frac,c,r+(16.+47*1.033 if is_clk else 4.5),drive)
         # Identical load and output resistance here, but independent source
         # current ceilings to challenge CLK-vs-DAT hold. Use adverse skew.
         ce=min(edge(.25),edge(.375))

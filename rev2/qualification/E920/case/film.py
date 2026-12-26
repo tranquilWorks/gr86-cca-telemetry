@@ -157,7 +157,7 @@ def barrel_checks(b,face,mask):
     book={(float(r['x_mm']),float(r['y_mm'])):r for r in read(E/'factory/via-drills-HOLD.csv')}
     face_records={(float(r['x']),float(r['y'])):r for r in read(E/'checks/via-requests-HOLD.csv')
                       if r['side']==('Top' if face=='F' else 'Bottom')}
-    require(len(book)==70,'via treatment')
+    require(len(book)==68,'via treatment')
     openings=list(sh.get_parts(mask))
     index=sh.STRtree(openings)
     for v in b['v']:
@@ -230,7 +230,14 @@ def inspect(native,directory,dest):
                 continue
             room=axis_room(x,y,w,h,protected)
             cw,ch=cavity(x,y,w,h,protected)
+            # The minimum die-cut rectangle is guaranteed at any
+            # location within ±.225 mm per axis. Material outside its
+            # swept union cannot remove contact from that rectangle.
+            import press
+            aw,ah=press.choose(w,h,min(cw,press.WIDTH.get(tag,cw)),ch)
+            projected=square(x,y,aw-.05,ah-.05,.225)
             maxbox=square(x,y,w,h,.225)
+            require(maxbox.covers(projected),'projected cut exceeds board footprint')
             covered=[n for n,g in vias if g.intersects(maxbox)]
             contacts.append(dict(site=tag,ref=part,side=side,x=x,y=y,width=w,height=h,mm2=w*h,
                 room_axis_mm=room,pocket_width=cw,pocket_height=ch,edge_mm=pad.distance(border.boundary),
@@ -240,6 +247,8 @@ def inspect(native,directory,dest):
                 ink_upper_mm2=maxbox.intersection(silk).area,via_count=len(covered),
                 via_nets=' '.join(sorted(set(covered))),bore_upper_mm2=maxbox.intersection(bores).area,
                 window_loss_mm2=maxbox.intersection(silk.union(bores)).area,
+                minimum_cut_width=aw-.05,minimum_cut_height=ah-.05,
+                swept_loss_mm2=projected.intersection(sh.union_all([silk,bores,mask])).area,
                 copper_mm2=pad.intersection(copper).area,
                 opposite=' '.join(sorted(r for r,f in b['fp'].items()if f['l']!=index and
                               shape(f['court']).intersects(maxbox))),status='HOLD'))

@@ -150,7 +150,7 @@ def capacitance(emit):
             # .25 A digital load already includes the receiver and radio
             # allowance. The new 3.6 mA bleed draws only with SD on.
             ctr=(2970. if model=="E918" else CT_PF+CFF_PF)*1.e-6*1.56
-            summed=local[cap]+remote[cap]+ctr+34.632*sd
+            summed=local[cap]+remote[cap]+ctr+34.788*sd
             startup=summed*3.46*.001/ms
             start_allowance=.25+(PROTECTION_A if model!="E918" else 0.)
             rail=start_allowance+startup+sd*(.18+.0036)
@@ -184,17 +184,17 @@ def clocks(emit):
            earliest_write_model_ms=restart+reset+DWELL_MS+WAIT_MS,valid_delay=restart>=SOCKET_WAIT_MS and restart+reset>=valid+20))
     require(any(r["valid_delay"] for r in data) and not all(r["valid_delay"] for r in data),"restart control")
     emit("restart",data)
-    # R508 / R509 PG pullup drives U405.3. Include simultaneous leakage
+    # R508 / R509 PG pullup now drives U406.6. Retain the old direct control. Include simultaneous leakage
     # of both open drains, R510 host branch, EN and contamination.
     pg=[]
-    for bias,v,draw in product((100.,150.,450.),(0.,.3,3.11605,3.46),(.3,1.,10.,16.55,PG_LEAK_UA,100.)):
+    for bias,v,draw in product((100.,150.,450.),(0.,.3,3.11605,3.46),(.3,1.,10.,16.55,16.85,18.85,PG_LEAK_UA,100.)):
         # U1402 asserting RESET through R1405 loads PG on release.
         # Count no favorable MR pull in the high case and oppose
         # discharge with 45k plus a held high SENSOR_ENABLE.
-        high=(v/(4700*1.033)-draw*1e-6)/(1/(4700*1.033)+1/(22000*.967)+1/173700)
+        high=(v/(4700*1.033)-draw*1e-6)/(1/(4700*1.033)+1/(22600*.9875)+1/173700)
         drive=1/(4700*.967)+1/45000+1/173700
-        low=(v*drive+draw*1e-6)/(drive+1/(22000*1.033)+1/bias)
-        off=(v*drive+draw*1e-6)/(drive+1/(22000*1.033))
+        low=(v*drive+draw*1e-6)/(drive+1/(22600*1.0125)+1/bias)
+        off=(v*drive+draw*1e-6)/(drive+1/(22600*1.0125))
         pg.append(dict(PG_sink_ohm=bias,rail_V=v,leak_uA=draw,high_V=high,low_V=low,
               strong_high_mV=(high-1.65)*1e3,EN09_margin_mV=(high-.90)*1e3,
               low_margin_mV=(.40-low)*1e3,pullup_mA=1000*(v-low)*drive,
@@ -222,11 +222,11 @@ def pulse(emit):
     # source allowance at HS limit and exact exposure at 0.3V.
     data=[]
     for local,card,imax in product((50.,78.,(126.50+EXTRA_CAP+(CT_PF+CFF_PF)*1.e-6),C_MAX,207.682,C_STRESS,312.),
-                                  (0.,34.476,34.632,54.476),(1.,2.77095,2.841,2.90,4.41,5.30)):
+                                  (0.,34.632,34.788,54.632),(1.,2.77095,2.841,2.90,4.41,5.30)):
         r=4.7*1.06+.75+.122+LINK_MAX+.207
         rlo=4.7*.94
         c=local+card
-        i=11e-6
+        i=13e-6
         eq=i*r
         threshold=r*c*.001*log((3.46-eq)/(.30-eq))
         extra=.0005*8.16*imax**2+3.46*imax*.0001
@@ -288,12 +288,12 @@ def shunt(emit):
     for name,bound in (("single-4R70",4.7*1.06+.75+.122),("single-2R20",2.20*1.12+.75+.122),
                           ("two-4R70",SHUNT_HIGH),("two-life",.5*4.7*1.12+.75+.122)):
       for source,remote,sd,il,t,off,ua,db,dc in product(
-              (137.436,),(95.02,110.),(34.632,54.632),(2.90,4.41,5.3),
-              (8.16,),(150.,200.),(11.,50.),(.044,.100),(.02,.06)):
+              (137.436,),(95.02,110.),(34.788,54.788),(2.90,4.41,5.3),
+              (8.16,),(150.,200.),(13.,50.),(.044,.100),(.02,.06)):
         tau,b,c,delta,eq,dt=envelope(source,remote,sd,bound,LINK_MAX+db,.207+dc,ua*1.e-6)
         free=t*il/.30
         total=dt+off+.10+free
-        good=remote<=95.02 and sd<=34.632 and off<=150. and ua<=11. and db<=.044 and dc<=.02
+        good=remote<=95.02 and sd<=34.788 and off<=150. and ua<=13. and db<=.044 and dc<=.02
         out.append(dict(required=good and name=="two-4R70",boundary=good,topology=name,shunt_ohm=bound,source_uF=source,remote_uF=remote,sd_uF=sd,
               charge_uF=source+remote,IL_A=il,L_uH=t,strong_us=off,leak_uA=ua,
               bus_route_mOhm=1000*db,sd_route_mOhm=1000*dc,ratio_bus=b,ratio_card=c,
@@ -311,23 +311,23 @@ def discharge(emit,spice,write):
     # state and time-varying backfeed can outlast active gate support.
     variants=[
         # profile, R to logic, clamp, on until, Rbleed, precharge, injection, card uF
-        ("isolated",1e12,0.,.0,1033.,3.46,11.,34.632),
-        ("pullups",4835.,.0,.0,1033.,3.46,11.,34.632),
-        ("pullups-silicon",4835.,.25,.0,1033.,3.46,11.,34.632),
-        ("internal-pulls",2417.5,.0,.0,1033.,3.46,11.,34.632),
-        ("active-card",50.,.25,.0,1033.,3.46,11.,34.632),
-        ("sd-off",1e12,.0,.0,1033.,0.,11.,34.632),
-        ("prebias",4835.,.0,.0,1033.,1.5,11.,34.632),
-        ("prior-body",1.,.55,.0,1.e12,3.46,11.,34.632),
-        ("no-bleed",4835.,.0,.0,1.e12,3.46,11.,34.632),
-        ("still-on",4835.,.0,4.2,1033.,3.46,11.,34.632),
-        ("opens-early",4835.,.0,.4,1033.,3.46,11.,34.632),
-        ("opens-late",4835.,.0,2.,1033.,3.46,11.,34.632),
-        ("short-drive",4835.,.0,.0,1033.,3.46,11.,34.632),
-        ("external-500u",4835.,.0,.0,1033.,3.46,500.,34.632),
-        ("extra20u",4835.,.0,.0,1033.,3.46,11.,54.632),
-        ("passive-330",4835.,.0,.0,340.89,3.46,11.,34.632)]
-    variants.extend([("opens-"+str(t),4835.,.0,t,1033.,3.46,11.,34.632)
+        ("isolated",1e12,0.,.0,1063.125,3.46,13.,34.788),
+        ("pullups",4835.,.0,.0,1063.125,3.46,13.,34.788),
+        ("pullups-silicon",4835.,.25,.0,1063.125,3.46,13.,34.788),
+        ("internal-pulls",2417.5,.0,.0,1063.125,3.46,13.,34.788),
+        ("active-card",50.,.25,.0,1063.125,3.46,13.,34.788),
+        ("sd-off",1e12,.0,.0,1063.125,0.,13.,34.788),
+        ("prebias",4835.,.0,.0,1063.125,1.5,13.,34.788),
+        ("prior-body",1.,.55,.0,1.e12,3.46,13.,34.788),
+        ("no-bleed",4835.,.0,.0,1.e12,3.46,13.,34.788),
+        ("still-on",4835.,.0,4.2,1063.125,3.46,13.,34.788),
+        ("opens-early",4835.,.0,.4,1063.125,3.46,13.,34.788),
+        ("opens-late",4835.,.0,2.,1063.125,3.46,13.,34.788),
+        ("short-drive",4835.,.0,.0,1063.125,3.46,13.,34.788),
+        ("external-500u",4835.,.0,.0,1063.125,3.46,500.,34.788),
+        ("extra20u",4835.,.0,.0,1063.125,3.46,13.,54.788),
+        ("passive-330",4835.,.0,.0,340.89,3.46,13.,34.788)]
+    variants.extend([("opens-"+str(t),4835.,.0,t,1063.125,3.46,13.,34.788)
                      for t in (.003,.010,.020,.050,.1,.3,.6,1.,2.5,4.,4.21)])
     lines=["E920 logic and SD independent discharge with a conservative freewheel wait",
            ".options method=gear reltol=.00002 abstol=1e-11"]
@@ -404,23 +404,23 @@ def discharge(emit,spice,write):
         print("Use --spice to regenerate or compare shutdown-HOLD.csv")
 
 def sd_power(emit):
-    # Direct 1 k discharge has an independent supply-off path. Powered
+    # Direct 1.05 k discharge has an independent supply-off path. Powered
     # load release must not re-enable U801 or parasitically feed C803.
     cases=[]
-    for c,r,dwell,source in product((12.,22.1,34.476,34.632,54.476),(340.89,1033.,1067.),
-                (4.2,100.,140.,SOCKET_WAIT_MS,500.),(0.,11.,200.,320.)):
+    for c,r,dwell,source in product((12.,22.1,34.632,34.788,54.632),(340.89,1063.125,1067.),
+                (4.2,100.,140.,SOCKET_WAIT_MS,500.),(0.,13.,200.,320.)):
         eq=r*source*1e-6
         v=eq+(3.46-eq)*exp(-dwell*1e3/(r*c))
         time=r*c*.001*log((3.46-eq)/(.30-eq)) if eq<.30 else ""
         cases.append(dict(rail_uF=c,resistance_ohm=r,off_ms=dwell,feed_uA=source,
               time_to300_ms=time,voltage_V=v,margin_mV=(.30-v)*1000,high_current_mA=3460/r))
     emit("sd-off",cases)
-    require(all(r["margin_mV"]>0 for r in cases if r["rail_uF"]<=34.632 and r["feed_uA"]<=11
+    require(all(r["margin_mV"]>0 for r in cases if r["rail_uF"]<=34.788 and r["feed_uA"]<=13
             and r["off_ms"]>=140.) and any(r["margin_mV"]<0 for r in cases if r["off_ms"]>=140.),"SD guard")
     inrush=[]
     for (chip,nom),factor,c,multiple,wait in product((("TPS22917",1000.),("TPS22917",2200.),
               ("TPS22917",2400.),("TPS22917",2500.),("TPS22917",6600.),
-              ("TPS22917",9400.)),(.94,.98,1.,1.02,1.06),(12.,22.1,34.476,34.632,54.476),
+              ("TPS22917",9400.)),(.94,.98,1.,1.02,1.06),(12.,22.1,34.632,34.788,54.632),
               (.5,1.,2.),(20.,65.,90.,WAIT_MS)):
         ct=nom*factor
         rise,delay=(1.6,3.8) if chip=="TPS22917" else (.96,2.)
@@ -429,7 +429,7 @@ def sd_power(emit):
         # evaluate a 240mA CPU and all 230mA auxiliary consumers.
         rush=c*3.46/edge
         # Include R816 + R817 socket sensing in addition to the R809 bleed.
-        bleed=3.46*(1./(1000*.99865-.05)+1./(40200*.989875+10000*.99765-.19)) if chip=="TPS22917" else 0.
+        bleed=.000050+3.46*(1./(1050*.9875)+1./(40200*.989875+10000*.99765-.19)) if chip=="TPS22917" else 0.
         require(bleed<=.0036,"combined switched load")
         rest=.240+.230+bleed+.005+PROTECTION_A
         a=V5_FULL+(rest+rush)*3.46/(.8*4.55)
@@ -439,7 +439,7 @@ def sd_power(emit):
                 charge_mA=1000*rush,normal_mA=a*1e3,spare_mA=1000*(.93-a),
                 plus_180mA_margin_mA=1000*(.93-b)))
     fitted=[r for r in inrush if r["switch"]=="TPS22917" and r["nominal_pF"]==CT_PF
-            and 1-CT_TOL<=r["CT_factor"]<=1+CT_TOL and r["wait_ms"]==WAIT_MS and r["C_SD_uF"]<=34.632]
+            and 1-CT_TOL<=r["CT_factor"]<=1+CT_TOL and r["wait_ms"]==WAIT_MS and r["C_SD_uF"]<=34.788]
     require(fitted and min(r["settle_spare_ms"] for r in fitted)>0 and
             min(r["plus_180mA_margin_mA"] for r in fitted)>0,"SD start")
     print("Steady transfer arithmetic SD start",min(r["plus_180mA_margin_mA"] for r in fitted),
@@ -447,14 +447,14 @@ def sd_power(emit):
     emit("sd-start",inrush)
     require(any(r["plus_180mA_margin_mA"]<0 for r in inrush if r["switch"]=="TPS22917"),"overlap control")
     # C802 is referenced to VIN for TPS22917. The SD bleed must not be
-    # tied to QOD. R808 and R810 are independent 22k and 7.50k pulldowns. Reject stray MCU
+    # tied to QOD. R808 and R810 are independent 53.6k and 7.68k pulldowns. Reject stray MCU
     # and fixture pull-ups exceeding this independent off-state budget.
     guard=[]
     for vin,leak,drive in product((0.,.30,3.,3.46),(.01,1.,3.,4.,10.),(0.,.05)):
         off=drive+leak*.01033
         guard.append(dict(input_V=vin,unwanted_uA=leak,offset_V=drive,floating_ON_V=off,
                      off_margin_mV=(.35-off)*1000,logic_high_assumption_V=vin*.75,
-                     high_margin_mV=(vin*.75-1.)*1000,R808_mA=vin/(22.*.967),R810_mA=vin/(7.50*.9875),R811_veto_mA=vin/(4.53*.9875),
+                     high_margin_mV=(vin*.75-1.)*1000,R808_mA=vin/(53.6*.9875),R810_mA=vin/(7.68*.9875),R811_veto_mA=vin/(4.53*.9875),
                      R810_prior_mA=vin/(7.15*.9875),R811_prior_mA=vin/(4.7*.967),
                      fitted_ON_V=drive+leak*.00759375))
     emit("sd-control",guard)

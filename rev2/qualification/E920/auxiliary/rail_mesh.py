@@ -20,7 +20,7 @@ from foil import mesh,solve,STACKS
 
 
 SOURCES="R153.1 C155.1 C156.1 C157.1 C158.1 R155.1 C179.1 R157.1 C170.1".split()
-REMOTE="C201.1 C204.1 C801.1 U201.2 U202.5 U801.1 R814.1 U804.8 U803.5 U805.5 U1402.5 U1402.6 R508.1".split()
+REMOTE="C201.1 C204.1 C801.1 U201.2 U202.1 U202.4 U801.1 R814.1 U804.8 U803.5 U805.5 U1402.5 U1402.6 U1403.5 U807.5 U808.5 U809.5 U406.5 U1404.1 R508.1".split()
 
 
 def plane(edges,d,net):
@@ -80,8 +80,9 @@ def analysis(solver,d,write,ground=False):
     if ground:
         groups=[
           ("GND","U151.5","U151.3 U151.4 U151.17 R156.2 R174.1 C155.2 C156.2 C157.2 C179.2".split(),.08,False,(13,-3,58,30)),
+          ("GND","C162.2","U405.2 C408.2 C411.2".split(),.08,False,(29,-12,61,20)),
           ("GND","U804.4","R821.2 R815.2 R817.2 J801.6 U801.2 C801.2".split(),.075,False,(67,50,102,78)),
-          ("GND","U151.5","U151.3 U151.4 U151.17 R156.2 R174.1 C201.2 C204.2 C801.2 J801.6 U804.4 R821.2 R815.2 R817.2 U201.1 U202.2 U801.2 U803.2 U805.2 U1402.2 R509.2 R1406.2".split(),
+          ("GND","U151.5","U151.3 U151.4 U151.17 R156.2 R174.1 C201.2 C204.2 C801.2 J801.6 U804.4 R821.2 R815.2 R817.2 U201.1 U202.2 U801.2 U803.2 U805.2 U1402.2 U1403.3 U807.2 U808.3 U809.3 U406.2 U1404.2 U802.7 R826.2 R808.2 R509.2 R1406.2".split(),
            .100,False,(10,-8,100,79))]
         table("return-mesh",matrices(solver,d,groups),write)
         return
@@ -89,7 +90,8 @@ def analysis(solver,d,write,ground=False):
         ("3V3_SOURCE","L151.2",SOURCES,.05,True,None),
         ("3V3_SOURCE","L151.2",SOURCES,.04,True,None),
         ("3V3_SERIES","R153.2",["R177.1"],.04,True,None),
-        ("3V3_VIN","U152.9","U151.1 U151.2 U151.16 C175.1 C151.1 C152.1".split(),.04,False,None),
+        ("3V3_VIN","U152.9","U151.1 U151.2 U151.16 C175.1 C151.1 C152.1 R415.1 C162.1".split(),.04,False,None),
+        ("GPS_VIN","R415.2",["U405.1","C408.1","C411.1"],.04,False,None),
         ("C175_RETURN","C175.2",["R176.1"],.04,False,None)]
     # The probes must be connected even if other branches are pending.
     # An unrelated opening remains a release blocker in the native DRC.

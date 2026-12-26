@@ -5,23 +5,23 @@ from collections import Counter
 from xml.etree import ElementTree as ET
 from common import HERE,E,compare,require,read,sha,inputs
 import binding,budget,loads,envelope,magnetics,surge
-import snapshot,orientation,interface
+import snapshot,orientation,interface,socket_clock,charger
 sys.path.insert(0,str(E/'buck'))
 import input_native,physical,rebuild,recorder
 
 SWITCH={k:input_native.WAVES[k]for k in input_native.PROGRAMS}
-THERM={'supply':99,'width':1200,'surface':2,'spread':5600,'sinks':1344,'artwork':156,'geometry':1,
-       'contacts':4,'chassis':8120,'displayplate':1400,'canopy':1,'bridge':7000,'lid':6272,'window':1,'orientation':56,'extra-contact':6,'extra-path':378,'transfer':300}
+THERM={'supply':99,'width':1590,'surface':2,'spread':7420,'sinks':1344,'artwork':294,'geometry':1,
+       'contacts':4,'chassis':10640,'displayplate':1400,'canopy':1,'bridge':7000,'lid':6272,'window':1,'orientation':56,'extra-contact':6,'extra-path':378,'transfer':300}
 PREDICTIONS={
  'interface':(interface.contact,54),'travel':(interface.mechanics,15),'outside':(interface.areas,72),
- 'source':(loads.sources,305),'main':(envelope.inlet,108),'display':(envelope.display,24),
+ 'clock':(socket_clock.cases,1024),'source':(loads.sources,420),'main':(envelope.inlet,108),'display':(envelope.display,24),
  'demand':(envelope.demand,288),'fuse':(envelope.fuse,36),'pulses':(envelope.pulses,162),
  'events':(envelope.events,174),'loaded':(envelope.equilibria,432),'additional':(envelope.additional,1296),'reverse':(envelope.reverse,144),
  'winding':(magnetics.winding,6240),'conversion':(magnetics.conversion,832),
- 'fault':(magnetics.fault,200),'derating':(magnetics.derating,248),'discharge':(magnetics.discharge,504),
+ 'fault':(magnetics.fault,200),'derating':(magnetics.derating,344),'discharge':(magnetics.discharge,504),
  'surge':(surge.pulses,720),'blocking':(surge.reverse,40),
  'startup':(surge.gate,648),'accessory':(surge.display,720),'controller':(surge.controller,160),
- 'banked':(magnetics.banked,2520),'temperature':(budget.estimates,2030),'capacitor':(budget.capacitor,450),'diode':(budget.diode,48)}
+ 'banked':(magnetics.banked,2520),'temperature':(budget.estimates,2660),'capacitor':(budget.capacitor,450),'diode':(budget.diode,48)}
 
 
 def table(name):return read(HERE/(name+'-HOLD.csv'))
@@ -43,10 +43,20 @@ def bounded(name,rows):
         q=r if r['min_off_spare_ms']!='n/a'else dict(r,min_off_spare_ms='')
         require(str(physical.decision(q))==r['conditional_screen']and
                 str(recorder.good(q))==r['electrical_screen'],name+' decision')
-        require(float(r['HS'])in (440.,500.,560.)and float(r['CT_pF'])==9400
-                and float(r['wait_ms'])==110,name+' integration')
-        require(float(r['sampled_write_us'])>=999. and
-                close(r['peak175_A'],r['C175_peak_A']),'Y branch tap')
+        # HS counts actual pulses, not the programmed frequency. The
+        # recorder rounds the qualified write to whole switch periods.
+        # Five 440 kHz mix trajectories close on period 441. Require
+        # the full interval, including that period, in the thermal dose.
+        freq=float(r['primary_kHz'])
+        edge=name=='mix' and int(r['index'])in (8,69,75,105,111)
+        require(freq in (440.,500.,560.)and (not edge or freq==440.)and
+                float(r['CT_pF'])==9400 and float(r['wait_ms'])==110,name+' integration')
+        count=freq+int(edge)
+        duration=count*1000./freq
+        require(float(r['HS'])==count and close(r['request_us'],duration)and
+                close(r['qualified_us'],duration)and
+                close(r['sampled_write_us'],duration*(2 if name=='recovery' else 1),.00001)and
+                close(r['peak175_A'],r['C175_peak_A']),name+' thermal exposure')
         if name=='storage':
             require(all(0<float(r[ref+'_write_RMS_A'])<=float(r[ref+'_peak_A'])<5 and
                     float(r[ref+'_stepped_A2s'])>0 for ref in ('C131','C136','C162','C175')),
@@ -249,7 +259,7 @@ def geometry(q):
     require(len(q)==1 and q[0]['solver']=='K9.0.9'and
         q[0]['pcb_sha256']==sha(E/'cad/GR86_Rev1.kicad_pcb'),'native CAD changed, replay thermal')
     require(all(int(r['via_count'])==int(q[0]['vias'])for r in table('surface')),'via count')
-    require(len(table('artwork'))==156 and len(table('surface'))==2,'land and face coverage')
+    require(len(table('artwork'))==294 and len(table('surface'))==2,'land and face coverage')
 
 
 def additional(rows):
@@ -276,6 +286,7 @@ def additional(rows):
 
 
 def limits(d):
+    socket_clock.check(d['clock'])
     for q in d['interface']:
         z=(q['Henkel_K_in2_W']*645.16+q['added_K_mm2_W'])/q['area_ratio']
         require(close(q['D_to_50_other_K_W'],50.-z/8) and close(q['U_to_35_other_K_W'],35.-z/24)
@@ -310,7 +321,7 @@ def limits(d):
     # A 125 °C TNPU or PLTU ambient leaves exactly zero power. Preserve the
     # failed comparison. An actual positive film-temperature margin
     # needs a cooler local board and measured dissipation.
-    require(misses=={('R125',125.),('R134',125.),('R812',125.)} and
+    require(misses=={('R125',125.),('R134',125.),('R812',125.),('R1409',125.),('R413',125.)} and
             all(q['zero_at_C']==125. for q in d['derating']if q['ref']in ('R125','R134','R812'))and
             all(q['assumed_P70_mW']==63. for q in d['derating']if q['ref']=='R821'),
             '125 C power derating')
@@ -330,8 +341,8 @@ def limits(d):
 
 def extra_contact(rows):
     locations=[('B.Cu','U121',46.,28.5,2,10),('B.Cu','F101',3.,29.5,6,6),
-               ('F.Cu','C407',35.5,-4.,4,4),('F.Cu','U121',46.5,30.5,5,6),
-               ('B.Cu','U201',65.,31.,2,2),('F.Cu','U151',27.5,1.5,10,2)]
+               ('F.Cu','C407',35.5,-1.5,3,2),('F.Cu','U121',46.5,30.5,5,6),
+               ('B.Cu','U201',65.,31.,2,2),('F.Cu','U151',27.,0.,4,4)]
     require(len(rows)==len(locations),'extra location count')
     for i,(q,(face,tag,x,y,w,h))in enumerate(zip(rows,locations),1):
         require(int(q['position'])==i and q['face']==face and q['near']==tag and
@@ -350,7 +361,7 @@ def extra_path(rows):
             ('extra','contact_W_m2K','plate_K_W','film','can_K_W','rectifier_K_W')]
         require((n,g,r,h,u,d)in required,'optional set repeated')
         required.remove((n,g,r,h,u,d))
-        require(float(q['spots'])==n+4 and float(q['mm2'])=={2:132,3:148,4:178,6:202}[n]
+        require(float(q['spots'])==n+4 and float(q['mm2'])=={2:132,3:138,4:168,6:188}[n]
             and float(q['all_rows'])==56 and float(q['hot_rows'])==14 and
             q['decision']=='HOLD'and 0<=float(q['reciprocity'])<=1.e-6 and
             0<float(q['max_sink_W'])<float(q['screen_W']) and
@@ -409,11 +420,11 @@ def mutations(data):
         try:call()
         except (ValueError,KeyError):count+=1;return
         raise ValueError('undetected mutation '+str(count))
-    for r in ('D122','U201','D101','D103','D1101','D1111','F101','F1101','R175','R177','U151','R184','C179','R164','R125','R133','R185','R810','R811','R812','R813','R814','R815','R819','R820','R821','C802','C805','C811','U1101','R1104','R1105','C1101','R134','R135','C135','U1402','C1410','R1405','R1406','C162','C407','Q101','R165'):
+    for r in ('U1404','C1414','C1415','R829','R830','R831','U405','U406','R415','C408','C410','C411','R416','R508','R826','C816','U1401','U202','U805','U809','U1403','Q1401','Q1402','C1409','R201','R203','R204','R1407','R1408','R1409','C1411','C1412','R827','R807','R809','U806','R822','C812','D122','U201','D101','D103','D1101','D1111','F101','F1101','R175','R177','U151','R184','C179','R164','R125','R133','R185','R810','R811','R812','R813','R814','R815','R819','R820','R821','C802','C805','C811','U1101','R1104','R1105','C1101','R134','R135','C135','U1402','C1410','R1405','R1406','C162','C407','Q101','R165'):
         source=ET.parse(binding.ISSUED)
         source.find(f'components/comp[@ref="{r}"]/fields/field[@name="MPN"]').text='substitution'
         refused(lambda:binding.validate(source,inputs()))
-    for n in ('PROTECTED_12V','FUSED_12V','DISPLAY_RECTIFIED','3V3_VIN','3V3_RT','3V3_ENABLE','3V3_DISCHARGE_DRAIN','3V3_BUCK_ENABLE','SENSOR_ENABLE','CORE_RAILS_GOOD','SD_SWITCH_ON','SD_BUS_ON'):
+    for n in ('PROTECTED_12V','FUSED_12V','DISPLAY_RECTIFIED','3V3_VIN','3V3_RT','3V3_ENABLE','3V3_DISCHARGE_DRAIN','3V3_BUCK_ENABLE','SENSOR_ENABLE','RUN','RUN_OK','RUN_DIV','RUN_SENSE','SUP_RESET_RAW','SUP_RESET_DELAY','ESP_EN','SENSOR_GOOD','DUMP_RELEASE','CORE_RAILS_GOOD','SD_SWITCH_ON','SD_BUS_ON','SD_CLK_LINK','SD_CLK_SINK','SD_3V3'):
         source=ET.parse(binding.ISSUED)
         source.find(f'nets/net[@name="{n}"]').set('name','shorted')
         refused(lambda:binding.validate(source,inputs()))
@@ -431,6 +442,11 @@ def mutations(data):
         a=paired(name,'80')
         next(r for r in a if input_native.installed_case(name,r))[field]=value
         refused(lambda:bounded(name,a))
+    for field,value in (('HS','440'),('primary_kHz','441'),('request_us','1000'),
+                        ('qualified_us','1000'),('sampled_write_us','1000')):
+        a=paired('mix','80')
+        next(r for r in a if int(r['index'])==8)[field]=value
+        refused(lambda:bounded('mix',a))
     refused(lambda:bounded('launch',paired('launch','')[:-1]))
     bad=copy.deepcopy(data)
     bad['pulses'][0]['pulse_life']='authorized'
@@ -441,6 +457,10 @@ def mutations(data):
     bad=copy.deepcopy(data['additional'])
     bad[0]['fixture_A']=0.
     refused(lambda:additional(bad))
+    for field in ('U806_mW','R822_mW','R807_mW','R807_spare_mW','abs_current_spare_mA'):
+        bad=copy.deepcopy(data['clock'])
+        next(r for r in bad if r['selected'])[field]=-1. if 'spare'in field else 999.
+        refused(lambda:socket_clock.check(bad))
     print(count,'mutation refusals')
 
 
@@ -474,8 +494,29 @@ def main():
     sets={k:list(fn())for k,(fn,_)in PREDICTIONS.items()}
     require(all(len(d)==PREDICTIONS[k][1]for k,d in sets.items()),'arithmetic coverage')
     limits(sets)
+    branch=list(charger.envelopes())
+    capture=list(charger.captured())
+    charger.screen(branch,capture)
+    for victim,key in ((branch,'peak_W'),(capture,'peak_terminal_spare_W')):
+        original=victim[0][key]
+        victim[0][key]=-1.
+        try:
+            charger.screen(branch,capture)
+        except ValueError:pass
+        else:raise ValueError('mutated thermal current accepted')
+        victim[0][key]=original
+    amps=list(charger.ramps())
+    charger.verify_ramp(amps)
+    for key in ('peak_A','heat_uJ'):
+        bad=[dict(amps[0],**{key:-1.}),*amps[1:]]
+        try:charger.verify_ramp(bad)
+        except ValueError:pass
+        else:raise ValueError('mutated ramp accepted')
+    compare('branch-ramp-HOLD.csv',amps,opt.write)
+    compare('branch-HOLD.csv',branch,opt.write)
+    compare('branch-pulses-HOLD.csv',capture,opt.write)
     bindings=binding.check(opt.native)
-    require(len(bindings)==131,'binding inventory')
+    require(len(bindings)==207,'binding inventory')
     compare('bindings-HOLD.csv',bindings,opt.write)
     compare('summary-HOLD.csv',summarize(),opt.write)
     for k,d in sets.items():compare(k+'-HOLD.csv',d,opt.write)
@@ -483,6 +524,9 @@ def main():
     snapshot.check(sets,opt.write)
     paths=[HERE/(s+'-HOLD.csv')for s in sorted(THERM)]
     paths.extend(E/'buck'/('pwm'+w+'-'+k+'-HOLD.csv')for w in ('','80')for k in SWITCH)
+    paths.extend(E/'buck'/('pwm'+w+'-wide-storage-HOLD.csv')for w in ('','80'))
+    paths.extend(E/'buck'/('pwm'+w+'-'+name+'-HOLD.csv')for w in ('','80')
+                 for name in ('refill','resistance','rebound'))
     paths.extend([E/'auxiliary/paired-HOLD.csv',E/'auxiliary/pulse-HOLD.csv'])
     compare('captures-HOLD.csv', [dict(file=p.relative_to(E),rows=len(read(p)),sha256=sha(p))for p in paths],opt.write)
     print('Numerical witnesses only. Procurement, fabrication and both lots HOLD.')

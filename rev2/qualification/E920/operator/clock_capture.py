@@ -214,7 +214,7 @@ def verify(bus,sensor,edge,tick):
     first,full,end,modes=measurements(d)
     require(('capture_start' not in edge or lo>=1000*(edge['capture_start']+tick)) and
             end+c+j<=1000*(edge['closing_end']-tick),'capture window')
-    require(first-c-j>=hi and full+c+j<=min(sensor['mr_lo']-sensor['core_err_ns'],
+    require(first-c-j>=hi and full+c+j<=min(sensor['pg_lo']-sensor['core_err_ns'],
                                              sensor['en_lo']-sensor['en_err_ns']),'PH startup order')
     require(end-c-j>=max(sensor['through']+sensor['tp_err_ns'],1000*(edge['recording_ready']+tick)),
             'clock coverage')
@@ -224,7 +224,7 @@ def verify(bus,sensor,edge,tick):
     a,b,f=(d[k] for k in ('fb_300_ns','fb_550_ns','fb_85_ns'))
     h=d['fb_err_ns']
     require(h>0 and h+j<=1000*tick and first+c+j<=a-h-j and
-            a+2*h<=b and b+2*h<=f and f+h+j<=sensor['mr_lo']-sensor['core_err_ns'],
+            a+2*h<=b and b+2*h<=f and f+h+j<=sensor['pg_lo']-sensor['core_err_ns'],
             'foldback threshold order')
     require(all(modes[div]+c+j<=threshold-h-j
                 for div,threshold in ((4,a),(2,b)) if div in modes)

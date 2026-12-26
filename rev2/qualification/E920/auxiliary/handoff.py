@@ -10,12 +10,25 @@ from math import exp
 from concurrent.futures import ThreadPoolExecutor
 from report import require,table,materialize,HERE
 
-CONFIG=(1300.,680.,2700.,4700.)
+OLD238=(1300.,680.,2700.,4420.)
+DIRECT240=(1240.,681.,2550.,4420.)
+CONFIG=(1130.,619.,2320.,4420.)
+TRADE=(CONFIG,(1270.,681.,2550.,4420.),(1270.,698.,2610.,4420.),
+       (1500.,220.,2800.,4420.),(1540.,150.,2800.,4420.),(1600.,200.,2700.,4420.),
+       *((float(a),float(4500-a-c),float(c),4420.) for a in range(1320,1571,50)
+             for c in (2520,2550,2580)))
+PRECISION=(DIRECT240,*TRADE,(1100.,604.,2260.,4420.),(1150.,634.,2370.,4420.),(1180.,649.,2430.,4420.))
+BASELINE=(1300.,680.,2700.,4700.)
 PRIOR=(1000.,2200.,4700.,6800.)
 SWAP=(2200.,1000.,4700.,6800.)
 
-def deck(parts,errors,voltage=3.50,leak=10.,voh=3.001):
-    r1,r2,r3,rg=[val*(1+.033*sign) for val,sign in zip(parts,errors)]
+def actual(parts,errors,tol=.0125):
+    return [v*(1+(tol if (parts in PRECISION or parts==OLD238 and i in (0,3)) else .033)*sign)
+            for i,(v,sign) in enumerate(zip(parts,errors,strict=True))]
+
+
+def deck(parts,errors,voltage=3.50,leak=10.,voh=3.001,mr=None):
+    r1,r2,r3,rg=actual(parts,errors,mr[-1] if mr else .0125)
 
     lines=["E920 R164 and opposed RUN handoff",
            ".options method=gear reltol=.0002",
@@ -54,14 +67,27 @@ def deck(parts,errors,voltage=3.50,leak=10.,voh=3.001):
           f".meas tran release{j} WHEN v(vb{j})=.3 RISE=1",
           f".meas tran gate{j} WHEN v(gate{j})=.55 FALL=1",
           f".meas tran strong{j} WHEN v(vb{j})=2.5 RISE=1"]
+        if mr is not None:
+            series,pull,near,remote,_=mr
+            lines += [f"Rmr{j} input{j} pu{j} {pull}",
+                      f"R827x{j} raw{j} input{j} {series}",
+                      f"Cextra{j} input{j} 0 {remote}p",
+                      f"Vpu{j} pu{j} 0 PWL(0 -.08 60u -.08 60.1u 3.54)",
+                      f"Cmr{j} raw{j} 0 {near}p",
+                      f"Imr{j} 0 input{j} {sign*.5}u",
+                      f".meas tran reset{j} WHEN v(input{j})=.82 FALL=1",
+                      f".meas tran finalmr{j} FIND v(input{j}) AT=299u",
+                      f".meas tran ready{j} FIND v(input{j}) AT=84u"]
+            names.extend(k+str(j) for k in ("reset","ready","finalmr"))
         names.extend(k+str(j) for k in ("final","high","en","stop","inhibit","release","gate","strong"))
     return "\n".join(lines+[".tran 50n 300u 0 50n",".end",""]),names,cases
 
 def evaluate(parts,errors,sign,leak=10.):
     # U154 pins measured against their own ground. VGS sees another
     # ±50 mV across the Q153 return. Enumerate opposite leakage signs.
-    p,q,r,g=[v*(1+.033*s) for v,s in zip(parts,errors)]
-    p+=40.
+    p,q,r,g=actual(parts,errors)
+    source=40. if parts not in PRECISION else 0.
+    p+=source
     a,b=1.e-6*leak*sign,2e-6*sign
     low=(.30*(q+r)+p*(a*r+b*(q+r)))/(p+q+r)
     vg=low+.05*sign
@@ -71,7 +97,7 @@ def evaluate(parts,errors,sign,leak=10.):
     vi=4.25-.125-.10-.93*(.12+80./210.56)-40.*4.2/210.56
     def current(raw):
         return (raw-a*r-b*(r+q))/(p+q+r)
-    return dict(R159=p-40.,R166=q,R167=r,R164=g,EN_source_uA=a*1e6,gate_leak_uA=b*1e6,
+    return dict(R159=p-source,source_ohm=source,R166=q,R167=r,R164=g,EN_source_uA=a*1e6,gate_leak_uA=b*1e6,
             U154_3V001_uA=current(3.001)*1.e6,source_spare_uA=800-current(3.001)*1e6,
             U154_5V1_uA=current(5.1)*1.e6,gate_pull_uA=5.1e6/g,
             U154_low_at300mV_uA=current(.30)*1e6,EN_active_V=high,
@@ -87,7 +113,7 @@ def minimum_gate(rail):
 
 def stationary(write):
     data=[]
-    for label,parts in (("117",PRIOR),("swap",SWAP),("fitted",CONFIG)):
+    for label,parts in (("117",PRIOR),("swap",SWAP),("190",BASELINE),("240",DIRECT240),("fitted",CONFIG)):
         for leak,err,sg in product((1.65,3.20,5.,10.,15.,25.),product((-1,1),repeat=4),(-1,1)):
             data.append(dict(network=label,**evaluate(parts,err,sg,leak)))
     table("run-static",data,write)
@@ -102,8 +128,8 @@ def stationary(write):
 
 
 def one(job):
-    family,parts,signs,vh,leak,drive=job
-    text,names,conditions=deck(parts,signs,vh,leak,drive)
+    family,parts,signs,vh,leak,drive,*hold=job
+    text,names,conditions=deck(parts,signs,vh,leak,drive,*hold)
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/"run.cir"
         path.write_text(text)
@@ -114,7 +140,7 @@ def one(job):
     # Every missing crossing is a failed case. A missing sample or a
     # solver abort is a fatal error, even for a known negative control.
     missing=set(names)-set(values)
-    require(all(k.startswith("strong") for k in missing),str(missing))
+    require(all(k.startswith("strong") or (hold and k.startswith("reset")) for k in missing),str(missing))
     rows=[]
     for j,(highz,sg,vg,cap,v,load) in enumerate(conditions):
         def get(field):
@@ -135,6 +161,14 @@ def one(job):
              to_EN_low_us=stop,gate_us=get("gate")*1.e6-85.,strong_us=strong,tail_V=tail,
              control=family!="candidate",admitted=acceptable,
              netlist_sha256=sha256(text.encode()).hexdigest()))
+        if hold:
+            rr,rp,near,remote,tolerance=hold[0]
+            absent="reset"+str(j) in missing
+            require(not absent or get("finalmr")>=.82,"missing MR crossing")
+            release_us="" if absent else get("reset")*1.e6-85.
+            rows[-1].update(R827_ohm=rr,MR_pull_ohm=rp,raw_added_pF=near,MR_pF=remote,
+                ready_V=get("ready"),to_MR_820mV_us=release_us,tail_MR_V=get("finalmr"),
+                tolerance=tolerance,admitted=acceptable and not absent and release_us<35.)
     return rows
 
 
@@ -152,6 +186,8 @@ def simulate(spice,write,jobs=1):
     tests.extend(("620-HOLD",(1300.,620.,2700.,4700.),(e,-1,1,-1),5.1,10.,3.001) for e in (-1,1))
     tests.extend(("extra-drop",CONFIG,err,3.5,10.,2.95)
             for err in product((-1,1),repeat=4))
+    tests.extend(("190",BASELINE,err,v,10.,3.001)
+           for err,v in product(product((-1,1),repeat=4),(3.50,4.55,5.10)))
     with ThreadPoolExecutor(jobs) as pool:
         data=[r for case in pool.map(one,tests) for r in case]
     table("run",data,write)

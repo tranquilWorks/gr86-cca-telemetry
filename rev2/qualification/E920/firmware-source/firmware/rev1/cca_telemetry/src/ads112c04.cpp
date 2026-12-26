@@ -7,7 +7,9 @@
 namespace analog {
 namespace {
 constexpr uint8_t address = 0x40;   // A0=A1=DGND
-constexpr Input order[] = {Reference, Supply, Oil, Aux1, Oil, Aux2, Oil, Aux3};
+// Keep all eight conversions and limit pressure gaps to three slots,
+// including the wrap from the last slot to the next pressure sample.
+constexpr Input order[] = {Reference, Supply, Oil, Aux1, Aux2, Oil, Aux3, Oil};
 Scan scan{};
 size_t slot = 0;
 enum class State { Retry, Start, Converting };
@@ -139,6 +141,17 @@ Input service() {
     }
   }
   return InputCount;
+}
+
+bool armNext() {
+  // A completed conversion left the driver in Start. Use the regular
+  // command path now, allowing DRDY to settle during other loop work.
+  if (state != State::Start) return false;
+  service();
+  if (state != State::Converting) return false;
+  if (railsHealthy()) return true;
+  retry(micros(), false);
+  return false;
 }
 
 void discardSignalInputs() { scan.discardSignalInputs(); }

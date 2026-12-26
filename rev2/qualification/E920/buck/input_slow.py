@@ -150,7 +150,7 @@ def simulate(dest,scratch,mode,level,pilot=False,paired=False):
                 q,_=sync.build_case(p,d,case)
             else:
                 case=('1V8',True,phase,line,f,'resonant',3.,25.,'none')
-                q,_=input_tps.build(p,d,case,'hot',232.456,late,fs)
+                q,_=input_tps.build(p,d,case,'hot',233.392,late,fs)
             if paired:
                 q['source']=name
                 for key in ('divider_extreme','reference_V','fs_MHz','L_uH','SS_us','loop_factor',

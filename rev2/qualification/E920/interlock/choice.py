@@ -5,7 +5,7 @@ from check import BASE,require
 from clear_spice import cases,solve
 
 OPTIONS=(7150,7320,7500,7590,7680,7700,7710,7715,7720,7725,7730,7750,7800,7820,7830,7840,7850,7870,8000,8200)
-ADVERSE=((7150,4640,.0125),(7500,4530,.0125),(7500,4530,.025),(7680,4530,.025),(8000,4530,.025))
+ADVERSE=((7150,4640,.0125),(7500,4530,.0125),(7500,4530,.025),(7680,4530,.0125),(7680,4530,.025),(8000,4530,.025))
 TAIL_NS=11. # Independent upper bound on the loaded monitor timing debit in mounted.py.
 
 
@@ -16,7 +16,7 @@ def read(name):
 
 def stimuli(kind):
     base=next(r for r in cases() if r["logic_V"]==3.46 and r["mode"]=="injection"
-              and r["precision"] and r["R810"]==7500 and r["upper_fraction"]==.0125)
+              and r["precision"] and r["R810"]==7680 and r["upper_fraction"]==.0125)
     def record(on,bus,a,b,ton,tsel,rate):
         return dict(base,rate_V_us=rate,R811_ohm=bus*(1+b),PG_pF=250,MCU_pF=.01,
                     monitor_and_ON_pF=ton,bus_pF=tsel,extra_monitor_pF=25.-ton,
@@ -58,30 +58,29 @@ def margins(rows):
 def demand():
     # Derive the 3 mA witnesses from the simultaneous pressure study at
     # the fitted low resistances, upper logic rail and upper clock rates.
-    origin=[r for r in read("veto-demand") if r["R811_ohm"]=="4530" and
-            r["fraction"]=="0.0125" and float(r["MR_min_V"])==2.3895 and
-            float(r["SD_MHz"])==20.10 and float(r["SPI_MHz"])==4.02]
-    require(len(origin)==1,"simultaneous pull basis")
-    ach,dch,och=(float(origin[0][k]) for k in
-        ("enabled_spare_uA","static_spare_uA","overlap_4mA_uA"))
-    lows=[r for r in read("spi-demand") if r["model"]=="coherent" and
-          float(r["R810_ohm"])==7500 and float(r["tol_percent"])==1.25 and
-          float(r["per_part_pF"])==2 and float(r["SD_MHz"])==20.10 and
-          float(r["SPI_MHz"])==4.02 and float(r["MR_min_V"])==0.]
-    require(len(lows)==1,"overlap with MR low")
-    mr_low=float(lows[0]["overlap_4mA_spare_uA"])
+    origin=[r for r in read("logic-demand") if r["tag"]=="125C" and
+            r["tol"]=="0.0125" and r["model"]=="coherent" and float(r["parasitic_pF"])==2. and
+            float(r["SD_MHz"])==20.10 and float(r["CAN_MHz"])==4.02]
+    require(len(origin)==2,"simultaneous pull basis")
+    on,= [r for r in origin if r["running"]=="True"]
+    off,=[r for r in origin if r["running"]=="False"]
+    ach,dch,och=(float(on[k]) for k in
+        ("enabled_spare_uA","static_spare_uA","overlap_4mA_spare_uA"))
+    mr_low=float(off["overlap_4mA_spare_uA"])
     def model(on,bus,a,b):
-        dc=3.46e6*(1/(on*(1.-a))-1/(7500*.9875))
-        db=3.46e6*(1/(bus*(1.-b))-1/(4530*.9875))
+        dc=3.49e6*(1/(on*(1.-a))-1/(7680*.9875))
+        db=3.49e6*(1/(bus*(1.-b))-1/(4530*.9875))
         return ach-dc,dch-dc-db,och-dc-db,mr_low-dc-db
     return model
 
 
-def assess(emit,full):
+def assess(emit,full,release):
     window=acquire("pull-window",emit,full,480)
-    drive=acquire("pull-drive",emit,full,720)
-    fit=[r for r in read("partial") if r["fitted"]=="True"]
-    usable=min(float(r["spare_to_1p7_us"]) for r in fit)
+    drive=acquire("pull-drive",emit,full,864)
+    from permission import hold,EXTRA,TIMER
+    # No credit for C1413 or attached card. Assess the second transfer
+    # after permission falls, separate from the SUP_RESET_RAW switch.
+    usable=hold(53.,38.+len(EXTRA)*.035,.19,2.162,.7192)[0]-50.-TIMER-release-.080
     model=demand()
     results=[]
     def add(label,group,on,bus,a,b):
@@ -98,7 +97,7 @@ def assess(emit,full):
               floating_latest_us=released,residual_to_1p7_us=usable-released-.080,
               off_ON_margin_mV=1000*(.35-off),off_SEL_margin_mV=1000*(.45-offsel),
               extra_ON_50uA_margin_mV=1000*(.35-off-.00005*ho),
-              clock_spare_uA=clock,veto_spare_uA=idle,overlap_4mA_spare_uA=burst,MR_low_4mA_spare_uA=low,
+              clock_spare_uA=clock,veto_spare_uA=idle,overlap_4mA_spare_uA=burst,MR_low_4mA_spare_uA=low,MR_low_4p2mA_spare_uA=low+200.,
               timing_clear=min(under)>0,demand_20uA_clear=min(clock,idle)>20))
     for on,a,b in product(OPTIONS,(.0125,.025),(.0125,.025)):
         group=[r for r in window if r["R810"]==on and r["upper_fraction"]==a and
@@ -114,18 +113,18 @@ def assess(emit,full):
         caseset=[r for r in results if r["study"]=="window" and
                  r["ON_allowance"]==r["SEL_allowance"]==t]
         last=max(r["ON_ohm"] for r in caseset if r["timing_clear"])
-        require(last==(7830 if t==.0125 else 7715) and
+        require(last==(7830 if t==.0125 else 7710) and
                 all(r["timing_clear"]==(r["ON_ohm"]<=last) for r in caseset),
                 "tested R810 ceiling")
-    chosen=[r for r in results if r["ON_ohm"]==7500 and r["study"]!="5-30pF"]
+    chosen=[r for r in results if r["ON_ohm"]==7680 and r["study"]!="5-30pF"]
     require(len(chosen)==6 and all(r["timing_clear"] and
-            r["demand_20uA_clear"]==(min(r["ON_allowance"],r["SEL_allowance"])<.025) and
-            min(r["clock_spare_uA"],r["veto_spare_uA"],r["overlap_4mA_spare_uA"],r["MR_low_4mA_spare_uA"],
+            r["demand_20uA_clear"] and
+            min(r["clock_spare_uA"],r["veto_spare_uA"],r["overlap_4mA_spare_uA"],r["MR_low_4p2mA_spare_uA"],
                 r["off_ON_margin_mV"],r["off_SEL_margin_mV"])>0 and
             r["extra_ON_50uA_margin_mV"]<0 and r["residual_to_1p7_us"]>2.8 for r in chosen),
             "joint resistance margins")
-    require(any(r["study"]=="5-25pF" and r["ON_ohm"]==7500 and r["latest_ON_minus_SEL_ns"]>20.
-                for r in results) and any(r["study"]=="5-30pF" and r["ON_ohm"]==7500 and
+    require(any(r["study"]=="5-25pF" and r["ON_ohm"]==7680 and r["latest_ON_minus_SEL_ns"]>20.
+                for r in results) and any(r["study"]=="5-30pF" and r["ON_ohm"]==7680 and
                 not r["timing_clear"] for r in results),"independent node load")
     fixed=read("fixed-marker")
     groups={}

@@ -10,6 +10,7 @@ python3 -B input_native.py
 python3 -B shape_check.py
 python3 -B ft_check.py
 python3 -B watch_check.py
+python3 -B relay_check.py
 python3 -B edition.py
 python3 -B ../thermal/verify.py
 ~~~
@@ -30,7 +31,9 @@ The [standard primary matrix](pwm-manifest-HOLD.csv) includes the 80% and 90% wi
 
 ### Optional restartable verification
 
-For long runs on an interruptible host use the same pinned environment, a writable temporary volume outside the repository and the [staged driver](../thermal/staged.py). It invokes the same 60 heavy phases as the direct deep run. To exercise the nine scratch-corruption controls and replay from a fresh directory, run
+For [VIN routing](vin_route.py), [key cycling](input_keyed.py) and [early restoration](input_restore.py), each ngspice process has up to 600 seconds of host time. Concurrent jobs previously exhausted the 180 or 240 second limits. Decks, solver parameters, simulated time, residual thresholds, and electrical and firmware deadlines are unchanged. A truncated, aborted or failed run still blocks completion.
+
+For long runs on an interruptible host use the same pinned environment, a writable temporary volume outside the repository and the [staged driver](../thermal/staged.py). The scheduler verifies 90 coupled or thermal studies and [13 independent comparisons](../thermal/direct.py). Both groups share a single worker limit. Choose `SD_JOBS=1` to run one solver at a time, or 2 through 8 to run independent jobs concurrently. Each comparison uses separate scratch and retains the full log and receipt. Every worker count requires all 103 receipts. To exercise the nine scratch-corruption controls and replay from a fresh directory, run
 
 ~~~sh
 python3 -B ../thermal/journal_check.py

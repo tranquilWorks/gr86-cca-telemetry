@@ -54,7 +54,7 @@ def independent(ac):
         st=trim([r.choice((-1,1)) for _ in range(4)])
         hp=1 if r.random()>.35 else -1
         t=r.choice((-40,125))
-        bank=r.choice((0.,8.,12.,34.632))
+        bank=r.choice((0.,8.,12.,34.788))
         dc=1 if r.random()>.5 else -1
         q=(i%5!=0)
         name=("N" if q else "0")+chr(65+r.randrange(12))
@@ -82,7 +82,7 @@ def variation(ac):
             # Retain the prior 137.28 / 94.848 tests and also assign
             # peak dQ/dV independently to every small bypass and CT.
             for cs,cb in ((s.CSMIN,s.CBMAX),(s.CSMAX,s.CBMIN),(s.CSMAX,s.CBMAX)):
-                yield "0AF","full-capacitance",True,x|dict(cs=cs,cb=cb,bank=34.632)
+                yield "0AF","full-capacitance",True,x|dict(cs=cs,cb=cb,bank=34.788)
             for case,override in (
                     ("FB-extension",dict(vref=.788 if sg<0 else .812)),
                     ("aging",dict(age=.002)),
@@ -96,14 +96,15 @@ def variation(ac):
                   ("sheet","line"),(.8,1.2),("0","N","J","W")):
         for mode in ("AF","GS","IF","LF"):
             yield stage+mode,"clock-"+stage,stage in ("0","N"),dict(temp=t,sg=sg,
-                L=L,v=v,f=FREQ[500.],bank=34.632,gm=gm,copper=.4 if t<0 else 1.1,
+                L=L,v=v,f=FREQ[500.],bank=34.788,gm=gm,copper=.4 if t<0 else 1.1,
                 esr=.010,added_A=.004,shape=shape,k=2. if shape=="sheet" else .2,
                 cb=38.,phase=.55,pulses=3,hold=1000.)
-    for t,sg,bank,v,mode,instant in product((-40,125),(-1,1),(8.,34.632),(4.55,5.10),
+    for t,sg,bank,v,mode,instant in product((-40,125),(-1,1),(8.,34.788),(4.55,5.10),
                ("simultaneous","sd","standby","application"),(True,False)):
         x=dict(temp=t,sg=sg,v=v,f=s.FLO,bank=bank,added_A=.004,
             profile=mode,pulses=3,hold=1000.,base_add=instant)
         yield "0AF","retry",True,x
+        yield "0AF","full-overlap",True,x|dict(added_A=.0042)
         if s.FLO!=385.:
             for clock in (385.,625.):
                 yield "0AF","400k-control",False,x|dict(f=clock)
@@ -124,6 +125,19 @@ def deck(ac,aged=False):
                 if family=="aging":
                     prev=tuple(k*(16500./19100. if j==0 else 1.) for j,k in enumerate(x["setting"]))
                     out[tag+"P"]=("R183-16k5",False,x|dict(setting=prev))
+    # Keep the earlier socket maxima and oppose higher energy cards
+    # against C803/C804/C812 and the full additional C806. The last
+    # three values exceed the 34.788 uF released analysis envelope.
+    # Score every case, including miss identity and the exact rows.
+    if not aged:
+        for i,(cap,t,sign,v,f,l,esr) in enumerate(product(
+             (7.77,34.476,34.632,34.788,35.247,39.788,44.788),(-40,125),(-1,1),
+             (4.55,5.1),(s.FLO,s.FHI),(4.352,8.16),(.001,.01))):
+            x=dict(temp=t,sg=sign,v=v,f=f,L=l,bank=cap,age=.002,added_A=.004,
+                cs=s.CSMIN,cb=s.CBMIN,esr=esr,esl=.002,pulses=3,hold=1000.,
+                profile="simultaneous",gm=.8 if sign<0 else 1.2,
+                k=2.,shape="sheet",copper=.4 if t<0 else 1.1)
+            out[f"0AF{'A' if ac else 'T'}S{i:05d}"]=("media-"+str(cap),cap<=34.788,x)
     return out
 
 def digest(rows):

@@ -98,7 +98,7 @@ def registration(root,side,mask,m_tree,metal,trace_tree,cuts,key):
     if side=="B":
         assert len(rows["C134"])==2
         print("PASS C134 two conditional contact stripes 0.148 and 0.06875 mm² per terminal")
-    assert sum(map(len,rows.values()))==dict(F=544,B=655)[side]
+    assert sum(map(len,rows.values()))==dict(F=591,B=720)[side]
     # Downward round measured lower bounds. Use precision coarser than
     # the native 1 nm plot grid and preserve smaller adverse results.
     result={ref:dict(zip(METRICS,[math.floor(min(values)*1e6+1e-8)/1e6

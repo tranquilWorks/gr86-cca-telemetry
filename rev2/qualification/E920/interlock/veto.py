@@ -22,8 +22,8 @@ def verify(emit):
         actual_hi=r*(1+t)
         actual_lo=r*(1-t)
         veto=voltage*1.e6/actual_lo
-        drive=voltage*1.e6/(7500*.9875)
-        on=(2.01+7.)*1.e-6*7500*1.0125
+        drive=voltage*1.e6/(7680*.9875)
+        on=(2.01+7.)*1.e-6*7680*1.0125
         loff=on+actual_hi*7.e-6
         high=2.-4.5*(drive+veto+10.)*1.e-6
         # Driven clock versus veto, measured lightest allowed MR during
@@ -74,14 +74,21 @@ def pressure(emit,full):
     from math import ceil
     on,bus,pg=(.1*ceil(10*estimate(key)) for key in
            ("SD_SWITCH_ON","SD_BUS_ON","CORE_RAILS_GOOD"))
-    require(on+.5<=25. and bus+.5<=25. and pg<170.,"measured-load planning")
+    # Keep the full four-pin 3 pF planning row above. TS3USB221A-Q1
+    # §6.5 gives 2.5 pF MAX for S at 2.5 V and 3.3 V with rail inputs.
+    # Count the 0.5 pF difference once for U806 only. No reduction
+    # to U802.4/U802.10 or U804.7, and no increase to the 25 pF gate.
+    # Also challenge the full four-by-3 pF row with additional loading.
+    actual=bus-(3.-2.5)
+    require(on+.5<=25. and actual+.5<=25. and pg<170.,"measured-load planning")
     base=next(r for r in sweep() if r["logic_V"]==3.46 and r["mode"]=="injection"
-            and r["precision"] and r["R810"]==7500 and r["upper_fraction"]==.0125)
+            and r["precision"] and r["R810"]==7680 and r["upper_fraction"]==.0125)
     events=[]
     for voltage,rate,r811,(pgcap,mcu),(term,control,selectors) in product(
             (3.11605,3.46),(.02,.25),(RMAX,HEAVY,OLD),
             ((250,.01),(210,40.),(185,35.),(170,35.),(pg,40.)),
-            (("copper",on,bus),("added",on+.5,bus+.5),
+            (("copper",on,bus),("added",on+.5,actual+.5),
+             ("four-plus",on+.5,bus+.5),("datasheet",on,actual),
              ("fixed",25.,25.),("SEL26",25.,26.),("SEL28",25.,28.),
              ("SEL30",25.,30.),("SEL32",25.,32.),("SEL35",25.,35.),
              ("SEL40",25.,40.),("both35",35.,35.))):
@@ -94,17 +101,19 @@ def pressure(emit,full):
             calculated+=solve([dict(r) for r in events[i:i+6]])
         emit("selector-load",calculated)
     rows=read("selector-load")
-    require(len(events)==len(rows)==600 and all(
+    require(len(events)==len(rows)==720 and all(
             (str(v)==r[k] if isinstance(v,(str,bool)) else abs(float(v)-float(r[k]))<1e-8)
             for event,r in zip(events,rows,strict=True) for k,v in event.items()),
             "selector injection grid")
     for level in (RMAX,HEAVY,OLD):
         subset=[r for r in rows if float(r["R811_ohm"])==level]
-        fitted=[r for r in subset if r["terminal"] in ("copper","added","fixed")]
+        fitted=[r for r in subset if r["terminal"] in ("copper","added","fixed","datasheet")]
         def spare(r):
             return min(1300.-1000*float(r["requested_us"]),2200.-1000*float(r["race_us"]))
         require(min(spare(r) for r in fitted)>0 and
                 any(spare(r)<0 for r in subset if r["terminal"]=="SEL35"),"load challenge")
+        extended=[r for r in subset if r["terminal"]=="four-plus"]
+        print("Selector four 3p pins +0.5p independently, spare",level,min(spare(r) for r in extended))
         accepted=[r for r in fitted if r["terminal"]=="added"]
         print("R811 installed ON and SEL, added 0.5pF, spare ns",level,on,bus,
               min(spare(r) for r in accepted),min(spare(r) for r in fitted))

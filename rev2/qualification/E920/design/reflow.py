@@ -21,21 +21,35 @@ from cam_geometry import object_shape
 # existing and revised members of each family, irrespective of refdes.
 SPECS={
     'Murata18':(.70,.65,.75,1.5,1.7,.70,.20),
+    'Murata31':(1.90,1.05,1.60,3.,3.4,1.40,.20),
+    'CRCW12HP':(1.50,1.05,1.80,2.9,3.4,1.45,.20),
+    'CRCW08HP':(1.,.95,1.45,1.85,2.15,1.10,.15),
     'Murata32':(2.05,1.05,2.20,2.9,3.5,2.30,.30),
     'CGA3':(.70,.75,.75,1.4,1.8,.60,.20),
     'CGA4':(1.,.85,1.15,1.8,2.2,1.05,.20),
     'KEMET06':(.65,.95,1.,1.45,1.75,.65,.20),
     'KEMET08':(.65,1.15,1.45,1.8,2.2,1.05,.25),
     'KEMET12':(1.85,1.15,2.70,3.,3.4,2.3,.25),
+    'CRCW06':(.75,.75,1.,1.50,1.65,.75,.10),
+    'CRCW06HP':(.75,.75,1.,1.50,1.70,.75,.10),
     'TNPW06':(.70,.90,1.,1.5,1.6,.75,.10),
 }
 def group(ref,p):
     m=p.get('MPN','')
     if m.startswith(('GRM188','GCM188')):return 'Murata18'
+    if m=='GCM31C5C1H823FA16L':return 'Murata31'
+    if m=='CRCW08053R30FKEAHP':return 'CRCW08HP'
+    if m=='CRCW120620R0FKEAHP':return 'CRCW12HP'
     if m=='GRM32EC72A106KE05L':return 'Murata32'
     if m.startswith(('CGA3','CGA4')):return m[:4]
     if m.startswith(('C0603','C0805','C1210')) and p['Manufacturer']=='KEMET':return 'KEMET'+m[1:3]
-    if ref in ('R811','R816'):
+    if ref=='R807':
+        assert m=='CRCW060347R0FKEA'
+        return 'CRCW06'
+    if ref in ('R822','R828'):
+        assert m=={'R822':'CRCW0603150RFKEAHP','R828':'CRCW0603220RFKEAHP'}[ref]
+        return 'CRCW06HP'
+    if ref in ('R532','R416','R204','R201','R1104','R810','R829','R830','R159','R164','R166','R167','R509','R808','R809','R811','R816','R818','R826','R827','R1405','R1406'):
         assert m.startswith('TNPW0603')
         return 'TNPW06'
     return None
@@ -105,7 +119,7 @@ def main(work,write):
     selected={r:group(r,p) for r,p in parts.items()if r.startswith(('C','R')) and not p['dnp'] and group(r,p)}
     by_group=Counter(selected.values())
     print('Reflow checks',by_group)
-    assert by_group==dict(Murata18=63,Murata32=2,CGA3=3,CGA4=5,KEMET06=5,KEMET08=3,KEMET12=1,TNPW06=2)
+    assert by_group==dict(Murata18=75,Murata31=3,Murata32=2,CRCW12HP=1,CGA3=3,CGA4=5,KEMET06=6,KEMET08=4,KEMET12=2,TNPW06=22,CRCW08HP=1,CRCW06HP=2,CRCW06=1)
     plots={l:tuple(objects(work/'readback/films',e+s) for s in 'sp') for l,e in ((0,'t'),(5,'b'))}
     prior=json.loads((work/'e919.json').read_text())
     rows=[]

@@ -68,6 +68,9 @@ def challenge(folder,run,cli):
         data["targets"]["display"]["checks"][flag]=False
         flash("unapproved target",log=data)
     flash("premature receipt",log=dict(journal,power_removed_utc=doc("station")["started_utc"]))
+    underreported=doc("station")
+    underreported["equipment"]["uncertainty_V"]=.0009
+    trial("station",json.dumps(underreported).encode(),"installed fit ratio exceeds 0.00130")
     a=doc("blank_currents")
     a["upper"]["F101_A"]=.800001
     trial("blank_currents",json.dumps(a).encode(),"blank branch limits")
@@ -80,6 +83,7 @@ def challenge(folder,run,cli):
     a=doc("postflash")
     for change,why in (
             (dict(boots={}),"postflash identity"),
+            (dict(load_index="0"*64),"A01 load index"),
             (dict(boots=dict(a["boots"],A=doc("station")["after_boot"])),"postflash identity"),
             (dict(after_i05="0"*32),"postflash identity"),
             (dict(observations={}),"missing postflash observation"),
@@ -88,6 +92,87 @@ def challenge(folder,run,cli):
             (dict(finished_utc=a["power_on_utc"][:19]+".000002Z"),"capture exceeds powered interval"),
             (dict(finished_utc=run["utc_date"]+"T07:16:00Z"),"premature receipt")):
         trial("postflash",json.dumps(dict(a,**change)).encode(),why)
+    import os
+    from pathlib import Path
+    scope=Path(os.environ["GR86_A08_RAW"])
+    assert scope.name.startswith("synthetic-scope-")
+    f=doc("phase")
+    oil=json.loads((scope/(f["oil_index"]+".json")).read_bytes())
+    trial("phase",json.dumps({k:v for k,v in f.items() if k!="oil_index"}).encode(),
+          "A07 oil missing waveform index")
+    for label,patch7 in [
+            ("identity",lambda d:d["identity"].update(serial="other")),
+            ("profile count",lambda d:d["profiles"].pop()),
+            ("coverage",lambda d:d["profiles"][2]["checks"].update(station_restored=False)),
+            ("boot binding",lambda d:d["profiles"][3].update(boot=d["profiles"][2]["boot"])),
+            ("boot or calibration witness",lambda d:d["profiles"][4].update(uart=d["profiles"][1]["uart"])),
+            ("rate",lambda d:d["profiles"][3].update(uart=d["profiles"][3]["uart"].replace("rate=2000","rate=20"))),
+            ("F1 to excitation",lambda d:d["profiles"][1]["values"].update(high_ns=929999891)),
+            ("three second F1 deadline",lambda d:d["profiles"][0]["values"].update(answer_ns=3499999999,fault_ns=3501000000)),
+            ("C501 C533 effective",lambda d:d["profiles"][0]["values"].update(life_nf=9599)),
+            ("warm prebias",lambda d:d["profiles"][2]["values"].update(cold_uv=-3751)),
+            ("dVdT discharge",lambda d:d["profiles"][3]["protection"].update(dvdt_peak_ua=9901)),
+            ("U502 input current",lambda d:d["profiles"][0]["protection"].update(peak5_ua=981)),
+            ("socket excitation",lambda d:d["profiles"][4]["steps"]["J704"]["down_1us"].update(low_uv=4904999)),
+            ("duplicate or missing waveform",lambda d:d["profiles"][1].update(scope=d["profiles"][0]["scope"])),
+            ("waveform ownership",lambda d:d["profiles"][0]["values"].update(first_ns=-9999999))]:
+        attempt=copy.deepcopy(oil)
+        patch7(attempt)
+        data=json.dumps(attempt).encode()
+        index=hashlib.sha256(data).hexdigest()
+        (scope/(index+".json")).write_bytes(data)
+        trial("phase",json.dumps(dict(f,oil_index=index)).encode(),"A07 oil "+label)
+    raw7=scope/(oil["profiles"][4]["scope"]+".scope")
+    original7=raw7.read_bytes()
+    try:
+        raw7.write_bytes(original7+b" ")
+        trial("phase",json.dumps(f).encode(),"interlock waveform digest")
+    finally:
+        raw7.write_bytes(original7)
+    valid=json.loads((scope/(a["load_index"]+".json")).read_bytes())
+    def excess(b,k,ua):
+        w=b["windows"][0]
+        src=w["branches"]["F1"]
+        src[k+"_ua"]=ua
+        if k=="rms":
+            d=w["samples"]
+            src["i2t_a2ns"]=ua*ua*(d["last_ns"]-d["first_ns"])//10**12
+    for label,edit in [
+            ("binding",lambda b:b["identity"].update(sku="other")),
+            ("window count",lambda b:b["windows"].pop()),
+            ("duplicate or empty waveform",lambda b:b["windows"][1].update(scope=b["windows"][0]["scope"])),
+            ("interlock raw file missing or linked",lambda b:b["windows"][0].update(scope="1"*64)),
+            ("coverage",lambda b:b["windows"][0]["checks"].update(actual_harness=False)),
+            ("dip coverage",lambda b:b["windows"][-2]["samples"].update(dips=1)),
+            ("service voltage",lambda b:b["windows"][0]["samples"].update(raw_low_uv=12009999)),
+            ("service voltage",lambda b:b["windows"][0]["samples"].update(local_low_uv=10009999)),
+            ("service voltage",lambda b:b["windows"][0]["samples"].update(box_low_uv=7009999)),
+            ("scope owner",lambda b:b["windows"][0]["samples"].update(local_pp_uv=55000)),
+            ("temperature",lambda b:b["windows"][-4]["samples"].update(ambient_mc=60999)),
+            ("temperature",lambda b:b["windows"][-5]["samples"].update(ambient_mc=-20999)),
+            ("temperature",lambda b:b["windows"][-5]["samples"].update(ambient_mc=-999,supported_cold_mc=3000)),
+            ("pulse energy F101",lambda b:b["windows"][0]["branches"]["F101"].update(pulse_error_a2ns=1783)),
+            ("deployment envelope",lambda b:b["windows"][-1]["samples"].update(supported_hot_mc=60001)),
+            ("remote display current",lambda b:b["windows"][0]["samples"].update(box_error_ua=9999)),
+            ("voltage ripple",lambda b:b["windows"][0]["samples"].update(local_pp_uv=0)),
+            ("hot RMS F101",lambda b:b["windows"][0]["branches"]["F101"].update(hot_rms_ua=590001)),
+            ("hot RMS F1101",lambda b:b["windows"][0]["branches"]["F1101"].update(hot_rms_ua=740001)),
+            ("current peak or ripple F1",lambda b:b["windows"][0]["branches"]["F1"].update(peak_ua=1790001)),
+            ("current peak or ripple F101",lambda b:b["windows"][0]["branches"]["F101"].update(peak_ua=790001)),
+            ("current peak or ripple F1101",lambda b:b["windows"][0]["branches"]["F1101"].update(peak_ua=890001)),
+            ("pulse energy F1101",lambda b:b["windows"][0]["branches"]["F1101"].update(pulse_limit_a2ns=74999)),
+            ("source exceeds branches peak",lambda b:excess(b,"peak",1710001)),
+            ("source exceeds branches rms",lambda b:excess(b,"rms",1180001)),
+            ("source exceeds branches hot_rms",lambda b:excess(b,"hot_rms",1360001)),
+            ("source exceeds branches roll100",lambda b:excess(b,"roll100",1360001)),
+            ("integral or RMS F101",lambda b:b["windows"][0]["branches"]["F101"].update(i2t_a2ns=1))]:
+        k=copy.deepcopy(valid)
+        edit(k)
+        block=json.dumps(k).encode()
+        sha=hashlib.sha256(block).hexdigest()
+        (scope/(sha+".json")).write_bytes(block)
+        trial("postflash",json.dumps(dict(a,load_index=sha)).encode(),
+              label if label.startswith("interlock")else "A01 load "+label)
     a=doc("startup_uart")
     for token in [doc("station")["before_boot"],doc("station")["after_boot"],
                   run["installed_boot"],a["A"]["boot_reply"].split()[-1]]:
@@ -467,6 +552,30 @@ def native_faults(folder,run,trial,cli):
                        ("short clock tail",dict(through_ns=11301)),
                        ("late socket clock",dict(socket_extra=1)),
                        ("late socket clock",dict(socket_unresolved=1)),
+                       ("clock handoff interval",dict(host_turn=-1)),
+                       ("SD link impossible transfer count",dict(link_rx_edges=10**12)),
+                       ("clock clamp timing",dict(clock_sel_ns=1221)),
+                       ("clock select and VIL",dict(vil_margin_uv=12499)),
+                       ("clock terminal levels",dict(clk_over_uv=280001)),
+                       ("clock drive",dict(slew_mv_ns=2991)),
+                       ("clock drive",dict(clk_peak_ua=39501)),
+                       ("switch extinction",dict(core75_ns=288)),
+                       ("switch extinction",dict(switch_idle_ns=25098)),
+                       ("switch extinction",dict(switch_err_ns=0)),
+                       ("switch residual",dict(switch_peak_ua=96)),
+                       ("switch residual",dict(switch_err_ua=0)),
+                       ("switch residual",dict(switch_through_ns=140000597)),
+                       ("switch residual",dict(switch_unresolved=1)),
+                       ("clock socket capacitance",dict(base_pf=34475901)),
+                       ("clock socket capacitance",dict(c812_pf=155901)),
+                       ("clock socket capacitance",dict(c806_pf=155901)),
+                       ("clock leakage split",dict(legacy_feed_na=10901)),
+                       ("clock leakage split",dict(selector_feed_na=1901)),
+                       ("clock switch leakage",dict(clock_load_na=49901)),
+                       ("clock switch leakage",dict(clock_leak_na=12901)),
+                       ("partial-power clamp",dict(off_clk_uv=290001)),
+                       ("partial-power clamp",dict(off_until_ns=140000591)),
+                       ("R809 discharge load",dict(r809_mohm=1063026)),
                        ("trigger uncertainty",dict(trigger_err_uv=901)),
                        ("disable levels",dict(on_max_uv=340001)),
                        ("logic dwell",dict(logic_valid_ns=-169999999)),
@@ -475,6 +584,20 @@ def native_faults(folder,run,trial,cli):
                        ("reference capacitance",dict(ref_extra_ff=24901)),
                        ("reference pole",dict(tau_low_ns=3609)),
                        ("loaded input capacitance",dict(mon_ff=24951)),
+                       ('SD link card timing', {'link_setup_ps': 5100}),
+                       ('SD link host aperture', {'link_rx_hold_ps': 100}),
+                       ('SD link response delay', {'link_tod_max_ps': 13900}),
+                       ('SD link coverage', {'link_unresolved': 1}),
+                       ('SD link clock', {'link_low_ps': 10100}),
+                       ('SD link load', {'link_total_ff': 39801}),
+                       ('SD link threshold', {'link_level_uv': 10000}),
+                       ('SD link trace span', {'link_last_ns': 1300}),
+                       ('SD link uncertainty', {'link_threshold_ps': 0}),
+                       ('SD link period', {'link_period_max_ps': 100600}),
+                       ("permission trace span",dict(permission_err_ps=0)),
+                       ("permission levels",dict(permission_off_uv=440001)),
+                       ("permission levels",dict(permission_active_uv=1359999)),
+                       ("early permission withdrawal",dict(permission_offset_ps=833490)),
                        ("divider capacitance",dict(return_ff=1451))):
         doc=copy.deepcopy(index)
         doc["cases"][0]["events"][0].update(change)
@@ -482,6 +605,48 @@ def native_faults(folder,run,trial,cli):
         stamp=hashlib.sha256(payload).hexdigest()
         with (vault/(stamp+".json")).open("xb") as f:f.write(payload)
         table("power_cuts","interlock "+why,first,interlock_index=stamp)
+    for slot,why,change in (
+            (1, 'inconsistent permission control', {'permission_offset_ps': -490}),
+            (3, 'selector open overlaps sweep', {'permission_offset_ps': -105180}),
+            (26, 'veto logic levels', {'gate_active_uv': 17999}),
+            (27, 'veto PG and shunt', {'gate_pg_uv': 791000}),
+            (28, 'forced gate origin', {'gate_slew_uv_us': 10000}),
+            (29, 'veto rail mismatch', {'gate_rail_delta_uv': 280001}),
+            (30, 'veto capture aperture', {'gate_edge_ps': 2801}),
+            (31, 'veto clear timing', {'gate_clear_ps': 39801}),
+            (26, 'veto latency', {'gate_set_ns': 225}),
+            (27, 'veto signal isolation', {'bus_open_ns': 775}),
+            (28, 'veto mask or continuity', {'gate_rebound': 1}),
+            (29, 'veto MCU withdrawal', {'gate_stub_uv': 290001}),
+            (30, 'veto automatic recovery', {'gate_sync_ns': 4999990000}),
+            (31, 'veto shunt current', {'gate_sink_peak_ua': 24701}),
+            (26, 'veto shunt current', {'gate_sink_peak_ua': 19861}),
+            (29, 'veto shunt current', {'gate_sink_dc_ua': 2561}),
+            (30, 'veto PG and shunt', {'gate_shunt_uv': 350001}),
+            (31, 'veto logic levels', {'gate_q_high_uv': 2009999}),
+            (27, 'veto slew coverage', {'gate_slew_err_uv_us': 101}),
+            (26, 'veto differential slew', {'slew_floor_uv_us': 2500,'trigger_err_uv':50}),
+            (27, 'veto differential slew', {'slew_floor_uv_us': 5701}),
+            (29, 'trigger uncertainty', {'trigger_err_uv':39}),
+    ):
+        doc=copy.deepcopy(index)
+        doc["cases"][slot]["events"][0].update(change)
+        payload=json.dumps(doc,sort_keys=True).encode()
+        stamp=hashlib.sha256(payload).hexdigest()
+        with (vault/(stamp+".json")).open("xb") as f:f.write(payload)
+        # Rebind only prior synthetic slots. They must pass before the
+        # targeted defect is evaluated. Never modify the production vault.
+        restore={}
+        try:
+            for i,c in enumerate(doc["cases"][:slot]):
+                side=vault/(c["raw_sha256"]+".owner.json")
+                restore[side]=side.read_bytes()
+                assert json.loads(restore[side])==dict(index=initial["mount"],slot=i)
+                side.write_text(json.dumps(dict(index=stamp,slot=i)))
+            table("power_cuts","interlock "+why,first,interlock_index=stamp)
+        finally:
+            for side,contents in restore.items():
+                side.write_bytes(contents)
     raw=vault/(index["cases"][0]["raw_sha256"]+".scope")
     original=raw.read_bytes()
     assert b"SYNTHETIC NO INSTRUMENT" in original
@@ -492,6 +657,70 @@ def native_faults(folder,run,trial,cli):
         raw.write_bytes(original)
     table("power_cuts","late discharge",
           lambda r:r["phase"]=="rollover" and 3100<=int(r["t_us"])<4200,bus_max_V=".31")
+    for reason,change in (
+            ("R415 installed resistance",dict(r415_min_mohm=3029)),
+            ("R415 installed resistance",dict(r415_max_mohm=3671)),
+            ("R415 installed resistance",dict(r415_error_mohm=0)),
+            ("C408 installed capacitance",dict(c408_min_nf=7899)),
+            ("C408 installed capacitance",dict(c408_max_nf=34121)),
+            ("C408 installed capacitance",dict(c408_error_nf=0)),
+            ("C411 installed capacitance",dict(c411_min_nf=7899)),
+            ("C411 installed capacitance",dict(c411_max_nf=34121)),
+            ("C411 installed capacitance",dict(c411_error_nf=0)),
+            ("GNSS reservoir paths",dict(c408_path_uohm=21999)),
+            ("GNSS reservoir paths",dict(c411_path_uohm=21999)),
+            ("GNSS reservoir paths",dict(c408_path_uohm=100001)),
+            ("GNSS reservoir paths",dict(c411_path_uohm=160001)),
+            ("GNSS reservoir paths",dict(gps_path_error_uohm=0)),
+            ("GNSS delayed reset",dict(gps_epoch_error_ns=0)),
+            ("GNSS delayed reset",dict(gps_raw_ns=200000999)),
+            ("GNSS delayed reset",dict(gps_raw_ns=439999001)),
+            ("GNSS gate order",dict(gps_first_ns=299999976)),
+            ("GNSS gate order",dict(gps_pg_ns=299999986)),
+            ("GNSS gate order",dict(gps_valid_ns=300000074)),
+            ("GNSS gate excursion",dict(gps_hold_uv=290001)),
+            ("GNSS gate excursion",dict(gps_peak_uv=2009999)),
+            ("GNSS gate excursion",dict(gps_spikes=1)),
+            ("GNSS gate loading",dict(gps_injection_na=2601)),
+            ("GNSS gate loading",dict(gps_injection_na=2600)),
+            ("GNSS gate loading",dict(gps_injection_na=2001)),
+            ("GNSS passive shutdown",dict(gps_orphan_ns=19601)),
+            ("GNSS passive shutdown",dict(gps_lift_uv=29001)),
+            ("GNSS passive shutdown",dict(gps_orphan_error_ns=0)),
+            ("GNSS gate loading",dict(gps_gate_load_ff=47201)),
+            ("GNSS input pulse",dict(gps_input_uv=2709999)),
+            ("GNSS input pulse",dict(gps_input_2000_uv=4609999)),
+            ("GNSS input pulse",dict(gps_input_1500_uv=5690001)),
+            ("GNSS input pulse",dict(gps_input_2000_uv=5690001)),
+            ("GNSS input pulse",dict(gps_recover_ns=1950001)),
+            ("GNSS 1.5 ms review hold",dict(gps_input_1500_uv=4609999)),
+            ("GNSS 1.5 ms review hold",dict(gps_recover_ns=1450001)),
+            ("GNSS short pulse capture",dict(gps_window_ns=2000199)),
+            ("GNSS late tail coverage",dict(gps_excess_end_ns=1499901)),
+            ("GNSS late tail coverage",dict(gps_excess_end_ns=0)),
+            ("GNSS late tail coverage",dict(gps_window_ns=3500099)),
+            ("GNSS recovery order",dict(gps_input_1500_uv=4900001)),
+            ("GNSS output peak",dict(gps_peak_ua=480001)),
+            ("GNSS output peak",dict(gps_100ns_ua=405001)),
+            ("GNSS output peak",dict(gps_1us_ua=393001)),
+            ("GNSS output peak",dict(gps_peak_error_ua=0)),
+            ("GNSS total peak",dict(r128_peak_ua=915001)),
+            ("GNSS total peak",dict(r415_error_ua=0)),
+            ("GNSS total peak",dict(r415_peak_ua=942001)),
+            ("GNSS output charge",dict(c409_start_nc=27221)),
+            ("GNSS output charge",dict(c409_start_nc=5479)),
+            ("R415 peak inconsistent",dict(r415_peak_ua=93000))):
+        table("retained",reason,lambda r:float(r["end_s"])==-300,**change)
+    for mode,seconds in (("first",2),("retained",300)):
+        table(mode,"GNSS early charge",lambda r:float(r["start_s"])==-seconds,u405_en_max_V=".290001")
+        table(mode,"GNSS startup interval",lambda r:float(r["start_s"])==.301-seconds,
+              u405_en_min_V="2.009999")
+        table(mode,"misplaced GPS gate capture",lambda r:float(r["start_s"])==-seconds,gps_spikes=1)
+        table(mode,"GNSS disable timing",lambda r:float(r["end_s"])==-seconds,raw_edge_us="-10000")
+        table(mode,"GNSS reset observation",lambda r:float(r["end_s"])==-seconds,raw_fell=0)
+        table(mode,"inconsistent GPS reset",lambda r:float(r["start_s"])==0,raw_edge_us="1301")
+    table("retained","GNSS late charge dip",lambda r:float(r["start_s"])==-299.698,
+          u405_in_min_V="4.609999")
     for why,change in (("GNSS charge interval",dict(u405_in_min_V="4.609999")),
                        ("GNSS charge interval",dict(u405_out_min_V="3.429999")),
                        ("GNSS charge envelope",dict(u405_out_max_V="3.770001")),

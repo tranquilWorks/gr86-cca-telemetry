@@ -242,6 +242,13 @@ def compiled(meta, delay, stale=False):""")
                 t90_us=en+54000,stable_us=en+57000,min_mv=3100,max_mv=3400,
                 through_us=(r["sync"] or r["abort"])+100,cmd_us=clk+500,cmd_index=0,cmd_arg=0,
                 edge_error_ns=5,rising_ns=[clk*1000+n*3125 for n in range(75)],
+                link=dict(link_sample_ps=20,link_threshold_ps=15,link_quant_ps=5,link_skew_ps=20,link_ppm=10,
+                    link_level_uv=60000,link_error_uv=10000,link_card_ff=9800,link_total_ff=39500,link_err_ff=200,
+                    link_period_min_ps=3125000,link_period_max_ps=3125000,link_high_ps=1540000,link_low_ps=1540000,
+                    link_rise_ps=8300,link_fall_ps=9100,link_setup_ps=5101,link_hold_ps=5101,link_tod_min_ps=100,
+                    link_tod_max_ps=49899,link_rx_setup_ps=5100,link_rx_hold_ps=101,
+                    link_tx_edges=70,link_rx_edges=42,link_unresolved=0),
+                park_ns=8000,parked_mv=280,socket_idle_mv=280,stray_clk=0,
                 monotone=True,cmd_high=True))
         if r.get("enable"):
             prior=r.get("abort")
@@ -257,10 +264,34 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ("SENSE",{"vdd_lo":"-1600000","vdd_hi":"-1200000"},"U1402 inconsistent SENSE edge"),
             ("other capture",{"cycle":"A"},"U1402 capture identity"),
             ("probe",{"node_upper_fF":50001},"U1402 probe loading"),
+            ("loaded node",{"node_upper_fF":45661},"U1402 probe loading"),
+            ("FB lower",{"fb_trough_uv":793999},"U1402 settled feedback"),
+            ("FB upper",{"fb_crest_uv":806001},"U1402 settled feedback"),
+            ("FB over",{"dump_fb_max_uv":11990000},"U1402 discharge prebias"),
+            ("buffer probe",{"node_upper_fF":47001},"U1402 probe loading"),
+            ("C1412",{"c1412_error_fF":0},"U1402 enable load"),
+            ("C1412 corner",{"c1412_max_fF":33511},"U1402 enable load"),
+            ("C1412 added",{"probe_fF":12001},"U1402 enable load"),
+            ("EN sum",{"node_upper_fF":44549},"U1402 enable load"),
+            ("warm hold",{"dump_dwell_ns":11000199},"U1402 warm discharge"),
+            ("warm drive",{"dump_high_uv":2509999},"U1402 warm discharge"),
+            ("cold substitution",{"dump_cold":1,"dump_dwell_ns":0,"dump_high_uv":0,"dump_before_uv":0},"U1402 unproven cold start"),
+            ("shunt timing",{"dump_clear_lead_ns":250},"U1402 discharge nonoverlap"),
+            ("shunt active",{"dump_active_uv":140001},"U1402 discharge nonoverlap"),
+            ("shunt glitch",{"dump_glitch":1},"U1402 discharge nonoverlap"),
+            ("shunt residual",{"dump_residual_uv":340001},"U1402 discharge prebias"),
+            ("negative FB",{"dump_fb_min_uv":-290000},"U1402 discharge prebias"),
+            ("shunt equality",{"dump_residual_uv":340000,"dump_fb_min_uv":-289999,"dump_active_uv":140000,
+                              "dump_clear_lead_ns":251,"dump_high_uv":2510000,"dump_dwell_ns":11000200},""),
             ("chatter",{"enable_rises":2},"U1402 chatter"),
             ("PG withdrew",{"withdrawn":1},"U1402 chatter"),
             ("zero error",{"en_err_ns":0},"U1402 uncertainty"),
             ("prebias",{"blocked_max":660000},"U1402 enable level"),
+            ("EN limits",{"en_min":910000,"en_max":1290000},""),
+            ("EN low",{"en_min":909999},"U1402 enable level"),
+            ("EN excess",{"en_max":1290001},"U1402 enable level"),
+            ("old divided EN",{"en_min":1350000,"en_max":1690000},"U1402 enable level"),
+            ("3 V stress",{"vdd_min":3000000},"U1402 local supply"),
             ("DC limit",{"source_dc_min":3282000},""),
             ("DC",{"source_dc_min":3281999},"U1402 source supply"),
             ("transient",{"source_min":3251999},"U1402 source supply"),
@@ -268,14 +299,60 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ("VDD limit",{"vdd_min":3126051,"pin_rising":3203952},""),
             ("VDD",{"vdd_min":3126050},"U1402 local supply"),
             ("threshold",{"pin_rising":3203951},"U1402 local supply"),
-            ("CORE",{"core_min":2403999},"U1402 MR level"),
-            ("early limit",{"en_lo":"12001400"},""),
-            ("early",{"en_lo":"12001399"},"U1402 early excitation"),
-            ("late limit",{"en_hi":"28009600","tp_ready":"29000000"},""),
-            ("late",{"en_hi":"28009601","tp_ready":"29000000"},"U1402 late excitation"),
+            ("CORE",{"core_min":2403999},"U1402 CORE level"),
+            ("primary MR span",{"primary_mr_err_ns":0},"U1402 primary MR edge"),
+            ("primary MR low",{"primary_mr_min_uv":2403999},"U1402 primary MR valid"),
+            ("primary MR absolute",{"primary_mr_max_uv":5990001},"U1402 primary MR valid"),
+            ("load X",{"active_x_min_uv":4849999},"U1402 active minimum"),
+            ("load RUN",{"active_run_min_uv":3349999},"U1402 active minimum"),
+            ("load MR",{"active_mr_min_uv":3209999},"U1402 active minimum"),
+            ("load droop",{"active_mr_drop_uv":195001},"U1402 active minimum"),
+            ("transient RUN",{"run_min_uv":3010999},"U1402 active minimum"),
+            ("early limit",{"en_lo":"12001400","en_hi":"12007500","release_lo":"12000000","release_hi":"12000100",
+                             "mr_lo":"12000500","mr_hi":"12001200","model_review":1},""),
+            ("late limit",{"en_lo":"25953500","en_hi":"25959600","tp_ready":"29000000","release_lo":"25949650",
+                            "release_hi":"25949650","mr_lo":"25950400","mr_hi":"25951100"},""),
+            ("early",{"en_lo":"10050399"},"U1402 early excitation"),
+            ("late",{"en_hi":"25959601","tp_ready":"29000000"},"U1402 late excitation"),
+            ("MR load",{"mr_upper_fF":50001},"U1402 supervisor uncertainty"),
+            ("release time",{"release_err_ns":0},"U1402 supervisor uncertainty"),
+            ("MR time",{"mr_err_ns":0},"U1402 supervisor uncertainty"),
+            ("short delay",{"release_lo":"10050349"},"U1402 primary release"),
+            ("long delay",{"release_hi":"25949651"},"U1402 primary release"),
+            ("late MR",{"mr_hi":"23253801"},"U1402 MR propagation"),
+            ("premature MR",{"mr_lo":"23250299"},"U1402 MR propagation"),
+            ("late auxiliary",{"auxiliary_ready_ns":"23250500"},"U1402 MR propagation"),
+            ("late rise",{"en_hi":"23264751"},"U1402 enable propagation"),
+            ("early rise",{"en_lo":"23250349"},"U1402 enable propagation"),
+            ("auxiliary low",{"auxiliary_min_uv":3126050},"U1402 receiver levels"),
+            ("MR high",{"mr_high_uv":2410999},"U1402 receiver levels"),
+            ("MR low",{"mr_low_uv":470001},"U1402 receiver levels"),
+            ("VOL",{"supervisor_low_uv":390001},"U1402 receiver levels"),
+            ("ground",{"sensor_ground_uv":70001},"U1402 receiver levels"),
+            ("ESP drive boundary",{"esp_low_uv":590000,"esp_spare_uv":10000,
+                                   "esp_delay_ns":1950,"esp_load_ff":50000,"raw_load_ff":40000},""),
+            ("ESP late",{"esp_delay_ns":1951},"U1402 ESP reset"),
+            ("ESP low",{"esp_low_uv":590001},"U1402 ESP reset"),
+            ("ESP high",{"esp_high_uv":2582499},"U1402 ESP reset"),
+            ("ESP dynamic",{"esp_spare_uv":9999},"U1402 ESP reset"),
+            ("ESP rebound",{"esp_rebounds":1},"U1402 ESP reset"),
+            ("ESP aperture",{"esp_err_ns":0},"U1402 ESP reset"),
+            ("ESP armed",{"gpio42_pre_uv":723001},"U1402 reset loading or permission"),
+            ("ESP load",{"esp_load_ff":50001},"U1402 reset loading or permission"),
+            ("RAW load",{"raw_load_ff":40001},"U1402 reset loading or permission"),
+            ("RAW permission",{"raw_preserve_uv":440001},"U1402 reset loading or permission"),
+            ("CPU low",{"reset_low_uv":240001},"U1402 CPU levels"),
+            ("CPU high",{"reset_high_uv":2582499},"U1402 CPU levels"),
+            ("CT missing",{"ct_err_pf":0},"U1402 CT envelope"),
+            ("CT minimum",{"ct_min_pf":241579},"U1402 CT envelope"),
+            ("CT maximum",{"ct_max_pf":250421},"U1402 CT envelope"),
+            ("CT leakage",{"ct_leak_pa":23001},"U1402 CT envelope"),
+            ("CT residue",{"ct_residual_uv":901},"U1402 unreported model departure"),
+            ("flagged CT",{"ct_residual_uv":901,"model_review":1},""),
+            ("spurious flag",{"model_review":1},"U1402 unreported model departure"),
             ("TP505",{"tp_min":4909999},"U1402 TP505 envelope"),
             ("remote",{"remote_max":5240001},"U1402 remote envelope"),
-            ("through sync",{"through":"20500000"},"U1402 TP505 time coverage")]:
+            ("through sync",{"through":"26500000"},"U1402 TP505 time coverage")]:
         case=scenario(trial,trace)
         bus=case["startup_uart"]["B"]["bus"]
         if mod is None:
@@ -283,7 +360,7 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
         else:
             x=bus["excitation"]
             for k,v in mod.items():
-                x[k]=x["mr_lo"]+int(v) if type(v) is str and k!="cycle" else v
+                x[k]=x["pg_lo"]+int(v) if type(v) is str and k!="cycle" else v
         run("U1402 "+label,case,why)
     for label,mod,why in [
             ("absent",None,"U151 capture identity"),
@@ -314,7 +391,8 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ("SS reset",{"ss_reset":50000},"U151 soft start reset"),
             ("SS capacitor",{"cap_hi_pf":10601},"U151 soft start reset"),
             ("SS early",{"ss_200_ns":-2990000},"U151 soft start order"),
-            ("SS late",{"ss_1100_ns":20100000},"U151 soft start order"),
+            ("SS 20.1ms",{"ss_1100_ns":20100000},"U151 soft start crossover current"),
+            ("SS late",{"ss_1100_ns":25300000},"U151 soft start order"),
             ("SS fast",{"ss_600_ns":-974000},"U151 soft start current"),
             ("SS slow",{"ss_200_ns":-2810000,"ss_600_ns":1220000,"ss_1100_ns":6000000},"U151 soft start current"),
             ("SS crossover fast",{"ss_1100_ns":700000},"U151 soft start crossover current"),
@@ -351,7 +429,7 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
                     x["trace"]=encode(x["trace"]["first_ns"],epochs)
                     continue
                 if k in ("first_ns","enable_lo_ns","enable_hi_ns","ss_200_ns","ss_600_ns","ss_1100_ns","fb_300_ns","fb_550_ns","fb_85_ns"):
-                    v+=bus["excitation"]["mr_lo"]-2000000
+                    v+=bus["excitation"]["pg_lo"]-2000000
                 if k in x:
                     x[k]=v
                 else:
@@ -395,6 +473,27 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             ("CMD52 before CMD0",{"cmd_index":52},"initial CMD0"),
             ("unexpected CMD0 argument",{"cmd_arg":1},"initial CMD0"),
             ("command too early",{"cmd_us":"clk+241"},"command order"),
+            ('stub high', {'parked_mv': 281}, 'clock parking'),
+            ('missed park', {'park_ns': 10}, 'clock parking'),
+            ('park boundary', {'park_ns': 11}, ''),
+            ('socket residual', {'socket_idle_mv': 281}, 'clock parking'),
+            ('socket pre-edge', {'stray_clk': 1}, 'clock parking'),
+            ('floating park', {'park_ns': 8.5}, 'fields or order'),
+            ('unobserved aperture', {'link_rx_hold_ps': 100}, 'SD link host aperture'),
+            ('setup guard', {'link_setup_ps': 5100}, 'SD link card timing'),
+            ('hold guard', {'link_hold_ps': 5100}, 'SD link card timing'),
+            ('startup response', {'link_tod_max_ps': 49900}, 'SD link response delay'),
+            ('missing response', {'link_rx_edges': 0, 'link_tod_min_ps': 0, 'link_tod_max_ps': 0, 'link_rx_setup_ps': 0, 'link_rx_hold_ps': 0}, 'SD link missing response'),
+            ('total load', {'link_total_ff': 39801}, 'SD link load'),
+            ('card load', {'link_card_ff': 9801}, 'SD link load'),
+            ('narrow pulse', {'link_high_ps': 10100}, 'SD link clock'),
+            ('overlong edge', {'link_fall_ps': 9900}, 'SD link clock'),
+            ('bad crossing', {'link_level_uv': 10000}, 'SD link threshold'),
+            ('capture skip', {'link_unresolved': 1}, 'SD link coverage'),
+            ('zero skew error', {'link_skew_ps': 0}, 'SD link uncertainty'),
+            ('missing ppm', {'link_ppm': 0}, 'SD link uncertainty'),
+            ('mixed pulses', {'link_period_min_ps': 3136000, 'link_period_max_ps': 3136000}, 'pulse mismatch'),
+            ('not identification', {'link_period_min_ps': 50000, 'link_period_max_ps': 50000}, 'SD link period'),
             ("command after mount",{"cmd_us":"clk+1001"},"command order")]:
         case=scenario(trial,trace)
         bus=case['startup_uart']['B']['bus']
@@ -404,6 +503,8 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
         for k,v in mod.items():
             if k=='socket':
                 bus[k]=None if v is None else [row,row]
+            elif k.startswith('link_'):
+                row['link'][k]=v
             elif k=='rising_ns':
                 if v=='glitch':
                     row[k][43]+=626
@@ -452,4 +553,48 @@ from dry_unit import excitation,regulator\n\ndef capture(meta,histories""")
             (1922,1832),(1070000,1160000),(1922000,1832000),(4069100,4159100),
             (4069500,4159500),(1681000,1771000),(1680100,1770100),
             (673000,763000),(688000,778000)])
+    return synthetic_cycle(name,text)
+
+
+def synthetic_cycle(name,text):
+    """Adjust only staged stimuli. Preserve compiled SD events and every F1 deadline."""
+    if name=="test.py":
+        # Cascaded supervisors move the working A example from 190 to 245 ms.
+        # Move only A's simulated rail origin and upstream edges back 55 ms.
+        # All observed worker stamps and cycle B timestamps stay fixed.
+        text=text.replace("reset_delay_min_ms=190","reset_delay_min_ms=245")
+        text=text.replace("crossing=slow if slow and cycle=='B' else -1",
+                          "advance=55 if cycle=='A' else 0\n                    crossing=slow if slow and cycle=='B' else -1-advance")
+        text=text.replace("range(-5,end+limit","range(-5-advance,end+limit")
+        text=text.replace("for x in (0,reset,","for x in (-advance,reset,")
+        text=text.replace("if i>=90 else","if i>=90-advance else")
+        for x in ("-3","-4","0"):
+            text=text.replace("i>="+x+" else","i>="+x+"-advance else").replace("int(i>="+x+")","int(i>="+x+"-advance)")
+        text=text.replace("3000 if cycle=='B' else 0)","3000 if cycle=='B' else -55)")
+        text=text.replace("-1000,A,0,0,0,0,0,0","-56000,A,0,0,0,0,0,0")
+        text=text.replace("m['sd_s']=2.27302","m['sd_s']=2.32802")
+        text=text.replace("    bad_file('reset_and_rail',lambda x:reset_change(x,'B',420)",
+             "    bad_file('reset_and_rail',lambda x:reset_change(x,'A',190),'U1402 MR reset release')\n"
+             "    bad_file('reset_and_rail',lambda x:reset_change(x,'B',420)")
+        assert text.count("advance=55")==1
+    elif name=="startup_test.py":
+        text=text.replace("if sense)","if sense)+55")
+        text=text.replace("at t=0","at −55 ms").replace("max(ms,-1)","max(ms,-56)")
+        text=text.replace("int(r['t_us'])==at","at is not None and int(r['t_us'])==at-55000")
+        text=text.replace("==[-2000,-1000]","==[-57000,-56000]").replace("==-39000","==-94000").replace("==-47000","==-102000")
+    elif name=="routine_test.py":
+        # The production sample starts at the original external trigger.
+        # Shift all its observed reset/worker/media events together.
+        text=literals(text,[(x,x+55000) for x in (
+            190000,200000,804000,839000,953000,954000,969000,1962000,979000)])
+    elif name=="backoff_test.py":
+        text=text.replace("good['sync']+1020","good['sync']+56020")
+    elif name=="recovery_test.py":
+        text=text.replace("zip(radio,[-1000,2999000])","zip(radio,[-56000,2999000])")
+        text=text.replace("sd_s=2.93902","sd_s=2.99402").replace("sd_s=2.62402","sd_s=2.67902")
+        text=text.replace("sync 2159 ms', changes=valid","sync 2159 ms', changes=valid,sd_s=2.21502")
+        text=text.replace("trial('P3 SD '+label,reason,case)","trial('P3 SD '+label,reason,case,sd_s=2.21502)")
+        text=text.replace("us',reason,case)","us',reason,case,sd_s=2.21502)")
+    elif name=="sd_test.py":
+        text=text.replace("max(1.96302,min(","max(2.01802,min(")
     return text

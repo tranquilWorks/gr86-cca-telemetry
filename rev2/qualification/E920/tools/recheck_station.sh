@@ -62,6 +62,13 @@ python3 -B recorder/recovery.py
 python3 -B recorder/rollover.py
 python3 -B recorder/continuity.py
 python3 -B recorder/retirement.py
+python3 -B recorder/debounce.py
+python3 -B recorder/phase.py
+python3 -B recorder/receive.py
+python3 -B recorder/parking.py
+python3 -B recorder/card_trip.py
+python3 -B recorder/withdrawal.py
+python3 -B recorder/oil.py
 bash firmware-source/firmware/rev1/check.sh
 bash ../E9/display/test.sh
 if ((rebuild)); then
@@ -76,6 +83,7 @@ if ((rebuild)); then
   python3 -B images/rebuild.py "$work/a" "$work/b" "$work/display" "$init"
   for side in a b; do
     python3 -B auxiliary/slot_driver.py "$work/$side/cca_telemetry.ino.elf" "$ESP32_TOOLS"
+    python3 -B images/route.py "$work/$side/cca_telemetry.ino.elf" "$ESP32_TOOLS"
   done
 fi
 for step in ledger intake readback rfq; do

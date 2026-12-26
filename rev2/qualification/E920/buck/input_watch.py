@@ -93,7 +93,7 @@ def ripple(legs=LEGS,dense=True,mid=1.,end=None):
             n=16384
             s,h=edge.responses(profile,bank,k,n,8)
             for vin,current,rise in product((6.,6.55,6.69,6.77575,6.81,7.,7.5,8.)if dense else
-                    (6.69,6.81,8.),(.38,.869025775,.870695775,.93)if dense else(.93,),edge.EDGE):
+                    (6.69,6.81,8.),(.38,.869510775,.871180775,.93)if dense else(.93,),edge.EDGE):
                 duty,ramp=edge.points(vin,current,k,True)
                 hs=edge.coefficients(duty,ramp,current,s.imag/(2*np.pi),rise)
                 u=edge.time_domain(-hs*h['sense']*ratio,n)

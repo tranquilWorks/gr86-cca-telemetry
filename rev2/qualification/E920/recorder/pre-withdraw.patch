@@ -1,0 +1,111 @@
+--- cca_telemetry/src/recording/recorder.cpp
++++ cca_telemetry/src/recording/recorder.cpp
+@@ -165,65 +165,17 @@
+   return {activeSession(),started};
+ }
+ 
+-#ifdef GR86_E9
+-#define GR86_SD_WITHDRAW_CLOCK 1
+-// Only the worker issues live requests. The startup call must leave all
+-// three pins disconnected and may run before the matrix is configured.
+-bool socketRequested=false;
+-#endif
+-
+ void isolateSocket() {
+-#ifdef GR86_E9
+-  // Take the single-driver CLK back from the stopped host before the
+-  // selector changes. Preload the latch, then switch the output matrix.
+-  // Keep CMD and DAT0 high impedance before withdrawing the request.
+-  const bool hold=socketRequested &&
+-      gpio_set_pull_mode(media::clkPin,GPIO_FLOATING)==ESP_OK &&
+-      gpio_set_level(media::clkPin,0)==ESP_OK &&
+-      gpio_set_direction(media::clkPin,GPIO_MODE_INPUT_OUTPUT)==ESP_OK;
+-  if(!hold)
+-#endif
+-    pinMode(board::sdClock, INPUT);
++  pinMode(board::sdClock, INPUT);
+   pinMode(board::sdCommand, INPUT);
+   pinMode(board::sdData0, INPUT);
+   digitalWrite(board::sdEnable, LOW);
+-#ifdef GR86_E9
+-  if(socketRequested){
+-    socketRequested=false;
+-    if(hold){
+-      // The selector must already have completed the separate 2.2 us
+-      // electrical limit. This wait is no extension of that deadline.
+-      esp_rom_delay_us(10);
+-      if(gpio_get_level(media::clkPin)!=0)media::usable=false;
+-      pinMode(board::sdClock, INPUT);
+-    } else {
+-      media::usable=false;
+-    }
+-  }
+-#endif
+ }
+ 
+ void powerOff() {
+   media::inhibit();
+   isolateSocket();
+   media::end();
+-}
+-
+-void stopIfHostUnsafe() {
+-#ifdef GR86_E9
+-  if(media::usable)return;
+-  // The old mount or final GPIO state is unknown. A card replacement
+-  // cannot rebuild the driver. Keep this task dormant until reset and
+-  // expose a nonrecoverable host error through the existing status.
+-  recovering.store(false);
+-  cardState.store(REV1_SD_IO_ERROR);
+-  hasSync.store(false);
+-  hasProgress.store(false);
+-  freeKiB.store(UINT32_MAX);
+-  ++writeErrors;
+-  lastMediaError.store(ENOTRECOVERABLE);
+-  for(;;)delay(1000);
+-#endif
+ }
+ 
+ int createFile(uint32_t& family) {
+@@ -616,7 +568,6 @@
+     if (!media::parkClock() || !media::valid()) {
+       const bool interrupted=!media::valid();
+       powerOff();
+-      stopIfHostUnsafe();
+       if (interrupted) {
+         ++interruptedInsertions;
+       } else {
+@@ -633,9 +584,6 @@
+       continue;
+     }
+ #endif
+-#ifdef GR86_E9
+-    socketRequested=true;
+-#endif
+     digitalWrite(board::sdEnable, HIGH);
+     if (activeAttempt) activeAttempt->enable.store(bootStamp());
+     if (!healthyUs.load()) {
+@@ -644,7 +592,6 @@
+     if (!media::valid() || !contactStaysClosed(media::readyMs) || !media::valid()) {
+       ++interruptedInsertions;
+       powerOff();
+-      stopIfHostUnsafe();
+       if(clockKHz==recoveryClockKHz || seatedRetryUsed) backoff(socketDischargeMs);
+       else waitThrough(deadline(socketDischargeMs));
+       continue;
+@@ -663,7 +610,6 @@
+           // Only retry initialization, before any file opens. A new insertion
+           // gets the normal clock. Respect the entire discharge interval.
+           powerOff();
+-          stopIfHostUnsafe();
+           if(!backoff(socketDischargeMs)) ++interruptedInsertions;
+           continue;
+         }
+@@ -735,7 +681,6 @@
+       Pending leftover;
+       while (xQueueReceive(queue,&leftover,0)==pdTRUE) ++abandoned;
+     }
+-    stopIfHostUnsafe();
+     if (confirmedFailure) {
+       ok=false;
+       failure=confirmedFailure;

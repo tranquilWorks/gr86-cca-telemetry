@@ -15,8 +15,8 @@ def material():
         for count,span,board in product((1,2,3,6),(100,125),(0.,10.,25.,50.)):
             upper=9400.*(1.+spread)*(1.+span*30.e-6)*1.003**count+board
             lower=9400.*(1.-spread)*(1.-span*30.e-6)*.997**count
-            n=sd_ramp.scenario('bound',upper,3.46,2.,3.8,1.6,1900,110,tail=1.)
-            rush=34.632*3.46*1000./(.75*lower)
+            n=sd_ramp.scenario('bound',upper,3.46,2.,3.8,1.6,1900,110,tail=1.,card=34.788)
+            rush=34.788*3.46*1000./(.75*lower)
             yield dict(state=state,initial=spread,delta_K=span,environmental_limits=count,
                 positive_parasitic_pF=board,low_pF=lower,high_pF=upper,
                 low_spare_pF=lower-9212.,high_spare_pF=9588.-upper,
@@ -27,7 +27,7 @@ def material():
 def timing():
     for p,v,factor,tail,table in product((9212.,9400.,9588.),(3.11605,3.28,3.46),
             (.5,1.,2.),(0.,1.,3.),((3.6,1.2,1100),(3.8,1.6,1900))):
-        r=sd_ramp.scenario('issued',p,v,factor,*table,110,tail=tail)
+        r=sd_ramp.scenario('issued',p,v,factor,*table,110,tail=tail,card=34.788)
         yield dict(acceptable=sd_ramp.passes(r),**r)
 
 
@@ -45,7 +45,7 @@ def fitted(q):
         a=p in ('ftSlow','ftTail')
         tol=9588. if a else 9212.
         peak=3. if p=='ftPeak' else 1.
-        C=34.632
+        C=34.788
         V=3.46
         Q=C*V
         n=3 if p=='ftRetry' else 1

@@ -360,7 +360,7 @@ def probe(u,case,key):
         u.log()
     if case in ("logger-claim.json","logger-readback.bin","logger-preflight.json","display-initial.bin",
                 "display-request.json","display-capture.json","display-claim.json","display-readback.bin",
-                "display-preflight.json","display-other.dat","unclassified"):
+                "display-preflight.json","display-other.dat","unclassified","load_survey.json"):
         (u.folder/case).write_bytes(b"\xFF")
     u.cmd("preflight",*u.opt("logger"),why="missing or linked raw file" if missing else "full dump length")
     hold,=u.station.glob("*/hold.json")
@@ -489,6 +489,33 @@ def station_change(u,stage):
     print("REFUSED changed independent first observation before",stage)
 
 
+def worksheet(u):
+    form=u.folder/"load_survey.json"
+    good=form.read_bytes()
+    parsed=json.loads(good)
+    parsed["windows"][0]["samples"]["first_ns"]=1
+    dirty=encode(parsed)
+    for bad in (b"\x00\xff",dirty,good+b" ",good.replace(b"cycle/cold",b"cycle/warm")):
+        form.write_bytes(bad)
+        u.cmd("begin",*u.opt("logger"),why="unexpected evidence before request")
+        assert not u.file("logger","request.json").exists()
+    other=u.folder.parent/"alias.json"
+    other.write_bytes(good)
+    form.unlink()
+    for link in (form.symlink_to,form.hardlink_to):
+        link(other)
+        u.cmd("begin",*u.opt("logger"),why="unexpected evidence before request")
+        form.unlink()
+    form.write_bytes(good)
+    u.begin("logger")
+    u.cmd("preflight",*u.opt("logger"))
+    form.write_bytes(dirty)
+    before=folder_hashes(u.folder.parent)
+    u.cmd("claim",*u.opt("logger"),why="unclassified station evidence")
+    assert before==folder_hashes(u.folder.parent) and not u.file("logger","claim.json").exists()
+    print("PASS exact blank A01 worksheet. REFUSED six altered or linked drafts and a post-read edit.")
+
+
 def exception_controls(base,key,public):
     with tempfile.TemporaryDirectory(dir=base) as name:
         extraneous_alias(station(Path(name),public))
@@ -499,7 +526,7 @@ def exception_controls(base,key,public):
             incomplete(station(Path(name),public),key,index)
     for case in ("missing","orphan","empty","journal","display_state","identity","logger-claim.json","logger-readback.bin",
                  "logger-preflight.json","display-initial.bin","display-request.json","display-capture.json",
-                 "display-claim.json","display-readback.bin","display-preflight.json","display-other.dat","unclassified"):
+                 "display-claim.json","display-readback.bin","display-preflight.json","display-other.dat","unclassified","load_survey.json"):
         with tempfile.TemporaryDirectory(dir=base) as name:
             probe(station(Path(name),public),case,key)
     for stage in ("logger","display","pack"):
@@ -519,6 +546,8 @@ def test():
         private,public=base/"synthetic.private",base/"synthetic.pub"
         openssl("genpkey","-algorithm","Ed25519","-out",private)
         openssl("pkey","-in",private,"-pubout","-out",public)
+        with tempfile.TemporaryDirectory(dir=base) as name:
+            worksheet(station(Path(name),public))
         exception_controls(base,private,public)
         for case in ("chain","interrupted","logger","display","pack"):
             with tempfile.TemporaryDirectory(dir=base) as name:

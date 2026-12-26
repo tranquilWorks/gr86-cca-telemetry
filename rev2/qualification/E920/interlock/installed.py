@@ -73,14 +73,14 @@ def screen(emit):
                      3.46-s(3.46)[3],3.-s(3.)[4],65.*5.5/s(3.)[5])
             require(all(abs(result[k]-expected)<1.e-11 for k,expected in
                         zip(ENDPOINTS,compare,strict=True)),"divider sign check")
-        # Independent upper current and timing corners. R809 is subject
-        # to the same RNCF challenge as the five 10 kOhm resistors.
-        bleed=1000*(1-(100+2*temp+other)*1.e-6)-.05
-        bleed_hi=2000-bleed
+        # Independently oppose R809 installed limits, count U806,
+        # and credit no additional discharge from the sense divider.
+        bleed=1050*.9875
+        bleed_hi=1050*1.0125
         sense=40200*(1-(1000+25*temp+kw["r816_drift"])*1.e-6)-.14+10.e3*(1-(100+2*temp+other)*1.e-6)-.05
-        current=3.46e6*(1/bleed+1/sense)
-        inj=11.e-6*bleed_hi
-        at_140=inj+(3.46-inj)*exp(-.140/(bleed_hi*34.632e-6))
+        current=50.+3.46e6*(1/bleed+1/sense)
+        inj=13.e-6*bleed_hi
+        at_140=inj+(3.46-inj)*exp(-.140/(bleed_hi*34.788e-6))
         limits=spare(result)
         critical=min(limits,key=limits.get)
         runs.append(dict(R812_ppm=p,R814_ppm=q,absolute_ohm=extra,RNCF_ppm=other,

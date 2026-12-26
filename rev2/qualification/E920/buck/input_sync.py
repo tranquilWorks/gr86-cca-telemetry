@@ -107,7 +107,7 @@ def build_case(p,folder,test):
     line,f0,f,phase,feed,late,t1,tr,pulse,dt,maximum=test
     case=('1V8',True,phase,line,f,'resonant',3.,dt,feed)
     q,meta,load,charge=build(p,case)
-    if maximum:q['network'].update(yu=564.,yy=36.2232,cap175=34.32)
+    if maximum:q['network'].update(yu=564.,yy=34.6632,cap175=34.32)
     q['changes']['late']=late
     meta.update(initial_kHz=f0,target_kHz=f,phase_init=phase,late=late,
                 pulse_until_us=t1,lock_us=tr,added_ripple=pulse,max_storage=maximum)

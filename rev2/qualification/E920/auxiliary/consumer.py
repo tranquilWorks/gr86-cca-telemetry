@@ -34,19 +34,43 @@ def dc(write):
     delivery=r("SD_3V3","J801.4")
     require(join<1. and delivery<6.5,"link or J801 route budget")
 
+    # A four-wire R415 acceptance is inclusive of power and return copper.
+    # Preserve a separate 80 mΩ solder/connector sensitivity in addition
+    # to the resistor at +8%. Measure ESR at each installed pickup.
+    load=r("3V3_VIN","R415.1",h=.04)
+    hot=r("GPS_VIN","U405.1",h=.04)
+    def earth(a,b=None):
+        return ret["C162.2",a,b or a,.08]
+    common=earth("U405.2")
+    rows=[]
+    for cap,limit in (("C408",120.),("C411",180.)):
+        plus=hot+r("GPS_VIN",cap+".1",h=.04)-2.*r("GPS_VIN","U405.1",cap+".1",h=.04)
+        back=common+earth(cap+".2")-2.*earth("U405.2",cap+".2")
+        for extra in (0.,35.,80.,160.):
+            budget=3.70-(3.30*1.08+.001*(load+hot+common+extra))
+            rows.append(dict(reference=cap,Y_mOhm=load,local_mOhm=hot,return_mOhm=common,
+                 solder_mOhm=extra,series_spare_mOhm=1.e3*budget,
+                 bypass_feed_mOhm=plus,bypass_return_mOhm=back,ESR_limit_mOhm=limit,
+                 ESR_until_limit_mOhm=limit-back-plus))
+    table("R415-route",rows,write)
+    require(min(min(q["series_spare_mOhm"],q["ESR_until_limit_mOhm"]) for q in rows
+            if q["solder_mOhm"]<=80.)>0. and min(q["series_spare_mOhm"] for q in rows)<0.,
+            "R415 hot feed/return and cap ESR controls")
+
     # .478 A = 240 mA processor + 235 mA distributed + 3 mA interlock.
     # Diversify the loading across the individual known ports. The all-at-
     # port stress also bounds positive DC transfer from every other load on
     # this connected network by the discrete maximum principle.
-    ports={"U201.2":"U201.1","U202.5":"U202.2","U801.1":"U801.2",
+    ports={"U201.2":"U201.1","U202.1":"U202.2","U202.4":"U202.2","U801.1":"U801.2",
            "R814.1":"R815.2","U804.8":"U804.4","U803.5":"U803.2",
-           "U805.5":"U805.2","U1402.5":"U1402.2","U1402.6":"U1402.2","R508.1":"R509.2","C801.1":"C801.2","C201.1":"C201.2","C204.1":"C204.2"}
+           "U805.5":"U805.2","U1404.1":"U1404.2","U406.5":"U406.2","U1403.5":"U1403.3","U807.5":"U807.2",
+           "U808.5":"U808.3","U809.5":"U809.3","U1402.5":"U1402.2","U1402.6":"U1402.2","R508.1":"R509.2","C801.1":"C801.2","C201.1":"C201.2","C204.1":"C204.2"}
     backs=("U151.3","U151.4","U151.17")
     frames=[
           ("acquire",.130,.120,0.),("mount",.240,.230,.244),
-          ("traffic",.240,.235,.1836),("traffic-veto",.240,.236,.1836),
+          ("mount-veto",.240,.2313,.244),("traffic",.240,.235,.1836),("traffic-veto",.240,.236,.1836),
           ("no-card",.240,.235,0.),("excess",.400,.235,.244)]
-    branches={"U1402.5","U1402.6"}
+    branches={"U1404.1","U406.5","U202.1","U202.4","U1403.5","U807.5","U808.5","U809.5"}
     trunks=sorted(set(ports)-branches)
     cases=[]
     for (phase,processor,digital,socket),style,rate,pg in product(frames,
@@ -95,7 +119,7 @@ def dc(write):
             # return shift independently even for the full-at-meter stress.
             terminal=v0-(voltage_drop+(pos+max(neg,0.))*rate)*.001
             limit=3.
-            if load in ("U202.5","U1402.5","U1402.6"):
+            if load in ("U202.1","U202.4","U1402.5","U1402.6"):
                 limit=3.19395 if phase=="acquire" else 3.11605
             if load in ("C801.1","R814.1"):
                 limit=3.11605

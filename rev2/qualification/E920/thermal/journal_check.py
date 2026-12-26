@@ -8,7 +8,41 @@ import sys
 import staged as run
 
 
+def schedule(folder):
+    # Generate the same command graph at each supported worker count.
+    # No numeric script is run for these structural checks.
+    import parallel
+    expected=run.stages()
+    need=run.need
+    original=os.environ['SD_JOBS']
+    baseline=None
+    try:
+        for n in range(1,9):
+            os.environ['SD_JOBS']=str(n)
+            tasks,dest=parallel.verification(folder/'board.json',folder)
+            plan={key:(task.parents,task.args)for key,task in tasks.items()}
+            if baseline is None:baseline=plan
+            need(plan==baseline and set(tasks)==set(expected),'solver plan differs by worker count')
+            need(len(tasks)==103 and len({dest(k)for k in tasks})==103,'shared scratch target')
+            need(len([k for k in tasks if k.startswith('direct-')])==13,'direct coverage')
+            for k,step in tasks.items():
+                need(1<=step.cpus<=n and '--write'not in step.args,'invalid verification')
+                if k.startswith('direct-'):need(step.cpus==1 and not step.parents,k)
+                tables=[t for dep in step.parents for t in expected[dep]]
+                need(len(tables)==len(set(tables))and not(set(tables)&set(expected[k])),
+                     'table collision '+k)
+            complete=set()
+            while len(complete)<len(tasks):
+                ready={k for k,t in tasks.items()if k not in complete and complete.issuperset(t.parents)}
+                need(bool(ready),'unsatisfied dependencies')
+                complete.update(ready)
+    finally:
+        os.environ['SD_JOBS']=original
+    print('All 103 stages reachable at worker counts 1 through 8.')
+
+
 def test(folder):
+    schedule(folder)
     root = folder/'journal'
     root.mkdir()
     (root/'manifest.json').write_bytes(run.inputs())

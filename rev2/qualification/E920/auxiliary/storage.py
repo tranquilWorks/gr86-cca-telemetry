@@ -238,19 +238,29 @@ def partial(emit):
 def turnoff(emit):
     """Leakage bound and A03 exclusion times. Positive current is into C407."""
     feed=[]
-    for c162,source,bleed,reverse,t in product((210.56,376.,470.,564.,994.),
-              (5.1,5.7),(7271.,7271.*1.01),(0.,1.,10.,40.,100.),(.01,.025,1.,10.,25.)):
+    for c162,source,bleed,reverse,t,far in product((210.56,376.,470.,564.,994.),
+              (5.1,5.7),(7271.,7271.*1.01,7271.*1.035,7271.*1.045),(0.,1.,10.,40.,100.),(.01,.025,1.,10.,25.),(1.,22.,32.,44.)):
         # Upper retained voltage if only R160/R161 dissipate stored energy.
         # Positive leakage into VIN is an independent adverse sensitivity.
-        cap=c162+1.56*(22.+.22+1.+22.)  # C175 branch charged, no damping credit
-        eq=reverse*1.e-6*bleed
-        # The slow pole of C0 plus R176/C175 has time constant no larger
-        # than the RC trace. Taking every farad behind an extra 40 mΩ
-        # also bounds a fully charged undamped branch from above.
-        tau_us=bleed*cap+.040*1.56*22.
-        end=eq+(source-eq)*exp(-t*1.e6/tau_us)
-        time=tau_us*1.e-6*log((source-eq)/(.30-eq)) if eq<.30 else ""
-        feed.append(dict(C162_uF=c162,total_uF=cap,bleed_ohm=bleed,tau_s=tau_us*1e-6,VIN0_V=source,
+        cap=c162+1.56*(22.+.22+far+22.)  # C175 branch charged, no damping credit
+        # A shunt tree has R <= (G^-1)ij <= R+rho for every pair
+        # of nodes. Let w = G^-1 C 1. Then R sum(C) <= wi <=
+        # (R+rho) sum(C). The vector w exp(-t / max(w)) / min(w)
+        # bounds the normalized initial capacitor voltages above.
+        # Substitute into C v' + G v to obtain a nonnegative residual.
+        # Include GPS_VIN behind R415 and both ESR endpoints with
+        # additional allowance for C162 and unrelated ground copper.
+        peak=3.90+.18+.12+.08 if far>=22. else .15
+        # Reverse denotes the sum of separate upper currents, each
+        # applied throughout the decay. Subtract the minimum, not the
+        # maximum, equilibrium when normalizing initial displacement.
+        eq=reverse*1.e-6*(bleed+peak)
+        eq_min=reverse*1.e-6*bleed
+        tau_us=(bleed+peak)*cap
+        gain=(bleed+peak)/bleed
+        end=min(source,eq+gain*(source-eq_min)*exp(-t*1.e6/tau_us))
+        time=tau_us*1.e-6*log(gain*(source-eq_min)/(.30-eq)) if eq<.30 else ""
+        feed.append(dict(C162_uF=c162,far_nom_uF=far,rho_ohm=peak,total_uF=cap,bleed_ohm=bleed,tau_s=tau_us*1e-6,VIN0_V=source,
              reverse_uA=reverse,t_s=t,VIN_V=end,margin_300mV_mV=(.3-end)*1000,off_time_s=time))
     require(max(d["VIN_V"] for d in feed if d["t_s"]==25. and d["C162_uF"]<=564.
             and d["reverse_uA"]<=10.)<.30 and

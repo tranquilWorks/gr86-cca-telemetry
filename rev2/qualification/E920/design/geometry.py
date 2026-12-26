@@ -89,6 +89,11 @@ for k in ['t','v']:
                 assert p['l']==0 and p['w']==(.22 if n=='USB_DP' else .18)
                 assert all((66<=x<=70 and 5<=y<=10) if n=='USB_DP' else
                            (18<=x<=21 and -3.5<=y<=-1.5) for x,y in (p['a'],p['b']))
+        elif n=='SD_CLK_MCU' and k=='t':
+            # Move the termination onto the Vishay E912 lands.
+            assert {(tuple(t['a']),tuple(t['b']),t['l'],t['w']) for t in d[k] if t['n']==n}=={
+                ((76.604766,31.75),(76.604766,32.490234),0,.20),
+                ((76.604766,32.490234),(75.25,33.845),0,.20)}
         else:
             assert frozen(d,k,[n])==frozen(b,k,[n]),(n,k)
         if k=='t':assert frozen(d,k,[n]),n
@@ -98,6 +103,12 @@ for r,v in b['fp'].items():
         assert v['xy']==[29.,9.9] and f[r]['xy']==[28.95,9.30] and f[r]['l']==5
     elif r=='J401':
         assert v['xy']==[65.3,8.8] and f[r]==dict(v,xy=[65.775,8.8])
+    elif r=='R1401':
+        # Preserve every probe and land attribute. Only the fitted TCR
+        # changes from the historical 5 ppm/K part.
+        assert v['value']=='4.99k /0.01% 5ppm'
+        assert parts[r]['MPN']=='RNCF0603TKW4K99'
+        assert f[r]==dict(v,value='4.99k /0.01% 2ppm')
     else:assert f[r]==v,r
     original=[p.copy() for p in b['p'] if p['ref']==r]
     for p in original:
@@ -239,8 +250,9 @@ for r in probes:
     if key=='TP304':
         assert (r['X_native_mm'],r['Y_native_mm'])==('29.00','9.90')
         r.update(X_native_mm='28.95',Y_native_mm='9.30')
+    assert p['l']==[{'Top':0,'Bottom':5}[r['side']]] and f[key]['l']==p['l'][0],r
     assert p['n']==r['net'] and p['xy']==[float(r['X_native_mm']),float(r['Y_native_mm'])]
-    r['connection']={'TP123':'U121.24','TP124':'U121.16','TP152':'U151.17','TP153':'U151.14'}.get(key,r['connection'])
+    r['connection']={'TP123':'U121.24','TP124':'U121.16','TP152':'U151.17','TP153':'U151.14','TP507':'R509.1'}.get(key,r['connection'])
     ref,pin=r['connection'].split('.')
     assert any(x['num']==pin and x['n']==p['n']for x in match(ref)),r
     dist,ref=min((sh.Point(p['xy']).distance(g),z)for z,g in court.items() if z!=key and f[z]['l']==f[key]['l'])

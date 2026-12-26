@@ -23,10 +23,12 @@ PATTERNS={
     "E920_KEMET_0603":(1.9,1.1,1.1,0),
     "E920_KEMET_0805":(2.30,1.55,1.65,0),
     "E920_KEMET_1210":(3.5,2.7,2.7,0),
+    "E920_CRCW0805HP":(2.15,1.40,.60,0),
+    "E920_CRCW1206HP":(3.30,1.75,.65,0),
+    "E920_CRCW0603HP":(1.70,.95,.55,0),
     "E920_TNPW_0603":(1.60,.95,.65,0),
     "E920_MURATA_1608":(1.8,1.0,1.0,0),
     "E920_PLTU0805":(2.20,1.45,.84,0),
-    "E920_ERA3V_0603":(1.75,.90,.55,0),
     "C_0603_1608Metric":(1.90,1.10,1.10,0),
     "E920_MURATA_GCM21":(2.30,1.55,1.65,0),
     "C_0805_2012Metric":(2.30,1.55,1.65,0),
@@ -38,6 +40,11 @@ PATTERNS={
     "D_SOD-123F":(3.90,1.80,1.30,0),
     "SOT-23":(2.50,3.00,1.10,0),
     "SOIC-8_3.9x4.9mm_P1.27mm":(6.20,5.32,1.76,0),
+    "E920_SOT353_1":(2.40,2.60,1.10,0),
+    "E920_SOT363_2":(2.40,2.60,1.10,0),
+    "E920_GCM31_C0G":(3.40,1.80,1.80,0),
+    "E920_DSE0006A":(1.55,1.55,.80,0),
+    "E920_RSE0010A":(1.55,2.05,.60,0),
     "E920_RTE0016F":(3.10,3.10,.80,0),
     "E920_PW0014A":(6.60,5.40,1.20,0),
     "WSLP0603_MANUFACTURER":(1.78,1.02,.54,0),
@@ -50,7 +57,7 @@ SPECIFIC={"U803_case":(1.70,3.10,1.45,0),"U803_leads":(3.00,2.50,1.10,0)}
 LIMITS={**PATTERNS,**SPECIFIC}
 # Restore the allocated heights on reused CAD and replace an oversized
 # historical WSLP courtyard box at both new shunts.
-REPLACE={"C802","C805","R133","R134","R135","C132","C134","C135","U151","R155","R157","R174","R175","C153","C154","C170","R812","R815","R183","C177","C178","Q101","Q1103","U802","C135","R412","R809","R817","R176","R177"}
+REPLACE={"C408","R415","R201","R203","C802","C805","R133","R134","R135","C132","C134","C135","U151","R155","R157","R174","R175","C153","C154","C170","R812","R815","R183","C177","C178","Q101","Q1103","U802","C135","R412","R809","R817","R176","R177"}
 EXCEPTION={"R817":"R_0603_1608Metric"}
 
 
@@ -200,8 +207,8 @@ def add_models(b,cad):
         assert paths and all(v.startswith(LOCAL) for v in paths), (ref,paths)
         assert all((cad/"models"/Path(v).name).is_file() for v in paths), (ref,paths)
     # Enforce the RTE layout and complete removal of the old oscillator.
-    revised=set("R184 U151 C153 C154 C170 C179 R155 R157 R174 R175 R183 C177 C178 U1402 R1405 R1406 C1410".split())
-    removed=set("U156 R178 R179 R180 R181 R182 C176".split())
+    revised=set("C534 C535 C536 C537 C502 C501 C533 R531 R532 U1404 C1414 C1415 R810 R829 R830 R831 R159 R166 R167 R1404 C411 C410 R416 U406 C408 R415 R201 R203 R184 U151 C153 C154 C170 C179 R155 R157 R174 R175 R183 C177 C178 U1402 R1405 R1406 C1410 U202 C210 C211 C212 U1403 C1413 R826 R827 C816 R828 Q1401 Q1402 C1411 C1412 R1407 R1408 R1409".split())
+    removed=set("C505 C506 U156 R178 R179 R180 R181 R182 C176".split())
     all_refs={f.GetReference() for f in b.GetFootprints()}
     fitted={f.GetReference() for f in b.GetFootprints() if active(f)}
     assert removed.isdisjoint(all_refs) and revised<=fitted,(removed&all_refs,revised-fitted)
@@ -210,5 +217,5 @@ def add_models(b,cad):
         f=b.FindFootprintByReference(ref)
         assert f.GetFPIDAsString()=="RevB:R_0805_2012Metric",ref
         assert [item.m_Filename for item in f.Models()]==[LOCAL+model("R_0805_2012Metric")]
-    assert count==410 and dry==set("C203 R306 R1006 D1203 R1217".split()),(count,dry)
+    assert count==451 and dry==set("C203 R306 R1006 D1203 R1217".split()),(count,dry)
     print("Local placement review models",count,"changed",changed,"new shapes",len(LIMITS))

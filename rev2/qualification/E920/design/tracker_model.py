@@ -34,7 +34,7 @@ def initial(deck):
         root=Path(tmp)
         (root/'guess.cir').write_text(short)
         proc=subprocess.run([os.environ.get('NGSPICE','ngspice'),'-n','-b','guess.cir'],
-                            cwd=root,capture_output=True,text=True,timeout=60)
+                            cwd=root,capture_output=True,text=True,timeout=600)  # Host scheduling guard, independent of transient stop and timestep.
         require(proc.returncode==0 and 'aborted' not in proc.stdout+proc.stderr,proc.stderr[-900:])
         data=root/'wave.txt'
         require(data.is_file(),'display precondition')

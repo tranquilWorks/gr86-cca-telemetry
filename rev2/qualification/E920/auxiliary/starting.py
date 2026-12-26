@@ -36,7 +36,8 @@ def case(name,t,sign,L,f,V,load,*,css=9.4,iss=3.,initial=0.,prebias=0.,offset=.0
          fold=(.2,.4),hys=.02,vload=3.,wait=True,tracking=False,hard=False,
          cap='min',ton=.135,step=.0125,slope=.35,gm=1.,trace=False,age=.001):
     near,far={'min':(53.,38.),'rated':(88.1,60.9),'max':(111.476,C_MAX-111.476),
-         'high':(112.5,207.682-112.5),'stress':(137.436,C_STRESS-137.436)}[cap]
+         'high':(112.5,207.682-112.5),'installed':(112.5,208.618-112.5),
+         'stress':(137.436,C_STRESS-137.436)}[cap]
     cfg,line=sample(name,t,sign,L=L,f=f,v=V,bank=0.,cs=near,cb=far,slope=slope,
                  gm=gm,age=age,esr=.001 if t<0 else .010,esl=.00025,step=step,trace=int(trace))
     fb={-1:.790,1:.811}[sign]
@@ -87,7 +88,7 @@ def campaigns():
         yield "cross",dict(t=t,sign=sign,L=L,f=rate,V=y,load=burden,
                 cap=cap,css=10.6 if rate_ss<2. else 9.4,iss=rate_ss)
     for rate,sg,burden,prebias,c in product((FLO,FHI),(-1,1),(.004,.020,.068,.253),
-               (.0,.11,.30),("max","high")):
+               (.0,.11,.30),("max","high","installed")):
         yield "restart",dict(t=125,sign=sg,L=4.352,f=rate,V=5.1,load=burden,
                 prebias=prebias,initial=.060,cap=c,tracking=True)
     for sg,sign,prebias,load,scale in product((-1,1),(-1,1),(.0,.30),(.004,.253),(True,False)):

@@ -1,0 +1,9 @@
+C_PG,B_tie,A_RAW,Y,tie_error,former_direct,former_early_restart
+0,0,0,0,False,0,0
+0,0,1,0,False,0,0
+0,1,0,1,True,0,0
+0,1,1,1,True,0,0
+1,0,0,0,False,1,True
+1,0,1,1,False,1,False
+1,1,0,0,False,1,True
+1,1,1,1,False,1,False

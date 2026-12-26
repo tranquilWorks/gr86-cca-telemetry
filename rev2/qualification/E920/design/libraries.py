@@ -85,8 +85,8 @@ def main(cad,write):
             assert '(layers "*.Cu")' in disk.read_text()
             assert za!=zones(item,active-{k.In3_Cu,k.In4_Cu})
         rows.append([ref,source,len(a),round(delta,6),len(za),sha256(disk.read_bytes()).hexdigest(),'HOLD'])
-    assert len({r[1]for r in rows})==112 and len(rows)==463
-    assert sum(row[2] for row in rows)==1404 and sum(row[4] for row in rows)==10
+    assert len({r[1]for r in rows})==116 and len(rows)==504
+    assert sum(row[2] for row in rows)==1562 and sum(row[4] for row in rows)==10
     s=io.StringIO()
     out=csv.writer(s,lineterminator='\n')
     out.writerow(['ref','library_id','pads','worst_position_error_nm','rule_areas','kicad_mod_sha256','status'])
@@ -94,7 +94,7 @@ def main(cad,write):
     dest=E/'checks/library-refresh-HOLD.csv'
     if write:dest.write_text(s.getvalue())
     assert dest.read_bytes()==s.getvalue().encode()
-    print(len(rows),'installed footprints, 112 local patterns,',len(rows)*2+2,'negative controls')
+    print(len(rows),'installed footprints,',len({r[1] for r in rows}),'local patterns,',len(rows)*2+2,'negative controls')
 
 if __name__=='__main__':
     assert __debug__ and sys.argv[2:] in ([],['--write'])

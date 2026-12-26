@@ -5,11 +5,11 @@
     "margin_175um": 26
   },
   "basis": {
-    "challenge": 92,
-    "reflow": 168,
-    "sheet": 362
+    "challenge": 86,
+    "reflow": 254,
+    "sheet": 346
   },
-  "corners": 19904,
+  "corners": 21952,
   "electrolytic_separate": [
     "C131",
     "C136",
@@ -24,6 +24,6 @@
     0.075,
     0.1
   ],
-  "native_extract_sha256": "2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
-  "pcb_sha256": "0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a"
+  "native_extract_sha256": "bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
+  "pcb_sha256": "2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7"
 }

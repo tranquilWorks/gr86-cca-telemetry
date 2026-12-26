@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 sys.dont_write_bytecode=True
 import rebuild
+import sensor_map
 import recorder
 import physical
 import sd_ramp
@@ -55,38 +56,47 @@ def components(xml):
 def validate_net(xml):
     parts,pins=components(xml)
     expected=read('bindings-HOLD.csv')
-    require(len(expected)==len(set(r['ref'] for r in expected))==166,'binding inventory')
+    require(len(expected)==len(set(r['ref'] for r in expected))==215,'binding inventory')
     gone='U122 R121 R124 C125 C126 R129 R137 C130 C166 C167 C169 C206 Q154 Q155 Q156 R158 R168 R169 R170 R171 R172 R173 U153 U155 C176 R178 R179 R180 R181 R182 U156'
     require(not parts.keys()&set(gone.split()),'removed parts')
     for r,part in dict(U121='LM76002QRNPRQ1',L121='7443551221',
             R138='RNCF0603BTE15R8',R122='RNCF0805TKW2K49',R123='RNCF0603TKW10K0',
-            C135='GCM1885C1H151FA16D',C139='CGA3E2C0G1H390JT0Y0N',R125='TNPU120619K1BZEN00',
+            C135='GCM1885C2A151FA16D',C139='CGA3E2C0G1H390JT0Y0N',R125='TNPU120619K1BZEN00',
             R128='WSL1206R0390FEA',R131='WSLP0603R0470FEA',R136='WSLP0603R0470FEA',
             U151='TPS57112CQRTERQ1',R184='CRM2512-FX-4R70ELF',R165='CRM2512-FX-4R70ELF',
             R132='RNCF0603TKW10K0',R133='RN73H1JTTD3322A05',R185='RNCF0603TKW10K0',R134='TNPU06032K87AZEN00',R135='RTT032005FTP',
-            R810='ERA-3VEB7501V',R811='TNPW06034K53BEEA',R812='PLTU0805U1003LST5',R813='RNCF0603TKW10K0',
+            R807='CRCW060347R0FKEA',R809='TNPW06031K05BEEA',R822='CRCW0603150RFKEAHP',
+            C812='GCM188R71H104KA57D',U806='TS3USB221AQRSERQ1',
+            R810='TNPW06037K68BEEA',R811='TNPW06034K53BEEA',R812='PLTU0805U1003LST5',R813='RNCF0603TKW10K0',
             R814='RN73H1JTTD3322A05',R815='RNCF0603TKW10K0',R816='TNPW060340K2BEEA',
             R819='RNCF0603TKW10K0',R820='RNCF0603TKW10K0',R821='CPF0603B14R3E1',
-            R817='RNCF0603TKW10K0',R159='CRCW06031K30FKEA',R166='CRCW0603680RFKEA',
-            R164='CRCW06034K70FKEA',R167='CRCW06032K70FKEA',R183='RT0603BRD0719K1L',
+            R817='RNCF0603TKW10K0',R159='TNPW06031K13BEEA',R166='TNPW0603619RBEEA',
+            R164='TNPW06034K42BEEA',R167='TNPW06032K32BEEA',R183='RT0603BRD0719K1L',
             C153='GRM1885C1H103JA01D',C177='GCM1885C1H182FA16J',C178='C0603C750F1GACTU',
-            C179='MCAST32MSB7226KPNA01',U1402='TPS3808EG33DBVRQ1',R1405='RT0603BRB07180KL',
-            R1406='RT0603BRB07180KL',C1410='GCM188R71H104KA57D',R808='CRCW060322K0FKEA',
+            C179='MCAST32MSB7226KPNA01',U1402='TPS3808EG33DBVRQ1',R1405='TNPW0603180KBEEA',
+            R1406='TNPW060390K9BEEA',C1410='GCM188R71H104KA57D',R808='TNPW060353K6BEEA',
             R175='RT0805BRD07232KL',R177='WSLP0603R0330FEA',R176='WSLP0603R0330FEA',C175='MCAST32MSB7226KPNA01',
             R401='CRCW06030000Z0EA',R151='WSL1206R1500FEA',R906='CRCW06031R00FKEA',
             C138='C0805X223J5GECAUTO',R126='CRCW06032K00FKEA',Q121='BSS123Q-7',C132='C0603C152F5GACAUTO',
             C141='GRM1885C1H222JA01D',R140='RC0603FR-07680KL',
-            C802='C0603X472F5GACAUTO',C805='C0603X472F5GACAUTO',C811='GCM1885C1H160FA16J',
-            D122='BZT52H-A24-QX',C810='GCM1885C1H471FA16D',
+            C802='C0603X472F5GACAUTO',C805='C0603X472F5GACAUTO',C811='GCM1885C2A160FA16D',
+            D122='BZT52H-A24-QX',C810='GCM1885C2A471FA16D',
             C134='GCM2195C1K512FA16J',C140='CL32B226KAJNNNE',U801='TPS22917DBVR').items():
         require(parts[r][1]==part,r+' MPN')
     require(pins['C802',1]==pins['C805',1]==pins['U801',4]=='SD_SLEW' and
             pins['C802',2]==pins['C805',2]=='+3V3','card CT')
+    require(pins['C812',1]==pins['C804',1]==pins['C803',1]==pins['U806',10]==
+            pins['J801',4]==pins['R809',2]==pins['U801',6]=='SD_3V3' and
+            pins['C812',2]==pins['C804',2]==pins['C803',2]==pins['U806',5]==
+            pins['U806',6]==pins['R822',2]==pins['R809',1]=='GND'and
+            pins['U806',8]==pins['J801',5]=='SD_CLK'and pins['R807',1]=='SD_CLK_MCU'and
+            pins['R807',2]==pins['U806',3]=='SD_CLK_LINK'and pins['U806',9]=='SD_BUS_ON'and
+            pins['U806',1]==pins['R822',1]=='SD_CLK_SINK','socket clock')
     require(pins['U121',8]==pins['U121',17]=='5V_VCC','mode')
     require(pins['U121',9]=='GND' and pins['U121',10].startswith('unconnected-'),'BIAS / RT')
     require(pins['U123',5]==pins['D122',1]==pins['R132',1]=='5V_SUP_BIAS'and pins['D122',2]=='GND','clamp')
-    require(pins['U405',1]==pins['C408',1]=='3V3_VIN' and
-            pins['U405',3]==pins['U121',16]==pins['U151',14]=='CORE_RAILS_GOOD','backup sequencing')
+    require(pins['U405',1]==pins['C408',1]==pins['R415',2]=='GPS_VIN' and pins['R415',1]=='3V3_VIN' and
+            pins['U405',3]==pins['U406',4]=='GPS_EN' and pins['U406',6]==pins['U121',16]==pins['U151',14]=='CORE_RAILS_GOOD','backup sequencing')
     require([pins['Q121',n] for n in (1,2,3)]==['5V_UV_RELEASE','5V_EN','5V_VIN'],'follower')
     require(pins['R140',1]=='5V_VIN' and pins['R140',2]==pins['C132',1]==pins['U121',18]=='5V_EN'
             and pins['C141',1]=='5V_UV_RELEASE' and pins['C132',2]==pins['C141',2]=='GND','enable filter')
@@ -113,11 +123,10 @@ def validate_net(xml):
             pins['R134',1]==pins['R185',2]=='5V_UV_SENSE'and
             pins['R133',2]==pins['R185',1]=='/Power_5V/5V_UV_MID' and
             pins['R135',1]==pins['C135',1]==pins['R125',1]==pins['R132',2]=='5V_UV_RELEASE','trip network')
-    require(pins['U1402',1]==pins['U1401',14]==pins['R1405',2]==pins['R1406',1]=='SENSOR_ENABLE'
-            and pins['R1405',1]==pins['U1402',3]=='CORE_RAILS_GOOD'and
-            pins['C1410',1]==pins['U1402',5]==pins['U1402',6]=='+3V3'and
-            pins['U1402',2]==pins['R1406',2]==pins['C1410',2]=='GND'and
-            pins['U1402',4]=='unconnected-(U1402-CT-Pad4)','sensor delay')
+    require(not {'C505','C506'}.intersection(parts),'retired port capacitors')
+    sensor_map.nets(lambda ref,pin:pins[ref,int(pin)])
+    for r,mpn in sensor_map.TYPES.items():
+        require(parts[r][1]==mpn,r+' MPN')
     require(pins['R128',1]=='5V_SOURCE' and
             pins['R128',2]==pins['R151',1]==pins['R401',1]==pins['R906',1]==
             pins['U1401',12]==pins['U1401',13]==pins['C1402',1]==pins['C1408',1]=='+5V' and
@@ -144,9 +153,14 @@ def refuses(fn,reason):
 def check(path):
     source=ET.parse(path)
     validate_net(source)
-    for ref,pin,net,why in [('U121',17,'GND','mode'),('U405',3,'3V3_BUCK_ENABLE','backup sequencing'),
+    for ref,pin,net,why in [('C501',2,'GND','sensor delay'),('U501',7,'CORE_RAILS_GOOD','sensor delay'),
+                            ('C533',1,'OIL_5V','sensor delay'),('R531',1,'OIL_5V','sensor delay'),
+                            ('R532',2,'GND','sensor delay'),('U121',17,'GND','mode'),('U405',3,'3V3_BUCK_ENABLE','backup sequencing'),
                             ('Q121',2,'5V_VIN','follower'),('R125',2,'5V_EN','pulldowns'),
                             ('C140',1,'+5V','local HF'),('R140',1,'GND','enable filter'),
+                            ('C812',1,'+3V3','socket clock'),('R809',1,'SD_3V3','socket clock'),
+                            ('U806',9,'GND','socket clock'),('R807',2,'SD_CLK','socket clock'),
+                            ('R822',1,'SD_CLK','socket clock'),
                             ('C141',1,'5V_EN','enable filter'),('C802',2,'GND','card CT'),
                             ('R185',2,'GND','trip network'),('R821',1,'GND','inlet monitor'),
                             ('C811',1,'GND','inlet monitor'),('R819',2,'GND','inlet monitor'),
@@ -155,7 +169,15 @@ def check(path):
                             ('R184',1,'GND','secondary dump'),('U151',7,'GND','secondary control'),
                             ('R815',1,'GND','inlet monitor'),('C810',1,'GND','inlet monitor'),
                             ('D122',2,'SD_REF','clamp'),('R134',1,'GND','trip network'),
-                            ('U1401',14,'CORE_RAILS_GOOD','sensor delay'),('U1402',4,'GND','sensor delay'),
+                            ('U1401',14,'CORE_RAILS_GOOD','sensor delay'),
+                            ('U1402',3,'CORE_RAILS_GOOD','sensor delay'),('U202',3,'+3V3','sensor delay'),
+                            ('R1407',1,'SENSOR_GOOD','sensor delay'),('U1403',4,'SENSOR_ENABLE','sensor delay'),
+                            ('R1408',1,'+3V3','sensor delay'),('Q1401',3,'SENSOR_REG','sensor delay'),
+                            ('Q1402',1,'SENSOR_GOOD','sensor delay'),('R1409',1,'+5V','sensor delay'),
+                            ('U802',1,'GND','sensor delay'),('C210',1,'GND','sensor delay'),
+                            ('C211',2,'+3V3','sensor delay'),('C212',1,'SENSOR_GOOD','sensor delay'),
+                            ('C1413',1,'+5V','sensor delay'),('C1411',2,'+3V3','sensor delay'),
+                            ('C1412',1,'SENSOR_GOOD','sensor delay'),('C1409',2,'GND','sensor delay'),('U1402',4,'GND','sensor delay'),
                             ('R1406',2,'+3V3','sensor delay'),('C1410',1,'GND','sensor delay'),
                             ('R128',2,'GND','X split'),('C806',1,'+3V3','bus feed')]:
         xml=copy.deepcopy(source)
@@ -164,7 +186,7 @@ def check(path):
         original.remove(node)
         xml.find(f'nets/net[@name="{net}"]').append(node)
         refuses(lambda:validate_net(xml),why)
-    for ref in ('R810','R811','R816','R185','R819','R820','R821','C811','C810','D122','C139','R138','R122','R123','C132','C802','C805','C141','R140','R126','R128',
+    for ref in ('R807','R809','R822','U806','C812','R810','R811','R816','R185','R819','R820','R821','C811','C810','D122','C139','R138','R122','R123','C132','C802','C805','C141','R140','R126','R128',
                 'U151','R165','R184','R125','R132','R133','R134','R135','C134','C135',
                 'R812','R813','R814','R815','R817','R159','R164','R166','R167','R183',
                 'C153','C177','C178','C179','U1402','R1405','R1406','C1410','R808',
@@ -172,7 +194,11 @@ def check(path):
         xml=copy.deepcopy(source)
         xml.find(f'components/comp[@ref="{ref}"]/fields/field[@name="MPN"]').text='retired'
         refuses(lambda:validate_net(xml),ref+' MPN')
-    print('166 native bindings, 88 mutation refusals')
+    for ref in sorted(sensor_map.TYPES):
+        xml=copy.deepcopy(source)
+        xml.find(f'components/comp[@ref="{ref}"]/fields/field[@name="MPN"]').text='invalid'
+        refuses(lambda:validate_net(xml),ref+' MPN')
+    print('215 native bindings,',119+len(sensor_map.TYPES),'mutation refusals')
 
 
 def positive(r,stages):
@@ -454,11 +480,13 @@ def power(folder):
     expected=.027+.055+.658*3.46/(.80*4.55)+.085*5.1/(.80*4.65)+.0036*3.46/(.80*4.55)+.022610+.008+.010
     require(abs(float(service['total_A'])-expected)<1e-8 and float(service['min_spare_mA'])>61,
             'active demand before Y enable increment')
-    require(len(load)==12,'static service coverage')
-    for name,extra in [('fitted',.001),('leakage + R413 stress',.00267)]:
+    require(len(load)==18,'static service coverage')
+    for name,extra in [('before R164 and R1408',.001),('before R164 and R1408 with leakage',.00267),
+                       ('fitted',.001485),('leakage + R413 stress',.003155)]:
         q,=[r for r in load if r['population']==name and r['bound']=='simultaneous load']
         total=expected+extra
-        require(abs(float(q['total_A'])-total)<1.e-8 and float(q['Y_enable_increment_A'])==.001 and
+        require(abs(float(q['total_A'])-total)<1.e-8 and float(q['Y_enable_increment_A'])==(.001 if name.startswith('before')else .0011)and
+                float(q['X_gate_A'])==(0. if name.startswith('before')else .000385)and
                 abs(float(q['min_spare_mA'])-1e3*(.930-total))<1.e-6 and
                 float(q['min_spare_mA'])>=0 and float(q['error_A'])==.010,
                 'enable load demand')
@@ -706,6 +734,47 @@ def derived():
             compare_file(folder,name)
 
 
+
+def pickup_matrix(tag,rows):
+    """The upper FB pickup must be a solved electrode on every film."""
+    cases={'wide':(1.20,-40.),'grid':(1.20,-40.)} if tag=='cold' else {
+       'nominal':(.90,100.),'thin':(.80,125.),'fine':(.80,125.)}
+    pins={'U501.1','C1404.1','C1405.1','C1406.1','C1407.1',
+          'R1409.1','C502.1','R531.1','R1401.1'}
+    require(len(rows)==480*len(cases),'feedback matrix size')
+    for mode,(w,t)in cases.items():
+        net=[r for r in rows if r['case']==mode and r['net']=='SENSOR_REG']
+        m={(r['pin'],r['other']):float(r['transfer_mOhm']) for r in net}
+        require(len(net)==81 and set(m)=={(a,b)for a in pins for b in pins},
+                'sense coverage '+mode)
+        for r in net:
+            require(r['source']=='U1401.8' and float(r.get('width',r.get('edge')))==w and
+                    float(r['T_C'])==t and int(r['iterations'])>0 and
+                    abs(float(r['err_A']))<1.e-6,'mesh condition '+mode)
+        for (a,b),r in m.items():
+            require(math.isfinite(r) and r>-.005 and min(m[a,a],m[b,b])+.005>r
+                and abs(r-m[b,a])<.005,'passive matrix '+mode)
+        rp=m['R1401.1','R1401.1']
+        # Even 1 mA into the divider must fit a 50 uV private path budget.
+        require(0.<rp<50.,'upper pickup lost '+mode)
+
+
+def pickup():
+    for tag,path in (('hot','watch-oil-foil-HOLD.csv'),('cold','sensor-cold-matrix-HOLD.csv')):
+        records=read(path)
+        pickup_matrix(tag,records)
+        pin=next(r for r in records if r['pin']==r['other']=='R1401.1')
+        for col,bad in (('pin','R1402.1'),('source','U1401.1'),
+                        ('transfer_mOhm','0'),('transfer_mOhm','50000'),('err_A','nan')):
+            value=pin[col]
+            pin[col]=bad
+            try:pickup_matrix(tag,records)
+            except ValueError:pass
+            else:raise ValueError('missed feedback fault '+col)
+            finally:pin[col]=value
+    print('R1401.1 pickup solved in all five films. Ten corruptions rejected.')
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--netlist',type=Path,default=HERE.parent/'checks/native.xml')
@@ -713,6 +782,7 @@ def main():
     p.add_argument('--compare',type=Path,help='check a scratch rebuild from rebuild.py')
     a=p.parse_args()
     check(a.netlist)
+    pickup()
     curves(HERE);media(HERE);system(HERE);power(HERE);analog(HERE);loops(HERE);derived()
     def replay(folder):
         curves(folder);media(folder);system(folder);power(folder);analog(folder);loops(folder)

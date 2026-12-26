@@ -14,7 +14,7 @@ MARK=6.780109980
 
 def scenarios():
     base=next(r for r in cases() if r["logic_V"]==3.46 and r["mode"]=="injection"
-              and r["precision"] and r["R810"]==7500 and r["upper_fraction"]==.0125)
+              and r["precision"] and r["R810"]==7680 and r["upper_fraction"]==.0125)
     for logic,rate,r811,(pg,mcu,cm,mid) in product(
             (3.11605,3.12,3.13,3.16,3.28,3.46),
             (.00025,.02,.10,.20225,.25),

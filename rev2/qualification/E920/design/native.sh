@@ -30,6 +30,7 @@ cp -a "$E/cad" issued/
 "$CAM" -B "$E/design/rebuild.py"
 cp -a "$E/cad" .
 "$K9" sch export netlist --format kicadxml -o native.xml "$p.kicad_sch"
+"$K9" sch export pdf -o review.pdf "$p.kicad_sch"
 "$K9" sch erc --severity-all --format json -o erc.json "$p.kicad_sch"
 "$K9" sch erc --exit-code-violations -o active.txt "$p.kicad_sch"
 "$K10" pcb drc --severity-all --schematic-parity --all-track-errors --refill-zones --format json -o drc10.json "$p.kicad_pcb"

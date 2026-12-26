@@ -23,11 +23,11 @@ def check_artwork(d):
         gap=float(r['mask_center_mm'])
         require(same(float(r['land_clear_mm'])+.5*float(r['land']),gap)and
                 same(float(r['bore_clear_mm'])+.5*float(r['diameter']),gap),'film geometry')
-    require(len(counts)==869 and len(records)==1738,'physical barrel coverage')
+    require(len(counts)==903 and len(records)==1806,'physical barrel coverage')
     margins=[]
     inventory={(float(r['x_mm']),float(r['y_mm'])):r for r in read(E/'factory/via-drills-HOLD.csv')}
     prior=read(E/'checks/via-requests-HOLD.csv')
-    require(len(inventory)==70 and len(prior)==71,'nominal list')
+    require(len(inventory)==68 and len(prior)==69,'nominal list')
     for key,q in counts.items():
         t,b=q['F'],q['B']
         x,y=map(float,key)
@@ -35,13 +35,13 @@ def check_artwork(d):
         require(t['net']==b['net']and t['stage']==b['stage']==status,'paired process')
         if status!='fill and cap':
             margins.append(min(float(t['land_clear_mm']),float(b['land_clear_mm'])))
-    require(len(margins)==812 and same(min(margins),.095),'remaining lands')
-    thresholds={0:0,5:0,10:1,31:17,40:26,75:52,90:67,125:111,150:155}
+    require(len(margins)==847 and same(min(margins),.095),'remaining lands')
+    thresholds={0:0,5:0,10:1,31:17,40:26,75:53,90:69,125:116,150:161}
     require({int(r['loss_um']):int(r['extra_drills'])for r in d['losses']}==thresholds,'guard crossings')
     for r in d['losses']:
         cut=.09+.001*int(r['loss_um'])
         need=sum(x+1.e-10<cut for x in margins)
-        require(need==int(r['extra_drills'])and need+57==int(r['combined_caps']),'no double-count')
+        require(need==int(r['extra_drills'])and need+56==int(r['combined_caps']),'no double-count')
     require(len(d['films'])==2 and all(float(r['overlap_silk_mm2'])<1.e-6 for r in d['films']),'ink')
 
 
@@ -95,10 +95,32 @@ def check_thermal(d):
         for r in d['direct']),'wall perturbation')
     require(len(d['contact-replay'])==30 and all(r['matches_previous']=='True'
         for r in d['contact-replay']),'prior coupling')
-    anchor=[q for q in d['coupling']if q['mode']=='guaranteed' and q['contacts']=='all'
-        and q['film_W_m2K']=='10'and q['plate_K_W']=='1'and q['U_K_W']=='35'and q['D_K_W']=='50']
-    require(len(anchor)==3 and [int(z['within'])for z in anchor]==[14,14,7]and
-        .30<float(anchor[0]['least_spare_K'])<.34 and float(anchor[-1]['least_spare_K'])<0.,'ideal contact')
+    # Pin the regenerated 254 predictions and require the original gates.
+    # The 0.5 K/W wall also fails at the largest contact loss. A result
+    # merely having the same sign as the 190 control is insufficient.
+    coupled=d['coupling']
+    key=lambda q:tuple(q[k] for k in ('mode','contacts','film_W_m2K','specific_K_mm2_W',
+                                     'plate_K_W','U_K_W','D_K_W'))
+    rows={key(q):q for q in coupled}
+    require(len(rows)==len(coupled)==540,'thermal matrix')
+    for q in coupled:
+        ok=all(float(q[k])>=0. for k in ('least_spare_K','U121_spare_K_W','D1111_junction_spare_K'))
+        require(same((float(q['case_C'])-60.)/float(q['plate_K_W']),q['case_W'])
+            and q['runs']=='14' and 0<=int(q['within'])<=14
+            and (q['compatible']=='True')==(q['within']=='14')==(ok and q['transfer_le_source']=='True'),
+            'contact gate or power balance')
+    for mode,plate,spares in [
+            ('centered','1',(.2633144295,.07995793341,-.1741380703)),
+            ('guaranteed','1',(-.1316632534,-.3341472412,-.9554732216)),
+            ('guaranteed','0.5',(1.256240687,.6842473912,-.1531655144))]:
+        for contact,spare in zip(('290.3094','340.3094','415.3094'),spares,strict=True):
+            q=rows.get((mode,'all','10',contact,plate,'35','50'))
+            require(q is not None and same(q['least_spare_K'],spare) and
+                    int(q['within'])==(14 if spare>=0. else 7),'ideal contact')
+    q=rows.get(('guaranteed','rear','10','290.3094','1','35','50'))
+    require(q is not None and q['hot']=='C407' and q['within']=='0' and
+            same(q['least_spare_K'],-2.106083847),'rear only')
+
     require(len(d['plate-check'])==18 and all(float(q['max_residual_W'])<1.e-8 and
         float(q['balance_W'])<1.e-6 and float(q['reciprocity_K_W'])<1.e-6 for q in d['plate-check']),
         'thermal conservation')
@@ -117,6 +139,43 @@ def check_thermal(d):
     require(len(rows)==26 and len(full)==14 and all(t['within']=='True'and
         float(t['spare_K'])>0. for t in full)and any(t['within']=='False'for t in rows),
         'independent links')
+
+
+def check_bond(d):
+    models={'pads','pads_hi','pads_bond','pads_duct','pads_force'}
+    checks=d['bond-check']
+    require(len(checks)==5 and {q['case']for q in checks}==models and
+            all(float(q['max_residual_W'])<1.e-8 and float(q['balance_W'])<1.e-6
+                and float(q['reciprocity_K_W'])<1.e-6 and
+                float(q['tab_F_mm2'])==1078 and float(q['tab_B_mm2'])==1024
+                for q in checks),'bond conservation or external area')
+    paths=d['bond-paths']
+    keys=set(product(models,('fitted','screen'),(0.,.25,.30,.50,.70,.75,1.)))
+    index={(r['model'],r['profile'],float(r['fraction'])):r for r in paths}
+    require(len(paths)==70 and set(index)==keys and len(d['bond'])==400,'bond coverage')
+    for q in paths:
+        require(same(q['case_W'],2*(float(q['wall_C'])-60.)) and
+                float(q['top_C'])>=float(q['wall_C']) and
+                all(float(q[k])>0. for k in ('U_W','D_W','available_U_K_W','available_D_K_W')),
+                'bond heat balance')
+    for model in models:
+        cohort=[r for r in paths if r['model']==model]
+        row,=[r for r in d['bond']if r['model']==model and r['wall_K_W']=='0.5'
+                and r['U_K_W']=='35'and r['D_K_W']=='65']
+        require(same(row['spare_K'],min(float(r['spare_K'])for r in cohort)) and
+                int(row['compatible'])==sum(q['within']=='True' for q in cohort) and
+                (int(row['compatible'])==14)==(model in ('pads_duct','pads_force')),
+                'bond reserve')
+    direct=d['bond-direct']
+    require(len(direct)==14 and len({(r['profile'],r['fraction'])for r in direct})==14,
+            'bond direct coverage')
+    for q in direct:
+        orig=index['pads_duct',q['profile'],float(q['fraction'])]
+        require(q['model']=='pads_duct' and q['within']=='True' and float(q['spare_K'])>0.
+            and float(q['U121_spare_K_W'])>0. and abs(float(q['delta_spare_K']))<.5 and
+            all(abs(float(q[k])-float(orig[k])-float(q['delta_'+k]))<2.e-6 for k in
+                ('spare_K','D1111_lead_C','U201_land_C','wall_C','U121_spare_K_W')),
+            'direct bond solve')
 
 
 def check_lines(d):
@@ -140,7 +199,7 @@ def check_lines(d):
 
 
 def guard(d):
-    for fn in (check_artwork,check_room,check_plate,check_thermal,check_lines):fn(d)
+    for fn in (check_artwork,check_room,check_plate,check_thermal,check_bond,check_lines):fn(d)
     plans=[
         (check_artwork,'bores','bore_clear_mm','999'),
         (check_artwork,'losses','extra_drills','200'),
@@ -155,8 +214,14 @@ def guard(d):
         (check_plate,'compliance','normal_um_N','-10000'),
         (check_plate,'tracking','local_spare_mm','100'),
         (check_plate,'shift','limiting_kPa','1'),
+        (check_thermal,'coupling','least_spare_K','-1'),
+        (check_thermal,'coupling','case_W','0.001'),
+        (check_thermal,'coupling','within','7'),
         (check_thermal,'plate-check','balance_W','0.1'),
         (check_thermal,'plate-paths','case_W','0'),
+        (check_bond,'bond-check','tab_F_mm2','1077'),
+        (check_bond,'bond-paths','case_W','1'),
+        (check_bond,'bond-direct','delta_spare_K','1'),
         (check_thermal,'direct','direct_error_K','1'),
         (check_lines,'feed','peak_F101','0'),
         (check_lines,'repeat','F1101_cycle_A','2'),

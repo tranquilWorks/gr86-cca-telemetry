@@ -24,6 +24,25 @@ def timing(source=SOURCE):
         require(item in worker,'worker timing '+item)
     require(f'constexpr unsigned readyMs={WAIT};' in gate,'card readiness')
     require('media_gate.h' in worker and '#ifdef GR86_E9' in gate,'candidate firmware path')
+    # Read the deadline before the fresh sample so a preemption
+    # following an old sample cannot qualify a later deadline.
+    for keys in (
+            ('bool contactStaysClosed(unsigned durationMs)', 'const bool elapsed=esp_timer_get_time()>=until;',
+             'if (!media::stable()) return false;', 'if (elapsed) return true;'),
+            ('bool removalConfirmed()', 'if(digitalRead(board::sdDetectN)!=HIGH) return false;',
+             'const auto epoch=media::contacts.load();', 'const auto until=deadline(30);',
+             'const auto now=esp_timer_get_time();',
+             'if(digitalRead(board::sdDetectN)!=HIGH) return false;',
+             'if(media::contacts.load()!=epoch) return false;', 'if(now>=until) return true;')):
+        ix=worker.find(keys[0])
+        require(ix>=0,'dwell method '+keys[0])
+        body=worker[ix:worker.index('\n}',ix)]
+        pos=0
+        for k in keys:
+            at=body.find(k,pos)
+            require(at>=0,'deadline then sample '+keys[0])
+            pos=at+len(k)
+
 
 
 def harness():
@@ -223,7 +242,7 @@ def solve(folder,binary,jobs,dest=None):
         if 'network' in job:
             q.update(job['network'])
         write(d/'test.csv',[q])
-        subprocess.run([binary,d/'test.csv',d],check=True,timeout=300,stderr=subprocess.PIPE)
+        subprocess.run([binary,d/'test.csv',d],check=True,timeout=1200 if job.get('branch409',False) else 300,stderr=subprocess.PIPE)
         r=table('runs',d)[0]
         ph={x['phase']:x for x in table('phases',d)}
         events=table('transitions',d)
@@ -233,7 +252,20 @@ def solve(folder,binary,jobs,dest=None):
         cpus=times('CPU')
         traffic=times('TRAFFIC')
         a=job['attempts']
-        require(len(applied)==a*len(cpus) and len(traffic)==len(cpus),('socket sequence',q,applied,cpus,traffic))
+        if job.get('sensorTrip',False):
+            # A forced U1402 SENSE trip resets the CPU midway through the
+            # first powered attempt. Its replacement is the second attempt.
+            oil=times('OIL')
+            dark=times('SD_POWER','0')
+            down=times('CPU','0')
+            require(a==2 and len(applied)==len(oil)==len(cpus)==2 and
+                    len(dark)==len(down)==len(traffic)==1 and
+                    oil[0]<cpus[0]<applied[0]<down[0]==dark[0]<oil[1]<cpus[1]<applied[1]<traffic[0]and
+                    applied[1]-cpus[1]>=630.-1.e-6 and
+                    min(on-start for on,start in zip(cpus,oil,strict=True))>=180.-1.e-6,
+                    ('reset across interrupted attempt',q,applied,cpus,traffic))
+        else:
+            require(len(applied)==a*len(cpus) and len(traffic)==len(cpus),('socket sequence',q,applied,cpus,traffic))
         wait=round(min(a-b for a,b in zip(traffic,applied[a-1::a])),9)
         offs=times('SD_POWER','0')
         retry=[after-before for after,before in zip(applied[1:],offs)]

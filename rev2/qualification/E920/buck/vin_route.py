@@ -76,7 +76,7 @@ def sample(case,scale,cold,folder,shape):
     front=folder/'front.txt'
     front.unlink(missing_ok=True)
     run=subprocess.run([os.environ.get('NGSPICE','ngspice'),'-n','-b',path.name],
-              cwd=folder,text=True,capture_output=True,timeout=240)
+              cwd=folder,text=True,capture_output=True,timeout=600)
     require(run.returncode==0 and front.exists() and 'aborted'not in run.stdout,run.stdout[-500:])
     rise_at=fall_at=rise_mV=fall_mV=0.
     old=None

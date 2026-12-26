@@ -32,18 +32,18 @@ def binding(mesh=False):
 
 def results(mesh_only=False,waves=False):
     paths=[]
-    for folder,patterns in ((HERE,("source-mesh","return-mesh","comp-wire","comp-pressure","bank-pressure","forced-*","extended-*","ramp","ramp-fine","retune","terminals","ground-*","reroute")),
-             (LOCK,("copper","loads","parallel","reference","sensor-coupling","comparator-pads","tracking-native","tracking-extended"))):
+    for folder,patterns in ((HERE,("source-mesh","return-mesh","comp-wire","comp-pressure","bank-pressure","forced-*","extended-*","ramp","ramp-fine","retune","terminals","R415-route","ground-*","reroute")),
+             (LOCK,("copper","clock-load","loads","parallel","reference","sensor-coupling","comparator-pads","tracking-native","tracking-extended"))):
         for name in patterns:
             if mesh_only and name in ("comp-wire","comp-pressure","bank-pressure"):continue
             if waves and name not in ("forced-*","extended-*","ramp","ramp-fine","tracking-native","tracking-extended"):continue
-            if mesh_only and name not in ("source-mesh","return-mesh","copper","loads","parallel","reference","sensor-coupling","comparator-pads"):
+            if mesh_only and name not in ("source-mesh","return-mesh","copper","clock-load","loads","parallel","reference","sensor-coupling","comparator-pads"):
                 continue
             hits=sorted(folder.glob(name+"-HOLD.csv"))
             require(hits,("missing routed output",folder,name))
             paths.extend(hits)
     if mesh_only:
-        keep=("source-mesh","return-mesh","copper","loads","parallel","reference","sensor-coupling","comparator-pads")
+        keep=("source-mesh","return-mesh","copper","clock-load","loads","parallel","reference","sensor-coupling","comparator-pads")
         paths=[p for p in paths if p.name.removesuffix("-HOLD.csv") in keep]
         require(len(paths)==len(keep),"incomplete extracted copper")
     return [dict(item=str(p.relative_to(E.parents[1])),kind="result",

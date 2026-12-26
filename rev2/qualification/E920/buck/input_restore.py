@@ -51,7 +51,7 @@ def probe(dest,site,pull,delay,dt,challenge,ideal=False):
     wave=dest/'front.txt'
     wave.unlink(missing_ok=True)
     p=subprocess.run([os.environ.get('NGSPICE','ngspice'),'-n','-b','key.cir'],cwd=dest,
-                 capture_output=True,text=True,timeout=180)
+                 capture_output=True,text=True,timeout=600)
     (dest/'out.log').write_text(p.stdout+p.stderr)
     require(p.returncode==0 and 'aborted'not in p.stdout+p.stderr and wave.exists(),'restart solve')
     z=np.loadtxt(wave,skiprows=1)

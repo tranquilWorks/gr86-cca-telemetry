@@ -3,18 +3,18 @@
     "actual high voltage antipad": 75,
     "excess at clearance edge": 4,
     "isolated reference DISPLAY_EFUSE_RTN": 7,
-    "isolated reference OIL_EFUSE_RTN": 24,
-    "own pin or via": 1613
+    "isolated reference OIL_EFUSE_RTN": 25,
+    "own pin or via": 1707
   },
   "field": {
-    "coarse": 592,
+    "coarse": 653,
     "kernel": "2dea493a92419da9a7aa1cc359e41157d4288fe56bb355c4bde7512f8d3d40bb",
     "largest_refinement_delta": 0.013707354100000013,
-    "max_residual": 2.30224255e-06,
+    "max_residual": 3.415818707e-06,
     "min_restored_ratio": 0.2825460568,
     "plate_control_pF_m": 1305.01,
-    "profiles": "a52a4f6016a048baf7f2aa4e92928b9acbe2dcebfc8e0258961c1e26f16c3eb7",
-    "solutions": 602
+    "profiles": "ce3ba6a365e5f9e959313fe8c7618e839cb3c352825a7b677533d88ba41b147b",
+    "solutions": 663
   },
   "longest_clock_mm": 0.4505,
   "longest_continuous_mm": 4.2718111,
@@ -23,7 +23,7 @@
   "secondary_USB_nonlaunch_mm": 0.0,
   "selected": {
     "isolated display return": 15,
-    "local antipad": 577
+    "local antipad": 638
   },
-  "unclassified_by_original_clearances": 103
+  "unclassified_by_original_clearances": 104
 }

@@ -1,16 +1,16 @@
 study,count,measure,extreme,amount,index_in_subset
 all EN,1060,absolute_spare_V,min,0.0602165481,30
 active EN,900,active_margin_V,min,0.00490985448,97
-late turn-off,58,minimum_effective_off_spare_ns,min,20.6083121,19
+late turn-off,58,minimum_effective_off_spare_ns,min,20.8255079,19
 turn-off kink,1024,spare_3_us,min,2.14281089,711
 turn-off kink,1024,gate_at3_mV,min,32.9654816,963
 turn-off kink,1024,sense_at3_mV,min,8.69230049,711
 steady,3,high_spare_mV,min,27.88854,0
 steady,3,low_spare_mV,min,91.9723692,2
 steady,3,low_3V_spare_mV,min,-167.202951,2
-moving,528,EN_operating_mV,min,2085.0622,416
-moving,528,AG_PG_abs_mV,min,70.378157,396
-moving,528,warning_min_mV,min,51.4460451,432
+moving,528,EN_operating_mV,min,2085.06044,416
+moving,528,AG_PG_abs_mV,min,70.2573412,396
+moving,528,warning_min_mV,min,51.4321473,432
 timing 1.3,172,spare_us,min,2.09545455,3
 timing 1.3,172,guarded_raw_period_us,min,1.47107892,3
 timing 1.3,172,six_V_us,min,1.62843992,0
@@ -41,14 +41,14 @@ pointwise slew,720,peak16_spare_mV,misses,188,
 pointwise slew,720,return_rec_mV,misses,90,
 pointwise slew,720,return_abs_mV,misses,0,
 pointwise slew,720,first_bound,misses,148,
-passive edge 3.0,180,zero_R_ceiling_pH,min,6.04134811,4
-passive edge 3.0,180,with_R_ceiling_pH,min,-8.18127663,94
-passive edge 10.0,180,zero_R_ceiling_pH,min,66.6981914,4
-passive edge 10.0,180,with_R_ceiling_pH,min,19.7291528,94
-passive edge 30.0,180,zero_R_ceiling_pH,min,589.527336,4
-passive edge 30.0,180,with_R_ceiling_pH,min,452.28965,94
-passive edge 80.0,156,zero_R_ceiling_pH,min,4123.83938,7
-passive edge 80.0,156,with_R_ceiling_pH,min,3781.77201,85
+passive edge 3.0,180,zero_R_ceiling_pH,min,6.03880258,4
+passive edge 3.0,180,with_R_ceiling_pH,min,-8.18384669,94
+passive edge 10.0,180,zero_R_ceiling_pH,min,66.670271,4
+passive edge 10.0,180,with_R_ceiling_pH,min,19.7009635,94
+passive edge 30.0,180,zero_R_ceiling_pH,min,589.285078,4
+passive edge 30.0,180,with_R_ceiling_pH,min,452.045065,94
+passive edge 80.0,156,zero_R_ceiling_pH,min,4122.17513,7
+passive edge 80.0,156,with_R_ceiling_pH,min,3780.09191,85
 D122 A,24,absolute_spare_V,min,0.165690957,12
 D122 A,24,active_margin_V,min,0.00546247656,8
 D122 C,24,absolute_spare_V,min,0.165690957,12

@@ -24,7 +24,7 @@ def installed():
             spice.network=edges.network
             spice.WARN_RATIO=1+110000/10014.3
             spice.WARN_REF=7.922111460320304
-            spice.DEMAND=.870695775
+            spice.DEMAND=.871180775
             yield
         finally:
             ib.R139,spice.network,spice.WARN_RATIO,spice.WARN_REF,spice.DEMAND=old

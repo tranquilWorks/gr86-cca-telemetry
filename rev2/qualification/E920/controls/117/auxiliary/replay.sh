@@ -24,9 +24,14 @@ ln -s "$root/reviews" "$overlay/reviews"
 for rev in E912 E917 E918 E919; do
   ln -s "$root/qualification/$rev" "$overlay/qualification/$rev"
 done
-if ! test -e "$overlay/qualification/E920/firmware-source"; then
-  ln -s "$base/firmware-source" "$overlay/qualification/E920/firmware-source"
-fi
+# Keep the original divider and callbacks independent of the issued logger.
+(
+  cd "$overlay/qualification/E920"
+  printf '%s  %s\n' "b274381481ffa109fb2df7e15a3d0f5680852d70c9c3fa06c04ea20b3ab4c14c" auxiliary/firmware-HOLD.sha256 | sha256sum --check --strict --quiet
+  test -z "$(find firmware-source -type l -print -quit)"
+  test "$(find firmware-source -type f | wc -l)" -eq 4
+  sha256sum --check --strict --quiet auxiliary/firmware-HOLD.sha256
+)
 cd "$overlay/qualification/E920/auxiliary"
 python3 -B routed.py "${phases[@]}"
 python3 -B clock_replay.py "${oscillator[@]}"

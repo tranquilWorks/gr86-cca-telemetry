@@ -70,7 +70,7 @@ x_mm,y_mm,side,previous_net,previous_drill_mm,previous_land_mm,previous_action,n
 67.8,15.525,top,GND,0.3,0.6,fill and cap,,,,,left screen,HOLD
 69.7071,39.9071,bottom,GND,0.3,0.6,fill and cap,GND,0.3,0.6,fill and cap,same action,HOLD
 74.239659,34.910943,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
-75.3,6.8,bottom,SUP_RESET_DELAY,0.3,0.6,fill and cap,SUP_RESET_DELAY,0.3,0.6,fill and cap,same action,HOLD
+75.3,6.8,bottom,SUP_RESET_DELAY,0.3,0.6,fill and cap,,,,,left screen,HOLD
 77.469766,20.825,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
 77.469766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
 77.575,26.4,bottom,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
@@ -85,5 +85,5 @@ x_mm,y_mm,side,previous_net,previous_drill_mm,previous_land_mm,previous_action,n
 79.719766,22.625,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
 80.169766,20.825,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
 80.169766,22.175,top,GND,0.2,0.6,fill and cap,GND,0.2,0.6,fill and cap,same action,HOLD
-85.125,36.5,bottom,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD
+85.125,36.5,bottom,GND,0.3,0.6,confirm tent or cap,,,,,left screen,HOLD
 87.5648,14.25,top,GND,0.3,0.6,confirm tent or cap,GND,0.3,0.6,confirm tent or cap,same action,HOLD

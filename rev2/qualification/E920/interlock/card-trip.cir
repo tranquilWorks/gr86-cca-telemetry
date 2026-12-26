@@ -1,0 +1,23 @@
+PG asynchronous trip and reset current
+.options method=gear reltol=1e-6
+Vdd hi 0 3.48
+R508 hi pg 4544.9
+R509 pg 0 22882.5
+R1405 hi pg 173700
+Rmr hi pg 45000
+Iing 0 pg 18.85u
+R510 pg mcu 1033
+Cpg pg 0 250.0p IC=3.48
+Cmcu mcu 0 40.0p IC=3.48
+R825 pg s1 155.1
+Cf s1 0 25.0p IC=3.48
+Vtrip ctrl 0 PWL(0 0 120.0n 0 120.2n 1 800n 1 800.2n 0)
+Btrip s1 0 I=v(ctrl)*min(8.0m,max(0,v(s1))/4.5)
+.meas tran clear WHEN v(pg)=.8 FALL=1
+.meas tran logic WHEN v(pg)=.45 FALL=1
+.meas tran status WHEN v(mcu)=0.855 FALL=1
+.meas tran force max v(pg) from=700n to=800n
+.meas tran rise WHEN v(pg)=2 RISE=1
+.meas tran pg_i max par('(v(pg)-v(s1))/155.1')
+.tran 0.05n 7u 0 0.05n uic
+.end

@@ -48,7 +48,7 @@ def exposed_faces(r):
 def print_actions(rows,films):
     """Preserve nominal face dispositions and resolve adverse print overlap."""
     active={(r["x_mm"],r["y_mm"],r["drill_mm"]):r for r in rows}
-    assert len(rows)==len(active)==70
+    assert len(rows)==len(active)==68
     for r in rows:
         r.update(wide_print_risk="",recommended_process=r["process"])
     for ref,cut in films.items():
@@ -59,8 +59,8 @@ def print_actions(rows,films):
             assert row[dict(F="top",B="bottom")[face]]=="confirm tent or cap"
             row.update(wide_print_risk=face+"."+ref,recommended_process="fill and cap")
     assert Counter(r["recommended_process"] for r in rows)=={
-        "fill and cap":55,"confirm tent or cap":15}
-    print('PASS seven extra print controls. Interim 55 cap requests and 15 tent-or-cap confirmations.')
+        "fill and cap":54,"confirm tent or cap":14}
+    print('PASS seven extra print controls. Interim 54 cap requests and 14 tent-or-cap confirmations.')
     for nm,expected in ((89999,"top"),(90000,""),(90001,"")):
         trial=dict(top=True,bottom=False,top_gap_mm=nm/1e6)
         assert exposed_faces(trial)==expected
@@ -82,9 +82,9 @@ def print_actions(rows,films):
                       (78.73,64.64):("SD_3V3","top",.08)}
     assert min(left)==.095
     assert Counter(r["recommended_process"] for r in rows)=={
-        "fill and cap":57,"confirm tent or cap":13}
+        "fill and cap":56,"confirm tent or cap":12}
     print("PASS 90 um annulus clearance on remaining ordinary holes, six boundary controls.",
-          "Two additional caps, 57 physical fills and 13 tent-or-cap confirmations.")
+          "Two additional caps, 56 physical fills and 12 tent-or-cap confirmations.")
 
 
 def validate_rte(k,board,parts,bores):
@@ -133,6 +133,10 @@ def native(root):
     assert k.GetBuildVersion().startswith("9.0.9")
     board=k.LoadBoard(str(root/"source"/"GR86_Rev1.kicad_pcb"))
     parts=json.loads((E/"parts.json").read_bytes())
+    import rse
+    import dse
+    dse.native(k,board,parts,E/"cad/libraries/RevB.pretty")
+    rse.native(k,board,parts,E/"cad/libraries/RevB.pretty")
     import spi0402
     spi0402.native(k,board,parts,E/"cad/libraries/RevB.pretty")
     import resistor_fit
@@ -203,7 +207,7 @@ def native(root):
         assert not placed or not f.IsExcludedFromBOM(),ref
         if placed:
             assert f.GetFPIDAsString()==part['Footprint'] and f.GetValue()==part['Value']
-            for field in ('Assembly','MPN','SupplierMPN','Manufacturer','LCSC','ProcurementRoute'):
+            for field in ('Assembly','MPN','SupplierMPN','Manufacturer','LCSC','ProcurementRoute','ProcurementURL'):
                 item=f.GetFieldByName(field)
                 assert (item.GetText() if item else '')==part.get(field,''),(ref,field)
         def xy(item):
@@ -324,7 +328,7 @@ def compare(root):
             records.append(path.read_bytes())
     assert len(set(records))==1,"independent placement exports differ"
     contacts=json.loads((root/"native.json").read_bytes())
-    assert [len(items)for items in builds]==[420,420],"missing component geometry or KiCad project"
+    assert [len(items)for items in builds]==[459,459],"missing component geometry or KiCad project"
     assert builds[0]==builds[1],"inconsistent KiCad assembly transforms"
     assert dimensions[0]==dimensions[1],"different component shapes"
     import gauges
@@ -333,12 +337,12 @@ def compare(root):
     verify_sources(E/"cad",dimensions[0])
     map_rows=check_assembly(E/"cad",parts,contacts,builds[0])
     (root/"assembly.json").write_text(json.dumps(dict(models=dimensions[0],parts=map_rows)))
-    print("PASS independent K9/K10 STEP frames, 420 model placements, 410 sites and 1237 numbered pads")
+    print("PASS independent K9/K10 STEP frames, 459 model placements, 451 sites and 1349 numbered pads")
     challenge_assembly(E/"cad",parts,contacts,builds[0])
     rows=read(root/"K9"/"pos0.csv")
     placement=positions(parts,contacts,rows)
     challenge(parts,contacts,rows)
-    assert Counter(r["Side"] for r in rows)=={"top":171,"bottom":238}
+    assert Counter(r["Side"] for r in rows)=={"top":187,"bottom":263}
     subprocess.run([os.environ["CAM"],"-B",F/"films.py",root],check=True)
     save("pad-process-HOLD.csv",json.loads((root/"pad-report.json").read_bytes()))
     films=json.loads((root/"films.json").read_bytes())
@@ -358,7 +362,7 @@ def compare(root):
             work.append(dict(ref=ref,role=role,**films[ref],status="HOLD"))
             assert role!="FACTORY_THT" and bool(films[ref]["finished"])==(role=="FACTORY_SMT")
     assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
-    assert len(loc)==409 and len(work)==405
+    assert len(loc)==450 and len(work)==446
     holes=[dict(type=kind,drill_x_mm=x/1e6,drill_y_mm=y/1e6,width_mm=w/1e6,height_mm=h/1e6,
         count=n,radial_artwork_mm=min(w-x,h-y)/2e6 if kind!="NPTH" else "",status="HOLD")
         for kind,x,y,w,h,n in json.loads((root/"bores.json").read_bytes())]
@@ -381,8 +385,8 @@ def compare(root):
     save("stencil-HOLD.csv",work)
     save("positions-HOLD.csv",loc)
     save("spi-HOLD.csv",json.loads((root/"spi.json").read_bytes()))
-    print("PASS native positions, two versions, default and DNP filtering, 409 factory placements")
-    print("PASS two plot versions, 1238 raw flashes, 1203 after 31 dry and 4 secondary exclusions")
+    print("PASS native positions, two versions, default and DNP filtering, 450 factory placements")
+    print("PASS two plot versions, 1350 raw flashes, 1315 after 31 dry and 4 secondary exclusions")
     print("HOLD only, no production plot retained. PCB",digest)
 
 

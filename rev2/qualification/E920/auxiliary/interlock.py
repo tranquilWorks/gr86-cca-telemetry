@@ -165,8 +165,8 @@ def signals(emit):
     trial=[]
     for v,c,sink,phase in product((.3,3.11605,3.46),(25.,100.,250.),(100.,150.),(0.,.080,4.)):
         leakage=PG_LEAK_UA*1.e-6
-        hi=(v/(4700*1.033)-leakage)/(1/(4700*1.033)+1/(22000*.967))
-        lo=(v/(4700*.967)+leakage)/(1/(4700*.967)+1/(22000*1.033)+1/sink)
+        hi=(v/(4700*1.033)-leakage)/(1/(4700*1.033)+1/(22600*.9875))
+        lo=(v/(4700*.967)+leakage)/(1/(4700*.967)+1/(22600*1.0125)+1/sink)
         # First-order high-to-low crossing of the guaranteed VIL=0.45 V.
         delay=sink*(c+9.)*1.e-6*log((hi-lo)/(.45-lo)) if hi>.45>lo else 0.
         trial.append(dict(direct_PG_fitted=False,rail_V=v,cap_pF=c+9.,PG_sink_ohm=sink,leak_uA=leakage*1.e6,

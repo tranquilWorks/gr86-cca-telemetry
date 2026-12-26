@@ -1,4 +1,10 @@
-# GR86 Rev 2 E9.20 • routed engineering checkpoint
+# GR86 Rev 2 E9.20 · routed design checkpoint 254
+
+**Both lots remain on HOLD.** Issue 254 has 87 of 87 inherited opens reconciled and zero native ERC, DRC, parity or connectivity errors. The factory would place 440 SMT and 10 through-hole components including C407. Only U401 is owner-fitted. The two-lot request is unsent. The new independent interruption test on U801 exposes insufficient warning on this revision. The oil input absolute limits, source, sensor launch, thermal paths, process and availability also need work. The [work log](PROGRESS.md) describes the next KiCad trials. Independent first-article approval and all 16 physical dispositions remain blocked.
+
+The new [sensor feed](../../../qualification/E920/design/CONNECTIVITY.md) survives the former narrow-neck controls. Review the [R128 and U151 results](../../../qualification/E920/buck/issued-HOLD.md), [logic and GNSS](../../../qualification/E920/auxiliary/README.md), [media interlock](../../../qualification/E920/interlock/README.md), [sensor regulation](../../../qualification/E920/launch_study/README.md), [enclosure and source](../../../qualification/E920/case/README.md), [recorder](../../../qualification/E920/recorder/README.md) and [sourcing](../../../qualification/E920/factory/README.md) for this build. The 40.2 kΩ R816 version loses 31.002 mV of headroom in the new card-only fault at the 800 ns decision time. The next trial uses 40.7 kΩ and must still clear cold drift and the full hardware latency.
+
+## Historical issue 190 at the preceding publication
 
 **Both 25-board lots remain on HOLD.** Issue 190 has zero native opens. The unfavorable source, clock and warm sensor restart results below prevent an independent article decision. The [ongoing log](PROGRESS.md) separates later hardware experiments from this issue.
 

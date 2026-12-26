@@ -29,7 +29,7 @@ def table(path):
 def bodies():
     rows=table(E/"factory/landmarks-HOLD.csv")
     sites={row["ref"]:row for row in rows}
-    assert len(sites)==len(rows)==410
+    assert len(sites)==len(rows)==451
     shapes={}
     for row in sites.values():
         for key in "origin_x_mm origin_y_mm axis_x axis_y step_normal_z".split():
@@ -212,11 +212,11 @@ def issue(name,rows,write):
 
 def main(work,write):
     refs={
-      E/"cad/GR86_Rev1.kicad_pcb":"0f3bb50bfd050eca80fc35454d09e192c7d3ddb82fc44edd05978269dc381d2a",
-      E/"parts.json":"9b3cccec3ed5c3b9f7caea4bc1dc7a02a9fb6458cc1d3699372e53ee8b6e3a7e",
-      E/"factory/landmarks-HOLD.csv":"35de998fcd02a7d43971d24f7ac0d6ef2c931cf44493921a29735d8a257a97fa",
+      E/"cad/GR86_Rev1.kicad_pcb":"2ab5be5a64c80f0f2a74e048dee976b81f4850d0efa3d2e983ef08b0670d77a7",
+      E/"parts.json":"9b5f460b0ddf868c7cd64619a0f87ab24685702d7e3e2f52e0c3b9b0bb7d042d",
+      E/"factory/landmarks-HOLD.csv":"58e70bb77d420eefdf0932dc7539d3652e19c131497a2136cecf2f7e32cdc085",
       E/"checks/manual-joints-HOLD.csv":"260a125baabd7b7795c785fe637a8c59c6ca033879e596ed6eeebb1c5e1cabae",
-      work/"evidence/board.json":"2ca30bf04be1961a51e13ecac992bbe3883c6889eccff2010efbd78eccf24f36",
+      work/"evidence/board.json":"bb140bcef8f30c64b0b713c52bd41eec89ac9c5779939802e54449a9c1c48e9e",
     }
     for path,expected in refs.items():
         assert sha256(path.read_bytes()).hexdigest()==expected,path

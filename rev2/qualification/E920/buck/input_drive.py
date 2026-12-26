@@ -18,8 +18,8 @@ def recalculate(dest,scratch):
     cases=('fitted','leakage + R413 stress')
     levels={r['population']:float(r['total_A'])for r in q if r['bound']=='simultaneous load'
             and r['population']in cases}
-    require(len(levels)==2 and levels['fitted']==.869025775 and
-            levels['leakage + R413 stress']==.870695775,'service budget control')
+    require(len(levels)==2 and levels['fitted']==.869510775 and
+            levels['leakage + R413 stress']==.871180775,'service budget control')
     rows=[];low=[]
     for profile,bank,kHz in product(ac.SWEEPS,(.35,1.,1.56),ac.FREQ):
         for vin,edge,label in product(ac.LINES+ac.LOW,ac.EDGE,cases):
