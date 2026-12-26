@@ -1,0 +1,85 @@
+{
+  "backup_part": "PHV-5R4V474-R",
+  "board_sha": "850649c09b11b72e7dd8eb3f24f36a52134e215d7b8f388cf9e83bbd53016e91",
+  "box_source_sha": "36bfe868a990478888ba80aaeef9af49296c716ba92f29d9d0db178cf8c8e9c2",
+  "calibration": {
+    "controls": {
+      "calibrate.py": "82bba373a7f88092de70bcec5862fb1a3df1c6169fc903ed643a8c31adc8ab23",
+      "trim.py": "f19ca1280f98f611ba0e4aefbee515aff06d33856cf7a014dc13700359a29596",
+      "uart.py": "89597dff67139beb12e1c4c24e47388d135f40957d4a60b7280f2185501bb278",
+      "utc_time.py": "3c40ddbd4b537bf211885be6967f8d4e360a1b9b33e9f3bcd4d8c6f1ccce92ed"
+    },
+    "installed_ratio": "0.00130",
+    "paired_ratio": "0.006",
+    "staged_sha": "1f1f5f2b83aa5d279334f814f81c60e30ccbbe2bedd738c6f7bd76dbe4a3c0ed"
+  },
+  "counts": {
+    "BARE_PCB": 42,
+    "DNP": 5,
+    "FACTORY_SMT": 440,
+    "FACTORY_THT": 10,
+    "OWNER": 1
+  },
+  "factory_inputs": {
+    "bores": "0a0b162e5d2ac1acc195b27effbb2377da2dd4082a875d40d7d8af1f975c1757",
+    "contact-gauges": "c666195df8e81e0f05b23a454a223f9322838e28ad7954b78315a16dbc5bb811",
+    "contact-pattern": "f191c7a1d7a4e575eb16c3d9060e6e3799a900f08f2981a88f84bae891ac4c8a",
+    "header-setback": "2aa6dfe0d144b40037a8f677429c35a099f2b5eed26c286f2f41f5287b1c79ec",
+    "landmarks": "f1c3a71b9ffab6543fe538ee5d7bc3a4c263fe1a5460fad3bce5b2d331148585",
+    "lots": "f3f65e698924053bbb7e5b12a2193b3d12d6eb5fb59f5ff43f2189a2277c04eb",
+    "pad-process": "934b78363a845ae5338e1f5a1f52f17778cfa24a014206c6e54e722bc6554096",
+    "positions": "e62586662d9daa5ee7a513ce666e9198a6bd817ab7497b29acae7dcc664d32a4",
+    "precision": "43aaa1159f41035971d4d3bfc44e21e69ac07ce055cd73c6b167efcfbca255f9",
+    "priority": "137e73f70bc5d9eb41229ee876010c0d1aeb28dd72659a2b3574eb164c5eb446",
+    "process": "5bd5d34d2921d98ba55ca1b1982a869ac9c296da43fc53e4041d73c5a863ad68",
+    "requests": "957e0667088eb464a730a2902d8b044a41d262698b969ee26365912b1d8513ab",
+    "routes": "e6d110ad1b235287e8e814958b92fe1d46f63191c239d1e6cebca228457e6f81",
+    "spi": "f61f7547898cce9922814b17396594519cfe1b862e02dcca9f44fab15e851272",
+    "stencil": "250a0329a2fa1570ad587e3b27c958b0edab47962648618f14b5225182e9ec0a",
+    "step_sources": "8ef8c2e7cec074aea3f14722ab2fe47942fc48c81dc8a33e8b0fb7bad6abc91e",
+    "via-delta": "4938c3cdb02af6628acac89f93993c95b6c392f66dbceef5daee10b5ac5e3741",
+    "via-drills": "bf62513fcf9f32d471587ad12a6e78f42cf8b1f0915712714a1004a93323a674"
+  },
+  "factory_qty": 450,
+  "images": {
+    "display": {
+      "app_sha": "5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46",
+      "args_sha": "bc6e8b41a7149d5e2b050e2d941b2b0d43a9a0925b4fa02b2607beda8103ffce",
+      "blank_zip_sha": "d55aaed8e3cea8156ae2e850d1e7af37d4a0be452bee6951716afddf8734924e",
+      "bootloader_sha": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
+      "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "mib": 16,
+      "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "profile": "28141/ESP32-S3/OPI",
+      "readback_sha": "ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e"
+    },
+    "logger": {
+      "app_sha": "9e9078593c33ac52247bede6d055714b4847bf07298f870f4d43b48880b973ae",
+      "args_sha": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
+      "blank_zip_sha": "78105ae2f5f1f10cd9a7ae8e57b94361b64741331f8b62df5febba02aca73acb",
+      "bootloader_sha": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
+      "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "mib": 8,
+      "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+      "profile": "ESP32-S3-N8R2/profile7/H2",
+      "readback_sha": "74ec8024b6e73ee94c856a592dca56e933908c9b5b26b538500fa345cb5823b1"
+    }
+  },
+  "inspection": "E9.21",
+  "logger_board": "B3-E9.21",
+  "logger_inputs": {
+    "manifest_sha": "96b20c93eb5133dbf2d1fc5807fafe37f7d88de49626e511af822a711d358aaf",
+    "profiles_sha": "a92cdd6ebfe6da6973b01bce34c79ab219e99baaa9ded01b09d14817bbc5c47b",
+    "provisioning_sha": "776584d60680951fd10465f6d8bf45b9807613ba8fb936c76155626e71c9b21f",
+    "source_id": "6fd3628fe62e5d35",
+    "source_sha": "6fd3628fe62e5d35f11524551aaabc1a4b5db21775faf836b55149d9287765b3",
+    "worker_sha": "cb04ddc801c7e08b6008fe539bd146e5689c879f0c9a45a93427280494e20b68"
+  },
+  "netlist_sha": "9b103caaf3d604dc8acf096e4d1c9c9f6707e401409441fad63504b9a6ac524f",
+  "owner_refs": "U401",
+  "parts": "443a05813cc43634d32b2e72af489bdb086b5697a283b8f1a76bb1d8b042bc40",
+  "reference_sha": "d4d966433b801e52b44991dd839e77952358d101e67a19505359cd78b8377026",
+  "source_parts_sha": "a7b31bdd87c9047016107680b94dc3a31c8067af67e676e2ebe295ece393d83f",
+  "status": "HOLD",
+  "stencil": "9e2317b6d28818cc4e956ecb3aca723f44ce1ab986303a9c649656d524022813"
+}

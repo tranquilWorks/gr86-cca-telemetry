@@ -1,0 +1,125 @@
+{
+  "scope": "Offline full build and synthetic readback only. No device operations.",
+  "targets": {
+    "logger": {
+      "manifest": {
+        "status": "HOLD",
+        "identity": "ESP32-S3-N8R2/profile7/H2",
+        "capacity_MiB": 8,
+        "profile": "logger",
+        "args_sha256": "b66dd3f13a6c9740d1237ea5f2405ca787c1db2bda529522aeb5f237acc9cfd1",
+        "images": [
+          {
+            "offset": "0x0",
+            "file": "cca_telemetry.ino.bootloader.bin",
+            "bytes": 20224,
+            "sha256": "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd"
+          },
+          {
+            "offset": "0x8000",
+            "file": "cca_telemetry.ino.partitions.bin",
+            "bytes": 3072,
+            "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+          },
+          {
+            "offset": "0xe000",
+            "file": "boot_app0.bin",
+            "bytes": 8192,
+            "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+          },
+          {
+            "offset": "0x10000",
+            "file": "cca_telemetry.ino.bin",
+            "bytes": 877072,
+            "sha256": "9e9078593c33ac52247bede6d055714b4847bf07298f870f4d43b48880b973ae"
+          }
+        ],
+        "merged_sha256": "74ec8024b6e73ee94c856a592dca56e933908c9b5b26b538500fa345cb5823b1"
+      },
+      "rejected": [
+        "other archive",
+        "E9.20 package",
+        "E9.20 app",
+        "other assembly",
+        "wrong capacity",
+        "overlap",
+        "trace",
+        "NVS touched",
+        "corrupt cca_telemetry.ino.bootloader.bin",
+        "missing cca_telemetry.ino.bootloader.bin",
+        "corrupt cca_telemetry.ino.partitions.bin",
+        "missing cca_telemetry.ino.partitions.bin",
+        "corrupt boot_app0.bin",
+        "missing boot_app0.bin",
+        "corrupt cca_telemetry.ino.bin",
+        "missing cca_telemetry.ino.bin",
+        "E9.18 logger package",
+        "E9.18 logger app",
+        "E9.18 manifest",
+        "E9.19 logger package",
+        "E9.19 logger app",
+        "E9.19 manifest",
+        "modified full readback pin",
+        "corrupt readback",
+        "truncated readback"
+      ]
+    },
+    "display": {
+      "manifest": {
+        "status": "HOLD",
+        "identity": "28141/ESP32-S3/OPI",
+        "capacity_MiB": 16,
+        "profile": "display",
+        "args_sha256": "bc6e8b41a7149d5e2b050e2d941b2b0d43a9a0925b4fa02b2607beda8103ffce",
+        "images": [
+          {
+            "offset": "0x0",
+            "file": "dash_link.ino.bootloader.bin",
+            "bytes": 20224,
+            "sha256": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da"
+          },
+          {
+            "offset": "0x8000",
+            "file": "dash_link.ino.partitions.bin",
+            "bytes": 3072,
+            "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+          },
+          {
+            "offset": "0xe000",
+            "file": "boot_app0.bin",
+            "bytes": 8192,
+            "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+          },
+          {
+            "offset": "0x10000",
+            "file": "dash_link.ino.bin",
+            "bytes": 710736,
+            "sha256": "5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46"
+          }
+        ],
+        "merged_sha256": "ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e"
+      },
+      "rejected": [
+        "other archive",
+        "E9.20 package",
+        "E9.20 app",
+        "other assembly",
+        "wrong capacity",
+        "overlap",
+        "trace",
+        "NVS touched",
+        "corrupt dash_link.ino.bootloader.bin",
+        "missing dash_link.ino.bootloader.bin",
+        "corrupt dash_link.ino.partitions.bin",
+        "missing dash_link.ino.partitions.bin",
+        "corrupt boot_app0.bin",
+        "missing boot_app0.bin",
+        "corrupt dash_link.ino.bin",
+        "missing dash_link.ino.bin",
+        "modified full readback pin",
+        "corrupt readback",
+        "truncated readback"
+      ]
+    }
+  }
+}

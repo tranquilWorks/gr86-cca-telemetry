@@ -1,0 +1,87 @@
+{
+  "unit": "0000000000000005",
+  "before_boot": "0000000000000079",
+  "after_boot": "000000000000007a",
+  "trip": "drive",
+  "gap": {
+    "before": "000-00000001",
+    "after": "001-00000002",
+    "kind": "missing coverage",
+    "duration_us": 9000000,
+    "review": null,
+    "uncertainty_us": 700,
+    "last_verified": {
+      "utc_us": 1797206421000000,
+      "uncertainty_us": 350,
+      "block": 0,
+      "boot_us": 15000000
+    },
+    "first_verified": {
+      "utc_us": 1797206430000000,
+      "uncertainty_us": 350,
+      "block": 0,
+      "boot_us": 8000000
+    }
+  },
+  "scope_utc_us": [
+    1797206421500000,
+    1797206421700000
+  ],
+  "boot_ranges": {
+    "0000000000000079": {
+      "families": [
+        {
+          "folder": "000-00000001",
+          "records": 460,
+          "first_us": 2000000,
+          "last_us": 15210000,
+          "min_us": 1995000,
+          "max_us": 15210000
+        }
+      ],
+      "min_us": 1995000,
+      "max_us": 15210000,
+      "zero_bounds": [
+        1797206405998650,
+        1797206406001350
+      ],
+      "first_bounds": [
+        1797206407994148,
+        1797206407995852
+      ],
+      "last_bounds": [
+        1797206421209597,
+        1797206421210403
+      ]
+    },
+    "000000000000007a": {
+      "families": [
+        {
+          "folder": "001-00000002",
+          "records": 460,
+          "first_us": 2000000,
+          "last_us": 19210000,
+          "min_us": 1995000,
+          "max_us": 19210000
+        }
+      ],
+      "min_us": 1995000,
+      "max_us": 19210000,
+      "zero_bounds": [
+        1797206421997650,
+        1797206422002350
+      ],
+      "first_bounds": [
+        1797206423993148,
+        1797206423996852
+      ],
+      "last_bounds": [
+        1797206441209597,
+        1797206441210403
+      ]
+    }
+  },
+  "attribution": "UNRESOLVED without independent powered reset and F1 evidence",
+  "automatic_release": false,
+  "status": "REVIEW ONLY"
+}
