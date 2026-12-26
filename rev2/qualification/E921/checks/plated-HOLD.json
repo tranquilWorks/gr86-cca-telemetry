@@ -1,0 +1,112 @@
+{
+  "K10": {
+    "film_without_dates_sha256": {
+      "GR86_Rev1-B_Cu.gbl": "64374257a2c77e8ac7b4f7d6fbbc9d7764d0837bf8afcac2e7e6b8b72806089a",
+      "GR86_Rev1-F_Cu.gtl": "fb1ab78dd7d4f53b34acc29e7525659bdcb7bcccddb454061fad92cf43f19510",
+      "GR86_Rev1-In1_Cu.g1": "8ad3e4d3b426ab83a5e17411ee7a66b658758cd4a8974900b89ac4dff59666ae",
+      "GR86_Rev1-In2_Cu.g2": "894cf290559376227e3e95f7340774395412b8abc9b69a694833f5a164c5838c",
+      "GR86_Rev1-In3_Cu.g3": "b4304b41376b349b07c866dacb6ec06a7f02bfdc0cd867a2ae1b95fd562061bf",
+      "GR86_Rev1-In4_Cu.g4": "0089f9bb0a7d3de2642ceeb62b4bea2803f0187753cb6ba48acc19bcad8ad5bb",
+      "GR86_Rev1-NPTH.drl": "349de5036b68bb05e9b8bded2bc128f754eea343575bbd78907da57d2ba1c993",
+      "GR86_Rev1-PTH.drl": "6a4039d3fdbe47a36be10843806eca86387f437d83836058eea91b27432cd089"
+    },
+    "layers": {
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
+    },
+    "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+    "nets": 324,
+    "opens": {},
+    "plated_barrels": 955,
+    "records": {
+      "317": 955,
+      "327": 1356,
+      "367": 21
+    },
+    "shorts": [],
+    "test_sha256": "289964c1aa59dc099af4075355c629260f2c6fbd9e9089dfd5e226adbb15c801",
+    "unmatched": [],
+    "unprobed_conductive_groups": 0,
+    "unprobed_islands": [],
+    "version": "10.0.6"
+  },
+  "K9": {
+    "film_without_dates_sha256": {
+      "GR86_Rev1-B_Cu.gbl": "a9e585415542cb098732034689e09cd50b8ec656d0b1cd65c3b45c0078201956",
+      "GR86_Rev1-F_Cu.gtl": "422764d3fb686e7095f6f4ea9b0973c95790a39dd7cd21de4a07f13473a44c83",
+      "GR86_Rev1-In1_Cu.g1": "b7ffc1b4f2be0c36d9c12f6b259b0c44c0f0dfa2af95314ee7dc780f5f372ca6",
+      "GR86_Rev1-In2_Cu.g2": "592c9265419ace600685b01bd3a51686a326fea01e929a241b71259663ffc6f9",
+      "GR86_Rev1-In3_Cu.g3": "19b556d2cb3b47bdf4783ff4878a50aaae9f8b283bf0a736a9570f223bf2d351",
+      "GR86_Rev1-In4_Cu.g4": "1ff9a3070c0986b109a87238576c6708959fcecec2bf85e215597a2138c82237",
+      "GR86_Rev1-NPTH.drl": "bc766623d75b10c8b851554be3b7df91e2bc3d23beb9abb19b64b6d07a2035cf",
+      "GR86_Rev1-PTH.drl": "9d5035a6c5e88b5a35fe7ec63ab1a9b4e8d06cbb837ba01abfcd6049c98c35ba"
+    },
+    "layers": {
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
+    },
+    "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+    "nets": 324,
+    "opens": {},
+    "plated_barrels": 955,
+    "records": {
+      "317": 955,
+      "327": 1356,
+      "367": 21
+    },
+    "shorts": [],
+    "test_sha256": "289964c1aa59dc099af4075355c629260f2c6fbd9e9089dfd5e226adbb15c801",
+    "unmatched": [],
+    "unprobed_conductive_groups": 0,
+    "unprobed_islands": [],
+    "version": "9.0.9"
+  },
+  "ground": [
+    {
+      "K10_mm2": 5551.16947535,
+      "K9_mm2": 5551.16947535,
+      "layer": "F.Cu",
+      "xor_mm2": 0.0
+    },
+    {
+      "K10_mm2": 8133.87813568,
+      "K9_mm2": 8133.87813568,
+      "layer": "In1",
+      "xor_mm2": 0.0
+    },
+    {
+      "K10_mm2": 4591.6566907,
+      "K9_mm2": 4591.6566907,
+      "layer": "In2",
+      "xor_mm2": 0.0
+    },
+    {
+      "K10_mm2": 4535.13847731,
+      "K9_mm2": 4535.13847731,
+      "layer": "In3",
+      "xor_mm2": 0.0
+    },
+    {
+      "K10_mm2": 8151.6605314,
+      "K9_mm2": 8151.6605314,
+      "layer": "In4",
+      "xor_mm2": 0.0
+    },
+    {
+      "K10_mm2": 5501.34550829,
+      "K9_mm2": 5501.34550829,
+      "layer": "B.Cu",
+      "xor_mm2": 0.0
+    }
+  ],
+  "native_extract_sha256": "9a66237acc6e94e3c7d3c7d281e4b178fb7fd6231aae0c5a808a4466b83355fa",
+  "pcb_sha256": "850649c09b11b72e7dd8eb3f24f36a52134e215d7b8f388cf9e83bbd53016e91"
+}

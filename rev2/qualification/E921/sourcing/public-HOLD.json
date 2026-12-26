@@ -1,0 +1,95 @@
+{
+  "as_of_UTC": "2026-12-26",
+  "basis": "USD components only. Public totals include blocked and historical list prices. No actual inventory, landed cost, storage or release is proven. Validate formal receipts separately.",
+  "conditional_estimates": {
+    "USD_pool": {
+      "priced": 0,
+      "subtotal": null,
+      "total": null
+    },
+    "USD_separate": {
+      "priced": 0,
+      "subtotal": null,
+      "total": null
+    }
+  },
+  "input_sha256": {
+    "intake": "2c2220a551102647f2620d879d7131950f163b845d2ee40e33500bd2224a3740",
+    "lots": "f3f65e698924053bbb7e5b12a2193b3d12d6eb5fb59f5ff43f2189a2277c04eb",
+    "public": "f66d4657a071a8576f4c36549942228fc3116b1f6815d149a2531fc3d06205d6"
+  },
+  "lines": 217,
+  "net_each": 11250,
+  "public_dates": [
+    "2026-12-26"
+  ],
+  "public_estimates": {
+    "USD_A": {
+      "priced": 217,
+      "subtotal": "6319.6212",
+      "total": "6319.6212"
+    },
+    "USD_B": {
+      "priced": 217,
+      "subtotal": "6319.6212",
+      "total": "6319.6212"
+    },
+    "USD_pool": {
+      "priced": 217,
+      "subtotal": "10870.2799",
+      "total": "10870.2799"
+    },
+    "USD_separate": {
+      "priced": 217,
+      "subtotal": "12639.2424",
+      "total": "12639.2424"
+    },
+    "buy_A": {
+      "priced": 217,
+      "subtotal": 91774,
+      "total": 91774
+    },
+    "buy_B": {
+      "priced": 217,
+      "subtotal": 91774,
+      "total": 91774
+    },
+    "buy_pool": {
+      "priced": 217,
+      "subtotal": 97818,
+      "total": 97818
+    },
+    "buy_separate": {
+      "priced": 217,
+      "subtotal": 183548,
+      "total": 183548
+    },
+    "net_annual_USD": {
+      "priced": 217,
+      "subtotal": "10257.0050",
+      "total": "10257.0050"
+    },
+    "net_each_USD": {
+      "priced": 217,
+      "subtotal": "5530.0300",
+      "total": "5530.0300"
+    }
+  },
+  "public_issues": {
+    "AUTOMATED_SMT_UNCONFIRMED": 1,
+    "BRAND_ALIAS": 79,
+    "BUY_DISABLED_OR_UNKNOWN": 1,
+    "CAD_CODE_UNCONFIRMED": 9,
+    "FACTORY_THT_REVIEW": 6,
+    "HINT_SHORT_A": 75,
+    "HINT_SHORT_POOL": 79,
+    "HINT_SHORT_SEPARATE": 81,
+    "MOLEX_ZERO_CHECK_PLATING": 4,
+    "OEM_TRACE_MISSING": 1,
+    "PUBLIC_ONLY": 217
+  },
+  "public_zero_hint": 61,
+  "quote_rows": {},
+  "status": "HOLD",
+  "unquoted": 217
+}

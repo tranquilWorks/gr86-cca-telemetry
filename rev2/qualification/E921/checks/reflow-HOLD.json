@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "CGA3": 3,
+    "CGA4": 5,
+    "CRCW06": 2,
+    "CRCW06HP": 2,
+    "CRCW08HP": 1,
+    "CRCW12HP": 1,
+    "KEMET06": 6,
+    "KEMET08": 4,
+    "KEMET12": 2,
+    "Murata18": 75,
+    "Murata31": 3,
+    "Murata32": 2,
+    "PTFR06": 1,
+    "RN73H1J": 3,
+    "RU73X2A": 2,
+    "TNPW06": 21
+  },
+  "lands": 266,
+  "manufacturing": "HOLD",
+  "native_extract_sha256": "9a66237acc6e94e3c7d3c7d281e4b178fb7fd6231aae0c5a808a4466b83355fa",
+  "negative_tests": 804,
+  "pcb_sha256": "850649c09b11b72e7dd8eb3f24f36a52134e215d7b8f388cf9e83bbd53016e91",
+  "shift_per_axis_mm": 0.175,
+  "tight_axis_mm": 0.05,
+  "tight_group": "RN73H1J",
+  "tight_yaw_degrees": 1,
+  "yaw_degrees": 2
+}

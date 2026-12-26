@@ -1,0 +1,104 @@
+(footprint "E912_WE_HCI1365"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "WE-HCI 1365 7443551600. Two 4.5 x 5.0 mm lands with 6.0 mm gap. Max 14.0 x 13.3 x 6.5 mm.")
+	(tags "7443551600 C6089378")
+	(property "Reference" "L**"
+		(at 0 -4 0)
+		(layer "F.Fab")
+		(uuid "b8833044-9829-54af-aa37-71a9d29c6b7a")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "E912_WE_HCI1365"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fa1e2938-a056-50e4-bdc3-d70062f74b22")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f687ddd4-3fd7-55a3-96ad-a158f2a7280d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "21519f01-fb0c-5d7b-af86-0d80bd29fb0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -6.9 -7.6)
+		(end 6.9 7.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a35f6fa8-bcb7-53cc-b9ec-fd547f24c762")
+	)
+	(fp_rect
+		(start -6.4 -6.5)
+		(end 6.4 6.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d9602560-2382-59e7-a63b-1a49d453fdb5")
+	)
+	(pad "1" smd roundrect
+		(at 0 -5.25)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05555555556)
+		(uuid "2d0b63f8-9f11-5875-b73c-a61d1b25e902")
+	)
+	(pad "2" smd roundrect
+		(at 0 5.25)
+		(size 5 4.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05555555556)
+		(uuid "84d76aaf-f833-5e96-a85d-7245c760f7fd")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/ENVELOPE_E912_WE_HCI1365.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
