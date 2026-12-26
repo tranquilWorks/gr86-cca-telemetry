@@ -65,7 +65,7 @@ def net_label(sheet,name,x,y):
             f'(uuid "{N.uid(sheet+str((name,x,y)))}"))')
 
 
-def trial_sheet():
+def trial_sheet(pattern=pattern,part=part,SECTIONS=SECTIONS):
     N.scratch()
     pattern()
     for sheet,net,prior,extra,x,y in SECTIONS:

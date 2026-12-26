@@ -14,6 +14,14 @@
 | Inspect calibration | [Instrument and switch budget](CALIBRATION.md), [applied network](../oil_study/README.md), [meter alternatives](meter-HOLD.csv) and [thermal errors](temperature-HOLD.csv). Require simultaneous measurements, uncertainty through channel changes and independent readback after reboot. |
 | Preserve supply and cost | [Inductor](coil/README.md), [1 kΩ](cost/README.md), [10 kΩ](cost/TEN.md), [added automotive 1210](ten-source/README.md) and [D101 packing and two-lot cost](cost/practical/README.md), [exact fitted intake](../factory/INTAKE.md). Obtain dated JLCPCB allocations, confirmed manufacturing scope and a landed total for each lot. |
 
+## Issue 257 decisions
+
+The fitted project, controller code and accepted limits are unchanged from engineering issue 256. The following alternatives have no on-board or order status.
+
+* [U152 early disconnect](uv/README.md) includes two native KiCad layouts, two rejected copper joins and a reverse-blocking switch evaluation. [Restart](rejoin/README.md) and [short release commands](advance/README.md) explain why an apparently clean restart still allows backfeed.
+* [Four capacitor distributions](KEMET.md) separate storage before shutdown from recharge after a load transition. The [mounted socket test](d-window/README.md) and [transient shunt](ballast/README.md) retain all adverse controls.
+* [Sensor regulator and precision stage](cascade/README.md) compares three independent power paths, their inlet current, sequencing and additional factory burden. No option clears all assumed corners.
+
 ## Four earlier comparisons
 
 The [authoring harness](overlay.py) restores a pinned issue 254 geometry from the [native control](../design/controls/254.json.xz) and archived deltas. It creates a separate disposable project for each change. The label `issued` in these particular step tables refers to that control. The label `candidate` is the actual issue 256 comparator. [Audit the geometry](audit.py) before comparing the circuit responses. No generation writes over a parent drawing.
@@ -28,10 +36,10 @@ Use the [toolchain and full test procedure](../VERIFICATION.md) with assertions,
 
 ```sh
 python3 -B experiments/verify.py
-for part in static native steps sensor mixed recharge socket clamp launch window reverse
+for part in static native steps sensor mixed recharge socket clamp launch window reverse rejoin kemet interlock ballast cascade
 do
     python3 -B experiments/verify.py --full --part "$part" --jobs 3 || exit 1
 done
 ```
 
-Use an empty **parent** directory and pass a different, absent path to `--scratch` on the native and mixed invocations to retain the generated CAD. The default temporary directories are removed on exit. Commissioning requires separate authorization. All [16 dispositions](../bench/first-article/record.csv) remain blocked.
+Use an empty **parent** directory and pass a different, absent path to `--scratch` for the native, mixed, kemet and interlock invocations to retain the generated CAD. The default temporary directories are removed on exit. Commissioning requires separate authorization. All [16 dispositions](../bench/first-article/record.csv) remain blocked.

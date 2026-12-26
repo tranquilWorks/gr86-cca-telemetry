@@ -1,8 +1,10 @@
-# GR86 telemetry · Rev 2 E9.20 · issue 256
+# GR86 telemetry · Rev 2 E9.20 · issue 257
 
 **Engineering candidate. Both production lots of 25 are on HOLD.** All 87 inherited connections are routed. The electrical, mechanical and sourcing evidence still prevents an independent first-article decision. No order, submission, programming, hardware test or manufacturing release is authorized.
 
 [Findings, margins and next decisions](../../reviews/B3-E9/7459032/RESULTS.md) · [Progress and provenance](../../reviews/B3-E9/7459032/PROGRESS.md) · [Reproduction](VERIFICATION.md) · [File inventory](SHA256SUMS)
+
+**Issue 257 retains the fitted issue 256 hardware and binaries.** The [additional power checks](experiments/README.md#issue-257-decisions) reproduce the short-pulse, card-feed and startup failures. Neither of the supervisor layouts nor the four capacitor layouts is authorized for assembly.
 
 ## Design review
 

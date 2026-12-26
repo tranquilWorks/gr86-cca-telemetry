@@ -34,6 +34,7 @@ Use the pinned toolchains and dependencies in the linked subsystem instructions.
 | `ARDUINO_CLI`, `ARDUINO_CLI_CONFIG`, `ESP32_CORE`, `ESP32_TOOLS` | CLI 1.3.1, its configuration, esp32 3.3.6 core directory and Arduino esp32 tools. Keep the vendored NimBLE-Arduino 2.3.6 and the [specified image recipes](images/README.md). |
 | `TI_63070_MODEL`, `TS3USB221A_MODEL` | External TI model archives [SLVMBP8A](experiments/sensor/README.md) and [SCDM218](experiments/CLOCK.md). The latter supplies evidence for a different RF switch, with limits on transfer. |
 | `TY_MLCC_MODELS` | External directory of 259 public models with pinned responses, including the [133 baseline](experiments/BIAS.md) and [two sets of 63](experiments/TEN.md). |
+| `KEMET_YSIM` | Local Y-SIM responses for [eleven KEMET part numbers](experiments/KEMET.md#repeat-and-inspect). Required only for full capacitor model regeneration. |
 
 The following groups may be run separately against the **same clean tree**. Do not run the regeneration or recording variants that overwrite issued files as a check.
 
@@ -53,6 +54,19 @@ git status --short
 * **Auxiliary** reruns the [logic rail, GNSS and discharge](auxiliary/README.md) and [hardware inhibit](interlock/README.md) including the displaced controller as an adverse control. For interrupted long jobs use the subsystem's independent generation and comparison steps. A partial cache or unexamined successful process exit cannot attest an entire sweep.
 * **Case** checks [mechanical and thermal assumptions](case/README.md) and the independent [live source](case/SOURCE.md). Compare insulation, contact load, sink and enclosure limits with the exact proposed construction.
 * **Experiments** compares the issued design with [isolated circuit and layout trials](experiments/README.md), including 37 conductor meshes, four original native variants and three mixed-bank projects. It also runs the socket, startup, recharge, thermal, supplier and calibration controls. Full reproduction needs the pinned external data in the table above. Use the [separate commands](experiments/README.md#repeat-from-e920) to split the run. Preserve every group including any retained adverse case. A successful comparison means that the trials reproduced. The alternatives have no issued factory configuration.
+
+## Reproduce the issue 257 decisions
+
+Run only the affected parts for a scoped replay. The [experiment index](experiments/README.md) gives the full sequence. The base readback checks the saved reductions, identity and negative controls. All commands below start in E920.
+
+| Check | Command and dependencies |
+|---|---|
+| X monitor and early release | `python3 -B experiments/verify.py --full --part interlock --jobs 3` regenerates both [supervisor layouts](experiments/uv/README.md) and performs the 429 switched trials, 72 gate decks and the event cross-check. The preceding X-only switched cases are in `--part rejoin`. |
+| Cross-check with a GPU | `python3 -B experiments/overlap_draw.py --cuda` uses PyTorch with CUDA for the independent double-precision event calculation. The standard replay runs the same criteria under NumPy with `"$CAM" -B experiments/overlap_draw.py`. The A100 result must agree on all 182 individual profile counts, both current debits and all aggregate counts. |
+| Capacitors and card | `python3 -B experiments/verify.py --full --part kemet --jobs 2` needs the [matched local Y-SIM files](experiments/KEMET.md#repeat-and-inspect) under `KEMET_YSIM`. It includes all four temporary layouts and the 734 D-window trajectories. The [host shunt](experiments/ballast/README.md) comparison is `--part ballast`. |
+| Sensor stage | `python3 -B experiments/verify.py --full --part cascade` checks [the input feed, voltage reference, power loss and dynamic results](experiments/cascade/README.md). |
+
+The trials require no target connection. Treat successful reproduction of an overcurrent waveform as an open electrical failure. Do not use an alternative board, revised capacitor ledger or test stencil as an order file.
 
 ## Controls and provenance
 

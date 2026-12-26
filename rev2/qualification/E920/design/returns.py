@@ -15,7 +15,7 @@ import numpy as np
 import shapely as sh
 from plotted import E,authority,BASE,F,check,sha
 
-def codes(b):
+def codes(b,*,uv=False,dual=False):
     def read(path):
         with (BASE/path).open() as f:return list(csv.DictReader(f))
     groups={r['net']:r['function'] for r in read('qualification/classes.csv')}
@@ -32,6 +32,17 @@ def codes(b):
         for n in nets.split():
             default.remove(n)
             groups[n]=fn
+    if uv:
+        for net,kind in (('ISO_SENSE','feedback'),('ISO_TRIM','feedback'),
+                         ('ISO_DELAY','switch'),('ISO_OK','switch')):
+            name='/Power_3V3/'+net
+            default.remove(name)
+            groups[name]=kind
+    if dual:
+        assert uv
+        for name,kind in (('ISO_PERMIT','switch'),('/Power_5V/UV_TAP','feedback'),('/Power_5V/UV_LEG','feedback')):
+            default.remove(name)
+            groups[name]=kind
     assert not default,default
     original={r['net'] for r in read('review/cam-returns.csv')}
     original.update('OIL_OVP OIL_DVDT PORT_FAULT_N PROTECTED_12V REV_BLOCKED_12V FUSED_12V 3V3_ISO_ENABLE 3V3_ENABLE 3V3_ISO_IN 3V3_VIN GPS_5V_IN 5V_SOURCE'.split())
@@ -64,9 +75,9 @@ def copper(folder):
     for p in g:sh.prepare(p)
     return g
 
-def study(b,g):
+def study(b,g,*,uv=False,dual=False):
     local=clearance(b)
-    group,selected=codes(b)
+    group,selected=codes(b,uv=uv,dual=dual)
     netlist=defaultdict(list)
     usb=[]
     runs=[]
@@ -120,14 +131,14 @@ def study(b,g):
     gaps.sort(key=lambda r:-r['length_mm'])
     return runs,gaps,usb,joined,outside
 
-def stitches(b,g):
+def stitches(b,g,*,expected_stitches=356):
     # A candidate stitch must actually bridge the reference foils in the Gerber.
     stitches=[v for v in b['v'] if v['n']=='GND']
     both=[]
     for v in stitches:
         ann=sh.Point(v['xy']).buffer(v['w']/2)
         if all(ann.intersection(g[l]).area>.10 for l in (1,4)):both.append(v['xy'])
-    assert len(stitches)==len(both)==356
+    assert len(stitches)==len(both)==expected_stitches
     for xy in both:
         circumference=sh.Point(xy).buffer(.23,quad_segs=64).exterior
         assert all(g[l].covers(circumference) for l in (1,4)),xy
@@ -157,13 +168,18 @@ def profiles(g,gaps,path):
                 spans=[sorted((project(p.coords[0]),project(p.coords[-1]))) for p in pieces(line.intersection(foil))]
                 print(len(spans),*(x for pair in spans for x in pair),file=f)
 
-def scrutiny(b,runs,gaps,usb,joined,outside):
+def scrutiny(b,runs,gaps,usb,joined,outside,*,expected_selected=1964,uv_gaps=None,dual=False):
     # Keep the E9.13 selection and clearances unchanged. Additional
     # classifications below only explain newly inventoried slow nets.
     critical=[r for r in gaps if r['selected']]
-    assert len({r['net'] for r in runs})==262
-    assert len({r['net'] for r in runs if r['selected']})==151
-    assert sum(r['selected'] for r in runs)==1964 and len(critical)==653,(len(critical),sum(r['selected'] for r in runs))
+    new={'/Power_3V3/'+k for k in ('ISO_OK','ISO_SENSE','ISO_DELAY','ISO_TRIM')} if uv_gaps is not None else set()
+    if dual:
+        assert uv_gaps is not None
+        new.update(('ISO_PERMIT','/Power_5V/UV_TAP','/Power_5V/UV_LEG'))
+    assert new<={r['net'] for r in runs if r['selected']}
+    assert len({r['net'] for r in runs})==262+len(new)
+    assert len({r['net'] for r in runs if r['selected']})==151+len(new)
+    assert sum(r['selected'] for r in runs)==expected_selected and len(critical)==(653 if uv_gaps is None else uv_gaps),(len(critical),sum(r['selected'] for r in runs))
     assert all(r['disposition']=='local antipad' or r['net']=='DISPLAY_EFUSE_RTN'
                for r in critical)
     assert not any(r['nonlocal_mm']>1e-6 for r in critical if r['net']!='DISPLAY_EFUSE_RTN')
@@ -230,7 +246,7 @@ def scrutiny(b,runs,gaps,usb,joined,outside):
                 longest_continuous_mm=round(max(joined)[0],7),
                 longest_clock_mm=round(max(q[0] for q in joined if q[1]=='CAN2_SCK'),7))
 
-def fields(work,selected,write):
+def fields(work,selected,write,*,sink=check):
     # Fixed 2D dielectric experiment at the point of largest projection
     # miss for each selected segment. Secondary reference is reported
     # separately. This does not approximate an L3 power pour as ground.
@@ -250,7 +266,7 @@ def fields(work,selected,write):
         assert abs(float(row['charge_residual']))<.001
         assert abs(sum(float(v) for key,v in row.items() if key.endswith('_fraction'))-1)<.001
         row.update(segment=r['id'],net=r['net'],gap_mm=r['length_mm'],disposition=r['disposition'])
-    check('si/fields-HOLD.csv',rows,write)
+    sink('si/fields-HOLD.csv',rows,write)
     return dict(kernel=sha(src.read_bytes()),profiles=sha((work/'profiles.txt').read_bytes()),
                 plate_control_pF_m=1305.01,solutions=len(rows),coarse=len(selected),
                 min_restored_ratio=min(float(r['ratio']) for r in rows),

@@ -1,0 +1,106 @@
+{
+  "all_openings": 1841,
+  "all_segments": 5017,
+  "audit": {
+    "all_inventory": {
+      "actual high voltage antipad": 75,
+      "excess at clearance edge": 4,
+      "isolated reference DISPLAY_EFUSE_RTN": 7,
+      "isolated reference OIL_EFUSE_RTN": 25,
+      "own pin or via": 1730
+    },
+    "longest_clock_mm": 0.4505,
+    "longest_continuous_mm": 4.2718111,
+    "max_secondary_segment_mm": 0.0,
+    "primary_USB_nonlaunch_mm": 0.0,
+    "secondary_USB_nonlaunch_mm": 0.0,
+    "selected": {
+      "isolated display return": 15,
+      "local antipad": 638
+    },
+    "unclassified_by_original_clearances": 104
+  },
+  "continuity": {
+    "nets": 324,
+    "plated_barrels": 964,
+    "records": {
+      "317": 964,
+      "327": 1376,
+      "367": 21
+    },
+    "sorted_test_sha256": "744f0bc4db6c5cbf8793c0a17a796ef6c159016a4f2d6e10889013a1606b9716"
+  },
+  "field": {
+    "coarse": 653,
+    "kernel": "2dea493a92419da9a7aa1cc359e41157d4288fe56bb355c4bde7512f8d3d40bb",
+    "largest_refinement_delta": 0.013707354100000013,
+    "max_residual": 3.415818707e-06,
+    "min_restored_ratio": 0.2825460568,
+    "plate_control_pF_m": 1305.01,
+    "profiles": "9b61e04b490186f85f85040fb5404607e6ae5c077171dd48d0855cb1f31be363",
+    "solutions": 663
+  },
+  "geometry": "13c36c864015b5f8819378dded7a99e27172f5dc14b98ff8d17bbe63ad9a3218",
+  "ground": [
+    [
+      5526.01631022,
+      5526.01631022,
+      0.0
+    ],
+    [
+      8131.04617722,
+      8131.04617722,
+      0.0
+    ],
+    [
+      4590.66075156,
+      4590.66075156,
+      0.0
+    ],
+    [
+      4529.17209718,
+      4529.17209718,
+      0.0
+    ],
+    [
+      8148.82857293,
+      8148.82857293,
+      0.0
+    ],
+    [
+      5478.51560731,
+      5478.51560731,
+      0.0
+    ]
+  ],
+  "longest": "SENSOR_REG",
+  "selected": 1965,
+  "selected_openings": 653,
+  "solved_sections": "a15e6ae051f322f64b492a5e2805e511352ffdcd825a44f92166d4b351e61d4a",
+  "status": "DISPOSABLE / HOLD",
+  "stitch_max_mm": {
+    "CAN2_SCK": {
+      "issue": 1.1507027,
+      "trial": 1.1507027
+    },
+    "CAN_TX_MCU": {
+      "issue": 1.8198149,
+      "trial": 1.8198149
+    },
+    "CORE_RAILS_GOOD": {
+      "issue": 4.3828679,
+      "trial": 4.3828679
+    },
+    "SD_": {
+      "issue": 3.501362,
+      "trial": 3.501362
+    },
+    "USB_D": {
+      "issue": 1.817412,
+      "trial": 1.817412
+    }
+  },
+  "stitch_population": 551,
+  "stitches": 361,
+  "worst_slow_excess_mm": 0.08463727
+}

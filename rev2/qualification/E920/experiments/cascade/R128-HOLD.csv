@@ -1,0 +1,37 @@
+slot,limit,old_A,full_credit_mA,credit_reconstructible,post_A,raw_spare_mA,at_accepted_input_mW,exact_new_via_mA,gate
+RT only,simultaneous load,0.868025775,0,True,0.868025775,61.974225,4426.9314525,61.974225,new raw capture
+RT only,simultaneous load,0.868025775,116.53225806,True,0.75149351694,178.50648306,3832.6169364,178.50648306,new raw capture
+RT only,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+RT only,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+RT only,912 external,0.956031978,0,True,0.956031978,-26.031978,4875.7630878,0,new raw capture
+RT only,912 external,0.956031978,116.53225806,False,0.83949971994,90.500280065,4281.4485717,90.500280065,new raw capture
+old SD budget,simultaneous load,0.864603797,0,True,0.864603797,65.396203,4409.4793647,65.396203,new raw capture
+old SD budget,simultaneous load,0.864603797,116.53225806,True,0.74807153894,181.92846106,3815.1648486,181.92846106,new raw capture
+old SD budget,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+old SD budget,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+old SD budget,912 external,0.95261,0,True,0.95261,-22.61,4858.311,0,new raw capture
+old SD budget,912 external,0.95261,116.53225806,False,0.83607774194,93.922258065,4263.9964839,93.922258065,new raw capture
+before R164 and R1408,simultaneous load,0.869025775,0,True,0.869025775,60.974225,4432.0314525,60.974225,new raw capture
+before R164 and R1408,simultaneous load,0.869025775,116.53225806,True,0.75249351694,177.50648306,3837.7169364,177.50648306,new raw capture
+before R164 and R1408,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+before R164 and R1408,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+before R164 and R1408,912 external,0.957031978,0,True,0.957031978,-27.031978,4880.8630878,0,new raw capture
+before R164 and R1408,912 external,0.957031978,116.53225806,False,0.84049971994,89.500280065,4286.5485717,89.500280065,new raw capture
+before R164 and R1408 with leakage,simultaneous load,0.870695775,0,True,0.870695775,59.304225,4440.5484525,59.304225,new raw capture
+before R164 and R1408 with leakage,simultaneous load,0.870695775,116.53225806,True,0.75416351694,175.83648306,3846.2339364,175.83648306,new raw capture
+before R164 and R1408 with leakage,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+before R164 and R1408 with leakage,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+before R164 and R1408 with leakage,912 external,0.958701978,0,True,0.958701978,-28.701978,4889.3800878,0,new raw capture
+before R164 and R1408 with leakage,912 external,0.958701978,116.53225806,False,0.84216971994,87.830280065,4295.0655717,87.830280065,new raw capture
+fitted,simultaneous load,0.869510775,0,True,0.869510775,60.489225,4434.5049525,60.489225,new raw capture
+fitted,simultaneous load,0.869510775,116.53225806,True,0.75297851694,177.02148306,3840.1904364,177.02148306,new raw capture
+fitted,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+fitted,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+fitted,912 external,0.957516978,0,True,0.957516978,-27.516978,4883.3365878,0,new raw capture
+fitted,912 external,0.957516978,116.53225806,False,0.84098471994,89.015280065,4289.0220717,89.015280065,new raw capture
+leakage + R413 stress,simultaneous load,0.871180775,0,True,0.871180775,58.819225,4443.0219525,58.819225,new raw capture
+leakage + R413 stress,simultaneous load,0.871180775,116.53225806,True,0.75464851694,175.35148306,3848.7074364,175.35148306,new raw capture
+leakage + R413 stress,912 inclusive,0.93,0,True,0.93,0,4743,0,new raw capture
+leakage + R413 stress,912 inclusive,0.93,116.53225806,False,0.81346774194,116.53225806,4148.6854839,116.53225806,new raw capture
+leakage + R413 stress,912 external,0.959186978,0,True,0.959186978,-29.186978,4891.8535878,0,new raw capture
+leakage + R413 stress,912 external,0.959186978,116.53225806,False,0.84265471994,87.345280065,4297.5390717,87.345280065,new raw capture

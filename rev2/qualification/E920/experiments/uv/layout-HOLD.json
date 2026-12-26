@@ -1,0 +1,402 @@
+{
+  "access": {
+    "C407": [
+      [
+        0.635,
+        "C411"
+      ],
+      [
+        0.501002,
+        "R188"
+      ]
+    ],
+    "TP154": [
+      1.46,
+      "C187",
+      "TP154"
+    ],
+    "limiting": [
+      1.254999,
+      "TP402",
+      "TP401"
+    ],
+    "nearest": {
+      "C168": [
+        0.16,
+        "R187"
+      ],
+      "C186": [
+        0.18,
+        "R186"
+      ],
+      "C187": [
+        0.165,
+        "U155"
+      ],
+      "R162": [
+        0.17,
+        "R163"
+      ],
+      "R163": [
+        0.17,
+        "R162"
+      ],
+      "R186": [
+        0.18,
+        "C186"
+      ],
+      "R187": [
+        0.15,
+        "R188"
+      ],
+      "R188": [
+        0.15,
+        "R187"
+      ],
+      "R189": [
+        0.44875,
+        "TP152"
+      ],
+      "U155": [
+        0.165,
+        "C187"
+      ]
+    },
+    "opposite_pin_mm": 3.934331,
+    "probes": 40
+  },
+  "board": "53b1708a276b4f7925138824dfe574060ec58ec28687ce0555104f83be153cd2",
+  "drc": 0,
+  "erc": 0,
+  "etch": [
+    "as_drawn",
+    "foil80",
+    "extra75"
+  ],
+  "factory": {
+    "added": [],
+    "factory_TH": 10,
+    "lands": {
+      "C168.1": {
+        "body_control": "C132.1",
+        "edge_um": 3.9836,
+        "limit_mm": 0.2842159,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0034126,
+        "print_ratio_120um": 2.1513605
+      },
+      "C168.2": {
+        "body_control": "C132.2",
+        "edge_um": 3.9836,
+        "limit_mm": 0.2842159,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0034126,
+        "print_ratio_120um": 2.1513605
+      },
+      "C186.1": {
+        "body_control": "C1414.1",
+        "edge_um": 1.56159,
+        "limit_mm": 0.2567372,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0010937,
+        "print_ratio_120um": 1.5092145
+      },
+      "C186.2": {
+        "body_control": "C1414.2",
+        "edge_um": 1.56159,
+        "limit_mm": 0.2567372,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0010937,
+        "print_ratio_120um": 1.5092145
+      },
+      "C187.1": {
+        "body_control": "C135.1",
+        "edge_um": 1.56159,
+        "limit_mm": 0.2567372,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0010937,
+        "print_ratio_120um": 1.5092145
+      },
+      "C187.2": {
+        "body_control": "C135.2",
+        "edge_um": 1.56159,
+        "limit_mm": 0.2567372,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0010937,
+        "print_ratio_120um": 1.5092145
+      },
+      "R162.1": {
+        "body_control": "R808.1",
+        "edge_um": 3.7966,
+        "limit_mm": 0.2954628,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0032635,
+        "print_ratio_120um": 2.0909177
+      },
+      "R162.2": {
+        "body_control": "R808.2",
+        "edge_um": 3.7966,
+        "limit_mm": 0.2954628,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0032635,
+        "print_ratio_120um": 2.0909177
+      },
+      "R163.1": {
+        "body_control": "R523.1",
+        "edge_um": 4.11341,
+        "limit_mm": 0.4341002,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0024516,
+        "print_ratio_120um": 2.6038713
+      },
+      "R163.2": {
+        "body_control": "R523.2",
+        "edge_um": 4.11341,
+        "limit_mm": 0.4341002,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.2,
+        "overprint": 0.0024516,
+        "print_ratio_120um": 2.6038713
+      },
+      "R186.1": {
+        "body_control": "R185.1",
+        "edge_um": 3.84307,
+        "limit_mm": 0.2167525,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0043994,
+        "print_ratio_120um": 1.9156947
+      },
+      "R186.2": {
+        "body_control": "R185.2",
+        "edge_um": 3.84307,
+        "limit_mm": 0.2167525,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0043994,
+        "print_ratio_120um": 1.9156947
+      },
+      "R187.1": {
+        "body_control": "R156.1",
+        "edge_um": 3.84307,
+        "limit_mm": 0.2167525,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0043994,
+        "print_ratio_120um": 1.9156947
+      },
+      "R187.2": {
+        "body_control": "R156.2",
+        "edge_um": 3.84307,
+        "limit_mm": 0.2167525,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0043994,
+        "print_ratio_120um": 1.9156947
+      },
+      "R188.1": {
+        "body_control": "R1111.1",
+        "edge_um": 4.11341,
+        "limit_mm": 0.3465849,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0024516,
+        "print_ratio_120um": 2.6038713
+      },
+      "R188.2": {
+        "body_control": "R1111.2",
+        "edge_um": 4.11341,
+        "limit_mm": 0.3465849,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0024516,
+        "print_ratio_120um": 2.6038713
+      },
+      "R189.1": {
+        "body_control": "R811.1",
+        "edge_um": 3.7966,
+        "limit_mm": 0.2954628,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0032635,
+        "print_ratio_120um": 2.0909177
+      },
+      "R189.2": {
+        "body_control": "R811.2",
+        "edge_um": 3.7966,
+        "limit_mm": 0.2954628,
+        "mask_contains_paste": false,
+        "min_extent_100um": 0.1,
+        "overprint": 0.0032635,
+        "print_ratio_120um": 2.0909177
+      }
+    },
+    "physical": 68,
+    "placements": 457,
+    "placements_digest": "5f5824d2d63a619d7e25f86ac38a7bc35ca65d1e7f627b53bd1e1a145524cef8",
+    "removed": [],
+    "sides": {
+      "Bottom": {
+        "mask_web_mm": 0.15,
+        "prints": 726,
+        "smt": 263
+      },
+      "DSE": {
+        "gap_mm": {
+          "Cu": 0.165,
+          "mask": 0.15,
+          "paste": 0.25
+        },
+        "max_overprint": 0.0037696,
+        "min_ratio_at_125um": 0.7622437
+      },
+      "Top": {
+        "mask_web_mm": 0.15,
+        "prints": 607,
+        "smt": 184
+      }
+    },
+    "via_faces": 69
+  },
+  "nets": 329,
+  "opens": 0,
+  "parent": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
+  "parity": 0,
+  "parts": [
+    {
+      "angle": 90.0,
+      "code": "C2482678",
+      "land": "RevB:R_0603_1608Metric",
+      "part": "RNCF0603TKW10K0",
+      "reference": "R186",
+      "side": "F",
+      "xy": [
+        27.475,
+        1.63
+      ]
+    },
+    {
+      "angle": 180.0,
+      "code": "C6408099",
+      "land": "RevB:R_0603_1608Metric",
+      "part": "RNCF0603TKW2K00",
+      "reference": "R187",
+      "side": "F",
+      "xy": [
+        26.95,
+        -2.45
+      ]
+    },
+    {
+      "angle": 0.0,
+      "code": "C844816",
+      "land": "RevB:R_0805_2012Metric",
+      "part": "CRCW0805120RFKEA",
+      "reference": "R188",
+      "side": "F",
+      "xy": [
+        26.805,
+        -4.27
+      ]
+    },
+    {
+      "angle": 0.0,
+      "code": "C2075111",
+      "land": "RevB:E920_TNPW_0603",
+      "part": "TNPW06034K53BEEA",
+      "reference": "R189",
+      "side": "B",
+      "xy": [
+        31.1,
+        1.56
+      ]
+    },
+    {
+      "angle": 0.0,
+      "code": "C1854563",
+      "land": "RevB:E920_TNPW_0603",
+      "part": "TNPW060353K6BEEA",
+      "reference": "R162",
+      "side": "F",
+      "xy": [
+        34.89,
+        -3.97
+      ]
+    },
+    {
+      "angle": 180.0,
+      "code": "C7293491",
+      "land": "RevB:R_0805_2012Metric",
+      "part": "RNCF0805TKW16K0",
+      "reference": "R163",
+      "side": "F",
+      "xy": [
+        34.915,
+        -5.83
+      ]
+    },
+    {
+      "angle": 180.0,
+      "code": "C1845657",
+      "land": "RevB:E920_KEMET_0603",
+      "part": "C0603C152F5GACAUTO",
+      "reference": "C168",
+      "side": "F",
+      "xy": [
+        26.95,
+        -0.82
+      ]
+    },
+    {
+      "angle": 180.0,
+      "code": "C85864",
+      "land": "RevB:E920_MURATA_1608",
+      "part": "GCM188R71H104KA57D",
+      "reference": "C186",
+      "side": "F",
+      "xy": [
+        29.625,
+        1.56
+      ]
+    },
+    {
+      "angle": -90.0,
+      "code": "C3011694",
+      "land": "RevB:E920_MURATA_1608",
+      "part": "GCM1885C2A271FA16D",
+      "reference": "C187",
+      "side": "F",
+      "xy": [
+        31.735,
+        -0.65
+      ]
+    },
+    {
+      "angle": 90.0,
+      "code": "C1849511",
+      "land": "RevB:E920_DSE0006A",
+      "part": "TPS3703E4080DSERQ1",
+      "reference": "U155",
+      "side": "F",
+      "xy": [
+        29.83,
+        -1.475
+      ]
+    }
+  ],
+  "pins": 1408,
+  "status": "UNFITTED / HOLD",
+  "tools": [
+    "9.0.9",
+    "10.0.6"
+  ]
+}

@@ -2,6 +2,8 @@
 
 **Do not order either lot.** [Finding-by-finding decisions](B3-E9/7459032/RESULTS.md) · [Work log](B3-E9/7459032/PROGRESS.md) · [Candidate](../qualification/E920/README.md) · [Circuit](../qualification/E920/checks/E920-HOLD.pdf) · [Placements](../qualification/E920/checks/placement-HOLD.pdf) · [Reproduction](../qualification/E920/VERIFICATION.md)
 
+Issue 257 leaves the fitted board and firmware unchanged. The [latest engineering decisions](B3-E9/7459032/RESULTS.md#issue-257-power-decisions) cover U152 backfeed, SD recharge current, capacitor tolerances and the separate sensor supply. The proposed changes still miss limits on short interruptions or load steps. Keep every trial out of the issued BOM.
+
 Issue 256 revises both oil inputs, moves R521 and corrects the sensor trim. It fixes an alarm race at first mount, keeps storage warnings visible under BLE load and strengthens the inspection sequence. The 40.7 kΩ monitor retains +6.025 mV in the 800 ns opening case. Releasing host load before the cut can still drive U801 past 244 mA. The [decision record](B3-E9/7459032/RESULTS.md) also identifies the sensor launch, input peaks, reverse transfer, clock, capacitance, thermal and sourcing gates. The issued layout has zero opens or parity errors. JLCPCB would fit 440 SMT and 10 through-hole parts including C407. Only U401 is owner-fitted. Both lots, the independent first-article decision and all 16 physical dispositions remain on HOLD.
 
 ## GR86 Rev 2 • E9.19 power and recorder integration • HOLD

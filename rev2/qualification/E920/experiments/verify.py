@@ -183,11 +183,11 @@ def static(deep,jobs):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full',action='store_true')
-    parser.add_argument('--part',choices=('all','static','native','steps','sensor','mixed','recharge','socket','clamp','launch','window','reverse'),default='all')
+    parser.add_argument('--part',choices=('all','static','native','steps','sensor','mixed','recharge','socket','clamp','launch','window','reverse','rejoin','kemet','interlock','ballast','cascade'),default='all')
     parser.add_argument('--jobs',type=int,default=3)
     parser.add_argument('--scratch',type=Path,help='Keep native replay in a new external directory')
     opt=parser.parse_args()
-    if opt.scratch and (not opt.full or opt.part not in ('all','native','mixed')):
+    if opt.scratch and (not opt.full or opt.part not in ('all','native','mixed','kemet','interlock')):
         parser.error('The scratch directory is used only during a native replay.')
     if not __debug__ or not 1<=opt.jobs<=8 or (not opt.full and opt.part!='all'):
         parser.error('Enable assertions, use 1–8 workers and select individual parts only in full mode.')
@@ -211,6 +211,39 @@ def main():
     if opt.part in ('all','reverse'):
         run(CAM,'-B',HERE/'reverse/verify.py',
             *(['--deep','--jobs',str(min(2,opt.jobs))] if opt.full else []))
+    if opt.part in ('all','rejoin'):
+        run(CAM,'-B',HERE/'rejoin/verify.py',
+            *(['--deep','--jobs',str(min(2,opt.jobs))] if opt.full else []))
+    if opt.part in ('all','kemet'):
+        run(sys.executable,'-B',HERE/'k_supply.py',*(['--simulate'] if opt.full else []))
+        for source in ('compare','extend'):
+            run(sys.executable,'-B',HERE/'k-source'/(source+'.py'))
+        layouts={'k':'kemet','b':'balanced','c':'spread','d':'aged'}
+        with TemporaryDirectory() as tmp:
+            work=opt.scratch if opt.part=='kemet' and opt.scratch else Path(tmp)/'banks'
+            run(sys.executable,'-B',HERE/'k_stage.py',*(['--deep','--scratch',work] if opt.full else []))
+            for key,name in layouts.items():
+                run(CAM if opt.full else sys.executable,'-B',HERE/(key+'-mesh')/'verify.py',
+                    *([work/name/'sorted.json','--full','--jobs',str(min(2,opt.jobs))] if opt.full else []))
+        run(CAM if opt.full else sys.executable,'-B',HERE/'d-window/verify.py',
+            *(['--full','--jobs',str(min(2,opt.jobs))] if opt.full else []))
+    if opt.part in ('all','interlock'):
+        flags=['--full'] if opt.full else []
+        if opt.part=='interlock' and opt.scratch:
+            flags+=['--scratch',opt.scratch]
+        run(sys.executable,'-B',HERE/'uv/verify.py',*flags)
+        run(CAM,'-B',HERE/'advance/verify.py',
+            *(['--deep','--jobs',str(min(4,opt.jobs))] if opt.full else []))
+        run(CAM,'-B',HERE/'overlap_draw.py')
+    if opt.part in ('all','ballast'):
+        run(CAM,'-B',HERE/'ballast/verify.py',*(['--full'] if opt.full else []))
+        run(sys.executable,'-B',HERE/'current-sink/sink_check.py')
+        if opt.full:
+            run(CAM,'-B',HERE/'current-sink/replay.py')
+    if opt.part in ('all','cascade'):
+        run(sys.executable,'-B',HERE/'cascade/review.py',*(['--full'] if opt.full else []))
+        if opt.full:
+            run(sys.executable,'-B',HERE/'cascade/response.py')
     if opt.part in ('all','clamp'):
         run(CAM,'-B',HERE/'clock_extension.py','--jobs',str(min(4,opt.jobs)),
             *(['--simulate'] if opt.full else []))

@@ -1,0 +1,178 @@
+{
+  "DRC": 0,
+  "ERC": 0,
+  "codes": {
+    "approved": false,
+    "fitted_in_trial": 15,
+    "part": "C1210C106J3RACAUTO"
+  },
+  "etches": [
+    "as_drawn",
+    "foil80",
+    "extra75"
+  ],
+  "film": {
+    "Bottom": {
+      "apertures": 730,
+      "axial_margin_175_mm": 0.271189,
+      "mask_web_mm": 0.15,
+      "new_code": 6,
+      "positions": 266,
+      "ratio_120": 3.5084944
+    },
+    "Top": {
+      "apertures": 601,
+      "axial_margin_175_mm": 0.271189,
+      "mask_web_mm": 0.15,
+      "new_code": 9,
+      "positions": 192,
+      "ratio_120": 3.5084944
+    },
+    "added": [
+      [
+        "Bottom",
+        "GND",
+        18.37,
+        17.16,
+        "fill and cap"
+      ],
+      [
+        "Bottom",
+        "GND",
+        26.55,
+        20.9,
+        "confirm tent or cap"
+      ],
+      [
+        "Top",
+        "3V3_SOURCE",
+        19.095,
+        19.04,
+        "fill and cap"
+      ],
+      [
+        "Top",
+        "GND",
+        80.975,
+        9.0,
+        "confirm tent or cap"
+      ]
+    ],
+    "physical": 71,
+    "removed": [
+      [
+        "Bottom",
+        "GND",
+        26.55,
+        20.9,
+        "fill and cap"
+      ]
+    ],
+    "via_faces": 72
+  },
+  "geometry": "74ca37d4febb81e9584c5853210e2f4968c6ea3e2ab37c91927af7b1b2831e31",
+  "nets": 324,
+  "opens": 0,
+  "parent": "6336da91507fb06dad61b83387dd0f436b414441b2adaa2e6e4bb6bb765d7328",
+  "parity": 0,
+  "probe": {
+    "closest_probe": [
+      1.254999,
+      "TP401",
+      "TP402"
+    ],
+    "contact_count": 40,
+    "moved": [
+      1.75668,
+      "TP305",
+      "C183"
+    ],
+    "nearest_courts": [
+      [
+        0.065,
+        "C155",
+        "L151"
+      ],
+      [
+        0.065,
+        "C156",
+        "L151"
+      ],
+      [
+        0.08,
+        "C180",
+        "C103"
+      ],
+      [
+        0.095,
+        "C179",
+        "C180"
+      ],
+      [
+        0.15,
+        "C181",
+        "C180"
+      ],
+      [
+        0.15,
+        "C182",
+        "R532"
+      ],
+      [
+        0.15,
+        "C183",
+        "R532"
+      ],
+      [
+        0.15,
+        "C803",
+        "R805"
+      ],
+      [
+        0.23,
+        "C817",
+        "R802"
+      ],
+      [
+        0.31,
+        "C213",
+        "C214"
+      ],
+      [
+        0.31,
+        "C214",
+        "C213"
+      ],
+      [
+        0.36,
+        "C201",
+        "R201"
+      ],
+      [
+        0.41,
+        "C157",
+        "C156"
+      ],
+      [
+        0.507665,
+        "C204",
+        "TP203"
+      ],
+      [
+        3.329602,
+        "C215",
+        "C1414"
+      ]
+    ],
+    "opposite_pin": [
+      1.622878,
+      "F1",
+      "10"
+    ]
+  },
+  "status": "UNFITTED / HOLD",
+  "tools": [
+    "9.0.9",
+    "10.0.6"
+  ]
+}

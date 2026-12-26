@@ -11,7 +11,8 @@ import numpy as np
 import shapely as sh
 from shapely import affinity as aff
 from gerbonara import GerberFile
-from ten_stage import E, HERE, scratch, PARENT, GEO, trial as T
+from ten_stage import E, HERE, scratch, PARENT, GEO, trial
+T=trial
 from readback import extract, by_net, check_net, CASES, packed
 from wing import wing, digest, A
 from contact import objects, flash, budget, sweep
@@ -70,13 +71,22 @@ def reference(raw,alternate=None):
     return dict(raw,z=zones)
 
 
-def proof(work,b,pair=None):
+def proof(work,b,pair=None,kemet=None):
+    T=kemet or trial
+    assert not (kemet and pair)
+    balance=getattr(kemet,'CHANGES',{})
     mixed=T.BASE+T.EXTRA+(pair.BASE+pair.EXTRA if pair else ())
     pins,allparts,codes=extract(work/'native.xml')
     before,old,approved=extract(work/'parent.xml')
     assert (len(old),len(before))==((507,1408) if pair else (498,1390))
     assert set(allparts)==set(old)|set((pair or T).EXTRA)
-    assert codes=={**approved,**dict.fromkeys(mixed,T.PART),**({'C409':pair.PART} if pair else {})}
+    if balance:
+        import k_native
+        replacements=dict.fromkeys(mixed,k_native.PART)
+        replacements.update({r:values[0] for r,values in balance.items()})
+        assert codes=={**approved,**replacements}
+    else:
+        assert codes=={**approved,**dict.fromkeys(mixed,T.PART),**({'C409':pair.PART} if pair else {})}
     expect=dict(before)
     for _,key,base,extra,*_ in T.SECTIONS:
         for ref in base+extra:
@@ -91,11 +101,17 @@ def proof(work,b,pair=None):
         assert f['part']=='RevB:E920_CGA4'==allparts['C409'].findtext('footprint')
         assert f['value']==allparts['C409'].findtext('value')=='3.3u /25V X7R 10%'
         assert f['l']==5 and f['models']==1 and not (f['dnp'] or f['exc'] or f['nopos'])
-    assert pins==expect and len(pins)==(1412 if pair else 1408)
+    assert pins==expect and len(pins)==(1410 if balance else 1406 if kemet else 1412 if pair else 1408)
     for r in mixed:
         f=b['fp'][r]
-        assert f['part']=='RevB:'+T.FOOT==allparts[r].findtext('footprint')
-        assert f['value']==allparts[r].findtext('value')=='10u /25V X7R 10%'
+        footprint=T.SMALL if r in balance else k_native.FOOT if balance else T.FOOT
+        if getattr(T,'FULL_SIZE',False):
+            footprint=T.MID if r=='C216' else k_native.FOOT
+        elif hasattr(T,'MID') and r in ('C801','C216'):
+            footprint=T.MID
+        assert f['part']=='RevB:'+footprint==allparts[r].findtext('footprint')
+        value=balance[r][2] if r in balance else '10u /25V X7R 5%' if kemet else '10u /25V X7R 10%'
+        assert f['value']==allparts[r].findtext('value')==value
         assert not (f['dnp'] or f['exc'] or f['nopos']) and f['models']==1
         assert f['l']==(5 if r in T.BACK or pair and r in pair.BACK else 0)
     for r,pose in {**T.POSITION,**(pair.POSITION if pair else {})}.items():
@@ -105,7 +121,7 @@ def proof(work,b,pair=None):
     for p in b['p']:
         if p['n']:
             assert pins[p['ref']+'.'+p['num']]==p['n']
-    reports(work,b,[515,5019,912,1584,99] if pair else [513,5010,912,1580,99])
+    reports(work,b,[514,5018,913,1582,99] if getattr(T,'FULL_SIZE',False) else [514,5017,912,1582,99] if balance else [512,5008,912,1578,99] if kemet else [515,5019,912,1584,99] if pair else [513,5010,912,1580,99])
 
 
 def reports(work,b,counts):
@@ -132,7 +148,8 @@ def etch(raw,b):
             print(key,'324 nets',flush=True)
 
 
-def proximity(b,pair=None,precision=None):
+def proximity(b,pair=None,precision=None,kemet=None):
+    T=kemet or trial
     f=b['fp']
     shapes={k:shape(v['court']) for k,v in f.items()}
     def distance(k,x):
@@ -164,12 +181,16 @@ def proximity(b,pair=None,precision=None):
                 opposite_pin=(round(pth[0],6),*pth[1:]),nearest_courts=close)
 
 
-def films(work,b,version,pair=None,precision=None):
+def films(work,b,version,pair=None,precision=None,kemet=None):
+    T=kemet or trial
+    assert not (kemet and (pair or precision))
+    master={}
+    balance=getattr(kemet,'CHANGES',{})
     folder=work/('read'+version)
     part=json.loads((work/'parts.json').read_bytes())
     stock={r for r,v in part.items() if v.get('Assembly','').startswith('FACTORY_') and not v['dnp']}
     pos=rows(work/('read'+version+'.csv'))
-    assert len(pos)==len(stock)==(450 if precision else 461 if pair else 459) and {r['Ref'] for r in pos}==stock
+    assert len(pos)==len(stock)==(460 if balance else 458 if kemet else 450 if precision else 461 if pair else 459) and {r['Ref'] for r in pos}==stock
     assert {r['Ref'] for r in pos if r['Ref'].startswith('U401')}==set()
     for row in pos:
         k=row['Ref']
@@ -207,6 +228,7 @@ def films(work,b,version,pair=None,precision=None):
                 details['lands']=lands(b,mask,paste)
             continue
         count=0
+        pads_checked=[]
         for k in T.BASE+T.EXTRA+(pair.BASE+pair.EXTRA if pair else ()):
             f=b['fp'][k]
             if f['l']!=l:
@@ -220,6 +242,15 @@ def films(work,b,version,pair=None,precision=None):
                 def local(g):
                     return aff.rotate(aff.translate(g,-x,-y),ang,origin=(0.,0.))
                 cu,m,i=map(local,(shape(p['poly']),flash(mask,p['xy']),flash(paste,p['xy'])))
+                if kemet:
+                    from k_read import land
+                    small=k in balance and f['part']=='RevB:E920_KEMET_0805'
+                    if small not in master:
+                        from k_read import master_land
+                        master[small]=master_land(folder,b,small)
+                    delta,ratio=land((cu,m,i),master[small][p['num']],small)
+                    pads_checked.append((delta,ratio))
+                    continue
                 for item,add in [(cu,0),(m,.05),(i,0)]:
                     expected=sh.box(1.,-1.25,2.,1.25)
                     if add:
@@ -234,6 +265,9 @@ def films(work,b,version,pair=None,precision=None):
                 ratio=i.area/(.120*i.length)
                 assert ratio>=.66 and delta>.175
                 assert min(sweep(area,d,.175))>.075
+        if kemet:
+            assert len(pads_checked)==2*count
+            delta,ratio=[min(group) for group in zip(*pads_checked)]
         details[side]=dict(new_code=count,positions=sum(r['Side']==side.lower() for r in pos),
                            apertures=len(ink),mask_web_mm=round(gap,6),ratio_120=round(ratio,7),
                            axial_margin_175_mm=round(delta-.175,7))

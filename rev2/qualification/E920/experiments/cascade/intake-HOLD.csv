@@ -1,0 +1,929 @@
+path,option,lots,basis,role,identity,method,code,change_per_pcb,old_net,net,old_basis,new_basis,public_hint,spot_minus_basis,under_hint,before_USD,after_USD,change_USD,area_proxy_mm2,issue,url,disposition
+5168,study,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,study,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,study,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,study,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,study,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,study,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,study,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,study,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,study,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,study,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,study,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,study,1,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,study,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,study,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,study,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,study,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,study,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,study,1,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,study,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,study,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,study,1,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,100,0,100,0,-100,0,0,164.8600,164.8600,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168,study,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,study,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,study,1,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,0,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,study,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,study,1,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,25,3965,3940,0,0,0.7375,0.7375,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,study,1,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,25,8054,8029,0,0,1.0425,1.0425,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,study,1,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,25,0,-25,0,0,0.7050,0.7050,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,study,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,study,1,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,25,2566,2541,0,0,0.5975,0.5975,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,study,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,study,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,study,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,study,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,study,1,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,25,32,7,0,0,0.925,0.925,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,study,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,study,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,study,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,study,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,study,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,study,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,study,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,study,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,study,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,study,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,study,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,study,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,study,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,study,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,study,1,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,study,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,study,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,study,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,study,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,study,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,study,1,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,study,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,study,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,study,1,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,100,0,100,0,-100,1,0,164.8600,164.8600,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168,study,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,study,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,study,1,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,1,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,study,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,study,1,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,study,1,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,study,1,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,study,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,study,1,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,study,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,study,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,study,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,study,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,study,1,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,study,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,study,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,study,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,study,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,study,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,study,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,study,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,study,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,study,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,study,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,study,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,study,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,study,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,study,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,study,2,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,study,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,study,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,study,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,study,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,study,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,study,2,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,study,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,study,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,study,2,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,200,0,200,0,-200,0,0,127.7800,127.7800,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168,study,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,study,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,study,2,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,0,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,study,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,study,2,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,50,3965,3915,0,0,1.4750,1.4750,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,study,2,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,50,8054,8004,0,0,2.0850,2.0850,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,study,2,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,50,0,-50,0,0,1.4100,1.4100,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,study,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,study,2,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,50,2566,2516,0,0,1.0250,1.0250,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,study,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,study,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,study,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,study,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,study,2,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,50,32,-18,0,0,1.850,1.850,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,study,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,study,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,study,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,study,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,study,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,study,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,study,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,study,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,study,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,study,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,study,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,study,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,study,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,study,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,study,2,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,study,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,study,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,study,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,study,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,study,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,study,2,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,study,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,study,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,study,2,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,200,0,200,0,-200,1,0,127.7800,127.7800,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168,study,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,study,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,study,2,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,1,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,study,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,study,2,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,study,2,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,study,2,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,study,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,study,2,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,study,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,study,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,study,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,study,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,study,2,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,study,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,study,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,study,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,generic MLCC pressure,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,generic MLCC pressure,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,generic MLCC pressure,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,generic MLCC pressure,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,generic MLCC pressure,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,generic MLCC pressure,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,generic MLCC pressure,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,generic MLCC pressure,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,generic MLCC pressure,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,generic MLCC pressure,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,generic MLCC pressure,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,generic MLCC pressure,1,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,generic MLCC pressure,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,generic MLCC pressure,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,generic MLCC pressure,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,generic MLCC pressure,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,generic MLCC pressure,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,generic MLCC pressure,1,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,generic MLCC pressure,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,generic MLCC pressure,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,generic MLCC pressure,1,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,75,175,75,175,101367,101192,0,10.3350,20.7900,10.4550,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168,generic MLCC pressure,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,generic MLCC pressure,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,generic MLCC pressure,1,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,0,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,generic MLCC pressure,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,generic MLCC pressure,1,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,25,3965,3940,0,0,0.7375,0.7375,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,generic MLCC pressure,1,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,25,8054,8029,0,0,1.0425,1.0425,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,generic MLCC pressure,1,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,25,0,-25,0,0,0.7050,0.7050,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,generic MLCC pressure,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,generic MLCC pressure,1,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,25,2566,2541,0,0,0.5975,0.5975,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,generic MLCC pressure,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,generic MLCC pressure,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,generic MLCC pressure,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,generic MLCC pressure,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,generic MLCC pressure,1,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,25,32,7,0,0,0.925,0.925,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,generic MLCC pressure,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,generic MLCC pressure,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,generic MLCC pressure,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,generic MLCC pressure,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,generic MLCC pressure,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,generic MLCC pressure,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,generic MLCC pressure,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,generic MLCC pressure,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,generic MLCC pressure,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,generic MLCC pressure,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,generic MLCC pressure,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,generic MLCC pressure,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,generic MLCC pressure,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,generic MLCC pressure,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,generic MLCC pressure,1,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,generic MLCC pressure,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,generic MLCC pressure,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,generic MLCC pressure,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,generic MLCC pressure,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,generic MLCC pressure,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,generic MLCC pressure,1,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,generic MLCC pressure,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,generic MLCC pressure,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,generic MLCC pressure,1,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,75,175,75,175,101367,101192,0,10.3350,20.7900,10.4550,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168,generic MLCC pressure,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,generic MLCC pressure,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,generic MLCC pressure,1,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,1,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,generic MLCC pressure,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,generic MLCC pressure,1,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,generic MLCC pressure,1,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,generic MLCC pressure,1,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,generic MLCC pressure,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,generic MLCC pressure,1,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,generic MLCC pressure,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,generic MLCC pressure,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,generic MLCC pressure,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,generic MLCC pressure,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,generic MLCC pressure,1,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,generic MLCC pressure,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,generic MLCC pressure,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,generic MLCC pressure,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,generic MLCC pressure,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,generic MLCC pressure,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,generic MLCC pressure,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,generic MLCC pressure,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,generic MLCC pressure,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,generic MLCC pressure,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,generic MLCC pressure,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,generic MLCC pressure,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,generic MLCC pressure,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,generic MLCC pressure,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,generic MLCC pressure,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,generic MLCC pressure,2,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,generic MLCC pressure,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,generic MLCC pressure,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,generic MLCC pressure,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,generic MLCC pressure,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,generic MLCC pressure,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,generic MLCC pressure,2,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,generic MLCC pressure,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,generic MLCC pressure,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,generic MLCC pressure,2,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,150,350,150,350,101367,101017,0,17.8200,41.5800,23.7600,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168,generic MLCC pressure,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,generic MLCC pressure,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,generic MLCC pressure,2,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,0,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,generic MLCC pressure,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,generic MLCC pressure,2,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,50,3965,3915,0,0,1.4750,1.4750,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,generic MLCC pressure,2,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,50,8054,8004,0,0,2.0850,2.0850,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,generic MLCC pressure,2,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,50,0,-50,0,0,1.4100,1.4100,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,generic MLCC pressure,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,generic MLCC pressure,2,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,50,2566,2516,0,0,1.0250,1.0250,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,generic MLCC pressure,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,generic MLCC pressure,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,generic MLCC pressure,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,generic MLCC pressure,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,generic MLCC pressure,2,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,50,32,-18,0,0,1.850,1.850,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,generic MLCC pressure,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,generic MLCC pressure,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,generic MLCC pressure,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168,generic MLCC pressure,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168,generic MLCC pressure,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168,generic MLCC pressure,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168,generic MLCC pressure,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168,generic MLCC pressure,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168,generic MLCC pressure,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168,generic MLCC pressure,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168,generic MLCC pressure,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168,generic MLCC pressure,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168,generic MLCC pressure,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168,generic MLCC pressure,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168,generic MLCC pressure,2,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168,generic MLCC pressure,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168,generic MLCC pressure,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168,generic MLCC pressure,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168,generic MLCC pressure,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168,generic MLCC pressure,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168,generic MLCC pressure,2,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168,generic MLCC pressure,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168,generic MLCC pressure,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168,generic MLCC pressure,2,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,150,350,150,350,101367,101017,0,17.8200,41.5800,23.7600,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168,generic MLCC pressure,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168,generic MLCC pressure,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168,generic MLCC pressure,2,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,1,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168,generic MLCC pressure,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168,generic MLCC pressure,2,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168,generic MLCC pressure,2,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168,generic MLCC pressure,2,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168,generic MLCC pressure,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168,generic MLCC pressure,2,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168,generic MLCC pressure,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168,generic MLCC pressure,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168,generic MLCC pressure,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168,generic MLCC pressure,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168,generic MLCC pressure,2,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168,generic MLCC pressure,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168,generic MLCC pressure,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168,generic MLCC pressure,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,study,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,study,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,study,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,study,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,study,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,study,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,study,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,study,1,net,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,50,0,50,0,0,0,0,21.8150,0,-21.8150,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,study,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,study,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,study,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,study,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,study,1,net,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,25,0,25,100,75,0,0,119.1925,119.1925,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,study,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,study,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,study,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,study,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,study,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,study,1,net,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,25,0,25,945,920,0,0,12.7050,12.7050,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,study,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,study,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,study,1,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,5,0,125,0,125,0,-125,0,0,206.0750,206.0750,85,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5165,study,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,study,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,study,1,net,top,RT0603BRD0740KL,JLC public,C861392,1,0,25,0,25,134939,134914,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,study,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,study,1,net,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,25,0,25,1744,1719,0,0,0.9725,0.9725,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,study,1,net,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,25,0,25,46895,46870,0,0,0.8800,0.8800,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,study,1,net,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,25,0,25,11060,11035,0,0,0.6600,0.6600,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,study,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,study,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,study,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,study,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,study,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,study,1,net,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,25,0,25,2264,2239,0,0,2.2550,2.2550,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,study,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,study,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,study,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,study,1,net,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,25,0,25,27,2,0,0,27.8575,27.8575,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,study,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,study,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,study,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,study,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,study,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,study,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,study,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,study,1,intake,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,50,0,50,0,0,0,0,21.8150,0,-21.8150,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,study,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,study,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,study,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,study,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,study,1,intake,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,25,0,25,100,75,0,0,119.1925,119.1925,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,study,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,study,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,study,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,study,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,study,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,study,1,intake,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,25,0,25,945,920,0,0,12.7050,12.7050,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,study,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,study,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,study,1,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,5,0,125,0,125,0,-125,1,0,206.0750,206.0750,85,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5165,study,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,study,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,study,1,intake,top,RT0603BRD0740KL,JLC public,C861392,1,0,25,0,400,134939,134539,0,0,9.0400,9.0400,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,study,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,study,1,intake,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,25,0,292,1744,1452,0,0,9.0228,9.0228,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,study,1,intake,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,25,0,331,46895,46564,0,0,9.0363,9.0363,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,study,1,intake,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,25,0,430,11060,10630,0,0,9.030,9.030,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,study,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,study,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,study,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,study,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,study,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,study,1,intake,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,25,0,128,2264,2136,0,0,9.0368,9.0368,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,study,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,study,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,study,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,study,1,intake,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,25,0,25,27,2,0,0,27.8575,27.8575,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,study,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,study,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,study,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,study,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,study,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,study,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,study,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,study,2,net,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,100,0,100,0,0,0,0,37.5800,0,-37.5800,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,study,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,study,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,study,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,study,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,study,2,net,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,50,0,50,100,50,0,0,214.1200,214.1200,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,study,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,study,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,study,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,study,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,study,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,study,2,net,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,50,0,50,945,895,0,0,22.2250,22.2250,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,study,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,study,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,study,2,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,5,0,250,0,250,0,-250,0,0,159.7250,159.7250,85,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5165,study,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,study,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,study,2,net,top,RT0603BRD0740KL,JLC public,C861392,1,0,50,0,50,134939,134889,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,study,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,study,2,net,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,50,0,50,1744,1694,0,0,1.9450,1.9450,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,study,2,net,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,50,0,50,46895,46845,0,0,1.7600,1.7600,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,study,2,net,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,50,0,50,11060,11010,0,0,1.3200,1.3200,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,study,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,study,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,study,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,study,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,study,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,study,2,net,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,50,0,50,2264,2214,0,0,3.5300,3.5300,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,study,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,study,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,study,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,study,2,net,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,50,0,50,27,-23,0,0,54.900,54.900,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,study,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,study,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,study,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,study,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,study,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,study,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,study,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,study,2,intake,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,100,0,100,0,0,0,0,37.5800,0,-37.5800,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,study,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,study,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,study,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,study,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,study,2,intake,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,50,0,50,100,50,0,0,214.1200,214.1200,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,study,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,study,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,study,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,study,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,study,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,study,2,intake,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,50,0,50,945,895,0,0,22.2250,22.2250,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,study,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,study,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,study,2,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,5,0,250,0,250,0,-250,1,0,159.7250,159.7250,85,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5165,study,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,study,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,study,2,intake,top,RT0603BRD0740KL,JLC public,C861392,1,0,50,0,400,134939,134539,0,0,9.0400,9.0400,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,study,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,study,2,intake,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,50,0,292,1744,1452,0,0,9.0228,9.0228,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,study,2,intake,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,50,0,331,46895,46564,0,0,9.0363,9.0363,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,study,2,intake,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,50,0,430,11060,10630,0,0,9.030,9.030,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,study,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,study,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,study,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,study,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,study,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,study,2,intake,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,50,0,128,2264,2136,0,0,9.0368,9.0368,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,study,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,study,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,study,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,study,2,intake,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,50,0,50,27,-23,1,0,54.900,54.900,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,generic MLCC pressure,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,generic MLCC pressure,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,generic MLCC pressure,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,generic MLCC pressure,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,generic MLCC pressure,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,generic MLCC pressure,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,generic MLCC pressure,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,generic MLCC pressure,1,net,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,50,0,50,0,0,0,0,21.8150,0,-21.8150,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,generic MLCC pressure,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,generic MLCC pressure,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,generic MLCC pressure,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,generic MLCC pressure,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,generic MLCC pressure,1,net,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,25,0,25,100,75,0,0,119.1925,119.1925,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,generic MLCC pressure,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,generic MLCC pressure,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,generic MLCC pressure,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,generic MLCC pressure,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,generic MLCC pressure,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,generic MLCC pressure,1,net,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,25,0,25,945,920,0,0,12.7050,12.7050,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,generic MLCC pressure,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,generic MLCC pressure,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,generic MLCC pressure,1,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,5,75,200,75,200,101367,101167,0,10.3350,23.7600,13.4250,85,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5165,generic MLCC pressure,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,generic MLCC pressure,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,generic MLCC pressure,1,net,top,RT0603BRD0740KL,JLC public,C861392,1,0,25,0,25,134939,134914,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,generic MLCC pressure,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,generic MLCC pressure,1,net,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,25,0,25,1744,1719,0,0,0.9725,0.9725,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,generic MLCC pressure,1,net,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,25,0,25,46895,46870,0,0,0.8800,0.8800,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,generic MLCC pressure,1,net,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,25,0,25,11060,11035,0,0,0.6600,0.6600,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,generic MLCC pressure,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,generic MLCC pressure,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,generic MLCC pressure,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,generic MLCC pressure,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,generic MLCC pressure,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,generic MLCC pressure,1,net,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,25,0,25,2264,2239,0,0,2.2550,2.2550,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,generic MLCC pressure,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,generic MLCC pressure,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,generic MLCC pressure,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,generic MLCC pressure,1,net,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,25,0,25,27,2,0,0,27.8575,27.8575,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,generic MLCC pressure,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,generic MLCC pressure,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,generic MLCC pressure,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,generic MLCC pressure,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,generic MLCC pressure,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,generic MLCC pressure,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,generic MLCC pressure,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,generic MLCC pressure,1,intake,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,50,0,50,0,0,0,0,21.8150,0,-21.8150,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,generic MLCC pressure,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,generic MLCC pressure,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,generic MLCC pressure,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,generic MLCC pressure,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,generic MLCC pressure,1,intake,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,25,0,25,100,75,0,0,119.1925,119.1925,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,generic MLCC pressure,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,generic MLCC pressure,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,generic MLCC pressure,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,generic MLCC pressure,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,generic MLCC pressure,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,generic MLCC pressure,1,intake,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,25,0,25,945,920,0,0,12.7050,12.7050,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,generic MLCC pressure,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,generic MLCC pressure,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,generic MLCC pressure,1,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,5,75,200,75,200,101367,101167,0,10.3350,23.7600,13.4250,85,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5165,generic MLCC pressure,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,generic MLCC pressure,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,generic MLCC pressure,1,intake,top,RT0603BRD0740KL,JLC public,C861392,1,0,25,0,400,134939,134539,0,0,9.0400,9.0400,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,generic MLCC pressure,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,generic MLCC pressure,1,intake,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,25,0,292,1744,1452,0,0,9.0228,9.0228,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,generic MLCC pressure,1,intake,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,25,0,331,46895,46564,0,0,9.0363,9.0363,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,generic MLCC pressure,1,intake,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,25,0,430,11060,10630,0,0,9.030,9.030,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,generic MLCC pressure,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,generic MLCC pressure,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,generic MLCC pressure,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,generic MLCC pressure,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,generic MLCC pressure,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,generic MLCC pressure,1,intake,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,25,0,128,2264,2136,0,0,9.0368,9.0368,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,generic MLCC pressure,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,generic MLCC pressure,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,generic MLCC pressure,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,generic MLCC pressure,1,intake,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,25,0,25,27,2,0,0,27.8575,27.8575,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,generic MLCC pressure,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,generic MLCC pressure,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,generic MLCC pressure,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,generic MLCC pressure,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,generic MLCC pressure,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,generic MLCC pressure,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,generic MLCC pressure,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,generic MLCC pressure,2,net,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,100,0,100,0,0,0,0,37.5800,0,-37.5800,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,generic MLCC pressure,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,generic MLCC pressure,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,generic MLCC pressure,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,generic MLCC pressure,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,generic MLCC pressure,2,net,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,50,0,50,100,50,0,0,214.1200,214.1200,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,generic MLCC pressure,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,generic MLCC pressure,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,generic MLCC pressure,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,generic MLCC pressure,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,generic MLCC pressure,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,generic MLCC pressure,2,net,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,50,0,50,945,895,0,0,22.2250,22.2250,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,generic MLCC pressure,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,generic MLCC pressure,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,generic MLCC pressure,2,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,5,150,400,150,400,101367,100967,0,17.8200,47.5200,29.7000,85,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5165,generic MLCC pressure,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,generic MLCC pressure,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,generic MLCC pressure,2,net,top,RT0603BRD0740KL,JLC public,C861392,1,0,50,0,50,134939,134889,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,generic MLCC pressure,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,generic MLCC pressure,2,net,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,50,0,50,1744,1694,0,0,1.9450,1.9450,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,generic MLCC pressure,2,net,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,50,0,50,46895,46845,0,0,1.7600,1.7600,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,generic MLCC pressure,2,net,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,50,0,50,11060,11010,0,0,1.3200,1.3200,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,generic MLCC pressure,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,generic MLCC pressure,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,generic MLCC pressure,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,generic MLCC pressure,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,generic MLCC pressure,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,generic MLCC pressure,2,net,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,50,0,50,2264,2214,0,0,3.5300,3.5300,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,generic MLCC pressure,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,generic MLCC pressure,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,generic MLCC pressure,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,generic MLCC pressure,2,net,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,50,0,50,27,-23,0,0,54.900,54.900,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5165,generic MLCC pressure,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5165,generic MLCC pressure,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5165,generic MLCC pressure,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5165,generic MLCC pressure,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5165,generic MLCC pressure,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5165,generic MLCC pressure,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5165,generic MLCC pressure,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5165,generic MLCC pressure,2,intake,remove C1404 C1405,TCJB476M010R0070,JLC public,C308912,-2,100,0,100,0,0,0,0,37.5800,0,-37.5800,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5165,generic MLCC pressure,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5165,generic MLCC pressure,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5165,generic MLCC pressure,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5165,generic MLCC pressure,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5165,generic MLCC pressure,2,intake,buck,LM5165QDRCTQ1,JLC public,C2071207,1,0,50,0,50,100,50,0,0,214.1200,214.1200,14.04,,https://jlcpcb.com/partdetail/C2071207,HOLD
+5165,generic MLCC pressure,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5165,generic MLCC pressure,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5165,generic MLCC pressure,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5165,generic MLCC pressure,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5165,generic MLCC pressure,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5165,generic MLCC pressure,2,intake,inductor,CLF6045NIT-221M-D,JLC public,C360381,1,0,50,0,50,945,895,0,0,22.2250,22.2250,46.9,,https://jlcpcb.com/partdetail/C360381,HOLD
+5165,generic MLCC pressure,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5165,generic MLCC pressure,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5165,generic MLCC pressure,2,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,5,150,400,150,400,101367,100967,0,17.8200,47.5200,29.7000,85,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5165,generic MLCC pressure,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5165,generic MLCC pressure,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5165,generic MLCC pressure,2,intake,top,RT0603BRD0740KL,JLC public,C861392,1,0,50,0,400,134939,134539,0,0,9.0400,9.0400,4.2,,https://jlcpcb.com/partdetail/C861392,HOLD
+5165,generic MLCC pressure,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5165,generic MLCC pressure,2,intake,timer,RT0603BRD0778K7L,JLC public,C861558,1,0,50,0,292,1744,1452,0,0,9.0228,9.0228,4.2,,https://jlcpcb.com/partdetail/C861558,HOLD
+5165,generic MLCC pressure,2,intake,inject R,RT0603BRD0722KL,JLC public,C469656,1,0,50,0,331,46895,46564,0,0,9.0363,9.0363,4.2,,https://jlcpcb.com/partdetail/C469656,HOLD
+5165,generic MLCC pressure,2,intake,inject A,GCM1885C1H472JA16D,JLC public,C343870,1,0,50,0,430,11060,10630,0,0,9.030,9.030,4.2,,https://jlcpcb.com/partdetail/C343870,HOLD
+5165,generic MLCC pressure,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5165,generic MLCC pressure,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5165,generic MLCC pressure,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5165,generic MLCC pressure,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5165,generic MLCC pressure,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5165,generic MLCC pressure,2,intake,limit,TNPW06031K15BEEA,JLC public,C2079052,1,0,50,0,128,2264,2136,0,0,9.0368,9.0368,4.2,,https://jlcpcb.com/partdetail/C2079052,HOLD
+5165,generic MLCC pressure,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5165,generic MLCC pressure,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5165,generic MLCC pressure,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5165,generic MLCC pressure,2,intake,soft start,C1206C333J5GACAUTO,JLC public,C2172980,1,0,50,0,50,27,-23,1,0,54.900,54.900,11.75,,https://jlcpcb.com/partdetail/C2172980,HOLD
+5168 less C1405,study,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,study,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,study,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,study,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,study,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,study,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,study,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,study,1,net,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,50,25,50,25,0,-25,0,21.8150,12.4175,-9.3975,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,study,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,study,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,study,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,study,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,study,1,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,study,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,study,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,study,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,study,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,study,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,study,1,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,study,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,study,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,study,1,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,100,0,100,0,-100,0,0,164.8600,164.8600,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168 less C1405,study,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,study,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,study,1,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,0,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,study,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,study,1,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,25,3965,3940,0,0,0.7375,0.7375,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,study,1,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,25,8054,8029,0,0,1.0425,1.0425,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,study,1,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,25,0,-25,0,0,0.7050,0.7050,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,study,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,study,1,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,25,2566,2541,0,0,0.5975,0.5975,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,study,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,study,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,study,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,study,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,study,1,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,25,32,7,0,0,0.925,0.925,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,study,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,study,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,study,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,study,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,study,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,study,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,study,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,study,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,study,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,study,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,study,1,intake,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,50,25,50,25,0,-25,1,21.8150,12.4175,-9.3975,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,study,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,study,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,study,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,study,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,study,1,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,study,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,study,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,study,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,study,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,study,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,study,1,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,study,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,study,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,study,1,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,100,0,100,0,-100,1,0,164.8600,164.8600,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168 less C1405,study,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,study,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,study,1,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,1,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,study,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,study,1,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,study,1,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,study,1,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,study,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,study,1,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,study,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,study,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,study,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,study,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,study,1,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,study,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,study,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,study,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,study,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,study,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,study,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,study,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,study,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,study,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,study,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,study,2,net,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,100,50,100,50,0,-50,0,37.5800,21.8150,-15.7650,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,study,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,study,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,study,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,study,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,study,2,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,study,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,study,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,study,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,study,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,study,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,study,2,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,study,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,study,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,study,2,net,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,200,0,200,0,-200,0,0,127.7800,127.7800,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168 less C1405,study,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,study,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,study,2,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,0,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,study,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,study,2,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,50,3965,3915,0,0,1.4750,1.4750,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,study,2,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,50,8054,8004,0,0,2.0850,2.0850,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,study,2,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,50,0,-50,0,0,1.4100,1.4100,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,study,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,study,2,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,50,2566,2516,0,0,1.0250,1.0250,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,study,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,study,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,study,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,study,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,study,2,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,50,32,-18,0,0,1.850,1.850,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,study,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,study,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,study,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,study,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,study,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,study,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,study,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,study,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,study,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,study,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,study,2,intake,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,100,50,100,50,0,-50,1,37.5800,21.8150,-15.7650,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,study,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,study,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,study,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,study,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,study,2,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,study,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,study,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,study,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,study,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,study,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,study,2,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,study,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,study,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,study,2,intake,intermediate and output,C1210C106J3RACAUTO,JLC public,C1893295,4,0,200,0,200,0,-200,1,0,127.7800,127.7800,68,,https://jlcpcb.com/partdetail/C1893295,HOLD
+5168 less C1405,study,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,study,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,study,2,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,1,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,study,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,study,2,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,study,2,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,study,2,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,study,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,study,2,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,study,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,study,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,study,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,study,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,study,2,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,study,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,study,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,study,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,0,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,0,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,25,3953,3928,0,7.650,4.7150,-2.9350,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,50,25,50,25,0,-25,0,21.8150,12.4175,-9.3975,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,25,0,28582,28582,0,0.7150,0,-0.7150,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,25,0,47,47,0,5.3525,0,-5.3525,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,generic MLCC pressure,1,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,150,125,58453,58328,0,4.8600,4.0500,-0.8100,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,generic MLCC pressure,1,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,generic MLCC pressure,1,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,generic MLCC pressure,1,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,generic MLCC pressure,1,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,generic MLCC pressure,1,net,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,generic MLCC pressure,1,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,generic MLCC pressure,1,net,isolate,STPS2H100AY,JLC public,C181834,1,25,50,25,50,8656,8606,0,5.6625,8.9900,3.3275,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,generic MLCC pressure,1,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,100,0,-100,0,0,7.4100,7.4100,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,generic MLCC pressure,1,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,75,175,75,175,101367,101192,0,10.3350,20.7900,10.4550,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,975,1075,99211,98136,0,10.1400,11.1800,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,generic MLCC pressure,1,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,25,50,13766,13716,0,1.1275,2.2550,1.1275,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,generic MLCC pressure,1,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,0,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,75,100,55450,55350,0,4.6125,4.8200,0.2075,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,generic MLCC pressure,1,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,25,3965,3940,0,0,0.7375,0.7375,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,generic MLCC pressure,1,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,25,8054,8029,0,0,1.0425,1.0425,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,generic MLCC pressure,1,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,25,0,-25,0,0,0.7050,0.7050,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,generic MLCC pressure,1,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,25,0,-25,0,0,0.4950,0.4950,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,25,2566,2541,0,0,0.5975,0.5975,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,generic MLCC pressure,1,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,25,24901,24876,0,0,1.0300,1.0300,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,generic MLCC pressure,1,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,25,111,86,0,0,0.9600,0.9600,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,generic MLCC pressure,1,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,25,0,-25,0,0,0.725,0.725,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,25,594,569,0,0,0.7075,0.7075,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,generic MLCC pressure,1,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,25,32,7,0,0,0.925,0.925,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,generic MLCC pressure,1,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,25,396,371,0,0,0.850,0.850,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,generic MLCC pressure,1,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,25,50,5977,5927,0,2.0600,3.2400,1.1800,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,generic MLCC pressure,1,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,25,50,6336,6286,0,0.7450,1.4900,0.7450,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,25,0,25,0,20647,20647,0,30.3100,0,-30.3100,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,75,50,75,50,0,-50,1,28.0650,18.7100,-9.3550,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,25,0,25,0,0,0,0,37.3350,0,-37.3350,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,25,0,25,0,0,0,0,37.2525,0,-37.2525,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,75,50,75,50,0,-50,1,207.9525,138.6350,-69.3175,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,50,25,50,48,3953,3905,0,7.650,9.0528,1.4028,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,25,0,25,0,26681,26681,0,52.1625,0,-52.1625,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,50,25,50,25,0,-25,1,21.8150,12.4175,-9.3975,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,25,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,25,0,25,0,0,0,0,18.2600,0,-18.2600,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,25,0,43,0,47,47,0,9.0644,0,-9.0644,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,150,125,279,279,58453,58174,0,9.0396,9.0396,0.0000,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,25,0,25,586,561,0,0,81.32000,81.32000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,25,0,25,2254,2229,0,0,134.4675,134.4675,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,25,0,25,36,11,0,0,89.0875,89.0875,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,25,50,25,50,1201,1151,0,33.2900,59.6400,26.3500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,switch,TMUX1511PWR,JLC public,C2866750,1,25,50,25,50,24923,24873,0,11.5200,20.5900,9.0700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,25,0,25,48,23,0,0,49.1400,49.1400,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,25,0,25,824,799,0,0,10.0075,10.0075,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,isolate,STPS2H100AY,JLC public,C181834,1,25,50,40,50,8656,8606,0,9.0600,8.9900,-0.0700,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,100,0,122,0,-122,1,0,9.0402,9.0402,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,75,175,75,175,101367,101192,0,10.3350,20.7900,10.4550,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,975,1075,985,1085,99211,98126,0,10.2440,11.2840,1.0400,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,25,50,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,25,50,25,50,0,-50,1,15.1550,30.3100,15.1550,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,75,100,188,188,55450,55262,0,9.0616,9.0616,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,25,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,25,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,25,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,25,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,25,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,25,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,25,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,25,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,25,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,25,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,25,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,25,50,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,generic MLCC pressure,1,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,25,50,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,0,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,0,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,100,50,100,50,0,-50,0,37.5800,21.8150,-15.7650,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,50,0,28582,28582,0,1.4300,0,-1.4300,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,generic MLCC pressure,2,net,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,300,250,58453,58203,0,8.4600,8.1000,-0.3600,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,generic MLCC pressure,2,net,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,generic MLCC pressure,2,net,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,generic MLCC pressure,2,net,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,0,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,generic MLCC pressure,2,net,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,generic MLCC pressure,2,net,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,0,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,generic MLCC pressure,2,net,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,generic MLCC pressure,2,net,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,generic MLCC pressure,2,net,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,200,0,-200,0,0,14.8200,14.8200,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,generic MLCC pressure,2,net,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,150,350,150,350,101367,101017,0,17.8200,41.5800,23.7600,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1950,2150,99211,97061,0,17.7450,19.5650,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,generic MLCC pressure,2,net,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,50,100,13766,13666,0,2.2550,4.5100,2.2550,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,generic MLCC pressure,2,net,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,0,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,150,200,55450,55250,0,7.2300,9.6400,2.4100,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,generic MLCC pressure,2,net,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,50,3965,3915,0,0,1.4750,1.4750,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,generic MLCC pressure,2,net,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,50,8054,8004,0,0,2.0850,2.0850,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,generic MLCC pressure,2,net,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,50,0,-50,0,0,1.4100,1.4100,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,generic MLCC pressure,2,net,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,50,0,-50,0,0,0.9900,0.9900,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,50,2566,2516,0,0,1.0250,1.0250,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,generic MLCC pressure,2,net,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,50,24901,24851,0,0,2.0600,2.0600,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,generic MLCC pressure,2,net,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,50,111,61,0,0,1.9200,1.9200,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,generic MLCC pressure,2,net,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,50,0,-50,0,0,1.450,1.450,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,50,594,544,0,0,1.4150,1.4150,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,generic MLCC pressure,2,net,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,50,32,-18,0,0,1.850,1.850,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,generic MLCC pressure,2,net,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,50,396,346,0,0,1.700,1.700,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,generic MLCC pressure,2,net,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,50,100,5977,5877,0,3.2400,6.4800,3.2400,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,generic MLCC pressure,2,net,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,50,100,6336,6236,0,1.4900,2.9800,1.4900,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove U1401,TPS63070RNMR,JLC public,C109322,-1,50,0,50,0,20647,20647,0,53.0200,0,-53.0200,,check inventory and preorder,https://jlcpcb.com/partdetail/C109322,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove C1406,C3225X7R2A225K230AB,JLC public,C2167827,-1,150,100,150,100,0,-100,1,47.550,31.700,-15.850,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2167827,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove C1409,C1210C224J3GACAUTO,JLC public,C2180026,-1,50,0,50,0,0,0,0,74.6700,0,-74.6700,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2180026,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1401,RNCF0603TKW4K99,JLC public,C2601956,-1,50,0,50,0,0,0,0,74.5050,0,-74.5050,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601956,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1403,RNCF0603TKW1K00,JLC public,C2601959,-1,150,100,150,100,0,-100,1,372.2850,248.1900,-124.0950,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C2601959,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1402,PTFR0603B360RN9,JLC public,C2692831,-1,100,50,100,50,3953,3903,0,15.300,7.650,-7.650,,check inventory and preorder,https://jlcpcb.com/partdetail/C2692831,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove L1401,XFL4020-152MEC,JLC public,C3033018,-1,50,0,50,0,26681,26681,0,92.8050,0,-92.8050,,check inventory and preorder,https://jlcpcb.com/partdetail/C3033018,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove C1405,TCJB476M010R0070,JLC public,C308912,-1,100,50,100,50,0,-50,1,37.5800,21.8150,-15.7650,,require KYOCERA AVX trace or accepted Global intake,https://jlcpcb.com/partdetail/C308912,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1408,RT0603BRD0747KL,JLC public,C326725,-1,50,0,386,0,28582,28582,0,9.0324,0,-9.0324,,check inventory and preorder,https://jlcpcb.com/partdetail/C326725,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1404,RT0603WRB0714R3L,JLC public,C3946734,-1,50,0,50,0,0,0,0,36.5200,0,-36.5200,,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C3946734,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove R1406,TNPW060390K9BEEA,JLC public,C4100135,-1,50,0,50,0,47,47,0,10.5400,0,-10.5400,,confirm second lot or exact Global fallback,https://jlcpcb.com/partdetail/C4100135,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,remove C1407,CS2012X7R475K250NRE,JLC public,C513766,-1,300,250,320,279,58453,58174,0,9.0240,9.0396,0.0156,,check inventory and preorder,https://jlcpcb.com/partdetail/C513766,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,buck,LM5168PQDDARQ1,DigiKey public only,GLOBAL,1,0,50,0,50,586,536,0,0,162.64000,162.64000,40.975,296-LM5168PQDDARQ1CT-ND. No JLC mapping. No loss credit.,https://www.digikey.com/en/products/detail/texas-instruments/LM5168PQDDARQ1/17884957,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,linear,LT3042IDD#TRPBF,JLC public,C666568,1,0,50,0,50,2254,2204,0,0,225.5550,225.5550,16.2,,https://jlcpcb.com/partdetail/C666568,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,REF,REF3450QDBVRQ1,JLC public,C2863276,1,0,50,0,50,36,-14,1,0,159.6300,159.6300,15.48,,https://jlcpcb.com/partdetail/C2863276,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,gate,TLV4041R5DBVR,JLC public,C2873273,1,50,100,50,100,1201,1101,0,59.6400,103.5900,43.9500,15.48,check inventory and preorder,https://jlcpcb.com/partdetail/C2873273,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,switch,TMUX1511PWR,JLC public,C2866750,1,50,100,50,100,24923,24823,0,20.5900,37.2600,16.6700,41.44,check inventory and preorder,https://jlcpcb.com/partdetail/C2866750,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bleed,ADR5044WARTZ-R7,JLC public,C659603,1,0,50,0,50,48,-2,1,0,96.8100,96.8100,15.48,,https://jlcpcb.com/partdetail/C659603,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,inductor,CLF6045NIT-101M-D,JLC public,C360379,1,0,50,0,50,824,774,0,0,17.8100,17.8100,46.9,,https://jlcpcb.com/partdetail/C360379,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,isolate,STPS2H100AY,JLC public,C181834,1,50,100,50,100,8656,8556,0,8.9900,17.9800,8.9900,21.35,check inventory and preorder,https://jlcpcb.com/partdetail/C181834,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,input,CGA4J3X7S2A105K125AE,JLC public,C2167732,4,0,200,0,204,0,-204,1,0,15.1164,15.1164,27.6,,https://jlcpcb.com/partdetail/C2167732,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,intermediate and output,CL32B106KBJNNNE,JLC public,C138687,4,150,350,150,350,101367,101017,0,17.8200,41.5800,23.7600,68,check inventory and preorder,https://jlcpcb.com/partdetail/C138687,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bypass and SET,GCM188R71H104KA57D,JLC public,C85864,4,1950,2150,1970,2170,99211,97041,0,17.9270,19.7470,1.8200,16.8,check inventory and preorder,https://jlcpcb.com/partdetail/C85864,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,CSET,GCM188R71E474KA64D,JLC public,C161219,1,50,100,246,246,13766,13520,0,9.0528,9.0528,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C161219,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,top,RN73H1JTTD4072A05,JLC public,C4088877,1,50,100,50,100,0,-100,1,30.3100,60.6200,30.3100,4.2,refresh inventory and seek exact Global intake,https://jlcpcb.com/partdetail/C4088877,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bottom,TNPW060310K0BEEA,JLC public,C844890,1,150,200,188,208,55450,55242,0,9.0616,10.0256,0.9640,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C844890,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,timer,RT0603BRD0723K7L,JLC public,C861245,1,0,50,0,378,3965,3587,0,0,9.0342,9.0342,4.2,,https://jlcpcb.com/partdetail/C861245,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,inject R,RT0603BRD0726K7L,JLC public,C728587,1,0,50,0,277,8054,7777,0,0,9.0302,9.0302,4.2,,https://jlcpcb.com/partdetail/C728587,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,inject A,GCM1885C1H242JA16D,JLC public,C2206211,1,0,50,0,860,0,-860,1,0,9.0300,9.0300,4.2,,https://jlcpcb.com/partdetail/C2206211,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,inject B,C0603C102J5GACAUTO,JLC public,C599632,1,0,50,0,456,0,-456,1,0,9.0288,9.0288,4.2,,https://jlcpcb.com/partdetail/C599632,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bootstrap,C0603C222J5RACAUTO,JLC public,C599701,1,0,50,0,494,2566,2072,0,0,9.0402,9.0402,4.2,,https://jlcpcb.com/partdetail/C599701,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,SET,RT0603BRD071K1L,JLC public,C705736,1,0,50,0,281,24901,24620,0,0,9.0482,9.0482,4.2,,https://jlcpcb.com/partdetail/C705736,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,isolation shunt,RT0603BRD071K21L,JLC public,C705737,1,0,50,0,295,111,-184,1,0,9.0270,9.0270,4.2,,https://jlcpcb.com/partdetail/C705737,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,release divider,RT0603BRD0756K2L,JLC public,C705784,1,0,50,0,381,0,-381,1,0,9.0297,9.0297,4.2,,https://jlcpcb.com/partdetail/C705784,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bleed R,RT0603BRD07619RL,JLC public,C705790,1,0,50,0,386,594,208,0,0,9.0324,9.0324,4.2,,https://jlcpcb.com/partdetail/C705790,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,limit,RT0603BRD07750RL,JLC public,C861551,1,0,50,0,285,32,-253,1,0,9.0345,9.0345,4.2,,https://jlcpcb.com/partdetail/C861551,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,bias,RT0603BRD0768K1L,JLC public,C861521,1,0,50,0,338,396,58,0,0,9.0246,9.0246,4.2,,https://jlcpcb.com/partdetail/C861521,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,EN hold,TNPW060333K2BEEA,JLC public,C2075328,1,50,100,140,140,5977,5837,0,9.0720,9.0720,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C2075328,HOLD
+5168 less C1405,generic MLCC pressure,2,intake,dump delay,RT0603BRD07169KL,JLC public,C861153,1,50,100,375,375,6336,5961,0,9.0375,9.0375,0.0000,4.2,check inventory and preorder,https://jlcpcb.com/partdetail/C861153,HOLD

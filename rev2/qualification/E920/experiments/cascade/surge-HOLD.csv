@@ -1,0 +1,19 @@
+key,part,total,over,deepest_V,ceiling_V,spare_V,source_V,profile,decision
+protected_peak,100V bypass and diode,372,0,45.2317718,100,54.7682282,177,fast,HOLD
+protected_peak,50 percent control,372,0,45.2317718,50,4.7682282,177,fast,HOLD
+protected_peak,LM5165 operating,372,0,45.2317718,65,19.7682282,177,fast,HOLD
+protected_peak,LM5165 absolute,372,0,45.2317718,68,22.7682282,177,fast,HOLD
+protected_peak,LM5168 operating,372,0,45.2317718,115,69.7682282,177,fast,HOLD
+protected_peak,LM5168 absolute,372,0,45.2317718,120,74.7682282,177,fast,HOLD
+peak_U121,100V bypass and diode,372,0,45.0303766,100,54.9696234,177,fast,HOLD
+peak_U121,50 percent control,372,0,45.0303766,50,4.9696234,177,fast,HOLD
+peak_U121,LM5165 operating,372,0,45.0303766,65,19.9696234,177,fast,HOLD
+peak_U121,LM5165 absolute,372,0,45.0303766,68,22.9696234,177,fast,HOLD
+peak_U121,LM5168 operating,372,0,45.0303766,115,69.9696234,177,fast,HOLD
+peak_U121,LM5168 absolute,372,0,45.0303766,120,74.9696234,177,fast,HOLD
+raw_max,100V bypass and diode,372,100,324.76906,100,-224.76906,177,loss,HOLD
+raw_max,50 percent control,372,120,324.76906,50,-274.76906,177,loss,HOLD
+raw_max,LM5165 operating,372,116,324.76906,65,-259.76906,177,loss,HOLD
+raw_max,LM5165 absolute,372,112,324.76906,68,-256.76906,177,loss,HOLD
+raw_max,LM5168 operating,372,96,324.76906,115,-209.76906,177,loss,HOLD
+raw_max,LM5168 absolute,372,96,324.76906,120,-204.76906,177,loss,HOLD

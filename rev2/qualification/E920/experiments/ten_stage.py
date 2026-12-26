@@ -28,11 +28,14 @@ def scratch(work):
     assert sha256((E/PCB).read_bytes()).hexdigest()==PARENT
 
 
-def prepare(work,previous=None,precision=False):
+def prepare(work,previous=None,precision=False,kemet=False,balance=False,spread=False,aged=False):
     if work.is_relative_to(E) or work.exists() or not __debug__:
         raise ValueError('Use a new disposable directory outside the issue')
     work.mkdir()
-    name='precision' if precision else 'mixed' if previous is None else 'paired'
+    assert not (balance and not kemet) and not (kemet and (previous is not None or precision))
+    assert not (spread and not balance)
+    assert not (aged and not spread)
+    name='aged' if aged else 'spread' if spread else 'balanced' if balance else 'kemet' if kemet else 'precision' if precision else 'mixed' if previous is None else 'paired'
     assert not (precision and previous)
     (work/MARK).write_text(f'Unfitted {name} bank. HOLD. Never submit.\n')
     scratch(work)
@@ -46,7 +49,7 @@ def prepare(work,previous=None,precision=False):
     (work/'evidence').mkdir()
     extract_file(work/'extract.py')
     k9,k10=[os.environ[k] for k in ('K9','K10')]
-    mod=HERE/('precision_native.py' if precision else 'ten_native.py' if previous is None else 'pair_native.py')
+    mod=HERE/('d_native.py' if aged else 'c_native.py' if spread else 'b_native.py' if balance else 'k_native.py' if kemet else 'precision_native.py' if precision else 'ten_native.py' if previous is None else 'pair_native.py')
     sch=str(Path(PCB).with_suffix('.kicad_sch'))
     run(work,sys.executable,'-B',mod,'sheet')
     for stem,path in [('native',sch),('parent',base/sch)]:
@@ -60,14 +63,42 @@ def prepare(work,previous=None,precision=False):
             *refill,'--format','json','-o','drc'+v+'.json',PCB)
 
 
-def films(work,pair=None,precision=None):
+def films(work,pair=None,precision=None,kemet=None):
+    assert not (kemet and (pair or precision))
     assert not (pair and precision)
     scratch(work)
     # Use the ordinary stencil gate with a separate, exact population.
     base=json.loads((E/'parts.json').read_bytes())
+    balance=getattr(kemet,'CHANGES',{})
     for item in ET.parse(work/'native.xml').findall('components/comp'):
         ref=item.get('ref')
-        if precision and ref in precision.ALL:
+        if kemet and ref in kemet.BASE+kemet.EXTRA:
+            fields={f.get('name'):f.text or '' for f in item.findall('fields/field')}
+            if ref in balance:
+                pn,code,value=balance[ref]
+                if getattr(kemet,'FULL_SIZE',False):
+                    fp=kemet.MID if ref=='C216' else kemet.SMALL
+                    want='1.90' if ref=='C216' else '2.8'
+                elif hasattr(kemet,'MID'):
+                    fp=kemet.SMALL if ref=='C185' else kemet.MID
+                    want='1.40' if ref=='C185' else '1.90'
+                else:
+                    fp=kemet.SMALL
+                    want='1.45'
+                assert item.findtext('value')==value
+                assert fields['Height']==want+' mm review envelope'
+            else:
+                import k_native
+                pn,code,fp=k_native.PART,'C1893295',k_native.FOOT
+                assert fields['Height']=='2.8 mm review envelope'
+            assert fields['Assembly']=='FACTORY_SMT' and fields['LCSC']==code
+            assert fields['MPN']==fields['SupplierMPN']==pn and fields['Manufacturer']=='KEMET'
+            assert fields['ProcurementRoute']=='JLC_LIBRARY_RECHECK'
+            assert item.findtext('footprint')=='RevB:'+fp
+            fields.update(Footprint=item.findtext('footprint'))
+            fields.update(dnp=False,Value=item.findtext('value'))
+            base[ref]=fields
+        elif precision and ref in precision.ALL:
             fields={f.get('name'):f.text or '' for f in item.findall('fields/field')}
             assert fields['Assembly']=='FACTORY_SMT'
             assert fields['MPN']==(precision.PART if ref=='R415' else 'TNPW08051M00BEEA')
@@ -83,7 +114,7 @@ def films(work,pair=None,precision=None):
             assert item.findtext('footprint')=='RevB:E920_CGA4'
             fields.update(dnp=False,Value=item.findtext('value'))
             base[ref]=fields
-        elif not precision and (ref in trial.BASE+trial.EXTRA or (pair and ref in pair.BASE+pair.EXTRA)):
+        elif not (precision or kemet) and (ref in trial.BASE+trial.EXTRA or (pair and ref in pair.BASE+pair.EXTRA)):
             fields={f.get('name'):f.text or '' for f in item.findall('fields/field')}
             assert fields['Assembly']=='FACTORY_SMT' and not fields['LCSC']
             assert fields['MPN']==trial.PART and fields['Manufacturer']=='Taiyo Yuden'
@@ -91,9 +122,9 @@ def films(work,pair=None,precision=None):
             assert item.findtext('footprint')=='RevB:'+trial.FOOT
             fields.update(dnp=False,Value=item.findtext('value'))
             base[ref]=fields
-    assert len(base)==(498 if precision else 509 if pair else 507)
+    assert len(base)==(508 if balance else 506 if kemet else 498 if precision else 509 if pair else 507)
     pop={k for k,v in base.items() if v.get('Assembly','').startswith('FACTORY_') and not v['dnp']}
-    assert len(pop)==(450 if precision else 461 if pair else 459) and 'U401' not in pop
+    assert len(pop)==(460 if balance else 458 if kemet else 450 if precision else 461 if pair else 459) and 'U401' not in pop
     (work/'parts.json').write_text(json.dumps(base,sort_keys=True))
     (work/'refs.csv').write_text('Ref\n'+''.join(k+'\n' for k in sorted(pop)))
     (work/'factory').mkdir()

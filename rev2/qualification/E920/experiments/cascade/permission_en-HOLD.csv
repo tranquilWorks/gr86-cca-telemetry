@@ -1,0 +1,7 @@
+chip,trigger,lowest_high_margin_mV,processor_orphan_mV,input_low_margin_mV,low_3V3_shutdown_marker,additional_start_latch,partial_supply
+5165,1.7,408,591,779,0.3,none,scope
+5165,3,1708,591,779,0.3,none,scope
+5165,3.11605,1824.05,591,779,0.3,none,scope
+5168,1.7,120,350,1020,0.3,none,scope
+5168,3,1420,350,1020,0.3,none,scope
+5168,3.11605,1536.05,350,1020,0.3,none,scope
