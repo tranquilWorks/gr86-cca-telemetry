@@ -1,0 +1,8 @@
+case worker_ms USB_reply storage_state card_state errors last_errno active_session socket_power
+clean 1880 0 2 1 0 0 1 1
+clean 3450 0 2 1 0 0 2 1
+read-eio 1880 1 2 1 0 0 1 1
+read-eio 3450 1 2 1 0 0 2 1
+io 1880 -1 7 3 1 5 0 0
+io 3450 -1 7 3 1 5 0 0
+PG falls 2000 through 2020 ms. No contact opening. EIO reading a closed file does not inhibit a remount.

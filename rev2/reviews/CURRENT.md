@@ -1,4 +1,10 @@
-# GR86 Rev 2 • E9.20 power recovery • Engineering HOLD
+# GR86 Rev 2 • E9.21 local self-audit • Engineering HOLD
+
+**[Start or resume the local assignment](B3-E9/1eaaa67/PERSISTENT.md)** · [Checkpoint](B3-E9/1eaaa67/PROGRESS.md) · [Product and all 23 sheets](B3-E9/1eaaa67/PRODUCT.md) · [Order and cost](B3-E9/1eaaa67/PROCUREMENT.md) · [Audit runner](B3-E9/1eaaa67/AUDIT.md)
+
+The [independent review](B3-E9/1eaaa67/INDEPENDENT.md) and [electrical decisions](B3-E9/1eaaa67/ELECTRICAL.md) apply to issue 257 at `1eaaa67`. This handoff adds reproducible controls and the next assignment. The fitted design remains E9.20. No order or release is authorized.
+
+## GR86 Rev 2 • E9.20 power recovery • Engineering HOLD
 
 **Do not order either lot.** [Finding-by-finding decisions](B3-E9/7459032/RESULTS.md) · [Work log](B3-E9/7459032/PROGRESS.md) · [Candidate](../qualification/E920/README.md) · [Circuit](../qualification/E920/checks/E920-HOLD.pdf) · [Placements](../qualification/E920/checks/placement-HOLD.pdf) · [Reproduction](../qualification/E920/VERIFICATION.md)
 

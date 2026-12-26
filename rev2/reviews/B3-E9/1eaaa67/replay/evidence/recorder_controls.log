@@ -1,0 +1,16 @@
+PASS 154 first admission and remount orders per source. Prior 40 misses, 20 dark. Candidate zero. Host barriers only, hardware HOLD.
+PRIOR 250d2469375a2f16 176 worker races
+CANDIDATE 34592db3afd2cf86 176 worker races
+PASS 176 races {'hard-return': 16, 'retry': 16, 'interrupted': 10, 'hard-close': 8, 'reinserted': 8, 'stale': 4, 'stranded': 76, 'remount': 38} HOLD. No device I/O.
+34592db3afd2cf86 171 retained card alarm, missed and delayed IRQ, driver and terminal worker cases
+PASS conditional on physical latch and finite host return. No hardware credit. HOLD.
+PASS BLE scheduler 133 candidate and 139 control trials. Phone and timing remain on HOLD.
+CONTROL 6dc5f472d50f6dfa 160 continuous traffic cases, 1160 reader checks. Max return-to-sync 1338 ms. Partial committed groups 16 HOLD.
+PASS 34592db3afd2cf86 160 continuous traffic cases, 1160 reader checks. Max return-to-sync 1338 ms. Partial committed groups 0 HOLD.
+CONTROL 1c226683ffeda96d 295 cases 25 false remounts 7 false removals 24 stale dwell returns
+CANDIDATE 34592db3afd2cf86 295 cases 0 false remounts 0 false removals 0 stale dwell returns
+PASS terminal removal, insertion and powered dwell under worker preemption. HOLD.
+b2f02fda51c3f552 59 worker withdrawal challenges
+34592db3afd2cf86 103 worker withdrawal challenges
+PASS low release, fallback, terminal host state across removal and PG. HOLD.
+PASS retained and late listeners at 2^32 ± 1. Fresh exact-zero alias remains. HOLD.

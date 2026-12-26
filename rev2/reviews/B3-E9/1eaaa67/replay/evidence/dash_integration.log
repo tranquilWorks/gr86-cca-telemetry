@@ -1,0 +1,12 @@
+Unchanged overlay stops at the expected logger identity check.
+In a disposable copy only, changing the pin still fails to compile.
+‘CAN_MAX_CACHE_AGE_MS’ was not declared in this scope
+‘CAN_MAX_CACHE_AGE_MS’ was not declared in this scope
+‘fresh’ was not declared in this scope
+‘timeUs’ was not declared in this scope; did you mean ‘time_t’?
+‘faults’ was not declared in this scope; did you mean ‘fputs’?
+‘age’ was not declared in this scope
+‘startUs’ was not declared in this scope
+‘firstPressure’ was not declared in this scope
+‘void recording::captureOil(const Record&, const oil::Calibration&, uint32_t, const OilInputs*, float)’ defined but not used [-Werror=unused-function]
+Keep the source check. Review and repair the boundaries before integrating.

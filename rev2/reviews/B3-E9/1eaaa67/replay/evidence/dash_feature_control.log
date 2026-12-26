@@ -1,0 +1,58 @@
+DASH MARK
+Relayed 3 logger frames and 1 display responses
+Relayed 1 logger frames and 0 display responses
+PASS PC relay: fragmented frames, malformed input, keepalive, bench-only mark, teardown, one-way failure
+PASS phone idle, double tap, peer identity/ambiguity, busy phone, failed GATT setup and silent retry
+PASS CCA -> notifications -> dash: 42.3 psi, 60.00 GPS mph, 1786 rpm, 100/85 C oil/coolant; phone-free lap unavailable
+PASS 60 s sustained: 3000 oil, 1500 rpm, 600 temperature, 600 GPS packets
+PASS loss/freshness, explicit invalid oil, genuine zero, same-board reconnect and resubscription
+PASS malformed lengths, reserved values, GPS duplicate/fix loss, coarse speed, wrap
+Replay: 5708/5708 recognized notifications across 1 session(s)
+PASS simultaneous CCA/phone/dash links, eight confirmed equations, CCA-sourced 60.0 mph, 42.3 psi, 1786 rpm and scripted lap 4, 0:12.345, delta -0.287
+PASS stale/sentinel/zero, partial writes, lap rollover, wrong peer, optional rejection, missed ATT confirmation, failed send and fresh renegotiation
+Replay: 61/61 recognized notifications across 1 session(s)
+Replay: 61/61 recognized notifications across 1 session(s)
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+BLE: connected; awaiting subscriptions/filters
+FIL: deny all
+PASS BLE: bench sketch -> E9.20 GATT -> phone fixture -> Monitor, two engine stages
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+BLE: connected; awaiting subscriptions/filters
+FIL: deny all
+PASS HYBRID: 5 BLE lap fields + granted 485 telemetry, independent loss, pressure fault and recovery
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+START LINE SAVED
+PASS WIRED: 2 x 30.000 s, GPS interruption, 2955 frames, 635 granted replies, no phone
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+LINE CLEARED
+PASS saved gate after power cycle, first crossing starts a new lap, clear
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+USB SIM LINE SET
+PASS USB simulation: paired firmware envelopes, two laps, timeout restores physical UART
+BLE: initializing stability profile
+BLE: advertising
+GR86 BENCH / synthetic 30 s circuit / STATUS for link state
+BLE: connected; awaiting subscriptions/filters
+FIL: deny all
+PASS USB hybrid: wired protocol and BLE laps through independent links
+PASS directional finite gate, adjacent lane, 25 ms interpolation, stationary jitter, gap, range and clock wrap
+PASS sketch boot, two-finger route cycle, double-tap/hold, USB modes, NVS migration, peer and trace
+PASS 1876 sample batches in 60 s with 3000 us service ticks and no backlog after stall
+PASS 1876 sample batches in 60 s with 5050 us service ticks and no backlog after stall
+PASS bounded repeat, loss, alarm changes, stale data, drop, attach, resubscribe and timer wrap
+PASS HELLO, grants, subscription, ACK, heartbeat, 20 Hz, alarm, expiry, corruption and reboot
+PASS pressure stale at 252620 us including transport and service
+phase=50000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=125000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+phase=200000 us; 60 complete acknowledged refreshes; 240/240 frames showing lap and delta
+PASS E9.20 wired negotiation, pressure expiry, recorder status and RaceChrono Monitor forwarding

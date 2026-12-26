@@ -1,0 +1,29 @@
+first base 1207 bins passed baseline
+  R413 minimum in 301–303 ms 38.164495 uC > U405 maximum through 303 ms 36.312100 uC
+first low-source 1207 bins passed FALSE ACCEPT
+  R413 38.164495 uC > U405 2.200000 uC + even a full C409 discharge of 27.715 uC
+first low-average 1207 bins passed FALSE ACCEPT
+  If one monotonic startup, C409 could take at most 1.60 uF x 3.78 V = 6.048 uC. Recorded minimum 18.1 uC.
+first small-cap 1207 bins passed CONDITIONAL MISMATCH
+retained base 2309 bins passed baseline
+  R413 minimum in 301–303 ms 38.165264 uC > U405 maximum through 303 ms 36.312100 uC
+retained low-source 2309 bins passed FALSE ACCEPT
+  R413 38.165264 uC > U405 2.200000 uC + even a full C409 discharge of 27.715 uC
+retained low-average 2309 bins passed FALSE ACCEPT
+  If one monotonic startup, C409 could take at most 1.60 uF x 3.78 V = 6.048 uC. Recorded minimum 18.1 uC.
+retained small-cap 2309 bins passed CONDITIONAL MISMATCH
+old-current correctly rejected R412 current envelope
+old-drop correctly rejected C407 excess decay
+I05 direct function replay, product.load not executed
+I05 intact both claims, pack and registered completed baseline
+  Removed owners correctly rejected
+I05 before_begin both claims, pack and registered completed FALSE ACCEPT
+  Removed owners correctly rejected
+I05 before_logger_claim both claims, pack and registered completed FALSE ACCEPT
+  Removed owners correctly rejected
+I05 before_display_claim both claims, pack and registered completed FALSE ACCEPT
+  Removed owners correctly rejected
+I05 before_pack both claims, pack and registered completed FALSE ACCEPT
+  Removed owners correctly rejected
+I05 before_registered both claims, pack and registered completed FALSE ACCEPT
+  Removed owners correctly rejected

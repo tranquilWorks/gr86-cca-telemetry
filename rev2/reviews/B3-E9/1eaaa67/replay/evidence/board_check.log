@@ -1,0 +1,28 @@
+10.0.8
+Found 0 violations
+Saved ERC Report to erc.json
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to drc.json
+Wrote position data to 'pos.csv'.
+Project ignores ['missing_courtyard', 'tuning_profile_track_geometries', 'footprint_filters_mismatch', 'npth_inside_courtyard', 'footprint_type_mismatch']
+23 sheets, 324 nets, 1390 net/ref/pin tuples match
+Native positions match {'FACTORY_SMT': 440, 'FACTORY_THT': 10} owner U401
+zero_hint 61 
+short_25 76 
+short_50 79 
+pooled_USD 11039.4516 per board 220.789032
+best_breaks_USD 10498.3711 per board 209.967422
+short_lines_USD 6825.9812 per board 136.519624
+R_designators_USD 5001.7218 per board 100.034436
+RNCF_USD 2562.6778 per board 51.253556
+16 blocked records. Public counters and displayed tiers only.
+U801 over limits 24 current and 6 drop, of 24
+12.6 to 12.2 and return, edge us 1000 main, display, sum margins mA 224.3315316000 140.5259044000 482.330736000
+12.6 to 12.2 and return, edge us 20 main, display, sum margins mA -237.798659000 -111.03157000 -163.679233000
+12.6 to 12.2 and return, edge us 2000 main, display, sum margins mA 231.0081677000 165.003541000 509.793102000
+12.6 to 12.2 and return, edge us 1000 main, display, sum margins mA 224.3317581000 140.5259053000 482.330767000
+U1401 nominal, spare mA / nC -164.106000066 -55.968694629
+Clock 1.790 V upward crossings in [0,30) ns 24 later ns 30.05
+Readback complete. HOLD. Results include model failures.

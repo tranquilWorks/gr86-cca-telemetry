@@ -1,0 +1,7 @@
+Dropped one storage transition at worker ms [2110]
+worker_ms source_state sync_age_ms progress_age_ms dash_one_drop dash_clean BLE_aged
+1772 2 2 863 RECORDING RECORDING 2
+2272 4 502 1363 RECORDING DEGRADED 4
+2871 4 1101 1962 RECORDING DEGRADED 4
+3120 4 1350 2211 DEGRADED DEGRADED 4
+REPRODUCED E9.20. A corrected candidate should degrade both display paths locally.
