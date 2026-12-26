@@ -1,0 +1,17 @@
+#pragma once
+#include "dash.h"
+#include "lap_timer.h"
+#include "phone_monitor.h"
+
+namespace dashlink {
+struct Route {
+    Dash wire;
+    LapTimer timer;
+    uint64_t lastBatch = 0;
+    uint64_t lastEpoch = 0;
+    bool frame(const wired::FrameView& frame, uint64_t now, wired::Packet& reply, unsigned elapsedUs);
+    void error();
+    void format(Mode mode, uint64_t now, const phone_monitor::Snapshot& phone,
+                bool relay, const char* notice, phone_monitor::Lines& lines) const;
+};
+}  // namespace dashlink

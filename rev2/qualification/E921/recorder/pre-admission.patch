@@ -1,0 +1,103 @@
+--- cca_telemetry/cca_telemetry.ino
++++ cca_telemetry/cca_telemetry.ino
+@@ -970,52 +970,9 @@
+ static constexpr size_t ORDINARY_SLOTS = CAN_SLOT_COUNT - STORAGE_PARTS - 2;
+ static size_t g_canForwardCursor = 0, g_canEvictionCursor = 0;
+ 
+-// Remember admission order when periodic send and arrival phases align.
+-// There are still only 96 samples. The extra entries carry no payload.
+-// A waiting PID can only take its turn on another fresh, allowed arrival.
+-struct Admission {
+-  uint32_t pid, lastRxMs;
+-};
+-static constexpr size_t WAIT_COUNT = MAX_REQUESTED_PIDS - ORDINARY_SLOTS;
+-static_assert(MAX_REQUESTED_PIDS > ORDINARY_SLOTS, "Admission queue size");
+-static Admission g_waiting[WAIT_COUNT] = {};
+-static size_t g_waitFirst = 0, g_waitSize = 0;
+-static size_t g_waitSlot = CAN_SLOT_COUNT;
+-
+-static void retireWaiter() {
+-  if (++g_waitFirst == WAIT_COUNT) g_waitFirst = 0;
+-  --g_waitSize;
+-  g_waitSlot = CAN_SLOT_COUNT;
+-}
+-
+-static void expireWaiters(uint32_t now) {
+-  // A discontinued source or a changed filter may leave a silent head.
+-  // Expire it and any other expired heads in at most WAIT_COUNT steps.
+-  while (g_waitSize && now - g_waiting[g_waitFirst].lastRxMs > CAN_MAX_CACHE_AGE_MS)
+-    retireWaiter();
+-}
+-
+-static bool admissionTurn(uint32_t pid, uint32_t now) {
+-  expireWaiters(now);
+-  size_t i = g_waitFirst;
+-  for (size_t n = 0; n < g_waitSize; ++n) {
+-    if (g_waiting[i].pid == pid) {
+-      g_waiting[i].lastRxMs = now;
+-      return n == 0;
+-    }
+-    if (++i == WAIT_COUNT) i = 0;
+-  }
+-  if (g_waitSize == WAIT_COUNT) return false;
+-  g_waiting[i] = {pid, now};
+-  ++g_waitSize;
+-  return g_waitSize == 1;
+-}
+-
+ static void discardCanCache() {
+   memset(g_canSlots, 0, sizeof(g_canSlots));
+   g_canForwardCursor = g_canEvictionCursor = 0;
+-  g_waitFirst = g_waitSize = 0;
+-  g_waitSlot = CAN_SLOT_COUNT;
+ }
+ 
+ static CanSlot* findCanSlot(uint32_t pid, bool /*extended*/) {
+@@ -1039,14 +996,9 @@
+   } else if (pid >= 0x777u && pid <= 0x77cu) {
+     index = ORDINARY_SLOTS + 1u + (pid - 0x777u);
+   } else {
+-    if (!admissionTurn(pid, now)) {
+-      ++g_canSlotEvictions;
+-      return nullptr;
+-    }
+     uint32_t oldest = 0;
+     size_t i = g_canEvictionCursor;
+-    index = g_waitSlot;
+-    for (size_t checked = 0; g_waitSlot == CAN_SLOT_COUNT && checked < ORDINARY_SLOTS; ++checked) {
++    for (size_t checked = 0; checked < ORDINARY_SLOTS; ++checked) {
+       const CanSlot& slot = g_canSlots[i];
+       if (!slot.used) {
+         index = i;
+@@ -1069,7 +1021,6 @@
+     // Count the displaced arrival too when every interval is protected.
+     if (index == CAN_SLOT_COUNT || g_canSlots[index].used) ++g_canSlotEvictions;
+     if (index == CAN_SLOT_COUNT) return nullptr;
+-    retireWaiter();
+     g_canEvictionCursor = (index + 1u) % ORDINARY_SLOTS;
+   }
+ 
+@@ -1454,7 +1405,6 @@
+     ++sentThisPass;
+   }
+ 
+-  expireWaiters(now);
+   for (size_t checked = 0;
+        checked < ORDINARY_SLOTS && sentThisPass < 4;
+        ++checked) {
+@@ -1481,15 +1431,6 @@
+       continue;
+     }
+ 
+-    // Reserve at most one expired interval for the next waiting PID.
+-    // Otherwise an exact-period repeat can always renew the same slot
+-    // before that PID next arrives. Other slots continue to make progress.
+-    if (g_waitSize && slot.hasLastSent && now - slot.lastSentMs >= slot.sentIntervalMs &&
+-        (g_waitSlot == CAN_SLOT_COUNT || g_waitSlot == index)) {
+-      g_waitSlot = index;
+-      continue;
+-    }
+-
+     if (sendCanSlot(slot, now)) {
+       ++sentThisPass;
+     } else {

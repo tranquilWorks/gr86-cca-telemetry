@@ -1,0 +1,106 @@
+--- cca_telemetry/src/recording/sd_dividers.h
++++ cca_telemetry/src/recording/sd_dividers.h
+@@ -3,14 +3,6 @@
+ #include <esp_rom_sys.h>
+ #include <soc/clk_tree_defs.h>
+ #include <soc/sdmmc_struct.h>
+-#include <soc/gpio_reg.h>
+-#include <soc/io_mux_reg.h>
+-#include <soc/gpio_sig_map.h>
+-#include <esp_private/esp_clk.h>
+-#if defined(CONFIG_PM_ENABLE) && CONFIG_PM_ENABLE
+-#error "Requalify SD receiver for dynamic APB clocks"
+-#endif
+-#define GR86_SD_SYNC_BARRIER 1
+ #define GR86_SD_PHASE_BARRIER 1
+ 
+ // Build.sh checks the pinned driver and the actual calls to both hooks.
+@@ -26,57 +18,12 @@
+ enum class ClockStep {active, disabled, divider, enabling, failed};
+ ClockStep clockStep=ClockStep::failed;
+ uint32_t busKHz=0;
+-bool receiveConfigured=false;
+ void beginClock(){
+-  receiveConfigured=false;
+   busKHz=0;
+   clockStep=ClockStep::active;
+ }
+ unsigned clockEnable(){return SDMMC.clkena.val & 0xffffu;}
+ 
+-// S3 TRM v1.8 6.4.2-3, GPIO_PINn_REG. Apply only to slot 1
+-// CMD and DAT0 matrix inputs. No optional pulse filter, GPIO39 write,
+-// CLK/DIN adjustment or GPIO direction change. APB must stay at 80 MHz.
+-static_assert(SDHOST_CCMD_IN_2_IDX==179 && SDHOST_CDATA_IN_20_IDX==213);
+-static_assert(board::sdCommand==38 && board::sdData0==41);
+-static_assert((GPIO_PIN38_SYNC1_BYPASS_M|GPIO_PIN38_SYNC2_BYPASS_M)==0x1b &&
+-              GPIO_PIN38_SYNC1_BYPASS_S==3 && GPIO_PIN38_SYNC2_BYPASS_S==0 &&
+-              GPIO_PIN41_SYNC1_BYPASS_M==GPIO_PIN38_SYNC1_BYPASS_M &&
+-              GPIO_PIN41_SYNC2_BYPASS_M==GPIO_PIN38_SYNC2_BYPASS_M);
+-constexpr uint32_t rxMask=0x1bu;
+-constexpr uint32_t rxEdges=(1u<<3)|2u; // falling then rising
+-__attribute__((noinline)) bool receiveRoutes(){
+-  constexpr unsigned muxMask=MCU_SEL_M|FILTER_EN|FUN_IE;
+-  constexpr unsigned route=(PIN_FUNC_GPIO<<MCU_SEL_S)|FUN_IE;
+-  return esp_clk_apb_freq()==80000000 &&
+-         (REG_READ(IO_MUX_GPIO38_REG)&muxMask)==route &&
+-         (REG_READ(IO_MUX_GPIO41_REG)&muxMask)==route &&
+-         (REG_READ(GPIO_FUNC179_IN_SEL_CFG_REG)&0xffu)==(0x80u|board::sdCommand) &&
+-         (REG_READ(GPIO_FUNC213_IN_SEL_CFG_REG)&0xffu)==(0x80u|board::sdData0);
+-}
+-__attribute__((noinline)) bool receivePattern(){
+-  return receiveConfigured && receiveRoutes() &&
+-         (REG_READ(GPIO_PIN38_REG)&rxMask)==rxEdges &&
+-         (REG_READ(GPIO_PIN41_REG)&rxMask)==rxEdges;
+-}
+-// Only while the IDF disable update has committed and the card clock
+-// remains gated. Preserve the complete non-synchronizer word. Never fix
+-// an unexpected runtime change by reprogramming during active data.
+-__attribute__((noinline)) bool setReceiveEdges(uint32_t reg){
+-  const uint32_t next=(REG_READ(reg)&~rxMask)|rxEdges;
+-  if(!valid() || clockEnable())return false;
+-  REG_WRITE(reg,next);
+-  return REG_READ(reg)==next && !clockEnable() && valid();
+-}
+-__attribute__((noinline)) bool prepareReceive(){
+-  if(!receiveConfigured){
+-    if(busKHz!=320 || !receiveRoutes() || !setReceiveEdges(GPIO_PIN38_REG) ||
+-       !setReceiveEdges(GPIO_PIN41_REG))return false;
+-    receiveConfigured=true;
+-  }
+-  return receivePattern();
+-}
+-
+ bool registerPattern(uint32_t khz,unsigned phase){
+   // Snapshot entire volatile register words. Sub-word peripheral reads
+   // need not be supported. Check the slot binding before invoking the
+@@ -98,14 +45,14 @@
+ unsigned outputPhase(uint32_t khz){return khz==20000?4:1;}
+ __attribute__((noinline)) bool clockPattern(int slot,uint32_t khz){
+   return slot==1 && clockStep==ClockStep::active && busKHz==khz &&
+-         clockEnable()==2 && registerPattern(khz,outputPhase(khz)) && receivePattern();
++         clockEnable()==2 && registerPattern(khz,outputPhase(khz));
+ }
+ bool prepareDivider(){
+   // Called after the successful disable command and IDF's divider
+   // programming, before its second update command. IDF sets DOUT=90
+   // each time. H10 and H16 keep it. At H8 the falling edge gives a
+   // nominal 25 ns output delay. Never change DIN, core or PLL.
+-  if(clockEnable() || !registerPattern(busKHz,1) || !prepareReceive())return false;
++  if(clockEnable() || !registerPattern(busKHz,1))return false;
+   if(busKHz==20000){
+     const uint32_t word=(SDMMC.clock.val & ~7u)|4u;
+     if(!valid() || clockEnable())return false;
+@@ -156,12 +103,10 @@
+       next=ClockStep::active;
+     }else if(!clockPattern(slot,busKHz))return clockFault(); // idle gate only
+   }else if(!clockPattern(slot,busKHz))return clockFault();
+-  if((next!=ClockStep::disabled || busKHz) && !receivePattern())return clockFault();
+   if(!valid() || clockEnable()!=enabled)return clockFault();
+   const esp_err_t result=gr86_native_sdmmc_start(slot,cmd,arg);
+   if(!valid() || clockEnable()!=enabled ||
+-     (next!=ClockStep::disabled && !registerPattern(busKHz,outputPhase(busKHz))) ||
+-     ((next!=ClockStep::disabled || busKHz) && !receivePattern()))
++     (next!=ClockStep::disabled && !registerPattern(busKHz,outputPhase(busKHz))))
+     return clockFault();
+   clockStep=cmd.update_clk_reg && result!=ESP_OK?ClockStep::failed:next;
+   return result;

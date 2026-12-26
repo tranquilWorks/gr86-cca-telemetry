@@ -1,0 +1,32 @@
+--- recorder.cpp
++++ recorder.cpp
+@@ -319,4 +318,0 @@
+-  // A sector may end inside a multi-record event. Track the dequeue
+-  // boundary separately from the last successful write boundary.
+-  unsigned fragmentsLeft = 0;
+-  bool splitWrite = false;
+@@ -335 +330,0 @@
+-    splitWrite = fragmentsLeft != 0;
+@@ -356,7 +351,4 @@
+-        // CAN FD frames, calibration snapshots, oil calculations and
+-        // provisional GPS fixes reserve contiguous groups. Keep a group
+-        // together in one segment and one durable telemetry prefix.
+-        const auto type=sample.sample[1];
+-        const bool counted=type=='F' || type=='K';
+-        const bool triple=type=='J' || (type=='T' && sample.sample[2]=='2');
+-        const unsigned needed=triple ? 3u : counted ? 1u + sample.sample[27] : 1u;
++        // CAN FD frames and calibration snapshots each reserve a contiguous
++        // group. No independently readable segment starts with a continuation.
++        const bool group = sample.sample[1] == 'F' || sample.sample[1] == 'K';
++        const unsigned needed = sample.sample[1]=='J' ? 3u : group ? 1u + sample.sample[27] : 1u;
+@@ -381,2 +372,0 @@
+-        if (!fragmentsLeft) fragmentsLeft=needed;
+-        --fragmentsLeft;
+@@ -393,6 +383 @@
+-    if (dirty && now - lastSync >= 1000 && (!splitWrite || !fragmentsLeft)) {
+-      // If a sector ended mid-event, drain at most six continuations
+-      // before committing. The final fragment can still be in RAM.
+-      // A failed tail write retires its batch in flushBatch. The prefix
+-      // stays in awaitingSync for loss accounting by the worker.
+-      if (splitWrite && !flushBatch()) return false;
++    if (dirty && now - lastSync >= 1000) {
