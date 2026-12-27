@@ -33,3 +33,23 @@ On an isolated fixture with all senders and external feeds disconnected, inhibit
 3. Return both drives to zero, disconnect, issue `CAL FIXTURE OFF` and remove the inhibit. Verify recovery with no port fault. Fit SIG using `CAL ADC SIG` with actual excitation and the metered 10% and 90% stimuli. Repeat the paired sweep without changing saved coefficients. Include cross-channel errors. Save only justified residual bounds using `CAL VERIFY SIG` and `CAL VERIFY EXC`. Reboot, repeat the sweep and check the identity, version, CRC and readings. No automatic zero or pressure advice on unqualified data.
 
 Host tests cannot measure fixture contacts, physical inhibition, calibration, timing of light on the panel, or card retention.
+
+## Offline build checks and first programming
+
+From the prepared `candidate` directory above, set `ESP32_CORE` to the Arduino ESP32 3.3.6 folder and `ESP32_TOOLS` to the adjacent package's `tools` directory. Both need absolute paths. These checks only read files.
+
+```sh
+python3 images/verify.py --build "$work/logger" --box "$work/box" \
+    --init "$ESP32_CORE/tools/partitions/boot_app0.bin"
+for inspect in worker_e922 clock route
+do
+    python3 "images/$inspect.py" "$work/logger/cca_telemetry.ino.elf" "$ESP32_TOOLS"
+done
+python3 interfaces/silence.py "$work/logger"
+python3 images/flash_check.py logger --assembly ESP32-S3-N8R2/profile7/H2 --mib 8
+python3 images/flash_check.py display --assembly 28141/ESP32-S3/OPI --mib 16
+```
+
+Two builds in separate directories matched both four-segment bundles, application and full flash bytes. The logger identifies source `e8914eb8bfa178d0`. The [file and pre-boot readback pins](images/provisioning-HOLD.json) cover the second-stage loader, partition table, OTA selector and application. The bootloader image is the second-stage loader at address zero. The on-chip ROM itself is immutable. The reconstruction refused 48 faulty inputs including both superseded E9.21 packages. Linked checks include SD routing and GPIO setup, the worker critical sections, and both independent CAN1 inhibits. They rejected 9, 63 and 52 altered witnesses respectively. Confirm clock sequence, silence and fail-safe behavior electrically before any vehicle connection.
+
+Keep SD, vehicle, phone and other peripherals disconnected during blank-board tests. After passive and current-limited power inspection, identify the actual module, flash size and security state in ROM download mode. Stop on mismatches, nonblank storage, unexpected security settings or unstable supply. Use the matching `*-blank-HOLD.zip` and its four offsets only for a confirmed blank target. Keep a used BOX's factory image and configuration safe. Do not use a blank image over a provisioned device. Use the station's no-autoreset procedure, compare a full readback with `--readback` before first execution, then release boot straps and reset. A normal boot changes mutable storage. Verify startup identity, missing-card behavior and configuration integrity before calibration or media tests.
