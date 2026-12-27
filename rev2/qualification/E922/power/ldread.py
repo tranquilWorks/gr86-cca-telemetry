@@ -18,6 +18,10 @@ def rows(p):
    r[tag+'_A']=max(x['sd_max_A'] for x in v)
    r[tag+'_mV']=max(x['contact_ohm']*x['sd_max_A']*1000 for x in v)
   r['path_mV']=max(x['contact_ohm']*x['sd_max_A']*1000 for x in s if x['event']!=11)
+  r['service_mV']=1000*max(x['pins_hi'] for x in s if x['event']!=11)
+  r['stress_mV']=1000*max(x['pins_hi'] for x in s if x['event']==11)
+  r['service_lo']=min(x['card_low'] for x in s if x['event']!=11)
+  r['service_skew_mV']=1000*max(x['skew_hi'] for x in s if x['event']!=11)
   yield r
 out=None
 for p in sys.argv[1:]:

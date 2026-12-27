@@ -52,15 +52,15 @@ void test(Row r,char *text) {
   const double buck=(start?.0:(m==1?1.:.020));
   double want=buck;
   if(t>=edge){
-   if(start)want=(loaded?.38:.14)*min(1.,(t-edge)/250.);
+   if(start)want=(loaded?.39:.14)*min(1.,(t-edge)/250.);
    else if(m==1)want=.026;
-   else if(m==7 || m==8)want=(loaded?.38:.30)*clamp((t-edge)/(loaded?250.:2600.),0.,1.);
+   else if(m==7 || m==8)want=(loaded?.39:.30)*clamp((t-edge)/(loaded?250.:2600.),0.,1.);
    else if(m==6)want=clamp((t-edge)/100.,0.,1.);
    else want=min(1.,.020+(t-edge)/(m==3?3.:1.));
   }
   if(!start)want*=wmax;
   if(m>=9)want=m==9?.240:m>=11?.795:.655;
-  if(!old && (!start || t>=edge))want+=.008; // R154
+  if(!old && (!start || t>=edge))want+=.00815; // R154 plus the tracking monitor
   const double ref0=start?ref*min(1.,t/tss):ref;
   // Gate GNSS and the logic buck after U152. Cold start stresses
   // downstream overlap without taking the normal 12 ms delay credit.

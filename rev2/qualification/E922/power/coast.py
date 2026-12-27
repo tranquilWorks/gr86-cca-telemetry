@@ -6,16 +6,16 @@ import os,sys,subprocess,tempfile,csv,itertools,math
 from pathlib import Path
 def variants():
  for n,r,k,on,sd,inj,cp in (
-  ('open',1e12,0,0,3.46,13,39),('pulls',4835,0,0,3.46,13,39),
-  ('silicon',4835,.25,0,3.46,13,39),('extra',2417,0,0,3.46,13,39),
-  ('partial',4835,0,0,1.5,13,39),('empty',1e12,0,0,0,13,39),
-  ('stuck',4835,0,4.2,3.46,13,39),('late',4835,0,2.,3.46,13,39),
-  ('early',4835,0,.4,3.46,13,39),('driven',50,.25,0,3.46,13,39),
-  ('oversize',4835,0,0,3.46,13,59),('injected',4835,0,0,3.46,500,39),
-  ('no-bleed',4835,0,0,3.46,13,39),('short-gate',4835,0,0,3.46,13,39),
-  ('body',1.,.55,0,3.46,13,39)):
+  ('open',1e12,0,0,3.46,13,40),('pulls',4835,0,0,3.46,13,40),
+  ('silicon',4835,.25,0,3.46,13,40),('extra',2417,0,0,3.46,13,40),
+  ('partial',4835,0,0,1.5,13,40),('empty',1e12,0,0,0,13,40),
+  ('stuck',4835,0,4.2,3.46,13,40),('late',4835,0,2.,3.46,13,40),
+  ('early',4835,0,.4,3.46,13,40),('driven',50,.25,0,3.46,13,40),
+  ('oversize',4835,0,0,3.46,13,59),('injected',4835,0,0,3.46,500,40),
+  ('no-bleed',4835,0,0,3.46,13,40),('short-gate',4835,0,0,3.46,13,40),
+  ('body',1.,.55,0,3.46,13,40)):
   for h in (0,1):
-   yield n,r,k,on,sd,inj,cp,191 if h else 68
+   yield n,r,k,on,sd,inj,cp,193 if h else 68
 def verify():
  lines=['Switched cutoff and retention with explicit E922 bleeders','.options method=gear reltol=.00002 abstol=1e-11']
  rows=[]

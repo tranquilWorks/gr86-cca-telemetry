@@ -24,21 +24,21 @@ void transient(Case c,char* out){
  const bool hot=k&1,low=k&2,highL=k&4,slow=k&8,starting=m==3||m==4;
  const double v=nominal(c.sign),vin=hot?6.45:8.25,fs=slow?1.85:2.5;
  const double l=highL?1.2:.75,duty=v/vin,pp=v*(1-duty)/(l*fs);
- // C158 and C801 are 10u / 10V KEMET. Cross the two switch
+ // C158 and C207 are 10u / 10V KEMET. Cross the two switch
  // capacitor banks independently of upstream C and ESR.
- A C=low?A{39.4,23.6,4.,3.,11.8}:A{87.4,50.,12.2,10.,39.};
- if(k&32)C[4]=low?39.:11.8;
- if(k&64)C[2]=low?12.2:4.;
+ A C=low?A{39.4,27.6,.35,3.,11.8}:A{87.4,62.2,1.35,10.,40.};
+ if(k&32)C[4]=low?40.:11.8;
+ if(k&64)C[2]=low?1.35:.35;
  const double e=(hot != bool(k&16))?.010:.002,esl=highL?.002:.00025;
  const A es={e/2.,e/1.5,e,e,e},z={esl/2.,esl/1.5,esl,esl,esl};
  // Include R153, loop and return. Round up transfer resistances in hot case.
  I R=hot?I{.068,.031,.112,.160}:I{.036,.010,.040,.072};
  I H={.008,.007,.012,.006};for(auto& x:H)x*=highL?1.8:.65;
- A a={.0005,.010,.0035,.009,.011};
- A b={.0005,.240,.0035,.237,.191};
+ A a={.0005,.010,.0035,.00915,.011};
+ A b={.0005,.240,.0035,.23715,.191};
  if(m==1)b[1]+=.120;
  if(m==2)a={.0005,.240,.0035,.237,.011};
- if(starting){a[1]=b[1]=m==3?.240:.295;a[3]=b[3]=.237;a[4]=b[4]=0.;b[2]+=.440;}
+ if(starting){a[1]=b[1]=m==3?.240:.295;a[3]=b[3]=.23715;a[4]=b[4]=0.;b[2]+=.440;}
  if(m==5)a[4]=b[4]=.011;
  // Busy-card host release. Keep the card loaded across both edges,
  // including 7 mOhm near-short, old 206.5 mOhm stress (11)
@@ -47,10 +47,10 @@ void transient(Case c,char* out){
   a[4]=b[4]=.196;b[1]=.360;
   if(m>=7)R[3]=m==7?.144:m==8?.090:m==9?.050:m==10?.007:m==11?.2065:.135;
  }
- // R827 between U801.6 and the socket. Cross the switch values above,
+ // R827 upstream of C801. Cross the switch and route values above,
  // including 7 mOhm, with the added 200 mOhm +/-7.5% part.
  const double contact=R[3];
- R[3]+=hot?.215:.185;
+ R[1]+=hot?.215:.185;
  // Include change of the logic bleed from 1k to 330 ohm.
  a[3]+=.008; b[3]+=.008;
  const double hi=sum(b),lo=sum(a),d=hi-lo;
@@ -117,7 +117,7 @@ void transient(Case c,char* out){
   amps.add(i);
   if(!starting){
    skew.add(tap[1]-tap[4]); // host supply minus socket supply
-   pins.add(tap[2]-tap[4]); // includes R827
+   pins.add(tap[2]-tap[4]); // C801 to socket, both local grounds
   }
   turn.add(q.i[3]);
   if(t<19.|| (t>90&&t<100))ss.add(tap[0]);
