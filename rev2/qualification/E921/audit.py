@@ -160,6 +160,7 @@ elif gate == 'cost':
     p = single(r,scenario='pooled')
     assert not any(x['actual_each'] for x in r)
     check('order/proof.py')
+    check('order/break_even.py')
     scenarios=data('order/cost')
     pooled=single(scenarios,plan='pooled',component_basis='preorder',fee_basis='leadless')
     pilot=single(scenarios,plan='pilot2',component_basis='trial',fee_basis='leadless')
@@ -173,7 +174,8 @@ elif gate == 'cost':
            'sourcing/scenarios-HOLD.csv','sourcing/quantities-HOLD.csv','sourcing/delta-HOLD.csv','sourcing/limits-HOLD.csv',
            'sourcing/mix-HOLD.csv','sourcing/sensitivity-HOLD.csv','order/cost-HOLD.csv',
            'order/mix-HOLD.csv','order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
-           'order/pooled-HOLD.csv','order/stored-HOLD.csv')
+           'order/pooled-HOLD.csv','order/stored-HOLD.csv',
+           'order/indices-20261227.csv','order/break-even-HOLD.csv','sourcing/ten-sites-20261227.csv')
 
 elif gate == 'sd_feed':
     check('power/card_current.py',engine=cam)
@@ -237,7 +239,7 @@ elif gate == 'input':
            min(peak),'mA limiting peak','power/inlet-HOLD.csv','power/inlet-limits-HOLD.csv')
 
 elif gate == 'reverse':
-    for p in ('exchange','barrier'):
+    for p in ('exchange','barrier','admission'):
         check(f'power/{p}.py')
     r = data('power/reverse-history')
     count = sum(float(x['Y_spare_mV']) < 0 for x in r)
@@ -245,7 +247,8 @@ elif gate == 'reverse':
            'Get signed enabled, turn-off and rejoin limits, then capture local losses at both rails',
            len(r), count, 'Reconcile distributed bank charge versus the ideal isolation and restart counterexamples',
            low(r,'Y_guard35_mV'),'mV guarded Y','power/reverse-history-HOLD.csv','power/transfer-HOLD.csv',
-           'power/barrier-HOLD.csv','power/retry-HOLD.csv')
+           'power/barrier-HOLD.csv','power/retry-HOLD.csv','power/admission-HOLD.csv',
+           'power/redrive-HOLD.csv','power/reverse-parts-20261227.csv')
 
 elif gate == 'clock':
     check('power/handover.py',engine=cam)
@@ -395,7 +398,8 @@ elif gate == 'layout':
            len(r), sum(float(x['spare_K'])<0 for x in r),
            'Compare both plotters to plated connectivity and include weak enclosure paths and pitch mutations',
            low(r,'spare_K'),'K across housing trials','checks/expanded-HOLD.json','checks/plated-HOLD.json',
-           'checks/outer-HOLD.csv','checks/etch-HOLD.csv','case/wall-HOLD.csv','quote/readback-HOLD.json')
+           'checks/outer-HOLD.csv','checks/etch-HOLD.csv','case/wall-HOLD.csv','quote/readback-HOLD.json',
+           'sourcing/ten-fit-HOLD.csv','sourcing/ten-split-HOLD.csv')
 
 elif gate == 'factory':
     run('bash','access/replay.sh')

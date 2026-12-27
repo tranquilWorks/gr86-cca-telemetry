@@ -74,5 +74,6 @@ else
         "$CAM" -B "$E/design/line_steps.py" "$work" "$stage" "$@"
     done
 fi
+"$CAM" -B "$E/sourcing/ten_fit.py" "$work" "$@"
 "$CAM" -B "$E/quote/generate.py" "$work/readback" "$@"
 echo 'E9.21 native sources, independent copper and HOLD checks verified.'

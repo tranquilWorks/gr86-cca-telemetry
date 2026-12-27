@@ -43,6 +43,7 @@ From E921 run the following with Python 3.11 or later.
 ```bash
 python3 -B order/pilot.py
 python3 -B order/proof.py
+python3 -B order/break_even.py
 python3 -B order/shortage.py
 python3 -B order/test_pilot.py
 python3 -B order/validate.py 2 --template "$private/new-pilot"
@@ -63,3 +64,18 @@ The [December 17 supplier review](../../../reviews/B3-E9/3e4f6ba/jlc/offers/READ
 - The historical 0.20 mm drill in a 0.40 mm via is absent. All 68 vias at that drill use 0.60 mm lands, 0.15 mm above the multilayer 0.45 mm threshold in the [factory quote guide](https://cart.jlcpcb.com/quote). Across 903 through vias the smallest nominal annulus is 0.15 mm. This removes that specific small-land surcharge trigger. Still price electrical testing, POFV, final ring, pressed stack, copper and panel requirements together.
 
 Rebuild the joins with `python3 -B order/history.py`. Set `JLC_ORDER_PAGES` to the original private folder of HTML captures for an independent extraction of both counters and loss fields. A different capture must undergo a fresh dated review.
+
+## Global Sourcing price requests
+
+Use the [30 exact price leads](indices-20261227.csv) only as search targets inside [JLCPCB Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service). The indexed US DigiKey pages were checked December 27. Their crawl labels range from last month to five months earlier. They do not establish current stock, JLC eligibility or usable tape. Confirm official manufacturer, full suffix, lot traceability, incoming process, assembly, attrition and ship dates in the dated return. Keep assembly with JLCPCB, including C407.
+
+[150 comparisons](break-even-HOLD.csv) rank the same fitted MPNs. Each Global request keeps the assembly quantity and loss, adds two pieces per buy as a short-shipment challenge and includes the prior storage allowance if pooled. Charge the minimum across reachable indexed breaks. Require enough indicated units for both buys before counting an opportunity. Compare against the cheaper JLC library scenario for each exact part over the same production. A positive allowance is the most **additional** total cost the indexed option could bear before losing that advantage. A negative result may still be the only supply route.
+
+| Scenario | Leads below JLC comparison | Gross room, USD | Room after 30% stress, USD |
+|---|---:|---:|---:|
+| Two boards | 3 | 29.56 | 14.85 |
+| Five boards | 4 | 62.63 | 26.22 |
+| First 25 | 10 | 436.10 | 211.93 |
+| Both 25s | 9 | 898.10 | 491.99 |
+
+The uniform 30% case is a sensitivity. Obtain actual component-specific terms for handling, inspection, customs, shipping, machine preparation, storage and unaccepted stock. The pilot priority is 18 RNCF0603TKW10K0, four SDT15150VP5-7 and four WSL1206R1500FEA. For the two production starts, first check [403 Stackpole 10 kΩ](https://www.digikey.com/es/products/detail/stackpole-electronics-inc/RNCF0603TKW10K0/10290272), [53 Eaton C407](https://www.digikey.com/es/products/detail/eaton-electronics-division/PHV-5R4V474-R/3878064) and [54 Vishay R151](https://www.digikey.com/en/products/detail/vishay-dale/WSL1206R1500FEA/712502). Together they account for $749.89 of room. Even full realization across all nine would leave about $222.37 per board before omitted charges on the same assumptions. The quoted and reserved fields remain empty. Keep the primary estimates unchanged until matched offers arrive.
