@@ -2,6 +2,8 @@
 
 **QUOTE BLOCKED** · No signed-in, authorized interactive JLCPCB browser was available. No design submitted, draft saved, placement approved, parts reserved or money spent. These are private quote inputs for the owner. The pilot is unreleased.
 
+The lowest-cost next step is to open a signed-in JLCPCB browser on the authorized host and resume at the [private preview](https://jlcpcb.com/quote) using the files below. Start with direct library matching. Do not buy inventory to resolve an unknown. If the factory declines a through-hole operation, the line remains open. PA1616D is the only owner installation allowed.
+
 ## Exact files
 
 [Native board revision e1a48159](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/e1a48159b0b81904b31749773383d4ae8169406e) · [Local two-face drawing](../Assembly.pdf) · [Schematic](../Schematic.pdf) · [First power and harness](../BENCH.md)

@@ -110,6 +110,17 @@ quit
 .endc
 .end
 '''
+ if mode=='pulse':
+  # 790 ns of equivalent draw every 1.27 us. This is a specified
+  # current challenge, not a closed-loop representation of U121.
+  q=15+float(name)
+  old='Bload VIN5 0 I={6.02875/max(6.,v(vin5))}'
+  assert old in s
+  draw=f"""Vdraw mul 0 PWL(0 .6220472441 {q-.01:.6f}u .6220472441 {q:.6f}u 0 {q+.006:.6f}u .8 {q+.790:.6f}u 1.2 {q+.796:.6f}u 0 {q+1.27:.6f}u 0 r={q:.6f}u)
+Bload VIN5 0 I={{6.02875/max(6.,v(vin5))*1.27*v(mul)/.790}}"""
+  vectors=s.split("wrdata out.txt ")[1].splitlines()[0]
+  s=s.replace(old,draw).replace("method=gear","method=trap").replace("set numdgt=10","set numdgt=17")
+  s=s.replace('.control','.save '+vectors+' v(mul)\n.control').replace('run\n','run\nmeas tran draw AVG v(mul) from=50u to=3860u\n')
  return s,T
 
 def trial(spec):
@@ -117,8 +128,12 @@ def trial(spec):
  s,T=gen(*spec)
  with tempfile.TemporaryDirectory() as tmp:
   path=Path(tmp)/'feed.cir';path.write_text(s)
-  j=subprocess.run([os.environ['NGSPICE'],'-n','-b',str(path)],cwd=tmp,capture_output=True,text=True,timeout=45)
+  j=subprocess.run([os.environ['NGSPICE'],'-n','-b',str(path)],cwd=tmp,capture_output=True,text=True,timeout=(210 if case=="pulse" else 45))
   if j.returncode or not (path.parent/'out.txt').exists():raise ValueError((spec,j.stderr[-370:],j.stdout[-200:]))
+  if case=='pulse':
+   line,=[v for v in j.stdout.splitlines() if v.startswith("draw ")]
+   mean=float(line.split("=")[1].split()[0])
+   assert abs(mean-.790/1.27)<.001,(spec,mean)
   t,F,V,D,I,J,B,E,U,G,Q,common=np.loadtxt(path.parent/'out.txt').T
   assert abs(T-t[-1]*1e6)<.001 and np.all(np.diff(t)>0),(spec,t[-1],j.stderr[-320:])
  assert min(U)>.999 and Q.min()>6 and V.min()>9,(spec,V.min(),min(U),Q.min())
@@ -148,7 +163,13 @@ def cases():
   for h in (5.,50.,500.,5000.):
    for amp in (.025,.050,.100,.250):yield ('ripple',model,amp,h,.70,120,6.02875,min(h/140.,1.),'sine')
 def main():
- with ProcessPoolExecutor(7) as pool:
-  rows=list(pool.map(trial,cases()))
+ if sys.argv[1:]==['--pulsed']:
+  tasks=[(str(phase),m,12.2,20.,.70,120,6.02875,dt,'pulse')
+         for m,phase,dt in itertools.product(('hot','fast','late','room'),(0.,.635),(.025,.0125))]
+  with ProcessPoolExecutor(6) as pool:
+   rows=list(pool.map(trial,tasks))
+ else:
+  with ProcessPoolExecutor(7) as pool:
+   rows=list(pool.map(trial,cases()))
  w=csv.DictWriter(sys.stdout,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 if __name__=='__main__':main()
