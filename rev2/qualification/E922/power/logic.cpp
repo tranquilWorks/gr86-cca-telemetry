@@ -1,0 +1,127 @@
+// TPS62903 load-side sensitivity in V, A, uH, uF, us. No proprietary loop.
+// Five nodes with diagonal capacitor ESR/ESL and four feeder impedances.
+// Columns are source, module, SD input, peripherals, socket. No credit for
+// auxiliary bypass beyond 3 uF in the low-storage case. See README for bounds.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+using namespace std;
+using A=array<double,5>; using I=array<double,4>;
+struct State {A v; I i;};
+struct Case {int event,corner,sign,phase;double latency,dt;};
+constexpr int from[]={0,1,0,2},to[]={1,2,3,4};
+inline double sum(A x){return x[0]+x[1]+x[2]+x[3]+x[4];}
+double nominal(int s){
+ const double tol=s*(.001+25.e-6*80+.001),a=18000*(1+tol)+s*.05,b=3920*(1-tol)-s*.05;
+ return .600*(1+s*.009)*(1+a/b)+s*a*70.e-9;
+}
+struct Range{double lo=100,hi=-100;void add(double x){lo=min(x,lo);hi=max(x,hi);}};
+void transient(Case c,char* out){
+ const int m=c.event,k=c.corner;
+ const bool hot=k&1,low=k&2,highL=k&4,slow=k&8,starting=m==3||m==4;
+ const double v=nominal(c.sign),vin=hot?6.45:8.25,fs=slow?1.85:2.5;
+ const double l=highL?1.2:.75,duty=v/vin,pp=v*(1-duty)/(l*fs);
+ const A C=low?A{35.4,23.6,4.,3.,11.8}:A{75.2,50.,12.,10.,38.2};
+ const double e=hot?.010:.002,esl=highL?.002:.00025;
+ const A es={e/2.,e/1.5,e,e,e},z={esl/2.,esl/1.5,esl,esl,esl};
+ // Include R153, loop and return. Round up transfer resistances in hot case.
+ I R=hot?I{.048,.031,.112,.160}:I{.021,.010,.040,.072};
+ I H={.008,.007,.012,.006};for(auto& x:H)x*=highL?1.8:.65;
+ A a={.0005,.010,.0035,.009,.011};
+ A b={.0005,.240,.0035,.237,.191};
+ if(m==1)b[1]+=.120;
+ if(m==2)a={.0005,.240,.0035,.237,.011};
+ if(starting){a[1]=b[1]=m==3?.240:.295;a[3]=b[3]=.237;a[4]=b[4]=0.;b[2]+=.440;}
+ if(m==5)a[4]=b[4]=.011;
+ // Busy-card host release. Keep the card loaded across both edges,
+ // down to zero switch resistance as a low damping counterexample.
+ if(m>=6){
+  a[4]=b[4]=.196;b[1]=.360;
+  if(m>=7)R[3]=m==7?.144:m==8?.090:m==9?.050:.007;
+ }
+ // Include change of the logic bleed from 1k to 330 ohm.
+ a[3]+=.008; b[3]+=.008;
+ const double hi=sum(b),lo=sum(a),d=hi-lo;
+ // During cold start the socket is initially uncharged. Force U801 input
+ // current directly. Do not let its output bank support the source.
+ if(starting)H[3]=1e12;
+ // B is the reduced incidence matrix. Solve M di/dt = -Ri - B' (Vc + ES*y + Z*dsource/dt).
+ double B[5][4]={},W[4][8]={};
+ for(int j=0;j<4;++j){B[from[j]][j]=-1;B[to[j]][j]=1;W[j][j]=H[j];W[j][j+4]=1;}
+ for(int j=0;j<4;++j)for(int u=0;u<4;++u)for(int h=0;h<5;++h)W[j][u]+=B[h][j]*z[h]*B[h][u];
+ for(int j=0;j<4;++j){
+  double p=W[j][j];for(auto& x:W[j])x/=p;
+  for(int u=0;u<4;++u)if(j!=u){p=W[u][j];for(int h=0;h<8;++h)W[u][h]-=p*W[j][h];}
+ }
+ State q={{v,v,v,v,v},{a[1]+a[2]+a[4],a[2]+a[4],a[3],a[4]}};
+ for(int j=0;j<4;++j)q.v[to[j]]=q.v[from[j]]-q.i[j]*R[j];
+ const double dt=c.dt,on=20.,off=105.,edge=m==3?1.:.09;
+ // Unknown control law replaced by explicit delay to current adjustment,
+ // then a 65%-available-slope ramp and area-neutral 20us triangular recovery.
+ const double up=d*l/(.65*(vin-v)),down=d*l/(.65*v);
+ // Account for DC change in stored charge due to feeder IR (C * -R*dI).
+ const double dc1=(b[1]-a[1]+b[2]-a[2]+b[4]-a[4])*R[0];
+ const double dc2=dc1+(b[2]-a[2]+b[4]-a[4])*R[1];
+ const double dc3=(b[3]-a[3])*R[2],dc4=dc2+(b[4]-a[4])*R[3];
+ const double dqLoss=C[1]*dc1+C[2]*dc2+C[3]*dc3+(starting?0:C[4]*dc4);
+ const double phase=c.phase*.25,lat=c.latency;
+ auto ramp=[](double t,double len){return clamp(t/len,0.,1.);};
+ auto deriv=[](double t,double len){return (t>=0&&t<len)?1./len:0.;};
+ auto rhs=[&](const State& s,double t,State& dq,A& tap,double& i){
+  const double y=t*fs+phase,p=y-floor(y);
+  i=lo+pp*((p<duty?p/duty:(1-p)/(1-duty))-.5);
+  double di=pp*fs*(p<duty?1/duty:-1/(1-duty)),f=0,df=0;
+  for(int sign:{1,-1}){
+   const double len=sign>0?up:down,t0=t-(sign>0?on:off),u=t0-lat,r=u-len;
+   const double fix=(lat+(len-edge)/2.-dqLoss/d)/10.;
+   i+=sign*d*(ramp(u,len)+fix*(ramp(r,10.)-ramp(r-10,10.)));
+   di+=sign*d*(deriv(u,len)+fix*(deriv(r,10.)-deriv(r-10,10.)));
+   f+=sign*ramp(t0,edge);df+=sign*deriv(t0,edge);
+  }
+  A y0={},acc={};
+  for(int h=0;h<5;++h){
+   y0[h]=(h==0?i:0)-a[h]-f*(b[h]-a[h]);
+   acc[h]=(h==0?di:0)-df*(b[h]-a[h]);
+   for(int j=0;j<4;++j)y0[h]+=B[h][j]*s.i[j];
+   dq.v[h]=y0[h]/C[h];tap[h]=s.v[h]+es[h]*y0[h]+z[h]*acc[h];
+  }
+  for(int j=0;j<4;++j){
+   dq.i[j]=0.;
+   for(int u=0;u<4;++u)dq.i[j]+=W[j][4+u]*(tap[from[u]]-tap[to[u]]-R[u]*s.i[u]);
+  }
+  for(int j=0;j<4;++j){tap[from[j]]-=z[from[j]]*dq.i[j];tap[to[j]]+=z[to[j]]*dq.i[j];}
+ };
+ auto step=[](State& r,const State& x,const State& f,double t){
+  for(int j=0;j<5;++j)r.v[j]=x.v[j]+t*f.v[j];
+  for(int j=0;j<4;++j)r.i[j]=x.i[j]+t*f.i[j];
+ };
+ array<Range,5> volts;Range amps,turn,ss;double plateau=0,restore=0;int count=0,countp=0;
+ for(int j=0;j*dt<180.;++j){
+  const double t=dt*j;State f,tmp;A tap; double i;
+  rhs(q,t,f,tap,i);step(tmp,q,f,dt*.5);rhs(tmp,t+.5*dt,f,tap,i);step(q,q,f,dt);
+  if(t<14.)continue;
+  if(!isfinite(tap[4]))abort();
+  for(int h=0;h<5;++h)volts[h].add(tap[h]);
+  amps.add(i);turn.add(q.i[3]);
+  if(t<19.|| (t>90&&t<100))ss.add(tap[0]);
+  if(t>170.){restore+=tap[0]-v;++count;}
+  if(t>80.&&t<100.){plateau+=tap[0]-v;++countp;}
+ }
+ int n=sprintf(out,"%d,%d,%d,%d,%.3f,%.4f,%.6f,%.5f,%.5f,%.5f,%.5f",m,k,c.sign,c.phase,c.latency,c.dt,v,lo,hi,amps.lo,amps.hi);
+ for(int j=0;j<5;++j)n+=sprintf(out+n,",%.6f,%.6f",volts[j].lo,volts[j].hi);
+ sprintf(out+n,",%.5f,%.5f,%.6f,%.6f,%.6f,%.6f\n",turn.lo,turn.hi,ss.lo,ss.hi,restore/count,plateau/countp);
+}
+int main(int argc,char** argv){
+ vector<Case> rows;
+ double dt=argc>1?atof(argv[1]):.004;
+ for(double l:{.5,1.,1.5,2.,3.,5.})for(int m=0;m<11;++m)for(int k=0;k<16;++k)
+  for(int s:{-1,1})for(int p=0;p<4;++p)rows.push_back({m,k,s,p,l,dt});
+ vector<char> data(rows.size()*512);
+ #pragma omp parallel for schedule(dynamic,4)
+ for(int i=0;i<(int)rows.size();++i)transient(rows[i],&data[i*512]);
+ puts("event,corner,sign,phase,delay_us,dt_us,set,low_A,high_A,il_min,il_max,source_low,source_high,esp_low,esp_high,in_low,in_high,aux_low,aux_high,card_low,card_high,sd_min_A,sd_max_A,steady_low,steady_high,recover,plateau");
+ for(size_t i=0;i<rows.size();++i)fputs(&data[i*512],stdout);
+}

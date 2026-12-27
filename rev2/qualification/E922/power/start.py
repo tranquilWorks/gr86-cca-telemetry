@@ -27,20 +27,20 @@ if __name__=='__main__':
  print('rise min,max / fall min,max / min hysteresis, released EN')
  for err in [.003,.0052]:
   print('divider',err,*[round(x,4)for x in direct(102000,16700,err)])
-  for b in [8200,8250]:
-   for z in [1.60e6,1.80e6]:
+  for b in [8250,8200]:
+   for z in [1.30e6,1.80e6]:
     print('active',err,b,z,*[round(x,4)for x in chk(102000,b,z,22000,err)])
  # Installed. Wider case includes aging. Slow slew, released pin leakage,
  # 0.30 V asserted OL, external and comparator bias opposed, +/-1.5% HYS.
- amin,amax,dmin,dmax,window,en=chk(102000,8250,1.8e6,22000,.0052)
+ amin,amax,dmin,dmax,window,en=chk(102000,8200,1.3e6,22000,.0052)
  hold=12.-.75-.60*(.12+.24+.47*1.05+.075)-.0182*1.80
- idle=12.-.75-.002*(.12+.24+.47*1.05+.075)-.0182*.90
+ idle=12.-.60-.002*(.12+.24+.47*1.05+.075)-.0182*.90
  low=-math.log(.31)*.877*22.*.94
  high=-math.log(.25)*1.147*22.*1.06
  print('DC V reserve, pickup / hold',round(idle-amax,5),round(hold-dmax,5))
  print('CTR delay ms, plus no-cap delay',round(low,2),round(high,2))
- print('Max programmed on ns at static cutoff',round(23.7*1.0052/(dmin*2.5)*1e3,2))
+ print('Max programmed on ns at static cutoff',round(23.2*1.0052/(dmin*2.5)*1e3,2))
  assert idle>amax and hold>dmax and window>.70 and en>1.60
- assert 23.7*1.0052/(dmin*2.5)<1 and low>4.2
+ assert 23.2*1.0052/(dmin*2.5)<1 and low>4.2
  print('Wider 200 nA board leakage and 1.15 V diode countermodel')
- print('worst cold spare V',round(idle-.4-chk(102000,8250,1.8e6,22000,.0052,.20e-6)[1],4))
+ print('worst cold spare V',round(idle-.55-chk(102000,8200,1.3e6,22000,.0052,.20e-6)[1],4))

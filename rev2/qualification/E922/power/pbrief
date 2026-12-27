@@ -1,0 +1,6 @@
+import sys,csv
+for p in sys.argv[1:]:
+ a=list(csv.DictReader(open(p)))
+ for v in sorted(set(float(t['V'])for t in a)):
+  s=[t for t in a if float(t['V'])==v]
+  print(v,len(s),*[round(max(float(t[x])for t in s),3)for x in 'raw d101_rev vin vlimit vgs raw_rect vds D103_A D1101_A F101_A2s F1101_A2s'.split()])

@@ -1,0 +1,154 @@
+"""Powered branches. E920 electrical fixture, E922 filter, EN, copper and 15 kOhm ILIM.
+Average power at U121 VIN. The trial does not model internal IC response beyond
+the stated sensitivity, cable HF modes or chip temperature. Units A V us uF.
+"""
+import math
+from pathlib import Path
+import os,sys,subprocess,csv,tempfile,itertools
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parents[1]/'E920'/'buck' if here.parent.name=='E922' else Path(os.environ['B']).parent/'E920'/'buck'))
+import input_surge,input_display as display
+
+def rect(v1,rs=.021,slope=.049,cj=.5):
+ # LRC SBR10150, rev K fig 3 family estimate, set drop at 1 A.
+ # slope includes n*kT/q. Cjo in nF. Current through both anodes.
+ isat=1./math.expm1((v1-rs)/slope)
+ return f".model d_input D(Is={isat:.12g} N={slope/(8.617333262e-5*300.15):.9g} Rs={rs} Cjo={cj}n Tnom=27)"
+def gen(name,scenario,target,edge,load,box,power,step,mode='step',ext=0):
+ scale,corner,tag={'hot':(1.56,'hot','normal'),'room':(1.,'normal','normal'),'fast':(.35,'delay','low'),'late':(1.56,'hot','normal'),'wide':(1.56,'hot','normal'),'early':(1.56,'hot','normal')}[scenario]
+ vf,rd,qon,ron,cable,lead,_,factor=display.STACK[corner]
+ base=12.6
+ T=20+edge*2+4000.
+ src=f'PWL(0 {base} 20u {base} {20+edge}u {target} {2020+edge}u {target} {2020+edge*2}u {base} {T}u {base})'
+ if mode=='sine':
+  T=20+max(600.,edge*10)
+  src=f'SIN(12.6 {target} {5.e5/edge} 20u)'
+ if mode=='dc':
+  T=2000
+  src=str(target)
+ s=input_surge.deck(12.2,.10,1.,scale,6.,20.,tag,step)
+ s=s[:s.index('R139 VIN5')]
+ def line(key,t):
+  nonlocal s
+  a,=[i for i in s.splitlines()if i.startswith(key+' ')]
+  s=s.replace(a+'\n',t+'\n')
+ line('.model d_input',rect(.34,.015,.060,.3) if scenario=='fast' else rect(.680,.021,.049,5) if scenario!='room' else rect(.533))
+ line('VBAT','VBAT BAT breturn '+src)
+ line('R102','R102 REV_BLOCKED_12V INPUT_UV 549k')
+ line('R103','R103 INPUT_UV INPUT_OV 18k')
+ for k in ['R114','R115','R116']:line(k,'')
+ # Hot matrix mOhm. F1.3 to F101 and F1101 sharing 18.1, differences 2.3/19.4,
+ # through to D101.2 +7.4, D1111.2 +5.8, fuse .12 and returns.
+ line('Rfuse','Rentry RAW_12V entry .0181\nRfuse entry FUSED_12V .131')
+ line('Rq101','Rq101 qsrc PROTECTED_12V {0.075*RDS_SCALE+.009}')
+ line('R109','R109 PROTECTED_12V BUCK_FEED 0.024')
+ line('R110','R110 BUCK_FEED VIN5 .524')
+ line('C103','C103 PROTECTED_12V 0 {.1u*CAP_SCALE}')
+ line('C121','C121 VIN5 0 {2.2u*CAP_SCALE}')
+ line('C122','C122 VIN5 0 {2.2u*CAP_SCALE}')
+ # One bidirectional TVS at F1. Series L includes trace and contact.
+ line('VD105','VD105 RAW_12V clamp105_wire 0')
+ line('L105','L105 clamp105_wire clamp105_r 12n')
+ line('BD105','BD105 clamp105 0 I={(max(0,v(clamp105)-104)-max(0,-v(clamp105)-104))/.905}')
+ line('CD105','CD105 clamp105 0 300p')
+ line('D105f','Cpin raw_12v 0 100p')
+ # +/-5% interpolation. 10% and unbounded countermodels. No claim of a
+ # vendor guarantee away from the tested points.
+ a={'hot':.05,'room':-.05,'fast':100,'late':.05,'wide':.1,'early':-.1}[scenario]
+ lim=.8*(1+a)/(1-np.sign(a)*.0052)
+ if scenario=='fast':lim=99.
+ law=f'clip(v(limitin,dout)/{ron},0,{lim})'
+ dyn=''
+ if scenario=='late':
+  dyn=f'Bexc 0 limitlag I={{max(0,v(limitin,dout)/{ron}-{lim})}}\nRlag limitlag 0 1\nClag limitlag 0 1.5u'
+  law=f'max(0,v(limitin,dout)/{ron}-v(limitlag))'
+ draw=f'{load}*clip(v(display_box)/6.,0,1)' if load>0 else f'{-load}/max(v(display_box),6.)*clip(v(display_box)/6.,0,1)'
+ rs=1.5*(1.025 if scenario in ('hot','early') else .965)
+ s+=f'''
+* U122 released at the operating point. Check worst falling threshold separately.
+R125 VIN5 U122S 102k
+R126 U122S 0 8.2k
+R127 U122S EN 1.3meg
+R129 VIN5 EN 22k
+I122 VIN5 0 20u
+C130 VIN5 0 {{.1u*CAP_SCALE}}
+Bload VIN5 0 I={{{power}/max(6.,v(vin5))}}
+Vdfuse entry dbefore 0
+Rdfuse dbefore ddin .146
+Bd1111 ddin drect I={{max(0,(v(ddin,drect)-{vf-.9*rd})/{rd})}}
+Cd1111 ddin drect 100p
+Rdpass drect limitin {qon+.035}
+Rd1120 drect dctrl 12100
+Cd1111ctrl dctrl 0 {{.1u*CAP_SCALE}}
+Bdon dctrl 0 I={{90u*clip(v(dctrl)/2.5,0,1)}}
+Cdstray drect 0 60p
+RdUV drect 0 607900
+Cd1103 limitin 0 {{.1u*CAP_SCALE}}
+Rd1101 limitin 0 163900
+BdisplayIq limitin 0 I={{.39m*clip(v(limitin)/4.,0,1)}}
+{dyn}
+* DC point seeded in the conducting region. Assert model consistency below.
+Befuse limitin dout I={{if(time>1e-12,{law},v(limitin,dout)/{ron})}}
+Cforward limitin dout 200p
+Cd1104 dout 0 {{.1u*CAP_SCALE}}
+Rcable2 dout wire_out {cable+.047+rs}
+Lcable2 wire_out display_box {lead}u
+Cbox display_box 0 {box}u
+Bdisplay display_box 0 I={{{draw}}}
+.nodeset v(dout)=11 v(display_box)=11 v(limitin)=11.4 v(input_gate)=22 v(INPUT_GATE_DRIVE)=22 v(PROTECTED_12V)=11.5 v(vin5)=11
+.ic V(ptimer)=1.01499 V(allow_d)=1
+.options method=gear maxord=2 reltol=1e-5 abstol=1n vntol=1u
+.tran {step}u {T}u 0 {step}u
+.control
+run
+set numdgt=10
+set wr_singlescale
+wrdata out.txt v(raw_12v) v(vin5) v(diode101,rev_blocked_12v) i(vd101) i(vdfuse) v(display_box) v(EN) v(allow) v(limitin) v(input_gate,protected_12v) i(lcable)
+quit
+.endc
+.end
+'''
+ return s,T
+
+def trial(spec):
+ name,scene,target,edge,load,box,p,dt,case=spec
+ s,T=gen(*spec)
+ with tempfile.TemporaryDirectory() as tmp:
+  path=Path(tmp)/'feed.cir';path.write_text(s)
+  j=subprocess.run([os.environ['NGSPICE'],'-n','-b',str(path)],cwd=tmp,capture_output=True,text=True,timeout=45)
+  if j.returncode or not (path.parent/'out.txt').exists():raise ValueError((spec,j.stderr[-370:],j.stdout[-200:]))
+  t,F,V,D,I,J,B,E,U,G,Q,common=np.loadtxt(path.parent/'out.txt').T
+  assert abs(T-t[-1]*1e6)<.001 and np.all(np.diff(t)>0),(spec,t[-1],j.stderr[-320:])
+ assert min(U)>.999 and Q.min()>6 and V.min()>9,(spec,V.min(),min(U),Q.min())
+ y=dict(case=name,model=scene,source_V=target,edge_us=edge,display_A=max(load,0),display_W=max(-load,0),Cbox_uF=box,main_W=p,dt_us=dt,kind=case)
+ v=np.diff(V)/np.diff(t)*1e-6
+ y.update(F1_lo_V=min(F),F1_hi_V=max(F),VIN_lo_V=min(V),VIN_hi_V=max(V),EN_lo_V=min(E),
+    slew_up=max(v),slew_dn=-min(v),D101_V=max(D),Q101_V=min(Q),BOX_lo_V=min(B),BOX_hi_V=max(B),allow=min(U),limit_in=min(G))
+ for n,x in [('F101',I),('F1101',J),('F1',common)]:
+  lim={'F101':.79,'F1101':.89,'F1':1.79}[n]
+  y[n+'_a']=x[0]
+  y[n+'_peak']=max(abs(x))
+  y[n+'_rms']=(np.trapezoid(x*x,t)/(t[-1]-t[0]))**.5
+  y[n+'_over_us']=np.trapezoid((abs(x)>lim)*1.,t)*1e6
+  y[n+'_surplus_A2s']=np.trapezoid(np.maximum(x*x-lim**2,0),t)
+ return {k:round(float(x),9) if isinstance(x,(np.floating,float)) else x for k,x in y.items()}
+
+def cases():
+ for model in ['hot','room','fast','late','wide','early']:
+  for V,T in [(12.2,20.),(12.2,1000.),(16.,20.),(16.,200.),(16.,4000.)]:
+   for p in [5.50,6.02875]:
+    yield ('paired',model,V,T,.70,120,p,.125 if T>20 else .075,'step')
+  for load,c in [(.5,47),(.7,470),(.75,120)]:yield ('box',model,12.2,20.,load,c,5.50,.1,'step')
+  for v in (12.13,12.2,16.,16.075):yield ('static',model,v,0.,.70,120,5.5,.1,'dc')
+  for watts in (3.,4.5):
+   for V,T in [(12.2,20.),(16.,20.),(16.,200.)]:
+    yield ('loaded',model,V,T,-watts,120,5.50,.1,'step')
+  for h in (5.,50.,500.,5000.):
+   for amp in (.025,.050,.100,.250):yield ('ripple',model,amp,h,.70,120,6.02875,min(h/140.,1.),'sine')
+def main():
+ with ProcessPoolExecutor(7) as pool:
+  rows=list(pool.map(trial,cases()))
+ w=csv.DictWriter(sys.stdout,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+if __name__=='__main__':main()

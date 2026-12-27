@@ -1,0 +1,14 @@
+import csv,sys
+def tab(p):
+ return [{k:float(v) if k not in ('kind','model','case')else v for k,v in t.items()}for t in csv.DictReader(open(p+'.csv'))]
+def summary(s,k):
+ return [round((min if a[0]=='-'else max)(t[a.strip('-')] for t in s),6) for a in k.split()]
+def screen(a):
+ s=tab('in'+a)
+ for n,r in [('main',[t for t in s if t['case']=='paired' and t['source_V']==12.2 and t['edge_us']==20]),('large',[t for t in s if t['source_V']==16 and t['edge_us']==20]),('AC',[t for t in s if t['case']=='ripple'])]:
+  print(n,len(r),*summary(r,'-VIN_lo_V F101_peak F1101_peak F1_peak F101_rms F1101_rms D101_V slew_up'))
+ g=tab('key'+a)
+ print('restarts',[(t['case'],t['floor'],t['starts'],t['stops'])for t in g if t['stops']>1 or t['starts']>1 or t['starts']!=t['stops']+1-t['crank']])
+ for n,r in [('start',[t for t in g if not t['crank']]),('sag',[t for t in g if t['crank']])]:
+  print(n,len(r),*summary(r,'main_peak display_peak pair_peak main_end display_end -vi_end -box_end last_up_ms EN_excess slew_up slew_dn'))
+for a in sys.argv[1:]:screen(a)

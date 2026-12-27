@@ -1,5 +1,5 @@
 // Coupled charge-loss sensitivity in V, A, uF, us. Passive responses post-veto.
-// Veto 0 = older p26 without D151. 1 = p28 pilot. 2 = spontaneous U121 stop with input still valid.
+// Veto 0 = older p26 without D151. 1 = E922 pilot. 2 = spontaneous U121 stop with input still valid.
 // Maximum output capacitance, minimum load after reset. No reverse diode
 // clipping on U151 or U1401, so that a negative headroom is observable.
 #include <algorithm>
@@ -18,12 +18,12 @@ void test(Case c,char *str){
  // C127/8, C151+3, C401/8, C1401, 5V output, logic, card
  double cap=high?25.2:6.8,cv=high?12.2:2.6,cs=full?34.:12.;
  double cl=full?178.:68.,ck=full?39.:12.;
- double v=fast?10.8:15.95,x=fast?7.42:8.22;
+ double v=fast?10.8:15.95,x=fast?7.06:8.05;
  double Ilogic=3.46*logic/(.82*x)+.006;
  double y=x-Ilogic*.88,z=x-gnss*5.2,h=x-.72,s=5.05,o=3.46,card=3.46;
- double vstop=fast?10.40:9.94, release=1.e8, off=1.e8, loss=1.e8, fail=1.e8;
- double vtrip=fast?6.64:6.41;
- double minhead=9,lowh=9,dump=0,dumpoff=0,E=0,logic42=0,socket42=0,gmin=10;
+ double vstop=fast?10.28:9.80, release=1.e8, off=1.e8, loss=1.e8, fail=1.e8;
+ double vtrip=fast?6.45:6.15;
+ double minhead=9,lowh=9,dump=0,E=0,logic42=0,socket42=0,gmin=10;
  double linew=Ilogic*x+gnss*x+sensor*x+.35;
  double reserve=100,tab=-1,lastgate=0,cross=1.e8;
  // Sudden U121 stop is independent of F1 opening.

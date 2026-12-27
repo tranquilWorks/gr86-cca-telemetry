@@ -1,0 +1,5 @@
+import csv
+a=[{k:float(v)for k,v in t.items()}for t in csv.DictReader(open('ld2.csv'))]
+for m in sorted(set(x['event']for x in a)):
+ r=[x for x in a if x['event']==m and x['delay_us']<=2]
+ print(int(m),*(round(f(x[k]for x in r),4) for f,k in [(min,'card_low'),(max,'sd_max_A'),(min,'in_low'),(min,'source_low'),(max,'source_high'),(min,'sd_min_A')]),round(max(abs(x[k]-x['set'])for x in r for k in ['source_low','source_high']),4))

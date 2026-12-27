@@ -1,0 +1,7 @@
+import csv,sys
+for n in sys.argv[1:]:
+ a=list(csv.DictReader(open(n)))
+ for k in [(10.,15.7),(9.51,18.5)]:
+  b=[{m:float(y) for m,y in t.items()}for t in a if k[0]<=float(t['Vin'])<=k[1] and not int(t['control'])]
+  if not b:continue
+  print(n,k[0],*[round(f(t[v] for t in b if t[v]),4) for v,f in zip('min_V max_V ripple_mV analog_in_min max_kHz peak_settled_kHz winding_peak_A bus_peak_A'.split(),(min,max,min,min,max,max,max,max))])
