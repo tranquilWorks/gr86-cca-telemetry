@@ -4,6 +4,8 @@ Start at the engineering commit named in the [review results](../../reviews/B3-E
 
 ## Inputs
 
+For the USB alternative check, set TI_REF35125_MODEL to the original [SNAM285 ZIP](https://www.ti.com/lit/zip/snam285). Keep it outside the worktree. See [controls and limitations](interfaces/REFERENCE.md).
+
 Use the [E920 environment](../E920/VERIFICATION.md#independent-regeneration), including both KiCad generations, Python with pcbnew, the CAM environment, GNU tools, ngspice 39, the TI 63070 and Taiyo Yuden model inputs and the pinned Arduino and ESP32-S3 toolchains. Retain all E920 data verbatim. Supply licensed models separately and keep caches, raw responses and temporary output out of the repository. Use a local disk with ample scratch for simulation, not a space-constrained root filesystem. Set the absolute executable paths in the environment. Use one CUDA queue for the PyTorch comparison.
 
 - Set `GR86_CUDA_PYTHON` to the Python with CUDA-enabled PyTorch and a usable device. Set `GR86_PDF` to the module directory containing PyMuPDF if it is outside the default Python installation.

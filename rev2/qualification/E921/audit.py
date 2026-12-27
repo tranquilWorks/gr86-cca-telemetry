@@ -329,6 +329,10 @@ elif gate == 'interfaces':
     check('interfaces/sheets.py',engine=cam)
     result = check('interfaces/limits.py',engine=cam)
     check('interfaces/returns.py',board,engine=cam)
+    for probe in ('reference','reference_vendor','load5'):
+        check(f'interfaces/{probe}.py',engine=cam)
+    trials = data('interfaces/reference-cycles')
+    assert sum(r['numerical']=='FAIL' for r in trials)==4
     usb = re.search(r'USB unsorted fresh low/high V ([0-9.]+) ([0-9.]+)', result)
     spare = min(float(usb[1])-4.40, 4.70-float(usb[2]))*1000
     oil = data('interfaces/dual')
@@ -338,7 +342,11 @@ elif gate == 'interfaces':
            len(oil),sum(float(x['margin_ppm']) < 0 for x in oil),
            'Swap F1 returns, oppose sample extrema and restore every USB threshold sign',
            spare, 'mV USB','interfaces/dual-HOLD.csv','interfaces/four-ground-HOLD.csv',
-           'interfaces/contacts-HOLD.csv','interfaces/H2-HOLD.pdf','interfaces/limits.py')
+           'interfaces/contacts-HOLD.csv','interfaces/H2-HOLD.pdf','interfaces/limits.py',
+           'interfaces/reference.py','interfaces/reference_vendor.py','interfaces/load5.py',
+           'interfaces/shunts-20261227.csv','power/candidates-20261227.csv',
+           *(f'interfaces/reference-{k}-HOLD.csv' for k in
+             ('coast','cost','cycles','dc','load','range','unplug')))
 
 elif gate == 'inspection':
     check('inspection/verify.py')

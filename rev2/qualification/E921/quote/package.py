@@ -55,6 +55,9 @@ def selection():
         'order/pooled-HOLD.csv','order/stored-HOLD.csv','order/mix-HOLD.csv',
         'order/history-HOLD.csv','order/balances-20261226-HOLD.csv',
         'order/cost-HOLD.csv','order/estimate-HOLD.json',
+        'interfaces/REFERENCE.md','interfaces/reference-cost-HOLD.csv','interfaces/reference-range-HOLD.csv',
+        'interfaces/reference-load-HOLD.csv','interfaces/reference-cycles-HOLD.csv','interfaces/reference-dc-HOLD.csv',
+        'interfaces/reference-coast-HOLD.csv','interfaces/reference-unplug-HOLD.csv',
     ):
         files.add(E/source)
     f=E/'factory/RFQ.md'

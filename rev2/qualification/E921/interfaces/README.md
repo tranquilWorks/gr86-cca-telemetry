@@ -1,5 +1,7 @@
 # H2 interface review · E9.21 · HOLD
 
+The [USB comparison](REFERENCE.md) rejects both the added precision source and the two shunt variants pending component data. Keep the original A04 scope and test each unit before projecting yield.
+
 Start with the [three connection sheets](H2-HOLD.pdf), [continuity rows](contacts-HOLD.csv), [service replug test](USB.md) and [inspection sequence](../operator/SEQUENCE.md). The pin diagrams look down through the board from above. Do not transfer left and right by eye to the mating face or wire entry. The [generator](contacts.py) checks the schematic, copper pads, population and IPC-D-356. All 82 numbered contacts on 89 physical lands agree. All 178 deliberate wrong-net tests are rejected. Use SD_CMD_CARD at J801.3 and SD_DAT0_CARD at .7. They are on the card side of isolation. GPIO41 carries DAT0 and GPIO10 carries detection.
 
 ## Before any connection
