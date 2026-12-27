@@ -105,20 +105,49 @@ elif gate == 'market':
         sys.path.insert(0, str(E/'factory'))
         import catalogue
         assert catalogue.capture(table('factory/lots-HOLD.csv'), Path(os.environ['JLC_REFRESH'])) == latest.read_bytes()
-    # Only balances moved. Check that no quantity or price decision changed.
+    # Only balances moved on the second read. The kit adds HISTORICAL
+    # to every older capture at the UTC day boundary. Require exactly the
+    # expected count as well as every original issue, for both rereads.
+    def same_public(observed, fixed, path):
+        assert observed['input_sha256']['public']==sha256(path.read_bytes()).hexdigest()
+        for k in ('lines','unquoted','net_each','public_zero_hint','public_dates','public_estimates'):
+            assert observed[k]==fixed[k], k
+        flags=fixed['public_issues'].copy()
+        assert fixed['as_of_UTC']<=observed['as_of_UTC'] and 'HISTORICAL' not in flags
+        n=sum(x['observed_UTC']<observed['as_of_UTC'] for x in table(path))
+        if n:
+            flags['HISTORICAL']=n
+        assert observed['public_issues']==flags
     check(KIT/'tools/sourcing.py','--factory',E/'factory','--intake',E/'factory/intake-20261226-HOLD.csv',
           '--public', latest.resolve(),'--out',WORK/'quote',cwd=ROOT)
     m = json.loads((WORK/'quote/results/summary.json').read_bytes())
     baseline = json.loads(Path('sourcing/public-HOLD.json').read_bytes())
-    assert m['input_sha256']['public'] == sha256(latest.read_bytes()).hexdigest()
-    for k in ('lines','unquoted','net_each','public_zero_hint','public_dates','public_estimates','public_issues'):
-        assert m[k] == baseline[k], k
-    n = m['unquoted']
-    report('BLOCKED', f'{n} unquoted MPNs, {m["public_zero_hint"]} zero public counters, no authenticated allocations',
+    same_public(m,baseline,latest)
+    check('order/pilot.py')
+    check('order/shortage.py')
+    check('order/test_pilot.py')
+    recent=Path('order/public-20261226-2357.csv')
+    if 'JLC_ORDER_PAGES' in os.environ:
+        sys.path.insert(0, str(E/'factory'))
+        import catalogue
+        assert catalogue.capture(table('factory/lots-HOLD.csv'), Path(os.environ['JLC_ORDER_PAGES'])) == recent.read_bytes()
+    current=json.loads(Path('order/estimate-HOLD.json').read_bytes())
+    check(KIT/'tools/sourcing.py','--factory',E/'factory','--intake',E/'factory/intake-20261226-HOLD.csv',
+          '--public', recent.resolve(),'--out',WORK/'single-start',cwd=ROOT)
+    dated=json.loads((WORK/'single-start/results/summary.json').read_bytes())
+    same_public(dated,current,recent)
+    assert current['input_sha256']['public']==sha256(recent.read_bytes()).hexdigest()
+    assert current['lines']==m['lines'] and current['net_each']==m['net_each']
+    assert not any(r['actual_quote'] for r in data('order/exceptions'))
+    n=current['unquoted']
+    short=current['public_issues']['HINT_SHORT_POOL']
+    report('BLOCKED', f'{n} unquoted MPNs, {current["public_zero_hint"]} zero counters, {short} below pooled quantities on {current["as_of_UTC"]}',
            'Obtain matched order, inventory, Global and machine eligibility exports with receipt files',
            m['lines'], n, 'Rejoin public identities against both 25-board starts and check duplicate allocations',
            -n, 'unquoted MPNs', 'factory/public-20261226-HOLD.csv','factory/routes-HOLD.csv','factory/lots-HOLD.csv',
-           'sourcing/public-HOLD.json','sourcing/priorities-HOLD.csv','sourcing/recheck-HOLD.csv')
+           'sourcing/public-HOLD.json','sourcing/priorities-HOLD.csv','sourcing/recheck-HOLD.csv',
+           str(recent),'order/keys-HOLD.csv','order/exceptions-HOLD.csv','order/coverage-HOLD.csv',
+           'order/triage-HOLD.csv','order/estimate-HOLD.json')
 
 elif gate == 'cost':
     check('experiments/cost/study.py', cwd=B, engine=cam)
@@ -128,12 +157,21 @@ elif gate == 'cost':
     r = data('sourcing/scenarios')
     p = single(r,scenario='pooled')
     assert not any(x['actual_each'] for x in r)
-    report('BLOCKED', f'Pooled parts USD {float(p["parts_per_board"]):.2f}, indicative {float(p["indicative_per_board"]):.2f} before exclusions',
+    check('order/proof.py')
+    scenarios=data('order/cost')
+    pooled=single(scenarios,plan='pooled',component_basis='preorder',fee_basis='leadless')
+    pilot=single(scenarios,plan='pilot2',component_basis='trial',fee_basis='leadless')
+    trial=single(scenarios,plan='mix',component_basis='trial',fee_basis='leadless')
+    assert not any(x['landed_USD'] for x in scenarios)
+    report('BLOCKED', f'Pooled USD {float(pooled["subtotal_each_USD"]):.2f} each, direct-stock trial USD {float(trial["subtotal_each_USD"]):.2f} each or USD {float(pilot["subtotal_USD"]):.2f} for two, before exclusions',
            'Price two setups with loss, storage, test and freight before deciding the premium',
-           len(r), sum(float(x['over_150']) > 0 for x in r),
-           'Test all public price breakpoints and both fitted resistor functions', -float(p['over_150']), 'USD/board to 150',
+           len(r)+len(scenarios), sum(float(x['over_150']) > 0 for x in r)+sum(float(x['above150_each_USD'])>0 for x in scenarios),
+           'Check all integer quantities through each final tier, both fitted resistor functions and pilot versus repeat costs',
+           -float(trial['above150_each_USD']), 'conditional USD/board to 150',
            'sourcing/scenarios-HOLD.csv','sourcing/quantities-HOLD.csv','sourcing/delta-HOLD.csv','sourcing/limits-HOLD.csv',
-           'sourcing/mix-HOLD.csv','sourcing/sensitivity-HOLD.csv')
+           'sourcing/mix-HOLD.csv','sourcing/sensitivity-HOLD.csv','order/cost-HOLD.csv',
+           'order/mix-HOLD.csv','order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
+           'order/pooled-HOLD.csv','order/stored-HOLD.csv')
 
 elif gate == 'sd_feed':
     check('power/card_current.py',engine=cam)

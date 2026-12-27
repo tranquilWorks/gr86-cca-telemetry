@@ -1,5 +1,7 @@
 # E9.21 · review decision
 
+**December 27 update.** [First article and recurring pricing](../../../qualification/E921/order/README.md) supersedes the procurement figures below. The earlier paired run applies to the original engineering commit. No supplier approval or physical qualification has been received.
+
 **Keep the first article and both lots on HOLD.** The models show limit violations when processor demand falls during a write and when vehicle power recovers quickly. The actual load timing and harness response still need measurement. The fitted parts exceed the product target at every evaluated purchase quantity. Resolve the component and service bounds below before spending money on this revision.
 
 [Engineering and all 23 sheets](../../../qualification/E921/README.md) · [Internal packet](../../../qualification/E921/quote/README.md) · [Exact assembly questions](../../../qualification/E921/factory/RFQ.md) · [Cost and supply](../../../qualification/E921/sourcing/ORDER.md) · [Measurements](../../../qualification/E921/power/MEASURE.md)

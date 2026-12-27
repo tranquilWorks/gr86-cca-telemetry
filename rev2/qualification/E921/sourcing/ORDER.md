@@ -2,6 +2,8 @@
 
 **No quantity is ready to order.** Use the [public estimate](../factory/CATALOGUE.md) for comparison and [the factory return](../factory/response-20261226-HOLD.csv) for actual terms. First-article minimums, usable inventory and delivery dates are unknown. No approval, reservation or shipping assumption has been entered.
 
+**Later read** — [Use the 23:57 UTC update](../order/README.md) for the current pilot alternatives and shortage list. These earlier observations remain for traceability.
+
 ## Two setups six months apart
 
 The second [217-line read](recheck-HOLD.csv) at about 21:09 UTC changed 36 public counters. The first [fixed capture](../factory/public-20261226-HOLD.csv) remains the basis of the inspection packet. Identity, assembly flags, price tiers, minimums, zero balances (61), shortages for A (75), A+B pooled (79) and two separate purchases (81) did not change. All 217 lines still need authenticated terms. Source page digests changed, so preserve the two observations separately. The [line-level priorities](priorities-HOLD.csv) include a disabled L121 buy flag despite 162 indicated, the manual F1101 flag, C1404/C1405 missing manufacturer identity, C407 secondary work and nine library identities requiring acceptance. F1101 still needs factory machine placement.

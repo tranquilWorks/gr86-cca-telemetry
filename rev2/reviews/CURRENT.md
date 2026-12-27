@@ -1,5 +1,7 @@
 # GR86 Rev 2 · E9.21 · engineering HOLD
 
+[Updated pilot options and supplier exceptions](../qualification/E921/order/README.md) include two and five board starts. The two-board comparison is $1,453.78 before exclusions. It still has 69 lines below required assembly quantities.
+
 **Do not order the first article or either production lot.** [Decision and evidence needed](B3-E9/1eaaa67/RESULTS.md) · [Resume checkpoint](B3-E9/1eaaa67/PROGRESS.md) · [Paired results](B3-E9/1eaaa67/E921-HOLD.json)
 
 The [E9.21 candidate](../qualification/E921/README.md) at `46f7a376da78514fc500265aa48257d890195077` supersedes issue 257 for engineering review. Two fresh audits agreed on 5 scoped passes, 8 failures, 5 blocks and 2 conditional results. The power, display age, unscreened USB threshold, physical and supplier limits remain open. The held package estimates $217.41 in pooled factory parts per board before assembly. No supplier acceptance or release is implied.

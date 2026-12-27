@@ -49,6 +49,11 @@ def selection():
         'sourcing/DECISIONS.md','sourcing/ORDER.md',
         'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
         'sourcing/public-HOLD.json','sourcing/recheck-HOLD.csv',
+        'order/README.md','order/public-20261226-2357.csv','order/coverage-HOLD.csv',
+        'order/keys-HOLD.csv','order/triage-HOLD.csv','order/exceptions-HOLD.csv',
+        'order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
+        'order/pooled-HOLD.csv','order/stored-HOLD.csv','order/mix-HOLD.csv',
+        'order/cost-HOLD.csv','order/estimate-HOLD.json',
     ):
         files.add(E/source)
     f=E/'factory/RFQ.md'

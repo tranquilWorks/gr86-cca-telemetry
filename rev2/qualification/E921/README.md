@@ -2,7 +2,7 @@
 
 **Do not order the first article or either production lot.** The [editable PCB](cad/GR86_Rev1.kicad_pro), [logger and BOX](images/README.md) and [review package](quote/README.md) form one candidate. Electrical models still admit failures. No supplier has accepted the board, allocations or placement data. No powered test is implied. The E920 evidence remains intact. The historical filename does not identify the issue.
 
-[Reproduce the audit](VERIFY.md) · [Printed sheets](checks/E921-HOLD.pdf) · [Placement](checks/placement-HOLD.pdf) · [H2 wiring](interfaces/H2-HOLD.pdf) · [Power decisions](power/README.md) · [Cost and sourcing](sourcing/ORDER.md) · [First article](bench/first-article/README.md)
+[Reproduce the audit](VERIFY.md) · [Printed sheets](checks/E921-HOLD.pdf) · [Placement](checks/placement-HOLD.pdf) · [H2 wiring](interfaces/H2-HOLD.pdf) · [Power decisions](power/README.md) · [Pilot and lot pricing](order/README.md) · [First article](bench/first-article/README.md)
 
 ## What changed
 

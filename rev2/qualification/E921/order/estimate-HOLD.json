@@ -1,0 +1,160 @@
+{
+  "as_of_UTC": "2026-12-26",
+  "basis": "USD components only. Public totals include blocked and historical list prices. No actual inventory, landed cost, storage or release is proven. Validate formal receipts separately.",
+  "conditional_estimates": {
+    "USD_pool": {
+      "priced": 0,
+      "subtotal": null,
+      "total": null
+    },
+    "USD_separate": {
+      "priced": 0,
+      "subtotal": null,
+      "total": null
+    }
+  },
+  "fee_population": {
+    "by_face": 243,
+    "extra": [
+      "D402",
+      "D801",
+      "U1101",
+      "U121",
+      "U1301",
+      "U1401",
+      "U151",
+      "U152",
+      "U201",
+      "U202",
+      "U501",
+      "U806"
+    ],
+    "feeders": 211,
+    "flag": [
+      "U1301"
+    ],
+    "leadless": [
+      "D402",
+      "D801",
+      "U1101",
+      "U121",
+      "U1301",
+      "U1401",
+      "U151",
+      "U152",
+      "U202",
+      "U501",
+      "U806"
+    ],
+    "manual": 52,
+    "smt": 1277
+  },
+  "input_sha256": {
+    "intake": "2c2220a551102647f2620d879d7131950f163b845d2ee40e33500bd2224a3740",
+    "lots": "11faf493ea2918ecd1e83ec9ca13f4e36d8d43e13352be089a5ba2209385bc7b",
+    "public": "0275addf97ecdb7b3108b4ff9bdf0ecb54aeabd3cb6f1f63ec0c8341fdce5d2f"
+  },
+  "lines": 217,
+  "net_each": 11250,
+  "population": {
+    "BOM-HOLD.csv": "d64962e1bd919e36bf45da00cb13a10de54a8517814d7ab459d67b07fc99105d",
+    "CPL-HOLD.csv": "210b3b80d8d18a730f5c61e8d7d1997c9181f5fb521e07cbd0644c1575d6aa74",
+    "HOLD.sha256": "c53122d8b334e396ff20a4ca4656de0cbdb404e79d668b22cfc173035c3b7d47",
+    "datums-HOLD.csv": "f78eda7200c05a809203031545044bb3b7a216218849a64f861b0efffd3dfc98"
+  },
+  "public_dates": [
+    "2026-12-26"
+  ],
+  "public_estimates": {
+    "USD_A": {
+      "priced": 217,
+      "subtotal": "6319.6087",
+      "total": "6319.6087"
+    },
+    "USD_B": {
+      "priced": 217,
+      "subtotal": "6319.6087",
+      "total": "6319.6087"
+    },
+    "USD_pool": {
+      "priced": 217,
+      "subtotal": "10870.2549",
+      "total": "10870.2549"
+    },
+    "USD_separate": {
+      "priced": 217,
+      "subtotal": "12639.2174",
+      "total": "12639.2174"
+    },
+    "buy_A": {
+      "priced": 217,
+      "subtotal": 91774,
+      "total": 91774
+    },
+    "buy_B": {
+      "priced": 217,
+      "subtotal": 91774,
+      "total": 91774
+    },
+    "buy_pool": {
+      "priced": 217,
+      "subtotal": 97818,
+      "total": 97818
+    },
+    "buy_separate": {
+      "priced": 217,
+      "subtotal": 183548,
+      "total": 183548
+    },
+    "net_annual_USD": {
+      "priced": 217,
+      "subtotal": "10256.9800",
+      "total": "10256.9800"
+    },
+    "net_each_USD": {
+      "priced": 217,
+      "subtotal": "5530.0175",
+      "total": "5530.0175"
+    }
+  },
+  "public_issues": {
+    "AUTOMATED_SMT_UNCONFIRMED": 1,
+    "BRAND_ALIAS": 79,
+    "BUY_DISABLED_OR_UNKNOWN": 1,
+    "CAD_CODE_UNCONFIRMED": 9,
+    "FACTORY_THT_REVIEW": 6,
+    "HINT_SHORT_A": 76,
+    "HINT_SHORT_POOL": 80,
+    "HINT_SHORT_SEPARATE": 82,
+    "MOLEX_ZERO_CHECK_PLATING": 4,
+    "OEM_TRACE_MISSING": 1,
+    "PUBLIC_ONLY": 217
+  },
+  "public_zero_hint": 61,
+  "quote_rows": {},
+  "status": "HOLD",
+  "unquoted": 217,
+  "vs_previous_read": {
+    "MSL": 0,
+    "audit": 0,
+    "brand": 0,
+    "canPresaleNumber": 101,
+    "code": 0,
+    "fixture": 0,
+    "initialPrice": 1,
+    "isBuyComponent": 0,
+    "leastPatchNumber": 0,
+    "library": 0,
+    "listed_mpn": 0,
+    "lossNumber": 0,
+    "noBuyReason": 0,
+    "package": 0,
+    "preMinPurchaseNum": 0,
+    "price_USD": 2,
+    "process": 0,
+    "reel": 0,
+    "source": 0,
+    "status": 0,
+    "xray": 0
+  }
+}
