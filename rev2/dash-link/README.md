@@ -1,6 +1,6 @@
 # GR86 Rev 2 dash and bench sender
 
-Use one display image for all three routes. Use the separate **GR86 Bench** image on an ESP32-S3 dev board to stand in for the E9.20 logger. No vehicle, fabricated CCA, SD card, GPS receiver or analog sensors are required. The display has a text diagnostic view for bring-up. The dashboard layout is a later pass.
+Use one display image for all three routes. Use the separate **GR86 Bench** image on an ESP32-S3 dev board to stand in for the E9.20 logger. No vehicle, fabricated CCA, SD card, GPS receiver or analog sensors are required. The display has a text diagnostic view for bring-up. The owner-approved [CCA Pace GUI handoff](GUI_HANDOFF.md) and [800 × 480 visual reference](GR86_Pace_TranquilWorks.png) define the next presentation pass; GUI implementation and physical qualification are pending.
 
 | Display selection | Speed, oil pressure and RPM | Lap number, current, last, best and delta | Bench equipment |
 | --- | --- | --- | --- |
