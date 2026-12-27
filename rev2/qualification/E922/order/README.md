@@ -8,7 +8,7 @@ The lowest-cost next step is to open a signed-in JLCPCB browser on the authorize
 
 [Native board with C812](../cad/GR86_Rev1.kicad_pcb) · [Local two-face drawing](../Assembly.pdf) · [Schematic](../Schematic.pdf) · [First power and harness](../BENCH.md)
 
-Only the three files below may go to JLCPCB for this private quote. Use ordinary file downloads. A GitHub directory ZIP includes other files. Compare SHA-256 before starting.
+The files were reopened and verified from [a7ebad4f](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/a7ebad4fb8d383318118f9c8440f640716c1fe00/rev2/qualification/E922/order). Only the three files below may go to JLCPCB for this private quote. Use ordinary file downloads. A GitHub directory ZIP includes other files. Compare SHA-256 before starting.
 
 | Upload | SHA-256 |
 |---|---|

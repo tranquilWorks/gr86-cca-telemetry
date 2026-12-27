@@ -1,5 +1,6 @@
 // Coupled charge-loss sensitivity in V, A, uF, us. Passive responses post-veto.
 // Veto 0 = older p26 without D151. 1 = E922 pilot. 2 = spontaneous U121 stop with input still valid.
+// 3 = U121 ceases energy transfer at the crossing, before U122 asserts.
 // Maximum output capacitance, minimum load after reset. No reverse diode
 // clipping on U151. D1402 model at U1401 is a leakage sensitivity.
 #include <algorithm>
@@ -33,11 +34,12 @@ void test(Case c,char *str){
   if((v<vstop||c.inhibit==2)&&release>1e7)release=t;
   if(release<1.e7 && loss>1.e7)loss=release+(c.inhibit==2?0.:22.);
   if(y<vtrip*.95 && fail>1e7)fail=t+51.;
-  off=min(fail,c.inhibit==1?loss+7.:1e8);
+  off=min(fail,(c.inhibit==1||c.inhibit==3)?loss+7.:1e8);
+  const double stop=c.inhibit==3?release:loss;
   bool live=t<off;
-  v=max(0.,v-dt*(t<loss?linew/max(7.,v):.001)/cv);
-  // Hold intermediate regulation to stop. Then free fall. End switching
-  // at supervisor assertion; allow extra latency separately below.
+  v=max(0.,v-dt*(t<stop?linew/max(7.,v):.001)/cv);
+  // The early=3 stress gives no converter credit during detector delay.
+  // In all cases retain downstream loads until the actual veto.
   double I1=(x-y)/.88,I2=(x-z)/5.2,I3=max(0.,(x-h-.55)/.22);
   double g=live?gnss*clamp(z/3.4,0.,1.):.00001;
   double u=live?(logic*3.46/(.82*max(y,3.3))+.006):.00050;
@@ -50,7 +52,7 @@ void test(Case c,char *str){
   double sout=(s/228.+max(0.,sensor-5.05/228.)*(s>4.25?1.:.12)*clamp(s/3.,0.,1.));
   // Force all but bleeder off as soon as VIN falls, for reverse test.
   if(!live && c.drive==2)sout=s/228.;
-  if(t>=loss)x=max(0.,x-(I1+I2+I3+.0001)*dt/(2*cap));
+  if(t>=stop)x=max(0.,x-(I1+I2+I3+.0001)*dt/(2*cap));
   y=max(0.,y+dt*(I1-u)/(cap+.68));
   z=max(0.,z+dt*(I2-g)/(2*cap));
   h=max(0.,h+dt*(I3-ldo-.00010+sh)/cap);
@@ -77,11 +79,11 @@ void test(Case c,char *str){
   if(t>=off+4200.)tab=max(tab,o);
  }
  snprintf(str,600,"%d,%d,%d,%d,%.3f,%.2f,%.2f,%.2f,%.3f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.2f,%.2f,%.2f,%.1f\n",
- c.i,c.k,c.inhibit,c.drive,c.dt,loss,off,cross,logic42,tab,socket42,minhead,lowh,reserve,gmin,dump,lastgate,lastgate-dump,E);
+ c.i,c.k,c.inhibit,c.drive,c.dt,c.inhibit==3?release:loss,off,cross,logic42,tab,socket42,minhead,lowh,reserve,gmin,dump,lastgate,lastgate-dump,E);
 }
 int main(int argc,char **argv){
  vector<Case> rows;
- for(int m=0;m<3;m++)for(int i=0;i<7;i++)for(int k=0;k<8;k++)for(int drive=0;drive<3;drive++)
+ for(int m=0;m<4;m++)for(int i=0;i<7;i++)for(int k=0;k<8;k++)for(int drive=0;drive<3;drive++)
   rows.push_back({i,k,m,drive,argc>1?atof(argv[1]):.04,argc>2?atof(argv[2]):.010,argc>3?atof(argv[3]):.26});
  vector<char> out(rows.size()*600);
  #pragma omp parallel for num_threads(6)

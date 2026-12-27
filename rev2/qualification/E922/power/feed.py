@@ -123,14 +123,38 @@ Bload VIN5 0 I={{6.02875/max(6.,v(vin5))*1.27*v(mul)/.790}}"""
   s=s.replace('.control','.save '+vectors+' v(mul)\n.control').replace('run\n','run\nmeas tran draw AVG v(mul) from=50u to=3860u\n')
  return s,T
 
+def edge_case(phase,scene,source,when,peak,bank,dt):
+ # Compare the board to the damped choke before changing the input copper.
+ # Use the same converter pulse shape, cable and powered BOX as gen().
+ s,_=gen(str(phase),'hot',12.2,20.,.70,120,6.02875,dt,'pulse')
+ def sub(key,replacement):
+  nonlocal s
+  old,=[line for line in s.splitlines() if line.startswith(key+' ')]
+  s=s.replace(old+'\n',replacement+'\n')
+ if scene!='fitted':
+  l,d,r={'low-L':(48,.060,2.32),'nominal-L':(68,.097,2.40),'high-L':(84,.133,2.48)}[scene]
+  sub('R109',f'L109 PROTECTED_12V post {l}u\nRdcr post BUCK_FEED {d}\nR109 PROTECTED_12V BUCK_FEED {r}')
+  sub('R110','R110 BUCK_FEED VIN5 .024')
+ assert 'CAP_SCALE=1.56' in s
+ s=s.replace('CAP_SCALE=1.56',f'CAP_SCALE={bank}')
+ sub('VBAT','VBAT BAT breturn '+('PWL(0 11.5 60u 11.5 80u 12.15 190u 12.15)' if source==11.5 else str(source)))
+ if when:
+  sub('Bload',f'Vw W 0 PWL(0 1.30 {when}u 1.30 {when+.25}u {peak})\nBload VIN5 0 I={{v(w)/max(6.,v(vin5))*1.27*v(mul)/.790}}')
+ sub('.tran',f'.tran {dt}u 190u 0 {dt}u')
+ sub('meas','meas tran draw AVG v(mul) from=70u to=171.6u')
+ return s,190.
+
 def trial(spec):
  name,scene,target,edge,load,box,p,dt,case=spec
- s,T=gen(*spec)
+ if case=="overlap":
+  s,T=edge_case(name,scene,target,edge,p,box,dt)
+ else:
+  s,T=gen(*spec)
  with tempfile.TemporaryDirectory() as tmp:
   path=Path(tmp)/'feed.cir';path.write_text(s)
   j=subprocess.run([os.environ['NGSPICE'],'-n','-b',str(path)],cwd=tmp,capture_output=True,text=True,timeout=(210 if case=="pulse" else 45))
   if j.returncode or not (path.parent/'out.txt').exists():raise ValueError((spec,j.stderr[-370:],j.stdout[-200:]))
-  if case=='pulse':
+  if case in ('pulse','overlap'):
    line,=[v for v in j.stdout.splitlines() if v.startswith("draw ")]
    mean=float(line.split("=")[1].split()[0])
    assert abs(mean-.790/1.27)<.001,(spec,mean)
@@ -138,6 +162,8 @@ def trial(spec):
   assert abs(T-t[-1]*1e6)<.001 and np.all(np.diff(t)>0),(spec,t[-1],j.stderr[-320:])
  assert min(U)>.999 and Q.min()>6 and V.min()>9,(spec,V.min(),min(U),Q.min())
  y=dict(case=name,model=scene,source_V=target,edge_us=edge,display_A=max(load,0),display_W=max(-load,0),Cbox_uF=box,main_W=p,dt_us=dt,kind=case)
+ if case=="overlap":
+  y=dict(phase_us=name,model=scene,source_start_V=target,load_step_us=edge,Cscale=box,main_W=p,dt_us=dt)
  v=np.diff(V)/np.diff(t)*1e-6
  y.update(F1_lo_V=min(F),F1_hi_V=max(F),VIN_lo_V=min(V),VIN_hi_V=max(V),EN_lo_V=min(E),
     slew_up=max(v),slew_dn=-min(v),D101_V=max(D),Q101_V=min(Q),BOX_lo_V=min(B),BOX_hi_V=max(B),allow=min(U),limit_in=min(G))
@@ -163,7 +189,14 @@ def cases():
   for h in (5.,50.,500.,5000.):
    for amp in (.025,.050,.100,.250):yield ('ripple',model,amp,h,.70,120,6.02875,min(h/140.,1.),'sine')
 def main():
- if sys.argv[1:]==['--pulsed']:
+ if sys.argv[1:]==['--overlap']:
+  events=[(11.5,0,1.56,6.02875),(11.5,33,1.56,6.02875),(12.17,60,.35,7.05),
+          (12.4,60,.35,7.05),(12.4,60,1.56,7.05),(12.4,60,.35,6.02875)]
+  tasks=[(phase,m,v,t,.70,b,w,dt,'overlap')for m,phase,dt,(v,t,b,w) in itertools.product(
+         ('fitted','low-L','nominal-L','high-L'),(0.,.635),(.021,.0105),events)]
+  with ProcessPoolExecutor(8) as pool:
+   rows=list(pool.map(trial,tasks))
+ elif sys.argv[1:]==['--pulsed']:
   tasks=[(str(phase),m,12.2,20.,.70,120,6.02875,dt,'pulse')
          for m,phase,dt in itertools.product(('hot','fast','late','room'),(0.,.635),(.025,.0125))]
   with ProcessPoolExecutor(6) as pool:
