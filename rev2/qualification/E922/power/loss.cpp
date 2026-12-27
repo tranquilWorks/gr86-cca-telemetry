@@ -1,7 +1,7 @@
 // Coupled charge-loss sensitivity in V, A, uF, us. Passive responses post-veto.
 // Veto 0 = older p26 without D151. 1 = E922 pilot. 2 = spontaneous U121 stop with input still valid.
 // Maximum output capacitance, minimum load after reset. No reverse diode
-// clipping on U151 or U1401, so that a negative headroom is observable.
+// clipping on U151. D1402 model at U1401 is a leakage sensitivity.
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -9,7 +9,7 @@
 #include <vector>
 using namespace std;
 struct Load {double logic,gnss,sensor;};
-struct Case {int i,k,inhibit,drive;double dt;};
+struct Case {int i,k,inhibit,drive;double dt,leak,clampv;};
 void test(Case c,char *str){
  static Load row[]={{.795,.085,.135},{.680,.085,.135},{.240,.052,.070},{.100,.025,.045},{.045,.012,.032},{.020,0,.025},{.973,.105,.140}};
  auto [logic,gnss,sensor]=row[c.i];
@@ -20,7 +20,7 @@ void test(Case c,char *str){
  double cl=full?178.:68.,ck=full?39.:12.;
  double v=fast?10.8:15.95,x=fast?7.06:8.05;
  double Ilogic=3.46*logic/(.82*x)+.006;
- double y=x-Ilogic*.88,z=x-gnss*5.2,h=x-.72,s=5.05,o=3.46,card=3.46;
+ double y=x-Ilogic*.88,z=x-gnss*5.2,h=x-.55,s=5.05,o=3.46,card=3.46;
  double vstop=fast?10.28:9.80, release=1.e8, off=1.e8, loss=1.e8, fail=1.e8;
  double vtrip=fast?6.45:6.15;
  double minhead=9,lowh=9,dump=0,E=0,logic42=0,socket42=0,gmin=10;
@@ -38,11 +38,14 @@ void test(Case c,char *str){
   v=max(0.,v-dt*(t<loss?linew/max(7.,v):.001)/cv);
   // Hold intermediate regulation to stop. Then free fall. End switching
   // at supervisor assertion; allow extra latency separately below.
-  double I1=(x-y)/.88,I2=(x-z)/5.2,I3=max(0.,(x-h-.70)/.22);
+  double I1=(x-y)/.88,I2=(x-z)/5.2,I3=max(0.,(x-h-.55)/.22);
   double g=live?gnss*clamp(z/3.4,0.,1.):.00001;
   double u=live?(logic*3.46/(.82*max(y,3.3))+.006):.00050;
   u+=y/(live?4100.:20000.);
-  // TLV767 and reverse-isolated sensor ports. +0.5 mA reverse on D1401.
+  // Same device for D1401 (series from x to h) and D1402 (s to h).
+  // Return reverse leakage to the bus. Use conservative shunt threshold.
+  I3-=c.leak*clamp((h-x)*10.,0.,1.);
+  double sh=max(0.,(s-h-c.clampv)/1.);
   double ldo=clamp((min(5.05,h-.12)-s)/.25,0.,1.);
   double sout=(s/228.+max(0.,sensor-5.05/228.)*(s>4.25?1.:.12)*clamp(s/3.,0.,1.));
   // Force all but bleeder off as soon as VIN falls, for reverse test.
@@ -50,8 +53,8 @@ void test(Case c,char *str){
   if(t>=loss)x=max(0.,x-(I1+I2+I3+.0001)*dt/(2*cap));
   y=max(0.,y+dt*(I1-u)/(cap+.68));
   z=max(0.,z+dt*(I2-g)/(2*cap));
-  h=max(0.,h+dt*(I3-ldo-.00010-.00050*(h>x))/cap);
-  s=max(0.,s+dt*(ldo-sout)/cs);
+  h=max(0.,h+dt*(I3-ldo-.00010+sh)/cap);
+  s=max(0.,s+dt*(ldo-sout-sh)/cs);
   lowh=min(lowh,h-s);
   minhead=min(minhead,y-o);
   if(live)reserve=min(reserve,y-3.46);
@@ -79,7 +82,7 @@ void test(Case c,char *str){
 int main(int argc,char **argv){
  vector<Case> rows;
  for(int m=0;m<3;m++)for(int i=0;i<7;i++)for(int k=0;k<8;k++)for(int drive=0;drive<3;drive++)
-  rows.push_back({i,k,m,drive,argc>1?atof(argv[1]):.04});
+  rows.push_back({i,k,m,drive,argc>1?atof(argv[1]):.04,argc>2?atof(argv[2]):.010,argc>3?atof(argv[3]):.26});
  vector<char> out(rows.size()*600);
  #pragma omp parallel for num_threads(6)
  for(int i=0;i<int(rows.size());++i)test(rows[i],&out[i*600]);
