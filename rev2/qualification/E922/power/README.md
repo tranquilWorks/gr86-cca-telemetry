@@ -51,3 +51,11 @@ python3 "$src/corners" case.csv close.csv
 python3 "$src/ldread.py" ld.csv ld2.csv >logic.csv
 python3 "$src/short"
 ```
+
+### Flex input
+
+The previous BAS116 negative clamp allowed +36 V to put the [TLV3011B](https://www.ti.com/lit/ds/symlink/tlv3011.pdf) above its +7 V absolute rating. [D1202](https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf) is now a 10 V shunt at R1211, eliminating two vias and the remote clamp stub. Pin 1 anode returns to ground, 2 is unused, 3 cathode sees the filtered line. At +36 V the limited current is below 5 mA. The [fault cases](flex-faults.csv) take 10.2 V plus 8 mV/K × 100 K and a separate 1.25 V forward allowance. IN+ stays within −0.270 to +2.395 V. The negative stress can leave the functional input range. A bipolar fault is not a usable pulse. Check powered and unpowered leakage and local ground shift.
+
+[CRCW1206-HP](https://datasheet.lcsc.com/datasheet/pdf/5c92b12815ab609747085554e6dd3bae.pdf?productCode=C313977) replaces the precision 1 W part. Even applying 36 V across the full 10 kΩ minus 4% yields 135 mW vs 750 mW at 70 °C. The reflow land pair uses 1.05 × 1.80 mm pads and 1.50 mm gap. R1214/R1215 reuse the fitted 47 kΩ and 22 kΩ codes, moving nominal decision to 0.396 V and drawing 18 µA. Keep J706.3 on a powered external driver with a local return. No internal pull-up.
+
+[Pulse calculation](flex.py) first reproduces the prior 1728 edge pairs, then calculates both threshold extremes and independent hysteresis edges. At 100 pF clamp loading and 1 µA leakage, every event crosses. For ≥3 V high, ≤0.8 V low, ≤10 kΩ source, ≤2 nF cable and ≤100 nA board leakage, [sampled margins](flex.csv) are ≥110 and 194 mV with worst width error 38.62 µs including 4 µs per edge. The 150 pF / 10 µA stress reaches 46.47 µs. Confirm actual pulse widths, low level, RC response and interrupt capture. Run `python3 flex.py` and `python3 flex.py faults` from this directory.
