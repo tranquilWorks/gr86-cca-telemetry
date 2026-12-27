@@ -15,26 +15,26 @@ def variants():
   ('no-bleed',4835,0,0,3.46,13,39),('short-gate',4835,0,0,3.46,13,39),
   ('body',1.,.55,0,3.46,13,39)):
   for h in (0,1):
-   yield n,r,k,on,sd,inj,cp,178 if h else 68
+   yield n,r,k,on,sd,inj,cp,191 if h else 68
 def verify():
  lines=['Switched cutoff and retention with explicit E922 bleeders','.options method=gear reltol=.00002 abstol=1e-11']
  rows=[]
  for j,(n,r,k,on,sd,inj,cp,tot) in enumerate(variants()):
-  a=76 if tot>70 else 35
+  a=89 if tot>70 else 35
   bleed=350 if n not in ('no-bleed','body') else 1e12
   end=1 if n=='short-gate' else 4.2
   lines.extend(f"""
 Ca{j} a{j} 0 {a}u IC=3.46
 Cl{j} l{j} 0 {tot-a}u IC=3.46
-Rl{j} a{j} l{j} .19
+Rl{j} a{j} l{j} .21
 Cs{j} s{j} 0 {cp}u IC={sd}
 R154x{j} l{j} 0 350
 R809x{j} s{j} 0 {bleed}
 Vg{j} g{j} 0 PWL(0 0 .295m 0 .2951m 1 {end}m 1 {end+.0001}m 0)
 Vsw{j} w{j} 0 PWL(0 {int(on>0)} {on+.00001}m {int(on>0)} {on+.00011}m 0)
-Bdump{j} a{j} 0 I=v(g{j})*v(a{j})/4.02
+Bdump{j} a{j} 0 I=v(g{j})*v(a{j})/4.04
 Bpin{j} s{j} l{j} I=max(0,v(s{j})-v(l{j})-{k})/{r}
-Bdrv{j} s{j} l{j} I=v(w{j})*(v(s{j})-v(l{j}))/.227
+Bdrv{j} s{j} l{j} I=v(w{j})*(v(s{j})-v(l{j}))/.442
 Iext{j} 0 l{j} {inj}u
 Isd{j} 0 s{j} 10u
 By{j} y{j} 0 V=max(v(a{j}),v(l{j}))

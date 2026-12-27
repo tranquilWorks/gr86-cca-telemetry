@@ -17,7 +17,7 @@ void test(Case c,char *str){
  bool high=c.k&1,full=c.k&2,fast=c.k&4;
  // C127/8, C151+3, C401/8, C1401, 5V output, logic, card
  double cap=high?25.2:6.8,cv=high?12.2:2.6,cs=full?42.:9.9;
- double cl=full?178.:68.,ck=full?39.:12.;
+ double cl=full?191.:68.,ck=full?39.:12.;
  double v=fast?10.8:15.95,x=fast?7.06:8.05;
  double Ilogic=3.46*logic/(.82*x)+.006;
  double y=x-Ilogic*.88,z=x-gnss*5.2,h=x-.55,s=5.05,o=3.46,card=3.46;
@@ -27,7 +27,7 @@ void test(Case c,char *str){
  double linew=Ilogic*x+gnss*x+sensor*x+.35;
  double reserve=100,tab=-1,lastgate=0,cross=1.e8;
  // Sudden U121 stop is independent of F1 opening.
- double Rdis=c.inhibit==0?5.60:4.02; // 3R3 + 8%, 0.456 ohm for hot FET and interconnect
+ double Rdis=c.inhibit==0?5.60:4.04; // 3R3 + 8%, 0.476 ohm for hot FET and interconnect
  for(int m=0;m<int(14200/dt);m++){
   double t=m*dt;
   if((v<vstop||c.inhibit==2)&&release>1e7)release=t;
@@ -61,7 +61,7 @@ void test(Case c,char *str){
   if(!live){
    // In the stuck-channel stress assume U801 still connects all C to 4.2ms.
    bool stuck=c.drive==1;
-   double qback=stuck?(card-o)/.195:max(0.,(card-o)/2417.);
+   double qback=stuck?(card-o)/.410:max(0.,(card-o)/2417.);
    double iext=13.e-6;
    bool shunt=y>2.5 && t>off+295.;
    if(shunt){if(!dump)dump=t;lastgate=t;}

@@ -24,11 +24,15 @@ void transient(Case c,char* out){
  const bool hot=k&1,low=k&2,highL=k&4,slow=k&8,starting=m==3||m==4;
  const double v=nominal(c.sign),vin=hot?6.45:8.25,fs=slow?1.85:2.5;
  const double l=highL?1.2:.75,duty=v/vin,pp=v*(1-duty)/(l*fs);
- const A C=low?A{35.4,23.6,4.,3.,11.8}:A{75.2,50.,12.,10.,38.2};
- const double e=hot?.010:.002,esl=highL?.002:.00025;
+ // C158 and C801 are 10u / 10V KEMET. Cross the two switch
+ // capacitor banks independently of upstream C and ESR.
+ A C=low?A{39.4,23.6,4.,3.,11.8}:A{87.4,50.,12.2,10.,39.};
+ if(k&32)C[4]=low?39.:11.8;
+ if(k&64)C[2]=low?12.2:4.;
+ const double e=(hot != bool(k&16))?.010:.002,esl=highL?.002:.00025;
  const A es={e/2.,e/1.5,e,e,e},z={esl/2.,esl/1.5,esl,esl,esl};
  // Include R153, loop and return. Round up transfer resistances in hot case.
- I R=hot?I{.048,.031,.112,.160}:I{.021,.010,.040,.072};
+ I R=hot?I{.068,.031,.112,.160}:I{.036,.010,.040,.072};
  I H={.008,.007,.012,.006};for(auto& x:H)x*=highL?1.8:.65;
  A a={.0005,.010,.0035,.009,.011};
  A b={.0005,.240,.0035,.237,.191};
@@ -37,11 +41,16 @@ void transient(Case c,char* out){
  if(starting){a[1]=b[1]=m==3?.240:.295;a[3]=b[3]=.237;a[4]=b[4]=0.;b[2]+=.440;}
  if(m==5)a[4]=b[4]=.011;
  // Busy-card host release. Keep the card loaded across both edges,
- // down to zero switch resistance as a low damping counterexample.
+ // including 7 mOhm near-short, old 206.5 mOhm stress (11)
+ // and 135 mOhm DBV upper value (12).
  if(m>=6){
   a[4]=b[4]=.196;b[1]=.360;
-  if(m>=7)R[3]=m==7?.144:m==8?.090:m==9?.050:.007;
+  if(m>=7)R[3]=m==7?.144:m==8?.090:m==9?.050:m==10?.007:m==11?.2065:.135;
  }
+ // R827 between U801.6 and the socket. Cross the switch values above,
+ // including 7 mOhm, with the added 200 mOhm +/-7.5% part.
+ const double contact=R[3];
+ R[3]+=hot?.215:.185;
  // Include change of the logic bleed from 1k to 330 ohm.
  a[3]+=.008; b[3]+=.008;
  const double hi=sum(b),lo=sum(a),d=hi-lo;
@@ -98,30 +107,35 @@ void transient(Case c,char* out){
   for(int j=0;j<5;++j)r.v[j]=x.v[j]+t*f.v[j];
   for(int j=0;j<4;++j)r.i[j]=x.i[j]+t*f.i[j];
  };
- array<Range,5> volts;Range amps,turn,ss;double plateau=0,restore=0;int count=0,countp=0;
+ Range skew,pins;array<Range,5> volts;Range amps,turn,ss;double plateau=0,restore=0;int count=0,countp=0;
  for(int j=0;j*dt<180.;++j){
   const double t=dt*j;State f,tmp;A tap; double i;
   rhs(q,t,f,tap,i);step(tmp,q,f,dt*.5);rhs(tmp,t+.5*dt,f,tap,i);step(q,q,f,dt);
   if(t<14.)continue;
   if(!isfinite(tap[4]))abort();
   for(int h=0;h<5;++h)volts[h].add(tap[h]);
-  amps.add(i);turn.add(q.i[3]);
+  amps.add(i);
+  if(!starting){
+   skew.add(tap[1]-tap[4]); // host supply minus socket supply
+   pins.add(tap[2]-tap[4]); // includes R827
+  }
+  turn.add(q.i[3]);
   if(t<19.|| (t>90&&t<100))ss.add(tap[0]);
   if(t>170.){restore+=tap[0]-v;++count;}
   if(t>80.&&t<100.){plateau+=tap[0]-v;++countp;}
  }
  int n=sprintf(out,"%d,%d,%d,%d,%.3f,%.4f,%.6f,%.5f,%.5f,%.5f,%.5f",m,k,c.sign,c.phase,c.latency,c.dt,v,lo,hi,amps.lo,amps.hi);
  for(int j=0;j<5;++j)n+=sprintf(out+n,",%.6f,%.6f",volts[j].lo,volts[j].hi);
- sprintf(out+n,",%.5f,%.5f,%.6f,%.6f,%.6f,%.6f\n",turn.lo,turn.hi,ss.lo,ss.hi,restore/count,plateau/countp);
+ sprintf(out+n,",%.5f,%.5f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n",turn.lo,turn.hi,ss.lo,ss.hi,restore/count,plateau/countp,starting?0.:skew.lo,starting?0.:skew.hi,starting?0.:pins.lo,starting?0.:pins.hi,contact);
 }
 int main(int argc,char** argv){
  vector<Case> rows;
  double dt=argc>1?atof(argv[1]):.004;
- for(double l:{.5,1.,1.5,2.,3.,5.})for(int m=0;m<11;++m)for(int k=0;k<16;++k)
+ for(double l:{.5,1.,1.5,2.,3.,5.})for(int m=0;m<13;++m)for(int k=0;k<128;++k)
   for(int s:{-1,1})for(int p=0;p<4;++p)rows.push_back({m,k,s,p,l,dt});
  vector<char> data(rows.size()*512);
  #pragma omp parallel for schedule(dynamic,4)
  for(int i=0;i<(int)rows.size();++i)transient(rows[i],&data[i*512]);
- puts("event,corner,sign,phase,delay_us,dt_us,set,low_A,high_A,il_min,il_max,source_low,source_high,esp_low,esp_high,in_low,in_high,aux_low,aux_high,card_low,card_high,sd_min_A,sd_max_A,steady_low,steady_high,recover,plateau");
+ puts("event,corner,sign,phase,delay_us,dt_us,set,low_A,high_A,il_min,il_max,source_low,source_high,esp_low,esp_high,in_low,in_high,aux_low,aux_high,card_low,card_high,sd_min_A,sd_max_A,steady_low,steady_high,recover,plateau,skew_lo,skew_hi,pins_lo,pins_hi,contact_ohm");
  for(size_t i=0;i<rows.size();++i)fputs(&data[i*512],stdout);
 }

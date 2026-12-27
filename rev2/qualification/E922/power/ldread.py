@@ -10,9 +10,14 @@ def rows(p):
   b=[x for x in a if x['delay_us']==latency]
   s=[x for x in b if x['event'] not in (3,4)]
   r=dict(dt_us=b[0]['dt_us'],delay_us=latency,n=len(b))
-  for k in 'il_min il_max source_low source_high esp_low esp_high in_low in_high aux_low aux_high card_low card_high sd_min_A sd_max_A steady_low steady_high error variation recovery'.split():
-   fn=min if 'min'in k or 'low'in k else max
+  for k in 'il_min il_max source_low source_high esp_low esp_high in_low in_high aux_low aux_high card_low card_high sd_min_A sd_max_A steady_low steady_high error variation recovery skew_lo skew_hi pins_lo pins_hi'.split():
+   fn=min if 'min'in k or 'low'in k or k.endswith('_lo') else max
    r[k]=fn(x[k]for x in (s if k.startswith(('card','sd_')) else b))
+  for event,tag in [(11,'old206'),(12,'dbv135')]:
+   v=[x for x in s if x['event']==event]
+   r[tag+'_A']=max(x['sd_max_A'] for x in v)
+   r[tag+'_mV']=max(x['contact_ohm']*x['sd_max_A']*1000 for x in v)
+  r['path_mV']=max(x['contact_ohm']*x['sd_max_A']*1000 for x in s if x['event']!=11)
   yield r
 out=None
 for p in sys.argv[1:]:

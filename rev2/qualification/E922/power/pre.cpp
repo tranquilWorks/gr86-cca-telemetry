@@ -13,7 +13,10 @@ struct Stats {
 };
 struct Row{int old,cnr,kind; double v,dt,ra,ron,ref1,ref2,l,cb,rf,r401,vf;};
 void test(Row r,char *text) {
- int k=r.cnr,m=r.kind;
+ // 13 repeats cold launch and 14/15 repeat the two GPS overlaps
+ // with the high-charge logic rail. Keep the original lighter starts.
+ const bool loaded=r.kind>=13;
+ const int k=r.cnr,m=loaded?(r.kind==13?0:r.kind-7):r.kind;
  const bool old=r.old,hot=k==2||k>=4,high=k==1||k==4||k==5||k==8,fast=k==2||k==3||k==5||k==6||k==8,lg=k==1||k==2||k==5||k==7;
  const double s=k?(high?1:-1):0;
  const double dt=r.dt,ln=r.l*((k==6||k==7||k==8||k==1)?1.20:hot?.75:1),dcr=old?.032:hot?.054:.0325;
@@ -29,7 +32,7 @@ void test(Row r,char *text) {
  const double cap5=lg?42.:k?9.9:18.;
  const double C0=2*cap,C1=cap+(old?.22:.68);
  const double fs=old?(fast?.44:high?.36:.40):fast?2.95:high?1.85:2.44;
- const double wmax=m==3?.973:m==2?.795:m==5?.795:m==6?.950:.68; // startup current limit, TX, concurrent record
+ const double wmax=loaded?1.:m==3?.973:m==2?.795:m==5?.795:m==6?.950:.68; // startup current limit, TX, concurrent record
  const double eta=hot?.80:.88,vc=high?3.45:3.333;
  const double rgain=1/rg,sgain=1/rs;
  const double ss=1/(rc+feed),gg=1/(rgain+sgain+ss),ggd=1/(rgain+sgain+ss+1/rl);
@@ -49,9 +52,9 @@ void test(Row r,char *text) {
   const double buck=(start?.0:(m==1?1.:.020));
   double want=buck;
   if(t>=edge){
-   if(start)want=.14*min(1.,(t-edge)/250.);
+   if(start)want=(loaded?.38:.14)*min(1.,(t-edge)/250.);
    else if(m==1)want=.026;
-   else if(m==7 || m==8)want=.30*clamp((t-edge)/2600.,0.,1.);
+   else if(m==7 || m==8)want=(loaded?.38:.30)*clamp((t-edge)/(loaded?250.:2600.),0.,1.);
    else if(m==6)want=clamp((t-edge)/100.,0.,1.);
    else want=min(1.,.020+(t-edge)/(m==3?3.:1.));
   }
@@ -135,7 +138,7 @@ void test(Row r,char *text) {
 
  }
  sprintf(text,"%d,%d,%d,%.4f,%.4f,%.3f,%.3f,%.0f,%.0f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.4f,%.1f,%.3f,%.1f,%.1f,%.1f,%d,%d,%.6f,%.5f,%.3f\n",
- r.old,k,m,r.v,dt,r.ra,r.ron,R1,R2, A.avg(),J.avg(),O.lo,O.hi,B.lo,D.lo,S.lo,I.lo,L.hi,R.lo,R.hi,wd.avg(),start?Start.hi:0.,start?Rboot.hi:0.,icharge,istart,Tp.hi*1e3, Fb.n?Fb.lo*1e3:0.,Hz.hi*1e3,Pk.hi*1e3, Hz.avg()*1e3,clusters,pulses,cycle.hi,G.lo,ssHz.hi*1e3);
+ r.old,k,r.kind,r.v,dt,r.ra,r.ron,R1,R2, A.avg(),J.avg(),O.lo,O.hi,B.lo,D.lo,S.lo,I.lo,L.hi,R.lo,R.hi,wd.avg(),start?Start.hi:0.,start?Rboot.hi:0.,icharge,istart,Tp.hi*1e3, Fb.n?Fb.lo*1e3:0.,Hz.hi*1e3,Pk.hi*1e3, Hz.avg()*1e3,clusters,pulses,cycle.hi,G.lo,ssHz.hi*1e3);
 }
 int main(int argc,char **argv){
  vector<Row> rows;
@@ -144,10 +147,10 @@ int main(int argc,char **argv){
  double rt=argc>4?atof(argv[4]):150000,rb=argc>5?atof(argv[5]):29400;
  double l=argc>6?atof(argv[6]):22.,cb=argc>7?atof(argv[7]):1000,rf=argc>8?atof(argv[8]):.75,rg=argc>9?atof(argv[9]):4.7;
  for(int old=argc<=1;old>=0;--old)
- for(int k=0;k<(old?5:9);k++)for(int m=0;m<=12;m++)for(double vin:{9.24,9.51,9.81135,9.9411,10.,10.5,10.75,11.,13.,15.7,16.,18.5}){
+ for(int k=0;k<(old?5:9);k++)for(int m=0;m<=(old?12:15);m++)for(double vin:{9.24,9.51,9.81135,9.9411,10.,10.5,10.75,11.,13.,15.7,16.,18.5}){
   if((m==4||m==11) && vin!=10.)continue;
   if(m==12 && vin!=15.7)continue;
-  if(m==0 && vin<10.)continue;
+  if((m==0 || m==13) && vin<10.)continue;
   rows.push_back({old,k,m,vin,dt,old?10000:a,old?33:ron,old?5360:rt,old?1000:rb,old?10:l,cb,rf,rg,argc>10?atof(argv[10]):.55});
  }
  vector<char> s(rows.size()*768);
