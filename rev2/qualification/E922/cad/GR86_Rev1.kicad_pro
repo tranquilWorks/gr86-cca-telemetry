@@ -390,6 +390,10 @@
       },
       {
         "netclass": "PROTECTED",
+        "pattern": "BOX_FEED"
+      },
+      {
+        "netclass": "PROTECTED",
         "pattern": "BUCK_FEED"
       },
       {
@@ -553,12 +557,12 @@
         "pattern": "PORT_FAULT_N"
       },
       {
-        "netclass": "POWER",
-        "pattern": "PRE_7V6"
-      },
-      {
         "netclass": "PROTECTED",
         "pattern": "PRE_BST"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "PRE_BUS"
       },
       {
         "netclass": "POWER",
