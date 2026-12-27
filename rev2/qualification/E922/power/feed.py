@@ -16,7 +16,51 @@ def rect(v1,rs=.021,slope=.049,cj=.5):
  # slope includes n*kT/q. Cjo in nF. Current through both anodes.
  isat=1./math.expm1((v1-rs)/slope)
  return f".model d_input D(Is={isat:.12g} N={slope/(8.617333262e-5*300.15):.9g} Rs={rs} Cjo={cj}n Tnom=27)"
-def gen(name,scenario,target,edge,load,box,power,step,mode='step',ext=0):
+# OV on pin 3 of both LTC4367s. Bias/ratio corners are separate in trips.py.
+# BZX58550-C3V9: Fig. 5 ~3.36, 3.59, 3.91, 4.16 V at 10,20,50,100 uA.
+# 0.35*ln(I/50u) fit, shifted to upper V50 + 250 mV thermal sensitivity.
+# Independent sub-knee sink (nA), constant capacitance (pF) and forward path.
+def ov_clamp(ref,node,v50,cap,leak,fault):
+ v='j'+ref
+ s=f'Cpin{ref} {node} 0 4p\nVZ{ref} {node} k{ref} 0\nVC{ref} k{ref} {v} 0\n'
+ if fault in ('open'+ref,'open'):
+  return s+f'Ropen{ref} {v} 0 1e14'
+ if fault=='short'+ref:
+  return s+f'Rshort{ref} {v} 0 .05'
+ return s+f'''CZ{ref} k{ref} 0 {cap}p
+BZ{ref} {v} 0 I={{{leak}n*clip(v({v})/.25,0,1)+{50-leak*.001}u*max(0,exp(min(12,(v({v})-{v50})/.35))-exp(-{v50}/.35))}}
+D{ref} 0 {v} d_ov'''
+
+# Common series path, including the crimped H2 assembly, upstream of D105.
+# Resistance budgets at load, not measurements. The pulse changes only the
+# source term above the 1 mohm takeoff portion. Keep H2 intact for every case.
+harness='''Rtake BAT asc 1m
+Rh2a asc fh1in 5m
+Rfh1 fh1in fh1out 51m
+Rholder fh1out sp1 7m
+Rsplices sp1 sp2 4m
+Rh2b sp2 mate 7m
+Rmate mate cable_r 5m
+Rret1 breturn 0 40m
+Rret2 breturn 0 40m'''
+
+def display_timer(lag):
+ return f'''R1128 IG dkey 510k
+R1130 dkey den 510k
+R1124 den 0 510k
+Sduv one duv_ok duv 0 input_uv_sw
+Rduv_ok duv_ok 0 1k
+Sdov one dov_bad dov 0 ov_sw
+Rdov_bad dov_bad 0 1k
+Bdvalid dvalid 0 V={{if(v(duv_ok)>.5 && v(dov_bad)<.5 && v(dctrl)>2.4 && v(den)>1.2,1,0)}}
+Bd_timer 0 dtimer I={{if(v(dvalid)>.5,1u*clip(101.5-100*v(dtimer),0,1),-v(dtimer)/1)}}
+Cd_timer dtimer 0 {{TON*1u}} IC=0
+Rd_timer dtimer 0 1e12
+Bdallow dtarget 0 V={{v(dvalid)*clip(32000*(v(dtimer)-.999984375),0,1)}}
+Rdon dtarget don 1
+Cdon don 0 {lag/.693147}u'''
+
+def gen(name,scenario,target,edge,load,box,power,step,mode='step',ext=0,v50=4.35,cap=150,leak=100,fault=''):
  scale,corner,tag={'hot':(1.56,'hot','normal'),'room':(1.,'normal','normal'),'fast':(.35,'delay','low'),'late':(1.56,'hot','normal'),'wide':(1.56,'hot','normal'),'early':(1.56,'hot','normal')}[scenario]
  vf,rd,qon,ron,cable,lead,_,factor=display.STACK[corner]
  base=12.6
@@ -36,6 +80,9 @@ def gen(name,scenario,target,edge,load,box,power,step,mode='step',ext=0):
   s=s.replace(a+'\n',t+'\n')
  line('.model d_input',rect(.34,.015,.060,.3) if scenario=='fast' else rect(.680,.021,.049,5) if scenario!='room' else rect(.533))
  line('VBAT','VBAT BAT breturn '+src)
+ line('Rcable',harness)
+ line('Rreturn','')
+ line('R104','R104 INPUT_OV 0 14.7k\n.model d_ov D(Is=50p N=1.5 Rs=2)\n'+ov_clamp('106','INPUT_OV',v50,cap,leak,fault))
  line('R102','R102 REV_BLOCKED_12V INPUT_UV 549k')
  line('R103','R103 INPUT_UV INPUT_OV 18k')
  for k in ['R114','R115','R116']:line(k,'')
@@ -84,7 +131,12 @@ Rd1120 drect dctrl 12100
 Cd1111ctrl dctrl 0 {{.1u*CAP_SCALE}}
 Bdon dctrl 0 I={{90u*clip(v(dctrl)/2.5,0,1)}}
 Cdstray drect 0 60p
-RdUV drect 0 607900
+Bdctrlclamp dctrl 0 I={{max((v(dctrl)-33.3)/1.81928,0)}}
+R1121 drect duv 576k
+R1122 duv dov 15k
+* R1131 is a fitted zero ohm link from DISPLAY_DIV_RTN to GND.
+R1123 dov 0 16.9k
+{ov_clamp('1115','dov',v50,cap,leak,fault)}
 Cd1103 limitin 0 {{.1u*CAP_SCALE}}
 Rd1101 limitin 0 163900
 BdisplayIq limitin 0 I={{.39m*clip(v(limitin)/4.,0,1)}}
