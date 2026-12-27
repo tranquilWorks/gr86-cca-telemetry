@@ -64,6 +64,7 @@ def selection():
         'order/pooled-HOLD.csv','order/stored-HOLD.csv','order/mix-HOLD.csv',
         'order/history-HOLD.csv','order/balances-20261227-HOLD.csv',
         'order/cost-HOLD.csv','order/estimate-HOLD.json',
+        'order/ESTIMATOR-20261227-HOLD.csv','order/cash-HOLD.csv',
         'order/indices-20261227.csv','order/break-even-HOLD.csv',
         'sourcing/ten-sites-20261227.csv','sourcing/ten-fit-HOLD.csv','sourcing/ten-split-HOLD.csv',
         'interfaces/REFERENCE.md','interfaces/reference-cost-HOLD.csv','interfaces/reference-range-HOLD.csv',

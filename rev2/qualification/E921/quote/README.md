@@ -2,6 +2,8 @@
 
 **Internal engineering only.** Neither the prototype nor lots A and B are cleared for upload or ordering. Start with the [23-sheet schematic](../checks/E921-HOLD.pdf), the [placement and polarity maps](../checks/placement-HOLD.pdf), the [current costs and shortages](../order/README.md) and the [unsent process inquiry](../factory/RFQ.md). The editable project and the films retain the historical GR86_Rev1 filename. Identity comes from the [readback](readback-HOLD.json) and [file hashes](HOLD.sha256).
 
+For any later, separately authorized order, [prevent automatic confirmation](../order/README.md#preserve-the-owners-review) for **both** PCB production files and parts placement. Retain the exact options and independently check that both reviews await affirmative owner action.
+
 ## Manufacturing review
 
 **Preferred via process for review.** Quote resin fill, planar copper cap on both faces and ENIG on **all 903 through vias** if the factory can provide it on this exact stack. Use [the seven-tool disposition](fill-HOLD.csv) with [the delivered PTH file](CAM-HOLD.zip). T1/T2/T3 identify 68/821/14 vias at 0.20/0.30/0.40 mm. Leave T4–T7 open including all four plated slots and 48 round component holes. Leave the 21 NPTHs clear. Tool numbers apply only to this exact archive. Obtain the transformed drill map from any CAM reprocessing. Cross-check by position and size. Never substitute a blanket fill of all plated holes.

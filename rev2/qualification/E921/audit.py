@@ -177,6 +177,7 @@ elif gate == 'cost':
     p = single(r,scenario='pooled')
     assert not any(x['actual_each'] for x in r)
     check('order/proof.py')
+    check('order/budget.py')
     check('order/break_even.py')
     scenarios=data('order/cost')
     pooled=single(scenarios,plan='pooled',component_basis='preorder',fee_basis='leadless')
@@ -192,6 +193,7 @@ elif gate == 'cost':
            'sourcing/mix-HOLD.csv','sourcing/sensitivity-HOLD.csv','order/cost-HOLD.csv',
            'order/mix-HOLD.csv','order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
            'order/pooled-HOLD.csv','order/stored-HOLD.csv',
+           'order/ESTIMATOR-20261227-HOLD.csv','order/cash-HOLD.csv',
            'order/indices-20261227.csv','order/break-even-HOLD.csv','sourcing/ten-sites-20261227.csv')
 
 elif gate == 'sd_feed':

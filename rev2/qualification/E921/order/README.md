@@ -26,6 +26,50 @@ For two, [69 part numbers](coverage-HOLD.csv) lack even enough indicated stock f
 
 Even assigning every installed part its cheapest tier at exactly net demand gives $144.9244 per board in this list. Adding the $17.96 owner lead exceeds $150 before bare board and assembly. This is a deliberately unrealistic lower comparison for the **current list**, with no implication about negotiated or Global prices. The largest pooled line is eight [10 kΩ resistors](../sourcing/ten-HOLD.csv) at $24.57 per board. Keep precision and tracking limits intact.
 
+## How much cash would the first start tie up?
+
+**The drawing still needs a custom stack price.** The [December 27 public calculator observations](ESTIMATOR-20261227-HOLD.csv) use the [JLCPCB instant calculator](https://cart.jlcpcb.com/quote) as an unsigned visitor. The [price guide](https://jlcpcb.com/help/article/how-do-i-get-a-price-do-i-have-to-register-as-a-user) separates a displayed price from a cart action. No file was uploaded, cart saved, order placed or factory approval given. The assembly estimator required an upload. All assembly, owner and component figures below retain the assumptions above. The screen hash covers the private text extract of the displayed dimensions, quantity, selections and charges. The dollar symbol is treated as USD. Verify currency on the actual return.
+
+The public 7628 option failed the [stack trial](../design/STACK.md). The estimates below show how much a standard board with similar features would add. They cannot price the required 160 µm core or certify the outer copper, via or panel process. The two options are examples. The actual price could lie outside this range.
+
+| USD example | NP175F Tg170 | Shengyi S1000-2M Tg170 |
+|---|---:|---:|
+| Five bare boards | 203.76 | 253.54 |
+| 25 bare boards | 272.86 | 336.49 |
+| Five bare, two assembled, including two U401s | 1,657.54 | 1,707.32 |
+| Five bare, five assembled, including five U401s | 2,300.09 | 2,349.87 |
+| One run of 25 including U401 | 6,965.99 | 7,029.62 |
+| Two runs of 25, separate buys per run | 6,969.71 | 7,033.34 |
+| All parts pooled with reserve, first / second start | 11,314.49 / 1,280.00 | 11,378.12 / 1,343.63 |
+| Lowest conditional per-part choice, first / second start | 9,631.81 / 2,930.37 | 9,695.44 / 2,994.00 |
+| Lowest conditional per-part choice, average per board | 251.24 | 253.79 |
+
+The smallest posted bare quantity was five. A custom entry of two did not price and the field requested multiples of 50. The menu separately offered 25. Confirm two assemblies out of five, disposition of excess blanks and any extra boards consumed in panelization or first-article testing. The display showed 7–8 days of PCB build time only. Availability dates, assembly, transit and serial qualification dates are unknown. Every planned board depends on the unresolved supply lines. Do not sum counts of blocked boards across individual parts.
+
+For [the 126 cash scenarios](cash-HOLD.csv), read the corresponding [component and fee row](cost-HOLD.csv). Assign all pooled parts to the first start. Split the two independent buys evenly across starts. Add assembly, owner modules and one bare run at each start. Assumes unchanged prices and no credit from preceding runs. A single independent start can use indicated stock that falls short of two starts. This explains the $3.72 difference between a one-time 25 and each separate buy in the yearly plan. Full precision is retained in the file. The display rounds each figure separately.
+
+Choosing per part saves $1,682.68 at the first start versus pooling all lines with reserve. The second payment increases by $1,650.37 and depends on 75 lines being available again. At a $150 target the assumed noncomponent costs leave just $96.25–98.80 per board for factory parts before the other exclusions. The current conditional part subtotal is $200.04. Even realizing all nine indexed savings would leave $233.28–235.83 per board including the example boards, before other exclusions. Reprice from actual allocations and confirm whether storage and the second setup can be guaranteed before committing to either plan.
+
+### Owner GPS availability
+
+Rechecked December 27. The [Adafruit 5186 PA1616D](https://www.adafruit.com/product/5186) listing showed 14 modules, $19.95 each or $17.96 at ten. That can cover a pilot only if still available. The production scenarios above extend the $17.96 tier to quantities that are **not covered**. [Newark 96AJ1365](https://www.newark.com/adafruit/5186/ultimate-gps-module-pa1616d-99/dp/96AJ1365) showed the same Adafruit part at $19.55 each, quantity one and up, and a four-week standard lead. The Newark columns in the cash table replace the full U401 line at each start. They leave the factory population unchanged. This would add $39.75 each run of 25 and put the per-part plan at $252.83–255.38 per board before exclusions. No promised dates or allocations. Check exact module marking, revision and receipt before owner fit. Ignore search index balances. [Mouser's direct listing](https://www.mouser.com/en/ProductDetail/Adafruit/5186?qs=TCDPyi3sCW2V5Ck7HokPFA%3D%3D) showed zero despite a positive search result.
+
+### Reproduce the screen
+
+Use single green FR-4 boards with white silk, one design, 120.8 × 99 mm from the delivered edge profile, six layers, 1.6 mm, 2 oz outer and 1 oz inner copper, ENIG 1 µin, epoxy-filled and capped vias, 0.20 mm drill class, ±0.10 mm outline, no added mark and flying probe. Select JLC061621-7628 for comparison only, 10% impedance control, test report and production file review. Retain the displayed drill and Kelvin charges. The 0.20 mm menu option pairs that drill with 0.30/0.35 mm lands while all 68 such vias here have 0.60 mm lands. Resolve that distinction with the factory. The two cheaper Tg155 reads are retained as wrong-material controls. The NP175F 25 price repeated when the production review option was restored. A price without its $1.05 charge is a different selection.
+
+### Preserve the owner's review
+
+For any **separately authorized** order, select review and disable automatic confirmation independently on both screens. The [PCB production file](https://jlcpcb.com/help/article/how-to-confirm-the-production-file) prompt observed December 27 warned of automatic confirmation after 48 hours. The [parts placement file](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly) has its own 72-hour timer. On each choose `Do not confirm automatically` and retain evidence that the order awaits affirmative action. Stop if either option is absent or resets on an edit. Confirm the final CAM and the engineer-prepared assembly overlay against the sealed files before any later release. A preview or a fee line provides no release authority.
+
+## Which starts are exposed?
+
+The [exception worksheet](exceptions-HOLD.csv) shows uncovered boards per line under one favorable inventory assumption. Treat the public presale balance as usable, except when buying is disabled. For each independent order, subtract setup loss and impose the assembly minimum, then find how many whole boards fit. For stored stock withhold the annual storage allowance and the complete first setup before checking the second. This excludes purchase MOQ, machine, quality and identity barriers, which remain separate.
+
+- For two, 67 short lines have insufficient pieces to assemble even one board. R165/R184 and Q121/Q1401 each cover one board. L121 adds a disabled line regardless of the counter. The reported 69 shortages exclude L121.
+- A stand-alone 25 is one F101 short. For the second 25 in the stored scenario, U152 covers only two more boards, U202 six, the shared R1104/R201/R204 part 17 and R1406 22. Another 75 lines including disabled L121 cover none of the second run on these terms. Counts are per MPN. Do not add the same board twice.
+- Current supplier days and arrival remain blank on all unresolved lines. Historical days describe older offers only. Verify usable stock, lead times, excess and dates independently for each start.
+
 ## Where to look first
 
 Use [exceptions by exact MPN](exceptions-HOLD.csv) with the [complete queue](triage-HOLD.csv). Of 87 exceptions, 77 have direct [DigiKey, Mouser or Farnell search leads](keys-HOLD.csv) found December 27, including 61 of the 69 short for two. Ten retain the manufacturer number only. A catalog number may differ from the MPN. Require exact suffix, reel, package and OEM authorization. Search inside [JLC Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) only. No off-platform factory purchase. The distributor pages establish search identities only. Cached availability and lead times are unsuitable for commitments.
@@ -45,6 +89,7 @@ From E921 run the following with Python 3.11 or later.
 ```bash
 python3 -B order/pilot.py
 python3 -B order/proof.py
+python3 -B order/budget.py
 python3 -B order/break_even.py
 python3 -B order/shortage.py
 python3 -B order/inquiry.py

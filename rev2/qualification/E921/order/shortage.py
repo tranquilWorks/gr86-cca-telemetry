@@ -37,6 +37,28 @@ def check(lead):
         raise ValueError('unrecognized lead')
 
 
+def impact(r):
+    # Public presale only. A-first allocation for the two starts after
+    # withholding one annual storage debit. No part crosses between pilots.
+    available=int(r['public_hint']) if r['buy']=='1' else 0
+    use=len(r['refs'].split())
+    loss,floor,reserve=map(int,(r['loss_per_start'],r['min_per_start'],r['reserve']))
+    require(int(r['net_per_start'])==25*use and use>0,'wrong use')
+    full=max(floor,25*use+loss)
+    require(int(r['required'])==2*full+reserve,'annual demand')
+    def missing(n,balance):
+        fit=0 if balance<floor else max(0,min(n,(balance-loss)//use))
+        # Independently find the largest whole-board prefix the counter could cover.
+        best=max([0]+[k for k in range(1,n+1) if max(floor,k*use+loss)<=balance])
+        require(fit==best,'partial setup')
+        return n-fit
+    return dict(pilot2_boards_short=missing(2,available),pilot5_boards_short=missing(5,available),
+                single25_boards_short=missing(25,available),
+                stored_A_boards_short=missing(25,available-reserve),
+                stored_B_boards_short=missing(25,available-reserve-full),
+                supplier_days='',arrival_date='')
+
+
 def build(write=False):
     leads=index(O/'keys-HOLD.csv','mpn')
     plans={key:index(O/(key+'-HOLD.csv'),'mpn') for key in ('pilot2','pilot5','lot25','pooled','stored')}
@@ -88,7 +110,7 @@ def build(write=False):
         if old_price and h['global_quoted_units']==r['preorder']:
             old_drift=D(old_price)-D(r['preorder_USD'])
         rows.append(dict(mpn=m,refs=r['refs'],maker=h['maker'],code=r['code'],action=state,
-                         public_hint=r['public_hint'],buy_enabled=r['buy'],**goal,
+                         public_hint=r['public_hint'],buy_enabled=r['buy'],**goal,**impact(r),
                          preorder_if_stored=r['preorder'],channel=lead['channel'],SKU_lead=lead['key'],
                          public_evidence=lead['source'] or p['source'],note=lead['note'],
                          historical_1217_SKU=h['global_20261217_sku'],historical_days=h['global_days'],
@@ -96,6 +118,11 @@ def build(write=False):
                          historical_same_quantity_delta_USD=old_drift,actual_quote='',status='HOLD'))
     rows.sort(key=lambda x:(x['buy_enabled']!='0',x['action'] in ('recheck identity','confirm direct MOQ'),
                             x['pilot2_spare']>=0, bool(x['SKU_lead']),-D(reserve[x['mpn']]['trial_USD']),x['mpn']))
+    for m,x in reserve.items():
+        y=impact(x)
+        require(m in leads or not any(y.values()),'unreported shortage')
+        if m in leads:
+            require(int(x['short_of_setup'])>0 or x['buy']=='0' or not any(y.values()),'inconsistent gate')
     save('exceptions-HOLD.csv',rows,write)
     print(len(rows),'MPNs needing review,',len(signatures),'distributor keys')
     print('Short rows with distributor keys',dict(stats))
