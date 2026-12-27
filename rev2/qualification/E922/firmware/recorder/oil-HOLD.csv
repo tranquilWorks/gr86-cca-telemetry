@@ -1,0 +1,87 @@
+stimulus,image,count,late_or_absent,interruptions,max_local_us,max_report_us,remaining_us,first_fault_us,first_alert_us,first_recovery_us,first_valid_again_us,duplicate_frames,service_faults,adc_faults
+RATE 10 to 2000 at 2757082 us,control,1991,1541,0,2890013,4319695,-1319695,,,,,0,0,0
+RATE 10,control,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 20,control,1,0,0,2890013,2901341,98659,0,0,0,0,0,0,0
+RATE 33,control,1,0,0,2890013,2913395,86605,0,0,0,0,0,0,0
+RATE 200,control,1,1,0,2890013,3060078,-60078,0,0,0,0,0,0,0
+RATE 500,control,1,0,0,2890013,2961611,38389,0,0,0,0,0,0,0
+RATE 1000,control,1,1,0,2890013,3460269,-460269,0,0,0,0,0,0,0
+RATE 2000,control,1,1,0,2890013,3460269,-460269,0,0,0,0,0,0,0
+release 150000 us at RATE 2000,control,1,0,0,280004,2100058,899942,0,0,0,0,0,0,0
+release 250000 us at RATE 2000,control,1,0,0,381004,2100708,899292,0,0,0,0,0,0,0
+release 2000000 us at RATE 2000,control,1,1,0,2130104,4100907,-1100907,0,0,0,0,0,0,0
+release 2150000 us at RATE 2000,control,1,1,0,2281687,4100058,-1100058,0,0,0,0,0,0,0
+150 ms after service at RATE 10,control,12,0,0,381004,381004,2618996,,,,,0,0,0
+150 ms after service at RATE 20,control,12,0,0,381004,381004,2618996,,,,,0,0,0
+150 ms after service at RATE 250,control,12,0,0,381004,600994,2399006,,,,,0,0,0
+150 ms after service at RATE 500,control,12,0,0,381004,600994,2399006,,,,,0,0,0
+150 ms after service at RATE 1000,control,12,0,0,381004,1101709,1898291,,,,,0,0,0
+150 ms after service at RATE 2000,control,12,0,0,381004,2101691,898309,,,,,0,0,0
+50 ms signal fault at RATE 500,control,1,0,1,2890013,2961611,38389,3020098,0,3080168,0,0,0,0
+10 us idle per call,control,12,0,0,2890603,2900748,99252,,,,,0,0,0
+100 us idle per call,control,12,0,0,2891396,2901341,98659,,,,,0,0,0
+450 us idle per call,control,12,0,12,2891869,2901905,98095,,,,,0,0,0
+750 us idle per call,control,12,0,12,2892186,2902072,97928,,,,,0,0,0
+920 us idle per call,control,12,0,12,2891771,2902164,97836,,,,,0,0,0
+1120 us idle per call,control,12,12,12,4511814,4520458,-1520458,,,,,0,0,0
+1330 us idle per call,control,12,12,0,0,0,,,,,,0,0,0
+1500 us idle per call,control,12,12,0,0,0,,,,,,0,0,0
+1660 us idle per call,control,12,12,0,0,0,,,,,,0,0,0
+1900 us idle per call,control,12,12,0,0,0,,,,,,0,0,0
+2200 us idle per call,control,12,12,0,0,0,,,,,,0,0,0
+4500 us idle per call,control,12,12,0,0,0,,,,,,0,1389,396
+RATE 10 to 2000 at 2757082 us,candidate,1991,0,0,2890013,2890013,109987,,,,,0,0,0
+RATE 10,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 20,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 33,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 200,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 500,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 1000,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+RATE 2000,candidate,1,0,0,2890013,2890013,109987,0,0,0,0,0,0,0
+release 150000 us at RATE 2000,candidate,1,0,0,280004,280004,2719996,0,0,0,0,0,0,0
+release 250000 us at RATE 2000,candidate,1,0,0,380904,380904,2619096,0,0,0,0,0,0,0
+release 2000000 us at RATE 2000,candidate,1,0,0,2130004,2130004,869996,0,0,0,0,0,0,0
+release 2150000 us at RATE 2000,candidate,1,0,0,2281913,2281913,718087,0,0,0,0,0,0,0
+150 ms after service at RATE 10,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+150 ms after service at RATE 20,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+150 ms after service at RATE 250,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+150 ms after service at RATE 500,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+150 ms after service at RATE 1000,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+150 ms after service at RATE 2000,candidate,12,0,0,380904,380904,2619096,,,,,0,0,0
+50 ms signal fault at RATE 500,candidate,1,0,1,2890013,2890013,109987,3020098,3020098,3090513,3090513,0,0,0
+10 us idle per call,candidate,12,0,0,2890603,2890603,109397,,,,,0,0,0
+100 us idle per call,candidate,12,0,0,2891622,2891622,108378,,,,,0,0,0
+450 us idle per call,candidate,12,0,0,2891672,2891672,108328,,,,,0,0,0
+750 us idle per call,candidate,12,0,0,2893299,2893299,106701,,,,,0,0,0
+920 us idle per call,candidate,12,0,0,2892851,2892851,107149,,,,,0,0,0
+1120 us idle per call,candidate,12,0,0,2893273,2893273,106727,,,,,0,0,0
+1330 us idle per call,candidate,12,0,0,2892415,2892415,107585,,,,,0,0,0
+1500 us idle per call,candidate,12,0,0,2892686,2892686,107314,,,,,0,0,0
+1660 us idle per call,candidate,12,0,0,2892177,2892177,107823,,,,,0,0,0
+1900 us idle per call,candidate,12,0,0,2893577,2893577,106423,,,,,0,0,0
+2200 us idle per call,candidate,12,4,12,4733952,4733952,-1733952,,,,,0,0,0
+4500 us idle per call,candidate,12,12,0,0,0,,,,,,0,1389,396
+CRC,candidate,12,0,0,2991765,2991765,8235,,,,,0,0,12
+6 ms stall,candidate,12,11,0,3001909,3001909,-1909,,,,,0,12,12
+absent signal,candidate,12,0,0,2791711,2791711,208289,,,,,0,0,0
+signal grounded,candidate,12,12,0,0,0,,,,,,0,0,0
+uncalibrated,candidate,12,12,0,0,0,,,,,,0,0,0
+absent excitation,candidate,12,0,0,2791911,2791911,208089,,,,,0,0,0
+PORT loss,candidate,12,0,12,2891622,2891622,108378,,,,,0,0,0
+signal short,candidate,12,0,12,2891622,2891622,108378,,,,,0,0,0
+excitation absent with FLT high,candidate,12,12,0,0,0,,,,,,0,0,0
+next START NACK,candidate,12,0,0,2991991,2991991,8009,,,,,0,0,12
+PG in next START,candidate,12,0,0,2991991,2991991,8009,,,,,0,0,0
+12 ms stall,candidate,12,12,0,3011927,3011927,-11927,,,,,0,12,12
+"early CORE low 100 ms, FLT and port high",candidate,12,12,0,3110981,3110981,-110981,,,,,0,0,0
+"early CORE low 250 ms, FLT and port high",candidate,12,12,0,3260981,3260981,-260981,,,,,0,0,0
+"late CORE low 100 ms, FLT and port high",candidate,12,0,12,2891622,2891622,108378,,,,,0,0,0
+"late CORE low 250 ms, FLT and port high",candidate,12,0,12,2891622,2891622,108378,,,,,0,0,0
+timer epoch 4292267296,candidate,36,0,0,2891622,2891622,108378,,,,,0,0,0
+timer epoch 4294964596000,candidate,36,0,0,2891622,2891622,108378,,,,,0,0,0
+first loop 1460000 us,candidate,12,0,0,2891622,2891622,108378,,,,,0,0,0
+first loop 2200000 us,candidate,12,0,0,2890922,2890922,109078,,,,,0,0,0
+first loop 2757082 us,candidate,12,0,0,2838186,2838186,161814,,,,,0,0,0
+first loop 2810000 us,candidate,12,0,0,2891104,2891104,108896,,,,,0,0,0
+first loop 2870000 us,candidate,12,0,0,2951104,2951104,48896,,,,,0,0,0
+first loop 2980000 us,candidate,12,12,0,3061104,3061104,-61104,,,,,0,0,0

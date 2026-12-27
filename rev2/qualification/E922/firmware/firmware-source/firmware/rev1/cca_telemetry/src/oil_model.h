@@ -3,8 +3,8 @@
 #include <cstdint>
 
 namespace oil {
-constexpr float kNominalGain = 22.0f / (16.0f + 22.0f);
-constexpr uint32_t kVersion = 6; // Different dividers and unity buffers. Recalibrate on E9.22.
+constexpr float kNominalGain = 10.0f / (6.8f + 10.0f);
+constexpr uint32_t kVersion = 7; // E9.22, 6.8k / 10k dividers with unity buffers. Recalibrate.
 // Honeywell MIPAN2XX150PSAAX: sealed gauge referenced to 14.7 psia,
 // 150 psi span, 10..90% excitation. No key-on automatic zero is valid.
 constexpr float kSealedReferencePsia = 14.7f;
@@ -46,15 +46,31 @@ inline float connectorVolts(const Channel& c, float adc) {
   return c.volts[0] + (adc - c.raw[0]) *
          (c.volts[1] - c.volts[0]) / (c.raw[1] - c.raw[0]);
 }
+// A calibration sweep must still verify actual paired samples. Reject
+// coefficients outside the characterized fit even with a valid NVS CRC.
+inline bool electronicsReady(const Calibration& c) {
+  if (c.version != kVersion || !verified(c.signal) || !verified(c.excitation)) return false;
+  const auto& s = c.signal;
+  const auto& e = c.excitation;
+  if (e.volts[0] < 4.90f || e.volts[1] > 5.10f) return false;
+  for (unsigned i = 0; i < 2; ++i)
+    if (std::fabs(e.raw[i] / kNominalGain - e.volts[i]) > .040f ||
+        std::fabs(s.raw[i] / kNominalGain - s.volts[i]) > .040f) return false;
+  // An internal monitor gain change is common to SIG and EXC, except
+  // for the two fitted intercepts. Bound the part that does not cancel.
+  const float bias = std::fabs(connectorVolts(s, 0)) + std::fabs(connectorVolts(e, 0));
+  return bias <= .100f &&
+         s.maxError + .94f * e.maxError <= .00130f * (4.90f - e.maxError);
+}
 inline bool ready(const Calibration& c) {
-  return c.version == kVersion && verified(c.signal) && verified(c.excitation) &&
+  return electronicsReady(c) &&
       ((c.pressurePoints == 0 && c.ratio0 == 0.1f && c.ratio150 == 0.9f) || c.pressurePoints == 3) &&
       std::isfinite(c.ratio0) && std::isfinite(c.ratio150) &&
       c.ratio0 >= kCalibrationZeroMin && c.ratio0 <= kCalibrationZeroMax &&
       c.ratio150 >= kCalibrationFullMin && c.ratio150 <= kCalibrationFullMax;
 }
-// Preserve the original1.125psi electronic-error allocation when a measured
-// pressure calibration increases ratio-to-pressure gain. Never relax0.006.
+// Preserve the original 1.125 psi electronic-error allocation when a measured
+// pressure calibration increases ratio-to-pressure gain. Never relax 0.006.
 inline float maximumRatioError(const Calibration& c) {
   const float span=c.ratio150-c.ratio0;
   return c.pressurePoints==3 && std::isfinite(span) && span>0 && span<0.8f ?

@@ -644,7 +644,12 @@ int main(int argc,char** argv){
    for(auto* channel:{&cal.signal,&cal.excitation}){
      channel->points=3;channel->raw[1]=4;channel->volts[1]=5;channel->maxError=.01f;
    }
-   cal.signal.volts[0]=.125f;cal.pressurePoints=3;cal.ratio0=.085f;cal.ratio150=.915f;
+   cal.signal.volts[0]=.125f;
+   assert(!oil::ready(cal)); // Previous arbitrary snapshot is invalid for the E922 front end.
+   cal.signal={{.29761905f,2.67857143f},{.5f,4.5f},.0025f,3};
+   cal.excitation={{2.91975f,3.03275f},{4.905f,5.095f},.0025f,3};
+   assert(oil::ready(cal));
+   cal.pressurePoints=3;cal.ratio0=.085f;cal.ratio150=.915f;
    captureOil(oilRecord(49,0,425,125,cal.crc),cal,2);
    captureOil(oilRecord(60,0,435,130,cal.crc),cal,2);
    assert(writeSession(file,7,family,1234567,10));assert(close(file)==0);
@@ -830,8 +835,13 @@ class StorageWorker(unittest.TestCase):
             self.assertEqual(empty["signal"]["max_error_V"], -1)
             self.assertTrue(fitted["ready"] and fitted["device_bound"])
             self.assertEqual(fitted["signal_points"], 3)
-            self.assertEqual(fitted["signal"], dict(adc_V=[0, 4], connector_V=[.125, 5],
-                             max_error_V=struct.unpack("<f", struct.pack("<f", .01))[0]))
+            self.assertEqual(fitted["model_version"], 7)
+            def single(value):
+                return struct.unpack("<f", struct.pack("<f", value))[0]
+            self.assertEqual(fitted["signal"], dict(adc_V=[single(.29761905), single(2.67857143)],
+                             connector_V=[.5, 4.5], max_error_V=single(.0025)))
+            self.assertEqual(fitted["excitation"], dict(adc_V=[single(2.91975), single(3.03275)],
+                             connector_V=[single(4.905), single(5.095)], max_error_V=single(.0025)))
             self.assertAlmostEqual(fitted["ratio_150_psi"], .915)
             self.assertEqual(fitted["calibration_crc32"], rows[4]["calibration_crc32"])
             for reading, preceding in ((rows[2], empty), (rows[4], fitted), (rows[5], fitted)):

@@ -54,7 +54,7 @@ def inspect(parts):
     # Identical stack word in the two adjacent transactions. No other
     # control transfer is permitted before the second critical section.
     reviewed(worker[:-18],[
-        ("call8 ",VALID),"s32i.n a10, a1, 40",("beqz a10, ","<"+WRITE+"+0x476>"),
+        ("call8 ",VALID),"s32i.n a10, a1, 40",("beqz a10, ","<"+WRITE+"+0x47a>"),
         "memw",("l32r a8, ","<"+BASE+"11hasProgressE>"),"movi.n a11, -1",
         "memw","s8i a2, a8, 0","memw","memw",("l32r a8, ","<"+BASE+"7hasSyncE>"),
         "movi.n a6, 1","memw","s8i a2, a8, 0","memw","memw",
@@ -87,7 +87,7 @@ def run(elf,tools):
         need(dst==full[0][0]+int(offset,16),"unexpected branch")
         return full,decode("-d",f"--start-address={dst}",f"--stop-address={dst+length}")
     read,cold=skip(READ,"beqz.n a10, ","0x29",0x3f)
-    header,worker=skip(WRITE,"bnez a10, ","0x568",0x8b)
+    header,worker=skip(WRITE,"bnez a10, ","0x56c",0x8b)
     follows(header,"<"+BASE+"11writeHeaderEiymmj>","bnez a10, "+format(worker[0][0],"x"))
     parts=[read[:15],cold,worker]
     evidence=inspect(parts)

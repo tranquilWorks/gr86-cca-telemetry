@@ -2227,8 +2227,8 @@ static void showOilCalibration() {
   g_log.printf("Pressure reference: %s\n", g_oilCalibration.pressurePoints == 0 ?
       "Honeywell nominal0.1/0.9; NOT measured; sensor TEB remains" :
       (g_oilCalibration.pressurePoints == 3 ? "measured endpoint pair" : "incomplete endpoint calibration"));
-  g_log.printf("E9.22 oil model v6: ready=%s r0=%.7f r150=%.7f sensor_points=%lu revision=%lu crc=%08lX\n",
-                oil::ready(g_oilCalibration) ? "yes" : "no", g_oilCalibration.ratio0,
+  g_log.printf("E9.22 oil model v%lu: ready=%s r0=%.7f r150=%.7f sensor_points=%lu revision=%lu crc=%08lX\n",
+                static_cast<unsigned long>(oil::kVersion), oil::ready(g_oilCalibration) ? "yes" : "no", g_oilCalibration.ratio0,
                 g_oilCalibration.ratio150, static_cast<unsigned long>(g_oilCalibration.pressurePoints),
                 (unsigned long)g_oilCalibration.reserved, (unsigned long)g_oilCalibration.crc);
   for (int i = 0; i < 2; ++i) {
@@ -2296,6 +2296,9 @@ static bool oilCalibrationCommand(const char* input) {
     const float raw = reference
         ? analog::calibrationSamples().adcVolts(analog::Reference, micros())
         : analog::latest().adcVolts(analog::Oil, micros());
+    if (reference != analog::fixtureActive()) {
+      g_log.println("Refused: EXC requires active fixture, SIG requires normal supply"); return true;
+    }
     if (!isfinite(raw) || (reference && !oil::referenceProbe(raw, known))) { g_log.println("Refused: ADC stale, saturated or rail fault"); return true; }
     c.raw[point] = raw;
     c.volts[point] = known;
@@ -2317,11 +2320,14 @@ static bool oilCalibrationCommand(const char* input) {
     auto& c = !strcmp(channel, "SIG") ? next.signal : next.excitation;
     if (!oil::fitted(c)) { g_log.println("Refused: two valid ADC points required"); return true; }
     c.maxError = known;
+    if (oil::verified(next.signal) && oil::verified(next.excitation) && !oil::electronicsReady(next)) {
+      g_log.println("Refused: check paired endpoints, residuals and intercepts"); return true;
+    }
     g_log.println(saveOilCalibration(next) ? "ADC measured error bound saved" : "ADC save FAILED");
     return true;
   }
   if (!strcmp(input, "CAL 0") || !strcmp(input, "CAL 1")) {
-    if (!oil::verified(g_oilCalibration.signal) || !oil::verified(g_oilCalibration.excitation)) {
+    if (!oil::electronicsReady(g_oilCalibration)) {
       g_log.println("Refused: independently calibrate and verify both ADC channels first"); return true;
     }
     serviceAnalog();

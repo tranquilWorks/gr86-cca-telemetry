@@ -10,9 +10,9 @@ import zipfile
 ROOT=Path(__file__).resolve().parent
 PROFILES={
     "logger":("ESP32-S3-N8R2/profile7/H2",8,"cca_telemetry.ino",
-              "f3826bb749389a831c2bf6da8cbf13e4e379de9673dc973a2b45237078165b53",
+              "bc5220af9f52e602419c3bdbc8c91beaf7bc233ac03024cb1df4b606bdbb583b",
               "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
-              "c038808af6bb786a11e6dcd3aed24a091565f849a43da5fe5df812f30c23263f"),
+              "4c659dd9766a882257308711bd93456f896a563c4e3025e52abb7e97e463364c"),
     "display":("28141/ESP32-S3/OPI",16,"dash_link.ino",
                "749cf3a127824c84b5a92e08bd782909736d5df61e982225545e5a89d1d67290",
                "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",

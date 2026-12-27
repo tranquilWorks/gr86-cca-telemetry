@@ -156,9 +156,9 @@ def qualify(elf,tools,application):
     selected=dis(elf,pattern)
     origin=pinned_function(pattern,0x45)
     order(selected,"entry","a1, 32","mov.n","a10, a3",
-          f"{origin+5:x}:","beqi",f"a2, 1, {origin+12:x} <{pattern}+0xc>",
+          f"{origin+5:x}:","beqi",f"a2, 1, {origin+13:x} <{pattern}+0xd>",
           "movi.n","a2, 0","retw.n")
-    selected=subprocess.check_output([objdump,"-dr","--start-address="+hex(origin+12),
+    selected=subprocess.check_output([objdump,"-dr","--start-address="+hex(origin+13),
         "--stop-address="+hex(origin+0x45),elf],text=True,timeout=60)
     order(selected,state,"bnez",khz,"bne","60028000 <SDMMC>",
           "a8, a8, 16","a8, a8, 0, 16","bnei","a8, 2,","a8, 32","0x4e00",

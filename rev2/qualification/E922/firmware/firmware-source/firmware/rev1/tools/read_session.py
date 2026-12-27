@@ -62,7 +62,7 @@ def decode(raw, previous=None):
                     payload_size=size,fragments=count)
     if magic == b"GK1":
         signal, excitation, pressure, count = raw[24:28]
-        if (flags > 3 or flags == 2 or b not in (5, 6) or max(signal, excitation, pressure) > 3
+        if (flags > 3 or flags == 2 or b not in (5, 6, 7) or max(signal, excitation, pressure) > 3
                 or count != 4 or (not flags and a) or (flags == 3 and
                 (signal != 3 or excitation != 3 or pressure not in (0, 3)))):
             raise ValueError("invalid oil calibration header")

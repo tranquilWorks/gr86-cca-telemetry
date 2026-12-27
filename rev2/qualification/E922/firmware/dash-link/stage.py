@@ -23,7 +23,7 @@ def between(source, start, end):
 
 def stage_publisher(work, device=False):
     source = checked(LOGGER / "cca_telemetry.ino",
-                     "b306d3a785acbb9763786986d0bddcd07f41345462f54089ad044dc6bdfb787a")
+                     "cea06779a82800ca7d514f66c30bece4d8946d28822e8366d65ac78dae9283f5")
 
     def section(start, end):
         return between(source, start, end)

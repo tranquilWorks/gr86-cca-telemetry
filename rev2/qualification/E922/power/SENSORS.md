@@ -34,3 +34,25 @@ OPENBLAS_NUM_THREADS=1 python3 "$src/ports.py" >coarse.csv
 OPENBLAS_NUM_THREADS=1 python3 "$src/ports.py" .010 >fine.csv
 python3 "$src/pguard" coarse.csv fine.csv
 ```
+
+## Divider, pickup and calibration
+
+R511 and R521 use [6.8 kΩ](https://datasheet.lcsc.com/datasheet/pdf/19fb9d121ec124c867093c26b2505da9.pdf?productCode=C351550). R512 and R522 use 10 kΩ from the same PTFR family, 0.1% and 10 ppm/K each. Lower impedance reduces the effects of hot input current and surface leakage. At 5.10 V the fitted pair draws ≤305.1 µA steady including 1 µA leakage. Allow 0.76 mA initially into each empty 22 nF filter. The [Honeywell MIP](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/ja/products/sensors/pressure-sensors/industrial-pressure-sensors/mip-series/documents/hon-ia-hss-mip-series-high-pressure-datasheet-en.pdf) sees more than 2 kΩ even at the edge. The 4.05 kΩ Thévenin resistance and 22 nF give a nominal 89 µs pole time. Check steps, noise and settling with the actual loom and converters operating. Neither sender accuracy nor atmospheric reference error is in the electronics allocation.
+
+Run `python3 -B ratio.py` here. The [calculation](ratio.py) uses the retained 144 hot 20 AWG, 10 mA sender cases with up to 65 mA at the other ports. The maximum modeled drop is 11.06 mV. The 4.905 V lower outlet limit would then give ≥4.893 V at the remote sensor. Retain 95 mV and 4.75–5.25 V on the real 15 ft harness. Check the complete loom, return and contacts. Nominal 5.000 V now gives **2.97619 V** at the reference buffer. Require ≥100 mV measured calibration span and ≤40 mV connector-domain raw reference error. The endpoint estimates give ≥109.47 mV and ≤17.46 mV respectively.
+
+| Absolute ratio error, including the 0.00130 installed fit allowance | 380 µA × 10 Ω challenge | Loaded signal calculation |
+|---|---:|---:|
+| Original 16 kΩ / 22 kΩ, 60 K | 0.006182 | 0.005640 |
+| Fitted pair, 60 K | **0.005660** | **0.005440** |
+| Fitted, 60 K, low signal challenge | 0.004147 | 0.002676 |
+| Fitted, 85 K | 0.006099 | 0.005879 |
+| Fitted, 60 K with 500 ppm independent additional drift | 0.006424 | 0.006204 |
+| Fitted, 60 K with 10 MΩ leakage paths | 0.006622 | 0.006401 |
+
+Upper bounds in the table are rounded up from this model. Keep ≤0.006 and the tighter 1.125 psi equivalent, **0.00570** for a 0.76 calibrated span. The working range assumes ≤60 K movement from calibration at the individual parts and ≥40 MΩ insulation across each resistor. Inspect for residue and moisture, recheck coefficients before track use and recalibrate after drift. Aging and the wider thermal range remain unqualified. Do not use a stale calibration to clear an oil warning.
+
+- [Return transfer at 100 µm](ground-100.csv) and [125 µm](ground-125.csv) gives 164 and 173 µV respectively after referring to the connector. Entries in mΩ are from two shifted finite-volume meshes of the filled ground planes relative to U905.8 at 105 °C, 80% trace width and both return exits tested individually. Include the difference between AVSS and REFN. The model applies 110% of the larger estimate plus 100 µV positive pickup allowance. J701.1 vs R521.1 differed by 0.813 mΩ under the main oil load, with another 146 mΩ on the sense tap itself at 306 µA. Measure relative pickup under radio, card and BOX activity. Bound time-separated excitation change to 1 mV for accepted samples.
+- The [ADA4097-2 B grade](https://www.analog.com/media/en/technical-documentation/data-sheets/ada4097-1-4097-2.pdf) estimate includes 10 nA hot bias, 90 dB loaded open-loop gain, 101 dB common-mode rejection, 160 µV offset movement and a separate 550 µV low-input case. 3σ white noise assumes 1 kHz effective bandwidth. The [ADS112C04](https://www.ti.com/lit/ds/symlink/ads112c04.pdf) operates at gain one with PGA bypass. The internal monitor scale affects both channels. Bound its change to 0.21% and include both fitted intercepts. These are assumptions for a **measured** acceptance sweep, including ADC drift, source impedance, channel skew, quantization, transients and calibration uncertainty. Check intact and open senders, each short, unpowered inputs, powered recovery, invalid codes and actual zero. No external 12 V sensor drive is allowed.
+
+The [firmware](../firmware/README.md) rejects the earlier calibration and out-of-budget fitted pairs. The [oil replay](../firmware/recorder/oil-HOLD.csv) uses the new reference code and unchanged host timing challenges. With supplies ready by 2.757082 s, all 1991 allowed rate settings reported by 2.890013 s in the specified host scenario. The earlier control missed 1541. An injected late loop or acquisition stall still defeats the deadline. Measure from F1, including flash and scheduler latency.

@@ -8,7 +8,7 @@ bash rev2/qualification/E922/firmware/prepare.sh "$work/gr86"
 cd "$work/gr86/candidate"
 export PYTHONDONTWRITEBYTECODE=1
 bash firmware-source/firmware/rev1/check.sh
-for probe in card_trip recovery dropouts parking read_faults
+for probe in card_trip recovery dropouts parking read_faults oil
 do
     python3 "recorder/$probe.py"
 done
@@ -24,13 +24,15 @@ The BOX still accepts the phone pressure channel. MONITOR shows “OIL VIA WIRE�
 
 ## Metered oil calibration
 
-Oil calibration version 6 uses 22/38 nominal gain. Version 5 coefficients are incompatible. Historical sessions remain readable. AUX signals remain uncalibrated. Their nominal connector transfer is 121 × 4.02/1004.02. Keep raw counts.
+Oil calibration version 7 uses 10/16.8 nominal gain. Versions 5 and 6 have incompatible coefficients. Historical sessions remain readable. AUX signals remain uncalibrated. Their nominal connector transfer is 121 × 4.02/1004.02. Keep raw counts. The recorder verifies the firmware version and paired coefficients. Do not use calibration helpers, issued binaries or the example 4.024 V reference from the earlier source trees.
 
 On an isolated fixture with all senders and external feeds disconnected, inhibit U501 by joining TP511 to **TP509**, its private return. Verify low SHDN and FLT and a disabled output. Never tie the private return to the instrument earth. Use an isolated current-limited stimulus to J701.1 with return J701.2. Independently measure both at the connector. Interlock the stimulus to remove drive if the inhibit contact opens. Limit source current to 5 mA, ramp at ≤10 V/s and wait for settled readings.
 
 1. Use `CAL FIXTURE ON` only while core rails are healthy and the port fault is asserted. Normal samples remain invalid. Fixture samples expire on release, core failure or after 60 s. Renew only under the same verified conditions.
 2. Drive 4.905 and 5.095 V. Check each with `CAL REF <meter_V>` and set `CAL ADC EXC 0 <meter_V>` and `CAL ADC EXC 1 <meter_V>`, using the actual two readings. Require 4.90–5.10 V including uncertainty and ≥100 mV separation at the converter. Use `CAL FIXTURE RAW <meter_V>` for an independent paired signal and excitation sweep with a calibrated source on J701.3.
-3. Return both drives to zero, disconnect, issue `CAL FIXTURE OFF` and remove the inhibit. Verify recovery with no port fault. Fit SIG using `CAL ADC SIG` with actual excitation and the metered 10% and 90% stimuli. Repeat the paired sweep without changing saved coefficients. Include cross-channel errors. Save only justified residual bounds using `CAL VERIFY SIG` and `CAL VERIFY EXC`. Reboot, repeat the sweep and check the identity, version, CRC and readings. No automatic zero or pressure advice on unqualified data.
+3. Return both drives to zero, disconnect, issue `CAL FIXTURE OFF` and remove the inhibit. Verify recovery with no port fault. Fit SIG using `CAL ADC SIG` with actual excitation and the metered 10% and 90% stimuli. Repeat the paired sweep without changing saved coefficients. Include cross-channel errors. Limit initial installed ratio error to 0.00130 including independent metrology uncertainty. Use the [hot, loaded budget](../power/SENSORS.md#divider-pickup-and-calibration). Reject unrealistic slope or intercept, do not correct the measurement to fit. Save only justified residual bounds using `CAL VERIFY SIG` and `CAL VERIFY EXC`. Reboot, repeat the sweep and check the identity, version, CRC and readings. No automatic zero or pressure advice on unqualified data.
+
+Verification now checks both channels together. Referred to the connector, keep each nominal endpoint within 40 mV, the sum of absolute fitted intercepts ≤100 mV and `(SIG_error + 0.94 × EXC_error) / (4.90 − EXC_error) ≤ 0.00130`. Use volts. The interlock permits EXC points only in fixture mode and SIG points only in normal operation. A successful settings write alone is insufficient. Check actual fit errors, valid flags and reported version after restart.
 
 Host tests cannot measure fixture contacts, physical inhibition, calibration, timing of light on the panel, or card retention.
 
@@ -50,6 +52,6 @@ python3 images/flash_check.py logger --assembly ESP32-S3-N8R2/profile7/H2 --mib 
 python3 images/flash_check.py display --assembly 28141/ESP32-S3/OPI --mib 16
 ```
 
-Two builds in separate directories matched both four-segment bundles, application and full flash bytes. The logger identifies source `e8914eb8bfa178d0`. The [file and pre-boot readback pins](images/provisioning-HOLD.json) cover the second-stage loader, partition table, OTA selector and application. The bootloader image is the second-stage loader at address zero. The on-chip ROM itself is immutable. The reconstruction refused 48 faulty inputs including both superseded E9.21 packages. Linked checks include SD routing and GPIO setup, the worker critical sections, and both independent CAN1 inhibits. They rejected 9, 63 and 52 altered witnesses respectively. Confirm clock sequence, silence and fail-safe behavior electrically before any vehicle connection.
+Two builds in separate directories matched both four-segment bundles, application and full flash bytes. The logger identifies source `9756657c65926524`. The [file and pre-boot readback pins](images/provisioning-HOLD.json) cover the second-stage loader, partition table, OTA selector and application. The bootloader image is the second-stage loader at address zero. The on-chip ROM itself is immutable. The reconstruction refused 48 faulty inputs including both superseded E9.21 packages. Linked checks include SD routing and GPIO setup, the worker critical sections, and both independent CAN1 inhibits. They rejected 9, 63 and 52 altered witnesses respectively. Confirm clock sequence, silence and fail-safe behavior electrically before any vehicle connection.
 
 Keep SD, vehicle, phone and other peripherals disconnected during blank-board tests. After passive and current-limited power inspection, identify the actual module, flash size and security state in ROM download mode. Stop on mismatches, nonblank storage, unexpected security settings or unstable supply. Use the matching `*-blank-HOLD.zip` and its four offsets only for a confirmed blank target. Keep a used BOX's factory image and configuration safe. Do not use a blank image over a provisioned device. Use the station's no-autoreset procedure, compare a full readback with `--readback` before first execution, then release boot straps and reset. A normal boot changes mutable storage. Verify startup identity, missing-card behavior and configuration integrity before calibration or media tests.
