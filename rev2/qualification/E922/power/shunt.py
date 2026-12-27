@@ -13,7 +13,7 @@ def trial(dt,leak,threshold,cin):
         reg=max(0.,min(1.,(min(5.05,h-.12)-s)/.25))
         sh=max(0.,s-h-threshold)/1.
         h=max(0.,h+dt*(sh-reg-leak*min(1.,h/.1)-.0001)/cin)
-        s=max(0.,s+dt*(reg-s/228.-sh)/34.)
+        s=max(0.,s+dt*(reg-s/228.-sh)/42.)
         head=min(head,h-s)
         peak=max(peak,sh)
     return dict(dt_us=dt,leak_mA=1000*leak,diode_V=threshold if threshold<1 else 'absent',

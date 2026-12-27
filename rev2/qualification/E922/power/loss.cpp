@@ -16,7 +16,7 @@ void test(Case c,char *str){
  double dt=c.dt;
  bool high=c.k&1,full=c.k&2,fast=c.k&4;
  // C127/8, C151+3, C401/8, C1401, 5V output, logic, card
- double cap=high?25.2:6.8,cv=high?12.2:2.6,cs=full?34.:12.;
+ double cap=high?25.2:6.8,cv=high?12.2:2.6,cs=full?42.:9.9;
  double cl=full?178.:68.,ck=full?39.:12.;
  double v=fast?10.8:15.95,x=fast?7.06:8.05;
  double Ilogic=3.46*logic/(.82*x)+.006;

@@ -1,0 +1,8 @@
+import csv,sys
+for f in sys.argv[1:]:
+ a=[{k:float(x) if k!='plug' else x for k,x in r.items()}for r in csv.DictReader(open(f))]
+ print(f,len(a))
+ groups=(('prior-small',lambda r:r['local_uF']<.35),('no-R',lambda r:r['R1402_ohm']==0 and r['local_uF']>=.35),('issue',lambda r:r['R1402_ohm']>0))
+ for name,pred in groups:
+  b=[x for x in a if pred(x)]
+  print(name,len(b),*(round(fn(x[k]for x in b),7) for k,fn in [('out_low',min),('out_high',max),('ldo_low',min),('ldo_high',max),('switch_A',max),('reverse_A',min),('source_A',max)]))

@@ -26,7 +26,7 @@ void test(Row r,char *text) {
  // R128 and shared copper, R151 and inlet, GPS, sensor. Includes ESR.
  const double feed=hot?.037:.016,rs=(hot?.101:.040)+(old?0:r.rf)*(hot?1.05:.97), rg=(hot?.150:.073)+(old?0:r.r401)*(hot?1.05:.95),rl=hot?.22:.095;
  const double vf=hot?r.vf:.38, vd=hot?.80:.54,hs=hot?.46:.25;
- const double cap5=lg?31.:k?13.:18.;
+ const double cap5=lg?42.:k?9.9:18.;
  const double C0=2*cap,C1=cap+(old?.22:.68);
  const double fs=old?(fast?.44:high?.36:.40):fast?2.95:high?1.85:2.44;
  const double wmax=m==3?.973:m==2?.795:m==5?.795:m==6?.950:.68; // startup current limit, TX, concurrent record
