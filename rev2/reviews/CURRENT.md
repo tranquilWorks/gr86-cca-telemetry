@@ -1,4 +1,10 @@
-# GR86 Rev 2 · E9.21 · engineering HOLD
+# GR86 Rev 2 • E9.22 • Two-board pilot
+
+**[Run the overnight design assignment](B3-E9/1453e99/PILOT.md)** · [Private JLCPCB quote instructions](B3-E9/1453e99/JLC.md) · [Local parts check](B3-E9/1453e99/pick.py)
+
+Start from `1453e99` on `design/asc-r2d-e922-pilot`. Simplify the actual circuit, preserve the track logger and deliver one checked, orderable design. The new assignment replaces the older work queues on this branch. The prior boards and results below are historical. No pilot has been purchased or approved.
+
+## GR86 Rev 2 · E9.21 · engineering HOLD
 
 [Download the offline parts viewer](B3-E9/1eaaa67/E921-REVIEW-HOLD.html) to search by designator, MPN or JLCPCB code. [Pilot and annual comparisons](../qualification/E921/order/README.md) include owner GPS, indicative assembly and example PCB prices. Two assembled units cost an estimated $1,657.54–1,707.32 combined, with 69 assembly shortages. Two starts of 25 average $251.24–253.79 per unit before exclusions. The custom PCB and all 217 supplier lines lack current quotes.
 
