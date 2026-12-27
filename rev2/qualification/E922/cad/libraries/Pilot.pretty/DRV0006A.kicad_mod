@@ -3,7 +3,7 @@
  (version 20241229)
  (generator "pcbnew")
  (layer "F.Cu")
- (descr "TI DRV0006A 2 x 2 mm WSON. Local 1 x 1.6 thermal pad, two 1 x 0.70 paste windows. Route vias outside copper pad.")
+ (descr "TI DRV0006A 2 x 2 mm WSON. Local 1 x 1.6 thermal pad, two 1 x 0.70 paste windows. Capped thermal vias if in pad.")
  (property "Reference" "REF**" (at 0 -2.35 0) (layer "F.SilkS") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.13))))
  (property "Value" "DRV0006A" (at 0 2.35 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.13))))
  (attr smd)
