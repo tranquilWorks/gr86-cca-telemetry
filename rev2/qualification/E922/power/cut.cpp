@@ -21,7 +21,9 @@ Result solve(Trial c){
  // Logic source -> module C201, C204, C207 -> switch IN -> socket.
  // Local card bank is independent. Fixture banks replace installed ones.
  V C={big?87.4:39.4,big?62.2:27.6,k&8?1.35:.35,c.bank};
- V R={hot?.068:.036,hot?.246:.195,hot?.160:(k&16?.007:.072),0};
+ // Use the same common processor and SD port reduction as logic.cpp.
+ const double rs=hot?-.003:-.001;
+ V R={hot?.055:.025,hot?.257:.195,hot?.160:(k&16?.007:.072),0};
  V L={.008,.007,.006,0}; for(double& l:L)l*=hot?1.8:.65;
  const double es=k&16?.010:.002;
  const double low=.016,highA=.47393*1.01,ip=.18367;
@@ -31,7 +33,10 @@ Result solve(Trial c){
  double dt=c.dt,di=(hot?1.85:2.5),vin=hot?6.45:8.25;
  double pp=set*(1-set/vin)/((hot?1.2:.75)*di);
  X x={{set,set,set,set},{pre+ip+.0035,ip+.0035,ip,0}};
- for(int i=0;i<3;++i)x.cap[i+1]=x.cap[i]-x.amp[i]*R[i];
+ auto drop=[&](const V& v,int i){
+  return R[i]*v[i]+(i<2?rs*v[1-i]:0.);
+ };
+ for(int i=0;i<3;++i)x.cap[i+1]=x.cap[i]-drop(x.amp,i);
  auto ramp=[](double x){return clamp(x,0.,1.);};
  auto change=[&](double t,double size,double ir,double width){
   double span=size*(hot?1.2:.75)/(.65*set),v=t-c.lag,u=v-span;
@@ -39,7 +44,8 @@ Result solve(Trial c){
   return size*(ramp(v/max(span,1.e-6))+tail*(ramp(u*.1)-ramp(u*.1-1.)));
  };
  // Charge correction follows upstream C*dV for the two independent releases.
- double a=R[0]*(C[1]+C[2]+C[3]),b=R[0]*(C[1]+C[2])+R[1]*C[2];
+ double a=R[0]*(C[1]+C[2]+C[3])+rs*(C[2]+C[3]);
+ double b=(R[0]+rs)*(C[1]+C[2])+(R[1]+rs)*C[2];
  auto rhs=[&](const X& x,double t,bool open,X& f,V& v){
   double ph=t*di+.25*(k%4);ph-=floor(ph);
   double supply=pre+ip+.0035+pp*(min(ph/(set/vin),(1.-ph)/(1.-set/vin))-.5);
@@ -51,7 +57,7 @@ Result solve(Trial c){
    v[i]=x.cap[i]+es*y[i]*(i==0?.5:1.);
   }
   f.amp[3]=0;
-  for(int i=0;i<3;++i)f.amp[i]=(i==2&&open)?0.:(v[i]-v[i+1]-x.amp[i]*R[i])/L[i];
+  for(int i=0;i<3;++i)f.amp[i]=(i==2&&open)?0.:(v[i]-v[i+1]-drop(x.amp,i))/L[i];
  };
  // R828 over R814+R815 and R816 over R817. Oppose every error.
  const double f=1.010125/.989875;
@@ -108,7 +114,7 @@ int main(int argc,char**argv){
  bool filter=argc<3;
  if(dt<.001||dt>.004)return 2;
  printf("dt_us,C812_pF,bank_uF,lag_us,n,above244,above50at206,peak_A,delivery_mV,armed_mV,latest_us,residual_us,sep_mV,card_min_V,recross,old_max_mV,old_fails,voltage_or_timing_fails\n");
- for(double bank:{8.,8.16,12.,40.})for(double lag:{.5,3.,5.}){
+ for(double bank:{8.,8.16,12.,40.})for(double lag:{.1,.5,3.,5.}){
   vector<Trial> p;
   for(int k=0;k<(filter?192:64);++k)for(double draw:{.088,.18367,.244,.248})
    for(double off:{-100.,-15.,-10.,-7.,-5.,-4.,-3.,-2.,-1.5,-1.,-.75,-.5,-.25,-.1,0.,.1,.25,.5,.75,1.,1.5,2.,4.,8.,15.,25.,100.})

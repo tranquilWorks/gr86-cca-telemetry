@@ -8,12 +8,12 @@ The lowest-cost next step is to open a signed-in JLCPCB browser on the authorize
 
 [Native board with C812](../cad/GR86_Rev1.kicad_pcb) · [Local two-face drawing](../Assembly.pdf) · [Schematic](../Schematic.pdf) · [First power and harness](../BENCH.md)
 
-The files were reopened and verified from [a7ebad4f](https://github.com/tranquilWorks/gr86-cca-telemetry/tree/a7ebad4fb8d383318118f9c8440f640716c1fe00/rev2/qualification/E922/order). Only the three files below may go to JLCPCB for this private quote. Use ordinary file downloads. A GitHub directory ZIP includes other files. Compare SHA-256 before starting.
+Use the BOM with **R153 = PMR03EZPFU10L0**. Earlier BOMs are obsolete. Only the three files below may go to JLCPCB for this private quote. Use ordinary file downloads. A GitHub directory ZIP includes other files. Compare SHA-256 before starting.
 
 | Upload | SHA-256 |
 |---|---|
 | [E922-CAM.zip](E922-CAM.zip) | `ad28959fc0bba5ed2d003f6ec7c904a4e832341214aff121b23fe1da8d0f9256` |
-| [BOM.csv](BOM.csv) | `a5d51e1a8f2c39e6748d0e499291625a136bf728b8d930f0aa9b40fccfc0aa71` |
+| [BOM.csv](BOM.csv) | `ff18e67e20ed1056da988456da3e4d3816496d02c6541ecedaed343764119fcc` |
 | [CPL.csv](CPL.csv) | `090fb2629c2abeb8497f2459f28138bee99577c7c05443b6bfe0200177dbcf93` |
 
 The ZIP has six copper layers, two masks, two legends, two pastes, one outline and separate plated and unplated drill files. **Keep the PDFs, other CSVs, schematics, board, software and evidence off the supplier site.**
@@ -43,7 +43,7 @@ KiCad 9.0.9 and 10.0.6 independently exported the saved routing. Each readback s
 
 ## Public parts screen
 
-Anonymous individual part-page reads on **2026-12-27 15:44–15:50 UTC** returned all 152 exact MPNs and codes. The manufacturer's public brand text and package are alongside our maker for review, including Vishay Intertech, ROHM Semicon, HRS (Hirose), Murata Electronics, Samwha Capacitor and Espressif Systems. The structured availability tag was InStock on 152, with purchasing enabled. Two boards fit both public counters including modeled per-start loss and the priced quantities. The counters differ on 146 lines. We use the lower `canPresaleNumber` for sizing. Neither field establishes usable private inventory, reservation or assembly approval. **All 372 factory placements still need live confirmation.**
+All 152 exact MPNs and codes matched anonymous part-page captures on **2026-12-27 UTC**. The final screen uses 147 captures from 15:44–15:50, C407, U405, U101/U1103 and J1201 refreshed at 16:48, and the [10 mΩ R153](https://jlcpcb.com/partdetail/C308571) at 16:55. R153 showed 733 units and a five-piece assembly minimum. This adds $0.90 to the model for two boards, with the same land pattern, side and placement. The manufacturer's public brand text and package are alongside our maker for review, including Vishay Intertech, ROHM Semicon, HRS (Hirose), Murata Electronics, Samwha Capacitor and Espressif Systems. The structured availability tag was InStock on 152, with purchasing enabled. Two boards fit both public counters including modeled per-start loss and the priced quantities. The counters differ on 146 lines. We use the lower `canPresaleNumber` for sizing. Neither field establishes usable private inventory, reservation or assembly approval. **All 372 factory placements still need live confirmation.**
 
 | Factory process requiring confirmation | Contacts per board | Exact part and public lead |
 |---|---:|---|
@@ -67,8 +67,8 @@ The [public calculator](https://jlcpcb.com/quote) was exercised by dimensions an
 |---|---:|---:|---:|
 | Bare boards purchased | 5 | 5 | 25 |
 | Bare cost | 91.88 | 91.88 | 128.18 |
-| Factory material, including excess | 303.94 | 647.04 | 2,791.92 |
-| Of that, setup, loss and excess | 49.33 | 32.53 | 24.92 |
+| Factory material, including excess | 304.84 | 647.72 | 2,796.20 |
+| Of that, setup, loss and excess | 49.87 | 32.31 | 24.69 |
 | Setup + stencil | 67.54 | 67.54 | 67.54 |
 | Load 146 SMT codes | 223.38 | 223.38 | 223.38 |
 | SMT joints | 3.37 | 8.42 | 42.08 |
@@ -76,16 +76,16 @@ The [public calculator](https://jlcpcb.com/quote) was exercised by dimensions an
 | Fixture allowance | 16.42 | 16.42 | 16.42 |
 | X-ray allowance | 14.76 | 36.90 | 74.25 |
 | Packing allowance | 0.51 | 0.52 | 0.59 |
-| **Factory estimate** | **727.08** | **1,099.94** | **3,369.26** |
+| **Factory estimate** | **727.98** | **1,100.62** | **3,373.54** |
 | Owner PA1616D | 39.90 | 99.75 | 449.00 |
-| **Complete logger parts and build** | **766.98** | **1,199.69** | **3,818.26** |
-| **Each, before delivery** | **383.49** | **239.94** | **152.73** |
+| **Complete logger parts and build** | **767.88** | **1,200.37** | **3,822.54** |
+| **Each, before delivery** | **383.94** | **240.07** | **152.90** |
 
-Totals use unrounded values. The assumed placement basis is 1,052 numbered SMT lands at $0.0016, 52 secondary contacts at $0.0164 plus $3.58 per order, two fixtures, and nine candidate hidden-joint sites per board (U121, U122, U151, U201, U403, U501, U1101, U1301, U1401). Only U1301 explicitly flagged X-ray in the public feed. If that flag alone applies and no fixture is billed, the two-unit estimate including modules becomes $739.08. Charging 79 + 95 side loads instead of 146 adds $42.84 to the central case. Neither scenario is a guaranteed bound. Check the machine's actual joint, handling, X-ray, packaging, fixture, rail and secondary rates.
+Totals use unrounded values. The assumed placement basis is 1,052 numbered SMT lands at $0.0016, 52 secondary contacts at $0.0164 plus $3.58 per order, two fixtures, and nine candidate hidden-joint sites per board (U121, U122, U151, U201, U403, U501, U1101, U1301, U1401). Only U1301 explicitly flagged X-ray in the public feed. If that flag alone applies and no fixture is billed, the two-unit estimate including modules becomes $739.98. Charging 79 + 95 side loads instead of 146 adds $42.84 to the central case. Neither scenario is a guaranteed bound. Check the machine's actual joint, handling, X-ray, packaging, fixture, rail and secondary rates.
 
 [Adafruit 5186](https://www.adafruit.com/product/5186) listed 14 loose GPS modules at capture, $19.95 each or $17.96 at ten. Two are covered by the indication. The 25-piece tier needs replenishment. No sales tax, customs, freight from either source, owner labor, calibration time, yield loss, housing, harness, antenna accessory, sender, microSD or optional BOX is priced.
 
-The [supplied picker](../../../reviews/B3-E9/1453e99/pick.py) uses observed loss, assembly floors and applicable previous minima. It assumes direct library pricing for available extended parts and allows cheaper price breaks within the visible quantity. For the sole basic line, Q152/Q153, it budgets 150 AO3400A at $8.025 total. Charging only the eight setup units there would lower the two-board parts total to $296.54. Conversely, forcing every line through preorder at its floor would cost $1,451.43 for parts alone. Check the actual direct price first. Do not bulk-buy for the pilot.
+The [supplied picker](../../../reviews/B3-E9/1453e99/pick.py) uses observed loss, assembly floors and applicable previous minima. It assumes direct library pricing for available extended parts and allows cheaper price breaks within the visible quantity. For the sole basic line, Q152/Q153, it budgets 150 AO3400A at $8.025 total. Charging only the eight setup units there would lower the two-board parts total to $297.44. Conversely, forcing every line through preorder at its floor would cost $1,451.40 for parts alone. Check the actual direct price first. Do not bulk-buy for the pilot.
 
 ## If ordering more later
 
@@ -97,6 +97,6 @@ The [supplied picker](../../../reviews/B3-E9/1453e99/pick.py) uses observed loss
 
 Check two first. Five needs at least two replenishments. For later shortages, obtain complete-line [preorder or Global offers](https://jlcpcb.com/features/global-sourcing-parts). No actual Global offer, delivery date or private buy price for these three exact lines is available. The [generic 9–15 days](https://jlcpcb.com/help/article/pcba-parts-sourcing-instruction) cannot establish a per-part ETA. Wait for receipt before counting parts. Never combine a partial Global and a partial library fill of the same line. No consignment or outside purchase for assembly.
 
-For **two annual starts of 25**, compare eleven complete-line preorders after prototype qualification. Pool 151 of C34172507 for its three placements and 101 each of C688370, C544399 and C388326. Pool 51 each of C20047593, C2620686, C701615, C5219285, C2913204, C476815 and C2870481. These are the three short lines and the eight others saving more than $10/year each. At the visible tiers the eleven cost $3,023.40 up front. Include assembly loss at both starts and round [annual storage loss](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions) up per reel. Reprice the remaining 141 per start. Modeled annual material falls from $5,583.85 to $5,407.37. With two separate fabrication and assembly charges and 50 owner modules this gives **$149.20 per logger** before the exclusions. In [material.csv](material.csv), `annual_pool_USD` models each line separately including its minimum and a storage reserve. Buying all lines in advance would increase modeled parts cost to $5,707.00.
+For **two annual starts of 25**, compare eleven complete-line preorders after prototype qualification. Pool 151 of C34172507 for its three placements and 101 each of C688370, C544399 and C388326. Pool 51 each of C20047593, C2620686, C701615, C5219285, C2913204, C476815 and C2870481. These are the three short lines and the eight others saving more than $10/year each. At the visible tiers the eleven cost $3,023.40 up front. Include assembly loss at both starts and round [annual storage loss](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions) up per reel. Reprice the remaining 141 per start. Modeled annual material falls from $5,592.40 to $5,415.92. With two separate fabrication and assembly charges and 50 owner modules this gives **$149.37 per logger** before the exclusions. In [material.csv](material.csv), `annual_pool_USD` models each line separately including its minimum and a storage reserve. Buying all lines in advance would increase modeled parts cost to $5,709.72.
 
 For a later production variant, [C688371](https://jlcpcb.com/partdetail/C688371) is the same H-grade MSOP function on tape, presently zero indicated. The [prior library](../../../reviews/B3-E9/3e4f6ba/jlc/offers/library.csv) and [Global](../../../reviews/B3-E9/3e4f6ba/jlc/offers/global.csv) records showed $433.25 versus $959.35 per 100, with 8–18 business days for Global. Those are December 17 history on a different suffix and quantity. Recheck the exact quote, receipt and feeder support before any BOM revision. No tape saving is credited above.

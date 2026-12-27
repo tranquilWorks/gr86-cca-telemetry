@@ -75531,11 +75531,11 @@
 			)
 		)
 	)
-	(footprint "Pilot:R_ROHM_UCR03"
+	(footprint "Pilot:R_ROHM_PMR03"
 		(layer "B.Cu")
 		(uuid "45e05beb-c560-51dd-b743-a698234fd648")
 		(at 41 21)
-		(descr "ROHM UCR03, 27 mOhm, 1%, 0.25 W. Land pattern A/B/C/D = 0.50/2.50/0.90/1.00 mm.")
+		(descr "ROHM PMR03, 10 mOhm, 1%, 0.25 W. Land pattern A/B/C/D = 0.50/2.50/0.90/1.00 mm.")
 		(tags "SMD resistor")
 		(property "Reference" "R153"
 			(at 0 0 0)
@@ -75549,7 +75549,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "27mR /250mW 1%"
+		(property "Value" "10mR /250mW 1%"
 			(at 0 -1.82 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -75562,7 +75562,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/a13f39cb45ef3b8897e150b29713d43b.pdf?productCode=C507447"
+		(property "Datasheet" "https://fscdn.rohm.com/en/products/databook/datasheet/passive/resistor/chip_resistor/pmr03-e.pdf"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -75588,7 +75588,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "UCR03EWPFSR027"
+		(property "MPN" "PMR03EZPFU10L0"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -75613,7 +75613,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C507447"
+		(property "LCSC" "C308571"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -75650,7 +75650,7 @@
 				(justify mirror)
 			)
 		)
-		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C507447"
+		(property "ProcurementURL" "https://jlcpcb.com/partdetail/C308571"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -75663,7 +75663,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SupplierMPN" "UCR03EWPFSR027"
+		(property "SupplierMPN" "PMR03EZPFU10L0"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -75753,8 +75753,8 @@
 			(uuid "76378731-8e94-5c88-bdee-0eda8be8ecdb")
 		)
 		(fp_rect
-			(start -0.8 -0.435)
-			(end 0.8 0.435)
+			(start -0.8 -0.4)
+			(end 0.8 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -75790,7 +75790,7 @@
 			(uuid "3f812b59-ab71-55b6-b51d-c1bbc70f73db")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/models/ENVELOPE_R_ROHM_UCR03.step"
+		(model "${KIPRJMOD}/models/ENVELOPE_R_ROHM_PMR03.step"
 			(offset
 				(xyz 0 0 0)
 			)
