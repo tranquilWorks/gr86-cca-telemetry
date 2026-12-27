@@ -1,0 +1,42 @@
+case,low_ms,return_ms,enables_ms,mounted_calls_ms,sync_boot_us,result
+normal,0,0,639,759,1976000,recovered
+before-enable,630,700,739,859,2076000,recovered
+during-ramp,640,655,639 831,951,2168000,recovered
+retry-good,800,940,639 979,759 1099,2316000,recovered
+during-data,1600,1800,639 1835,759 1955,3172000,recovered
+short-pulse,1000,1001,639 1206,759 1326,2543000,recovered
+chatter,641,642,639 831,951,2168000,recovered
+in-command,0,0,639 946,759 1066,2283000,recovered
+in-write,0,0,639 961,759 1081,2298000,recovered
+in-sync,0,0,639 1963,759 2083,3300000,recovered
+remove-event,1000,1001,639 1187,759 1307,2524000,recovered
+retry-failed,0,0,639 949,759 1069,0,exhausted
+reboot,0,0,639,759,1976000,recovered
+in-probe,0,0,639 946,759 1066,2283000,recovered
+probe-clock,0,0,639 949,759 1069,0,exhausted
+probe-rate,0,0,639 949,759 1069,0,exhausted
+probe-fail,0,0,639 949,759 1069,0,exhausted
+probe-status,0,0,639 949,759 1069,0,exhausted
+probe-xtal,0,0,639 949,759 1069,0,exhausted
+probe-dout,0,0,639 949,759 1069,0,exhausted
+probe-din,0,0,639 949,759 1069,0,exhausted
+probe-core,0,0,639 949,759 1069,0,exhausted
+probe-slot,0,0,639 949,759 1069,0,exhausted
+probe-duty,0,0,639 949,759 1069,0,exhausted
+probe-count,0,0,639 949,759 1069,0,exhausted
+probe-old,0,0,639 949,759 1069,0,exhausted
+probe-driver,0,0,639 949,759 1069,0,exhausted
+clock-set,0,0,639 949,759 1069,0,exhausted
+clock-old,0,0,639 949,759 1069,0,exhausted
+clock-divider,0,0,639 949,759 1069,0,exhausted
+clock-rate,0,0,639 949,759 1069,0,exhausted
+clock-wrong,0,0,639 949,759 1069,0,exhausted
+clock-drift,0,0,639 949,759 1069,0,exhausted
+clock-in-flight,0,0,639 949,759 1069,0,exhausted
+probe-slot-fast,0,0,639 949,759 1069,0,exhausted
+probe-slot-phase,0,0,639 949,759 1069,0,exhausted
+probe-slot-xtal,0,0,639 949,759 1069,0,exhausted
+probe-slot-source,0,0,639 949,759 1069,0,exhausted
+probe-slot-rate,0,0,639 949,759 1069,0,exhausted
+probe-slot-driver,0,0,639 949,759 1069,0,exhausted
+in-setup,0,0,639 946,759 1066,2283000,recovered
