@@ -1,0 +1,100 @@
+# E9.22 · Two-board quote handoff
+
+**QUOTE BLOCKED** · No signed-in, authorized interactive JLCPCB browser was available. No design submitted, draft saved, placement approved, parts reserved or money spent. These are private quote inputs for the owner. The pilot is unreleased.
+
+## Exact files
+
+[Native board revision e1a48159](https://github.com/tranquilWorks/gr86-cca-telemetry/commit/e1a48159b0b81904b31749773383d4ae8169406e) · [Local two-face drawing](../Assembly.pdf) · [Schematic](../Schematic.pdf) · [First power and harness](../BENCH.md)
+
+Only the three files below may go to JLCPCB for this private quote. Use ordinary file downloads. A GitHub directory ZIP includes other files. Compare SHA-256 before starting.
+
+| Upload | SHA-256 |
+|---|---|
+| [E922-CAM.zip](E922-CAM.zip) | `dd742354e462385b0012b74f74581eb26cd1fb88ef1d93ce0cdddcc2138ce180` |
+| [BOM.csv](BOM.csv) | `9aec0fe94d0a720ab95d9e20f458980af78141e0e3d7912f5f396ddd183ba9c3` |
+| [CPL.csv](CPL.csv) | `afc16be3ee8c41ca7b312421f6689159f83470774c42261a222e481e66ac058c` |
+
+The ZIP has six copper layers, two masks, two legends, two pastes, one outline and separate plated and unplated drill files. **Keep the PDFs, other CSVs, schematics, board, software and evidence off the supplier site.**
+
+## Quote settings and match
+
+1. Start a private [Standard PCBA](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) preview. Use **5 bare, 2 double-sided assemblies**, one design. Check the recognized 120.8 × 99.0 mm extents, cutouts, ears and notches against the drawing. Do not fill the RF recess or route through the mating edges. Standard FR-4 TG135–140, six layers, 1.6 mm class, JLC06161H-7628, 1 oz outer / 0.5 oz inner, green mask, white print, ENIG, remove mark, electrical test, regular ±0.2 mm outline. Match the actual build with the project stack. Require the agreed USB impedance range. Keep [epoxy fill and copper caps](https://jlcpcb.com/help/article/pcb-via-covering) on 0.30 and 0.40 mm vias including those in SMT lands. Leave component holes and slots open.
+2. Upload the BOM and CPL. Compare every [fitted site](population.csv) and [catalogue identity](material.csv) to the **selected** manufacturer, exact suffix, code, quantity and process. Require **151 MPNs, 368 placements per board**, 147 top and 211 bottom SMT plus nine top and one bottom through-hole. For two, require 736 placements. The only owner fit is **U401 PA1616D**. Leave SJ301 open, R306 absent, J201 bare and all 42 probes bare. The six MH holes have no component. Those are the entire exclusions. Reject substitutions, alternate packaging without review, unmatched or unchecked rows, extra omissions and requests to finish a factory part by hand.
+3. Check [rotation and position](https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2) visually, on **both** faces. Use common KiCad origin, millimetres, +Y up and front coordinate frame for the CPL. Negative coordinates are intentional. The rear drawing flips X to look directly at the fitted face. A red dot is pin 1 or A1, including diodes where that pin can be an anode. Verify machine rotation against the actual package, particularly U121, U122, U151, U201, U403, U501, U1101, U1301, U1401, D101, D151, D802–804, Q101, Q1103 and all LEDs. D101 pads 1 and 2 are anodes. D105 and D1101 are bidirectional. D1401 and D1402 share a cathode net. C407 pin 1 is positive.
+4. Verify U201 antenna beyond its cutout, J801 mouth right, J1201 rear opening up and J401 signal pad facing the routed RF line. Align J401 at (65.775, −8.8) with signal pad at (64.25, −8.8). F1 and J706 open left. J701–705 open down. The header CPL uses body centers, while their native pad origins mark pin 1. Require JLC to handle all secondary joints, hardware location, fixture support and any panel rails without fouling the plugs or antenna.
+5. Resolve the [parts matches](https://jlcpcb.com/help/article/component-matching-guidelines-for-pcba-orders), stock, factory exceptions and placement discrepancies below before relying on a draft. Check both actual PCB and assembly quantities, exclusions, build times, fee items, currency, shipping and tax. Retain the private draft location and time outside Git. Stop before any acceptance, checkout or paid step. A changed upload invalidates all three-file comparisons.
+
+## Fabrication checks to keep with the quote
+
+KiCad 9.0.9 and 10.0.6 independently exported the saved routing. Each readback subtracts actual drills and follows all six copper layers through the plating. Both gave 281 nets with zero unmatched contacts, floating copper groups, opens or shorts after resolving [16 probe locations](via-probes.csv). Those IPC centers hit via bores on the correct pads. The comparison moved only the virtual probes to adjacent copper on those pads. No geometry or net names were changed. Leave all 642 × 0.30 and 14 × 0.40 mm vias capped. There are 708 plated holes including the 52 contacts, plus 21 nonplated holes.
+
+**Stencil and mask.** Both exports show 469 distinct front and 592 rear openings for 147 and 211 factory parts. Four pairs of common VBUS and ground pads on J1201 have coincident artwork, accounting for four extra logical flashes. No paste on plated contacts or owner sites. Minimum stencil separation is 0.11 mm at U122. Minimum aperture area divided by wall area is 0.790 at U151 for 100 µm foil. Keep this local thickness or verify actual cut dimensions and release. Minimum separate mask web is 0.15 mm. Different-net pad spacing within U202 and U1401 is now 0.35 and 0.25 mm respectively. Silkscreen clears mask by at least 0.150 front and 0.155 mm rear. Three rounded D1201 prints show 0.53% of the polygonized area outside the aperture in nominal readback. Check mask and stencil registration on actual process artwork, plus thermal pad coverage, via cap flatness and voids.
+
+**Mechanical checks.** Enlarging 50 connector lands gives 0.425 mm nominal radial copper. The [hole capability](https://jlcpcb.com/help/article/difference-and-tolerance-explanation-between-via-and-pad-holes) alone cannot establish inserted fit or [registered annulus](https://jlcpcb.com/capabilities/pcb-capabilities). With 0.05 mm bore growth and 0.070 mm total radial error and loss the remaining ring is 0.330 mm against 0.254. The independent stress of 0.130 mm bore growth, 0.075 mm each axis and 0.050 mm copper loss leaves **0.204 mm**, below the requirement. C407 retains 0.329 mm in this stress. Require actual combined limits and a fit through the full stack, with all leads and locks centered together. A loose pin in one nominal hole is insufficient.
+
+| Site | Nominal land and opening in mm | Confirm with factory and actual parts |
+|---|---|---|
+| F1, J701–706 | 1.87 over 1.02 | [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450600_sd.pdf) finished 1.000–1.070, diagonal ≤0.910, total residual ≤0.030 gives 0.015 radial spare. Check 3.00 ±0.05 locks and 10.16 edge datum with actual panel trim and mating hardware. |
+| J202, J203 | 2.05 over 1.20 | [Würth](https://www.we-online.com/components/products/datasheet/61300211121.pdf) finished 1.20 ±0.05, measured square ≤0.70, residual ≤0.065. The maximum square and opposed pitch extremes do not guarantee insertion. |
+| J1201 | 1.45 × 2.25 or 2.55 over 0.60 × 1.40 or 1.70 | [GCT](https://gct.co/files/drawings/usb4105.pdf) confirm exact -060 suffix, ±0.05 finished slots and 0.65 ±0.05 locating holes. Check 1.00 × 1.80 or 2.10 mask openings over extended lands. Gauge shell and both posts in one fixture before approving fit. |
+| C407 | 2.60 over 1.50 | [Eaton](https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-phv-supercapacitors-cylindrical-pack-data-sheet.pdf) 0.50 ±0.02 leads on 11.8 ±0.5 pitch. Check fill, restraint, vent and 17.3 × 9.0 × 14.5 maximum body. |
+
+## Public parts screen
+
+Anonymous individual part-page reads on **2026-12-27 14:29–14:35 UTC** returned all 151 exact MPNs and codes. The manufacturer's public brand text and package are alongside our maker for review, including Vishay Intertech, ROHM Semicon, HRS (Hirose), Murata Electronics, Samwha Capacitor and Espressif Systems. The structured availability tag was InStock on 151, with purchasing enabled. Two boards fit both public counters including modeled per-start loss and the priced quantities. The counters differ on 145 lines. We use the lower `canPresaleNumber` for sizing. Neither field establishes usable private inventory, reservation or assembly approval. **All 368 factory placements still need live confirmation.**
+
+| Factory process requiring confirmation | Contacts per board | Exact part and public lead |
+|---|---:|---|
+| F1, front | 12 | 430451202 · [C476815](https://jlcpcb.com/partdetail/C476815) |
+| J701–J704, front | 16 | 430450400 · [C122413](https://jlcpcb.com/partdetail/C122413) |
+| J705, front | 6 | 430450602 · [C587577](https://jlcpcb.com/partdetail/C587577) |
+| J706, front | 8 | 430450802 · [C505074](https://jlcpcb.com/partdetail/C505074) |
+| J202 and J203, front | 4 | 61300211121 · [C2915055](https://jlcpcb.com/partdetail/C2915055) |
+| C407, rear | 2 | PHV-5R4V474-R · [C2620686](https://jlcpcb.com/partdetail/C2620686). Confirm factory secondary installation, case height, vent and shipment. |
+| J1201, rear SMT plus shell | 4 shell slots | USB4105-GF-A-060 · [C3025063](https://jlcpcb.com/partdetail/C3025063). Confirm secondary fill of recessed tabs. |
+
+The first six lines are flagged `manualWeld`. J1201 is listed as SMT. Its four stakes have no stencil opening. For a seated 0.60 ±0.15 mm stake on the 1.5544 mm nominal stack at ±10%, expect about 0.649–1.260 mm recess. Verify actual connector, approved slot fill, ground continuity, sectioning, retention and plug cycling. A bare SMT-only quote or an owner-installed C407 fails this pilot.
+
+The old shortage list is superseded. U101/U1103 use the H-grade non-`-1` MSOP in tubes. U1201 is now a fixed supervisor, U1202 an open-drain TLV3011B. R165 is 3.30 Ω, R503 is 36 kΩ and R184 is gone. U1102 uses SN65HVD1781DR. L121 uses SRP1265A-220M with purchasing enabled. F1101 is 04511.25MRL listed SMT. U151 is TPS62903RPJR. The old C1404/5 pair is gone. C1404 shares the Taiyo Yuden MCAST32MSB7226KPNA01 used at 14 other sites. Review the exact USB and header suffixes above.
+
+## Planning cash in USD
+
+The [public calculator](https://jlcpcb.com/quote) was exercised by dimensions and options only. It returned $91.88 for five bare boards ($33 engineering, $33.08 stack, $18 finish, $7.80 boards) and $128.18 for 25 ($33, $33.08, $23.50, $38.60), both with a 7–8 day PCB estimate. All assembly amounts below use [published rates](https://jlcpcb.com/help/article/pcb-assembly-price) and engineering assumptions. No board file, part list or placement file went to the calculator.
+
+| Planning item | 2 built | 5 built | 25 built |
+|---|---:|---:|---:|
+| Bare boards purchased | 5 | 5 | 25 |
+| Bare cost | 91.88 | 91.88 | 128.18 |
+| Factory material, including excess | 302.95 | 644.24 | 2,779.18 |
+| Of that, setup, loss and excess | 49.83 | 32.43 | 24.70 |
+| Setup + stencil | 67.54 | 67.54 | 67.54 |
+| Load 145 SMT codes | 221.85 | 221.85 | 221.85 |
+| SMT joints | 3.34 | 8.35 | 41.76 |
+| Secondary joints + labor | 5.29 | 7.84 | 24.90 |
+| Fixture allowance | 16.42 | 16.42 | 16.42 |
+| X-ray allowance | 14.76 | 36.90 | 74.25 |
+| Packing allowance | 0.51 | 0.52 | 0.59 |
+| **Factory estimate** | **724.53** | **1,095.54** | **3,354.67** |
+| Owner PA1616D | 39.90 | 99.75 | 449.00 |
+| **Complete logger parts and build** | **764.43** | **1,195.29** | **3,803.67** |
+| **Each, before delivery** | **382.22** | **239.06** | **152.15** |
+
+Totals use unrounded values. The assumed placement basis is 1,044 numbered SMT lands at $0.0016, 52 secondary contacts at $0.0164 plus $3.58 per order, two fixtures, and nine candidate hidden-joint sites per board (U121, U122, U151, U201, U403, U501, U1101, U1301, U1401). Only U1301 explicitly flagged X-ray in the public feed. If that flag alone applies and no fixture is billed, the two-unit estimate including modules becomes $736.53. Charging 78 + 92 side loads instead of 145 adds $38.25 to the central case. Neither scenario is a guaranteed bound. Check the machine's actual joint, handling, X-ray, packaging, fixture, rail and secondary rates.
+
+[Adafruit 5186](https://www.adafruit.com/product/5186) listed 14 loose GPS modules at capture, $19.95 each or $17.96 at ten. Two are covered by the indication. The 25-piece tier needs replenishment. No sales tax, customs, freight from either source, owner labor, calibration time, yield loss, housing, harness, antenna accessory, sender, microSD or optional BOX is priced.
+
+The [supplied picker](../../../reviews/B3-E9/1453e99/pick.py) uses observed loss, assembly floors and applicable previous minima. It assumes direct library pricing for available extended parts and allows cheaper price breaks within the visible quantity. For the sole basic line, Q152/Q153, it budgets 150 AO3400A at $8.025 total. Charging only the eight setup units there would lower the two-board parts total to $295.55. Conversely, forcing every line through preorder at its floor would cost $1,442.83 for parts alone. Check the actual direct price first. Do not bulk-buy for the pilot.
+
+## If ordering more later
+
+| Exact line | Indicated / preorder minimum | Missing at 5 / 25 | Full 25-board line at public rates |
+|---|---:|---:|---:|
+| C407 · [C2620686](https://jlcpcb.com/partdetail/C2620686) | 3 / 2 | 2 / 22 | $214.98 |
+| U405 · [C2870481](https://jlcpcb.com/partdetail/C2870481) | 4 / 6 | 1 / 21 | $37.83 |
+| U101, U1103 · [C688370](https://jlcpcb.com/partdetail/C688370) | 12 / 2 | 0 / 38 | $368.11 |
+
+Check two first. Five needs at least two replenishments. For later shortages, obtain complete-line [preorder or Global offers](https://jlcpcb.com/features/global-sourcing-parts). No actual Global offer, delivery date or private buy price for these three exact lines is available. The [generic 9–15 days](https://jlcpcb.com/help/article/pcba-parts-sourcing-instruction) cannot establish a per-part ETA. Wait for receipt before counting parts. Never combine a partial Global and a partial library fill of the same line. No consignment or outside purchase for assembly.
+
+For **two annual starts of 25**, compare eleven complete-line preorders after prototype qualification. Pool 151 of C34172507 for its three placements and 101 each of C688370, C544399 and C388326. Pool 51 each of C20047593, C2620686, C701615, C5219285, C2913204, C476815 and C2870481. These are the three short lines and the eight others saving more than $10/year each. At the visible tiers the eleven cost $3,023.40 up front. Include assembly loss at both starts and round [annual storage loss](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions) up per reel. Reprice the remaining 140 per start. Modeled annual material falls from $5,558.36 to $5,381.88. With two separate fabrication and assembly charges and 50 owner modules this gives **$148.62 per logger** before the exclusions. In [material.csv](material.csv), `annual_pool_USD` models each line separately including its minimum and a storage reserve. Buying all lines in advance would increase modeled parts cost to $5,681.29.
+
+For a later production variant, [C688371](https://jlcpcb.com/partdetail/C688371) is the same H-grade MSOP function on tape, presently zero indicated. The [prior library](../../../reviews/B3-E9/3e4f6ba/jlc/offers/library.csv) and [Global](../../../reviews/B3-E9/3e4f6ba/jlc/offers/global.csv) records showed $433.25 versus $959.35 per 100, with 8–18 business days for Global. Those are December 17 history on a different suffix and quantity. Recheck the exact quote, receipt and feeder support before any BOM revision. No tape saving is credited above.
