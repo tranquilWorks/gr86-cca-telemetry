@@ -70,3 +70,7 @@ capture=(python3 ../../tools/bench.py sd_start "$unit/unit-draft.json" functiona
 ~~~
 
 Fill the measured packet and embed it as `startup.uart`. Add `clock`, `reset_n_us`, `worker_us` and `io_seen_us`. Supply the complete synchronized attempt as `attempt`, using the A01 field names, attempt 1 and zero lost records. Compare the first data sync to `sync_us` and the functional boot. A retry requires the full contact and switch capture on the representative route. The [abbreviated example](../../../E9/checks/240/routine-example.json) is a software fixture only.
+
+## USB serial check
+
+During powered functional testing on each board, complete the [USB screen](../../operator/SEQUENCE.md#usb-screen) in postflash.usb_screen. Keep the scope trace in the private vault. Reject a missing capture, a guarded reference outside 1.225–1.254 V, either guarded trip outside 4.40–4.70 V, overlapping edges or withdrawal above 3 ms. Keep the full A04 qualification, drift and no-backfeed checks.

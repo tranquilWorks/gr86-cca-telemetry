@@ -35,6 +35,8 @@ def draft(folder,cycles):
     journal=dict(base,design_sha256=DESIGN,unit="",after_i04="",i04_utc="",logger_power_removed_utc="",targets=targets,power_removed_utc="")
     post=dict(base,unit="",media="",harness="",after_i05="",display_mac="",trigger_utc="",power_on_utc="",
               finished_utc="",boots=dict.fromkeys(cycles),sd_off={k:dict(max_V=None,error_V=None) for k in cycles},checks=dict.fromkeys(LOADED),observations=dict.fromkeys(FUNCTIONS))
+    import vbus_screen
+    post["usb_screen"]=vbus_screen.blank()
     forms=[("blank_currents",blank),("journal.json",journal),("postflash",post)]
     if cycles!=["functional"]:
         import gap_archive
@@ -109,6 +111,8 @@ def exercise():
         root=Path(td)
         folder=root/"forms"
         draft(folder,["cold","restored"])
+        import vbus_screen
+        check(read(folder/"postflash")["usb_screen"]==vbus_screen.blank(),"prefilled USB sweep")
         check(not any(read(folder/"postflash")["checks"].values()),"pre-filled disposition")
         scope=read(folder/"scope.json")
         waves=read(folder/"load_survey.json")["windows"]

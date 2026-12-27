@@ -104,6 +104,34 @@ With power off remove the stimulus, verify open contacts and connect the approve
 
 The inspector can reject inconsistencies and replay. Quality must still authenticate instrument originals and footage, trace serials and review scope. Keep reviewer and qualification identities independent and sign the actual digests. No automatic release.
 
+## USB screen
+
+Use this check with the powered functional receipt for **every serial**. After independent startup, BLE and recording witnesses, energize the approved USB fixture with F1 still present. Use an instrumented cable in one recorded orientation and an automatic VBUS sweep. Keep CC termination and data-line behavior representative. Before provisioning, the probe must remain isolated. Keep the separate first-article A04 waveform and no-backfeed matrix for all required temperatures, orientations, hosts, hubs, cables and transitions.
+
+Keep the original common-clock record. Reference VBUS to the local J1201 return, USB_REF at C1202.1 to U1201.2, and USB_VBUS_VALID at U201.38 to the local logic return. Capture supply state, CC, the boot witness and trigger alignment too. Report loading and probe compensation. With power stable, sweep up from invalid through valid, sweep down to invalid, restore a stable valid source, then physically disconnect the source using the fixture. Observe the final logic low through settling. A falling ramp alone cannot qualify unplug. Reject chatter, gaps, reset, clipping, lost capture or a new high without reconnection.
+
+Use the unfilled `postflash.usb_screen` in the [draft](evidence.py). Fill positive **integers** in the indicated units. Use the minimum and maximum observed values before uncertainty. Never round inward.
+
+| Field | Required evidence |
+|---|---|
+| `boot`, `instrument`, `orientation` | Matching 16-digit uppercase boot ID from this powered receipt, controlled instrument ID, A or B |
+| `rise_lo_uv`, `rise_hi_uv`, `fall_lo_uv`, `fall_hi_uv` | Connector voltage brackets enclosing each transition, low to high in µV on each edge |
+| `error_uv` | Absolute guard per side covering meter error, fixture, timing, propagation and ramp. Bracket width plus twice this guard ≤10,000 µV. Guarded fall strictly below guarded rise. Both within 4,400,000–4,700,000 µV |
+| `ref_min_uv`, `ref_max_uv`, `ref_error_uv` | Sensed reference extrema with separate expanded guard, entirely within 1,225,000–1,254,000 µV |
+| `rise_ns`, `fall_ns`, `rearmed_ns`, `removed_ns`, `low_ns`, `time_error_ns` | Times from powered interval start on one trace. Require strict order after opposing the time uncertainty at each endpoint. Final low minus removal plus two errors ≤3,000,000 ns |
+| `checks` | Affirm only independently witnessed conditions. Confirm no clipping, extra crossings or intervening reset |
+| `scope` | Leave empty until staging. Retain the exact SHA-256 of the original capture |
+
+From E921, run the following offline command with a **new private directory outside the repository**.
+
+~~~sh
+python3 -B operator/vbus_screen.py "$run/postflash" "$original_usb_capture" "$new_usb_folder"
+~~~
+
+Enter the printed digest in `scope` before sealing. Place both generated files together in the independent GR86_A08_RAW vault. Refuse a conflicting owner. Keep the signed receipt, boot log, calibration, probe setup and unaltered samples. The [reader](vbus_screen.py) checks the reported bounds and the actual raw file against its digest and measurement identity. Quality must compare all readings, trigger origin, boot and chronology to the original and confirm the instrument's calibration. The reader does not parse a proprietary waveform or grant approval.
+
+This serial sweep cannot establish temperature or lot yield. A04 still requires ≤10 nA board leakage, both reference extrema throughout service, ≤5 mV joint input movement, ≤50 mV threshold change and 4.35–4.75 V through life with uncertainty. Preserve adverse samples, reject inconclusive units and renew affected qualification on change.
+
 ## Timestamped recovery
 
 After a reset, retain the independent UTC window of the actual interruption, including measurement error. Keep logger and display power, boot, reset reason and challenge logs. Observe time reacquisition separately from the 5 s durable telemetry and BLE clocks. Copy the card read-only. Use the [E9 decoder](../desktop/reconstruct.py) to make a new trip template from all families on the copy. Identify the trip and unit, independently establish order and verify every segment hash. Retain signed plan, raw files, manifests, UTC endpoints, PPS, RMC, antenna state and edge-error calibration. Use the 16-hex-digit GB1 unit and distinct boot tokens corroborated by UART. Bind that unit to the MAC and serial in custody. Supply UTC bounds in integer microseconds since epoch. `EDGE_US` is the qualified positive edge bound in microseconds.

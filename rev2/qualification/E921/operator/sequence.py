@@ -125,6 +125,8 @@ def loaded(meta, before, row, data, boot_map, mac, *, routine=False):
     match(meta,row,data,"lot serial unit media harness")
     fields={"lot","serial","unit","media","harness","acquisition_id","after_i05","display_mac",
             "trigger_utc","power_on_utc","finished_utc","boots","checks","observations","sd_off"}
+    check("usb_screen" in data,"USB screen required")
+    fields.add("usb_screen")
     if not routine:fields.add("load_index")
     check(set(data)==fields and data["after_i05"]==before["acquisition_id"] and data["display_mac"]==mac
           and data["boots"]==boot_map and bool(boot_map) and len(set(boot_map.values()))==len(boot_map)
@@ -224,6 +226,8 @@ def review_history(generations):
         available=observed(proof["finished_utc"])-end(proof["power_on_utc"])
         fuse_sweep.verify(paths["postflash"].parent,meta,c["acquisition_id"],boots,
                           proof["load_index"],spans,available//dt.timedelta(microseconds=1))
+        import vbus_screen
+        vbus_screen.verify(paths["postflash"].parent,proof,available//dt.timedelta(microseconds=1))
         import gap_archive
         gap_archive.verify(paths["gap_proof"],meta,c,proof,packets,good,release,ending)
         if idx["A07"]["result"]=="PASS":
@@ -247,4 +251,7 @@ def serial(folder, record, proof):
     first=min(number(start["good_us"]),regulator_start(start["uart"]))
     coverage(data,max(number(start["uart"]["closing_end_us"]),number(start["sync_us"]),
                       number(start["ble_us"]))-first+2*number(start["edge_error_us"]))
+    import vbus_screen
+    span=observed(data["finished_utc"])-end(data["power_on_utc"])
+    vbus_screen.verify(folder,data,span//dt.timedelta(microseconds=1))
     return mac

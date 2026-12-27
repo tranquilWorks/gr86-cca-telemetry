@@ -159,7 +159,27 @@ def post(folder,meta,receipt,i05,boots):
         observations={k:"synthetic "+k+" observed boot "+next(iter(boots.values())) for k in FUNCTIONS})
     if "functional" not in boots:
         data["load_index"]=supply(meta,receipt["acquisition_id"],boots)
+    usb_fixture(data)
     (folder/"postflash").write_text(json.dumps(data))
+
+
+def usb_fixture(data):
+    import vbus_screen
+    raw=Path(os.environ["GR86_A08_RAW"])
+    assert raw.name.startswith("synthetic-scope-")
+    screen=dict(boot=next(iter(data["boots"].values())),orientation="A",instrument="synthetic USB fixture",
+        checks=dict.fromkeys(vbus_screen.CONDITIONS,True),rise_lo_uv=4560000,rise_hi_uv=4562000,
+        fall_lo_uv=4545000,fall_hi_uv=4547000,error_uv=1000,ref_min_uv=1238000,ref_max_uv=1241000,
+        ref_error_uv=200,rise_ns=6100000000,fall_ns=6600000000,rearmed_ns=7300000000,
+        removed_ns=8000000000,low_ns=8001200000,time_error_ns=5000)
+    block=json.dumps(["synthetic USB",data["acquisition_id"],data["serial"],data["unit"],
+                      data["lot"],data["after_i05"],screen],sort_keys=True).encode()
+    key=hashlib.sha256(block).hexdigest()
+    data["usb_screen"]=dict(screen,scope=key)
+    for suffix,payload in ((".scope",block),(".owner.json",json.dumps(vbus_screen.owner(data)).encode())):
+        path=raw/(key+suffix)
+        if not path.exists():path.write_bytes(payload)
+        assert path.read_bytes()==payload
 
 
 def supply(meta,token,boots):

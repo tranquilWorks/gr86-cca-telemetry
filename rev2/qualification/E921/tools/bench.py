@@ -45,7 +45,7 @@ def stage_code(p):
     patch(p/"test.py","options=parser.parse_args()","options=parser.parse_args()\nimport dry_unit\ndry_unit.synthetic_station()")
     shutil.copyfile(HOME/"operator/prewrite.py",p/"prewrite.py")
     shutil.copyfile(HOME/"operator/sequence.py",p/"sequence.py")
-    for module in ("gap.py","gap_archive.py"):
+    for module in ("gap.py","gap_archive.py","vbus_screen.py"):
         shutil.copyfile(HOME/"operator"/module,p/module)
     patch(p/"gap.py",'Path(__file__).resolve().parents[1]/"desktop/reconstruct.py"',
           'Path('+repr(str(HOME/"desktop/reconstruct.py"))+')')

@@ -1,6 +1,6 @@
 # E9.21 resume point
 
-**Current work.** [Split socket feed](../../../qualification/E921/power/BRANCH.md) and [USB reference](../../../qualification/E921/interfaces/REFERENCE.md) challenged and rejected. Preserve the fitted controls. Integrate the per-serial USB screen, then check Monitor latency.
+**Current work.** [USB fixture screen](../../../qualification/E921/operator/SEQUENCE.md#usb-screen) integrated for both station routes. All 23 inspection commands reproduced offline. [Alternative source](../../../qualification/E921/interfaces/REFERENCE.md) rejected. Tighten Monitor expiry and challenge cadence next.
 **`design/asc-r2d-e921-self-audit` · first article and lots A/B HOLD.** [Full decision and next evidence](RESULTS.md). Engineering commit `46f7a376da78514fc500265aa48257d890195077` descends from `b2633a59`. Issue 257 and all E920 evidence remain intact.
 
 - [E921](../../../qualification/E921/README.md) retains 324 nets, 903 vias and the 23 sheets. C177/D101 reel changes, new R203/R1407 patterns, reset reroute, corrected C1105 rating. PCB SHA-256 starts `f79bf9eea6fd3c58`. Both KiCad versions and four promoted rules clean. [Packet](../../../qualification/E921/quote/README.md) has 106 inputs, eight sealed fabrication outputs, 450 factory placements, U401 alone for the owner. C407 stays with the factory.

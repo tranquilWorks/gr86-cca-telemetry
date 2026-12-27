@@ -202,6 +202,8 @@ def alter(rows,qty):
             a=a.replace("GR86 R2D E9.13 marking and E9.17 inspection identity","E9.21 native board identity and matching approved marking")
             a+=" At J201 use a target-isolating adapter with VTREF as sense only. Keep probe TX high-impedance while VTREF is below target, rising or collapsing. Force EN and GPIO0 only by open-drain pulls. Start UART only after stable +3V3 and reset release. Stop TX before power-off and require automatic isolation on a power fault. Capture VTREF, EN, TX and RUN_DIV through fastest simultaneous edges and loss. Reject backfeed, unintended reset or a false RUN_OK transition. Reject any reused I04 or I05 token anywhere in retained custody, including failed and interrupted acquisitions. Bind every request to the E9.21 design digest. Independently sign each permitted reacquisition. Permit only an isolated missing or short erased logger read before any claim. Hold any display evidence, nonblank bytes, altered identity, advanced state or missing history even after approval. Recheck every ancestor before both claims and packaging."
         if test=="A01":
+            a+=(" Record the [serial USB sweep](../../operator/SEQUENCE.md#usb-screen) in postflash.usb_screen. "
+                "Bind the original scope file, guarded reference, both thresholds and withdrawal to this boot.")
             a+=(" Keep the [synchronized 28141 display and fuse survey](../../operator/SEQUENCE.md#loaded-input-and-fuses) in postflash.load_index. "
                 "Record actual F1, F101, F1101, U121 and remote voltage, peak, ripple, true RMS and I²t through hot service, startup, touch, BLE, repeated dips and recovery. "
                 "Cover at least 0–60 °C and the full signed deployment envelope, including chamber and probe uncertainty. "
@@ -346,6 +348,12 @@ def manuals(p,rows,update,bus):
         if path.stem=="CAPTURES":
             lines.extend(("",INTERFACES,"","## A07 oil timing","",
                           "Use the [calibrated first dispatch and raw waveform matrix](../../operator/SEQUENCE.md#oil-timing). Keep all A07 pressure plan, reference and loom records. A missing index, stale boot, late F1 result or unresolved profile blocks acceptance."))
+        if path.stem in ("ROUTINE","CAPTURES"):
+            lines.extend(("","## USB serial check","",
+                "During powered functional testing on each board, complete the [USB screen](../../operator/SEQUENCE.md#usb-screen) "
+                "in postflash.usb_screen. Keep the scope trace in the private vault. Reject a missing capture, a guarded reference "
+                "outside 1.225–1.254 V, either guarded trip outside 4.40–4.70 V, overlapping edges or withdrawal above 3 ms. "
+                "Keep the full A04 qualification, drift and no-backfeed checks."))
         if path.stem in ("ATP","CAPTURES"):
             lines.extend(("",EXTRA))
         path.write_text("\n".join(lines)+"\n")

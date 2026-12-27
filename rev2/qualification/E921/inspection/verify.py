@@ -18,6 +18,7 @@ Q=E/"bench/first-article"
 LOG=HERE/"replay-HOLD.txt"
 SUM=HERE/"inspection-HOLD.sha256"
 CONTROL={
+    "../E912/tools/usb_window.py":"7eaabbccf90a76b2c2eff4ab6403e25eceb8a58f8dfe45e372cf466de5691399",
     "../E919/inspection/inspection-HOLD.sha256":"a4ce6fda1a6ad569abdcecd78bc6cf65bbf08b7fab0d374ae9e8c8eea401ccc9",
     "../E918/inspection/inspection-HOLD.sha256":"72926b434a11314e571db9f1d0d8c2263678349065c8bee04e45cc5db7d271cd",
     "../E917/inspection/inspection-HOLD.sha256":"235384a18b3ccf95cd65f023361eab9b3cd3cd3e5eaf1f0e62cd5260b558561a",
@@ -327,11 +328,15 @@ JOBS={
                                "REFUSED postflash A01 load source exceeds branches hot_rms",
                                "REFUSED postflash A01 load source exceeds branches roll100",
                                "REFUSED station installed fit ratio exceeds 0.00130",
-                               "642 refusals, automatic release False"],
+                               "PASS representative 13 USB screen refusals",
+                               "655 refusals, automatic release False"],
+    "tools/vbus_test.py":["PASS exact USB limits, E912 matched 288 comparisons including 269 refusals",
+                          "PASS scope round trip and seven raw, time and ownership refusals."],
     "inspection/fit_trial.py":["PASS 24001 whole-microvolt excitation bounds and independent decimal comparison",
                                "PASS pre-guard replay, withheld CAL VERIFY, relay shutdown and I05 partial archive refusal",
                                "PASS staged legacy adverse controls and E9.21 simulation route. Both lots HOLD."],
     "tools/bench.py routine-check":["PASS routine rejected stale installed fit despite unchanged UART",
+                                    "PASS routine 13 USB screen refusals",
                                     "35 prewrite, raw, station custody and shutdown refusals",
                                     "13 routine BLE","PASS 7 routine identification refusals and tick neighbor","PASS 4 routine recovery and pending count refusals","PASS temporary signed representative"],
     "tools/bench.py challenge":["SD physical off governs 149999 us discharge | REJECT",
@@ -380,6 +385,7 @@ def source_hashes():
     tracked.extend(E/"desktop"/name for name in ("analysis.py","clock_path.py","reconstruct.py","trip.py"))
     tracked.extend(E/"experiments"/name for name in ("overlap.py","overlap_trial.py","OVERLAP.md"))
     tracked.append(E/"tools/recheck_station.sh")
+    tracked.append(E/"tools/vbus_test.py")
     tracked.extend(E/"case"/name for name in ("losses-HOLD.csv","exceptions-HOLD.csv","changed-HOLD.csv"))
     tracked.extend(E/"tools"/(name+".py") for name in
                    ("contradictions","bench","clock_stage","sd_forms","sd_timing","dry_unit","forms","gap_test","gate_test","sequence_test","native_stage","receipt_test","product_test"))

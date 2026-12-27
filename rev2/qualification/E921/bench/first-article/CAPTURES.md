@@ -248,6 +248,10 @@ Capture both ends of every path and both resistor pads with deskewed low-capacit
 
 Use the [calibrated first dispatch and raw waveform matrix](../../operator/SEQUENCE.md#oil-timing). Keep all A07 pressure plan, reference and loom records. A missing index, stale boot, late F1 result or unresolved profile blocks acceptance.
 
+## USB serial check
+
+During powered functional testing on each board, complete the [USB screen](../../operator/SEQUENCE.md#usb-screen) in postflash.usb_screen. Keep the scope trace in the private vault. Reject a missing capture, a guarded reference outside 1.225–1.254 V, either guarded trip outside 4.40–4.70 V, overlapping edges or withdrawal above 3 ms. Keep the full A04 qualification, drift and no-backfeed checks.
+
 ## Supplementary E9.21 records
 
 * A03 requires a single sustained C409 charge. Integrate the charging component separately from the signed R413 load and R414 bleed. If there are multiple charge and discharge excursions keep the full signed trace and stop for review. Use contiguous common-clock extrema. Bound U405 with the raw, 100 ns and 1 µs sliding maxima plus error. Oppose current, installed capacitance, ESR, voltage and time uncertainties. A charge deficit in any fully observed window stops inspection.

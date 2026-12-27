@@ -8,6 +8,29 @@ import zipfile
 from review_test import reviews
 
 
+def bad_usb(status, change, label):
+    # Keep the raw scope in the separate vault. Recompute the station
+    # receipt and each downstream digest after altering the readings.
+    fields=status["usb_screen"]
+    for edit,why in [
+        (dict(rise_lo_uv=4699000,rise_hi_uv=4699001),"trip outside fresh window"),
+        (dict(fall_lo_uv=4400999,fall_hi_uv=4401000),"trip outside fresh window"),
+        (dict(rise_lo_uv=4549000,rise_hi_uv=4550000),"overlapping thresholds"),
+        (dict(error_uv=4001),"edge uncertainty"),
+        (dict(ref_min_uv=1225199),"reference range"),
+        (dict(ref_max_uv=1253801),"reference range"),
+        (dict(low_ns=8002990001),"slow withdrawal"),
+        (dict(removed_ns=7300010000),"event order"),
+        (dict(time_error_ns=True),"integer readings"),
+        (dict(boot="0"*16),"powered boot or orientation"),
+        (dict(checks=dict(fields["checks"],clean_edges=False)),"uncontrolled capture"),
+        (dict(orientation="B"),"scope ownership")]:
+        change("postflash",json.dumps(dict(status,usb_screen=fields|edit)).encode(),"USB "+why)
+    change("postflash",json.dumps({k:v for k,v in status.items() if k!="usb_screen"}).encode(),
+           "USB screen required")
+    print("PASS",label,"13 USB screen refusals")
+
+
 def challenge(folder,run,cli):
     errors=[]
     def trial(k,data,why,*,accept=False):
@@ -81,6 +104,7 @@ def challenge(folder,run,cli):
     a["off_utc"]=run["utc_date"]+"T07:01:00Z"
     trial("blank_currents",json.dumps(a).encode(),"blank shutdown receipt")
     a=doc("postflash")
+    bad_usb(a,trial,"representative")
     for change,why in (
             (dict(boots={}),"postflash identity"),
             (dict(load_index="0"*64),"A01 load index"),
@@ -430,6 +454,7 @@ def routine_cases(unit, changed):
         (dict(automatic=False),"startup or automatic sync")]:
         changed("startup",json.dumps(dict(start,**patch)).encode(),why)
     status=json.loads((unit/"postflash").read_bytes())
+    bad_usb(status,changed,"routine")
     for patch,why in [
             (dict(observations={}),"missing postflash observation"),
             (dict(sd_off=dict(functional=dict(max_V=.291,error_V=.01))),"SD residual before enable"),
