@@ -1,0 +1,7 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "Pilot") (type "KiCad") (uri "${KIPRJMOD}/libraries/Pilot.pretty") (options "") (descr "Pilot native lands"))
+ (lib (name "Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/libraries/Resistor_SMD.pretty") (options "") (descr "Resistor_SMD native lands"))
+ (lib (name "Rev1") (type "KiCad") (uri "${KIPRJMOD}/libraries/Rev1.pretty") (options "") (descr "Rev1 native lands"))
+ (lib (name "RevB") (type "KiCad") (uri "${KIPRJMOD}/libraries/RevB.pretty") (options "") (descr "RevB native lands"))
+)
