@@ -107,10 +107,10 @@
         "too_many_vias": "error",
         "track_angle": "error",
         "track_dangling": "warning",
+        "track_not_centered_on_via": "warning",
         "track_segment_length": "error",
         "track_width": "error",
         "tracks_crossing": "error",
-        "track_not_centered_on_via": "warning",
         "unconnected_items": "error",
         "unresolved_variable": "error",
         "via_dangling": "warning",
@@ -352,62 +352,6 @@
     "netclass_assignments": null,
     "netclass_patterns": [
       {
-        "netclass": "HV100",
-        "pattern": "RAW_12V"
-      },
-      {
-        "netclass": "HV100",
-        "pattern": "FUSED_12V"
-      },
-      {
-        "netclass": "HV100",
-        "pattern": "REV_BLOCKED_12V"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "PROTECTED_12V"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "PROTECT_CTRL_VIN"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "INPUT_GATE"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "INPUT_GATE_DRIVE"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "INPUT_GATE_SLEW"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "BUCK_FEED"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "5V_VIN"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "5V_SW"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "5V_BST"
-      },
-      {
-        "netclass": "POWER",
-        "pattern": "+5V"
-      },
-      {
-        "netclass": "POWER",
-        "pattern": "5V_SOURCE"
-      },
-      {
         "netclass": "POWER",
         "pattern": "+3V3"
       },
@@ -417,31 +361,15 @@
       },
       {
         "netclass": "POWER",
-        "pattern": "3V3_VIN"
-      },
-      {
-        "netclass": "POWER",
         "pattern": "3V3_SW"
       },
       {
         "netclass": "POWER",
-        "pattern": "GPS_5V_IN"
+        "pattern": "3V3_VIN"
       },
       {
         "netclass": "POWER",
-        "pattern": "OIL_5V"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "CANH"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "CANL"
-      },
-      {
-        "netclass": "POWER",
-        "pattern": "OIL_EFUSE_OUT"
+        "pattern": "5V_ANALOG"
       },
       {
         "netclass": "REV1_CONTROL",
@@ -456,12 +384,24 @@
         "pattern": "ADC_RESET_N"
       },
       {
+        "netclass": "POWER",
+        "pattern": "ANALOG_IN"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "BUCK_FEED"
+      },
+      {
         "netclass": "REV1_CONTROL",
         "pattern": "CAN1_STB"
       },
       {
         "netclass": "REV1_CONTROL",
         "pattern": "CAN2_CS_N"
+      },
+      {
+        "netclass": "CAN_BUS",
+        "pattern": "CAN2_H"
       },
       {
         "netclass": "REV1_CONTROL",
@@ -472,8 +412,20 @@
         "pattern": "CAN2_INT_N"
       },
       {
+        "netclass": "CAN_BUS",
+        "pattern": "CAN2_L"
+      },
+      {
         "netclass": "REV1_CONTROL",
         "pattern": "CAN2_STB"
+      },
+      {
+        "netclass": "CAN_BUS",
+        "pattern": "CANH"
+      },
+      {
+        "netclass": "CAN_BUS",
+        "pattern": "CANL"
       },
       {
         "netclass": "REV1_CONTROL",
@@ -482,6 +434,14 @@
       {
         "netclass": "REV1_CONTROL",
         "pattern": "CORE_RAILS_GOOD"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "DISPLAY_CTRL_EN"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "DISPLAY_CTRL_VIN"
       },
       {
         "netclass": "REV1_CONTROL",
@@ -496,104 +456,8 @@
         "pattern": "DISPLAY_FLT_N"
       },
       {
-        "netclass": "REV1_CONTROL",
-        "pattern": "DISPLAY_R"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "DISPLAY_RX"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "DISPLAY_TX"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "ETH_FREQ_MCU"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "ETH_FREQ_OUT"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "IMU_INT1"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "IMU_INT2"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "IMU_INT_MCU"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "PORT_FAULT_N"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "SD_CD_N"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "SD_POWER_EN"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "STATUS_LED"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "USB_VBUS_VALID"
-      },
-      {
-        "netclass": "REV1_CONTROL",
-        "pattern": "USB_VALID_OUT"
-      },
-      {
         "netclass": "HV100",
         "pattern": "DISPLAY_FUSED_RAW"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "DISPLAY_VIN_PROTECTED"
-      },
-      {
-        "netclass": "POWER",
-        "pattern": "SD_3V3"
-      },
-      {
-        "netclass": "POWER",
-        "pattern": "5V_ANALOG"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "CAN2_H"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "CAN2_L"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "RS485_A"
-      },
-      {
-        "netclass": "CAN_BUS",
-        "pattern": "RS485_B"
-      },
-      {
-        "netclass": "HV100",
-        "pattern": "DISPLAY_RECTIFIED"
-      },
-      {
-        "netclass": "HV100",
-        "pattern": "DISPLAY_KEY_DIV"
-      },
-      {
-        "netclass": "PROTECTED",
-        "pattern": "DISPLAY_LIMITED"
       },
       {
         "netclass": "PROTECTED",
@@ -608,16 +472,156 @@
         "pattern": "DISPLAY_GATE_SLEW"
       },
       {
-        "netclass": "PROTECTED",
-        "pattern": "DISPLAY_CTRL_VIN"
+        "netclass": "HV100",
+        "pattern": "DISPLAY_KEY_DIV"
       },
       {
         "netclass": "PROTECTED",
-        "pattern": "DISPLAY_CTRL_EN"
+        "pattern": "DISPLAY_LIMITED"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "DISPLAY_R"
+      },
+      {
+        "netclass": "HV100",
+        "pattern": "DISPLAY_RECTIFIED"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "DISPLAY_RX"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "DISPLAY_TX"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "DISPLAY_VIN_PROTECTED"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "ETH_FREQ_MCU"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "ETH_FREQ_OUT"
+      },
+      {
+        "netclass": "HV100",
+        "pattern": "FUSED_12V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "GPS_VIN"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "IMU_INT1"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "IMU_INT2"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "IMU_INT_MCU"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "INPUT_GATE"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "INPUT_GATE_DRIVE"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "INPUT_GATE_SLEW"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OIL_5V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "OIL_EFUSE_OUT"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "PORT_FAULT_N"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "PRE_7V6"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "PRE_BST"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "PRE_SOURCE"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "PRE_SW"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "PRE_VIN"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "PROTECTED_12V"
+      },
+      {
+        "netclass": "PROTECTED",
+        "pattern": "PROTECT_CTRL_VIN"
+      },
+      {
+        "netclass": "HV100",
+        "pattern": "RAW_12V"
+      },
+      {
+        "netclass": "HV100",
+        "pattern": "REV_BLOCKED_12V"
+      },
+      {
+        "netclass": "CAN_BUS",
+        "pattern": "RS485_A"
+      },
+      {
+        "netclass": "CAN_BUS",
+        "pattern": "RS485_B"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "SD_3V3"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "SD_CD_N"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "SD_POWER_EN"
       },
       {
         "netclass": "POWER",
         "pattern": "SENSOR_REG"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "STATUS_LED"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "USB_VALID_OUT"
+      },
+      {
+        "netclass": "REV1_CONTROL",
+        "pattern": "USB_VBUS_VALID"
       }
     ]
   },
