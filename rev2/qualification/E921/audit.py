@@ -177,6 +177,23 @@ elif gate == 'cost':
 
 elif gate == 'sd_feed':
     check('power/card_current.py',engine=cam)
+    check('power/bank.py')
+    check('power/sense.py',engine=cam)
+    check('power/ports.py',engine=cam)
+    check('power/branch.py')
+    experiments=('ac','release','cut','ports','window','tap','current','banks','delta')
+    ac,release,cut,ports,window,tap,current,banks,delta=[data('power/branch-'+key) for key in experiments]
+    assert len(ac)==60 and len(ports)==145 and len(window)==24 and len(cut)==40
+    assert sum(int(x['samples'])for x in release)==2160
+    assert sum(int(x['samples'])for x in cut)==311040
+    assert all(float(x['window'])<0 for x in window)
+    assert all(float(x['nominal_min_pF'])>float(x['nominal_max_pF']) for x in tap)
+    assert not any(all(float(x[k])>0 for k in ('guard_uA','held_ns','race_ns'))
+                   for x in current if x['event']=='divider')
+    assert float(single(banks,corner='ratedTCC-0.85')['fractional_min_Q_equiv_uF'])>235
+    assert single(ports,bank='control')['rejected']=='1'
+    assert any(int(x['rejected']) for x in cut) and any(int(x['failstep'])for x in ac)
+    assert sum(int(x['short'])>0 for x in delta)==2
     r = data('power/socket')
     fitted = [x for x in r if x['model']=='fitted']
     assert len(fitted) == 24
@@ -184,8 +201,9 @@ elif gate == 'sd_feed':
     report('FAIL' if miss or low(fitted,'delivery_mV') < 0 else 'CONDITIONAL',
            f'{miss}/{len(fitted)} fitted release cases exceed 244 mA. Delivery spare {low(fitted,"delivery_mV"):.3f} mV',
            'Capture synchronized host unloads, socket current, differential and effective socket storage',
-           len(r), miss, 'Separate processor releases and integrate signed charge against storage',
-           low(fitted,'headroom_mA'), 'mA', 'power/socket-HOLD.csv')
+           len(r), miss, 'Separate processor releases and integrate charge. Challenge split feed, cutoff, warning timing and pricing',
+           low(fitted,'headroom_mA'), 'mA', 'power/socket-HOLD.csv',
+           *('power/branch-'+key+'-HOLD.csv' for key in experiments),'power/candidates-20261227.csv')
 
 elif gate == 'sensor':
     pulses = WORK/'pulses'

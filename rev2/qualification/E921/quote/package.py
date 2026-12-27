@@ -44,7 +44,7 @@ def selection():
         'images/logger-blank-HOLD.zip','images/display-blank-HOLD.zip',
         'operator/SEQUENCE.md','operator/TRAVELER.md','operator/INTERLOCK.md',
         'bench/first-article/record.csv','bench/first-article/CAPTURES.md','bench/first-article/run-template.json',
-        'power/README.md','power/MEASURE.md','display/EXPIRY.md','system/TRIP.md','dash-link/README.md',
+        'power/README.md','power/BRANCH.md','power/MEASURE.md','display/EXPIRY.md','system/TRIP.md','dash-link/README.md',
         'case/WALL.md','inspection/README.md','inspection/CARD_SAG.md','access/README.md',
         'sourcing/DECISIONS.md','sourcing/ORDER.md',
         'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
