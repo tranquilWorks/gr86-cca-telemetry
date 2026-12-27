@@ -6,17 +6,17 @@ J701 is the oil sensor. J702–704 share its protected supply. Use at most 75 mA
 
 A 100 ns, 75 mA load edge exposed the importance of local bypass. C534–C537 now reuse the fitted Murata 1 µF, 16 V X7R. Require ≥0.35 µF mounted at bias. Two of the existing Taiyo 22 µF code supply C504 and C505. That eliminates the previous third part and a separate feeder. C502 at the switch input increases to 4.7 µF. C503 and C907 use the same parts and lands. Keep the R507 20 mΩ shunt intact.
 
-With only these changes the low-resistance path still rang. The simulated switch current reached 88.27 mA. [R1402](https://datasheet.lcsc.com/datasheet/pdf/10b101aabc31b8d52f24ab595abb1b9f.pdf?productCode=C2934258) now splits the 5 V copper before the port and supervisor. It leaves TP1401, the bleeder, D1402 and the analog supply tap upstream. 100 mΩ ±1%, 0805, 125 mW at 70 °C. Allow 6% total in service, including up to 600 ppm/K and a 60 K change. Even 135 mA dissipates <2 mW. Check U152 VDD, MR, 3V3_ENABLE and switch operation together under a port short.
+With only these changes the low-resistance path still rang. The simulated switch current reached 88.26 mA. [R1402](https://datasheet.lcsc.com/datasheet/pdf/10b101aabc31b8d52f24ab595abb1b9f.pdf?productCode=C2934258) now splits the 5 V copper before the port and supervisor. It leaves TP1401, the bleeder, D1402 and the analog supply tap upstream. 100 mΩ ±1%, 0805, 125 mW at 70 °C. Allow 6% total in service, including up to 600 ppm/K and a 60 K change. Even 135 mA dissipates <2 mW. Check U152 VDD, MR, 3V3_ENABLE and switch operation together under a port short.
 
 | [ngspice](ports.py) branch | Cases per resolution | Lowest outlet | Highest outlet | Peak switch | Peak LDO |
 |---|---:|---:|---:|---:|---:|
-| Small local capacitance, no damper | 64 | 4.89640 V | 5.07004 V | 75.66 mA | 120.24 mA |
-| Revised capacitors alone, J701 control | 80 | 4.91672 V | 5.05672 V | 88.27 mA | 143.01 mA |
-| Revised capacitors and R1402 | 320 | 4.90871 V | 5.05066 V | 78.79 mA | 128.64 mA |
+| Small local capacitance, no damper | 64 | 4.89612 V | 5.07028 V | 75.66 mA | 120.24 mA |
+| Revised capacitors alone, J701 control | 80 | 4.91667 V | 5.05689 V | 88.26 mA | 143.01 mA |
+| Revised capacitors and R1402 | 320 | 4.90866 V | 5.05067 V | 78.79 mA | 128.64 mA |
 
 [Fine results](ports.csv) use a 10 ns maximum step. The table rounds outward across 10 and 25 ns. Force the full load at one connector at a time, then release. Include 550 µA standing load. With 42 mA upstream for R1401, electronics and uncertainty, the LDO result is inside the 135 mA intermediate-bus allowance. The former 85 mA sensor-only budget excluded the analog branch and new intentional bleeder. Keep the separate 79 mA fresh and 80 mA aged switch limits. The modeled −2.68 mA minimum switch current corresponds to <0.7 mV across its channel vs the 5 mV minimum reverse threshold. Confirm across turnoff and prebias without assuming diode behavior.
 
-- [Positive transfer matrix](ports-R.csv) in mΩ from R507.2 at 105 °C, 80% trace width and 35 µm mesh. This includes the filled plane connections a track-only graph missed. The local split gives 4.88 + 17.85 mΩ from U1401.1 to U501.1 plus R1402, then 41.70 mΩ to R507 and ≤49.68 mΩ to any port. Check the actual ground return, rise and coupling. Lowest simulated spare is 3.71 mV beyond the 5 mV outlet guard. Do not spend it twice.
+- [Positive transfer matrix](ports-R.csv) in mΩ from R507.2 at 105 °C, 80% trace width and 35 µm mesh. This includes the filled plane connections a track-only graph missed. The local split gives 4.88 + 17.89 mΩ from U1401.1 to U501.1 plus R1402, then 41.70 mΩ to R507 and ≤50.38 mΩ to any port. Check the actual ground return, rise and coupling. Lowest simulated spare is 3.66 mV beyond the 5 mV outlet guard. Do not spend it twice.
 - Assume 80–250 mΩ at U501. TI specifies RON from 100 mA. Check below that point on the pilot. Response indices 0–7 alternate low and high references at 0.5, 2, 5 and 10 µs RL time constants. Use 25 mΩ source resistance and 9.9 or 29 µF local. The 0.35 and 1.8 µs inductance/resistance scaling, added local inductance, ESR, 100 µF loom stress and selected combinations are sensitivity assumptions. No measured controller transfer, loop margin, cable or return-path waveform is available. Apply 4.905–5.095 V including instrumentation error. Verify 4.9005–5.0995 V at all 5 V consumers. The installed TLV767 output sample at 5.1 V gives ≥12.36 µF at 100 kHz before extra tolerance and aging and ≥3.02 mΩ at 385 kHz. Check actual capacitor ESR against 2–500 mΩ.
 - A 7.90 V to 4.90 V drop at 135 mA produces 405 mW before quiescent losses. The [DRV package](https://www.ti.com/lit/ds/symlink/tlv767.pdf) reference-board 77.7 K/W gives about 92 °C junction at 60 °C local. Measure exposed pad temperature and thermal coupling with both converters, the BOX and storage active.
 
@@ -43,16 +43,16 @@ Run `python3 -B ratio.py` here. The [calculation](ratio.py) uses the retained 14
 
 | Absolute ratio error, including the 0.00130 installed fit allowance | 380 µA × 10 Ω challenge | Loaded signal calculation |
 |---|---:|---:|
-| Original 16 kΩ / 22 kΩ, 60 K | 0.006182 | 0.005640 |
-| Fitted pair, 60 K | **0.005660** | **0.005440** |
-| Fitted, 60 K, low signal challenge | 0.004147 | 0.002676 |
-| Fitted, 85 K | 0.006099 | 0.005879 |
-| Fitted, 60 K with 500 ppm independent additional drift | 0.006424 | 0.006204 |
-| Fitted, 60 K with 10 MΩ leakage paths | 0.006622 | 0.006401 |
+| Original 16 kΩ / 22 kΩ, 60 K | 0.006180 | 0.005639 |
+| Fitted pair, 60 K | **0.005659** | **0.005439** |
+| Fitted, 60 K, low signal challenge | 0.004146 | 0.002675 |
+| Fitted, 85 K | 0.006098 | 0.005878 |
+| Fitted, 60 K with 500 ppm independent additional drift | 0.006423 | 0.006203 |
+| Fitted, 60 K with 10 MΩ leakage paths | 0.006620 | 0.006400 |
 
 Upper bounds in the table are rounded up from this model. Keep ≤0.006 and the tighter 1.125 psi equivalent, **0.00570** for a 0.76 calibrated span. The working range assumes ≤60 K movement from calibration at the individual parts and ≥40 MΩ insulation across each resistor. Inspect for residue and moisture, recheck coefficients before track use and recalibrate after drift. Aging and the wider thermal range remain unqualified. Do not use a stale calibration to clear an oil warning.
 
-- [Return transfer at 100 µm](ground-100.csv) and [125 µm](ground-125.csv) gives 164 and 173 µV respectively after referring to the connector. Entries in mΩ are from two shifted finite-volume meshes of the filled ground planes relative to U905.8 at 105 °C, 80% trace width and both return exits tested individually. Include the difference between AVSS and REFN. The model applies 110% of the larger estimate plus 100 µV positive pickup allowance. J701.1 vs R521.1 differed by 0.813 mΩ under the main oil load, with another 146 mΩ on the sense tap itself at 306 µA. Measure relative pickup under radio, card and BOX activity. Bound time-separated excitation change to 1 mV for accepted samples.
+- [Return transfer at 100 µm](ground-100.csv) and [125 µm](ground-125.csv) gives 166.15 and 164.22 µV respectively after referring to the connector. Entries in mΩ are from two shifted finite-volume meshes of the filled ground planes relative to U905.8 at 105 °C, 80% trace width and both return exits tested individually. Include the difference between AVSS and REFN. The model applies 110% of the larger estimate plus 100 µV positive pickup allowance. J701.1 vs R521.1 differed by 0.819 mΩ under the main oil load, with another 146 mΩ on the sense tap itself at 306 µA. Measure relative pickup under radio, card and BOX activity. Bound time-separated excitation change to 1 mV for accepted samples.
 - The [ADA4097-2 B grade](https://www.analog.com/media/en/technical-documentation/data-sheets/ada4097-1-4097-2.pdf) estimate includes 10 nA hot bias, 90 dB loaded open-loop gain, 101 dB common-mode rejection, 160 µV offset movement and a separate 550 µV low-input case. 3σ white noise assumes 1 kHz effective bandwidth. The [ADS112C04](https://www.ti.com/lit/ds/symlink/ads112c04.pdf) operates at gain one with PGA bypass. The internal monitor scale affects both channels. Bound its change to 0.21% and include both fitted intercepts. These are assumptions for a **measured** acceptance sweep, including ADC drift, source impedance, channel skew, quantization, transients and calibration uncertainty. Check intact and open senders, each short, unpowered inputs, powered recovery, invalid codes and actual zero. No external 12 V sensor drive is allowed.
 
 The [firmware](../firmware/README.md) rejects the earlier calibration and out-of-budget fitted pairs. The [oil replay](../firmware/recorder/oil-HOLD.csv) uses the new reference code and unchanged host timing challenges. With supplies ready by 2.757082 s, all 1991 allowed rate settings reported by 2.890013 s in the specified host scenario. The earlier control missed 1541. An injected late loop or acquisition stall still defeats the deadline. Measure from F1, including flash and scheduler latency.
