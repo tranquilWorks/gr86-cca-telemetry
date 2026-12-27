@@ -53,6 +53,7 @@ def selection():
         'order/keys-HOLD.csv','order/triage-HOLD.csv','order/exceptions-HOLD.csv',
         'order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
         'order/pooled-HOLD.csv','order/stored-HOLD.csv','order/mix-HOLD.csv',
+        'order/history-HOLD.csv','order/balances-20261226-HOLD.csv',
         'order/cost-HOLD.csv','order/estimate-HOLD.json',
     ):
         files.add(E/source)

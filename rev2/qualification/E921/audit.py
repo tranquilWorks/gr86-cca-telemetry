@@ -125,6 +125,7 @@ elif gate == 'market':
     same_public(m,baseline,latest)
     check('order/pilot.py')
     check('order/shortage.py')
+    check('order/history.py')
     check('order/test_pilot.py')
     recent=Path('order/public-20261226-2357.csv')
     if 'JLC_ORDER_PAGES' in os.environ:
@@ -146,6 +147,7 @@ elif gate == 'market':
            m['lines'], n, 'Rejoin public identities against both 25-board starts and check duplicate allocations',
            -n, 'unquoted MPNs', 'factory/public-20261226-HOLD.csv','factory/routes-HOLD.csv','factory/lots-HOLD.csv',
            'sourcing/public-HOLD.json','sourcing/priorities-HOLD.csv','sourcing/recheck-HOLD.csv',
+           'order/balances-20261226-HOLD.csv','order/history-HOLD.csv',
            str(recent),'order/keys-HOLD.csv','order/exceptions-HOLD.csv','order/coverage-HOLD.csv',
            'order/triage-HOLD.csv','order/estimate-HOLD.json')
 
