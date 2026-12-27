@@ -1,5 +1,5 @@
 """Reopen the staged board with native KiCad and check every field and net.
-Run on an isolated copy only. Also make a K9 zone refill for CAM analysis.
+Run on an isolated copy only. The separate refill follows this check.
 """
 from pathlib import Path
 from collections import Counter
@@ -44,5 +44,3 @@ print('pins',len(seen),'landings',sum(seen.values()),'field mismatches',missing)
 assert not missing,missing
 assert b.GetCopperLayerCount()==6
 assert set(x.GetReference() for x in b.GetFootprints())-parts.keys()==set('MH901 MH902 MH903 MH904 MH1401 MH1402'.split())
-k.ZONE_FILLER(b).Fill(b.Zones())
-k.SaveBoard(str(board),b)

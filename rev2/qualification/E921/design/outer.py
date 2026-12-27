@@ -65,12 +65,7 @@ def check(ver,cli,root,model,limit):
     if ver=='9.0.9':
         # v9 lacks the CLI option. Independently fill every scratch copy.
         cmd.remove('--refill-zones')
-        code="""import sys,pcbnew as k
-b=k.LoadBoard(sys.argv[1])
-k.ZONE_FILLER(b).Fill(b.Zones())
-k.SaveBoard(sys.argv[1],b)
-"""
-        subprocess.run([os.environ['PY'],'-B','-c',code,p],cwd=d,check=True)
+        subprocess.run([os.environ['PY'],'-B',E/'design/refill.py',p],cwd=d,check=True)
     subprocess.run(cmd,check=True,cwd=d,stdout=subprocess.PIPE)
     result=json.loads(report.read_bytes())
     problems=result['violations']

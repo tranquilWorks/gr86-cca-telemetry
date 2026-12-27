@@ -121,11 +121,8 @@ def issue(dst):
         src=src.replace(' '+old+')',' '+new+')')
     pcb.write_text(update(src))
     # Refill from the actual edited copper, then verify both tool versions.
-    import pcbnew as k
-    board=k.LoadBoard(str(pcb))
-    assert k.GetBuildVersion().startswith('9.0.9')
-    k.ZONE_FILLER(board).Fill(board.Zones())
-    assert k.SaveBoard(str(pcb),board)
+    from refill import fill
+    fill(pcb)
 
 if __name__=='__main__':
     if not __debug__ or len(sys.argv)!=2:raise SystemExit("issue.py NEW_DIRECTORY")

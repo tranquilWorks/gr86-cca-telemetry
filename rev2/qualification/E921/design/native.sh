@@ -38,6 +38,7 @@ cp -a "$E/cad" .
 "$K9" sch erc --exit-code-violations -o active.txt "$p.kicad_sch"
 "$K10" pcb drc --severity-all --schematic-parity --all-track-errors --refill-zones --format json -o drc10.json "$p.kicad_pcb"
 "$PY" "$E/design/probe.py"
+"$PY" -B "$E/design/refill.py" "$p.kicad_pcb"
 "$PY" extract.py
 "$K9" pcb drc --severity-all --schematic-parity --all-track-errors --format json -o drc9.json "$p.kicad_pcb"
 python3 -B "$E/design/compare.py" "$work"

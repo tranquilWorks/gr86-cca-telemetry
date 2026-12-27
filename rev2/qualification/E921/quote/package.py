@@ -51,6 +51,7 @@ def selection():
         'dash-link/sim/monitor-fast-HOLD.csv',
         'case/WALL.md','inspection/README.md','inspection/CARD_SAG.md','access/README.md',
         'sourcing/DECISIONS.md','sourcing/ORDER.md',
+        'design/STACK.md','checks/si/stack-HOLD.csv','checks/si/stack-extrema-HOLD.csv',
         'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
         'sourcing/public-HOLD.json','sourcing/recheck-HOLD.csv',
         'order/README.md','order/public-20261226-2357.csv','order/coverage-HOLD.csv',

@@ -191,7 +191,7 @@ def text():
     assert contact_id["corners"]==32*len(contact)
     closest=min((float(r["swept_gap_mm"]),r["ref"],r["swept_neighbor"])for r in landmarks)
     lines=[]
-    for item in ["../order/inquiry-HOLD.csv","../checks/mask-window-HOLD.csv","../case/losses-HOLD.csv","../case/exceptions-HOLD.csv","../cad/GR86_Rev1.kicad_pcb","../checks/native.xml","../checks/contact-HOLD.csv","../checks/contact-HOLD.json","../parts.json","lots-HOLD.csv",
+    for item in ["../checks/si/stack-HOLD.csv","../order/inquiry-HOLD.csv","../checks/mask-window-HOLD.csv","../case/losses-HOLD.csv","../case/exceptions-HOLD.csv","../cad/GR86_Rev1.kicad_pcb","../checks/native.xml","../checks/contact-HOLD.csv","../checks/contact-HOLD.json","../parts.json","lots-HOLD.csv",
                  "requests-HOLD.csv","public-20261226-HOLD.csv","intake-20261226-HOLD.csv","response-20261226-HOLD.csv","process-HOLD.csv","positions-HOLD.csv","landmarks-HOLD.csv","bores-HOLD.csv","contact-pattern-HOLD.csv","contact-gauges-HOLD.csv","header-setback-HOLD.csv","via-drills-HOLD.csv","via-delta-HOLD.csv","pad-process-HOLD.csv","stencil-HOLD.csv","spi-HOLD.csv"]:
         path=F/item
         digest=hashlib.sha256(path.read_bytes()).hexdigest()

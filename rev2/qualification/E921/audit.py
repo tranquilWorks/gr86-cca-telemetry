@@ -447,6 +447,8 @@ elif gate == 'challenge':
     cpu = check('experiments/overlap_draw.py',engine=cam,cwd=B)
     gpu = check('experiments/overlap_draw.py','--cuda',engine=os.environ['GR86_CUDA_PYTHON'],cwd=B)
     assert cpu == gpu
+    # The public-stack comparison uses the same single device queue.
+    check('design/stack.py')
     cases = table(B/'experiments/paired-rearm/cases-HOLD.csv')
     total = sum(int(x['samples']) for x in cases)
     subset = int(re.search(r"'released', (\d+),",cpu)[1])
@@ -456,6 +458,7 @@ elif gate == 'challenge':
     report('PASS',f'CPU and CUDA summaries match for {total} events, {subset} within original screens',
            'Retain every overload and independent hardware limit',
            subset, total-subset, 'Recalculate coincident load classes on CPU and device and run product substitution controls',
-           0,'CPU/CUDA classification summary differences','operator/product.py','parts.json','experiments/OVERLAP.md')
+           0,'CPU/CUDA classification summary differences','operator/product.py','parts.json','experiments/OVERLAP.md',
+           'design/STACK.md','checks/si/stack-HOLD.csv','checks/si/stack-extrema-HOLD.csv')
 else:
     raise ValueError(gate)
