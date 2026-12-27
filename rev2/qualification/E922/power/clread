@@ -1,0 +1,15 @@
+import sys,csv,collections
+s=collections.defaultdict(list)
+for p in sys.argv[1:]:
+ for r in csv.DictReader(open(p)):
+  n=r.pop('span')
+  h={k:float(v)for k,v in r.items()}
+  s[(n,round(h['ohm']/ (.967 if h['ohm'] in [21.274,31.911,45.449,54.152,65.756,79.294] else 1.033)))].append(h)
+w=None
+for (m,v),a in sorted(s.items()):
+ d=dict(span=m,R=v,n=len(a))
+ for k in "over output slew high low at03 rise fall extra".split():
+  f=min if k in {'low','high'} else max;d[k]=f(row[k]for row in a)
+ d['fail']=sum(row['over']>.300 or row['output']>.5 or row['slew']>10 or row['extra'] or row['high']<10 or row['low']<10 for row in a)
+ if w==None:w=csv.DictWriter(sys.stdout,d.keys(),lineterminator='\n');w.writeheader()
+ w.writerow(d)

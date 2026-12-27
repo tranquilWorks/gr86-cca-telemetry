@@ -1,0 +1,25 @@
+# Socket edges and timing
+
+The two clock spans use [SN74LVC1G08](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf) U806 at the socket, powered by the socket itself. The second input forces LOW when U803 clears. Each launch now has a 56 Ω series resistor. The bidirectional [TMUX1511](https://www.ti.com/lit/ds/symlink/tmux1511.pdf) paths have 120 Ω each side, R823–826. Keep R801–805 on the card side and the clock pull-down on each span. No MCU pin change.
+
+- [Clock](clock.csv) uses 2.25/2.08 mm launches lumped with pad inductance, then 20.06/16.96 mm total F.Cu including stubs. At 22 Ω, 26/336 trials exceed the 300 mV receiving guard. At 56 Ω, 0/336 exceed, worst 158 mV. Latest fall to 0.30 V after the card driver midpoint is 5.27 ns. Low and high pulses in this 45% source-duty model exceed 21 ns, slew ≤1.93 ns. Keep the asynchronous cut separate.
+- [CMD and DAT0](command.csv) use full routed copper lengths including branches, 6.3 ps/mm, 51–78 Ω and a distributed loss model. Without damping 136/256 fail by excursion or recrossing. At 56 Ω both ends the model still sees 32.9 mA transient through a switch terminal. The 25 mA rating is continuous. The pilot also targets it on edges. At 120 Ω ±3.3%, peak ≤23.66 mA and RMS <6.1 mA over the 44 ns experiment. [Doubling section density](doubled.csv) retains the result. A [65 mV differential](droop.csv) with 3.25 or 3.46 V logic still gives no recrossing, <64 mV excursion and <5.54 ns slew. The 12 pF load is an adverse control beyond the 10 pF card limit. At 10 pF, summing 5.35 pF host, 6 pF switch, 1.6 pF vias, 1.35 pF socket/ESD, 0.75 pF lands and ≤5.85 pF trace gives ≤30.90 pF against 40 pF. Confirm installed values including instrumentation.
+- Timing budget in ns for the [retained phase settings](../../E921/recorder/README.md#sd-clock-controls). Use 1.672 + 3.600 + 2.508 = 7.780 late rising clock, zero earliest. Reserve 2 ns for combined aperture, skew and uncertainty. At 20.1 MHz, take 45% of the 49.751 ns period to each adjacent launch. TX setup and hold after the reserve are ≥22.387 − 9.186 − 2 and ≥22.387 − 7.78 − 2. At 10.05 MHz use a drive delay of 25/1.005 ns. At 321.6 kHz, the earliest 15.625/1.005 ns delayed launch leaves 5.76 ns hold without crediting data flight. Check ≥5 ns both sides. At 20.1 MHz the RX residual is ≥49.751 − 7.780 − 14 − 5.996 − 19.48 − 2 = **0.495 ns**. This stacks a full second launch path on the gate specification. For 80 MHz APB ±0.5%, duty 45–55%, maximum synchronizer delay is 1.55 × 12.5 / 0.995 ns. Even zero card delay and zero flight leave ≥5.59 − 2 ns hold. The lower speeds have longer receive windows including 50 ns identification response. Verify the actual MCU aperture, jitter and card on both ends under temperature. A larger aperture, later edge or different phase can use up the entire reserve.
+
+These are engineering sensitivities. The current-limited driver models, distributed lines, diode-free receiver, 15 pF gate timing and numerical margins cannot qualify a device or substitute for mounted card measurements. Check clock, CMD and DAT0 before vehicle use. During withdrawal trigger on SD_SAFE_N, U803.4, U806.2, J801 supply and the gate output. Capture the last bit, verify isolation before either rail leaves range and no busy restart. Include lost interrupts, retained alarm, remount and an actual readback of prior files. Reject ambiguous decisions, repeated crossings and invalid IO. The historical U806 pin numbers and RC limits belong to the former device.
+
+Reproduce with Python 3 and ngspice in an empty scratch directory. Set `src` to this power directory and `NGSPICE` to the absolute executable.
+
+```sh
+python3 "$src/clock.py" 22 33 47 56 > clock.raw
+python3 "$src/clread" clock.raw
+python3 "$src/bidir.py" 0 54.152 57.848 116.04 120 123.96 > matrix.raw
+python3 "$src/biread" matrix.raw
+CELLS=10 python3 "$src/bidir.py" 116.04 123.96 > fine.raw
+python3 "$src/biread" fine.raw
+for v in 3.25 3.46
+do
+    VLOGIC=$v DROP=.065 python3 "$src/bidir.py" 116.04 123.96 > "$v.raw"
+done
+python3 "$src/biread" 3.25.raw 3.46.raw
+```

@@ -1,0 +1,15 @@
+import sys,csv,collections
+s=collections.defaultdict(list)
+for p in sys.argv[1:]:
+ for r in csv.DictReader(open(p)):
+  a={k:float(v) for k,v in r.items()}
+  s[(r['r'],r['rx'])].append(a)
+w=None
+for (m,v),a in sorted(s.items()):
+ d=dict(R=m,rx=v,n=len(a))
+ for k in "over out current slew early late extra".split():
+  f=min if k=='early' else max;d[k]=f(row[k]for row in a)
+ def failed(row):return int(row['over']>.300 or row['out']>.300 or row['slew']>10 or row['extra'])
+ d['fail']=sum(map(failed,a));d['normal_fail']=sum(failed(row)for row in a if row['mA']<40)
+ if w==None:w=csv.DictWriter(sys.stdout,d.keys(),lineterminator='\n');w.writeheader()
+ w.writerow(d)
