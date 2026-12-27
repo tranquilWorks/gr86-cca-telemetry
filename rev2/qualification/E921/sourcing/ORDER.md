@@ -1,10 +1,10 @@
 # Purchasing review · December 26, 2026 UTC · HOLD
 
-**Historical comparison.** Use the [later pilot and lot analysis](../order/README.md) for current decisions. It includes the 23:57 UTC sweep, tier and storage choices, and revised owner-part pricing. The earlier figures below remain as reproducible controls.
+**Historical comparison.** Use the [later pilot and lot analysis](../order/README.md) for current decisions. It includes the December 27 04:10 UTC sweep, tier and storage choices, and revised owner-part pricing. The earlier figures below remain as reproducible controls.
 
 **No quantity is ready to order.** Use the [public estimate](../factory/CATALOGUE.md) for comparison and [the factory return](../factory/response-20261226-HOLD.csv) for actual terms. First-article minimums, usable inventory and delivery dates are unknown. No approval, reservation or shipping assumption has been entered.
 
-**Later read** — [Use the 23:57 UTC update](../order/README.md) for the current pilot alternatives and shortage list. These earlier observations remain for traceability.
+**Later read** — [Use the December 27 04:10 UTC update](../order/README.md) for the current pilot alternatives and shortage list. These earlier observations remain for traceability.
 
 ## Two setups six months apart
 

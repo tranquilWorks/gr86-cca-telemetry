@@ -11,7 +11,7 @@ import re
 from pilot import E, O, Q, CAPTURE, best, breaks, index, read, require, save
 
 OFFERS = E.parents[1]/'reviews/B3-E9/3e4f6ba/jlc/offers'
-EXTRA = 'balances-20261226-HOLD.csv'
+EXTRA = 'balances-20261227-HOLD.csv'
 
 
 def balances(folder, part):

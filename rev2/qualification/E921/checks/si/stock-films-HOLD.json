@@ -1,0 +1,108 @@
+{
+  "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+  "ground_stitches": 356,
+  "k10": {
+    "film_without_dates_sha256": {
+      "GR86_Rev1-B_Cu.gbl": "82ef27bb0b970599a046781ea63b943eaf4f9dd35f938b098bac8d038e42e438",
+      "GR86_Rev1-F_Cu.gtl": "120cd220ae0ad6dcb56f052be2efa4654789d3806f3b2414555e182f068e8c66",
+      "GR86_Rev1-In1_Cu.g1": "eafc3c68275b2e186d39eb1814c4ab6ffff0fed1e4d7f0bb02e5ab367a465ec6",
+      "GR86_Rev1-In2_Cu.g2": "e6a8e8fdf32b2c2bc91d390a09224560a56fcaed6c7798c3c0ce6700feb3758f",
+      "GR86_Rev1-In3_Cu.g3": "6c37f3b50516bb5ec8141aef8953066312b94316a12e4de42f8fc706f8c1598c",
+      "GR86_Rev1-In4_Cu.g4": "f06175f7869fef928587bc093f877b16930356d68dd10bc1c83e791af07788c6",
+      "GR86_Rev1-NPTH.drl": "349de5036b68bb05e9b8bded2bc128f754eea343575bbd78907da57d2ba1c993",
+      "GR86_Rev1-PTH.drl": "b65fd2030d482f2589463387ee0cc7dd9ccfc4135f3430bb8cbb31e862504988"
+    },
+    "layers": {
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
+    },
+    "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+    "nets": 324,
+    "opens": {},
+    "plated_barrels": 955,
+    "records": {
+      "317": 955,
+      "327": 1356,
+      "367": 21
+    },
+    "shorts": [],
+    "test_sha256": "c21a8b1af2258147b8a813528d0d274f00fc61e2637619faa991f232a0040fa2",
+    "unmatched": [],
+    "unprobed_conductive_groups": 0,
+    "unprobed_islands": [],
+    "version": "10.0.6"
+  },
+  "k9": {
+    "film_without_dates_sha256": {
+      "GR86_Rev1-B_Cu.gbl": "2b89ed36ca2c3a9bdc0a0481901edb5c9c98d828665dd2d1a86440839e9bd5a5",
+      "GR86_Rev1-F_Cu.gtl": "74724a74d4bfbe7537664fdc86a9130e2b7a91d5f492cbd9fcdcb973a8f6ec1e",
+      "GR86_Rev1-In1_Cu.g1": "ede49bf9ae86f63b926f6766c1506c9d67bf08a81bd3e470e412054f8432a14b",
+      "GR86_Rev1-In2_Cu.g2": "1a601816dfe71f9a66837c47500dd5884c9592197c276ab73e31b04eae730518",
+      "GR86_Rev1-In3_Cu.g3": "0dc131efcbe146b1da7a78e9c98ac20840088e9fdcb404fb51ac76af741b52db",
+      "GR86_Rev1-In4_Cu.g4": "d56f4ea0909cd49cb0fd0e833858efc95126a4962a8e7bb2f7dfe8563d37361c",
+      "GR86_Rev1-NPTH.drl": "bc766623d75b10c8b851554be3b7df91e2bc3d23beb9abb19b64b6d07a2035cf",
+      "GR86_Rev1-PTH.drl": "b43204649d77f4b5ef984930029c7a702efe22e102c33fab2715fa700a641eaf"
+    },
+    "layers": {
+      "1": 604,
+      "2": 580,
+      "3": 610,
+      "4": 571,
+      "5": 582,
+      "6": 602
+    },
+    "method": "absolute X/Y, flattened copper, subtracted drills and plated interfaces",
+    "nets": 324,
+    "opens": {},
+    "plated_barrels": 955,
+    "records": {
+      "317": 955,
+      "327": 1356,
+      "367": 21
+    },
+    "shorts": [],
+    "test_sha256": "c21a8b1af2258147b8a813528d0d274f00fc61e2637619faa991f232a0040fa2",
+    "unmatched": [],
+    "unprobed_conductive_groups": 0,
+    "unprobed_islands": [],
+    "version": "9.0.9"
+  },
+  "nearest": {
+    "CAN2_SCK": {
+      "count": 2,
+      "max_mm": 1.150702659
+    },
+    "SD_": {
+      "count": 44,
+      "max_mm": 3.501362005
+    },
+    "USB_D": {
+      "count": 13,
+      "max_mm": 1.817411995
+    }
+  },
+  "returns": {
+    "all_inventory": {
+      "actual high voltage antipad": 75,
+      "excess at clearance edge": 4,
+      "isolated reference DISPLAY_EFUSE_RTN": 7,
+      "isolated reference OIL_EFUSE_RTN": 25,
+      "own pin or via": 1706
+    },
+    "longest_clock_mm": 0.4505,
+    "longest_continuous_mm": 4.2718111,
+    "max_secondary_segment_mm": 0.0,
+    "primary_USB_nonlaunch_mm": 0.0,
+    "secondary_USB_nonlaunch_mm": 0.0,
+    "selected": {
+      "isolated display return": 15,
+      "local antipad": 638
+    },
+    "unclassified_by_original_clearances": 104
+  },
+  "status": "UNSELECTED HOLD"
+}

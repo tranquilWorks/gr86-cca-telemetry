@@ -54,11 +54,15 @@ def selection():
         'design/STACK.md','checks/si/stack-HOLD.csv','checks/si/stack-extrema-HOLD.csv',
         'sourcing/mix-HOLD.csv','sourcing/scenarios-HOLD.csv','sourcing/sensitivity-HOLD.csv',
         'sourcing/public-HOLD.json','sourcing/recheck-HOLD.csv',
-        'order/README.md','order/public-20261226-2357.csv','order/coverage-HOLD.csv',
+        'checks/si/stock-clock-HOLD.json','checks/si/stock-spi-HOLD.json','checks/si/stock-usb-HOLD.json',
+        'checks/si/stock-control-HOLD.json','checks/si/stock-oil-HOLD.json','checks/si/stock-films-HOLD.json',
+        'checks/si/stock-socket-HOLD.csv','checks/si/stock-mesh-HOLD.csv','checks/si/stock-wall-HOLD.csv',
+        'checks/si/stock-dielectric-HOLD.csv',
+        'order/public-20261226-2357.csv','order/README.md','order/public-20261227-0410.csv','order/coverage-HOLD.csv',
         'order/keys-HOLD.csv','order/triage-HOLD.csv','order/exceptions-HOLD.csv',
         'order/pilot2-HOLD.csv','order/pilot5-HOLD.csv','order/lot25-HOLD.csv',
         'order/pooled-HOLD.csv','order/stored-HOLD.csv','order/mix-HOLD.csv',
-        'order/history-HOLD.csv','order/balances-20261226-HOLD.csv',
+        'order/history-HOLD.csv','order/balances-20261227-HOLD.csv',
         'order/cost-HOLD.csv','order/estimate-HOLD.json',
         'order/indices-20261227.csv','order/break-even-HOLD.csv',
         'sourcing/ten-sites-20261227.csv','sourcing/ten-fit-HOLD.csv','sourcing/ten-split-HOLD.csv',
@@ -91,7 +95,27 @@ def manifest(root,items):
         rows.append(f'{h}  {n}\n')
     return ''.join(rows)
 
-def review(folder):
+def archive(folder, output, items):
+    # Package only the sealed review, including the internal instructions.
+    # A fixed timestamp keeps separate clean checkouts byte-comparable.
+    assert output.name.endswith('-HOLD.zip') and output.parent.is_dir()
+    assert not output.resolve().is_relative_to(E.parents[2]) and not output.is_symlink()
+    assert not output.resolve().is_relative_to(folder)
+    hashes=dict(items)
+    for name in ('START-HERE.md','HOLD.sha256'):
+        hashes[name]=digest(folder/name)
+    with zipfile.ZipFile(output,'x') as z:
+        for name in sorted(hashes):
+            entry=zipfile.ZipInfo(name)
+            entry.external_attr=0o100600 << 16
+            entry.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(entry,(folder/name).read_bytes())
+    with zipfile.ZipFile(output) as z:
+        assert z.namelist()==sorted(hashes)
+        assert all(hashlib.sha256(z.read(name)).hexdigest()==value for name,value in hashes.items())
+    print('Checked internal HOLD archive',len(hashes),digest(output))
+
+def review(folder, destination=None):
     items=selection()
     text=manifest(E,items)
     assert (Q/'internal-HOLD.sha256').read_text()==text,'reconcile the reviewed manifest'
@@ -105,20 +129,27 @@ def review(folder):
     assert manifest(folder,items)==text
     (folder/'HOLD.sha256').write_text(text)
     (folder/'START-HERE.md').write_text('# Internal review only · E9.21 HOLD\n\n'
-        'Open [the decision record](README.md) and [factory index](quote/README.md) alongside the matching engineering tree. '
+        'Start with [the order decision](README.md), [current cost and shortages](order/README.md), '
+        '[power limits](power/MEASURE.md) and [factory index](quote/README.md) alongside the matching engineering tree. '
         'No submissions, manufacture, purchasing or programming. '
         'The native board here binds the quote inputs. Use the complete project in Git for editing. '
-        'Historical references and linked instructions resolve in the repository.\n')
+        'Historical references and linked instructions resolve in the repository.\n\n'
+        'Verify from this folder with `sha256sum -c HOLD.sha256`. '
+        'Only the eight entries in `quote/HOLD.sha256` are proposed fabrication inputs. '
+        'The public stack trial is unselected. No alternate CAM is included.\n')
     print(len(items),'checked inputs, local review HOLD',hashlib.sha256(text.encode()).hexdigest())
+    if destination is not None:
+        archive(folder,destination,items)
 
 if __name__=='__main__':
     assert __debug__
     os.umask(0o077)
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--out',type=Path,help='new directory outside repository, private parent')
+    ap.add_argument('--archive',type=Path,help='new internal review archive ending in -HOLD.zip outside repository')
     o=ap.parse_args()
     if o.out:
         assert not o.out.is_symlink()
-        review(o.out.resolve())
+        review(o.out.resolve(),o.archive)
     else:
-        with tempfile.TemporaryDirectory() as d:review(Path(d)/'internal-HOLD')
+        with tempfile.TemporaryDirectory() as d:review(Path(d)/'internal-HOLD',o.archive)

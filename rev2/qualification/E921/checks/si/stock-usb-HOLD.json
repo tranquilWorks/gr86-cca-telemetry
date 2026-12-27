@@ -1,0 +1,157 @@
+{
+  "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+  "extraction_sha256": "b8d0ae67a47baf0d4e98c7b79b8848c046a43691efb2b42127163ec4a49c8bd3",
+  "fields": "b904c8dfd667bed7c5498abc754ba752c57bc86fb01505bb9ea4dd26cf77db04",
+  "gates": {
+    "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+    "cases": 1056,
+    "change_V": 3.2920862004237605e-06,
+    "extraction_sha256": "b8d0ae67a47baf0d4e98c7b79b8848c046a43691efb2b42127163ec4a49c8bd3",
+    "fine": 18,
+    "geometry": {
+      "USB-A-DM": [
+        {
+          "barrels": 4,
+          "mm": 70.22479293695878,
+          "sections_mm": "land=0.38699478 B.Cu=1.18145707 via=1.50200000 F.Cu=14.02346144 via=0.96900000 In3=23.49193374 via=0.53300000 B.Cu=25.10757000 via=1.50200000 F.Cu=1.44959415 land=0.07778175"
+        },
+        {
+          "barrels": 0,
+          "mm": 0.6717514421272213,
+          "sections_mm": "land=0.07071068 F.Cu=0.60104076"
+        },
+        {
+          "barrels": 1,
+          "mm": 4.3195798692519665,
+          "sections_mm": "F.Cu=1.59402648 via=1.50200000 B.Cu=1.15284271 land=0.07071068"
+        },
+        {
+          "barrels": 1,
+          "mm": 4.819332790675603,
+          "sections_mm": "F.Cu=2.09235804 via=1.50200000 B.Cu=1.15426407 land=0.07071068"
+        }
+      ],
+      "USB-A-DP": [
+        {
+          "barrels": 4,
+          "mm": 71.61628252372334,
+          "sections_mm": "land=0.40669216 B.Cu=2.62279121 via=1.50200000 F.Cu=11.79443904 via=0.96900000 In3=23.80934846 via=0.53300000 B.Cu=27.52563298 via=1.50200000 F.Cu=0.89547698 land=0.05590170"
+        },
+        {
+          "barrels": 1,
+          "mm": 2.6280407640085683,
+          "sections_mm": "land=0.00000000 F.Cu=0.74319805 via=1.50200000 B.Cu=0.38284271"
+        },
+        {
+          "barrels": 0,
+          "mm": 0.9835533905932738,
+          "sections_mm": "B.Cu=0.91284271 land=0.07071068"
+        },
+        {
+          "barrels": 0,
+          "mm": 1.4835533905932738,
+          "sections_mm": "B.Cu=1.41284271 land=0.07071068"
+        }
+      ],
+      "USB-B-DM": [
+        {
+          "barrels": 4,
+          "mm": 70.22479293695878,
+          "sections_mm": "land=0.38699478 B.Cu=1.18145707 via=1.50200000 F.Cu=14.02346144 via=0.96900000 In3=23.49193374 via=0.53300000 B.Cu=25.10757000 via=1.50200000 F.Cu=1.44959415 land=0.07778175"
+        },
+        {
+          "barrels": 0,
+          "mm": 0.6717514421272213,
+          "sections_mm": "land=0.07071068 F.Cu=0.60104076"
+        },
+        {
+          "barrels": 1,
+          "mm": 4.819332790675603,
+          "sections_mm": "F.Cu=2.09235804 via=1.50200000 B.Cu=1.15426407 land=0.07071068"
+        },
+        {
+          "barrels": 1,
+          "mm": 4.3195798692519665,
+          "sections_mm": "F.Cu=1.59402648 via=1.50200000 B.Cu=1.15284271 land=0.07071068"
+        }
+      ],
+      "USB-B-DP": [
+        {
+          "barrels": 4,
+          "mm": 71.61628252372334,
+          "sections_mm": "land=0.40669216 B.Cu=2.62279121 via=1.50200000 F.Cu=11.79443904 via=0.96900000 In3=23.80934846 via=0.53300000 B.Cu=27.52563298 via=1.50200000 F.Cu=0.89547698 land=0.05590170"
+        },
+        {
+          "barrels": 1,
+          "mm": 2.6280407640085683,
+          "sections_mm": "land=0.00000000 F.Cu=0.74319805 via=1.50200000 B.Cu=0.38284271"
+        },
+        {
+          "barrels": 0,
+          "mm": 1.4835533905932738,
+          "sections_mm": "B.Cu=1.41284271 land=0.07071068"
+        },
+        {
+          "barrels": 0,
+          "mm": 0.9835533905932738,
+          "sections_mm": "B.Cu=0.91284271 land=0.07071068"
+        }
+      ]
+    },
+    "screen": {
+      "low_R_rx_A": {
+        "excursion_V": 0.29787734103798,
+        "max_skew_ps": 20.000000000000018,
+        "receiver_3p60_spare_V": -0.15788063312418044,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 10.083
+      },
+      "low_R_rx_B": {
+        "excursion_V": 0.29969423018072,
+        "max_skew_ps": 20.000000000000018,
+        "receiver_3p60_spare_V": -0.1596975222669204,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 10.083
+      },
+      "rx_A": {
+        "excursion_V": 0.11667783725572037,
+        "max_skew_ps": 51.9999999999996,
+        "receiver_3p60_spare_V": 0.02331887065807922,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 11.219
+      },
+      "rx_B": {
+        "excursion_V": 0.11842669722439968,
+        "max_skew_ps": 51.9999999999996,
+        "receiver_3p60_spare_V": 0.021570010689399913,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 11.216999999999999
+      },
+      "tx_A": {
+        "excursion_V": 0.0,
+        "max_skew_ps": 27.99999999999958,
+        "receiver_3p60_spare_V": null,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 10.381
+      },
+      "tx_B": {
+        "excursion_V": 0.0,
+        "max_skew_ps": 28.00000000000047,
+        "receiver_3p60_spare_V": null,
+        "single_mid_crossings": true,
+        "slowest_settle_ns": 10.383000000000001
+      }
+    },
+    "status": "UNSELECTED HOLD"
+  },
+  "si/usb-fine-HOLD.csv": {
+    "digest": "f34b5c164807f83155140fe6d2adc5563851245e8f8f462111c42fba17379bc6",
+    "rows": 18
+  },
+  "si/usb-steps-HOLD.csv": {
+    "digest": "0771122b5fc9bea9a215171e27fc1e382ea252d9218b77c9719acd8991d87566",
+    "rows": 1056
+  },
+  "stage": "usb",
+  "status": "UNSELECTED HOLD"
+}

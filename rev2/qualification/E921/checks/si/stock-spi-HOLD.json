@@ -1,0 +1,165 @@
+{
+  "50": {
+    "delta": {
+      "far_excursion_V": 0.00016024162022021393,
+      "settled_ns": 0.00437500000000135
+    },
+    "fine_cases": 69,
+    "fine_sha256": "26f43125a883f40cc7923d90caa5a6cc16b772ec1e13b15859f03d75b2873c03",
+    "stats": {
+      "0": {
+        "I_O_screen_remaining_V": -1.46791158043512,
+        "avg_4p02MHz_mW": 1.821156958128214e-05,
+        "crossings": 1,
+        "peak_V": 1.76791158043512,
+        "peak_mW": 0.0014544304644311652,
+        "single_edge_nJ": 2.2651205946868333e-06,
+        "worst_end_3p60_spare_V": -1.62791158043512
+      },
+      "22": {
+        "I_O_screen_remaining_V": -0.2518879180217402,
+        "avg_4p02MHz_mW": 1.6744184952965626,
+        "crossings": 1,
+        "peak_V": 0.5518879180217402,
+        "peak_mW": 113.1982480402844,
+        "single_edge_nJ": 0.20826100687768193,
+        "worst_end_3p60_spare_V": -0.4118879180217402
+      },
+      "54.6": {
+        "I_O_screen_remaining_V": 0.2986487766838001,
+        "avg_4p02MHz_mW": 2.2581204719485313,
+        "crossings": 1,
+        "peak_V": 0.001351223316199901,
+        "peak_mW": 109.65831414810586,
+        "single_edge_nJ": 0.28086075521747905,
+        "worst_end_3p60_spare_V": 0.1386487766838001
+      },
+      "56": {
+        "I_O_screen_remaining_V": 0.2987436386664797,
+        "avg_4p02MHz_mW": 2.271817203728507,
+        "crossings": 1,
+        "peak_V": 0.0012563613335202905,
+        "peak_mW": 108.8385576527885,
+        "single_edge_nJ": 0.28256432882195365,
+        "worst_end_3p60_spare_V": 0.13874363866647973
+      },
+      "57.4": {
+        "I_O_screen_remaining_V": 0.2988555541345399,
+        "avg_4p02MHz_mW": 2.285019233619657,
+        "crossings": 1,
+        "peak_V": 0.0011444458654600665,
+        "peak_mW": 108.00877870968043,
+        "single_edge_nJ": 0.2842063723407534,
+        "worst_end_3p60_spare_V": 0.13885555413453995
+      },
+      "timing": {
+        "remaining": {
+          "SDI_hold_ns": 94.33060945273633,
+          "SDI_setup_ns": 94.59060945273633,
+          "SDO_budget_for_MCU_and_skew_ns": 54.988109452736325,
+          "deselect_ns": 713.6962185929648,
+          "frequency_MHz": 12.98,
+          "high_Z_before_reselect_ns": 464.55493718592965,
+          "high_idle_ns": 715.8112185929648,
+          "high_low_ns": 79.33060945273633,
+          "oscillator_MHz": 4.4375,
+          "period_ns": 189.75621890547265,
+          "rise_fall_ns": 83.325,
+          "select_ns": 841.4393592964824
+        },
+        "settle_ns": {
+          "CAN2-CS": 22.9325,
+          "CAN2-MISO": 24.3425,
+          "CAN2-MOSI": 24.787499999999998,
+          "CAN2-SCK": 25.0475
+        }
+      }
+    },
+    "step_cases": 1920,
+    "step_sha256": "033442ab33761af002747a754dfb2ea0988599827d1cf1fa0d69d8d349dd249c"
+  },
+  "70": {
+    "delta": {
+      "far_excursion_V": 0.000205719832539919,
+      "settled_ns": 0.004375000000999663
+    },
+    "fine_cases": 68,
+    "fine_sha256": "3802eb01438a35c50b6b4861d6a2c35416d66800dc1f9c0531a86d71cfdf3ad5",
+    "stats": {
+      "0": {
+        "I_O_screen_remaining_V": -1.78476003706174,
+        "avg_4p02MHz_mW": 1.821156958128214e-05,
+        "crossings": 1,
+        "peak_V": 2.08476003706174,
+        "peak_mW": 0.0014544304644311652,
+        "single_edge_nJ": 2.2651205946868333e-06,
+        "worst_end_3p60_spare_V": -1.94476003706174
+      },
+      "22": {
+        "I_O_screen_remaining_V": -0.6030892767346401,
+        "avg_4p02MHz_mW": 1.6744184952965626,
+        "crossings": 1,
+        "peak_V": 0.9030892767346401,
+        "peak_mW": 113.1982480402844,
+        "single_edge_nJ": 0.20826100687768193,
+        "worst_end_3p60_spare_V": -0.7630892767346401
+      },
+      "54.6": {
+        "I_O_screen_remaining_V": 0.2941159471992998,
+        "avg_4p02MHz_mW": 2.2581204719485313,
+        "crossings": 1,
+        "peak_V": 0.005884052800700181,
+        "peak_mW": 109.65831414810586,
+        "single_edge_nJ": 0.28086075521747905,
+        "worst_end_3p60_spare_V": 0.13411594719929984
+      },
+      "56": {
+        "I_O_screen_remaining_V": 0.29613869580980035,
+        "avg_4p02MHz_mW": 2.271817203728507,
+        "crossings": 1,
+        "peak_V": 0.003861304190199628,
+        "peak_mW": 108.8385576527885,
+        "single_edge_nJ": 0.28256432882195365,
+        "worst_end_3p60_spare_V": 0.1361386958098004
+      },
+      "57.4": {
+        "I_O_screen_remaining_V": 0.2970991450998003,
+        "avg_4p02MHz_mW": 2.285019233619657,
+        "crossings": 1,
+        "peak_V": 0.0029008549001996895,
+        "peak_mW": 108.00877870968043,
+        "single_edge_nJ": 0.2842063723407534,
+        "worst_end_3p60_spare_V": 0.1370991450998003
+      },
+      "timing": {
+        "remaining": {
+          "SDI_hold_ns": 94.33060945273633,
+          "SDI_setup_ns": 94.59060945273633,
+          "SDO_budget_for_MCU_and_skew_ns": 54.988109452736325,
+          "deselect_ns": 713.6962185929648,
+          "frequency_MHz": 12.98,
+          "high_Z_before_reselect_ns": 464.55493718592965,
+          "high_idle_ns": 715.8112185929648,
+          "high_low_ns": 79.33060945273633,
+          "oscillator_MHz": 4.4375,
+          "period_ns": 189.75621890547265,
+          "rise_fall_ns": 83.325,
+          "select_ns": 841.4393592964824
+        },
+        "settle_ns": {
+          "CAN2-CS": 22.9325,
+          "CAN2-MISO": 24.3425,
+          "CAN2-MOSI": 24.787499999999998,
+          "CAN2-SCK": 25.0475
+        }
+      }
+    },
+    "step_cases": 1920,
+    "step_sha256": "2a6a80273d4363ceb6169439b8f79d38cbf2093a9a6604523c28f053aa4b5fd0"
+  },
+  "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+  "extraction_sha256": "b8d0ae67a47baf0d4e98c7b79b8848c046a43691efb2b42127163ec4a49c8bd3",
+  "fields": "b904c8dfd667bed7c5498abc754ba752c57bc86fb01505bb9ea4dd26cf77db04",
+  "stage": "spi",
+  "status": "UNSELECTED HOLD"
+}

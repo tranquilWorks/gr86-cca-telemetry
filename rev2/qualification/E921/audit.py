@@ -1,5 +1,6 @@
 """E9.21 replay for the review kit. No station, account or hardware access."""
 import csv
+from io import StringIO
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
@@ -128,11 +129,26 @@ elif gate == 'market':
     check('order/history.py')
     check('order/inquiry.py')
     check('order/test_pilot.py')
-    recent=Path('order/public-20261226-2357.csv')
+    recent=Path('order/public-20261227-0410.csv')
     if 'JLC_ORDER_PAGES' in os.environ:
         sys.path.insert(0, str(E/'factory'))
         import catalogue
-        assert catalogue.capture(table('factory/lots-HOLD.csv'), Path(os.environ['JLC_ORDER_PAGES'])) == recent.read_bytes()
+        pages=Path(os.environ['JLC_ORDER_PAGES'])
+        # The original catalogue reader stamps its December 26 baseline on
+        # every row. Re-extract the new pages with the kit's dated reader.
+        # Bind the day to the original live receipts, never to replay time.
+        receipt=table(pages/'coverage.csv')
+        assert len(receipt)==217 and {r['observed'] for r in receipt}=={'2026-12-27'}
+        assert all(r['state']=='PUBLIC_ONLY' and not r['reason'] for r in receipt)
+        check(KIT/'tools/jlc_refresh.py','--pages',pages,'--observed','2026-12-27',
+              '--intake',E/'factory/intake-20261226-HOLD.csv','--out',WORK/'recapture',cwd=ROOT)
+        assert (WORK/'recapture/coverage.csv').read_bytes()==(pages/'coverage.csv').read_bytes()
+        assert (WORK/'recapture/public.csv').read_bytes()==(pages/'public.csv').read_bytes()==recent.read_bytes()
+        raw=catalogue.capture(table('factory/lots-HOLD.csv'),pages)
+        for old,new in zip(csv.DictReader(StringIO(raw.decode())),table(recent),strict=True):
+            assert old.pop('observed_UTC')==catalogue.OBSERVED=='2026-12-26'
+            assert new.pop('observed_UTC')=='2026-12-27'
+            assert old==new
     current=json.loads(Path('order/estimate-HOLD.json').read_bytes())
     check(KIT/'tools/sourcing.py','--factory',E/'factory','--intake',E/'factory/intake-20261226-HOLD.csv',
           '--public', recent.resolve(),'--out',WORK/'single-start',cwd=ROOT)
@@ -148,7 +164,7 @@ elif gate == 'market':
            m['lines'], n, 'Rejoin public identities against both 25-board starts and check duplicate allocations',
            -n, 'unquoted MPNs', 'factory/public-20261226-HOLD.csv','factory/routes-HOLD.csv','factory/lots-HOLD.csv',
            'sourcing/public-HOLD.json','sourcing/priorities-HOLD.csv','sourcing/recheck-HOLD.csv',
-           'order/balances-20261226-HOLD.csv','order/history-HOLD.csv',
+           'order/balances-20261227-HOLD.csv','order/history-HOLD.csv',
            str(recent),'order/inquiry-HOLD.csv','order/keys-HOLD.csv','order/exceptions-HOLD.csv','order/coverage-HOLD.csv',
            'order/triage-HOLD.csv','order/estimate-HOLD.json')
 
@@ -406,7 +422,7 @@ elif gate == 'factory':
     run('bash','access/replay.sh')
     check('factory/readback.py')
     check('quote/fill.py')
-    check('quote/package.py','--out',WORK/'internal-HOLD')
+    check('quote/package.py','--out',WORK/'internal-HOLD','--archive',WORK/'internal-HOLD.zip')
     q = json.loads(Path('quote/readback-HOLD.json').read_bytes())
     delta = q['library_approved']-q['placements']
     report('BLOCKED', f'{q["nets"]} plotted nets, {q["apertures"]} cuts. {q["library_approved"]}/{q["placements"]} accepted machine zeros',
@@ -449,6 +465,9 @@ elif gate == 'challenge':
     assert cpu == gpu
     # The public-stack comparison uses the same single device queue.
     check('design/stack.py')
+    # Independently reconstruct the unselected native option and check both
+    # sides of its failure boundaries. The selected board has its own full run.
+    check('design/stock/review.py')
     cases = table(B/'experiments/paired-rearm/cases-HOLD.csv')
     total = sum(int(x['samples']) for x in cases)
     subset = int(re.search(r"'released', (\d+),",cpu)[1])
@@ -459,6 +478,8 @@ elif gate == 'challenge':
            'Retain every overload and independent hardware limit',
            subset, total-subset, 'Recalculate coincident load classes on CPU and device and run product substitution controls',
            0,'CPU/CUDA classification summary differences','operator/product.py','parts.json','experiments/OVERLAP.md',
-           'design/STACK.md','checks/si/stack-HOLD.csv','checks/si/stack-extrema-HOLD.csv')
+           'design/STACK.md','checks/si/stack-HOLD.csv','checks/si/stack-extrema-HOLD.csv',
+           'checks/si/stock-dielectric-HOLD.csv','checks/si/stock-socket-HOLD.csv',
+           'checks/si/stock-control-HOLD.json','checks/si/stock-films-HOLD.json')
 else:
     raise ValueError(gate)

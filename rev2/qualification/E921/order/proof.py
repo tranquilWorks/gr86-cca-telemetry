@@ -45,7 +45,7 @@ def check():
     summary=Counter()
     proof={}
     n=0
-    for s in rows(O/'public-20261226-2357.csv'):
+    for s in rows(O/'public-20261227-0410.csv'):
         code=s['code']
         assert code in counts and code not in proof
         lot=lots[mpn[code]]

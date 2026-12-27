@@ -7,7 +7,7 @@ from decimal import Decimal as D
 import re
 import sys
 
-from pilot import O,F,index,read,require,save
+from pilot import CAPTURE,O,F,index,read,require,save
 
 
 def token(s):
@@ -42,7 +42,7 @@ def build(write=False):
     plans={key:index(O/(key+'-HOLD.csv'),'mpn') for key in ('pilot2','pilot5','lot25','pooled','stored')}
     reserve=plans['stored']
     old=index(F/'routes-HOLD.csv','mpn')
-    page=index(O/'public-20261226-2357.csv','code')
+    page=index(CAPTURE,'code')
     demand={m for m,x in reserve.items() if int(x['short_of_preorder']) or x['buy']!='1' or
             'UNCONFIRMED' in x['identity_process'] or 'PLATING' in x['identity_process']}
     require(demand==leads.keys(),'incomplete shortage recheck')

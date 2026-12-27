@@ -1,0 +1,34 @@
+{
+  "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+  "extraction_sha256": "b8d0ae67a47baf0d4e98c7b79b8848c046a43691efb2b42127163ec4a49c8bd3",
+  "fields": "b904c8dfd667bed7c5498abc754ba752c57bc86fb01505bb9ea4dd26cf77db04",
+  "gates": {
+    "artwork_sha256": "98dae20006828b12eaef90bca3c64457870a179a1d9667f0e372316a4cc4758e",
+    "cases": 1440,
+    "either_end_3p60_remaining_V": 0.023924330401429616,
+    "extraction_sha256": "b8d0ae67a47baf0d4e98c7b79b8848c046a43691efb2b42127163ec4a49c8bd3",
+    "far_excursion_V": 0.0018830639955398397,
+    "fine": 15,
+    "fine_change_V": 2.4098017700207035e-05,
+    "matched_reference_error_V": 3.4603075960149e-12,
+    "overlap_mm": {
+      "INT": 20.319168542752998,
+      "MOSI": 3.11831403497499
+    },
+    "receiver_3p60_remaining_V": 0.0337024892034108,
+    "receiver_abs_0p30_remaining_V": 0.19370248920341077,
+    "status": "UNSELECTED HOLD",
+    "victim_excursion_V": 0.106273412778889,
+    "victim_other_end_V": 0.11605157158087019
+  },
+  "si/coupled-HOLD.csv": {
+    "digest": "f4b221abf9e9b484fedba109fafcecf1664932721a289cfc4f345c1909585bd5",
+    "rows": 1440
+  },
+  "si/coupled-fine-HOLD.csv": {
+    "digest": "0de2f5e0a32264c9a2f779ca00a964867dfd011a3a50632383a6dfcd0a3f2456",
+    "rows": 15
+  },
+  "stage": "clock",
+  "status": "UNSELECTED HOLD"
+}

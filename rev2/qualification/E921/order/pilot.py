@@ -18,8 +18,8 @@ O = Path(__file__).resolve().parent
 E = O.parent
 F = E/'factory'
 Q = E/'quote'
-CAPTURE = O/'public-20261226-2357.csv'
-OBSERVED = date(2026,12,26)
+CAPTURE = O/'public-20261227-0410.csv'
+OBSERVED = date(2026,12,27)
 sys.path.insert(0, str(E.parents[1]/'reviews/B3-E9/1eaaa67/tools'))
 import procurement
 import brief
@@ -226,7 +226,7 @@ def case(name,starts,qty,items,coverage):
 def build(write=False):
     lots,search,process=population()
     current=index(CAPTURE,'code')
-    prior=index(E/'sourcing/recheck-HOLD.csv','code')
+    prior=index(O/'public-20261226-2357.csv','code')
     lookup={m:current[x['public_lookup']] for m,x in search.items()}
     require(current.keys()==prior.keys()=={p['code'] for p in lookup.values()} and len(current)==217,'capture map')
     require(all(p['observed_UTC']==OBSERVED.isoformat() and p['status']=='HOLD' for p in current.values()),'date')

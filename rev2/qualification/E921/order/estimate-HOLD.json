@@ -1,5 +1,5 @@
 {
-  "as_of_UTC": "2026-12-26",
+  "as_of_UTC": "2026-12-27",
   "basis": "USD components only. Public totals include blocked and historical list prices. No actual inventory, landed cost, storage or release is proven. Validate formal receipts separately.",
   "conditional_estimates": {
     "USD_pool": {
@@ -52,7 +52,7 @@
   "input_sha256": {
     "intake": "2c2220a551102647f2620d879d7131950f163b845d2ee40e33500bd2224a3740",
     "lots": "11faf493ea2918ecd1e83ec9ca13f4e36d8d43e13352be089a5ba2209385bc7b",
-    "public": "0275addf97ecdb7b3108b4ff9bdf0ecb54aeabd3cb6f1f63ec0c8341fdce5d2f"
+    "public": "2c90e9245a37ea8d5b4eaee4f5155f618996f7dac34872f5b434f2b66d560c61"
   },
   "lines": 217,
   "net_each": 11250,
@@ -63,7 +63,7 @@
     "datums-HOLD.csv": "f78eda7200c05a809203031545044bb3b7a216218849a64f861b0efffd3dfc98"
   },
   "public_dates": [
-    "2026-12-26"
+    "2026-12-27"
   ],
   "public_estimates": {
     "USD_A": {
@@ -138,10 +138,10 @@
     "MSL": 0,
     "audit": 0,
     "brand": 0,
-    "canPresaleNumber": 101,
+    "canPresaleNumber": 32,
     "code": 0,
     "fixture": 0,
-    "initialPrice": 1,
+    "initialPrice": 0,
     "isBuyComponent": 0,
     "leastPatchNumber": 0,
     "library": 0,
@@ -150,7 +150,7 @@
     "noBuyReason": 0,
     "package": 0,
     "preMinPurchaseNum": 0,
-    "price_USD": 2,
+    "price_USD": 0,
     "process": 0,
     "reel": 0,
     "source": 0,

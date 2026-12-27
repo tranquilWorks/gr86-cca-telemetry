@@ -133,14 +133,14 @@ def response(t,x,y,final=1.):
                 crossings=len(mid),first_half_ns=float(t[mid[0]+1]),stable_80_ns=float(valid(.8)),
                 rise_10_90_ns=float(valid(.9)-valid(.1)),settled_ns=float(t[bad[-1]+1]))
 
-def spi(legs,configs,dt=5):
+def spi(legs,configs,dt=5,*,high=50):
     for edge,items in itertools.groupby(configs,lambda c:c[0]):
         rows=list(items)
         for i in range(0,len(rows),8):
             subset=rows[i:i+8]
             deck=Deck(edge)
             for _,key,process,src,cap,r in subset:
-                fields={'F.Cu':(66,6.1),'B.Cu':(66,6.1),'In3':(50,7.1)}
+                fields={'F.Cu':(66,6.1),'B.Cu':(66,6.1),'In3':(high,7.1)}
                 if process=='low':fields={'F.Cu':(53,6.35),'B.Cu':(53,6.35),'In3':(41,7.25)}
                 else:assert process=='high'
                 deck.line(src,r,[transmission(s,fields) for s in legs[key]],cap)
@@ -444,6 +444,9 @@ def coupling(work,b,identity,write):
     legs=sections(b)
     interrupt(b,legs)
     fields,length=solve_fields(work,b,write)
+    coupled_screen(legs,fields,length,identity,write,check)
+
+def coupled_screen(legs,fields,length,identity,write,record):
     residual=validate_transform(legs,fields,length)
     cases=[]
     for edge in EDGES:
@@ -454,7 +457,7 @@ def coupling(work,b,identity,write):
                 for r in (0,56):cases.append((edge,src,cap,s,bk,'matched',0,r))
     rows=list(crosstalk(legs,fields,length,cases))
     assert len(rows)==1440
-    check('si/coupled-HOLD.csv',rows,write)
+    record('si/coupled-HOLD.csv',rows,write)
     pos=[v for v in rows if v['series_ohm']>50]
     assert all(v['crossings']==1 for v in pos)
     assert worst([v for v in rows if not v['series_ohm']],'far_excursion_V')>.30
@@ -464,7 +467,7 @@ def coupling(work,b,identity,write):
         items.update(points([v for v in pos if v['victim']==name and v['quiet_ohm']==z],columns,
                          ('victim_peak_V','victim_other_end_V','far_excursion_V','settled_ns')))
     fine=list(crosstalk(legs,fields,length,items.keys(),dt=1.25))
-    check('si/coupled-fine-HOLD.csv',fine,write)
+    record('si/coupled-fine-HOLD.csv',fine,write)
     assert all(r['crossings']==1 for r in fine)
     difference=max(abs(a[k]-w[k])for a,w in zip(items.values(),fine,strict=True)
                    for k in ('victim_peak_V','victim_other_end_V','far_excursion_V','near_excursion_V'))
@@ -473,7 +476,7 @@ def coupling(work,b,identity,write):
     print('Modal',length,'peak',peak,'victim',v,'other',worst(pos+fine,'victim_other_end_V'),'change',difference)
     any_end=max(peak,v,worst(pos+fine,'near_excursion_V'),worst(pos+fine,'victim_other_end_V'))
     assert any_end+difference<.14 and difference<.01
-    check('si/coupled-gates-HOLD.json',dict(**identity,cases=len(rows),matched_reference_error_V=residual,
+    record('si/coupled-gates-HOLD.json',dict(**identity,cases=len(rows),matched_reference_error_V=residual,
           fine=len(fine),overlap_mm=length,far_excursion_V=peak,victim_excursion_V=v,
           victim_other_end_V=worst(pos+fine,'victim_other_end_V'),fine_change_V=difference,
           receiver_3p60_remaining_V=.14-v-difference,receiver_abs_0p30_remaining_V=.30-v-difference,
@@ -489,6 +492,9 @@ def usb_experiment(work,b,identity,write):
     # USB and coupled runs use their own scratch for the field executable.
     fields,_=solve_fields(work,b,False)
     z=usb_geometry(b)
+    usb_screen(legs,z,fields,identity,write,check)
+
+def usb_screen(legs,z,fields,identity,write,record):
     cases=[]
     for edge in (4,10):
         for plug,cap,side,back,r in itertools.product('AB',(2,8),(0,1),(0,1),(21.45,22.,22.55)):
@@ -497,7 +503,7 @@ def usb_experiment(work,b,identity,write):
             for src in (15,28,37,40.5,44,45,49.5,52):cases.append((edge,plug,src,cap,side,back,r,True))
     rows=list(usb(legs,z,fields,cases))
     assert len(rows)==1056
-    check('si/usb-steps-HOLD.csv',rows,write)
+    record('si/usb-steps-HOLD.csv',rows,write)
     columns='edge_ns orientation source_ohm load_pF side back series_ohm direction'.split()
     items={}
     for direction,plug,adverse in itertools.product(('tx','rx'),'AB',(False,True)):
@@ -508,7 +514,7 @@ def usb_experiment(work,b,identity,write):
             items.update(points(matches,columns,[pol+'_far_excursion_V',pol+'_settled_ns','skew_half_ps']))
     finer=[(*params[:-1],params[-1]=='rx') for params in items]
     fine=list(usb(legs,z,fields,finer,dt=1))
-    check('si/usb-fine-HOLD.csv',fine,write)
+    record('si/usb-fine-HOLD.csv',fine,write)
     change=max(abs(v[pol+'_far_excursion_V']-q[pol+'_far_excursion_V'])
                for v,q in zip(items.values(),fine,strict=True) for pol in ('DP','DM'))
     print('USB cases and fine step',len(rows),len(fine),'change',change)
@@ -527,7 +533,7 @@ def usb_experiment(work,b,identity,write):
             stats[direction+'_'+plug]=dict(excursion_V=excursion,receiver_3p60_spare_V=rx_spare,
                 single_mid_crossings=True,max_skew_ps=worst(xs,'skew_half_ps'),
                 slowest_settle_ns=max(worst(xs,p+'_settled_ns') for p in ('DP','DM')))
-    check('si/usb-step-gates-HOLD.json',dict(**identity,cases=len(rows),fine=len(fine),
+    record('si/usb-step-gates-HOLD.json',dict(**identity,cases=len(rows),fine=len(fine),
           change_V=change,geometry=z,screen=stats),write)
 
 if __name__=='__main__':

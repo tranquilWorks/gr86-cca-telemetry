@@ -1,6 +1,6 @@
 # E9.21 first-article review · HOLD
 
-**Internal engineering only.** Neither the prototype nor lots A and B are cleared for upload or ordering. Start with the [23-sheet schematic](../checks/E921-HOLD.pdf), the [placement and polarity maps](../checks/placement-HOLD.pdf), the [cost and supply gates](../factory/CATALOGUE.md) and the [unsent process inquiry](../factory/RFQ.md). The editable project and the films retain the historical GR86_Rev1 filename. Identity comes from the [readback](readback-HOLD.json) and [file hashes](HOLD.sha256).
+**Internal engineering only.** Neither the prototype nor lots A and B are cleared for upload or ordering. Start with the [23-sheet schematic](../checks/E921-HOLD.pdf), the [placement and polarity maps](../checks/placement-HOLD.pdf), the [current costs and shortages](../order/README.md) and the [unsent process inquiry](../factory/RFQ.md). The editable project and the films retain the historical GR86_Rev1 filename. Identity comes from the [readback](readback-HOLD.json) and [file hashes](HOLD.sha256).
 
 ## Manufacturing review
 
@@ -19,7 +19,7 @@ The [existing inquiry](../factory/RFQ.md) gives the minimum selective fallback. 
 
 ## Rebuild and review
 
-From E921 in the pinned environment run `bash design/replay.sh` for fresh native and dual-plot checks plus delivered-file readback. Run `python3 -B quote/package.py` for a temporary internal packet, or add `--out /absolute/private/new-directory` outside the repository to retain one. The packet includes references to the complete engineering tree. It contains no automated submission or programming action. Validate it using `sha256sum -c HOLD.sha256` inside the packet. Rebuild on any identity or disposition change.
+From E921 in the pinned environment run `bash design/replay.sh` for fresh native and dual-plot checks plus delivered-file readback. Run `python3 -B quote/package.py` for a temporary internal packet, or add `--out /absolute/private/new-directory` outside the repository to retain one. Add `--archive /absolute/private/E921-internal-HOLD.zip` to create and read back a new private ZIP. Keep this review archive separate from the nested CAM archive. The packet includes references to the complete engineering tree. It contains no automated submission or programming action. Validate it using `sha256sum -c HOLD.sha256` inside the packet. Rebuild on any identity or disposition change.
 
 Follow the [inspection sequence](../bench/first-article/ITP.md) and [acceptance sequence](../bench/first-article/ATP.md) only after separate authorization. Inspect U401's bare lands before owner fit. Preserve all HOLD states and image and station checks.
 

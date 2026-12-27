@@ -4,6 +4,14 @@
 
 [Reproduce the audit](VERIFY.md) · [Printed sheets](checks/E921-HOLD.pdf) · [Placement](checks/placement-HOLD.pdf) · [H2 wiring](interfaces/H2-HOLD.pdf) · [Power decisions](power/README.md) · [Pilot and lot pricing](order/README.md) · [First article](bench/first-article/README.md)
 
+## Order decision, December 27
+
+**Do not spend against the current BOM.** On the December 27 04:10 UTC public check, 69 of 217 factory parts lacked the indicated assembly quantity even for two units. Neither the two-board comparison of $1,453.78 nor the two-start estimate of $240.33 per board includes PCB, shipping, tax or every factory charge. Even the nine best indexed Global price leads together would leave about $222 per board under the assumptions in [the cost review](order/README.md). Confirm an acceptable delivered price before considering a pilot.
+
+1. **Before a pilot decision**, obtain [component and vehicle bounds](power/MEASURE.md), especially installed capacitance, launch current, reverse conduction and inlet behavior. The SD switch reaches 279.24 mA against 244 mA during modeled host unloading. [Moving the socket feed](power/BRANCH.md) introduces other violations. The [public stack reroute](design/STACK.md) leaves the overload and fails a wider USB tolerance challenge.
+2. **In parallel**, resolve [supplier questions](factory/RFQ.md) on the exact artwork and [matched parts](order/inquiry-HOLD.csv). Confirm all 450 placements including C407, U401 left open, actual allocation, panel, enclosure and delivery. A pilot quote establishes neither availability six months later nor approval for series production.
+3. **Only after a separate prototype decision**, use one instrumented sample within the confirmed minimum order and keep a second for comparison if the supplier allows two. Apply the [inspection and acceptance sequence](bench/first-article/ITP.md) to actual serials. Capture the coupled power and clock transitions, all three display routes, oil and USB thresholds, heat and road behavior. Keep both lots pending those results, full qualification, price and fresh allocations.
+
 ## What changed
 
 - [Four factory MPNs](sourcing/DECISIONS.md) change. C177 and D101 move to machine-placement leads. R203 and R1407 share grades already used on the board, subject to acceptance. The two dedicated patterns, R203 move and local reset reroute retain all 1,390 pin assignments. C1105 now shows the fitted 50 V rating. The combined public price change is −$3.35 per board pooled. One manual SMT flag remains at F1101.
