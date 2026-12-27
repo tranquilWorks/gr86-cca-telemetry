@@ -1,8 +1,12 @@
-# GR86 Rev 2 • E9.22 • Two-board pilot
+# GR86 Rev 2 · E922 protection update
 
-**[Run the overnight design assignment](B3-E9/1453e99/PILOT.md)** · [Private JLCPCB quote instructions](B3-E9/1453e99/JLC.md) · [Local parts check](B3-E9/1453e99/pick.py)
+**[Active local assignment](B3-E9/58abc56/PROTECTION.md)** · [H2 fuse schedule](../qualification/E922/H2.md) · [Comparison tool](B3-E9/58abc56/check.py)
 
-Start from `1453e99` on `design/asc-r2d-e922-pilot`. Simplify the actual circuit, preserve the track logger and deliver one checked, orderable design. The new assignment replaces the older work queues on this branch. The prior boards and results below are historical. No pilot has been purchased or approved.
+Use the current `design/asc-r2d-e922-pilot` tip. Control hardware is at `58abc56`. Limit changes to the two OV clamps and the harness fuse. Keep ordering on hold. Earlier work queues below are historical.
+
+## Previous E922 pilot brief
+
+[Original scope](B3-E9/1453e99/PILOT.md) · [Quote instructions](B3-E9/1453e99/JLC.md) · [Parts check](B3-E9/1453e99/pick.py)
 
 ## GR86 Rev 2 · E9.21 · engineering HOLD
 
