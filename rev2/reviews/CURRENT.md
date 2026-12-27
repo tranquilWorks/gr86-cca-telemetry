@@ -1,12 +1,12 @@
 # GR86 Rev 2 · E9.21 · engineering HOLD
 
-[Updated pilot options and supplier exceptions](../qualification/E921/order/README.md) include two and five board starts. The two-board comparison is $1,453.78 before exclusions. It still has 69 lines below required assembly quantities.
+[Download the offline parts viewer](B3-E9/1eaaa67/E921-REVIEW-HOLD.html) to search by designator, MPN or JLCPCB code. [Pilot and annual comparisons](../qualification/E921/order/README.md) include owner GPS, indicative assembly and example PCB prices. Two assembled units cost an estimated $1,657.54–1,707.32 combined, with 69 assembly shortages. Two starts of 25 average $251.24–253.79 per unit before exclusions. The custom PCB and all 217 supplier lines lack current quotes.
 
-**Do not order the first article or either production lot.** [Decision and evidence needed](B3-E9/1eaaa67/RESULTS.md) · [Resume checkpoint](B3-E9/1eaaa67/PROGRESS.md) · [Paired results](B3-E9/1eaaa67/E921-HOLD.json)
+**Do not order the first article or either production lot.** [Decision and evidence needed](B3-E9/1eaaa67/RESULTS.md) · [Resume checkpoint](B3-E9/1eaaa67/PROGRESS.md) · [Paired results](B3-E9/1eaaa67/E921-ORDER-HOLD.json)
 
-The [E9.21 candidate](../qualification/E921/README.md) at `46f7a376da78514fc500265aa48257d890195077` supersedes issue 257 for engineering review. Two fresh audits agreed on 5 scoped passes, 8 failures, 5 blocks and 2 conditional results. The power, display age, unscreened USB threshold, physical and supplier limits remain open. The held package estimates $217.41 in pooled factory parts per board before assembly. No supplier acceptance or release is implied.
+Two clean audits of [control 258](../qualification/E921/README.md) at `06862232c64b884c2ffa9a05b482b2b4925683c7` agreed on five scoped passes, eight failures, five blocked and two conditional results. Power, Monitor age, the unscreened USB threshold, supplier confirmation and all 16 physical gates remain open. U401 is the only owner installation. The [prior receipts](B3-E9/1eaaa67/E921-HOLD.json) are retained.
 
-[Printed sheets](../qualification/E921/checks/E921-HOLD.pdf) · [Placements](../qualification/E921/checks/placement-HOLD.pdf) · [Internal packet](../qualification/E921/quote/README.md) · [Cost](../qualification/E921/sourcing/ORDER.md) · [Power measurements](../qualification/E921/power/MEASURE.md) · [Verification](../qualification/E921/VERIFY.md)
+[Printed sheets](../qualification/E921/checks/E921-HOLD.pdf) · [Placements](../qualification/E921/checks/placement-HOLD.pdf) · [Internal packet](../qualification/E921/quote/README.md) · [Cost](../qualification/E921/order/README.md) · [Power measurements](../qualification/E921/power/MEASURE.md) · [Verification](../qualification/E921/VERIFY.md)
 
 [Standing assignment](B3-E9/1eaaa67/PERSISTENT.md) · [Product](B3-E9/1eaaa67/PRODUCT.md) · [Sourcing scope](B3-E9/1eaaa67/PROCUREMENT.md) · [Independent starting findings](B3-E9/1eaaa67/INDEPENDENT.md) · [Electrical scope](B3-E9/1eaaa67/ELECTRICAL.md) · [Audit rules](B3-E9/1eaaa67/AUDIT.md)
 
