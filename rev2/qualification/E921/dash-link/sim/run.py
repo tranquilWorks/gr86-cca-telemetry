@@ -47,6 +47,8 @@ def main():
         subprocess.run([three,'--cadence',samples],check=True)
         archived=HERE/'monitor-cadence-HOLD.csv'
         assert samples.read_bytes()==archived.read_bytes()
+        subprocess.run([three,'--fast',samples],check=True)
+        assert samples.read_bytes()==(HERE/'monitor-fast-HOLD.csv').read_bytes()
 
         # Fresh processes share only NVS. Hardware I/O is stubbed, Arduino entry points,
         # USB command/capture code, the radio client and the CCA publish functions are real.

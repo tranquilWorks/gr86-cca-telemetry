@@ -24,6 +24,9 @@ NimBLEAdvertising* advertising = nullptr;
 NimBLECharacteristic* config = nullptr;
 std::mutex guard;
 Snapshot view;
+// Keep only the last displayed precision across withdrawals and BLE
+// restarts. A cached word can arrive again after any of those events.
+int lastOilTenth = -1;
 unsigned requested = count;
 uint16_t peer = none;
 uint32_t generation = 0;
@@ -119,7 +122,16 @@ bool valid(Field id, int32_t value) {
 }
 
 void acceptValues(const uint8_t* p, size_t n, uint64_t now) {
-    if (view.phase != Phase::active || !n || n > 20 || n % 5) return;
+    if (view.phase != Phase::active) return;
+    // A malformed group may have contained a withdrawal. A repeated
+    // pressure ID has no ordering information. Do not show either copy.
+    if (!n || n > 20 || n % 5) {
+        view.field[pressure] = {};
+        return;
+    }
+    unsigned pressureWords = 0;
+    for (size_t i = 0; i < n; i += 5) pressureWords += p[i] == pressure + 1;
+    if (pressureWords > 1) view.field[pressure] = {};
     // Clear timing from the previous lap before applying any new fields in this same write.
     // RaceChrono may group up to four IDs in any order.
     for (int pass = 0; pass < 2; ++pass) {
@@ -133,6 +145,20 @@ void acceptValues(const uint8_t* p, size_t n, uint64_t now) {
             const int32_t value = int32_t(raw);
             const bool available = valid(field, value);
             const auto& old = view.field[field];
+            if (field == pressure) {
+                if (pressureWords > 1) continue;
+                // RaceChrono can resend an unchanged field on our refresh
+                // request. It supplies no evidence of another conversion.
+                if (available) {
+                    const int tenth = int(value / 6.894757293 + 0.5);
+                    if (tenth == lastOilTenth) continue;
+                    lastOilTenth = tenth;
+                }
+            }
+            if (field == rpm) {
+                if (!available) view.priorRpm = {};
+                else if (old.available && value != old.value) view.priorRpm = old;
+            }
             if (field == lap && (!available || !old.available || value != old.value)) {
                 view.field[current] = {};
                 view.field[delta] = {};
@@ -171,12 +197,13 @@ class Characteristics final : public NimBLECharacteristicCallbacks {
         else if (!(bits & 2)) reset(tx.pending ? Phase::reconnect : Phase::waitingSubscription);
     }
     void onWrite(NimBLECharacteristic* ch, NimBLEConnInfo& info) override {
+        const auto received = dashlink::nowMs();
         const auto bytes = ch->getValue();
         std::lock_guard<std::mutex> lock(guard);
         if (peer != info.getConnHandle()) return;
         const auto now = dashlink::nowMs();
         if (ch == config) acceptResult(bytes.data(), bytes.size(), now);
-        else acceptValues(bytes.data(), bytes.size(), now);
+        else acceptValues(bytes.data(), bytes.size(), received);
     }
 } characteristics;
 

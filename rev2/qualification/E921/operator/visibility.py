@@ -58,6 +58,7 @@ def assess(data,interval,camera,truths,error):
     previous=None
     blank=None
     last_oil=0
+    earliest_oil=0
     for row in camera:
         t=whole(row[0])
         if previous is None:require(t+error<a,'camera preroll')
@@ -79,12 +80,21 @@ def assess(data,interval,camera,truths,error):
             source,expected=truths[i][idx]
             require(t-source>=2*error and y==expected,'glyph or causality mismatch')
             if i==0:
-                if last_oil and source!=last_oil:
-                    # The old glyph could persist until this first
-                    # observed replacement, even with the same value.
+                if earliest_oil:
+                    # Charge through this exposure even on replacement.
                     ages=max(ages,t-last_oil+2*error)
-                last_oil=source
-                ages=max(ages,t-source+2*error)
+                if seen[i]!=y:
+                    # The camera only proves a change of glyph. Assign
+                    # each run to the earliest causal subsequence of the
+                    # independent stimulus. A skipped identical candidate
+                    # cannot be ruled out by relabeling with a newer ID.
+                    earliest_oil+=1
+                    while earliest_oil<idx and truths[i][earliest_oil][1]!=y:
+                        earliest_oil+=1
+                    require(earliest_oil<=idx and truths[i][earliest_oil][1]==y,
+                            'ambiguous oil order')
+                    last_oil=truths[i][earliest_oil][0]
+                ages=max(ages,t-last_oil+2*error)
                 require(ages<=250000,'stale pressure')
             if in_window:
                 require(seen[i] is not None,'no numeric preroll')

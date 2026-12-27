@@ -1,0 +1,12 @@
+upstream_ms,phone_period_ms,render_ms,rpm_min,pressure_min,rpm_span20_ms,pressure_span20_ms,max_oil_draw_age_ms,max_rpm_draw_age_ms,render_errors,blank_decisions,max_to_callback_ms,tail_ms,service,decision
+0,20,30,33,33,600,600,19,29,0,0,0,50,met,within
+20,20,30,33,33,600,600,39,49,0,0,20,70,met,within
+35,20,30,33,33,600,600,59,69,0,0,40,90,met,within
+35,30,30,33,33,600,600,79,79,0,0,50,100,met,within
+35,40,30,25,25,810,810,79,79,0,0,40,90,met,within
+35,60,30,16,16,1200,1200,80,99,0,19000,40,90,miss,within
+0,24,30,33,33,600,600,39,45,0,0,16,66,met,within
+35,24,30,33,33,600,600,75,81,0,0,52,102,met,within
+35,23,30,33,33,600,600,76,83,0,0,54,104,met,within
+35,26,30,33,33,600,600,79,83,0,0,54,104,met,within
+260,20,30,33,33,600,600,279,289,0,0,260,310,met,stale

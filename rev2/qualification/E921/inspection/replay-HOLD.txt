@@ -781,7 +781,7 @@ E99 | A07 matching phase transcripts with duplicate installed boot across retest
 E99 | S3 A01 uncited, renamed, metadata-only, shifted, re-encoded, repeated ID and backdated captures rejected
 E99 | S3 fresh A01 measurement and original scope accepted for review after failed seal
 PASS unchanged failed evidence blocked, new A01 capture allowed
-Full parent and child SHA256 d7804119eb7c04345ecb6ec30272713685ad5267fec20729a363127e33913f3c 4000dd7f3eca61c24045f32521175e231008bfb6e8e5eb74906e07871962f9c9
+Full parent and child SHA256 9cb63036d70f32d823aef4ad1d0677eb461abb30670d72b84406d21309c69b99 d2ff5efa8f321f3f0e92e2e39f88035bb0bfa48f3f9acb8ee89794b7c54d38ed
 PASS resealed ancestor conflicts and first-pass credit after A01 failure blocked
 E99 | S3 grandparent replay rejected, three generations with distinct measurements admitted
 PASS missing scope_power, altered reset_and_rail, symbolic links and altered grandparent blocked
@@ -1786,15 +1786,15 @@ $ python3 -B experiments/overlap_trial.py
 Warm PG supplement. Both positive controls, 82 refusals. HOLD
 exit=0
 $ python3 -B operator/visibility_trial.py
-PASS three 60 s A06 camera controls, 23 refusals, boundary and live CLI. Synthetic HOLD.
+PASS three 60 s A06 camera controls, 26 refusals, boundary and live CLI. Synthetic HOLD.
 exit=0
 $ python3 -B images/verify.py
 PASS logger source a8d94ee8db2e86e2c29ce0a75b0e98557f4a9a70e27ea1afa97a2842a8d8c638 profile 7 H2 58 manifest pins
 PASS GR1 source ID a8d94ee8db2e86e2 at byte 200284
 PASS logger 877712 application bytes 2464624 slot bytes free application SHA256 c915bbacd32b38d87cf1bad58adf4a72b6d0a59964be1c8bbc56932d80ece830
 PASS logger 8 MiB expected readback SHA256 e95bcf74cdb8e4bc60cd2895d2150f47d2bce26ac124f717563f3f8d005aa3a8
-PASS display 710736 application bytes 2631600 slot bytes free application SHA256 5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46
-PASS display 16 MiB expected readback SHA256 ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e
+PASS display 711168 application bytes 2631168 slot bytes free application SHA256 a6c9d39d779906baadd3b13ee98fd77a0e04a6b67f9fcc05b4212f2320814246
+PASS display 16 MiB expected readback SHA256 40e82e74ff8d313633bf980fffc584b81cf5ec1228a2ea03d96ebcd48b23b0e8
 Verified two targets and 44 negative cases
 HOLD offline reconstruction only. No device or manufacturing approval.
 exit=0

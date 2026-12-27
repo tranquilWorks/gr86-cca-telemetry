@@ -87,6 +87,7 @@ void printReading(const char* name, const Reading& r, uint64_t now, unsigned age
 
 void controls(void*) {
     uint64_t lastDraw = 0, lastStatus = 0;
+    phone_monitor::RpmPanel rpmPanel;
     for (;;) {
         const uint64_t now = nowMs();
         const int points = panel::touchReport();
@@ -114,9 +115,11 @@ void controls(void*) {
             if (log) lastStatus = now;
         }
         if (mode == Mode::monitor && now - lastDraw >= 30) {
-            const auto s = phone_monitor::snapshot();
+            auto s = phone_monitor::snapshot();
+            const auto decision = nowMs();
+            rpmPanel.select(s, decision);
             phone_monitor::Lines rows;
-            phone_monitor::format(s, nowMs(), rows);
+            phone_monitor::format(s, decision, rows);
             if (screenReady) panel::showMonitor(rows);
             if (now - lastStatus >= 1000) {
                 Serial.printf("MONITOR enabled=%02x rejected=%02x", s.enabled, s.rejected);

@@ -210,16 +210,20 @@ elif gate == 'sensor':
     pulses.mkdir()
     for p in ('launch','shunt'):
         check(f'power/{p}.py',engine=cam,GR86_PULSES=str(pulses))
+    check('power/prebias.py',engine=cam)
     check('oil_study/check.py','--full',cwd=B)
     r = data('power/launch')
+    options = data('power/prebias')
+    rejected = [x for x in options if x['status']=='HOLD' and
+                (float(x['cycle_spare_mA'])<0 or float(x['sliding_spare_nC'])<0)]
     finished = [x for x in r if x['status']=='HOLD']
     slack = low(finished,'cycle_spare_mA')
     report('FAIL' if slack < 0 or low(finished,'sliding_spare_nC') < 0 else 'BLOCKED',
-           f'{len(finished)} complete starts, {len(r)-len(finished)} incomplete or stalled. Sliding spare {low(finished,"sliding_spare_nC"):.3f} nC',
+           f'{len(finished)} complete starts, {len(r)-len(finished)} incomplete or stalled. Sliding spare {low(finished,"sliding_spare_nC"):.3f} nC. Separate precharge misses {len(rejected)}',
            'Resolve the pin waveform, simultaneous output and thermal oil-ratio bounds on a fixture',
-           len(r), sum(float(x['cycle_spare_mA']) < 0 for x in finished),
-           'Subtract both signed bypass currents and compare the independent R128 integration',
-           slack,'mA cycle', 'power/launch-HOLD.csv','power/shunt-HOLD.csv','interfaces/dual-HOLD.csv')
+           len(r)+len(options), len(rejected)+sum(min(float(x['cycle_spare_mA']),float(x['sliding_spare_nC']))<0 for x in finished),
+           'Subtract both signed bypass currents, check R128 and challenge precharge under light load',
+           slack,'mA cycle fitted start', 'power/launch-HOLD.csv','power/prebias-HOLD.csv','power/shunt-HOLD.csv','interfaces/dual-HOLD.csv')
 
 elif gate == 'input':
     check('power/inlet.py',engine=cam)
@@ -308,16 +312,27 @@ elif gate == 'display':
     run('bash','display/test.sh')
     check('display/rate.py')
     check('display/expiry.py','--challenge')
+    check('display/monitor.py')
     w = [r for r in data('display/route-rate') if r['case']=='service']
     m = data('dash-link/sim/monitor-cadence')
+    timings = [r for r in data('display/monitor-phase') if int(r['rpm_offer_ms']) == 40]
     worst = max(int(x['max_oil_draw_age_ms']) for x in m if x['service']=='met')
+    # 10 ms acquisition stress. Charge a loss just after the latest
+    # callback too, and the same decision-to-optical budget as expiry.py.
+    deadline = max(max(10+int(r['max_oil_draw_age_ms']),int(r['tail_ms'])) for r in m)
+    margin = 250000-1000*deadline-140008
+    misses = sum(r['service']!='met' or r['decision']!='within' or int(r['blank_decisions'])>0 for r in m)
+    misses += sum(int(r['rpm_age_ms'])>100 or int(r['oil_age_ms'])>106 or
+                  max(int(r[k]) for k in ('rpm20_ms','oil20_ms'))*1000+26008>1000000 for r in timings)
     rate = min(low(w,'oil_min'),low(w,'rpm_min'))
-    report('FAIL' if worst > 250 or rate < 20 or any(x['service']=='miss' for x in m) else 'CONDITIONAL',
+    report('FAIL' if misses or margin<0 or rate<20 else 'CONDITIONAL',
            f'{len(w)} wired and hybrid schedules at >= {rate:g}/s, Monitor oil can be {worst} ms old at draw',
            'Bound RaceChrono acquisition delay and verify cadence and expiry optically on all three routes',
-           len(w),sum(x['decision']!='within' for x in m),
-           'Use delayed but frequent phone updates and drop a recorder transition',
-           250-worst,'ms to oil age ceiling before scanout','dash-link/sim/monitor-cadence-HOLD.csv',
+           len(w)+len(m)+len(timings),misses,
+           'Replay 24 ms alias, delayed phone writes, cut after receipt and a lost recorder transition',
+           margin,'us to optical deadline, modeled after loss','dash-link/sim/monitor-cadence-HOLD.csv',
+           'dash-link/sim/monitor-fast-HOLD.csv','display/monitor-phase-HOLD.csv',
+           'dash-link/sim/monitor-cadence-incoming-HOLD.csv','dash-link/sim/monitor-cadence-alias-HOLD.csv',
            'display/route-rate-HOLD.csv','display/EXPIRY.md')
 
 elif gate == 'interfaces':

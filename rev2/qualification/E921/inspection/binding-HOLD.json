@@ -1,7 +1,7 @@
 {
   "backup_part": "PHV-5R4V474-R",
   "board_sha": "f79bf9eea6fd3c5834a2e32e804448757c8d59034c189308514750a7bc5fd741",
-  "box_source_sha": "36bfe868a990478888ba80aaeef9af49296c716ba92f29d9d0db178cf8c8e9c2",
+  "box_source_sha": "b1a0acd848425c8669bd284795d6c300fd881cf35eff7841ef55d7bdf99f65b6",
   "calibration": {
     "controls": {
       "calibrate.py": "82bba373a7f88092de70bcec5862fb1a3df1c6169fc903ed643a8c31adc8ab23",
@@ -43,15 +43,15 @@
   "factory_qty": 450,
   "images": {
     "display": {
-      "app_sha": "5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46",
+      "app_sha": "a6c9d39d779906baadd3b13ee98fd77a0e04a6b67f9fcc05b4212f2320814246",
       "args_sha": "bc6e8b41a7149d5e2b050e2d941b2b0d43a9a0925b4fa02b2607beda8103ffce",
-      "blank_zip_sha": "d55aaed8e3cea8156ae2e850d1e7af37d4a0be452bee6951716afddf8734924e",
+      "blank_zip_sha": "0d9415eff6737ac0215cd08f7cb8380b26375056ac07dffda85a67a8aebdda75",
       "bootloader_sha": "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
       "init_sha": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
       "mib": 16,
       "partition_sha": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
       "profile": "28141/ESP32-S3/OPI",
-      "readback_sha": "ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e"
+      "readback_sha": "40e82e74ff8d313633bf980fffc584b81cf5ec1228a2ea03d96ebcd48b23b0e8"
     },
     "logger": {
       "app_sha": "c915bbacd32b38d87cf1bad58adf4a72b6d0a59964be1c8bbc56932d80ece830",
@@ -69,8 +69,8 @@
   "logger_board": "B3-E9.21",
   "logger_inputs": {
     "manifest_sha": "1e75a42446d082adc40a0724bad39869ae1c4656afbec4a82691cd1573fbecf3",
-    "profiles_sha": "590deb7cd70876ded5fd08b9d09b5f538b266db62cc2ab0a68258f7fda81c699",
-    "provisioning_sha": "7f170b23922eda18b4735d5c24e48dd244febd4b9ebd2ac431cbb17813cecb8f",
+    "profiles_sha": "f92b074443815f6faa868f88dd689fbc50dba641ead4c7102e2d68b6e42fbda3",
+    "provisioning_sha": "667fa3694e71afe6bc4c2cc7bb4c33473d27e3975f0d75668a6b4b8757bda6a5",
     "source_id": "a8d94ee8db2e86e2",
     "source_sha": "a8d94ee8db2e86e2c29ce0a75b0e98557f4a9a70e27ea1afa97a2842a8d8c638",
     "worker_sha": "cb04ddc801c7e08b6008fe539bd146e5689c879f0c9a45a93427280494e20b68"

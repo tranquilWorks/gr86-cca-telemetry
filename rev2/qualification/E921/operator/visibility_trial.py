@@ -57,7 +57,37 @@ def main(root):
         s[k]={i:(t,500) for i,(t,_) in s[k].items()}
         for r in c:
             if r[1+2*k]:r[2+2*k]='500'
-        refuse(lambda:test(c,s),'too few distinct changes')
+        refuse(lambda:test(c,s),'too few distinct changes' if k else 'stale pressure')
+    refuse(lambda:v.margins([],A,B),'too few distinct changes')
+    # Near the cut, leave an unchanged glyph and relabel it with
+    # a second acquisition of the identical value. No new glyph is visible.
+    z=[x[:] for x in rows]
+    first,last=len(times)-4,len(times)
+    agefrom,value=truth[0][first]
+    same=dict(truth[0])
+    same[last]=(truth[0][last][0],value)
+    for r in z:
+        t=int(r[0])
+        if agefrom+10000<=t<=B+120000:
+            r[1:3]=[str(first if t<B else last),str(value)]
+    assert B+124000-agefrom>250000
+    refuse(lambda:test(z,(same,truth[1])),'stale pressure')
+    m=root/'MONITOR'
+    emit(m/'oil.csv',v.SOURCE,((i,*x) for i,x in same.items()))
+    emit(m/'camera.csv',v.VIEW,z)
+    late=subprocess.run(live,capture_output=True,text=True)
+    if late.returncode!=1 or 'REFUSED A06 stale pressure' not in late.stderr:raise RuntimeError(late)
+    # Claim the newer sample from the first possible observation of
+    # that ID. The first matching acquisition was never labeled.
+    last_at=same[last][0]
+    for r in z:
+        t=int(r[0])
+        if agefrom+10000<=t<=last_at:
+            r[1:3]=[str(first-1),str(same[first-1][1])]
+        elif last_at<t<=B+120000:r[1]=str(last)
+    refuse(lambda:test(z,(same,truth[1])),'stale pressure')
+    emit(m/'oil.csv',v.SOURCE,((i,*x) for i,x in truth[0].items()))
+    emit(m/'camera.csv',v.VIEW,rows)
     stale={i:(t-260000,x) for i,(t,x) in truth[0].items()}
     refuse(lambda:test(s=(stale,truth[1])),'stale pressure')
     for n,k,bad,msg in (

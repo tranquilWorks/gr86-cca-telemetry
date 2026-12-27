@@ -14,9 +14,9 @@ PROFILES={
               "f96b0924b33989a8bafb6ad7449f7c83a5541b2e0785c8cad572a3907bed05fd",
               "e95bcf74cdb8e4bc60cd2895d2150f47d2bce26ac124f717563f3f8d005aa3a8"),
     "display":("28141/ESP32-S3/OPI",16,"dash_link.ino",
-               "5acf9449717c27478684b89b86cebeb08f5d82d6e0d88c2b0e455d0c33797f46",
+               "a6c9d39d779906baadd3b13ee98fd77a0e04a6b67f9fcc05b4212f2320814246",
                "d4de4a82b5bb75231586e500ab80a1037303117de73babc8bf62276ef307b6da",
-               "ea098b4c3e3cc7cd50a78a7f1574fb38f128162fad3fe607844c9f5a51187b3e"),
+               "40e82e74ff8d313633bf980fffc584b81cf5ec1228a2ea03d96ebcd48b23b0e8"),
 }
 PART="1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
 INIT="f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"

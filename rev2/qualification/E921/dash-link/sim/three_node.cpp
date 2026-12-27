@@ -99,13 +99,13 @@ void configure(unsigned reject = 0, bool retry = false) {
 
 std::array<int32_t,8> channels{4, 12345, -287, 87432, 86210, INT32_MAX, INT32_MAX, INT32_MAX};
 unsigned canCount = 0, gpsCount = 0;
-void subscribeToCca() {
+void subscribeToCca(uint8_t rpmInterval=40) {
     auto& client = NimBLEDevice::client;
     assert(client.connect({},true,false,false));
     auto* service = client.getService(NimBLEUUID(uint16_t(0x1ff8)));
     assert(service);
     auto* filter = service->getCharacteristic(NimBLEUUID(uint16_t(2)));
-    for (const auto& bytes : std::vector<std::vector<uint8_t>>{{0},{2,0,20,0,0,7,0x10},{2,0,40,0,0,0,0x40}}) {
+    for (const auto& bytes : std::vector<std::vector<uint8_t>>{{0},{2,0,20,0,0,7,0x10},{2,0,rpmInterval,0,0,0,0x40}}) {
         record("phone>cca",2,bytes.data(),bytes.size());
         assert(filter->writeValue(bytes.data(),bytes.size(),true));
     }
@@ -147,13 +147,13 @@ void forceAll() {
 }
 
 #include "monitor_cadence.h"
-void run(std::ostream* cadence=nullptr) {
+void run(std::ostream* cadence=nullptr,uint8_t rpmInterval=40) {
     begin(); service();
     assert(server.service.id == 0x1ff8 && adv.serviceId == 0x1ff8 && adv.name == "GR86 Dash");
     assert(server.service.chars.size() == 2);
     assert(config().properties == (NIMBLE_PROPERTY::INDICATE | NIMBLE_PROPERTY::WRITE));
     assert(values().properties == NIMBLE_PROPERTY::WRITE_NR);
-    subscribeToCca();
+    subscribeToCca(rpmInterval);
     connectDisplay(); advance(900);
     assert(sim::indications.empty() && !sim::scans);
     config().subscription(stranger,2);
@@ -178,6 +178,58 @@ void run(std::ostream* cadence=nullptr) {
     assert(std::string(lines[6]) == "RPM       1786");
     std::cout << "PASS simultaneous CCA/phone/dash links, eight confirmed equations, CCA-sourced 60.0 mph, "
                  "42.3 psi, 1786 rpm and scripted lap 4, 0:12.345, delta -0.287\n";
+    // 0x0006 is a value-only stream. A forced refresh of a held
+    // value cannot restart the local oil timer, even after expiry.
+    const uint64_t firstOil = view.field[pressure].at;
+    format(view,firstOil+40,lines);
+    assert(std::strstr(lines[5],"OIL PSI 42.3"));
+    format(view,firstOil+41,lines);
+    assert(std::strstr(lines[5],"OIL PSI --"));
+    advance(39);
+    phoneWrite(values(),pack({pressure}));
+    assert(snapshot().field[pressure].at==firstOil);
+    advance(2);
+    phoneWrite(values(),pack({pressure,rpm}));
+    format(snapshot(),clockMs,lines);
+    assert(std::strstr(lines[5],"OIL PSI --"));
+    assert(std::string(lines[6])=="RPM       1786");
+    ++channels[pressure];
+    phoneWrite(values(),pack({pressure}));
+    assert(snapshot().field[pressure].at==firstOil); // same 42.3 glyph
+    channels[pressure]+=7;
+    phoneWrite(values(),pack({pressure}));
+    assert(snapshot().field[pressure].at==clockMs);
+    phoneWrite(values(),pack({pressure,pressure}));
+    assert(!snapshot().field[pressure].available);
+    phoneWrite(values(),pack({pressure}));
+    assert(!snapshot().field[pressure].available);
+    channels[pressure]+=7;
+    phoneWrite(values(),pack({pressure}));
+    assert(snapshot().field[pressure].available);
+    phoneWrite(values(),{7,0,0,0});
+    assert(!snapshot().field[pressure].available);
+    phoneWrite(values(),pack({pressure}));
+    assert(!snapshot().field[pressure].available);
+    channels[pressure]+=7;
+    phoneWrite(values(),pack({pressure}));
+    assert(snapshot().field[pressure].available);
+    const auto lastGood=channels[pressure];
+    channels[pressure]=INT32_MAX;
+    phoneWrite(values(),pack({pressure}));
+    channels[pressure]=lastGood;
+    phoneWrite(values(),pack({pressure}));
+    assert(!snapshot().field[pressure].available);
+    // Independent check of glyph equality at the app's full resolution.
+    for (int v=0; v<=10343; ++v) {
+        auto trial=view;
+        trial.field[pressure]={v,clockMs,true};
+        format(trial,clockMs,lines);
+        char expectedOil[32];
+        const int tenth=int(v/6.894757293+0.5);
+        std::snprintf(expectedOil,sizeof(expectedOil),"OIL PSI %d.%d",tenth/10,tenth%10);
+        assert(std::string(std::strstr(lines[5],"OIL PSI "))==expectedOil);
+    }
+    std::cout<<"PASS Monitor oil draw cutoff, cached refresh, conflicting fields and malformed writes\n";
 
     channels[lap] = 5;
     phoneWrite(values(),pack({lap}));
@@ -228,10 +280,10 @@ void run(std::ostream* cadence=nullptr) {
 
 namespace dashlink { uint64_t nowMs() { return clockMs; } }
 int main(int argc, char** argv) {
-    if (argc==3 && std::string(argv[1])=="--cadence") {
+    if (argc==3 && (std::string(argv[1])=="--cadence" || std::string(argv[1])=="--fast")) {
         std::ofstream out(argv[2]);
         assert(out);
-        run(&out);
+        run(&out,std::string(argv[1])=="--fast" ? 20 : 40);
         return 0;
     }
     if (argc == 2) { trace.open(argv[1]); assert(trace); }

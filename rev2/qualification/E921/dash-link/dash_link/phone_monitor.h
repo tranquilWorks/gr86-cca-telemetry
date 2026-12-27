@@ -9,6 +9,12 @@ struct Snapshot {
     uint8_t enabled = 0;
     uint8_t rejected = 0;
     dashlink::Reading field[count]{};
+    dashlink::Reading priorRpm{};
+};
+// One consumer per panel. Never defer pressure or change the receive clock.
+struct RpmPanel {
+    dashlink::Reading shown{};
+    void select(Snapshot& frame, uint64_t now);
 };
 // Ages refer to phone writes. The Monitor API carries no acquisition timestamps.
 constexpr unsigned freshMs = 2500;

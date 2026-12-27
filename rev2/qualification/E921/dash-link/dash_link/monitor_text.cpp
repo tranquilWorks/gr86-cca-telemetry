@@ -30,6 +30,18 @@ void number(char (&out)[valueSize], const dashlink::Reading& r, uint64_t now, do
     else std::strcpy(out, "--");
 }
 }
+void RpmPanel::select(Snapshot& frame, uint64_t now) {
+    auto& latest = frame.field[rpm];
+    const auto& prior = frame.priorRpm;
+    // A 24 ms phone cadence can alias 40 ms RPM against a 30 ms
+    // draw. Pick an unseen intermediate value only during its first
+    // draw interval. A withdrawal, timeout or burst cannot build a queue.
+    if (frame.phase == Phase::active && shown.fresh(now,101) &&
+        latest.fresh(now,30) && prior.fresh(now,30) &&
+        shown.at < prior.at && prior.at < latest.at &&
+        shown.value != prior.value) latest = prior;
+    shown = latest;
+}
 void format(const Snapshot& v, uint64_t now, Lines& lines) {
     char a[valueSize], b[valueSize];
     constexpr auto size = sizeof(lines[0]);
@@ -51,7 +63,9 @@ void format(const Snapshot& v, uint64_t now, Lines& lines) {
         return v.field[id].fresh(now,age) ? v.field[id] : unavailable;
     };
     number(a, live(speed,501), now, 0.02236936292, 1);   // cm/s to mph
-    number(b, live(pressure,107), now, 1.0 / 68.94757293, 1); // tenths of kPa to psi
+    // Reserve 66 ms of the 106 ms draw allowance for acquisition,
+    // forwarding and phone delay. Reading::fresh has an exclusive bound.
+    number(b, live(pressure,41), now, 1.0 / 68.94757293, 1); // tenths of kPa to psi
     std::snprintf(lines[5], size, "MPH %.9s   OIL PSI %.8s", a, b);
     number(a, live(rpm,101), now, 1, 0);
     std::snprintf(lines[6], size, "RPM       %s", a);

@@ -359,7 +359,7 @@ JOBS={
         "refused sustained deficit with plausible single bins","healthy I05 parent, claims, pack and review",
         *("refused extra parent display read before_"+s for s in ("begin","logger_claim","display_begin","display_claim","pack","registered"))],
     "experiments/overlap_trial.py":["Warm PG supplement. Both positive controls, 82 refusals. HOLD"],
-    "operator/visibility_trial.py":["PASS three 60 s A06 camera controls, 23 refusals, boundary and live CLI. Synthetic HOLD."],
+    "operator/visibility_trial.py":["PASS three 60 s A06 camera controls, 26 refusals, boundary and live CLI. Synthetic HOLD."],
     "images/verify.py":["PASS GR1 source ID","PASS logger 8 MiB expected readback",
                         "PASS display 16 MiB expected readback","Verified two targets and 44 negative cases"],
     "../E917/tools/bench.py setup":["PASS U401-only E9.13 control population","Compiled clock fixture us"],
