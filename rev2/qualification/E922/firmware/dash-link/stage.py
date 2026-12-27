@@ -68,11 +68,11 @@ def stage_publisher(work, device=False):
 
 def stage_ports(work):
     # Use the original poll, turnaround, TX-complete and RX window service on the physical bus.
-    ports = checked(PROTOCOL / "ports.cpp", "d8d6f1df2d5111e12567389726828bec964004b226358af395fc0bdbbb36957f")
+    ports = checked(PROTOCOL / "ports.cpp", "2172a0a85dca9eda0faa6b44e379465fbd040b2c5dd5cccefdb745772108cf2e")
     code = between(ports, "enum Phase { Own", "void resetUsb()")
     code += between(ports, "void receiveWindow(", "\n}\n\nuint64_t bootIdentity")
     (work / "cca_ports.inc").write_text(code + '\n')
-    checked(work / "cca_ports.inc", "bdfcb88e59f20cb27e7ee0a218276216a528f221bf6904ce723c7b5324df4813")
+    checked(work / "cca_ports.inc", "4aedaae72a635fd437de90c853f4781ae419afd2b72d1e83cd870b9e73c0be80")
 
 
 def stage_target(work):

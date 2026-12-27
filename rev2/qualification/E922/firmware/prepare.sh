@@ -6,7 +6,7 @@ base=$(cd "$(dirname "$0")" && pwd -P)
 source_tree=$(cd "$base/../../E921" && pwd -P)
 mkdir -- "$1"
 work=$(cd "$1" && pwd -P)
-for version in E914 E919 E920 E921; do
+for version in E9 E914 E919 E920 E921; do
     ln -s "$source_tree/../$version" "$work/$version"  # unchanged negative controls
 done
 mkdir "$work/candidate"
@@ -20,6 +20,7 @@ cp -a "$base/images" "$work/candidate/"
 cp "$source_tree/images/route.py" "$work/candidate/images/"
 mkdir "$work/candidate/interfaces"
 cp "$source_tree/interfaces/silence.py" "$work/candidate/interfaces/"
+cp "$base/interfaces"/links.* "$work/candidate/interfaces/"
 cd "$work/candidate"
 python3 -B firmware-source/firmware/rev1/tools/update_manifest.py
 printf 'E9.22 sources prepared in %s\n' "$PWD"

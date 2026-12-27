@@ -12,6 +12,8 @@ for probe in card_trip recovery dropouts parking read_faults oil
 do
     python3 "recorder/$probe.py"
 done
+python3 interfaces/links.py
+python3 display/rate.py
 bash display/test.sh
 bash dash-link/check.sh
 FIRMWARE_BUILD_DIR="$work/logger" bash firmware-source/firmware/rev1/build.sh
@@ -21,6 +23,10 @@ bash dash-link/build.sh "$work/box" dash_link
 GPIO47 now reads the retained SD permit. U601 P7 controls D605. The worker requires low before power, high after 90 ms and 20 ms more with the permit asserted. It checks the level on each access, rejects a falling permit even with lost interrupt delivery and refuses a late interrupt from an already cleared trip. A busy card can still lose recent unsynced writes. Test actual media.
 
 The BOX still accepts the phone pressure channel. MONITOR shows “OIL VIA WIRE” because phone values carry no acquisition time. WIRED and HYBRID use the timed link. Do not use the phone as a pressure alarm or assume 20 updates per second at arbitrary phone delays. The second rendering in `monitor_cadence.h` deliberately reproduces the former unsafe indication as a control. Only the first rendering represents MONITOR.
+
+The [half-duplex driver](firmware-source/firmware/rev1/cca_telemetry/src/protocol/ports.cpp) asserts GPIO21 for 16 µs before loading the first byte on GPIO35. The [ESP-IDF handler](https://github.com/espressif/esp-idf/blob/v5.5.2/components/esp_driver_uart/src/uart.c) asserts RTS at FIFO load and releases it after transmission. At 250 kbaud each bit takes 4 µs. Budget 10 µs for the slower [SN65HVD1781](https://www.ti.com/lit/ds/symlink/sn65hvd1781.pdf) enable condition. The 240 µs BOX reply delay and the 12 ms reply grant are unchanged. On a failed enqueue, return to receive without waiting for a TX interrupt. The link tests inject both assertion and enqueue errors during USB reconnects. The separate bench sender uses 17/18 on a spare dev kit.
+
+The [integrated simulation](display/route-rate-HOLD.csv) meets the 20/s limit for oil and RPM in 187 service cases (minimum 21, worst 20-change interval 962 ms plus 26.008 ms allowance). The extra setup time moved two samples across draw boundaries in the old 4.97 ms test. The regression checks every wire event against its original time plus 16 µs and pins both preceding readings at frames 1321 and 1818. Both slow-render controls still fail at 15 and 19. Rejoin and CPU stalls can interrupt data. Confirm start bits, turnaround, recovery and actual optical timing under load.
 
 ## Metered oil calibration
 
@@ -52,6 +58,6 @@ python3 images/flash_check.py logger --assembly ESP32-S3-N8R2/profile7/H2 --mib 
 python3 images/flash_check.py display --assembly 28141/ESP32-S3/OPI --mib 16
 ```
 
-Two builds in separate directories matched both four-segment bundles, application and full flash bytes. The logger identifies source `9756657c65926524`. The [file and pre-boot readback pins](images/provisioning-HOLD.json) cover the second-stage loader, partition table, OTA selector and application. The bootloader image is the second-stage loader at address zero. The on-chip ROM itself is immutable. The reconstruction refused 48 faulty inputs including both superseded E9.21 packages. Linked checks include SD routing and GPIO setup, the worker critical sections, and both independent CAN1 inhibits. They rejected 9, 63 and 52 altered witnesses respectively. Confirm clock sequence, silence and fail-safe behavior electrically before any vehicle connection.
+Two builds in separate directories matched both four-segment bundles, application and full flash bytes. The logger identifies source `e2449e49a0647ad4`. The [file and pre-boot readback pins](images/provisioning-HOLD.json) cover the second-stage loader, partition table, OTA selector and application. The bootloader image is the second-stage loader at address zero. The on-chip ROM itself is immutable. The reconstruction refused 48 faulty inputs including both superseded E9.21 packages. Linked checks include SD routing and GPIO setup, the worker critical sections, and both independent CAN1 inhibits. They rejected 9, 63 and 52 altered witnesses respectively. Confirm clock sequence, silence and fail-safe behavior electrically before any vehicle connection.
 
 Keep SD, vehicle, phone and other peripherals disconnected during blank-board tests. After passive and current-limited power inspection, identify the actual module, flash size and security state in ROM download mode. Stop on mismatches, nonblank storage, unexpected security settings or unstable supply. Use the matching `*-blank-HOLD.zip` and its four offsets only for a confirmed blank target. Keep a used BOX's factory image and configuration safe. Do not use a blank image over a provisioned device. Use the station's no-autoreset procedure, compare a full readback with `--readback` before first execution, then release boot straps and reset. A normal boot changes mutable storage. Verify startup identity, missing-card behavior and configuration integrity before calibration or media tests.
