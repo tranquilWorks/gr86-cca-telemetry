@@ -4,7 +4,7 @@ Nothing here can place an order, select an alternate, allocate a single part or
 replace a dated JLC quote. Capture reads already saved public detail pages only.
 """
 from collections import Counter
-from datetime import date
+from datetime import date,datetime,timezone
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
@@ -227,6 +227,11 @@ SNAPSHOT='f66d4657a071a8576f4c36549942228fc3116b1f6815d149a2531fc3d06205d6'
 FLAGS=('buy_status_resolved','OEM_trace','automated_SMT')
 
 
+def decisions(ref):
+    return {flag: 'CONFIRMED' if must else '' for flag,must in
+            zip(FLAGS,(ref=='L121',ref=='C1404 C1405',ref in TAPE),strict=True)}
+
+
 def template(lot):
     return dict(intake.blank(lot),**{k:'' for k in FLAGS})
 
@@ -237,6 +242,7 @@ def validate(lots,replies,today,evidence):
     Supplemental exceptions need a dated disposition before use at the
     planning desk. File integrity cannot attest to supplier authenticity.
     """
+    require(evidence.is_dir() and not evidence.is_symlink(),'invalid evidence directory')
     base=[]
     refs={row['mpn']:row['refs'] for row in lots}
     seen=set()
@@ -244,14 +250,15 @@ def validate(lots,replies,today,evidence):
         require(set(src)==template(lots[0]).keys(),'supplemental schema')
         ref=refs.get(src['mpn'])
         require(ref is not None,'wrong part')
-        for flag,must in zip(FLAGS,(ref=='L121',ref=='C1404 C1405',ref in TAPE),strict=True):
-            require(src[flag]==('CONFIRMED' if must else ''),('supplier decision',ref,flag))
+        for flag,value in decisions(ref).items():
+            require(src[flag]==value,('supplier decision',ref,flag))
         digest=src['evidence_sha256']
         require(re.fullmatch('[0-9a-f]{64}',digest),'invalid evidence name')
         if digest not in seen:
             p=evidence/digest
-            require(not p.is_symlink() and p.is_file() and p.stat().st_size>0
-                    and sha256(p.read_bytes()).hexdigest()==digest,('missing or altered quote',ref))
+            require(not p.is_symlink() and p.is_file(),('missing or linked quote',ref))
+            data=p.read_bytes()
+            require(data.strip() and sha256(data).hexdigest()==digest,('missing or altered quote',ref))
             seen.add(digest)
         base.append({k:v for k,v in src.items() if k not in FLAGS})
     return intake.evaluate(lots,base,today)
@@ -326,6 +333,21 @@ def challenge(lots,public,requests,lookup):
             mod=list(rows)
             mod[i]=dict(mod[i],**change)
             reject(lambda:validate(lookup,mod,today,folder))
+        for field,value in [('lot_A','N/A'),('lot_B','p.e.N.d.i.N.g'),('date_code_B','ＴＢＤ'),
+                            ('date_code_A','not available'),('package','PENDING'),('intake_id','TBC'),
+                            ('sku','Unconfirmed'),('allocation_A','PENDING'),('allocation_B','Unallocated')]:
+            bad=[dict(rows[0],**{field:value})]+rows[1:]
+            try:validate(lookup,bad,today,folder)
+            except ValueError as exc:
+                require(str(exc)=='placeholder in supply record','wrong reason for refusing '+field)
+            else:raise AssertionError('accepted supply placeholder')
+        empty=b'  \n\t'
+        blank=sha256(empty).hexdigest()
+        (folder/blank).write_bytes(empty)
+        reject(lambda:validate(lookup,[dict(x,evidence_sha256=blank)for x in rows],today,folder))
+        link=folder/'alias'
+        link.symlink_to(folder,target_is_directory=True)
+        reject(lambda:validate(lookup,rows,today,link))
         (folder/digest).write_bytes(receipt+b' changed')
         reject(lambda:validate(lookup,rows,today,folder))
         reject(lambda:validate(lookup,[template(x) for x in lookup],today,folder))
@@ -350,9 +372,10 @@ def main():
     require(serialize([template(lot)for lot in lookup])==(F/'response-20261226-HOLD.csv').read_bytes(),
             'blank response changed')
     challenge(lots,public,requests,lookup)
-    print('217 public keys, 9 new lookups, 41 adverse controls',dict(sums))
+    print('217 public keys, 9 new lookups, 41 original controls plus 11 trace and receipt refusals',dict(sums))
     if opt.quote:
-        print('Conditional two-lot arithmetic',validate(lookup,read(opt.quote),date.today(),opt.evidence))
+        require(opt.quote.is_file() and not opt.quote.is_symlink(),'invalid quote file')
+        print('Conditional two-lot arithmetic',validate(lookup,read(opt.quote),datetime.now(timezone.utc).date(),opt.evidence))
     print('No supplier authorization, allocation or release. HOLD.')
 
 

@@ -11,6 +11,7 @@ import sys
 from pilot import E,Q,F,population,index,require
 sys.path.insert(0,str(F))
 import intake
+import catalogue
 
 COSTS = ('bare_board setup feeders extended stencil SMT secondary Xray fixture '
          'other_inspection component_fees programming test owner_U401 packing storage '
@@ -42,7 +43,8 @@ def template(n):
     for m,x in sorted(lots.items()):
         fixed=dict(mpn=m,manufacturer=x['maker'],search_code=search[m]['public_lookup'],
                    fitted=n*int(x['per_start']),factory_process=x['assembly'],refs=x['refs'])
-        lines.append(dict(**fixed,**dict.fromkeys(('route sku supplier_package verified expiry '
+        decisions={k:'' for k,v in catalogue.decisions(x['refs']).items() if v}
+        lines.append(dict(**fixed,exceptions=decisions,**dict.fromkeys(('route sku supplier_package verified expiry '
             'orderable MOQ pack setup_min loss quantity allocation date_code lot usable_through '
             'intake_id OEM_exact in_production process_accepted extended_USD evidence_sha256').split(),'')))
     overlay=[]
@@ -50,6 +52,7 @@ def template(n):
         overlay.append(dict(ref=ref,datum_pad=x['pad'],side='',x_mm='',y_mm='',mapped_degrees='',
                             pad_x_mm='',pad_y_mm='',accepted=''))
     return dict(native_sha256=digest(E/'cad/GR86_Rev1.kicad_pcb'),
+                request_sha256=digest(E/'order/inquiry-HOLD.csv'),
                 package_sha256=digest(Q/'HOLD.sha256'),currency='USD',boards=n,
                 customer_solder='U401 PA1616D',verified='',expiry='',purchase='',build='',
                 quote_sha256='',overlay_sha256='',owner_offer_sha256='',owner_quantity='',
@@ -88,7 +91,7 @@ def keyed(rows,k):
 
 def validate(obj,evidence,today,model):
     fields(obj,model)
-    for k in ('native_sha256','package_sha256','currency','boards','customer_solder'):
+    for k in ('native_sha256','package_sha256','request_sha256','currency','boards','customer_solder'):
         require(type(obj[k])==type(model[k]) and obj[k]==model[k],'wrong '+k)
     n=obj['boards']
     require(day(obj['verified'])<=today<=day(obj['purchase'])<=day(obj['expiry'])
@@ -123,6 +126,8 @@ def validate(obj,evidence,today,model):
         require(line['route'] in intake.ROUTES,'unknown sourcing route')
         require(all(line[k]=='CONFIRMED' for k in ('OEM_exact','in_production','process_accepted')),
                 'missing lifecycle, identity or process')
+        require(line['exceptions']==dict.fromkeys(x['exceptions'],'CONFIRMED'),
+                'missing or unexpected factory exception')
         if line['route']!='JLC_GLOBAL':
             require(line['sku']==x['search_code'],'library mapping')
         sku=intake.allocation_signatures(line['sku'])
@@ -132,8 +137,7 @@ def validate(obj,evidence,today,model):
         require(allocations.isdisjoint(allocation),'reused allocation')
         allocations.update(allocation)
         for k in ('intake_id','lot','date_code','supplier_package','sku','allocation'):
-            require(intake.key(line[k]) not in ('unknown','tbd','pending','none','na','null','unconfirmed'),
-                    'placeholder')
+            intake.trace_value(line[k])
         require(day(line['verified'])<=today<=day(obj['purchase'])<=day(line['expiry'])
                 and day(obj['build'])<=day(line['usable_through']),'expired allocation')
         orderable,moq,pack,minimum,loss,count=(intake.quantity(line[k]) for k in

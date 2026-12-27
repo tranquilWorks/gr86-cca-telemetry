@@ -4,6 +4,8 @@
 
 The last complete public sweep ran December 26, 23:48–23:57 UTC. [217 dated rows](public-20261226-2357.csv) match the exact engineering population. Since the [previous read](../sourcing/recheck-HOLD.csv), 101 counters and two price schedules changed. F101 fell from 25 to 24 and U152 from 52 to 28. These counts can change again. There are 61 zeros, 76 short of the conservative A purchase, 80 short pooled and 82 short if separate buys draw from one balance. None has a current authenticated allocation.
 
+The [unsent 217-line inquiry](inquiry-HOLD.csv) reconciles the actual BOM, CPL and all four order options without in-house cost targets. Treat all codes and MPNs as text, including leading zeros. The [factory draft](../factory/RFQ.md) identifies exact process questions. Regenerate with `python3 -B order/inquiry.py` for readback or append `--write` only when regenerating dependents. Retain every status pending an authenticated return.
+
 ## First spend decision
 
 Start with a price for **two assembled units**, including the number of bare boards the factory requires for this panel. Obtain a five-unit alternative before choosing. [Standard PCBA](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) lists two pieces as its lower assembly limit. The exact six-layer stack, [rails and fiducials](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order), trials consumed by qualification and factory review can change the quantity. Two cannot establish production yield.
@@ -45,9 +47,12 @@ python3 -B order/pilot.py
 python3 -B order/proof.py
 python3 -B order/break_even.py
 python3 -B order/shortage.py
+python3 -B order/inquiry.py
 python3 -B order/test_pilot.py
 python3 -B order/validate.py 2 --template "$private/new-pilot"
 ```
+
+Generate a fresh template for this worksheet. Its checksum, the PCB and all eight fabrication files are bound to the pilot. Keep the individual exception entries blank until the corresponding written confirmation exists. L121 needs the buy restriction resolved, C1404/C1405 need OEM traceability, and C177, D101 and F1101 need automated SMT acceptance for the exact packs. Confirm each applicable entry with `CONFIRMED`. Generic process approval alone is insufficient. Placeholder identifiers, whitespace receipts and linked evidence directories are refused. The [two-start review](../factory/CATALOGUE.md) requires the same specific exceptions.
 
 Use an existing private parent outside Git. Select 2, 5 or 25. Fill the private pilot JSON from the actual dated return only. Include item totals, USD charges excluding those lines, and U401 separately. Use explicit zeros for confirmed included costs. Keep all receipts in its `receipts` folder under their lowercase SHA-256 digest. Return placement centers, sides, angles and identified pad locations inverse-mapped into the exact quote drawing frame using the documented panel and library transforms. Preserve the supplier's original overlay in the source receipts. Resolve discrepancies in the editable design or mapping before updating the packet. Do not adjust values to fit a check.
 

@@ -126,6 +126,7 @@ elif gate == 'market':
     check('order/pilot.py')
     check('order/shortage.py')
     check('order/history.py')
+    check('order/inquiry.py')
     check('order/test_pilot.py')
     recent=Path('order/public-20261226-2357.csv')
     if 'JLC_ORDER_PAGES' in os.environ:
@@ -148,7 +149,7 @@ elif gate == 'market':
            -n, 'unquoted MPNs', 'factory/public-20261226-HOLD.csv','factory/routes-HOLD.csv','factory/lots-HOLD.csv',
            'sourcing/public-HOLD.json','sourcing/priorities-HOLD.csv','sourcing/recheck-HOLD.csv',
            'order/balances-20261226-HOLD.csv','order/history-HOLD.csv',
-           str(recent),'order/keys-HOLD.csv','order/exceptions-HOLD.csv','order/coverage-HOLD.csv',
+           str(recent),'order/inquiry-HOLD.csv','order/keys-HOLD.csv','order/exceptions-HOLD.csv','order/coverage-HOLD.csv',
            'order/triage-HOLD.csv','order/estimate-HOLD.json')
 
 elif gate == 'cost':
@@ -399,7 +400,7 @@ elif gate == 'layout':
            'Compare both plotters to plated connectivity and include weak enclosure paths and pitch mutations',
            low(r,'spare_K'),'K across housing trials','checks/expanded-HOLD.json','checks/plated-HOLD.json',
            'checks/outer-HOLD.csv','checks/etch-HOLD.csv','case/wall-HOLD.csv','quote/readback-HOLD.json',
-           'sourcing/ten-fit-HOLD.csv','sourcing/ten-split-HOLD.csv')
+           'checks/mask-window-HOLD.csv','sourcing/ten-fit-HOLD.csv','sourcing/ten-split-HOLD.csv')
 
 elif gate == 'factory':
     run('bash','access/replay.sh')

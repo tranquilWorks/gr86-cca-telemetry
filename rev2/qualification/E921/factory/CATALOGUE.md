@@ -1,5 +1,7 @@
 # E9.21 sourcing and cost · 26 December 2026 UTC
 
+**Historical comparison.** Use the [later pilot and lot analysis](../order/README.md) for current decisions. It includes the 23:57 UTC sweep, tier and storage choices, and revised owner-part pricing. The earlier figures below remain as reproducible controls.
+
 **HOLD for first article and both lots.** Estimated pooled parts cost is **$217.41 per board**. The indicative subtotal with two standard assembly setups and the owner's GNSS module is **$254.02**. Actual landed cost is unknown. Do not order the board against this estimate.
 
 ## Evidence available

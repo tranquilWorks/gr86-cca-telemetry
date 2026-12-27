@@ -12,6 +12,8 @@
 - The [factory intake check](factory/CATALOGUE.md) requires the actual six-month interval for both pooled and separate purchases. Adjacent assembly dates cannot establish usable stock through the second lot.
 - [CAM readback](quote/readback-HOLD.json) recovered 324 nets with no opens or shorts. Request the [full via process](quote/fill-HOLD.csv) first. The [450 placements](quote/CPL-HOLD.csv) have provisional origins only. Factory fits C407, header joints and J1201 stakes. Only U401 PA1616D goes to the owner after inspection. No consignment or standing hand correction.
 
+The [updated purchase scenarios](order/README.md) and [unsent quantity worksheet](order/inquiry-HOLD.csv) supersede December 26 cost comparisons. The [new Monitor build](display/EXPIRY.md) addresses cached renewals and the 24 ms cadence failure. It still lacks an acquisition timestamp over the phone route. The [power alternatives](power/README.md) remain off the board.
+
 ## Review by printed sheet
 
 The [reference index](audit/sheets-HOLD.csv) ties printed numbers to the actual PDF and XML. Two child sheets appear early in PDF order. A drawing review checks function, label, placement and interfaces. Native parity, readback, the mechanical and electrical witnesses and physical acceptance are separate decisions. The [contract](../../reviews/B3-E9/1eaaa67/PRODUCT.md) and tighter applicable inspection limits remain in force.

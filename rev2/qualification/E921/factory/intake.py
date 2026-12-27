@@ -173,6 +173,16 @@ def allocation_key(value):
     return re.sub("[0-9]+",lambda m:m.group().lstrip("0") or "0",token)
 
 
+def trace_value(value):
+    """A nonempty planning placeholder is not an identifier or a package."""
+    if type(value) is not str or key(value) in {
+            "unknown","tbd","tbc","pending","none","na","null","unconfirmed",
+            "unverified","unavailable","unallocated","notassigned","notavailable",
+            "tobeconfirmed","tobedetermined","awaitingconfirmation","placeholder"}:
+        raise ValueError("placeholder in supply record")
+    return value
+
+
 def allocation_signatures(value):
     # Before folding separators, drop leading zeros on *each* decimal
     # field as well. e.g. BATCH-14-003 and batch 14.3 previously mapped
@@ -222,6 +232,9 @@ def evaluate(lots,received,today):
         need(mpn in expected,"unapproved or duplicate MPN")
         lot=expected.pop(mpn)
         need(set(src)==blank(lot).keys(),"quote schema")
+        for field in ("intake_id","package","sku","date_code_A","date_code_B",
+                      "lot_A","lot_B","allocation_A","allocation_B"):
+            trace_value(src[field])
         need(src["manufacturer"]==lot["maker"] and src["candidate_code"]==lot["catalog_lead"],"wrong maker or mapping")
         need(src["route"] in ROUTES and (lot["catalog_lead"] or src["route"]=="JLC_GLOBAL"),"unsupported intake")
         need(src["mode"] in ("SEPARATE","POOLED"),"select one scenario")

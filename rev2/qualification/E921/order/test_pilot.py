@@ -26,6 +26,7 @@ def control(model,folder):
     obj['total_USD']=str(len(obj['items'])+len(obj['USD']))
     for i,x in enumerate(obj['items']):
         n=intake.round_pack(x['fitted'],1,2,3,4)
+        x['exceptions']=dict.fromkeys(x['exceptions'],'CONFIRMED')
         x.update(route='JLC_PREORDER',sku=x['search_code'],supplier_package='TEST',
                  verified='2026-12-26',expiry=obj['expiry'],orderable=str(n),MOQ='3',pack='4',
                  setup_min='2',loss='1',quantity=str(n),allocation='test-14-'+str(i),
@@ -67,7 +68,7 @@ class Intake(TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"expiry":"2028","expiry":"1999"}',object_pairs_hook=unique)
         for field,value in dict(boards=5,currency='EUR',native_sha256='0'*64,
-                           package_sha256='1'*64,verified='2027-01-16',purchase='2027-01-16',
+                           package_sha256='1'*64,request_sha256='2'*64,verified='2027-01-16',purchase='2027-01-16',
                            expiry='2026-12-26',build='2026-12-28',owner_quantity='1',
                            customer_solder='U401 and C407',total_USD='0',quote_sha256='0'*64).items():
             with self.subTest(field=field),self.assertRaises(ValueError):
@@ -102,6 +103,21 @@ class Intake(TestCase):
         x['supplier_acceptance']['C407_install_and_ship']=''
         with self.assertRaises(ValueError):
             self.check(x)
+
+    def test_specific_decisions(self):
+        expected={'L121':'buy_status_resolved','C1404 C1405':'OEM_trace',
+                  'C177':'automated_SMT','D101':'automated_SMT','F1101':'automated_SMT'}
+        affected={x['refs']:x for x in self.x['items'] if x['exceptions']}
+        self.assertEqual(set(affected),set(expected))
+        for ref,k in expected.items():
+            row=affected[ref]
+            self.assertEqual(row['exceptions'],{k:'CONFIRMED'})
+            for miss in ({k:''},{},{'other':'CONFIRMED'}):
+                row['exceptions']=miss
+                with self.subTest(ref=ref),self.assertRaisesRegex(ValueError,'factory exception'):
+                    self.check(self.x)
+            row['exceptions']={k:'CONFIRMED'}
+        self.check(self.x)
 
     def test_machine(self):
         line=next(x for x in self.x['overlay'] if x['ref']=='F1101')
