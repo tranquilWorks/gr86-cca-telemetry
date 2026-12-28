@@ -1,0 +1,82 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-28T02:04:16",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b",
+            "violations": []
+        },
+        {
+            "path": "/Primary/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/f2f30f1a-9c97-509f-950c-3ea8395d3b27",
+            "violations": []
+        },
+        {
+            "path": "/Regulation/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/df4cbdf2-981e-5938-9bbd-d200647d3aed",
+            "violations": []
+        },
+        {
+            "path": "/Controller/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/4ca816e4-0dc3-5ddf-8480-13d796f60dc8",
+            "violations": []
+        },
+        {
+            "path": "/Navigation/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/60570747-3516-5ee4-ba61-deec51bb8d8b",
+            "violations": []
+        },
+        {
+            "path": "/Measurement/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/ed3d8d0b-f846-59e2-8249-b07215d808c1",
+            "violations": []
+        },
+        {
+            "path": "/Expansion/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/d6d12ed2-5551-56d2-b1d8-764c2ccf2ad0",
+            "violations": []
+        },
+        {
+            "path": "/Recorder/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/802135f1-d096-52a1-b11b-2fc0c92372ff",
+            "violations": []
+        },
+        {
+            "path": "/CAN_Flex/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/8f091319-9ff9-53d3-92d0-62e04671402c",
+            "violations": []
+        },
+        {
+            "path": "/Display/",
+            "uuid_path": "/4108b523-946e-532e-b734-a3b8d9b0fa0b/33cdaa90-6715-5c43-b8a1-56dec3f87ca9",
+            "violations": []
+        }
+    ],
+    "source": "GR86_Rev1.kicad_sch"
+}
