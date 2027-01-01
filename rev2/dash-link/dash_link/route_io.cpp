@@ -46,8 +46,14 @@ void begin(Mode selected, bool prefsReady) {
     mode = selected;
     ready = prefsReady && mode == Mode::wired && storage.begin("gr86-laps",false);
     selectBus(false);
+#ifdef ARDUINO_ARCH_ESP32
+    Serial1.setRxBufferSize(1024);
+#endif
     Serial1.begin(REV1_RS485_BAUD,SERIAL_8N1,43,44);
 #ifdef ARDUINO_ARCH_ESP32
+    // Drain the 128-byte FIFO before the default 120-byte interrupt.
+    // At 250 kbaud this leaves 3.84 ms of hardware headroom instead of 320 us.
+    Serial1.setRxFIFOFull(32);
     // GPIO43 boots as U0TXD. Routing UART1 RX through the GPIO matrix can
     // leave that native output selected. Release it for the BOX receiver.
     gpio_config_t rxPad{};
