@@ -1,4 +1,7 @@
 #include <Arduino.h>
+#ifdef ARDUINO_ARCH_ESP32
+#include <driver/gpio.h>
+#endif
 #include <Preferences.h>
 #include <mutex>
 #include "board_io.h"
@@ -44,6 +47,17 @@ void begin(Mode selected, bool prefsReady) {
     ready = prefsReady && mode == Mode::wired && storage.begin("gr86-laps",false);
     selectBus(false);
     Serial1.begin(REV1_RS485_BAUD,SERIAL_8N1,43,44);
+#ifdef ARDUINO_ARCH_ESP32
+    // GPIO43 boots as U0TXD. Routing UART1 RX through the GPIO matrix can
+    // leave that native output selected. Release it for the BOX receiver.
+    gpio_config_t rxPad{};
+    rxPad.pin_bit_mask = 1ULL << 43;
+    rxPad.mode = GPIO_MODE_INPUT;
+    rxPad.pull_up_en = GPIO_PULLUP_DISABLE;
+    rxPad.pull_down_en = GPIO_PULLDOWN_DISABLE;
+    rxPad.intr_type = GPIO_INTR_DISABLE;
+    if (gpio_config(&rxPad) != ESP_OK) Serial.println("ERROR RS485 RX GPIO43");
+#endif
 }
 
 void mark(bool replace) {
