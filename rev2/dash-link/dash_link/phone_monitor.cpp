@@ -42,6 +42,7 @@ void reset(Phase phase) {
     tx = {};
     view = {};
     view.phase = phase;
+    view.session = generation;
 }
 
 void resolve(int result, uint64_t now) {
@@ -105,6 +106,11 @@ void acceptResult(const uint8_t* p, size_t n, uint64_t now) {
     if (view.phase != Phase::configuring || tx.clear || n < 2 || p[1] != tx.field + 1) return;
     if (!((p[0] <= 1 && n == 2) || (p[0] == 2 && n == 8))) return;
     if (p[0] == 0 && !tx.last) return;
+    if (p[0] == 2) {
+        view.exceptionId = p[1];
+        view.exceptionType = (uint16_t(p[2]) << 8) | p[3];
+        view.exceptionPosition = (uint16_t(p[4]) << 8) | p[5];
+    }
     if (tx.pending) tx.reply = p[0];
     else resolve(p[0], now);
 }
@@ -120,6 +126,7 @@ bool valid(Field id, int32_t value) {
 
 void acceptValues(const uint8_t* p, size_t n, uint64_t now) {
     if (view.phase != Phase::active || !n || n > 20 || n % 5) return;
+    ++view.writes;
     // Clear timing from the previous lap before applying any new fields in this same write.
     // RaceChrono may group up to four IDs in any order.
     for (int pass = 0; pass < 2; ++pass) {

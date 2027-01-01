@@ -17,9 +17,15 @@ void feedSerial(std::string s) { for (char c : s) host::input.push_back(c); }
 void wiredSetup() { wired = true; }
 void wiredLoop() { ++wireCycles; }
 void panel::beginTouch() {}
+uint32_t panel::refreshCount() { return host::clock/26; }
 bool panel::beginScreen() { rendering = true; return true; }
 void panel::show(const dashlink::Snapshot&) { ++draws; }
-void panel::showMonitor(const phone_monitor::Lines& rows) {
+void panel::paceStatus() {}
+void panel::captureStep() {}
+void panel::screenshot(const char*) {}
+void panel::showPace(const pace::View& view,const phone_monitor::Lines& rows) {
+    assert(view.mode==(scenario.find("hybrid")==0?dashlink::Mode::hybrid:
+                       scenario.find("wired")==0?dashlink::Mode::wired:dashlink::Mode::monitor));
     if (scenario == "hybrid" || scenario == "hybrid-usb") assert(!strncmp(rows[0],"HYBRID",6));
     else if (scenario == "wired" || scenario == "wired-usb") assert(!strncmp(rows[0],"WIRED",5));
     else assert(std::string(rows[0]) == "RACECHRONO / WAITING FOR PHONE");
@@ -31,13 +37,19 @@ int panel::touchReport() {
         if (ticks == 6 || ticks == 15) return 0;
     }
     if (scenario == "hold" || scenario == "leave-monitor") {
+        static const auto began=host::clock;
         if (ticks == 2) return 1;
-        if (ticks == 92) return 0;
+        if (host::clock-began>=1350) return 0;
     }
     if (scenario == "cycle" || scenario == "hybrid" || scenario == "wired") {
-        if (ticks == 5 || ticks == 13) return 1;
-        if (ticks == 6) return 2;
-        if (ticks == 14) return 0;
+        // The same 135 ms two-finger gesture at each mode's controls cadence.
+        // Use elapsed time so a faster UI cannot turn a real tap into bounce.
+        static const auto start=host::clock;
+        const auto ms=host::clock-start;
+        if (ms>=210) return 0;
+        if (ms>=195) return 1;
+        if (ms>=90) return 2;
+        if (ms>=75) return 1;
     }
     return -1;
 }
@@ -68,7 +80,7 @@ void host::tick() {
         if (ticks == 1) feedSerial("FORGET\n");
         if (ticks == 5) { assert(wireCycles && !sim::scans); throw Stop{}; }
     }
-    if (ticks > 140) throw std::runtime_error("boot did not reach the expected state");
+    if (ticks > (scenario=="leave-monitor" ? 420u : 140u)) throw std::runtime_error("boot did not reach the expected state");
 }
 int main(int argc, char** argv) {
     assert(argc == 2);

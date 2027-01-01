@@ -1,6 +1,7 @@
 #include "Arduino.h"
 #include "NimBLEDevice.h"
 #include "board_io.h"
+#include "route_usb.h"
 #include "routes.h"
 #include <cassert>
 #include <cmath>
@@ -24,7 +25,11 @@ int oil = -1, rpm = -1, speed = -1;
 unsigned positions = 0, oilPackets = 0;
 bool usb = false;
 }
-void panel::showMonitor(const phone_monitor::Lines& rows) { memcpy(screen, rows, sizeof(screen)); }
+pace::View rendered;
+void panel::showPace(const pace::View& view,const phone_monitor::Lines& rows) {
+    rendered=view;
+    memcpy(screen, rows, sizeof(screen));
+}
 
 namespace {
 void phoneConnect() {
@@ -97,6 +102,24 @@ void deliver() {
     writeFields({{5,86210},{6,speed},{7,oil},{8,rpm}});
 }
 
+void checkUsbBatch() {
+    route_io::RouteUsb out;
+    out.enabled = true;
+    out.report("LINK usb=%u\n",1u);
+    struct { uint8_t bytes[2]; size_t length; } frame{{1,0},2};
+    bench::send(out,frame);
+    out.report("%s",std::string(1050,'x').c_str());  // No partial row.
+    out.report("%s\n","DASH ok");
+    bench::send(out,frame);
+    assert(Serial.written.empty());
+    out.drain();
+    assert(Serial.written == "BUS 0100\nBUS 0100\nLINK usb=1\nDASH ok\n");
+    Serial.written.clear();
+    out.drain();
+    assert(Serial.written.empty());
+    puts("PASS USB replies and diagnostics batched with complete records");
+}
+
 void relayFrames() {
     if (host::clock%1000 == 1) {
         command("BENCH ON");
@@ -108,6 +131,7 @@ void relayFrames() {
         text.pop_back();
         route_io::command(text.c_str());
     }
+    route_io::usbOutput.drain();
     if (!Serial.written.empty()) {
         auto text = Serial.written;
         Serial.written.clear();
@@ -138,9 +162,15 @@ void radio(Mode mode) {
     negotiate(mode);
     advance(1500);
     assert(oilPackets >= 70 && positions >= 14 && speed == 2682 && rpm == 1786 && oil == 2916);
+    const auto source = bench::radioStatus(uint64_t(host::clock)*1000);
+    assert(source.link && source.gps && source.can && source.filtered && source.sessions);
+    assert(source.oilAllowed && source.rpmAllowed && source.rpm==1786 && source.psi10==423 && source.sent);
     deliver();
+    assert(phone_monitor::snapshot().session && phone_monitor::snapshot().writes==2);
     if (mode == Mode::monitor) {
         phone_monitor::format(phone_monitor::snapshot(),host::clock,screen);
+        const auto m=pace::phoneView(phone_monitor::snapshot(),host::clock,mode);
+        assert(m.delta.value==-287 && m.oil.value==291600 && m.rpm.value==1786 && !m.coolant.available());
         expect(0,"RACECHRONO / MONITOR");
         expect(1,"LAP 4   0:12.345"); expect(4,"-0.287");
         expect(5,"MPH 60.0   OIL PSI 42.3"); expect(6,"1786");
@@ -156,12 +186,18 @@ void radio(Mode mode) {
     writeFields({{6,0},{7,0},{8,1}});
     draw(); expect(0,usb ? "HYBRID USB SIM OK" : "HYBRID 485 OK"); expect(1,"LAP 4"); expect(4,"-0.287");
     expect(5,"MPH 60.0   OIL PSI 42.3"); expect(6,"1786");
+    const auto d=pace::format(rendered);
+    assert(rendered.rpm.value==1786 && rendered.delta.value==-287 && rendered.usb==usb);
+    assert(d.card[0].number==42 && d.card[1].number==212 && d.card[2].number==185);
     command("WIRE OFF"); advance(700); deliver(); draw();
+    assert(!rendered.oil.available() && !rendered.coolant.available() && rendered.lap.available());
     expect(5,"MPH --   OIL PSI --"); expect(6,"RPM       --"); expect(1,"LAP 4");
     command("WIRE ON"); advance(500);
     display.disconnect(phone.handle); draw();
+    assert(!rendered.lap.available() && rendered.oil.available());
     expect(1,"LAP --"); expect(5,"OIL PSI 42.3");
     command("OIL FAULT"); advance(200); draw();
+    assert(rendered.oil.quality==pace::Quality::fault && !pace::format(rendered).card[0].fill);
     expect(5,"OIL PSI --"); expect(6,"OIL FAULT");
     command("OIL OK"); advance(300); draw(); expect(5,"OIL PSI 42.3");
     puts(usb ? "PASS USB hybrid: wired protocol and BLE laps through independent links" :
@@ -191,8 +227,16 @@ void autonomous(bool restore) {
     expect(2,"0:30.000"); expect(3,"0:30.000"); expect(1,"LAP 2");
     advance(30000); draw();
     expect(2,"0:30.000"); expect(4,"LAST-BEST +0.000"); expect(1,"LAP 3");
+    assert(rendered.delta.available() && rendered.delta.value==0 && rendered.previous.value==30000);
     if (usb) {
+        route_io::command("BUS 0100");
+        draw(); expect(1,"LAP --"); expect(5,"OIL PSI --");
+        advance(300); draw(); expect(0,"ARMED"); expect(2,"0:30.000");
         usb = false;
+        advance(3100);
+        // Even if draw hasn't run since expiry, a late keepalive starts clean.
+        route_io::command("BENCH ON");
+        draw(); expect(0,"USB SIM / WAITING"); expect(2,"LAST      --");
         advance(3100); draw(); expect(0,"485"); expect(5,"OIL PSI --");
         puts("PASS USB simulation: paired firmware envelopes, two laps, timeout restores physical UART");
         return;
@@ -233,7 +277,7 @@ void geometry() {
         poll.payload=payload;
         poll.length=sizeof(payload);
         r.discardLate(poll,us/1000+10);
-        assert(r.timer.lap()==1 && r.wire.pressureBlocked);
+        assert(r.timer.lap()==1 && r.errors==1 && r.wire.pressureBlocked);
         r.discardLate(poll,us/1000+401);
         assert(!r.timer.lap());
         r.timer=timer;
@@ -286,6 +330,16 @@ void geometry() {
     drive(1800,0);
     timer.applySavedMark(saved,us/1000);
     assert(timer.lap()==1 && timer.currentMs()==100);
+    auto arrival = timer;
+    arrival.receive({us+100000,2000,0,20000},us/1000+401);
+    assert(!arrival.lap() && arrival.interrupted == timer.interrupted+1);
+    assert(!strcmp(arrival.lastLoss,"arrival"));
+    auto epoch = timer;
+    epoch.receive({us+400001,2000,0,20000},us/1000+100);
+    assert(!epoch.lap() && !strcmp(epoch.lastLoss,"epoch"));
+    auto boundary = timer;
+    boundary.receive({us+400000,2000,0,20000},us/1000+400);
+    assert(boundary.lap()==1);
     timer.loseFix();
     timer.applySavedMark(saved,us/1000);
     assert(timer.marked() && !timer.lap());
@@ -295,7 +349,7 @@ void geometry() {
 int main(int argc, char** argv) {
     assert(argc == 2);
     const std::string name = argv[1];
-    if (name == "geometry") { geometry(); return 0; }
+    if (name == "geometry") { checkUsbBatch(); geometry(); return 0; }
     const Mode mode = (name == "hybrid" || name == "usb-hybrid") ? Mode::hybrid : name == "ble" ? Mode::monitor : Mode::wired;
     usb = name == "usb" || name == "usb-hybrid";
     host::cable = mode != Mode::monitor && !usb;

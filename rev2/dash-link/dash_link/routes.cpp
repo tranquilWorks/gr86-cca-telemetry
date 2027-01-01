@@ -55,7 +55,8 @@ bool readFix(const wired::FrameView& frame, Fix& fix) {
 
 void Route::error() {
     wire.suppressPressure();
-    timer.loseFix();
+    ++errors;
+    timer.loseFix("frame");
 }
 
 // Never reply to a delayed poll or refresh a reading from a delayed batch.
@@ -73,14 +74,17 @@ void Route::discardLate(const wired::FrameView& msg, uint64_t now) {
         return;
     }
     wire.suppressPressure();
+    ++errors;
 }
 
 bool Route::frame(const wired::FrameView& msg, uint64_t now, wired::Packet& reply, unsigned elapsedUs) {
+    if (frames++ && msg.sequence != sequence+1) ++gaps;
+    sequence = msg.sequence;
     const auto oldBoot = wire.boot;
     const bool connected = wire.known && uint32_t(now)-wire.lastHello <= 1800;
     const bool send = wire.frame(msg,uint32_t(now),reply,elapsedUs);
     if (!wire.known || !connected || wire.boot != oldBoot) {
-        timer.loseFix();
+        timer.loseFix(wire.boot != oldBoot ? "boot" : "hello");
         lastBatch = lastEpoch = 0;
     }
     if (send && !wire.joined)
@@ -88,7 +92,7 @@ bool Route::frame(const wired::FrameView& msg, uint64_t now, wired::Packet& repl
     if (msg.type != REV1_SAMPLE_BATCH || !wire.known || !wire.joined || !connected) return send;
     Fix fix;
     if (msg.timeUs <= lastBatch || !readFix(msg,fix) || fix.sourceUs < lastEpoch) {
-        timer.loseFix();
+        timer.loseFix(msg.timeUs <= lastBatch ? "batch" : "sample");
     } else if (fix.sourceUs != lastEpoch) {
         timer.receive(fix,now);
         lastEpoch = fix.sourceUs;

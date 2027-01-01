@@ -3,6 +3,7 @@
 #include <esp_timer.h>
 #include <atomic>
 #include "board_io.h"
+#include "route_usb.h"
 #include "bench_wire.h"
 
 namespace {
@@ -44,7 +45,42 @@ void setMode(Mode next) {
     ESP.restart();
 }
 
+bench::Console console;
+unsigned peakRx = 0, touchErrors = 0;
+bool touchReady = false;
+
 void command(const char* line) {
+    if ((!strcmp(line,"PACE SNAP") || !strncmp(line,"PACE PIX ",9)) &&
+        (mode==Mode::monitor || mode==Mode::hybrid || mode==Mode::wired)) {
+        panel::screenshot(line);
+        return;
+    }
+    if (!strcmp(line,"PACE STATUS") && (mode==Mode::monitor || mode==Mode::hybrid || mode==Mode::wired)) {
+        panel::paceStatus();
+        return;
+    }
+    if (!strcmp(line,"RC STATUS") && (mode == Mode::monitor || mode == Mode::hybrid)) {
+        const auto s = phone_monitor::snapshot();
+        const auto now = nowMs();
+        unsigned fresh = 0;
+        long v[phone_monitor::count]{};
+        for (unsigned i=0; i<phone_monitor::count; ++i) {
+            if (!s.field[i].fresh(now,phone_monitor::freshMs)) continue;
+            fresh |= 1u << i;
+            v[i] = s.field[i].value;
+        }
+        route_io::usbOutput.report("RCD ms=%llu mode=%s session=%u phase=%u enabled=%02x rejected=%02x writes=%u fresh=%02x error=%u,%u,%u values=%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld\n",
+                      (unsigned long long)now,modeName(mode),unsigned(s.session),unsigned(s.phase),
+                      s.enabled,s.rejected,unsigned(s.writes),fresh,s.exceptionId,s.exceptionType,
+                      s.exceptionPosition,v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]);
+        return;
+    }
+    if (!strcmp(line,"STATUS")) {
+        route_io::usbOutput.report("DASH mode=%s panel=%u prefs=%u touch=%u touchErrors=%u peakRx=%u uptime=%llu\n",modeName(mode),unsigned(screenReady),
+                      unsigned(prefsReady),unsigned(touchReady),touchErrors,peakRx,
+                      (unsigned long long)nowMs());
+        return;
+    }
     if (!strcmp(line, "DASH")) setMode(Mode::direct);
     else if (!strcmp(line, "PHONE")) setMode(Mode::phone);
     else if (!strcmp(line, "MONITOR")) setMode(Mode::monitor);
@@ -58,39 +94,57 @@ void command(const char* line) {
         Serial.println(ok ? "PEER CLEARED" : "ERROR could not clear peer");
     } else if (!strcmp(line, "TRACE ON") && mode == Mode::direct && records) {
         tracing = true;
-        Serial.println("TRACE ON");
+        Serial.print("TRACE ON\n");
     } else if (!strcmp(line, "TRACE OFF")) {
         tracing = false;
-        Serial.println("TRACE OFF");
+        Serial.print("TRACE OFF\n");
     } else Serial.println("MONITOR | HYBRID | WIRED | MARK | CLEAR | DASH | PHONE | FORGET (phone mode) | TRACE ON/OFF (dash mode)");
 }
 
-bench::Console console;
 
-void drainTrace() {
+// Keep each controls pass to one USB write. Back-to-back small writes can
+// drop fragments of a status row or splice two trace records on native CDC.
+void directLog(const Snapshot& s, uint64_t now, bool status) {
+    constexpr size_t limit = 16;
+    char out[limit * 80 + 320];
+    size_t used = 0;
     Record r;
-    for (unsigned i = 0; records && i < 32 && xQueueReceive(records, &r, 0) == pdTRUE; ++i) {
+    for (unsigned i = 0; records && i < limit && xQueueReceive(records, &r, 0) == pdTRUE; ++i) {
         char hex[41];
         for (unsigned j = 0; j < r.size; ++j) snprintf(hex + 2*j, 3, "%02x", r.bytes[j]);
         hex[2*r.size] = 0;
-        Serial.printf("RX %lu %llu %04x %s\n", (unsigned long)r.session, r.at, r.characteristic, hex);
+        used += snprintf(out+used,sizeof(out)-used,"RX %lu %llu %04x %s\n",
+                         (unsigned long)r.session,(unsigned long long)r.at,r.characteristic,hex);
     }
     const auto dropped = traceLost.exchange(0);
-    if (dropped) Serial.printf("TRACE GAP %lu\n", (unsigned long)dropped);
-}
-
-void printReading(const char* name, const Reading& r, uint64_t now, unsigned age, double scale) {
-    Serial.print(name);
-    if (r.fresh(now, age)) Serial.print(r.value * scale, 2);
-    else Serial.print("--");
+    if (dropped) used += snprintf(out+used,sizeof(out)-used,"TRACE GAP %lu\n",(unsigned long)dropped);
+    if (status) {
+        auto reading = [now](char (&text)[24],const Reading& r,unsigned age,double scale) {
+            if (r.fresh(now,age)) snprintf(text,sizeof(text),"%.2f",r.value*scale);
+            else strcpy(text,"--");
+        };
+        char psi[24],mph[24],rpm[24],oil[24],coolant[24];
+        reading(psi,s.values.psiTenths,Telemetry::oilMs,.1);
+        reading(mph,s.values.speedCentiKmh,Telemetry::gpsMs,Telemetry::mph(1));
+        reading(rpm,s.values.rpm,Telemetry::rpmMs,1);
+        reading(oil,s.values.oilC,Telemetry::tempMs,1);
+        reading(coolant,s.values.coolantC,Telemetry::tempMs,1);
+        snprintf(out+used,sizeof(out)-used,
+                 "STATUS %s session=%lu can=%u gps=%u psi=%s gps_mph=%s rpm=%s oil_C=%s coolant_C=%s oil_flags=%02x lap_ms=--\n",
+                 phaseName(s.phase),(unsigned long)s.sessions,s.values.canPackets,s.values.gpsPackets,
+                 psi,mph,rpm,oil,coolant,s.values.oilFlags);
+    }
+    if (used || status) Serial.printf("%s",out);
 }
 
 void controls(void*) {
     uint64_t lastDraw = 0, lastStatus = 0;
+    uint32_t lastRefresh=0;
     for (;;) {
         const uint64_t now = nowMs();
         const int points = panel::touchReport();
-        if (points == -2) gesture.cancel();
+        touchReady = points != -2;
+        if (!touchReady) { ++touchErrors; gesture.cancel(); }
         if (points >= 0) {
             const auto action = gesture.report(unsigned(points), now, mode == Mode::wired);
             if (action == Gesture::cycle) {
@@ -105,44 +159,44 @@ void controls(void*) {
             if (action == Gesture::doubleTap)
                 setMode(mode == Mode::phone ? Mode::direct : Mode::phone);
         }
+        const unsigned queued = Serial.available();
+        if (queued > peakRx) peakRx = queued;
         console.read(Serial,command);
+        if (queued > 1024) console.read(Serial,command);
         if (mode == Mode::hybrid) phone_monitor::service();
-        if ((mode == Mode::hybrid || mode == Mode::wired) && now - lastDraw >= 30) {
+        if ((mode == Mode::hybrid || mode == Mode::wired) && now - lastDraw >= 20) {
             const bool log = now - lastStatus >= 1000;
             route_io::draw(now,screenReady,log);
             lastDraw = now;
             if (log) lastStatus = now;
         }
-        if (mode == Mode::monitor && now - lastDraw >= 80) {
+        // Poll the LCD counter without blocking touch, BLE or USB. The timeout
+        // keeps diagnostics alive if panel initialization or scanout fails.
+        const uint32_t refresh=panel::refreshCount();
+        if (mode == Mode::monitor && (refresh!=lastRefresh || now-lastDraw>=40)) {
+            lastRefresh=refresh;
             const auto s = phone_monitor::snapshot();
             phone_monitor::Lines rows;
-            phone_monitor::format(s, now, rows);
-            if (screenReady) panel::showMonitor(rows);
+            const auto decision=nowMs();
+            phone_monitor::format(s,decision,rows);
+            if (screenReady) panel::showPace(pace::phoneView(s,decision,mode),rows);
             if (now - lastStatus >= 1000) {
-                Serial.printf("MONITOR enabled=%02x rejected=%02x", s.enabled, s.rejected);
-                for (unsigned i = 0; i < 7; ++i) Serial.printf(" | %s", rows[i]);
-                Serial.println("");
+                Serial.printf("MONITOR enabled=%02x rejected=%02x | %s | %s | %s | %s | %s | %s | %s\n",
+                              s.enabled,s.rejected,rows[0],rows[1],rows[2],rows[3],rows[4],rows[5],rows[6]);
                 lastStatus = now;
             }
             lastDraw = now;
         }
         if (mode == Mode::direct) {
-            drainTrace();
             const Snapshot s = snapshot();
+            const bool log = now - lastStatus >= 1000;
+            directLog(s,nowMs(),log);
+            if (log) lastStatus = now;
             if (screenReady && now - lastDraw >= 80) { panel::show(s); lastDraw = now; }
-            if (now - lastStatus >= 1000) {
-                Serial.printf("STATUS %s session=%lu can=%u gps=%u", phaseName(s.phase),
-                              (unsigned long)s.sessions, s.values.canPackets, s.values.gpsPackets);
-                printReading(" psi=", s.values.psiTenths, now, Telemetry::oilMs, .1);
-                printReading(" gps_mph=", s.values.speedCentiKmh, now, Telemetry::gpsMs, Telemetry::mph(1));
-                printReading(" rpm=", s.values.rpm, now, Telemetry::rpmMs, 1);
-                printReading(" oil_C=", s.values.oilC, now, Telemetry::tempMs, 1);
-                printReading(" coolant_C=", s.values.coolantC, now, Telemetry::tempMs, 1);
-                Serial.printf(" oil_flags=%02x lap_ms=--\n", s.values.oilFlags);
-                lastStatus = now;
-            }
         }
-        vTaskDelay(pdMS_TO_TICKS(15));
+        panel::captureStep();
+        route_io::usbOutput.drain();
+        vTaskDelay(pdMS_TO_TICKS((mode==Mode::wired || mode==Mode::hybrid || mode==Mode::monitor) ? 4 : 15));
     }
 }
 }  // namespace

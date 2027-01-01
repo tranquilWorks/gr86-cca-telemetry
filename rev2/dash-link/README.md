@@ -1,6 +1,6 @@
 # GR86 Rev 2 dash and bench sender
 
-Use one display image for all three routes. Use the separate **GR86 Bench** image on an ESP32-S3 dev board to stand in for the E9.20 logger. No vehicle, fabricated CCA, SD card, GPS receiver or analog sensors are required. The display has a text diagnostic view for bring-up. The owner-approved [CCA Pace GUI handoff](GUI_HANDOFF.md) and [800 × 480 visual reference](GR86_Pace_TranquilWorks.png) define the next presentation pass; GUI implementation and physical qualification are pending.
+Use one display image for all three routes. Use the separate **GR86 Bench** image on an ESP32-S3 dev board to stand in for the E9.20 logger. No vehicle, fabricated CCA, SD card, GPS receiver or analog sensors are required. The three display routes use the [Pace GUI](PACE.md) from the [approved handoff](GUI_HANDOFF.md). The text diagnostics remain available on USB. Physical qualification remains open.
 
 | Display selection | Speed, oil pressure and RPM | Lap number, current, last, best and delta | Bench equipment |
 | --- | --- | --- | --- |
@@ -41,6 +41,12 @@ py bridge.py --sender COM8 --display COM7
 ```
 
 Check that disconnecting the phone clears laps while sensors continue. Stopping the relay with Ctrl+C should withdraw those sensors while the phone continues to supply laps. A screen marked `USB SIM` uses an independent temporary line. The relay wraps complete E9.20 frames in `BUS <hex>` and sends a keepalive every second. On shutdown or after three seconds without a keepalive the display discards simulated data, restores the saved physical line and resumes UART. Use USB simulation on a disconnected bench. It exercises the protocol and application logic. It bypasses differential signaling and physical turnaround timing.
+
+## Display diagnostics
+
+Send `STATUS` over native USB to check the selected mode, RGB initialization, preference storage, touch communication, peak queued USB bytes and uptime in milliseconds. The touch count records failed polls. Panel initialization alone cannot verify the pixels.
+
+In Wired and Hybrid, `BENCH STATUS` reports the active path (`usb=1` for simulation), decoded frames, errors, sequence gaps and interrupted laps. The last interruption cause stays visible after recovery. The largest observed fix intervals use milliseconds for arrival and microseconds for the source clock. Lap times and the completed-lap delta use milliseconds. Switching paths clears these counters. Reconnecting after a simulation timeout starts a new session with no simulated line.
 
 ## Physical RS-485 bench
 
@@ -97,6 +103,14 @@ Monitor IDs 1–8 are lap number, current milliseconds, delta milliseconds, prev
 For a new circuit, record a couple of laps and use **Select track → New track → Edit → Add trap → Start/Finish** on the saved session. Place the line across the track and point its arrow in the driving direction. RaceChrono recalculates the recorded laps and uses the saved track on subsequent sessions. A passenger can also set it live from **Map → Create new → Add trap → Start/Finish** using the current position and heading. The start/finish line lives on the phone in this mode. [RaceChrono custom tracks](https://racechrono.com/article/1923)
 
 RaceChrono documents the Monitor protocol and the channel equations used by these settings. [BLE DIY](https://github.com/aollin/racechrono-ble-diy-device) · [Equation identifiers](https://racechrono.com/support/equations/identifiers) · [Vehicle profile](https://racechrono.com/article/faq/how-do-i-log-can-bus-messages) · [Equation units](https://racechrono.com/forum/d/2015-2015)
+
+### Observing an actual phone session
+
+Keep the USB relay closed. Send `RC STATUS` at 115200 on each native USB port during recording. This read-only query neither negotiates a connection nor injects telemetry. Compare the changing values across several engine stages, allowing time for a phone refresh.
+
+- The bench replies with `RCB`, its uptime, BLE link and session, GPS and CAN subscriptions, filter state, whether each requested PID is allowed, cumulative notification successes and failures, and the current synthetic RPM and pressure in tenths of psi. A PID may be permitted by the default profile even before subscription. Successful local notifications alone do not prove delivery.
+- In Monitor or Hybrid the display replies with `RCD`. The session number changes on state resets. Phase 1 is waiting for a phone, 2 is waiting for Monitor subscription, 3 is negotiation and 4 is active. The write count covers structurally valid Monitor value writes in this session. The three error numbers identify the last rejected equation ID, exception type and position. All are zero before an equation exception.
+- Enabled, rejected and fresh are hexadecimal bit masks. Bit zero is Monitor ID 1. The eight comma-separated values use the ID order and units above. Ignore fields without their fresh bit, including zero placeholders. Only the display clock and time of receipt determine freshness. A phone can resend a cached reading.
 
 ## Earlier compatibility modes and direct BLE packets
 

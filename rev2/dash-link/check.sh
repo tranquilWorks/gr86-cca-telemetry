@@ -4,6 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
+python3 -B "$here/sim/rgb_restart_test.py"
+bash "$here/sim/pace_test.sh"
 python3 -B "$here/sim/bridge_test.py"
 python3 "$here/sim/run.py" --trace-out "${1:-$work/notifications.txt}" \
     --monitor-trace-out "${2:-$work/three-node.txt}"

@@ -70,6 +70,12 @@ void command(const char* line) {
     else if (!strcmp(line, "GPS OK")) bench::gpsLoss(false);
     else if (!strcmp(line, "WIRE OFF")) paused = true;
     else if (!strcmp(line, "WIRE ON")) paused = false;
+    else if (!strcmp(line,"RC STATUS")) {
+        const auto s = bench::radioStatus(now);
+        Serial.printf("RCB ms=%llu link=%d session=%u gps=%d can=%d filter=%d oilPID=%d rpmPID=%d sent=%u failed=%u rpm=%u psi10=%u\n",
+                      (unsigned long long)(now/1000),s.link,unsigned(s.sessions),s.gps,s.can,s.filtered,
+                      s.oilAllowed,s.rpmAllowed,unsigned(s.sent),unsigned(s.failed),s.rpm,s.psi10);
+    }
     else if (!strcmp(line, "STATUS"))
         Serial.printf("GR86 BENCH BLE=%d RS485=%d POLLS=%lu ERRORS=%lu\n",
                       int(bench::connected()), int(wired::rsReady), (unsigned long)wired::pollId,

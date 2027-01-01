@@ -17,7 +17,10 @@ class LapTimer {
 public:
     bool restore(const Gate& gate);
     bool mark(uint64_t now);
-    void loseFix();
+    void loseFix(const char* reason = "fix");
+    const char* lastLoss = "none";
+    unsigned interrupted = 0;
+    uint64_t maxArrivalMs = 0, maxSourceUs = 0;
     void clear();
     void receive(const Fix& fix, uint64_t now);
     bool fresh(uint64_t now) const;

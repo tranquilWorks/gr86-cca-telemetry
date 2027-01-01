@@ -4,10 +4,25 @@
 #include <esp_lcd_panel_rgb.h>
 #include <esp_lcd_panel_ops.h>
 #include "glyphs.h"
+#include "route_usb.h"
+#include "pace_capture.h"
+#include "pace_clock.h"
+#include <esp_heap_caps.h>
+
+extern "C" uint32_t pace_rgb_odd_frames(void);
 
 namespace panel {
 namespace {
 uint8_t touchAddress = 0;
+volatile uint32_t syncCount=0, dmaCount=0;
+bool IRAM_ATTR onSync(esp_lcd_panel_handle_t,const esp_lcd_rgb_panel_event_data_t*,void*) {
+    syncCount=syncCount+1;
+    return false;
+}
+bool IRAM_ATTR onFrame(esp_lcd_panel_handle_t,const esp_lcd_rgb_panel_event_data_t*,void*) {
+    dmaCount=dmaCount+1;
+    return false;
+}
 esp_lcd_panel_handle_t lcd = nullptr;
 uint16_t* frame = nullptr;
 constexpr int width = 800, height = 480;
@@ -69,6 +84,8 @@ int touchReport() {
     return Wire.endTransmission() ? -2 : int(status & 0x0f);
 }
 
+uint32_t refreshCount() { return syncCount; }
+
 bool beginScreen() {
     // Same RGB mapping and timing as the E9.20 display build (SKU 28141).
     esp_lcd_rgb_panel_config_t cfg{};
@@ -80,12 +97,20 @@ bool beginScreen() {
     cfg.timings.vsync_back_porch = cfg.timings.vsync_front_porch = 8;
     cfg.timings.flags.pclk_active_neg = 1;
     cfg.data_width = 16; cfg.num_fbs = 1; cfg.flags.fb_in_psram = 1;
+    // Stage scanout in two internal 10-line DMA buffers so PSRAM writes
+    // during a widget redraw do not starve the continuous RGB stream.
+    cfg.bounce_buffer_size_px=width*10;
+    cfg.dma_burst_size=64;
+    esp_lcd_rgb_panel_event_callbacks_t callbacks{};
+    callbacks.on_vsync=onSync;
+    callbacks.on_frame_buf_complete=onFrame;
     cfg.hsync_gpio_num = 46; cfg.vsync_gpio_num = 3; cfg.de_gpio_num = 5;
     cfg.pclk_gpio_num = 7; cfg.disp_gpio_num = -1;
     const int pins[] = {14,38,18,17,10,39,0,45,48,47,21,1,2,42,41,40};
     memcpy(cfg.data_gpio_nums, pins, sizeof(pins));
     frame = static_cast<uint16_t*>(ps_malloc(width * height * sizeof(*frame)));
     return frame && esp_lcd_new_rgb_panel(&cfg, &lcd) == ESP_OK &&
+           esp_lcd_rgb_panel_register_event_callbacks(lcd,&callbacks,nullptr)==ESP_OK &&
            esp_lcd_panel_reset(lcd) == ESP_OK && esp_lcd_panel_init(lcd) == ESP_OK;
 }
 
@@ -116,9 +141,76 @@ void show(const dashlink::Snapshot& state) {
     line(415, "DOUBLE TAP PHONE / HOLD MONITOR", 0x37dc);
     esp_lcd_panel_draw_bitmap(lcd, 0, 0, width, height, frame);
 }
-void showMonitor(const phone_monitor::Lines& rows) {
-    memset(frame, 0, width * height * sizeof(*frame));
-    for (int i = 0; i < 8; ++i) line(15 + 59*i, rows[i], i == 0 || i == 7 ? 0x37dc : 0xffff);
-    esp_lcd_panel_draw_bitmap(lcd, 0, 0, width, height, frame);
+namespace {
+pace::Renderer renderer;
+pace::CurrentClock currentClock;
+uint32_t clockTicks=0;
+pace::Capture capture;
+uint16_t* tile=nullptr;
+unsigned draws=0, peakUs=0, lastAt=0, maxGap=0, bootUs=0, writes=0;
+uint64_t totalUs=0;
+bool submit(int x,int y,int endX,int endY,const uint16_t* pixels) {
+    ++writes;
+    if (esp_lcd_panel_draw_bitmap(lcd,x,y,endX,endY,pixels)!=ESP_OK) {
+        capture.lcd=nullptr;
+        return false;
+    }
+    capture.changed(x,y,endX,endY);
+    return true;
 }
-}  // namespace panel
+}
+void showPace(const pace::View& view, const phone_monitor::Lines&) {
+    if (!draws) {
+        // The RGB driver copies each tile into its PSRAM framebuffer. Avoid
+        // reading the source from the same external bus on every update.
+        tile=static_cast<uint16_t*>(heap_caps_malloc(pace::tilePixels*sizeof(uint16_t),
+                                                    MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
+    }
+    const uint32_t start=micros();
+    const auto display=pace::format(currentClock.present(view,dashlink::nowMs()));
+    const bool tick=currentClock.active && strcmp(renderer.last.clock[1],display.clock[1]);
+    renderer.draw(display,renderer.initialized && tile ? tile : frame,submit);
+    if (tick && renderer.initialized) ++clockTicks;
+    const unsigned elapsed=micros()-start;
+    if (!draws) bootUs=elapsed;
+    else {
+        totalUs+=elapsed;
+        if (elapsed>peakUs) peakUs=elapsed;
+        if (draws>1 && start-lastAt>maxGap) maxGap=start-lastAt;
+    }
+    lastAt=start;
+    ++draws;
+}
+void captureStep() { capture.step(); }
+void screenshot(const char* request) {
+    static char packet[900];
+    if (!strcmp(request,"PACE SNAP")) {
+        void* pixels=nullptr;
+        if (tile && renderer.initialized &&
+            esp_lcd_rgb_panel_get_frame_buffer(lcd,1,&pixels)==ESP_OK && pixels)
+            capture.start(static_cast<const uint16_t*>(pixels),frame);
+        else capture.lcd=nullptr;
+    }
+    unsigned row=0,x=0;
+    if (sscanf(request,"PACE PIX %u %u",&row,&x)==2 && capture.packet(row,x,packet))
+        route_io::usbOutput.report("%s\n",packet);
+    else route_io::usbOutput.report("SNAP %u %u %s\n",capture.id,capture.rows,
+        !capture.lcd?"UNAVAILABLE":capture.busy()?"BUSY":"READY");
+}
+void paceStatus() {
+    const auto& d=renderer.last;
+    char value[5][16]{};
+    for (int i=0;i<5;i++) {
+        const auto& c=d.card[i];
+        if (c.quality==pace::Quality::ok || c.quality==pace::Quality::low)
+            snprintf(value[i],sizeof value[i],"%ld",long(c.number));
+        else strcpy(value[i],"--");
+    }
+    route_io::usbOutput.report("PACE draws=%u writes=%u bootUs=%u meanUs=%u peakUs=%u maxGapUs=%u errors=%u clip=%u heap=%u psram=%u stack=%u tile=%u sync=%u dma=%u oddEof=%u rpm=%s psi=%s oilF=%s coolantF=%s intakeF=%s fuel=%s oilFill=%u oilQ=%u lap=%s now=%s last=%s best=%s delta=%s ticks=%u lagMs=%u state=%s\n",
+        draws,writes,bootUs,draws>1?unsigned(totalUs/(draws-1)):0u,peakUs,maxGap,
+        renderer.failures,renderer.clipped,unsigned(ESP.getFreeHeap()),unsigned(ESP.getFreePsram()),
+        unsigned(uxTaskGetStackHighWaterMark(nullptr)),unsigned(tile!=nullptr),unsigned(syncCount),unsigned(dmaCount),unsigned(pace_rgb_odd_frames()),d.rpm,value[0],value[1],value[2],value[3],value[4],
+        d.card[0].fill,unsigned(d.card[0].quality),d.clock[0]+4,d.clock[1],d.clock[2],d.clock[3],d.clock[4],
+        unsigned(clockTicks),currentClock.active?unsigned(currentClock.raw-currentClock.shown):0u,d.state);
+}
+} // namespace panel

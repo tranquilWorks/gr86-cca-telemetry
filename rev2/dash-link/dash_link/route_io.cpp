@@ -5,6 +5,7 @@
 #include <Preferences.h>
 #include <mutex>
 #include "board_io.h"
+#include "route_usb.h"
 #include "bench_wire.h"
 #include "routes.h"
 
@@ -13,6 +14,7 @@ namespace {
 using namespace dashlink;
 std::mutex lock;
 Route route;
+unsigned malformed = 0, latePoll = 0, lateBatch = 0, lateOther = 0, lastType = 0;
 wired::Decoder decoder;
 Mode mode;
 Preferences storage;
@@ -24,7 +26,7 @@ constexpr char gateKey[] = "start-v1";
 void status(const char* text) {
     notice = text;
     noticeUntil = nowMs()+2500;
-    Serial.println(text);
+    usbOutput.report("%s\n",text);
 }
 
 // The USB simulation has a separate volatile gate. Restoring the car always
@@ -44,6 +46,7 @@ void selectBus(bool usb) {
 
 void begin(Mode selected, bool prefsReady) {
     mode = selected;
+    usbOutput.enabled = true;
     ready = prefsReady && mode == Mode::wired && storage.begin("gr86-laps",false);
     selectBus(false);
 #ifdef ARDUINO_ARCH_ESP32
@@ -100,10 +103,31 @@ void clear() {
 }
 
 void command(const char* line) {
+    if (!strcmp(line,"BENCH STATUS")) {
+        Route view;
+        {
+            std::lock_guard<std::mutex> guard(lock);
+            view = route;
+        }
+        unsigned invalid, polls, samples, other, type;
+        {
+            std::lock_guard<std::mutex> guard(lock);
+            invalid=malformed; polls=latePoll; samples=lateBatch; other=lateOther; type=lastType;
+        }
+        usbOutput.report("UART invalid=%u latePoll=%u lateBatch=%u lateOther=%u type=%u\n",
+                         invalid,polls,samples,other,type);
+        const auto& t = view.timer;
+        usbOutput.report("LINK usb=%u rx=%u bad=%u gaps=%u loss=%u cause=%s arrival=%llu source=%llu lap=%u last=%lu best=%lu delta=%ld\n",
+                      unsigned(relay),view.frames,view.errors,view.gaps,t.interrupted,t.lastLoss,
+                      (unsigned long long)t.maxArrivalMs,(unsigned long long)t.maxSourceUs,
+                      t.lap(),(unsigned long)t.lastMs(),(unsigned long)t.bestMs(),(long)t.deltaMs());
+        return;
+    }
     if (!strcmp(line,"MARK")) { mark(true); return; }
     if (!strcmp(line,"CLEAR")) { clear(); return; }
     if (!strcmp(line,"BENCH ON")) {
-        if (!relay) selectBus(true);
+        // A delayed keepalive may be processed before draw() notices expiry.
+        if (!relay || nowMs() >= timeout) selectBus(true);
         timeout = nowMs()+3000;
         return;
     }
@@ -125,7 +149,7 @@ void command(const char* line) {
             if (decoder.feed(bytes[i],msg)) send = route.frame(msg,nowMs(),reply,0);
         if (!size || !msg.payload) route.error();
     }
-    if (send) bench::send(Serial,reply);
+    if (send) bench::send(usbOutput,reply);
 }
 
 // Only the Arduino loop owns the half-duplex UART. Leave drawing, BLE setup,
@@ -144,9 +168,15 @@ void service() {
         wired::FrameView msg{};
         const bool decoded = decoder.feed(uint8_t(byte),msg);
         if (byte != 0) continue;
-        if (skip || !decoded) route.error();
-        else if (delayed) route.discardLate(msg,nowMs());
-        else {
+        if (skip || !decoded) {
+            if (!decoded) ++malformed;
+            route.error();
+        } else if (delayed) {
+            if (msg.type == REV1_COMMAND) ++latePoll;
+            else if (msg.type == REV1_SAMPLE_BATCH) ++lateBatch;
+            else { ++lateOther; lastType=msg.type; }
+            route.discardLate(msg,nowMs());
+        } else {
             wired::Packet response;
             if (route.frame(msg,nowMs(),response,micros()-start+elapsed)) {
                 delayMicroseconds(240);
@@ -165,15 +195,21 @@ void draw(uint64_t now, bool screenReady, bool log) {
     Route view;
     {
         std::lock_guard<std::mutex> guard(lock);
+        // Advance the issued, opt-in oil debounce on persistent state.
+        const uint32_t at=uint32_t(nowMs());
+        if (!route.wire.pressureVisible(at)) route.wire.pressureBlocked=true;
+        route.wire.pressureAlarm(at);
         view = route;
     }
     const auto phone = mode == Mode::hybrid ? phone_monitor::snapshot() : phone_monitor::Snapshot{};
     phone_monitor::Lines rows;
-    view.format(mode,nowMs(),phone,relay,now < noticeUntil ? notice : nullptr,rows);
-    if (screenReady) panel::showMonitor(rows);
+    const auto decision=nowMs();
+    const auto* message=now < noticeUntil ? notice : nullptr;
+    view.format(mode,decision,phone,relay,message,rows);
+    if (screenReady) panel::showPace(pace::busView(view,phone,decision,mode,relay,message),rows);
     if (log) {
-        for (const auto& row : rows) Serial.printf("%s | ",row);
-        Serial.printf("enabled=%02x rejected=%02x\n",phone.enabled,phone.rejected);
+        usbOutput.report("%s | %s | %s | %s | %s | %s | %s | %s | enabled=%02x rejected=%02x\n",
+                      rows[0],rows[1],rows[2],rows[3],rows[4],rows[5],rows[6],rows[7],phone.enabled,phone.rejected);
     }
 }
 }  // namespace route_io

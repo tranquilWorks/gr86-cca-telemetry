@@ -1,13 +1,17 @@
 #pragma once
 #include "link.h"
-#include "phone_monitor.h"
+#include "pace.h"
 
 namespace panel {
 void beginTouch();
 int touchReport();  // -1 = no new report, -2 = I/O error.
 bool beginScreen();
+uint32_t refreshCount();
 void show(const dashlink::Snapshot& state);
-void showMonitor(const phone_monitor::Lines& lines);
+void showPace(const pace::View& view, const phone_monitor::Lines& diagnostic);
+void paceStatus();
+void screenshot(const char* request);
+void captureStep();
 }
 void wiredSetup();
 void wiredLoop();

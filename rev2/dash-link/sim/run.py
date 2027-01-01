@@ -46,7 +46,7 @@ def main():
 
         # Fresh processes share only NVS. Hardware I/O is stubbed, Arduino entry points,
         # USB command/capture code, the radio client and the CCA publish functions are real.
-        routes = [DASH / "routes.cpp", DASH / "route_io.cpp", DASH / "lap_timer.cpp", LOGGER / "src/protocol/frame.cpp"]
+        routes = [DASH / "pace.cpp", DASH / "routes.cpp", DASH / "route_io.cpp", DASH / "lap_timer.cpp", LOGGER / "src/protocol/frame.cpp"]
         boot = work / "boot"
         subprocess.run([*compiler, "-I", str(HERE / "boot"), *shared, *monitor, *routes, HERE / "boot/main.cpp",
                         "-x", "c++", DASH / "dash_link.ino", "-o", boot], check=True)

@@ -128,6 +128,13 @@ void begin() { initBle(); }
 void oilFault(bool enabled) { failedOil = enabled; }
 void gpsLoss(bool enabled) { lostFix = enabled; }
 bool connected() { return isBleConnected(); }
+RadioStatus radioStatus(uint64_t nowUs) {
+    const auto& e = stages[(nowUs/1000 % lapMs) / 5000];
+    return {connected(),g_gpsSubscribed,g_canSubscribed,g_raceChronoFilterActive,
+            routeDecision(0x710).allowed,routeDecision(0x040).allowed,
+            g_bleConnectCount,g_bleNotifySuccesses,g_bleNotifyFailures,
+            e.rpm,failedOil ? 0u : unsigned(std::lround(e.psi*10))};
+}
 void monitor(uint64_t nowUs, uint8_t (&lap)[28]) { g_monitor.snapshot(connected(), nowUs, lap); }
 void step(uint64_t now) {
     const uint32_t ms = now/1000;

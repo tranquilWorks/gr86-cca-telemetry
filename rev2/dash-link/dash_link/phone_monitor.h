@@ -9,6 +9,9 @@ struct Snapshot {
     uint8_t enabled = 0;
     uint8_t rejected = 0;
     dashlink::Reading field[count]{};
+    uint32_t session = 0, writes = 0;
+    uint8_t exceptionId = 0;
+    uint16_t exceptionType = 0, exceptionPosition = 0;
 };
 // Ages refer to phone writes. The Monitor API carries no acquisition timestamps.
 constexpr unsigned freshMs = 2500;

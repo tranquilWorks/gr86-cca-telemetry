@@ -77,7 +77,8 @@ void LapTimer::clear() {
     delta_ = 0;
 }
 
-void LapTimer::loseFix() {
+void LapTimer::loseFix(const char* reason) {
+    if (start_) { ++interrupted; lastLoss = reason; }
     lastFix_ = approach_ = heading_ = {};
     start_ = 0; // Never finish a lap across an unknown interval.
     armed_ = away_ = false;
@@ -102,8 +103,13 @@ void LapTimer::receive(const Fix& fix, uint64_t now) {
         loseFix();
         return;
     }
-    if (lastFix_.sourceUs && (fix.sourceUs < lastFix_.sourceUs || !fresh(now) ||
-        fix.sourceUs - lastFix_.sourceUs > maxGapUs)) loseFix();
+    if (lastFix_.sourceUs) {
+        if (now >= received_) maxArrivalMs = std::max(maxArrivalMs,now-received_);
+        if (fix.sourceUs >= lastFix_.sourceUs) maxSourceUs = std::max(maxSourceUs,fix.sourceUs-lastFix_.sourceUs);
+        if (fix.sourceUs < lastFix_.sourceUs) loseFix("reverse");
+        else if (!fresh(now)) loseFix("arrival");
+        else if (fix.sourceUs - lastFix_.sourceUs > maxGapUs) loseFix("epoch");
+    }
     if (fix.sourceUs == lastFix_.sourceUs) return;
     const auto prev = lastFix_;
     lastFix_ = fix;
@@ -114,7 +120,7 @@ void LapTimer::receive(const Fix& fix, uint64_t now) {
     const double step = offset(fix.latitude,fix.longitude,prev.latitude,prev.longitude).norm();
     // Reject jumps far beyond either reported speed, with a margin for GNSS noise.
     if (step > 5 + 1.8*dt*std::max(fix.speedMm,prev.speedMm)/1000.0) {
-        loseFix();
+        loseFix("jump");
         return;
     }
     if (fix.speedMm < minSpeedMm || prev.speedMm < minSpeedMm) {
