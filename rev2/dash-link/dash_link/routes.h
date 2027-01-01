@@ -11,6 +11,7 @@ struct Route {
     uint64_t lastEpoch = 0;
     bool frame(const wired::FrameView& frame, uint64_t now, wired::Packet& reply, unsigned elapsedUs);
     void error();
+    void discardLate(const wired::FrameView& msg, uint64_t now);
     void format(Mode mode, uint64_t now, const phone_monitor::Snapshot& phone,
                 bool relay, const char* notice, phone_monitor::Lines& lines) const;
 };

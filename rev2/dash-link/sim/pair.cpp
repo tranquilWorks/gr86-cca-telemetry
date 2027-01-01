@@ -221,6 +221,45 @@ void geometry() {
     drive(-5800,0);
     for (int y=-5600; y<=200; y+=200) drive(y,0);
     assert(timer.lap()==1 && timer.currentMs()==100);
+    {
+        Route r;
+        r.timer = timer;
+        uint8_t payload[16]{};
+        rev1_put_u16(payload+4,REV1_POLL);
+        rev1_put_u16(payload+6,8);
+        wired::FrameView poll{};
+        poll.type=REV1_COMMAND;
+        poll.flags=REV1_FLAG_REQUEST_REPLY;
+        poll.payload=payload;
+        poll.length=sizeof(payload);
+        r.discardLate(poll,us/1000+10);
+        assert(r.timer.lap()==1 && r.wire.pressureBlocked);
+        r.discardLate(poll,us/1000+401);
+        assert(!r.timer.lap());
+        r.timer=timer;
+        uint8_t batch[52]{};
+        rev1_put_u16(batch,4);
+        const uint16_t ids[]={REV1_CH_LATITUDE,REV1_CH_LONGITUDE,REV1_CH_GPS_SPEED,REV1_CH_GNSS_FIX_QUAL};
+        for (unsigned i=0; i<4; ++i) {
+            rev1_put_u16(batch+4+i*12,ids[i]);
+            batch[6+i*12]=REV1_VALID;
+            rev1_put_u32(batch+8+i*12,1);
+        }
+        wired::FrameView sample{};
+        sample.type=REV1_SAMPLE_BATCH;
+        sample.timeUs=us+5000;
+        sample.payload=batch;
+        sample.length=sizeof(batch);
+        r.discardLate(sample,us/1000+10);
+        assert(r.timer.lap()==1 && !r.timer.fresh(us/1000+401) && !r.lastBatch);
+        rev1_put_u32(batch+44,0);
+        r.discardLate(sample,us/1000+10);
+        assert(!r.timer.lap());
+        r.timer=timer;
+        poll.type=REV1_SAMPLE_BATCH;
+        r.discardLate(poll,us/1000+10);
+        assert(!r.timer.lap());
+    }
     for (int y=400; y<=6000; y+=200) drive(y,0);
     for (int y=5800; y>=-6000; y-=200) drive(y,0);
     // Reverse crossing is ignored. Offset a parallel return by 22 m.

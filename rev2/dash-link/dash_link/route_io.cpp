@@ -126,10 +126,10 @@ void command(const char* line) {
 // serial diagnostics and flash writes on the separate controls task.
 void service() {
     static uint32_t previous = micros();
-    static bool skip = false;
+    static bool skip = false, delayed = false;
     const uint32_t start = micros(), elapsed = start - previous;
     previous = start;
-    if (elapsed > 1500 && Serial1.available()) skip = true;
+    if (elapsed > 1500 && Serial1.available()) delayed = true;
     for (unsigned i = 0; i < REV1_MAX_WIRE_FRAME && Serial1.available(); ++i) {
         const int byte = Serial1.read();
         if (byte < 0) break;
@@ -139,6 +139,7 @@ void service() {
         const bool decoded = decoder.feed(uint8_t(byte),msg);
         if (byte != 0) continue;
         if (skip || !decoded) route.error();
+        else if (delayed) route.discardLate(msg,nowMs());
         else {
             wired::Packet response;
             if (route.frame(msg,nowMs(),response,micros()-start+elapsed)) {
@@ -149,7 +150,7 @@ void service() {
                 }
             }
         }
-        skip = false;
+        skip = delayed = false;
     }
 }
 

@@ -58,6 +58,23 @@ void Route::error() {
     timer.loseFix();
 }
 
+// Never reply to a delayed poll or refresh a reading from a delayed batch.
+// A missed update alone is not GNSS loss. Keep both 400 ms gap checks
+// anchored to the last accepted fix, and still cancel on explicit fix loss.
+void Route::discardLate(const wired::FrameView& msg, uint64_t now) {
+    Fix fix;
+    const bool sample = msg.type == REV1_SAMPLE_BATCH && msg.timeUs > lastBatch &&
+                        readFix(msg,fix) && fix.sourceUs >= lastEpoch;
+    const bool poll = msg.type == REV1_COMMAND && msg.flags == REV1_FLAG_REQUEST_REPLY &&
+                      msg.length == 16 && rev1_get_u16(msg.payload+4) == REV1_POLL &&
+                      rev1_get_u16(msg.payload+6) == 8;
+    if ((!sample && !poll) || !timer.fresh(now)) {
+        error();
+        return;
+    }
+    wire.suppressPressure();
+}
+
 bool Route::frame(const wired::FrameView& msg, uint64_t now, wired::Packet& reply, unsigned elapsedUs) {
     const auto oldBoot = wire.boot;
     const bool connected = wire.known && uint32_t(now)-wire.lastHello <= 1800;
